@@ -1,22 +1,32 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jya implements uy2, rz2 {
+    public final uy2 a;
+    public final hz2 b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jya extends ClippingImageView {
-    public final /* synthetic */ cya V;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jya(Context context, cya cyaVar) {
-        super(context);
-        this.V = cyaVar;
+    public jya(uy2 uy2Var, hz2 hz2Var) {
+        this.a = uy2Var;
+        this.b = hz2Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.V.invalidate();
+    @Override // rz2
+    public final rz2 getCallerFrame() {
+        uy2 uy2Var = this.a;
+        if (uy2Var instanceof rz2) {
+            return (rz2) uy2Var;
+        }
+        return null;
+    }
+
+    @Override // uy2
+    public final hz2 getContext() {
+        return this.b;
+    }
+
+    @Override // uy2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

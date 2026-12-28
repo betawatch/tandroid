@@ -1,103 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class b1b {
-    public final sc3 a;
-    public final c1b b;
-    public final Context c;
-    public final String d;
-    public final pzb e;
-    public final LinkedHashSet f;
+public final /* synthetic */ class b1b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c3b b;
 
-    public b1b(Context context, String str, Set set, sc3 sc3Var, c1b c1bVar) {
-        set.getClass();
-        wz8 wz8Var = new wz8((byte) 1, context, str);
-        this.a = sc3Var;
-        this.b = c1bVar;
-        this.c = context;
-        this.d = str;
-        this.e = new pzb(wz8Var);
-        this.f = set == e1b.a ? null : new LinkedHashSet(set);
+    public /* synthetic */ b1b(c3b c3bVar, byte b) {
+        this.a = b;
+        this.b = c3bVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
-    
-        if (r4.isEmpty() == false) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(Object obj, p13 p13Var) {
-        a1b a1bVar;
-        Object obj2;
-        int i;
-        if (p13Var instanceof a1b) {
-            a1bVar = (a1b) p13Var;
-            int i2 = a1bVar.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                a1bVar.d = i2 - TLObject.FLAG_31;
-                obj2 = a1bVar.b;
-                i = a1bVar.d;
-                boolean z = true;
-                if (i != 0) {
-                    c4h.b(obj2);
-                    a1bVar.a = this;
-                    a1bVar.d = 1;
-                    obj2 = this.a.invoke(obj, a1bVar);
-                    k23 k23Var = k23.a;
-                    if (obj2 == k23Var) {
-                        return k23Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        ujd.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    this = a1bVar.a;
-                    c4h.b(obj2);
-                }
-                if (((Boolean) obj2).booleanValue()) {
-                    return Boolean.FALSE;
-                }
-                LinkedHashSet linkedHashSet = this.f;
-                pzb pzbVar = this.e;
-                if (linkedHashSet != null) {
-                    SharedPreferences sharedPreferences = (SharedPreferences) pzbVar.getValue();
-                    if (!linkedHashSet.isEmpty()) {
-                        Iterator it = linkedHashSet.iterator();
-                        while (it.hasNext()) {
-                            if (sharedPreferences.contains((String) it.next())) {
-                                break;
-                            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final c3b c3bVar = this.b;
+        switch (b) {
+            case 0:
+                c3bVar.getClass();
+                final byte b2 = 0;
+                nm.h3(new Runnable() { // from class: wza
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        c3b c3bVar2 = c3bVar;
+                        switch (b3) {
+                            case 0:
+                                c3bVar2.v3 = false;
+                                if (!(tLObject2 instanceof yed)) {
+                                    n41 Z = c3bVar2.i().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    yed yedVar = (yed) tLObject2;
+                                    gj7.w1(c3bVar2.a).q4(yedVar.users, false);
+                                    c3bVar2.w3 = yedVar;
+                                    c3bVar2.e2();
+                                    break;
+                                }
+                            default:
+                                lza lzaVar = c3bVar2.y3;
+                                c3bVar2.v3 = false;
+                                if (!(tLObject2 instanceof yed)) {
+                                    n41 Z2 = c3bVar2.i().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    yed yedVar2 = (yed) tLObject2;
+                                    gj7.w1(c3bVar2.a).q4(yedVar2.users, false);
+                                    c3bVar2.w3 = yedVar2;
+                                    nm.r(lzaVar);
+                                    nm.h3(lzaVar);
+                                    break;
+                                }
                         }
                     }
-                    z = false;
-                    return Boolean.valueOf(z);
-                }
-                Map<String, ?> all = ((SharedPreferences) pzbVar.getValue()).getAll();
-                all.getClass();
-            }
-        }
-        a1bVar = new a1b(this, p13Var);
-        obj2 = a1bVar.b;
-        i = a1bVar.d;
-        boolean z2 = true;
-        if (i != 0) {
-        }
-        if (((Boolean) obj2).booleanValue()) {
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: wza
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        c3b c3bVar2 = c3bVar;
+                        switch (b32) {
+                            case 0:
+                                c3bVar2.v3 = false;
+                                if (!(tLObject2 instanceof yed)) {
+                                    n41 Z = c3bVar2.i().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    yed yedVar = (yed) tLObject2;
+                                    gj7.w1(c3bVar2.a).q4(yedVar.users, false);
+                                    c3bVar2.w3 = yedVar;
+                                    c3bVar2.e2();
+                                    break;
+                                }
+                            default:
+                                lza lzaVar = c3bVar2.y3;
+                                c3bVar2.v3 = false;
+                                if (!(tLObject2 instanceof yed)) {
+                                    n41 Z2 = c3bVar2.i().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    yed yedVar2 = (yed) tLObject2;
+                                    gj7.w1(c3bVar2.a).q4(yedVar2.users, false);
+                                    c3bVar2.w3 = yedVar2;
+                                    nm.r(lzaVar);
+                                    nm.h3(lzaVar);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

@@ -1,88 +1,56 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import java.util.AbstractList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-    public final /* synthetic */ zs8 c;
+public final class tp8 extends lp8 {
+    public final xa7 b;
+    public final RadialProgress2 c;
 
-    public /* synthetic */ tp8(PhotoViewer photoViewer, zs8 zs8Var, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = zs8Var;
+    public tp8(xa7 xa7Var) {
+        this.b = xa7Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document I0 = xa7Var.I0();
+        if (xa7.j3(I0)) {
+            TLRPC.PhotoSize y = og4.y(I0.thumbs, nm.M(22.0f), true, null, false);
+            radialProgress2.i(og4.y(I0.thumbs, nm.M(44.0f), true, y, true), y, I0, xa7Var);
+        } else {
+            String u0 = xa7.u0(I0, true);
+            if (TextUtils.isEmpty(u0)) {
+                radialProgress2.h(null, null, null);
+            } else {
+                radialProgress2.g(u0);
+            }
+        }
+        radialProgress2.f(aje.Te, aje.Ue, aje.fd, aje.gd);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        jya jyaVar;
-        AbstractList abstractList;
-        AbstractList abstractList2;
-        byte b = this.a;
-        zs8 zs8Var = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.l0.setImageBitmap(null);
-                if (zs8Var != null && !an.S1() && (jyaVar = zs8Var.m) != null) {
-                    jyaVar.setImageBitmap(null);
-                }
-                try {
-                    if (photoViewer.k0.getParent() != null) {
-                        ((WindowManager) photoViewer.H.getSystemService("window")).removeView(photoViewer.k0);
-                        photoViewer.b1();
-                        break;
-                    }
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
-                }
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.r4 = null;
-                photoViewer.i0.setLayerType(0, null);
-                photoViewer.p4 = (byte) 0;
-                photoViewer.I0();
-                photoViewer.d1(zs8Var);
-                MediaController.x().D0();
-                if (photoViewer.F7 && !photoViewer.G7 && (abstractList = photoViewer.j7) != null && !(abstractList instanceof c35)) {
-                    for (Object obj : abstractList) {
-                        if (obj instanceof f17) {
-                            ((f17) obj).g();
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.r4 = null;
-                us8 us8Var = photoViewer.i0;
-                if (us8Var != null) {
-                    us8Var.setLayerType(0, null);
-                    photoViewer.p4 = (byte) 0;
-                    photoViewer.d1(zs8Var);
-                    photoViewer.i0.setScaleX(1.0f);
-                    photoViewer.i0.setScaleY(1.0f);
-                    MediaController.x().D0();
-                    if (photoViewer.F7 && !photoViewer.G7 && (abstractList2 = photoViewer.j7) != null && !(abstractList2 instanceof c35)) {
-                        for (Object obj2 : abstractList2) {
-                            if (obj2 instanceof f17) {
-                                ((f17) obj2).g();
-                            }
-                        }
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // lp8
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
+    }
+
+    @Override // lp8
+    public final void b() {
+        super.b();
+        this.c.e();
+    }
+
+    @Override // lp8
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

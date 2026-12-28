@@ -1,26 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cf3 implements zk6 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ cle b;
+import java.nio.ByteBuffer;
 
-    @Override // zk6
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                cle cleVar = this.b;
-                ((ol) obj).m(cleVar);
-                int i = cleVar.a;
-                break;
-            default:
-                ((xv8) obj).b(this.b);
-                break;
-        }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cf3 implements pq7 {
+    public static final String b = sw4.a;
+    public final vv5 a;
+
+    public cf3(vv5 vv5Var) {
+        this.a = vv5Var;
     }
 
-    public /* synthetic */ cf3(cle cleVar) {
-        this.b = cleVar;
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // pq7
+    public final void g(hm7 hm7Var) {
+        this.a.g(hm7Var);
+    }
+
+    @Override // pq7
+    public final void h(int i, ByteBuffer byteBuffer, p21 p21Var) {
+        this.a.h(i, byteBuffer, p21Var);
+    }
+
+    @Override // pq7
+    public final int k(dt4 dt4Var) {
+        return this.a.k(dt4Var);
     }
 }

@@ -1,48 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s74 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ s74(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                i94 i94Var = ((t74) obj).J;
-                try {
-                    xh6 xh6Var = new xh6(i94Var.T.getContext(), 0, f);
-                    xh6Var.a = i;
-                    i94Var.U.v0(xh6Var);
-                    break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
-                }
-            default:
-                pia piaVar = (pia) obj;
-                try {
-                    xh6 xh6Var2 = new xh6(piaVar.l0.getContext(), 0, f);
-                    xh6Var2.a = i;
-                    piaVar.v0.v0(xh6Var2);
-                    break;
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class s74 extends r74 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = u74.b((tzb) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            xa7 xa7Var = new xa7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long E0 = xa7.E0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
+            }
+            xo6 xo6Var = this.b;
+            rcd rcdVar = (rcd) xo6Var.f(E0);
+            if (rcdVar == null) {
+                rcdVar = new rcd();
+                xo6Var.k(E0, rcdVar);
+            }
+            rcdVar.messages.add(b);
+            xo6 xo6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) xo6Var2.f(E0);
+            if (arrayList2 == null) {
+                arrayList2 = ss6.s(xo6Var2, E0);
+            }
+            arrayList2.add(xa7Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
     }
 }

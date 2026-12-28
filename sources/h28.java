@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h28 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q28 b;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    public /* synthetic */ h28(q28 q28Var, byte b) {
-        this.a = b;
-        this.b = q28Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class h28 implements TextWatcher {
+    public final /* synthetic */ i28 a;
+
+    public h28(i28 i28Var) {
+        this.a = i28Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        q28 q28Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                q28Var.c();
-                break;
-            case 1:
-                q28Var.getClass();
-                q28Var.i = new h28(q28Var, (byte) 2);
-                break;
-            default:
-                q28Var.o();
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable == null ? "" : editable.toString();
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
         }
+        boolean z = obj.isEmpty() || ".".equals(obj);
+        uk i = z ? null : uk.i(obj, vk.b);
+        if (z || i != null) {
+            this.a.A0(z ? 0L : i.b);
+        } else {
+            editable.delete(obj.length() - 1, obj.length());
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

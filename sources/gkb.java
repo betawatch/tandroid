@@ -1,38 +1,15 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class gkb extends vg0 {
-    public final /* synthetic */ bqd K;
-    public final /* synthetic */ ikb L;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class gkb extends gp5 {
+    public final /* synthetic */ qkb V0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gkb(ikb ikbVar, Context context, bqd bqdVar) {
-        super(context);
-        this.L = ikbVar;
-        this.K = bqdVar;
-    }
-
-    @Override // vg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        ikb ikbVar = this.L;
-        bpb bpbVar = ikbVar.r;
-        dkb dkbVar = ikbVar.w;
-        if (dkbVar == null || !(dkbVar.a instanceof u5c)) {
-            super.onDraw(canvas);
-            return;
-        }
-        float M = an.M(1.0f);
-        bpbVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
-        bpbVar.a = false;
-        bpbVar.b = false;
-        bpbVar.v = true;
-        bpbVar.o = false;
-        bpbVar.z = 1;
-        bpbVar.J = this.K;
-        epb.h(0L, canvas, this.a, bpbVar);
+    public gkb(qkb qkbVar, int i, Context context, qkb qkbVar2, x73 x73Var) {
+        super(i, context, qkbVar2, x73Var);
+        this.V0 = qkbVar;
     }
 }

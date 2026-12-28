@@ -1,6 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.messenger.ImageReceiver;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cu5 extends l4f {
+public abstract class cu5 {
+    public abstract void a(ImageReceiver imageReceiver);
 }

@@ -1,39 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mp3 extends ro4 {
-    public final /* synthetic */ yp3 L0;
+public final /* synthetic */ class mp3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bl2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mp3(yp3 yp3Var, Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        this.L0 = yp3Var;
+    public /* synthetic */ mp3(bl2 bl2Var, byte b) {
+        this.a = b;
+        this.b = bl2Var;
     }
 
-    @Override // ro4
-    public final void g() {
-        yp3 yp3Var = this.L0;
-        if (yp3Var.getMessagesController().T3()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bl2 bl2Var = this.b;
+        switch (b) {
+            case 0:
+                xp3[] xp3VarArr = DictationAsr.a;
+                xp3 xp3Var = (xp3) bl2Var.b;
+                if (DictationAsr.o(xp3Var) != 0) {
+                    DictationAsr.s0(xp3Var);
+                    break;
+                }
+                break;
+            default:
+                DictationAsr.O0((xp3) bl2Var.b, false, new mf6());
+                break;
         }
-        try {
-            performHapticFeedback(3, 1);
-        } catch (Exception unused) {
-        }
-        p51 J = w51.b0(yp3Var).J(R.raw.filter_reorder, an.X2(oo6.a0(null, null, 2131748583, oo6.M0(2131750730, null))), oo6.M0(2131746599, null), 5000, false, new ag3(this, (byte) 13));
-        J.k(true);
-        yp3Var.t3 = J;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.L0.s3 = false;
-        return super.onInterceptTouchEvent(motionEvent);
     }
 }

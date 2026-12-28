@@ -1,55 +1,100 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q04 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r04 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class q04 extends p04 {
+    public Drawable i;
+    public Drawable j;
+    public StaticLayout k;
+    public float l;
+    public float m;
+    public Paint n;
+    public final /* synthetic */ t04 o;
 
-    public /* synthetic */ q04(r04 r04Var, byte b) {
-        this.a = b;
-        this.b = r04Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public q04(t04 t04Var, int i, int i2, String str) {
+        super(t04Var);
+        this.o = t04Var;
+        this.a = i;
+        Drawable mutate = t04Var.getContext().getResources().getDrawable(i2).mutate();
+        this.i = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        String upperCase = str.toUpperCase();
+        TextPaint textPaint = t04Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, nm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = nm.O(45.6f) + this.l;
+        this.c = nm.O(36.0f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        byte b2 = 1;
-        r04 r04Var = this.b;
-        switch (b) {
-            case 0:
-                r04Var.post(new q04(r04Var, b2));
-                break;
-            case 1:
-                r04Var.h();
-                r04Var.d();
-                break;
-            case 2:
-                r04Var.y = false;
-                r04Var.d = false;
-                r04Var.h();
-                ArrayList arrayList = r04Var.a;
-                if (!arrayList.isEmpty()) {
-                    ((s7b) arrayList.get(0)).q = new q04(r04Var, (byte) 3);
-                    float sqrt = (float) Math.sqrt(Math.pow(r04Var.getHeight(), 2.0d) + Math.pow(r04Var.getWidth(), 2.0d));
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((s7b) obj).j(r04Var.w, r04Var.x, sqrt, true);
-                    }
-                    break;
-                }
-                break;
-            case 3:
-                r04Var.post(new q04(r04Var, (byte) 4));
-                break;
-            default:
-                r04Var.j(false, true);
-                break;
+    @Override // p04
+    public final void a(Canvas canvas, float f, float f2) {
+        float f3 = this.b + f;
+        float f4 = this.c + f2;
+        RectF rectF = this.f;
+        rectF.set(f, f2, f3, f4);
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), this.o.a);
+        if (this.j != null) {
+            canvas.saveLayerAlpha(rectF, yv7.d4, 31);
         }
+        Drawable drawable = this.i;
+        Drawable drawable2 = drawable;
+        if (drawable == null) {
+            jz3 f5 = nz3.f(null);
+            this.i = f5;
+            boolean B = vs8.B(f5);
+            drawable2 = f5;
+            if (B) {
+                f5.a = false;
+                drawable2 = f5;
+            }
+        }
+        if (drawable2 != null) {
+            float M = nm.M(24.0f) / 2;
+            this.i.setBounds((int) ((rectF.left + nm.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + nm.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
+            this.i.draw(canvas);
+        }
+        if (this.j != null) {
+            RectF rectF2 = nm.P;
+            rectF2.set(rectF.left + nm.M(18.55f), ((rectF.top + this.c) - nm.M(5.0f)) - nm.M(12.55f), rectF.left + nm.M(29.45f), rectF.left + nm.M(31.0f));
+            canvas.drawRoundRect(rectF2, nm.M(6.0f), nm.M(6.0f), this.n);
+            this.j.setBounds((int) (rectF.left + nm.M(18.0f)), (int) (((rectF.top + this.c) - nm.M(5.0f)) - nm.M(12.0f)), (int) (rectF.left + nm.M(30.0f)), (int) ((rectF.top + this.c) - nm.M(5.0f)));
+            this.j.draw(canvas);
+            canvas.restore();
+        }
+        g59.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + nm.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
+        this.k.draw(canvas);
+        canvas.restore();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q04(t04 t04Var, CharSequence charSequence) {
+        super(t04Var);
+        this.o = t04Var;
+        this.a = (byte) 5;
+        TextPaint textPaint = t04Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, nm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = nm.O(12.0f) + this.l;
+        this.c = nm.O(36.0f);
     }
 }

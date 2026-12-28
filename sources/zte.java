@@ -1,45 +1,52 @@
 // default package
 
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zte implements fz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fue b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zte extends ag9 {
+    public int a;
+    public int b;
+    public final /* synthetic */ uue c;
 
-    public /* synthetic */ zte(fue fueVar, byte b) {
-        this.a = b;
-        this.b = fueVar;
+    public zte(uue uueVar) {
+        this.c = uueVar;
     }
 
-    @Override // fz3
-    public final void a(a8b a8bVar, float f, float f2) {
-        byte b = this.a;
-        fue fueVar = this.b;
-        switch (b) {
-            case 0:
-                fueVar.C = f;
-                fueVar.a.invalidate();
-                break;
-            case 1:
-                fueVar.c0 = f;
-                ik2 ik2Var = fueVar.a;
-                ik2Var.invalidate();
-                if (ik2Var.getParent() instanceof View) {
-                    ((View) ik2Var.getParent()).invalidate();
-                    break;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
+    @Override // ag9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        boolean z2;
+        uue uueVar = this.c;
+        int K0 = uueVar.J.K0();
+        if (K0 != -1) {
+            kg9 N = recyclerView.N(K0);
+            int top = N != null ? N.a.getTop() : 0;
+            int i3 = this.a;
+            if (i3 == K0) {
+                int i4 = this.b;
+                int i5 = i4 - top;
+                z = top < i4;
+                if (Math.abs(i5) <= 1) {
+                    z2 = false;
+                    if (z2) {
+                        uueVar.P0(z || !uueVar.O, true);
+                    }
+                    this.a = K0;
+                    this.b = top;
                 }
-                break;
-            default:
-                fueVar.a0 = f;
-                ik2 ik2Var2 = fueVar.a;
-                ik2Var2.invalidate();
-                if (ik2Var2.getParent() instanceof View) {
-                    ((View) ik2Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
+            } else {
+                z = K0 > i3;
+            }
+            z2 = true;
+            if (z2) {
+            }
+            this.a = K0;
+            this.b = top;
         }
     }
 }

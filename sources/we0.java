@@ -1,24 +1,31 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class we0 implements hc1 {
+    public final ve0[] a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public enum we0 {
-    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
-    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
-    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
-    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
-    n(R.drawable.msg_mention, "MENTION", "Mention"),
-    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+    public we0(ve0[] ve0VarArr) {
+        this.a = ve0VarArr;
+    }
 
-    public final String a;
-    public final int b;
-    public final int c;
+    @Override // hc1
+    public final void a(Throwable th) {
+        b();
+    }
 
-    we0(int i, String str, String str2) {
-        this.a = str2;
-        this.b = r2;
-        this.c = i;
+    public final void b() {
+        for (ve0 ve0Var : this.a) {
+            ts3 ts3Var = ve0Var.f;
+            if (ts3Var == null) {
+                uy5.f("handle");
+                throw null;
+            }
+            ts3Var.dispose();
+        }
+    }
+
+    public final String toString() {
+        return "DisposeHandlersOnCancel[" + this.a + ']';
     }
 }

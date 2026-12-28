@@ -1,39 +1,33 @@
 // default package
 
-import java.util.Locale;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum uwd extends izd {
-    public uwd() {
-        super("RcdataLessthanSign", 10);
+public final class uwd extends TLMethod {
+    public long chat_id;
+    public boolean is_admin;
+    public b9c user_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        if (hn1Var.m('/')) {
-            swdVar.e();
-            swdVar.a(izd.w);
-            return;
-        }
-        if (hn1Var.o() && swdVar.o != null) {
-            String str = "</" + swdVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str.toLowerCase(locale);
-            String upperCase = str.toUpperCase(locale);
-            if (hn1Var.p(lowerCase) <= -1 && hn1Var.p(upperCase) <= -1) {
-                nwd d = swdVar.d(false);
-                String str2 = swdVar.o;
-                d.e = str2;
-                d.f = str2 != null ? str2.toLowerCase(locale) : "";
-                swdVar.i = d;
-                swdVar.k();
-                hn1Var.q();
-                swdVar.c = izd.a;
-                return;
-            }
-        }
-        swdVar.h("<");
-        swdVar.c = izd.c;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.editChatAdmin";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1470377534);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.is_admin);
     }
 }

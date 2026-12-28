@@ -1,16 +1,10 @@
 // default package
 
-import android.app.Person;
-import android.media.session.MediaSessionManager;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class gf5 {
-    public static /* synthetic */ Person.Builder a() {
-        return new Person.Builder();
-    }
-
-    public static /* synthetic */ void b(int i, int i2, String str) {
-        new MediaSessionManager.RemoteUserInfo(str, i, i2);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gf5 extends wy7 {
+    @Override // wy7
+    public final CharSequence d(int i) {
+        return ki6.G(i, "Minutes", new Object[0]);
     }
 }

@@ -1,82 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class jb6 extends va4 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public final /* synthetic */ bs8 w;
+public class jb6 {
+    public final cm1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final wie p;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jb6(bs8 bs8Var, Context context, al3 al3Var) {
-        super(context, al3Var);
-        this.w = bs8Var;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(an.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    public jb6(cm1 cm1Var, boolean z, wie wieVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = wieVar;
+        this.a = cm1Var;
+        paint2.setStrokeWidth(nm.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!nh0.E1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
+        }
+        paint2.setColor(cm1Var.h);
+        paint.setStrokeWidth(nm.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(cm1Var.h);
+        paint3.setStrokeWidth(nm.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(cm1Var.h);
+        long[] jArr = cm1Var.a;
+        int length = jArr.length;
+        this.k = new float[z ? length << 3 : length << 2];
+        int length2 = jArr.length;
+        this.l = new float[z ? length2 << 3 : length2 << 2];
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    public void a() {
         int i;
-        int i2;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        bs8 bs8Var = this.w;
-        cb4 cb4Var = bs8Var.w0;
-        if (cb4Var == null || cb4Var.r || !cb4Var.n) {
-            i = 0;
-            i2 = 0;
+        cm1 cm1Var = this.a;
+        int i2 = cm1Var.g;
+        wie wieVar = this.p;
+        if (i2 < 0 || !aje.e1(i2)) {
+            i = ro2.h(aje.u0(aje.X5, wieVar)) < 0.5d ? cm1Var.i : cm1Var.h;
+            this.m = i;
         } else {
-            i = cb4Var.getStickyX();
-            i2 = bs8Var.w0.getStickyY();
+            i = aje.u0(cm1Var.g, wieVar);
+            this.m = i;
         }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = cz6.A(min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = wr1.v(min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = cz6.A(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = wr1.v(min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f4 = this.r;
-        if (f4 != 0.0f) {
-            paint.setAlpha((int) (f4 * 255.0f));
-            float measuredWidth = getMeasuredWidth() / 2.0f;
-            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
-        }
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

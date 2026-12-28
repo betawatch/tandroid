@@ -1,44 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mv8 implements Parcelable {
-    public static final Parcelable.Creator<mv8> CREATOR = new aa7((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+public final class mv8 extends ks5 {
+    public final String b;
+    public final byte[] c;
 
-    public mv8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(ea7.class.getClassLoader());
+    public mv8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || mv8.class != obj.getClass()) {
+            return false;
+        }
+        mv8 mv8Var = (mv8) obj;
+        return this.b.equals(mv8Var.b) && Arrays.equals(this.c, mv8Var.c);
     }
 
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + du2.k(527, 31, this.b);
+    }
+
+    @Override // ks5
     public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+        return this.a + ": owner=" + this.b;
     }
 }

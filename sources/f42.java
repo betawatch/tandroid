@@ -1,41 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f42 {
+public final /* synthetic */ class f42 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g42 b;
+    public final /* synthetic */ h42 b;
 
-    public /* synthetic */ f42(g42 g42Var, byte b) {
+    public /* synthetic */ f42(h42 h42Var, byte b) {
         this.a = b;
-        this.b = g42Var;
+        this.b = h42Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        g42 g42Var = this.b;
+        h42 h42Var = this.b;
         switch (b) {
             case 0:
-                g42Var.g(canvas, rectF);
-                break;
-            case 1:
-                pn9 pn9Var = (pn9) g42Var.y;
-                int width = pn9Var.getWidth();
-                int height = pn9Var.getHeight();
-                if ((pn9Var.getParent() instanceof ViewGroup) && ((ViewGroup) pn9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
+                if (h42Var.f != null) {
+                    h42Var.w = emb.l(new StringBuilder("+"), h42Var.f.phone, sf8.g());
+                    h42Var.s = h42Var.f;
+                    nm.h3(new f42(h42Var, (byte) 1));
+                    break;
                 }
-                if (pn9Var.getClipToPadding()) {
-                    canvas.clipRect(pn9Var.getPaddingLeft(), pn9Var.getPaddingTop(), width - pn9Var.getPaddingRight(), height - pn9Var.getPaddingBottom());
-                }
-                pn9Var.e(canvas, rectF);
                 break;
             default:
-                g42Var.f(canvas, rectF);
+                h42Var.c.l(h42Var.w, false);
                 break;
         }
     }

@@ -1,43 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yya implements twa {
-    public final /* synthetic */ t0b a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yya implements y55, z55 {
+    public final /* synthetic */ gza a;
 
-    public yya(t0b t0bVar) {
-        this.a = t0bVar;
+    @Override // z55
+    public final int k() {
+        return this.a.U0();
     }
 
-    @Override // twa
-    public final void a(TLRPC.WebPage webPage, hh7 hh7Var) {
-        t0b t0bVar = this.a;
-        h24.E0(t0bVar.k1, hh7Var, t0bVar.g1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override // twa
-    public final boolean b() {
-        return !this.a.r1;
-    }
-
-    @Override // twa
-    public final void c(String str, boolean z) {
-        t0b t0bVar = this.a;
-        e eVar = t0bVar.k1;
-        if (!z) {
-            t0bVar.e1(str);
+    @Override // y55
+    public final void q(int i) {
+        gza gzaVar = this.a;
+        iu3 iu3Var = gzaVar.l2;
+        if (Build.VERSION.SDK_INT < 31 || iu3Var == null) {
             return;
         }
-        d01 j = g09.j(eVar.getParentActivity(), false, 1, null);
-        j.R = str;
-        j.S = false;
-        CharSequence[] charSequenceArr = {oo6.M0(2131747382, "Open"), oo6.M0(2131751690, "Copy")};
-        ij ijVar = new ij((Object) this, (Object) str, (byte) 13);
-        j.O = charSequenceArr;
-        j.N = ijVar;
-        eVar.showDialog(j);
+        if (esg.a(i, 4)) {
+            iu3Var.h(gzaVar.Y0.e());
+        }
+        iu3Var.e(gzaVar.q2, gzaVar.b.getWidth(), gzaVar.b.getHeight());
     }
 }

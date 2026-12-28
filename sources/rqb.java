@@ -1,70 +1,38 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rqb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vqb b;
-    public final /* synthetic */ sh7 c;
-
-    public /* synthetic */ rqb(vqb vqbVar, sh7 sh7Var, byte b) {
-        this.a = b;
-        this.b = vqbVar;
-        this.c = sh7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        rqb rqbVar;
-        byte b = this.a;
-        sh7 sh7Var = this.c;
-        vqb vqbVar = this.b;
-        switch (b) {
-            case 0:
-                sh7Var.a(vqbVar.d1);
-                return;
-            default:
-                vqbVar.getClass();
-                byte b2 = 0;
-                try {
-                    try {
-                        uqb uqbVar = vqbVar.d1;
-                        if (uqbVar == null) {
-                            uqbVar = new uqb();
-                            vqbVar.d1 = uqbVar;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(vqbVar.L.getAbsolutePath());
-                        int r = MediaController.r(mediaExtractor, false);
-                        mediaExtractor.selectTrack(r);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            uqbVar.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            uqbVar.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        vqbVar.d1 = vqbVar.d1;
-                        rqbVar = new rqb(vqbVar, sh7Var, b2);
-                    } catch (Exception e) {
-                        lk4.g(e, true);
-                        vqbVar.d1 = vqbVar.d1;
-                        rqbVar = new rqb(vqbVar, sh7Var, b2);
-                    }
-                    an.h3(rqbVar);
-                    return;
-                } catch (Throwable th) {
-                    vqbVar.d1 = vqbVar.d1;
-                    an.h3(new rqb(vqbVar, sh7Var, b2));
-                    throw th;
-                }
+public final class rqb extends pqb {
+    @Override // pqb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-769);
+        this.flags = readInt32;
+        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.menu_button = jrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.privacy_policy_url = inputSerializedData.readString(z);
         }
     }
 }

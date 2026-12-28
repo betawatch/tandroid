@@ -1,56 +1,78 @@
 // default package
 
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z63 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class b63 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public float c;
+    public float d = 255.0f;
 
-    public /* synthetic */ b63(z63 z63Var, byte b) {
-        this.a = b;
-        this.b = z63Var;
+    public b63(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable != null) {
+            drawable.setCallback(new a63(this, (byte) 0));
+        }
+        if (drawable2 != null) {
+            drawable2.setCallback(new a63(this, (byte) 1));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z63 z63Var = this.b;
-        switch (b) {
-            case 0:
-                z63Var.v(new l53((CharSequence) null, (byte) 2));
-                break;
-            case 1:
-                z63Var.v(new l53((CharSequence) null, (byte) 2));
-                break;
-            case 2:
-                z63Var.onResult(null);
-                break;
-            case 3:
-                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(z63Var);
-                break;
-            case 4:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(z63Var);
-                break;
-            case 5:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(z63Var);
-                break;
-            case 6:
-                z63Var.onResult(null);
-                break;
-            case 7:
-                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(z63Var);
-                break;
-            case 8:
-                z63Var.onResult(null);
-                break;
-            case 9:
-                z63Var.v(new p45("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                break;
-            default:
-                z63Var.v(new p45("No provider data returned.", (byte) 2));
-                break;
+    public final void a(float f) {
+        this.c = f;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i = (int) ((1.0f - this.c) * this.d);
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        int i2 = (int) (this.d * this.c);
+        Drawable drawable2 = this.b;
+        drawable2.setAlpha(i2);
+        if (i > 0) {
+            drawable.draw(canvas);
         }
+        if (i2 > 0) {
+            drawable2.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.b.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,33 +1,87 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.Random;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class sj2 implements qh2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ gk2 b;
+public final class sj2 {
+    public float g;
+    public float j;
+    private Path a = new Path();
+    public final float[] b = new float[4];
+    public final float[] c = new float[4];
+    public final Matrix d = new Matrix();
+    public final Random h = new Random();
+    public final byte f = 6;
+    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
+    public final float[] i = new float[6];
 
-    public sj2(gk2 gk2Var, TLObject tLObject) {
-        this.b = gk2Var;
-        this.a = tLObject;
+    public sj2() {
+        for (int i = 0; i < this.f; i++) {
+            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+        }
     }
 
-    @Override // qh2
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
-    }
-
-    @Override // qh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        float f3 = this.g;
+        float f4 = (f3 - 0.0f) - 0.0f;
+        float f5 = f3 + 0.0f + 0.0f;
+        float max = Math.max(f4, f5);
+        float f6 = this.e;
+        float f7 = max * f6 * 1.0f;
+        this.a.reset();
+        int i = 0;
+        while (true) {
+            byte b = this.f;
+            if (i >= b) {
+                canvas.save();
+                canvas.rotate(0.0f, f, f2);
+                canvas.drawPath(this.a, paint);
+                canvas.restore();
+                return;
+            }
+            Matrix matrix = this.d;
+            matrix.reset();
+            float f8 = 360.0f / b;
+            matrix.setRotate(i * f8, f, f2);
+            float f9 = i % 2 == 0 ? f4 : f5;
+            float f10 = this.j;
+            float[] fArr = this.i;
+            float f11 = (fArr[i] * f10) + f9;
+            float[] fArr2 = this.b;
+            fArr2[0] = f;
+            float f12 = f2 - f11;
+            fArr2[1] = f12;
+            float f13 = f5;
+            fArr2[2] = h50.y(f10, fArr[i], f6, f + f7);
+            fArr2[3] = f12;
+            matrix.mapPoints(fArr2);
+            int i2 = i + 1;
+            int i3 = i2 >= b ? 0 : i2;
+            float f14 = i3 % 2 == 0 ? f4 : f13;
+            float f15 = this.j;
+            float f16 = (fArr[i3] * f15) + f14;
+            float[] fArr3 = this.c;
+            fArr3[0] = f;
+            float f17 = f2 - f16;
+            fArr3[1] = f17;
+            float f18 = f4;
+            fArr3[2] = h50.y(f15, fArr[i3], f6, f - f7);
+            fArr3[3] = f17;
+            matrix.reset();
+            matrix.setRotate(f8 * i3, f, f2);
+            matrix.mapPoints(fArr3);
+            if (i == 0) {
+                this.a.moveTo(fArr2[0], fArr2[1]);
+            }
+            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
+            i = i2;
+            f5 = f13;
+            f4 = f18;
         }
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 final class zztw implements zzug {
     private final zzts zza;
@@ -202,7 +202,7 @@ final class zztw implements zzug {
         if (i == i2) {
             return;
         }
-        j9f.n("Failed to parse the message.");
+        i1g.m("Failed to parse the message.");
     }
 
     @Override // com.google.android.recaptcha.internal.zzug
@@ -212,7 +212,7 @@ final class zztw implements zzug {
             Map.Entry entry = (Map.Entry) zzf.next();
             zzsc zzscVar = (zzsc) entry.getKey();
             if (zzscVar.zze() != zzvh.zzi) {
-                ujd.b("Found invalid MessageSet item.");
+                vce.b("Found invalid MessageSet item.");
                 return;
             }
             zzscVar.zzg();

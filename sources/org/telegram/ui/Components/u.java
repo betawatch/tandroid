@@ -5,16 +5,16 @@ import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class u implements k1f {
+public final class u implements ktf {
     public final /* synthetic */ ThemeEditorView a;
 
     public u(ThemeEditorView themeEditorView) {
         this.a = themeEditorView;
     }
 
-    @Override // k1f
+    @Override // ktf
     public final void a() {
         int i = 0;
         while (true) {
@@ -25,9 +25,9 @@ public final class u implements k1f {
                 editorAlert.B0(true);
                 return;
             } else {
-                jrd jrdVar = (jrd) themeEditorView.e.get(i);
-                int v0 = fqd.v0(jrdVar.i, jrdVar.e, false);
-                jrdVar.h = v0;
+                eke ekeVar = (eke) themeEditorView.e.get(i);
+                int v0 = aje.v0(ekeVar.i, ekeVar.e, false);
+                ekeVar.h = v0;
                 if (i == 0) {
                     themeEditorView.n.k1.c(v0);
                 }
@@ -36,34 +36,34 @@ public final class u implements k1f {
         }
     }
 
-    @Override // k1f
+    @Override // ktf
     public final void b(File file, Bitmap bitmap, boolean z) {
-        eqd eqdVar = this.a.o;
-        fqd.dm.delete(fqd.ye);
-        fqd.dm.delete(fqd.ze);
-        fqd.dm.delete(fqd.Ae);
-        fqd.dm.delete(fqd.Be);
-        fqd.dm.delete(fqd.Ce);
-        fqd.e0 = null;
-        eqdVar.v(null);
+        zie zieVar = this.a.o;
+        aje.dm.delete(aje.ye);
+        aje.dm.delete(aje.ze);
+        aje.dm.delete(aje.Ae);
+        aje.dm.delete(aje.Be);
+        aje.dm.delete(aje.Ce);
+        aje.e0 = null;
+        zieVar.v(null);
         if (bitmap == null) {
-            fqd.c0 = null;
-            fqd.b0 = null;
-            fqd.w1(eqdVar, false, false, false);
-            fqd.t1(true);
+            aje.c0 = null;
+            aje.b0 = null;
+            aje.w1(zieVar, false, false, false);
+            aje.t1(true);
             return;
         }
-        fqd.c0 = new BitmapDrawable(bitmap);
-        fqd.w1(eqdVar, false, false, false);
-        int[] q = an.q(fqd.c0);
+        aje.c0 = new BitmapDrawable(bitmap);
+        aje.w1(zieVar, false, false, false);
+        int[] q = nm.q(aje.c0);
         int i = q[0];
-        fqd.Z = i;
-        fqd.W = i;
+        aje.Z = i;
+        aje.W = i;
         int i2 = q[1];
-        fqd.a0 = i2;
-        fqd.Y = i2;
-        fqd.h();
-        fqd.g(fqd.b0);
-        q28.e().k(q28.I4, new Object[0]);
+        aje.a0 = i2;
+        aje.Y = i2;
+        aje.h();
+        aje.g(aje.b0);
+        yv7.e().k(yv7.I4, new Object[0]);
     }
 }

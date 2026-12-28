@@ -1,28 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class v8e implements zmb {
-    public final /* synthetic */ b9e a;
+public final class v8e extends TLMethod {
+    public String comment;
+    private int flags;
+    public d6c peer;
+    public int rating;
+    public boolean user_initiative;
 
-    public v8e(b9e b9eVar) {
-        this.a = b9eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // zmb
-    public final boolean b() {
-        return this.a.b.a();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.setCallRating";
     }
 
-    @Override // zmb
-    public final boolean d() {
-        return this.a.b.c();
-    }
-
-    @Override // zmb
-    public final void e(TLRPC.Document document, String str, Object obj, dh7 dh7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1508562471);
+        int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.rating);
+        outputSerializedData.writeString(this.comment);
     }
 }

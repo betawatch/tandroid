@@ -1,119 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.SystemClock;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l98 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public e28 f;
-    public n18 h;
-    public qce n;
-    public boolean r;
+public final class l98 implements RequestDelegate {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ byte[] b;
+    public final /* synthetic */ xkd c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ u98 e;
 
-    public l98(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    public l98(u98 u98Var, boolean z, byte[] bArr, xkd xkdVar, String str) {
+        this.e = u98Var;
+        this.a = z;
+        this.b = bArr;
+        this.c = xkdVar;
+        this.d = str;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r46(this, (byte) 15));
-        FrameLayout frameLayout = new FrameLayout(context);
-        qce qceVar = new qce(this, new i35(this, (byte) 26), new as6(this, (byte) 28), null);
-        this.n = qceVar;
-        qceVar.z1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, hyg.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final pn9 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    public final boolean h0() {
-        ArrayList arrayList = this.b;
-        return arrayList.size() == 1 && ((i98) arrayList.get(0)).a == 0 && ((i98) arrayList.get(0)).b == 1439;
-    }
-
-    public final boolean i0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
-        }
-        return arrayList.isEmpty() || h0() || ((i98) w50.g(1, arrayList)).b < Math.min(1438, this.d + (-2));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        n18 n18Var = this.h;
-        if (n18Var != null) {
-            n18Var.run();
-        }
-        super.onBecomeFullyHidden();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.r) {
+    public final void a() {
+        int i;
+        jr5 jr5Var;
+        jr5 jr5Var2;
+        int i2;
+        u98 u98Var = this.e;
+        if (u98Var.c0 == null) {
             return;
         }
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
+        if (!this.a) {
+            i2 = ((e) u98Var).currentAccount;
+            b6f h = b6f.h(i2);
+            byte[] bArr = this.b;
+            byte[] bArr2 = this.e.i1;
+            h.p0 = SystemClock.elapsedRealtime();
+            h.n0 = bArr;
+            h.o0 = bArr2;
         }
-        arrayList.clear();
-        e28 e28Var = this.f;
-        if (e28Var != null) {
-            e28Var.run();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i = 0; i < this.n.getChildCount(); i++) {
-                    View childAt = this.n.getChildAt(i);
-                    if ((childAt instanceof cnd) && ((cnd) childAt).b == -1) {
-                        hrd.h(this.r ? fqd.Z5 : fqd.Y5, null, childAt);
-                    }
-                }
+        nm.x1(this.e.c0[0]);
+        u98 u98Var2 = this.e;
+        u98Var2.j1 = true;
+        long j = u98Var2.c;
+        u98 u98Var3 = new u98(j == 0 ? 8 : 0, j, u98Var2.h, u98Var2.r, u98Var2.d, u98Var2.e, u98Var2.n, u98Var2.H, u98Var2.N);
+        u98 u98Var4 = this.e;
+        u98Var3.h1 = u98Var4.h1;
+        i = ((e) u98Var4).currentAccount;
+        ((e) u98Var3).currentAccount = i;
+        u98 u98Var5 = this.e;
+        u98Var3.i1 = u98Var5.i1;
+        u98Var3.g1 = u98Var5.g1;
+        u98Var3.f1 = u98Var5.f1;
+        u98Var3.G1 = u98Var5.G1;
+        jr5Var = ((e) u98Var5).parentLayout;
+        if (jr5Var != null) {
+            jr5Var2 = ((e) this.e).parentLayout;
+            if (((ActionBarLayout) jr5Var2).i()) {
+                this.e.l1 = u98Var3;
+                return;
             }
-        } catch (Exception e) {
-            lk4.g(e, true);
         }
+        this.e.presentFragment(u98Var3, true);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void b() {
+        int i;
+        ind indVar = new ind();
+        u98 u98Var = this.e;
+        p3d p3dVar = u98Var.N;
+        vhc vhcVar = p3dVar.current_algo;
+        if (vhcVar instanceof whc) {
+            indVar.password = qwh.d(this.b, p3dVar.srp_id, p3dVar.srp_B, (whc) vhcVar);
+        }
+        q3d q3dVar = new q3d();
+        indVar.new_settings = q3dVar;
+        q3dVar.new_secure_settings = new enc();
+        enc encVar = indVar.new_settings.new_secure_settings;
+        encVar.secure_secret = new byte[0];
+        encVar.secure_algo = new xmc();
+        q3d q3dVar2 = indVar.new_settings;
+        q3dVar2.new_secure_settings.secure_secret_id = 0L;
+        q3dVar2.flags |= 4;
+        i = ((e) u98Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(this.c, new i98(this, (byte) 2));
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        if (tL_error == null) {
+            Utilities.e.b(new ki7((Object) this, tLObject, (Object) this.d, this.a, (byte) 9));
+        } else {
+            if (!"SRP_ID_INVALID".equals(tL_error.text)) {
+                nm.h3(new dy6((Object) this, this.a, (Object) tL_error, (byte) 10));
+                return;
+            }
+            wkd wkdVar = new wkd();
+            i = ((e) this.e).currentAccount;
+            ConnectionsManager.getInstance(i).sendRequest(wkdVar, new ka1(this, this.a, (byte) 7), 8);
+        }
     }
 }

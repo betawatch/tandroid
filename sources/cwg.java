@@ -1,37 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cwg extends jcg {
-    private static final cwg zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        cwg cwgVar = new cwg();
-        zzb = cwgVar;
-        jcg.k(cwg.class, cwgVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cwg extends c4 {
+    public static final Parcelable.Creator<cwg> CREATOR = new urg((byte) 20);
+    public final int a;
+    public final String b;
+
+    public cwg(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // jcg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new alg(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new cwg();
-        }
-        if (i2 == 4) {
-            return new lzf(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

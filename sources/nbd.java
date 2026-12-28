@@ -1,28 +1,21 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nbd extends TLMethod {
-    public long gift_id;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (qmc) TLObject.TLdeserialize("payments.CheckCanSendGiftResult", i != -706379148 ? i != 927967149 ? null : new smc() : new rmc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.checkCanSendGift";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1060835895);
-        outputSerializedData.writeInt64(this.gift_id);
+public abstract class nbd extends TLObject {
+    public static nbd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        nbd nbdVar;
+        if (i != -2011186869) {
+            nbdVar = i != 1874111879 ? null : new pbd();
+        } else {
+            obd obdVar = new obd();
+            obdVar.groups = new ArrayList<>();
+            nbdVar = obdVar;
+        }
+        return (nbd) TLObject.TLdeserialize("messages.EmojiGroups", nbdVar, inputSerializedData, i, z);
     }
 }

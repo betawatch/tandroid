@@ -1,45 +1,154 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.o;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ax implements View.OnScrollChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ax extends View implements bhe, mx {
+    public final kp5 a;
+    public final my b;
+    public kx c;
+    public int d;
+    public int e;
+    public TL_iv.pageBlockSubtitle f;
 
-    public /* synthetic */ ax(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ax(Activity activity, kp5 kp5Var, my myVar) {
+        super(activity);
+        this.a = kp5Var;
+        this.b = myVar;
     }
 
-    @Override // android.view.View.OnScrollChangeListener
-    public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hod hodVar = ((o) ((xu5) obj)).T0;
-                if (hodVar != null && hodVar.w()) {
-                    hodVar.v();
-                    break;
-                }
-                break;
-            default:
-                ph4 ph4Var = (ph4) obj;
-                float f = ph4Var.h0;
-                if (f <= 0.0f || f >= 1.0f) {
-                    if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < ph4Var.e0; i5++) {
-                            if (ph4Var.p(i5)) {
-                            }
-                        }
-                        break;
-                    }
-                }
-                ph4Var.requestLayout();
-                break;
+    @Override // mx
+    public int getBoundLeft() {
+        kx kxVar = this.c;
+        if (kxVar == null) {
+            return -1;
         }
+        return vs8.i(this.a, 18.0f, kxVar.m() + kxVar.s);
+    }
+
+    @Override // mx
+    public int getBoundRight() {
+        kx kxVar = this.c;
+        if (kxVar == null) {
+            return -1;
+        }
+        return vs8.D(this.a, 18.0f, kxVar.n() + kxVar.s);
+    }
+
+    @Override // mx
+    public int getLastLineBoundRight() {
+        kx kxVar = this.c;
+        if (kxVar == null) {
+            return -1;
+        }
+        return vs8.D(this.a, 18.0f, kxVar.o() + kxVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return vs8.a(this);
+    }
+
+    @Override // bhe
+    public final void h(ArrayList arrayList) {
+        kx kxVar = this.c;
+        if (kxVar != null) {
+            arrayList.add(kxVar);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kx kxVar = this.c;
+        if (kxVar != null) {
+            kxVar.k(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        kx kxVar = this.c;
+        if (kxVar != null) {
+            kxVar.h(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f == null || this.c == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        l.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        kx kxVar = this.c;
+        if (kxVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(l.f(2131754858, l.g(this.a, this.b, kxVar)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ax axVar;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        kp5 kp5Var = this.a;
+        kp5Var.getClass();
+        this.d = nm.M(18.0f);
+        kp5Var.getClass();
+        this.e = nm.M(8.0f);
+        TL_iv.pageBlockSubtitle pageblocksubtitle = this.f;
+        if (pageblocksubtitle != null) {
+            TL_iv.RichText richText = pageblocksubtitle.text;
+            kp5 kp5Var2 = this.a;
+            int i4 = vs8.i(kp5Var2, 36.0f, size);
+            TL_iv.pageBlockSubtitle pageblocksubtitle2 = this.f;
+            my myVar = this.b;
+            axVar = this;
+            kx n = l.n(kp5Var2, axVar, null, richText, i4, 0, pageblocksubtitle2, (myVar == null || !myVar.K) ? Layout.Alignment.ALIGN_NORMAL : t8b.a(), 0, this.b);
+            axVar.c = n;
+            if (n != null) {
+                kp5Var.getClass();
+                i3 = axVar.c.d.getHeight() + nm.M(16.0f);
+                kx kxVar = axVar.c;
+                kxVar.s = axVar.d;
+                kxVar.w = axVar.e;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            axVar = this;
+            i3 = 1;
+        }
+        axVar.setMeasuredDimension(size, i3);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return l.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockSubtitle pageblocksubtitle) {
+        this.f = pageblocksubtitle;
+        requestLayout();
     }
 }

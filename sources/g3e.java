@@ -1,63 +1,40 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g3e implements zf4, cge, dge {
-    public final /* synthetic */ z3e a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class g3e extends TLMethod {
+    public qwb available_reactions;
+    public int flags;
+    public boolean paid_enabled;
+    public p5c peer;
+    public int reactions_limit;
 
-    public /* synthetic */ g3e(z3e z3eVar) {
-        this.a = z3eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // zf4
-    public final void P(int i, float f, float f2, ag4 ag4Var) {
-        this.a.e();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.setChatAvailableReactions";
     }
 
-    @Override // dge
-    public final Boolean e(zae zaeVar, View view, Integer num, Float f, Float f2) {
-        z3e z3eVar = this.a;
-        boolean z = false;
-        if (!z3eVar.N.n3 && !z3eVar.y.n3) {
-            Object obj = zaeVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = z3eVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2041895551);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        this.available_reactions.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.reactions_limit);
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // cge
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        zae zaeVar = (zae) obj;
-        z3e z3eVar = this.a;
-        if (z3eVar.n) {
-            xfe xfeVar = z3eVar.m0;
-            if (xfeVar != null) {
-                xfeVar.a(Long.valueOf(zaeVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeBool(this.paid_enabled);
         }
-        if (zaeVar.C == -2) {
-            Runnable runnable = z3eVar.l0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        xfe xfeVar2 = z3eVar.k0;
-        if (xfeVar2 != null) {
-            xfeVar2.a(Integer.valueOf(zaeVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // zf4
-    public final void e0(float f, int i) {
     }
 }

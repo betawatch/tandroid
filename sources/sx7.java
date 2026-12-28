@@ -1,47 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class sx7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final boolean o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.PostProcessor;
 
-    public sx7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = f;
-        this.h = i7;
-        this.i = i8;
-        this.j = z;
-        this.k = z2;
-        this.l = i9;
-        this.m = i10;
-        this.n = i11;
-        this.o = z3;
-        this.p = i12;
-        this.q = i13;
-        this.r = i14;
-        this.s = i15;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sx7 implements PostProcessor {
+    @Override // android.graphics.PostProcessor
+    public final int onPostProcess(Canvas canvas) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
+        int width = canvas.getWidth();
+        float f = width / 2;
+        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+        paint.setColor(0);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        canvas.drawPath(path, paint);
+        return -3;
     }
 }

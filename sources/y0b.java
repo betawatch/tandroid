@@ -1,33 +1,38 @@
 // default package
 
-import android.content.Context;
-import java.util.UUID;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class y0b {
-    public static final pu2 b;
-    public final Context a;
+public final /* synthetic */ class y0b implements re {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c3b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    static {
-        ou2 b2 = pu2.b(y0b.class);
-        b2.a(wk3.b(nt7.class));
-        b2.a(wk3.b(Context.class));
-        b2.f = new b6f((byte) 5);
-        b = b2.b();
+    public /* synthetic */ y0b(c3b c3bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = c3bVar;
+        this.c = tL_starGiftUnique;
     }
 
-    public y0b(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized String a() {
-        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
-        if (string != null) {
-            return string;
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        c3b c3bVar = this.b;
+        switch (b) {
+            case 0:
+                d21 h = zeVar.h(-1, true, true);
+                h.d();
+                f7e f7eVar = new f7e();
+                f7eVar.stargift = c3bVar.t1();
+                f7eVar.resell_amount = TL_stars.StarsAmount.ofStars(0L);
+                ConnectionsManager.getInstance(c3bVar.a).sendRequest(f7eVar, new zv8(c3bVar, h, tL_starGiftUnique, (byte) 16));
+                break;
+            default:
+                e21.w(c3bVar.getContext(), "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
+                break;
         }
-        String uuid = UUID.randomUUID().toString();
-        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
-        return uuid;
     }
 }

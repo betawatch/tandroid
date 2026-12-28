@@ -16,20 +16,20 @@ import java.util.Collection;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class Utilities {
     public static final Pattern a = Pattern.compile("[\\-0-9]+");
     public static final SecureRandom b;
-    public static final i9f c;
-    public static volatile iv3 d;
-    public static volatile iv3 e;
-    public static volatile iv3 f;
-    public static volatile iv3 g;
-    public static volatile iv3 h;
-    public static volatile iv3 i;
-    public static volatile iv3 j;
-    public static volatile jv3 k;
+    public static final h1g c;
+    public static volatile is3 d;
+    public static volatile is3 e;
+    public static volatile is3 f;
+    public static volatile is3 g;
+    public static volatile is3 h;
+    public static volatile is3 i;
+    public static volatile is3 j;
+    public static volatile js3 k;
     public static final char[] l;
     public static final ThreadLocal m;
     public static final char[] n;
@@ -38,24 +38,24 @@ public class Utilities {
         SecureRandom secureRandom = new SecureRandom();
         b = secureRandom;
         long nextLong = secureRandom.nextLong();
-        i9f i9fVar = new i9f(0L);
-        long a2 = q0h.a(nextLong);
-        i9fVar.a = a2;
-        long a3 = q0h.a(a2);
-        i9fVar.b = a3;
-        if (i9fVar.a == 0 && a3 == 0) {
-            long a4 = q0h.a(3735928559L);
-            i9fVar.a = a4;
-            i9fVar.b = q0h.a(a4);
+        h1g h1gVar = new h1g(0L);
+        long a2 = xsh.a(nextLong);
+        h1gVar.a = a2;
+        long a3 = xsh.a(a2);
+        h1gVar.b = a3;
+        if (h1gVar.a == 0 && a3 == 0) {
+            long a4 = xsh.a(3735928559L);
+            h1gVar.a = a4;
+            h1gVar.b = xsh.a(a4);
         }
-        c = i9fVar;
-        d = new iv3("stageQueue");
-        e = new iv3("globalQueue");
-        f = new iv3("cacheClearQueue");
-        g = new iv3("searchQueue");
-        h = new iv3("phoneBookQueue");
-        i = new iv3("themeQueue");
-        j = new iv3("externalNetworkQueue");
+        c = h1gVar;
+        d = new is3("stageQueue");
+        e = new is3("globalQueue");
+        f = new is3("cacheClearQueue");
+        g = new is3("searchQueue");
+        h = new is3("phoneBookQueue");
+        i = new is3("themeQueue");
+        j = new is3("externalNetworkQueue");
         l = new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
         try {
             FileInputStream fileInputStream = new FileInputStream(new File("/dev/urandom"));
@@ -64,13 +64,40 @@ public class Utilities {
             fileInputStream.close();
             secureRandom.setSeed(bArr);
         } catch (Exception e2) {
-            lk4.g(e2, true);
+            tg4.g(e2, true);
         }
         m = new ThreadLocal();
         n = new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
     }
 
-    public static Long A(String str) {
+    public static Integer A(CharSequence charSequence) {
+        int i2 = 0;
+        if (charSequence == null) {
+            return 0;
+        }
+        int i3 = -1;
+        int i4 = 0;
+        while (i4 < charSequence.length()) {
+            try {
+                char charAt = charSequence.charAt(i4);
+                if (!(charAt == '-' || (charAt >= '0' && charAt <= '9'))) {
+                    if (i3 >= 0) {
+                        break;
+                    }
+                } else if (i3 < 0) {
+                    i3 = i4;
+                }
+                i4++;
+            } catch (Exception unused) {
+            }
+        }
+        if (i3 >= 0 && (i4 - i3 > 1 || charSequence.charAt(i3) != '-')) {
+            i2 = Integer.parseInt(charSequence.subSequence(i3, i4).toString());
+        }
+        return Integer.valueOf(i2);
+    }
+
+    public static Long B(String str) {
         long j2 = 0;
         if (str == null) {
             return 0L;
@@ -85,24 +112,24 @@ public class Utilities {
         return Long.valueOf(j2);
     }
 
-    public static void B(Runnable runnable, ege... egeVarArr) {
-        if (egeVarArr.length == 0) {
+    public static void C(Runnable runnable, d8f... d8fVarArr) {
+        if (d8fVarArr.length == 0) {
             runnable.run();
             return;
         }
-        znb znbVar = new znb(new int[]{0}, egeVarArr, runnable, (byte) 25);
-        for (ege egeVar : egeVarArr) {
-            egeVar.a(znbVar);
+        pdb pdbVar = new pdb(new int[]{0}, d8fVarArr, runnable, (byte) 25);
+        for (d8f d8fVar : d8fVarArr) {
+            d8fVar.a(pdbVar);
         }
     }
 
-    public static Bitmap C(Bitmap bitmap) {
-        return D(bitmap, false);
+    public static Bitmap D(Bitmap bitmap) {
+        return E(bitmap, false);
     }
 
-    public static Bitmap D(Bitmap bitmap, boolean z) {
-        int M = an.M(20.0f);
-        int M2 = (int) ((an.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth());
+    public static Bitmap E(Bitmap bitmap, boolean z) {
+        int M = nm.M(20.0f);
+        int M2 = (int) ((nm.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth());
         Bitmap createBitmap = Bitmap.createBitmap(M, M2, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(createBitmap);
         canvas.save();
@@ -114,20 +141,20 @@ public class Utilities {
         }
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         canvas.restore();
-        stackBlurBitmap(createBitmap, Math.max(10, Math.max(M, M2) / q28.f2));
+        stackBlurBitmap(createBitmap, Math.max(10, Math.max(M, M2) / yv7.f2));
         return createBitmap;
     }
 
-    public static Bitmap E(float f2, Bitmap bitmap) {
-        int max = (int) Math.max(an.M(20.0f), bitmap.getWidth() / f2);
-        int max2 = (int) Math.max((an.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth(), bitmap.getHeight() / f2);
+    public static Bitmap F(float f2, Bitmap bitmap) {
+        int max = (int) Math.max(nm.M(20.0f), bitmap.getWidth() / f2);
+        int max2 = (int) Math.max((nm.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth(), bitmap.getHeight() / f2);
         Bitmap createBitmap = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(createBitmap);
         canvas.save();
         canvas.scale(createBitmap.getWidth() / bitmap.getWidth(), createBitmap.getHeight() / bitmap.getHeight());
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         canvas.restore();
-        stackBlurBitmap(createBitmap, Math.max(10, Math.max(max, max2) / q28.f2));
+        stackBlurBitmap(createBitmap, Math.max(10, Math.max(max, max2) / yv7.f2));
         return createBitmap;
     }
 
@@ -142,7 +169,7 @@ public class Utilities {
                 messageDigest = MessageDigest.getInstance("MD5");
                 threadLocal.set(messageDigest);
             }
-            byte[] digest = messageDigest.digest(an.k1(str));
+            byte[] digest = messageDigest.digest(nm.k1(str));
             char[] cArr = new char[digest.length << 1];
             for (int i2 = 0; i2 < digest.length; i2++) {
                 byte b2 = digest[i2];
@@ -153,7 +180,7 @@ public class Utilities {
             }
             return new String(cArr);
         } catch (NoSuchAlgorithmException e2) {
-            lk4.g(e2, true);
+            tg4.g(e2, true);
             return null;
         }
     }
@@ -291,7 +318,7 @@ public class Utilities {
             messageDigest.update(bArr, 0, length);
             return messageDigest.digest();
         } catch (Exception e2) {
-            lk4.g(e2, true);
+            tg4.g(e2, true);
             return new byte[20];
         }
     }
@@ -300,18 +327,24 @@ public class Utilities {
 
     public static native int needInvert(Object obj);
 
-    public static byte[] o(long j2, byte[] bArr) {
+    public static byte[] o(long j2, byte[] bArr, int i2) {
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            messageDigest.update(bArr, 0, (int) j2);
+            messageDigest.update(bArr, i2, (int) j2);
             return messageDigest.digest();
         } catch (Exception e2) {
-            lk4.g(e2, true);
+            tg4.g(e2, true);
             return new byte[32];
         }
     }
 
-    public static byte[] p(byte[] bArr, int i2, ByteBuffer byteBuffer, int i3, int i4) {
+    public static byte[] p(byte[] bArr) {
+        return o(bArr.length, bArr, 0);
+    }
+
+    private static native int pbkdf2(byte[] bArr, byte[] bArr2, byte[] bArr3, int i2);
+
+    public static byte[] q(byte[] bArr, int i2, ByteBuffer byteBuffer, int i3, int i4) {
         int position = byteBuffer.position();
         int limit = byteBuffer.limit();
         try {
@@ -323,7 +356,7 @@ public class Utilities {
                 messageDigest.update(byteBuffer);
                 return messageDigest.digest();
             } catch (Exception e2) {
-                lk4.g(e2, true);
+                tg4.g(e2, true);
                 byteBuffer.limit(limit);
                 byteBuffer.position(position);
                 return new byte[32];
@@ -334,9 +367,7 @@ public class Utilities {
         }
     }
 
-    private static native int pbkdf2(byte[] bArr, byte[] bArr2, byte[] bArr3, int i2);
-
-    public static byte[] q(byte[]... bArr) {
+    public static byte[] r(byte[]... bArr) {
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
             for (byte[] bArr2 : bArr) {
@@ -344,20 +375,8 @@ public class Utilities {
             }
             return messageDigest.digest();
         } catch (Exception e2) {
-            lk4.g(e2, true);
+            tg4.g(e2, true);
             return new byte[32];
-        }
-    }
-
-    public static byte[] r(byte[] bArr, byte[] bArr2) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-512");
-            messageDigest.update(bArr, 0, bArr.length);
-            messageDigest.update(bArr2, 0, bArr2.length);
-            return messageDigest.digest();
-        } catch (Exception e2) {
-            lk4.g(e2, true);
-            return new byte[64];
         }
     }
 
@@ -365,7 +384,21 @@ public class Utilities {
 
     public static native String readlinkFd(int i2);
 
-    public static byte[] s(byte[] bArr, byte[] bArr2, byte[] bArr3) {
+    public static byte[] s(byte[] bArr, byte[] bArr2) {
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-512");
+            messageDigest.update(bArr, 0, bArr.length);
+            messageDigest.update(bArr2, 0, bArr2.length);
+            return messageDigest.digest();
+        } catch (Exception e2) {
+            tg4.g(e2, true);
+            return new byte[64];
+        }
+    }
+
+    public static native void stackBlurBitmap(Bitmap bitmap, int i2);
+
+    public static byte[] t(byte[] bArr, byte[] bArr2, byte[] bArr3) {
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-512");
             messageDigest.update(bArr, 0, bArr.length);
@@ -373,26 +406,24 @@ public class Utilities {
             messageDigest.update(bArr3, 0, bArr3.length);
             return messageDigest.digest();
         } catch (Exception e2) {
-            lk4.g(e2, true);
+            tg4.g(e2, true);
             return new byte[64];
         }
     }
 
-    public static native void stackBlurBitmap(Bitmap bitmap, int i2);
-
-    public static float t(float f2, float f3, float f4, float f5) {
+    public static float u(float f2, float f3, float f4, float f5) {
         float f6 = f2 - f4;
         float f7 = f3 - f5;
         return (float) Math.sqrt((f7 * f7) + (f6 * f6));
     }
 
-    public static void u(int i2, ege... egeVarArr) {
-        if (egeVarArr.length > i2) {
-            egeVarArr[i2].a(new vfe(i2, egeVarArr));
+    public static void v(int i2, d8f... d8fVarArr) {
+        if (d8fVarArr.length > i2) {
+            d8fVarArr[i2].a(new u7f(i2, d8fVarArr));
         }
     }
 
-    public static byte[] v(String str) {
+    public static byte[] w(String str) {
         if (str == null) {
             return null;
         }
@@ -404,42 +435,15 @@ public class Utilities {
         return bArr;
     }
 
-    public static boolean w(BigInteger bigInteger, BigInteger bigInteger2) {
+    public static boolean x(BigInteger bigInteger, BigInteger bigInteger2) {
         return bigInteger.compareTo(BigInteger.valueOf(1L)) > 0 && bigInteger.compareTo(bigInteger2.subtract(BigInteger.valueOf(1L))) < 0;
     }
 
-    public static boolean x(Collection collection) {
+    public static boolean y(Collection collection) {
         return collection == null || collection.isEmpty();
     }
 
-    public static void y(Bitmap bitmap, Bitmap bitmap2) {
-        nLibyuvARGBSaleBitmap(bitmap, bitmap2, g09.F(4));
-    }
-
-    public static Integer z(CharSequence charSequence) {
-        int i2 = 0;
-        if (charSequence == null) {
-            return 0;
-        }
-        int i3 = -1;
-        int i4 = 0;
-        while (i4 < charSequence.length()) {
-            try {
-                char charAt = charSequence.charAt(i4);
-                if (!(charAt == '-' || (charAt >= '0' && charAt <= '9'))) {
-                    if (i3 >= 0) {
-                        break;
-                    }
-                } else if (i3 < 0) {
-                    i3 = i4;
-                }
-                i4++;
-            } catch (Exception unused) {
-            }
-        }
-        if (i3 >= 0 && (i4 - i3 > 1 || charSequence.charAt(i3) != '-')) {
-            i2 = Integer.parseInt(charSequence.subSequence(i3, i4).toString());
-        }
-        return Integer.valueOf(i2);
+    public static void z(Bitmap bitmap, Bitmap bitmap2) {
+        nLibyuvARGBSaleBitmap(bitmap, bitmap2, vs8.F(4));
     }
 }

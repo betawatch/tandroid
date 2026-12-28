@@ -1,11 +1,15 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class e6h {
-    public static hyb a(hyb hybVar) {
-        return !(hybVar instanceof jyb) ? hybVar instanceof iyb ? hybVar : hybVar instanceof Serializable ? new iyb(hybVar) : new jyb(hybVar) : hybVar;
+public final class e6h {
+    public final Object a;
+    public final Object b;
+    public final Object c;
+
+    public e6h(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

@@ -1,44 +1,50 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class es6 extends io2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class es6 extends qt4 {
+    public static final Object h = new Object();
+    public final Object f;
+    public final Object g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ es6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public es6(cne cneVar, Object obj, Object obj2) {
+        super(cneVar);
+        this.f = obj;
+        this.g = obj2;
     }
 
-    @Override // io2
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                ((hs6) obj).h(null);
-                break;
-            case 1:
-                ((zs6) obj).h(null);
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.I) {
-                    postDelayed(new e28(this, (byte) 11), 260L);
-                    break;
-                } else {
-                    passcodeActivity.C0();
-                    break;
-                }
-            default:
-                ((mae) obj).K0();
-                break;
+    @Override // qt4, cne
+    public final int b(Object obj) {
+        Object obj2;
+        if (h == obj && (obj2 = this.g) != null) {
+            obj = obj2;
         }
+        return this.e.b(obj);
+    }
+
+    @Override // qt4, cne
+    public final zme f(int i, zme zmeVar, boolean z) {
+        this.e.f(i, zmeVar, z);
+        if (Objects.equals(zmeVar.b, this.g) && z) {
+            zmeVar.b = h;
+        }
+        return zmeVar;
+    }
+
+    @Override // qt4, cne
+    public final Object l(int i) {
+        Object l = this.e.l(i);
+        return Objects.equals(l, this.g) ? h : l;
+    }
+
+    @Override // qt4, cne
+    public final bne m(int i, bne bneVar, long j) {
+        this.e.m(i, bneVar, j);
+        if (Objects.equals(bneVar.a, this.f)) {
+            bneVar.a = bne.p;
+        }
+        return bneVar;
     }
 }

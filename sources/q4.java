@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class q4 extends View.AccessibilityDelegate {
     public final r4 a;
@@ -33,9 +33,9 @@ public final class q4 extends View.AccessibilityDelegate {
 
     @Override // android.view.View.AccessibilityDelegate
     public final AccessibilityNodeProvider getAccessibilityNodeProvider(View view) {
-        vv6 a = this.a.a(view);
+        pp6 a = this.a.a(view);
         if (a != null) {
-            return (AccessibilityNodeProvider) a.a;
+            return (AccessibilityNodeProvider) a.b;
         }
         return null;
     }
@@ -53,9 +53,9 @@ public final class q4 extends View.AccessibilityDelegate {
         Object obj;
         int i;
         v4 v4Var = new v4(accessibilityNodeInfo);
-        WeakHashMap weakHashMap = dme.a;
+        WeakHashMap weakHashMap = fef.a;
         if (Build.VERSION.SDK_INT >= 28) {
-            tag = Boolean.valueOf(yle.c(view));
+            tag = Boolean.valueOf(aef.c(view));
         } else {
             tag = view.getTag(R.id.tag_screen_reader_focusable);
             if (!Boolean.class.isInstance(tag)) {
@@ -65,7 +65,7 @@ public final class q4 extends View.AccessibilityDelegate {
         Boolean bool = (Boolean) tag;
         v4Var.n(bool != null && bool.booleanValue());
         if (Build.VERSION.SDK_INT >= 28) {
-            tag2 = Boolean.valueOf(yle.b(view));
+            tag2 = Boolean.valueOf(aef.b(view));
         } else {
             tag2 = view.getTag(R.id.tag_accessibility_heading);
             if (!Boolean.class.isInstance(tag2)) {
@@ -76,7 +76,7 @@ public final class q4 extends View.AccessibilityDelegate {
         v4Var.k(bool2 != null && bool2.booleanValue());
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 28) {
-            tag3 = yle.a(view);
+            tag3 = aef.a(view);
         } else {
             tag3 = view.getTag(R.id.tag_accessibility_pane_title);
             if (!CharSequence.class.isInstance(tag3)) {
@@ -85,14 +85,14 @@ public final class q4 extends View.AccessibilityDelegate {
         }
         v4Var.m((CharSequence) tag3);
         if (i2 >= 30) {
-            obj = ame.b(view);
+            obj = cef.b(view);
         } else {
             Object tag4 = view.getTag(R.id.tag_state_description);
             obj = CharSequence.class.isInstance(tag4) ? tag4 : null;
         }
         CharSequence charSequence = (CharSequence) obj;
         if (i2 >= 30) {
-            z1b.w(accessibilityNodeInfo, charSequence);
+            asa.w(accessibilityNodeInfo, charSequence);
         } else {
             accessibilityNodeInfo.getExtras().putCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY", charSequence);
         }

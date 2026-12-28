@@ -1,36 +1,29 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kp0 implements Runnable {
+public final /* synthetic */ class kp0 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SpannableStringBuilder b;
+    public final /* synthetic */ Comparator b;
 
-    public /* synthetic */ kp0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public /* synthetic */ kp0(Comparator comparator, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = comparator;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        Comparator comparator = this.b;
         switch (b) {
             case 0:
-                w51 Y = w51.Y();
-                if (Y != null) {
-                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
-                    break;
-                }
-                break;
+                return comparator.compare(((t8d) obj).default_name, ((t8d) obj2).default_name);
+            case 1:
+                return comparator.compare(((t8d) obj).default_name, ((t8d) obj2).default_name);
             default:
-                p51 I = e88.h().I(R.raw.contact_check, oo6.M0(2131749427, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
-                break;
+                return comparator.compare(((b03) obj).a, ((b03) obj2).a);
         }
     }
 }

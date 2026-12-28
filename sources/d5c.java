@@ -1,31 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class d5c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public ArrayList<TL_iv.pageTableCell> cells = new ArrayList<>();
+public final class d5c extends c5c {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "pageTableRow";
+    public /* synthetic */ d5c(byte b) {
+        this.a = b;
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.cells = Vector.deserialize(inputSerializedData, new uzb((byte) 5), z);
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputNotifyBroadcasts";
+            case 1:
+                return "inputNotifyChats";
+            default:
+                return "inputNotifyUsers";
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-524237339);
-        Vector.serialize(outputSerializedData, this.cells);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1311015810);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(1251338318);
+                break;
+            default:
+                outputSerializedData.writeInt32(423314455);
+                break;
+        }
     }
 }

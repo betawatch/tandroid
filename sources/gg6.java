@@ -1,137 +1,29 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class gg6 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class gg6 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public static void a(Constructor constructor, Object obj) {
-        try {
-            constructor.newInstance(obj).getClass();
-            throw new ClassCastException();
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(e2);
-        } catch (InvocationTargetException e3) {
-            throw new RuntimeException(e3);
-        }
+    static {
+        c3f.h(new gg6());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static int b(Class cls) {
-        Constructor constructor;
-        boolean z;
-        HashMap hashMap = a;
-        Integer num = (Integer) hashMap.get(cls);
-        if (num != null) {
-            return num.intValue();
-        }
-        int i = 1;
-        if (cls.getCanonicalName() != null) {
-            int i2 = 0;
-            ArrayList arrayList = null;
-            try {
-                Package r4 = cls.getPackage();
-                String canonicalName = cls.getCanonicalName();
-                String name = r4 != null ? r4.getName() : "";
-                name.getClass();
-                if (name.length() != 0) {
-                    canonicalName.getClass();
-                    canonicalName = canonicalName.substring(name.length() + 1);
-                }
-                canonicalName.getClass();
-                String concat = gwb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
-                if (name.length() != 0) {
-                    concat = name + '.' + concat;
-                }
-                constructor = Class.forName(concat).getDeclaredConstructor(cls);
-                if (!constructor.isAccessible()) {
-                    constructor.setAccessible(true);
-                }
-            } catch (ClassNotFoundException unused) {
-                constructor = null;
-            } catch (NoSuchMethodException e) {
-                mvd.j(e);
-                return 0;
-            }
-            HashMap hashMap2 = b;
-            if (constructor != null) {
-                hashMap2.put(cls, bq2.a(constructor));
-            } else {
-                um2 um2Var = um2.c;
-                HashMap hashMap3 = um2Var.b;
-                Boolean bool = (Boolean) hashMap3.get(cls);
-                if (bool != null) {
-                    z = bool.booleanValue();
-                } else {
-                    try {
-                        Method[] declaredMethods = cls.getDeclaredMethods();
-                        int length = declaredMethods.length;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= length) {
-                                hashMap3.put(cls, Boolean.FALSE);
-                                z = false;
-                                break;
-                            }
-                            if (((m78) declaredMethods[i3].getAnnotation(m78.class)) != null) {
-                                um2Var.a(cls, declaredMethods);
-                                z = true;
-                                break;
-                            }
-                            i3++;
-                        }
-                    } catch (NoClassDefFoundError e2) {
-                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
-                    }
-                }
-                if (!z) {
-                    Class superclass = cls.getSuperclass();
-                    if (superclass != null && cg6.class.isAssignableFrom(superclass)) {
-                        superclass.getClass();
-                        if (b(superclass) != 1) {
-                            Object obj = hashMap2.get(superclass);
-                            obj.getClass();
-                            arrayList = new ArrayList((Collection) obj);
-                        }
-                    }
-                    Class<?>[] interfaces = cls.getInterfaces();
-                    interfaces.getClass();
-                    int length2 = interfaces.length;
-                    while (true) {
-                        if (i2 < length2) {
-                            Class<?> cls2 = interfaces[i2];
-                            if (cls2 != null && cg6.class.isAssignableFrom(cls2)) {
-                                cls2.getClass();
-                                if (b(cls2) == 1) {
-                                    break;
-                                }
-                                if (arrayList == null) {
-                                    arrayList = new ArrayList();
-                                }
-                                Object obj2 = hashMap2.get(cls2);
-                                obj2.getClass();
-                                arrayList.addAll((Collection) obj2);
-                            }
-                            i2++;
-                        } else if (arrayList != null) {
-                            hashMap2.put(cls, arrayList);
-                        }
-                    }
-                }
-            }
-            i = 2;
-        }
-        hashMap.put(cls, Integer.valueOf(i));
-        return i;
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        ((hg6) view).set((jg6) d3fVar.H);
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new hg6(context);
+    }
+
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.H == d3fVar2.H;
     }
 }

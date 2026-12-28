@@ -7,10 +7,10 @@ import android.os.ResultReceiver;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class GetCredentialRequest extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<GetCredentialRequest> CREATOR = new z51((byte) 21);
+    public static final Parcelable.Creator<GetCredentialRequest> CREATOR = new x41((byte) 21);
     public final ArrayList a;
     public final Bundle b;
     public final String c;
@@ -29,11 +29,11 @@ public final class GetCredentialRequest extends c4 implements ReflectedParcelabl
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = s4h.r(parcel, 20293);
-        s4h.p(parcel, 1, this.a);
-        s4h.b(parcel, 2, this.b);
-        s4h.l(parcel, 3, this.c);
-        s4h.k(parcel, 4, this.d, i);
-        s4h.s(parcel, r);
+        int r = wwh.r(parcel, 20293);
+        wwh.p(parcel, 1, this.a);
+        wwh.b(parcel, 2, this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.k(parcel, 4, this.d, i);
+        wwh.s(parcel, r);
     }
 }

@@ -1,100 +1,139 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Locale;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hdb b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gab extends dz0 {
+    public final ct8 k1;
+    public boolean l1;
+    public final boolean m1;
+    public pl3 n1;
+    public final zya o1;
 
-    public /* synthetic */ gab(hdb hdbVar, String str, byte b) {
-        this.a = b;
-        this.b = hdbVar;
-        this.c = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gab(Context context, float f, int i, wie wieVar) {
+        super(1, wieVar, context, false);
+        byte b = 15;
+        this.o1 = new zya(this, b);
+        this.m1 = i;
+        k25 k25Var = new k25(this, getContext(), f);
+        ImageView imageView = new ImageView(getContext());
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int M = nm.M(80.0f);
+        int i2 = aje.xi;
+        ShapeDrawable I = aje.I(M, aje.v0(null, i2, false));
+        yje M2 = cke.M(i2);
+        imageView.setBackground(I);
+        cke.j(imageView, I, M2, null, null);
+        imageView.setImageResource(R.drawable.large_stealth);
+        k25Var.addView(imageView, nqh.d(80, 80.0f, 1, 0.0f, 18.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        k25Var.addView(linearLayout, nqh.d(-1, -2.0f, 0, 0.0f, 116.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        du2.t(textView, 1, 20.0f);
+        vs8.y(textView, aje.A6, wieVar, null, 2131744331);
+        linearLayout.addView(textView, nqh.r(-2, -2, 1));
+        hua huaVar = new hua(getContext());
+        huaVar.setTextSize(14);
+        huaVar.setAlignment(Layout.Alignment.ALIGN_CENTER);
+        huaVar.setMaxLines(100);
+        cke.W(huaVar, aje.s6, wieVar);
+        if (b6f.h(this.a).p()) {
+            huaVar.l(ki6.M0(2131744336, null), false);
+        } else {
+            huaVar.l(ki6.M0(2131744332, null), false);
+        }
+        linearLayout.addView(huaVar, nqh.t(-2, -2, 1, 36, 10, 36, 0));
+        u91 u91Var = new u91(this, getContext());
+        ((ImageView) u91Var.d).setImageResource(R.drawable.msg_stealth_5min);
+        ((TextView) u91Var.b).setText(ki6.M0(2131748953, null));
+        ((TextView) u91Var.c).setText(ki6.M0(2131748952, null));
+        linearLayout.addView(u91Var, nqh.t(-1, -2, 0, 0, 20, 0, 0));
+        u91 u91Var2 = new u91(this, getContext());
+        ((ImageView) u91Var2.d).setImageResource(R.drawable.msg_stealth_25min);
+        ((TextView) u91Var2.b).setText(ki6.M0(2131748960, null));
+        ((TextView) u91Var2.c).setText(ki6.M0(2131748959, null));
+        linearLayout.addView(u91Var2, nqh.t(-1, -2, 0, 0, 10, 0, 0));
+        ct8 ct8Var = new ct8(nm.M(8.0f), wieVar, context, true);
+        this.k1 = ct8Var;
+        ct8Var.P = false;
+        ct8Var.r.getDrawable().E = false;
+        ct8Var.setIcon(R.raw.unlock_icon);
+        cxh.a(ct8Var);
+        qzc f2 = b6f.h(this.a).f();
+        if (f2.premium) {
+            A0(false);
+        } else {
+            ct8Var.setIcon(R.raw.unlock_icon);
+            ct8Var.b(ki6.M0(2131743300, null), new dja(this, b), false);
+        }
+        linearLayout.addView(ct8Var, nqh.t(-1, 48, 80, 14, 24, 14, 16));
+        this.Q = k25Var;
+        ct8Var.setOnClickListener(new e93(this, f2, i, wieVar));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                hdb hdbVar = this.b;
-                String str = this.c;
-                f31.w(hdbVar.getContext(), wp7.w1(hdbVar.a).r4.W1.f + str, false);
-                break;
-            case 1:
-                hdb hdbVar2 = this.b;
-                String str2 = this.c;
-                f31.w(hdbVar2.getContext(), wp7.w1(hdbVar2.a).r4.W1.f + str2, false);
-                break;
-            case 2:
-                hdb hdbVar3 = this.b;
-                String str3 = this.c;
-                f31.w(hdbVar3.getContext(), wp7.w1(hdbVar3.a).r4.W1.f + str3, false);
-                break;
-            case 3:
-                hdb hdbVar4 = this.b;
-                String str4 = this.c;
-                f31.w(hdbVar4.getContext(), wp7.w1(hdbVar4.a).r4.W1.f + str4, false);
-                break;
-            case 4:
-                hdb hdbVar5 = this.b;
-                String str5 = this.c;
-                long j = hdbVar5.R1;
-                hdbVar5.e2.setLoading(false);
-                if (!TextUtils.isEmpty(str5)) {
-                    hdbVar5.dismiss();
-                    e R = LaunchActivity.R();
-                    if (R != null) {
-                        if (R instanceof qx1) {
-                            qx1 qx1Var = (qx1) R;
-                            if (qx1Var.a() == j) {
-                                w51.b0(qx1Var).I(R.raw.gift, oo6.M0(2131744549, null), an.X2(oo6.a0(null, null, 2131744547, cm3.s(j)))).k(true);
-                                break;
-                            }
-                        }
-                        q28 f = q28.f(hdbVar5.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        q28.f(hdbVar5.a).k(5, Long.valueOf(j), bool);
-                        qx1 ra = qx1.ra(j);
-                        ra.whenFullyVisible(new uab(hdbVar5, ra, (byte) 4));
-                        R.presentFragment(ra);
-                        break;
-                    }
-                } else {
-                    hdbVar5.D2(0, true, null);
-                    break;
-                }
-                break;
-            case 5:
-                hdb hdbVar6 = this.b;
-                an.g(this.c);
-                p51 k = hdbVar6.j().k(false);
-                k.u = true;
-                k.j();
-                break;
-            case 6:
-                hdb hdbVar7 = this.b;
-                String str6 = this.c;
-                hdbVar7.dismiss();
-                f31.u(hdbVar7.getContext(), "https://" + wp7.w1(hdbVar7.a).S2 + "/" + str6);
-                break;
-            case 7:
-                hdb hdbVar8 = this.b;
-                String str7 = this.c;
-                f31.w(hdbVar8.getContext(), wp7.w1(hdbVar8.a).r4.W1.f + str7, false);
-                break;
-            default:
-                hdb hdbVar9 = this.b;
-                String str8 = this.c;
-                f31.w(hdbVar9.getContext(), wp7.w1(hdbVar9.a).r4.W1.f + str8, false);
-                break;
+    public static void z0() {
+        e R = LaunchActivity.R();
+        u41 u41Var = R.getLastStoryViewer() != null ? new u41(R.getLastStoryViewer().s, R.getLastStoryViewer().H) : u41.Y();
+        if (u41Var != null) {
+            String M0 = ki6.M0(2131744334, null);
+            String M02 = ki6.M0(2131744333, null);
+            j41 j41Var = new j41(u41Var.X(), u41Var.c);
+            j41Var.a.setImageResource(R.drawable.msg_stories_stealth2);
+            j41Var.b.setText(M0);
+            TextView textView = j41Var.c;
+            textView.setText(M02);
+            textView.setSingleLine(false);
+            textView.setMaxLines(5);
+            u41Var.b(j41Var, 5000).j();
         }
+    }
+
+    public final void A0(boolean z) {
+        wrc wrcVar = gj7.w1(this.a).S1().B;
+        ct8 ct8Var = this.k1;
+        if (wrcVar != null) {
+            if (ConnectionsManager.getInstance(this.a).getCurrentTime() < wrcVar.active_until_date) {
+                this.l1 = true;
+                ct8Var.c(ki6.M0(2131744335, null), true, z);
+                cke.U(ct8Var.r, aje.Bi, null);
+                return;
+            }
+            int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+            int i = wrcVar.cooldown_until_date;
+            if (currentTime <= i) {
+                long currentTime2 = i - ConnectionsManager.getInstance(this.a).getCurrentTime();
+                int i2 = (int) (currentTime2 % 60);
+                long j = currentTime2 / 60;
+                Locale locale = Locale.ENGLISH;
+                ct8Var.c(ki6.a0("AvailableIn", null, 2131753714, String.format(locale, "%02d", Integer.valueOf((int) (j / 60))) + String.format(locale, ":%02d", Integer.valueOf((int) (j % 60))) + String.format(locale, ":%02d", Integer.valueOf(i2))), true, z);
+                at8 at8Var = ct8Var.r;
+                yje g = cke.g(aje.Bi, yv7.I1);
+                cke.m(at8Var, g.a, -1, 1, g.d, null);
+                zya zyaVar = this.o1;
+                nm.r(zyaVar);
+                nm.i3(zyaVar, 1000L);
+                return;
+            }
+        }
+        boolean z2 = this.m1;
+        if (!z2) {
+            ct8Var.c(ki6.M0(2131751069, null), true, z);
+        } else if (z2) {
+            ct8Var.c(ki6.M0(2131751068, null), true, z);
+        }
+        cke.U(ct8Var.r, aje.Bi, null);
     }
 }

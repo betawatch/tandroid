@@ -1,14 +1,10 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class op {
-    public static final ThreadLocal f = new ThreadLocal();
-    public fa7 d;
-    public final y3b a = new y3b(0);
-    public final ArrayList b = new ArrayList();
-    public final jb5 c = new jb5(this);
-    public boolean e = false;
+public abstract class op {
+    public static final HashSet a = new HashSet(Arrays.asList(wwf.a.U()));
 }

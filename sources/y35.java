@@ -1,41 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class y35 implements tg7 {
-    public static final y35 b = new y35(0);
-    public final /* synthetic */ byte a;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ y35(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class y35 extends c3f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        c3f.h(new y35());
     }
 
-    @Override // tg7
-    public final lj9 a(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!b45.class.isAssignableFrom(cls)) {
-                    no6.j("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (lj9) b45.d(cls.asSubclass(b45.class)).c(3);
-                } catch (Exception e) {
-                    mvd.h("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        hba hbaVar = (hba) view;
+        hbaVar.setUser((qzc) d3fVar.H);
+        CharSequence charSequence = d3fVar.n;
+        if (charSequence != null) {
+            hbaVar.setSubtitle(charSequence);
+            hbaVar.setSubtitleColorKey(aje.l5);
         }
+        hbaVar.setOptions(d3fVar.E);
+        hbaVar.setDivider(z);
     }
 
-    @Override // tg7
-    public final boolean b(Class cls) {
-        switch (this.a) {
-            case 0:
-                return b45.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        hba hbaVar = new hba(context, false, false, wieVar, false);
+        hbaVar.setCellBackgroundVisible(false);
+        return hbaVar;
     }
 }

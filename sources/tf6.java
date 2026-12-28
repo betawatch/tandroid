@@ -1,61 +1,107 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tf6 {
-    private static final /* synthetic */ tf6[] $VALUES;
-    public static final rf6 Companion;
-    public static final tf6 ON_ANY;
-    public static final tf6 ON_CREATE;
-    public static final tf6 ON_DESTROY;
-    public static final tf6 ON_PAUSE;
-    public static final tf6 ON_RESUME;
-    public static final tf6 ON_START;
-    public static final tf6 ON_STOP;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-    static {
-        tf6 tf6Var = new tf6("ON_CREATE", 0);
-        ON_CREATE = tf6Var;
-        tf6 tf6Var2 = new tf6("ON_START", 1);
-        ON_START = tf6Var2;
-        tf6 tf6Var3 = new tf6("ON_RESUME", 2);
-        ON_RESUME = tf6Var3;
-        tf6 tf6Var4 = new tf6("ON_PAUSE", 3);
-        ON_PAUSE = tf6Var4;
-        tf6 tf6Var5 = new tf6("ON_STOP", 4);
-        ON_STOP = tf6Var5;
-        tf6 tf6Var6 = new tf6("ON_DESTROY", 5);
-        ON_DESTROY = tf6Var6;
-        tf6 tf6Var7 = new tf6("ON_ANY", 6);
-        ON_ANY = tf6Var7;
-        $VALUES = new tf6[]{tf6Var, tf6Var2, tf6Var3, tf6Var4, tf6Var5, tf6Var6, tf6Var7};
-        Companion = new rf6();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tf6 implements ze9, x7f {
+    public final /* synthetic */ qd8 a;
+
+    public /* synthetic */ tf6(qd8 qd8Var) {
+        this.a = qd8Var;
     }
 
-    public static tf6 valueOf(String str) {
-        return (tf6) Enum.valueOf(tf6.class, str);
-    }
-
-    public static tf6[] values() {
-        return (tf6[]) $VALUES.clone();
-    }
-
-    public final uf6 a() {
-        switch (sf6.a[ordinal()]) {
-            case 1:
-            case 2:
-                return uf6.c;
-            case 3:
-            case 4:
-                return uf6.d;
-            case 5:
-                return uf6.e;
-            case 6:
-                return uf6.a;
-            default:
-                throw new IllegalArgumentException(this + " has no target state");
+    @Override // ze9
+    public final void e(float f, float f2, int i, View view) {
+        int i2;
+        int i3;
+        int i4;
+        qd8 qd8Var = this.a;
+        ov ovVar = qd8Var.c;
+        ArrayList arrayList = qd8Var.r;
+        jg6 jg6Var = ((hg6) view).f;
+        int i5 = qd8Var.R;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            if (i7 >= jg6Var.f.size()) {
+                break;
+            }
+            ig6 ig6Var = (ig6) jg6Var.f.get(i7);
+            long j = ig6Var.g;
+            if (j > 0 && currentTime - ig6Var.d <= rm5.b(i5, (int) j, 0)) {
+                hashSet.add(Integer.valueOf(ig6Var.a));
+            }
+            i7++;
         }
+        sg6 sg6Var = qd8Var.T;
+        long m = sg6Var != null ? sg6Var.m() : 0L;
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 >= arrayList.size()) {
+                i3 = -1;
+                break;
+            }
+            ig6 ig6Var2 = (ig6) arrayList.get(i8);
+            if (ig6Var2.b || !ig6Var2.e || ig6Var2.g >= m) {
+                if (!hashSet.contains(Integer.valueOf(ig6Var2.a)) || (qd8Var.x == jg6Var.b && (i4 = qd8Var.y) != 0 && ig6Var2.a >= i4)) {
+                    i9++;
+                }
+            }
+            i8++;
+        }
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                ig6 ig6Var3 = (ig6) arrayList.get(i6);
+                if (ig6Var3.b || !ig6Var3.e || ig6Var3.g >= m) {
+                    if (hashSet.contains(Integer.valueOf(ig6Var3.a))) {
+                        i2 = ig6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
+            return;
+        }
+        qd8Var.x = jg6Var.b;
+        qd8Var.y = i2;
+        qd8Var.H = true;
+        tf9 itemAnimator = ovVar.getItemAnimator();
+        ovVar.setItemAnimator(null);
+        qd8Var.d.h1(i9, ovVar.getHeight() / 2, true);
+        qd8Var.e.g(i9);
+        ovVar.setItemAnimator(itemAnimator);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // x7f
+    public final Object h(Integer num, Object obj) {
+        return this.a.f((Long) obj);
+    }
+
+    @Override // ze9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override // ze9
+    public final void r(View view, float f, float f2) {
     }
 }

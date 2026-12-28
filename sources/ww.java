@@ -1,105 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ww extends HorizontalScrollView implements ypd, ay {
-    public final xu5 a;
-    public final FrameLayout b;
-    public final ImageView c;
-    public int d;
+public final class ww extends p38 {
+    public final /* synthetic */ yw c;
 
-    public ww(Activity activity, xu5 xu5Var) {
-        super(activity);
-        this.a = xu5Var;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        addView(frameLayout, hyg.c(-2.0f, -2));
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, hyg.c(-2.0f, -2));
-        updateColors();
+    public ww(yw ywVar) {
+        this.c = ywVar;
     }
 
-    @Override // ay
-    public int getBoundLeft() {
-        if (this.d > getMeasuredWidth()) {
+    @Override // p38
+    public final int b() {
+        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
+        if (pageblockslideshow == null) {
             return 0;
         }
-        return (getMeasuredWidth() - this.d) / 2;
+        return pageblockslideshow.items.size();
     }
 
-    @Override // ay
-    public int getBoundRight() {
-        return this.d > getMeasuredWidth() ? getMeasuredWidth() : (getMeasuredWidth() + this.d) / 2;
+    @Override // p38
+    public final int c(Object obj) {
+        return this.c.e.items.contains(((vw) obj).a) ? -1 : -2;
     }
 
-    @Override // ay
-    public int getLastLineBoundRight() {
-        return getBoundRight();
-    }
-
-    public int getMinWidth() {
-        return this.d;
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = this.d;
-        if (i6 > i5) {
-            super.onLayout(z, i, i2, i3, i4);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // p38
+    public final Object e(dff dffVar, int i) {
+        gx gxVar;
+        yw ywVar = this.c;
+        my myVar = ywVar.y;
+        l lVar = ywVar.H;
+        TL_iv.PageBlock pageBlock = ywVar.e.items.get(i);
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            lw lwVar = new lw(ywVar.getContext(), lVar, myVar, 1);
+            lwVar.a((TL_iv.pageBlockPhoto) pageBlock, myVar.I.cached_page, false, true);
+            gxVar = lwVar;
         } else {
-            FrameLayout frameLayout = this.b;
-            frameLayout.layout((i5 - i6) / 2, 0, (i5 + i6) / 2, frameLayout.getMeasuredHeight());
+            gx gxVar2 = new gx(ywVar.getContext(), lVar, myVar, 1);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            gxVar2.b(pageblockvideo, (hx) lVar.H.f(pageblockvideo.video_id), false, true);
+            gxVar = gxVar2;
         }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setBlock(TL_iv.pageBlockMath pageblockmath) {
-        kc6 a;
-        ImageView imageView = this.c;
-        imageView.setImageBitmap(null);
-        xu5 xu5Var = this.a;
-        xu5Var.getClass();
-        int M = an.M(18.0f);
-        xu5Var.getClass();
-        imageView.setPadding(M, 0, an.M(18.0f), 0);
-        imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
-        xu5Var.getClass();
-        this.d = an.M(36.0f);
-        if (pageblockmath == null || (a = kc6.a(pageblockmath.source, an.M(20.0f), false)) == null) {
-            return;
-        }
-        imageView.setImageBitmap(a.a);
-        int D = g09.D(xu5Var, 36.0f, a.b);
-        this.d = D;
-        imageView.setLayoutParams(new FrameLayout.LayoutParams(D, a.c));
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        ((o) this.a).getClass();
-        this.c.setColorFilter(new PorterDuffColorFilter(fqd.t0(fqd.A6), PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+        dffVar.addView(gxVar);
+        vw vwVar = new vw();
+        vwVar.b = gxVar;
+        vwVar.a = pageBlock;
+        return vwVar;
     }
 }

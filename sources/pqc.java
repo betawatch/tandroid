@@ -2,25 +2,48 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class pqc extends TLMethod {
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+public final class pqc extends TLObject {
+    private int flags;
+    public int next_withdrawal_at;
+    public boolean withdrawal_enabled;
+    public TL_stars.StarsAmount current_balance = new TL_stars.TL_starsAmount();
+    public TL_stars.StarsAmount available_balance = new TL_stars.TL_starsAmount();
+    public TL_stars.StarsAmount overall_revenue = new TL_stars.TL_starsAmount();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starsRevenueStatus";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.deleteWebBrowserSettingsExceptions";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.withdrawal_enabled = TLObject.hasFlag(readInt32, 1);
+        this.current_balance = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.available_balance = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.overall_revenue = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.next_withdrawal_at = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2036304291);
+        outputSerializedData.writeInt32(-21080943);
+        int flag = TLObject.setFlag(this.flags, 1, this.withdrawal_enabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.current_balance.serializeToStream(outputSerializedData);
+        this.available_balance.serializeToStream(outputSerializedData);
+        this.overall_revenue.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.next_withdrawal_at);
+        }
     }
 }

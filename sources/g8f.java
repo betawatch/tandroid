@@ -1,37 +1,9 @@
 // default package
 
-import android.view.WindowInsets;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class g8f {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                } else if (i3 == 512) {
-                    statusBars = WindowInsets.Type.systemOverlays();
-                }
-                i2 |= statusBars;
-            }
-        }
-        return i2;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface g8f {
+    void b(int i, TLObject tLObject);
 }

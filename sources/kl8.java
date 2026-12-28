@@ -1,33 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class kl8 extends orb {
-    public final /* synthetic */ gvb L;
-    public final /* synthetic */ fm8 M;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface kl8 {
+    boolean a(int i);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kl8(fm8 fm8Var, Context context, ml8 ml8Var, ta3 ta3Var, gvb gvbVar) {
-        super(context, ml8Var, ta3Var);
-        this.M = fm8Var;
-        this.L = gvbVar;
-    }
+    File b(int i);
 
-    @Override // orb
-    public final void b(boolean z) {
-        bm8 bm8Var = this.M.u1;
-        if (bm8Var != null) {
-            gvb gvbVar = ((xub) bm8Var).d;
-            gvbVar.l1 = z;
-            gvbVar.U();
-        }
-    }
+    String c(int i);
 
-    @Override // orb
-    public final Bitmap getPlayingBitmap() {
-        return this.M.getPlayingBitmap();
-    }
+    TLObject d(int i);
+
+    boolean e(int i);
+
+    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
+
+    Object g();
+
+    TL_iv.PageBlock get(int i);
+
+    List getAll();
+
+    void h(TL_iv.PageBlock pageBlock);
+
+    CharSequence i(int i);
+
+    int j();
 }

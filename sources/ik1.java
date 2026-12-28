@@ -1,58 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.view.KeyEvent;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ik1 extends on9 {
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ bqd d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ kk1 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ik1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public ik1(kk1 kk1Var, Activity activity, bqd bqdVar, int i) {
-        this.f = kk1Var;
-        this.c = activity;
-        this.d = bqdVar;
-        this.e = i;
+    public /* synthetic */ ik1(c04 c04Var, boolean z, wyd wydVar, String str) {
+        this.a = (byte) 4;
+        this.c = c04Var;
+        this.b = z;
+        this.d = wydVar;
+        this.e = str;
     }
 
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return true;
-    }
-
-    @Override // un9
-    public final int b() {
-        np7 np7Var = wp7.w1(this.e).K3;
-        if (np7Var == null) {
-            return 0;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                nm.h3(new qea((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
+                break;
+            case 1:
+                nm.h3(new gh7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
+                break;
+            case 2:
+                nm.h3(new qea((lb2) obj3, (zrd) obj, tLObject, (g1d) obj2, this.b, tL_error));
+                break;
+            case 3:
+                nm.h3(new qea((e33) obj3, tLObject, (v61) obj, this.b, (HashSet) obj2, tL_error));
+                break;
+            case 4:
+                nm.h3(new gh7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                break;
+            case 5:
+                nm.h3(new gh7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                break;
+            case 6:
+                nm.h3(new gh7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
+                break;
+            default:
+                nm.h3(new qea((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 14));
+                break;
         }
-        return np7Var.c.size();
     }
 
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        jk1 jk1Var = (jk1) qo9Var.a;
-        hrd.h(fqd.X5, this.d, jk1Var);
-        boolean z = i == this.f.e;
-        jk1Var.s = z;
-        jk1Var.w.g(z, true);
-        jk1Var.invalidate();
-        np7 np7Var = wp7.w1(this.e).K3;
-        if (np7Var != null) {
-            ArrayList arrayList = np7Var.c;
-            if (i < 0 || i >= arrayList.size()) {
-                return;
-            }
-            jk1Var.a((mp7) arrayList.get(i));
-        }
+    public /* synthetic */ ik1(c3b c3bVar, kc5 kc5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = c3bVar;
+        this.e = kc5Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
     }
 
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        return new zm9(new jk1(this.f, this.c));
+    public /* synthetic */ ik1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+    }
+
+    public /* synthetic */ ik1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

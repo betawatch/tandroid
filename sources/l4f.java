@@ -1,17 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class l4f extends Exception {
-    public final int a;
-
-    public l4f(int i, String str) {
-        super(str);
-        this.a = i;
-    }
-
-    public l4f(int i, String str, Throwable th) {
-        super(str, th);
-        this.a = i;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l4f {
+    public int a;
+    public int b;
 }

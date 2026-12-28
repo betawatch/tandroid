@@ -1,91 +1,61 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class c3f extends c4 {
-    public static final Parcelable.Creator<c3f> CREATOR = new mbf((byte) 9);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class c3f {
     public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public c3f(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
-            }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof c3f)) {
-            c3f c3fVar = (c3f) obj;
-            if (m1h.a(this.b, c3fVar.b) && this.c == c3fVar.c && this.d == c3fVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder p = rw2.p("Image ", this.c, "x", this.d, " ");
-        p.append(uri);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        s4h.k(parcel, 2, this.b, i);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        s4h.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        s4h.s(parcel, r);
-    }
-
-    public c3f(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            no6.j("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            no6.j("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public c3f(int i, Uri uri, int i2, int i3) {
+    public c3f() {
+        int i = d3f.K;
+        d3f.K = i + 1;
         this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
+    }
+
+    public static void h(c3f c3fVar) {
+        if (d3f.M == null) {
+            d3f.M = new HashMap();
+        }
+        if (d3f.L == null) {
+            d3f.L = new LongSparseArray();
+        }
+        Class<?> cls = c3fVar.getClass();
+        if (d3f.M.containsKey(cls)) {
+            return;
+        }
+        d3f.M.put(cls, c3fVar);
+        d3f.L.put(c3fVar.a, c3fVar);
+    }
+
+    public boolean c(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.K(d3fVar2);
+    }
+
+    public View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        n5 n5Var = new n5(i, wieVar, context);
+        n5Var.setLayoutParams(nqh.c(-2.0f, -1));
+        return n5Var;
+    }
+
+    public boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.L(d3fVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof wr9);
+    }
+
+    public boolean g() {
+        return this instanceof d32;
+    }
+
+    public void a(kf9 kf9Var, View view, d3f d3fVar) {
+    }
+
+    public void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
     }
 }

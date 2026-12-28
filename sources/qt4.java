@@ -1,287 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.ActionMode;
-import android.view.Display;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.WindowManager;
-import android.widget.PopupMenu;
-import java.util.Arrays;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class qt4 extends cne {
+    public final cne e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qt4 extends ActionMode {
-    public final Context a;
-    public final ActionMode.Callback2 b;
-    public final Menu c;
-    public final Rect d;
-    public final Rect e;
-    public final Rect f;
-    public final int[] g;
-    public final int[] h;
-    public final int[] i;
-    public final Rect j;
-    public final Rect k;
-    public final Rect l;
-    public final View m;
-    public final Point n;
-    public final int o;
-    public final ot4 p = new ot4(this, (byte) 0);
-    public final ot4 q = new ot4(this, (byte) 1);
-    public final av4 r;
-    public final pt4 s;
-
-    public qt4(Context context, ActionMode.Callback2 callback2, View view, av4 av4Var) {
-        this.a = context;
-        this.b = callback2;
-        PopupMenu popupMenu = new PopupMenu(context, null);
-        Menu menu = popupMenu.getMenu();
-        this.c = menu;
-        setType(1);
-        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: mt4
-            @Override // android.widget.PopupMenu.OnMenuItemClickListener
-            public final boolean onMenuItemClick(MenuItem menuItem) {
-                qt4 qt4Var = qt4.this;
-                return qt4Var.b.onActionItemClicked(qt4Var, menuItem);
-            }
-        });
-        this.d = new Rect();
-        this.e = new Rect();
-        this.f = new Rect();
-        int[] iArr = new int[2];
-        this.g = iArr;
-        this.h = new int[2];
-        this.i = new int[2];
-        this.j = new Rect();
-        this.k = new Rect();
-        this.l = new Rect();
-        this.m = view;
-        view.getLocationOnScreen(iArr);
-        this.o = an.M(20.0f);
-        this.n = new Point();
-        av4Var.e = menu;
-        av4Var.g = new MenuItem.OnMenuItemClickListener() { // from class: nt4
-            @Override // android.view.MenuItem.OnMenuItemClickListener
-            public final boolean onMenuItemClick(MenuItem menuItem) {
-                qt4 qt4Var = qt4.this;
-                return qt4Var.b.onActionItemClicked(qt4Var, menuItem);
-            }
-        };
-        this.r = av4Var;
-        pt4 pt4Var = new pt4(av4Var);
-        this.s = pt4Var;
-        pt4Var.b = false;
-        pt4Var.c = false;
-        pt4Var.d = false;
-        pt4Var.e = true;
-        pt4Var.f = true;
+    public qt4(cne cneVar) {
+        this.e = cneVar;
     }
 
-    public static boolean a(Rect rect, Rect rect2) {
-        return rect.left <= rect2.right && rect2.left <= rect.right && rect.top <= rect2.bottom && rect2.top <= rect.bottom;
+    @Override // cne
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
-    public final void b() {
-        Rect rect = this.d;
-        Rect rect2 = this.e;
-        rect2.set(rect);
-        View view = this.m;
-        ViewParent parent = view.getParent();
-        if (parent instanceof ViewGroup) {
-            parent.getChildVisibleRect(view, rect2, null);
-            int[] iArr = this.i;
-            rect2.offset(iArr[0], iArr[1]);
-        } else {
-            int[] iArr2 = this.g;
-            rect2.offset(iArr2[0], iArr2[1]);
-        }
-        Display defaultDisplay = ((WindowManager) this.a.getSystemService(WindowManager.class)).getDefaultDisplay();
-        Point point = this.n;
-        defaultDisplay.getRealSize(point);
-        int i = point.x;
-        int i2 = point.y;
-        Rect rect3 = this.l;
-        rect3.set(0, 0, i, i2);
-        boolean a = a(rect2, rect3);
-        pt4 pt4Var = this.s;
-        Rect rect4 = this.f;
-        if (a) {
-            Rect rect5 = this.j;
-            if (a(rect2, rect5)) {
-                pt4Var.d = false;
-                rect2.set(Math.max(rect2.left, rect5.left), Math.max(rect2.top, rect5.top), Math.min(rect2.right, rect5.right), Math.min(rect2.bottom, rect5.bottom + this.o));
-                if (!rect2.equals(rect4)) {
-                    Runnable runnable = this.p;
-                    view.removeCallbacks(runnable);
-                    pt4Var.getClass();
-                    if (System.currentTimeMillis() - pt4Var.g > 500) {
-                        pt4Var.c = true;
-                    }
-                    view.postDelayed(runnable, 50L);
-                    av4 av4Var = this.r;
-                    av4Var.c.set(rect2);
-                    if (av4Var.b.e()) {
-                        av4Var.c();
-                    }
-                }
-                pt4Var.a();
-                rect4.set(rect2);
-            }
-        }
-        pt4Var.d = true;
-        rect2.setEmpty();
-        pt4Var.a();
-        rect4.set(rect2);
+    @Override // cne
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
-    public final void c() {
-        View view = this.m;
-        int[] iArr = this.g;
-        view.getLocationOnScreen(iArr);
-        View rootView = view.getRootView();
-        int[] iArr2 = this.i;
-        rootView.getLocationOnScreen(iArr2);
-        Rect rect = this.j;
-        view.getGlobalVisibleRect(rect);
-        rect.offset(iArr2[0], iArr2[1]);
-        int[] iArr3 = this.h;
-        boolean equals = Arrays.equals(iArr, iArr3);
-        Rect rect2 = this.k;
-        if (equals && rect.equals(rect2)) {
-            return;
-        }
-        b();
-        iArr3[0] = iArr[0];
-        iArr3[1] = iArr[1];
-        rect2.set(rect);
+    @Override // cne
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        av4 av4Var = this.r;
-        av4Var.a.removeOnLayoutChangeListener(av4Var.l);
-        yu4 yu4Var = av4Var.b;
-        if (!yu4Var.F) {
-            yu4Var.G = false;
-            yu4Var.F = true;
-            yu4Var.x.cancel();
-            yu4Var.w.start();
-            yu4Var.D.setEmpty();
-        }
-        pt4 pt4Var = this.s;
-        pt4Var.f = false;
-        av4 av4Var2 = pt4Var.a;
-        av4Var2.a.removeOnLayoutChangeListener(av4Var2.l);
-        yu4 yu4Var2 = av4Var2.b;
-        if (!yu4Var2.F) {
-            yu4Var2.G = false;
-            yu4Var2.F = true;
-            yu4Var2.x.cancel();
-            yu4Var2.w.start();
-            yu4Var2.D.setEmpty();
-        }
-        ot4 ot4Var = this.p;
-        View view = this.m;
-        view.removeCallbacks(ot4Var);
-        view.removeCallbacks(this.q);
-        this.b.onDestroyActionMode(this);
+    @Override // cne
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
     }
 
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return null;
+    @Override // cne
+    public zme f(int i, zme zmeVar, boolean z) {
+        return this.e.f(i, zmeVar, z);
     }
 
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return this.c;
+    @Override // cne
+    public final int h() {
+        return this.e.h();
     }
 
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return new MenuInflater(this.a);
+    @Override // cne
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
     }
 
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return null;
+    @Override // cne
+    public Object l(int i) {
+        return this.e.l(i);
     }
 
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return null;
+    @Override // cne
+    public bne m(int i, bne bneVar, long j) {
+        return this.e.m(i, bneVar, j);
     }
 
-    @Override // android.view.ActionMode
-    public final void hide(long j) {
-        if (j == -1) {
-            j = ViewConfiguration.getDefaultActionModeHideDuration();
-        }
-        long min = Math.min(3000L, j);
-        View view = this.m;
-        ot4 ot4Var = this.q;
-        view.removeCallbacks(ot4Var);
-        if (min <= 0) {
-            ot4Var.run();
-            return;
-        }
-        pt4 pt4Var = this.s;
-        pt4Var.b = true;
-        pt4Var.a();
-        view.postDelayed(ot4Var, min);
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.onPrepareActionMode(this, this.c);
-        invalidateContentRect();
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidateContentRect() {
-        ActionMode.Callback2 callback2 = this.b;
-        View view = this.m;
-        Rect rect = this.d;
-        callback2.onGetContentRect(this, view, rect);
-        if (rect.left == 0 && rect.right == 0) {
-            rect.left = 1;
-            rect.right = 1;
-        }
-        b();
-    }
-
-    @Override // android.view.ActionMode
-    public final void onWindowFocusChanged(boolean z) {
-        pt4 pt4Var = this.s;
-        pt4Var.e = z;
-        pt4Var.a();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
+    @Override // cne
+    public final int o() {
+        return this.e.o();
     }
 }

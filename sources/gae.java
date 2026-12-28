@@ -1,36 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gae implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mae b;
-    public final /* synthetic */ byte[] c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ gae(mae maeVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = maeVar;
-        this.c = bArr;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class gae extends TLMethod {
+    public int album_id;
+    public int limit;
+    public int offset;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uhd.a(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        mae maeVar = this.b;
-        switch (b) {
-            case 0:
-                maeVar.u0(bArr);
-                break;
-            default:
-                maeVar.E0();
-                maeVar.Y = bArr;
-                maeVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
-                mae maeVar2 = new mae(9, maeVar.X);
-                maeVar2.N = maeVar.N;
-                maeVar2.M = maeVar.M;
-                maeVar.presentFragment(maeVar2, true);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.getAlbumStories";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1400869535);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.album_id);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

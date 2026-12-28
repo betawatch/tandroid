@@ -1,166 +1,278 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseBooleanArray;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
+import android.widget.TextView;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vya implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ cya a;
-    public final /* synthetic */ SparseBooleanArray b;
-    public final /* synthetic */ ht4 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ t0b e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vya extends t87 implements PopupWindow.OnDismissListener, View.OnKeyListener {
+    public c97 H;
+    public ViewTreeObserver I;
+    public boolean J;
+    public boolean K;
+    public int L;
+    public boolean N;
+    public final Context b;
+    public final j87 c;
+    public final g87 d;
+    public final boolean e;
+    public final int f;
+    public final int h;
+    public final b97 n;
+    public u87 w;
+    public View x;
+    public View y;
+    public final gr r = new gr(this, 6);
+    public final ge s = new ge(this, 19);
+    public int M = 0;
 
-    public vya(t0b t0bVar, cya cyaVar, SparseBooleanArray sparseBooleanArray, ht4 ht4Var, int i) {
-        this.e = t0bVar;
-        this.a = cyaVar;
-        this.b = sparseBooleanArray;
-        this.c = ht4Var;
-        this.d = i;
+    public vya(Context context, j87 j87Var, View view, int i, boolean z) {
+        this.b = context;
+        this.c = j87Var;
+        this.e = z;
+        this.d = new g87(j87Var, LayoutInflater.from(context), z, R.layout.abc_popup_menu_item_layout);
+        this.h = i;
+        Resources resources = context.getResources();
+        this.f = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
+        this.x = view;
+        this.n = new b97(context, null, i);
+        j87Var.b(this, context);
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        t0b t0bVar = this.e;
-        t0bVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final cya cyaVar = this.a;
-        un9 adapter = cyaVar.getAdapter();
-        final byte b = 2;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        if (adapter == t0bVar.n || adapter == t0bVar.s || adapter == t0bVar.x || adapter == t0bVar.w) {
-            SparseBooleanArray sparseBooleanArray = this.b;
-            if (sparseBooleanArray != null) {
-                int childCount = cyaVar.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    int R = t0b.R(cyaVar.getChildAt(i));
-                    if (R != 0 && sparseBooleanArray.get(R, false)) {
-                        t0bVar.F1.put(R, Float.valueOf(0.0f));
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ofFloat.addUpdateListener(new y94((Object) this, R, (Object) cyaVar, (byte) 4));
-                        ofFloat.addListener(new dp(this, R, (byte) 11));
-                        ofFloat.setStartDelay((int) ((Math.min(cyaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / cyaVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(250L);
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: uya
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b4 = b3;
-                                cya cyaVar2 = cyaVar;
-                                switch (b4) {
-                                    case 0:
-                                        if (cyaVar2.h1()) {
-                                            cyaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    case 1:
-                                        if (cyaVar2.h1()) {
-                                            cyaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (cyaVar2.h1()) {
-                                            cyaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        ofFloat.start();
-                    }
-                    cyaVar.invalidate();
+    @Override // csa
+    public final boolean a() {
+        return !this.J && this.n.S.isShowing();
+    }
+
+    @Override // d97
+    public final boolean b(fmb fmbVar) {
+        boolean z;
+        if (fmbVar.hasVisibleItems()) {
+            w87 w87Var = new w87(this.b, fmbVar, this.y, this.e, this.h, 0);
+            c97 c97Var = this.H;
+            w87Var.h = c97Var;
+            t87 t87Var = w87Var.i;
+            if (t87Var != null) {
+                t87Var.h(c97Var);
+            }
+            int size = fmbVar.f.size();
+            int i = 0;
+            while (true) {
+                if (i >= size) {
+                    z = false;
+                    break;
                 }
+                MenuItem item = fmbVar.getItem(i);
+                if (item.isVisible() && item.getIcon() != null) {
+                    z = true;
+                    break;
+                }
+                i++;
+            }
+            w87Var.g = z;
+            t87 t87Var2 = w87Var.i;
+            if (t87Var2 != null) {
+                t87Var2.o(z);
+            }
+            w87Var.j = this.w;
+            this.w = null;
+            this.c.c(false);
+            b97 b97Var = this.n;
+            int i2 = b97Var.f;
+            int o = b97Var.o();
+            int i3 = this.M;
+            View view = this.x;
+            WeakHashMap weakHashMap = fef.a;
+            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
+                i2 += this.x.getWidth();
+            }
+            if (!w87Var.b()) {
+                if (w87Var.e != null) {
+                    w87Var.d(i2, o, true, true);
+                }
+            }
+            c97 c97Var2 = this.H;
+            if (c97Var2 != null) {
+                c97Var2.A0(fmbVar);
             }
             return true;
         }
-        int childCount2 = cyaVar.getChildCount();
-        AnimatorSet animatorSet = new AnimatorSet();
-        for (int i2 = 0; i2 < childCount2; i2++) {
-            View childAt = cyaVar.getChildAt(i2);
-            ht4 ht4Var = this.c;
-            if (childAt != ht4Var && RecyclerView.U(childAt) >= this.d - 1) {
-                childAt.setAlpha(0.0f);
-                int min = (int) ((Math.min(cyaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / cyaVar.getMeasuredHeight()) * 100.0f);
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                ofFloat2.setStartDelay(min);
-                ofFloat2.setDuration(200L);
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: uya
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b4 = b2;
-                        cya cyaVar2 = cyaVar;
-                        switch (b4) {
-                            case 0:
-                                if (cyaVar2.h1()) {
-                                    cyaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (cyaVar2.h1()) {
-                                    cyaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (cyaVar2.h1()) {
-                                    cyaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                animatorSet.playTogether(ofFloat2);
-            }
-            if (ht4Var != null && ht4Var.getParent() == null) {
-                cyaVar.addView(ht4Var);
-                bo9 layoutManager = cyaVar.getLayoutManager();
-                if (layoutManager != null) {
-                    layoutManager.L(ht4Var);
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(ht4Var, (Property<ht4, Float>) View.ALPHA, ht4Var.getAlpha(), 0.0f);
-                    ofFloat3.addListener(new f49(this, layoutManager));
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: uya
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b4 = b;
-                            cya cyaVar2 = cyaVar;
-                            switch (b4) {
-                                case 0:
-                                    if (cyaVar2.h1()) {
-                                        cyaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                case 1:
-                                    if (cyaVar2.h1()) {
-                                        cyaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    if (cyaVar2.h1()) {
-                                        cyaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
-                }
+        return false;
+    }
+
+    @Override // d97
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // csa
+    public final void dismiss() {
+        if (a()) {
+            this.n.dismiss();
+        }
+    }
+
+    @Override // d97
+    public final void e(j87 j87Var, boolean z) {
+        if (j87Var == this.c) {
+            dismiss();
+            c97 c97Var = this.H;
+            if (c97Var != null) {
+                c97Var.e(j87Var, z);
             }
         }
-        animatorSet.start();
+    }
+
+    @Override // csa
+    public final kv3 f() {
+        return this.n.c;
+    }
+
+    @Override // csa
+    public final void g() {
+        View view;
+        if (a()) {
+            return;
+        }
+        if (this.J || (view = this.x) == null) {
+            vce.b("StandardMenuPopup cannot be used without an anchor");
+            return;
+        }
+        this.y = view;
+        b97 b97Var = this.n;
+        zq zqVar = b97Var.S;
+        zq zqVar2 = b97Var.S;
+        zqVar.setOnDismissListener(this);
+        b97Var.J = this;
+        b97Var.R = true;
+        zqVar2.setFocusable(true);
+        View view2 = this.y;
+        boolean z = this.I == null;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        this.I = viewTreeObserver;
+        if (z) {
+            viewTreeObserver.addOnGlobalLayoutListener(this.r);
+        }
+        view2.addOnAttachStateChangeListener(this.s);
+        b97Var.I = view2;
+        b97Var.x = this.M;
+        boolean z2 = this.K;
+        Context context = this.b;
+        g87 g87Var = this.d;
+        if (!z2) {
+            this.L = t87.m(g87Var, context, this.f);
+            this.K = true;
+        }
+        b97Var.r(this.L);
+        zqVar2.setInputMethodMode(2);
+        Rect rect = this.a;
+        b97Var.Q = rect != null ? new Rect(rect) : null;
+        b97Var.g();
+        kv3 kv3Var = b97Var.c;
+        kv3Var.setOnKeyListener(this);
+        if (this.N) {
+            j87 j87Var = this.c;
+            if (j87Var.m != null) {
+                FrameLayout frameLayout = (FrameLayout) LayoutInflater.from(context).inflate(R.layout.abc_popup_menu_header_item_layout, (ViewGroup) kv3Var, false);
+                TextView textView = (TextView) frameLayout.findViewById(android.R.id.title);
+                if (textView != null) {
+                    textView.setText(j87Var.m);
+                }
+                frameLayout.setEnabled(false);
+                kv3Var.addHeaderView(frameLayout, null, false);
+            }
+        }
+        b97Var.p(g87Var);
+        b97Var.g();
+    }
+
+    @Override // d97
+    public final void h(c97 c97Var) {
+        this.H = c97Var;
+    }
+
+    @Override // d97
+    public final void j() {
+        this.K = false;
+        g87 g87Var = this.d;
+        if (g87Var != null) {
+            g87Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // t87
+    public final void n(View view) {
+        this.x = view;
+    }
+
+    @Override // t87
+    public final void o(boolean z) {
+        this.d.c = z;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        this.J = true;
+        this.c.c(true);
+        ViewTreeObserver viewTreeObserver = this.I;
+        if (viewTreeObserver != null) {
+            if (!viewTreeObserver.isAlive()) {
+                this.I = this.y.getViewTreeObserver();
+            }
+            this.I.removeGlobalOnLayoutListener(this.r);
+            this.I = null;
+        }
+        this.y.removeOnAttachStateChangeListener(this.s);
+        u87 u87Var = this.w;
+        if (u87Var != null) {
+            u87Var.onDismiss();
+        }
+    }
+
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() != 1 || i != 82) {
+            return false;
+        }
+        dismiss();
         return true;
+    }
+
+    @Override // t87
+    public final void p(int i) {
+        this.M = i;
+    }
+
+    @Override // t87
+    public final void q(int i) {
+        this.n.f = i;
+    }
+
+    @Override // t87
+    public final void r(PopupWindow.OnDismissListener onDismissListener) {
+        this.w = (u87) onDismissListener;
+    }
+
+    @Override // t87
+    public final void s(boolean z) {
+        this.N = z;
+    }
+
+    @Override // t87
+    public final void t(int i) {
+        this.n.l(i);
     }
 }

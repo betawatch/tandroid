@@ -1,23 +1,34 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ps1 extends h54 {
-    public final /* synthetic */ qx1 P1;
+public final class ps1 extends of2 {
+    public final /* synthetic */ yv1 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ps1(qx1 qx1Var, e eVar, Activity activity, bqd bqdVar, ArrayList arrayList) {
-        super(eVar, activity, bqdVar, arrayList);
-        this.P1 = qx1Var;
+    public ps1(yv1 yv1Var, Context context) {
+        super(context);
+        this.f = yv1Var;
     }
 
-    @Override // h54, d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.F6(false, true, 0.0f);
+    @Override // of2
+    public final void a(boolean z) {
+        yv1 yv1Var = this.f;
+        yv1Var.M5();
+        yv1Var.K5();
+        yv1Var.N5();
+        yv1Var.O5();
+        it1 it1Var = yv1Var.fc;
+        if (it1Var != null) {
+            it1Var.setTranslationY(yv1Var.ca + getCurrentHeight());
+        }
+        if (!z) {
+            yv1Var.W7();
+        } else {
+            yv1Var.ma = true;
+            yv1Var.hd();
+        }
     }
 }

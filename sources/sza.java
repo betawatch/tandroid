@@ -1,11 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public interface sza {
-    c8 D0(String str);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sza implements v7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c3b b;
 
-    c8 a2(int i, Runnable runnable, String str, boolean z, boolean z2);
+    public /* synthetic */ sza(c3b c3bVar, byte b) {
+        this.a = b;
+        this.b = c3bVar;
+    }
 
-    void z0();
+    @Override // v7f
+    public final Object run() {
+        byte b = this.a;
+        c3b c3bVar = this.b;
+        switch (b) {
+            case 0:
+                return c3bVar.i();
+            default:
+                if (c3bVar.L) {
+                    return null;
+                }
+                return c3bVar.U0();
+        }
+    }
 }

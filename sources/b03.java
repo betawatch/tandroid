@@ -1,53 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class b03 extends LinearLayout {
-    public final vg0 a;
+public final class b03 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 
-    public b03(Context context) {
-        super(context);
-        setOrientation(1);
-        vg0 vg0Var = new vg0(context);
-        this.a = vg0Var;
-        vg0Var.setImageDrawable(new yn6(vg0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", an.M(110.0f), an.M(110.0f)));
-        if (!an.S1()) {
-            addView(vg0Var, hyg.r(q28.u1, q28.u1, 49));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        TextView k = dd9.k(context, 1, 20.0f);
-        hrd.X(k, fqd.A6, null);
-        k.setGravity(1);
-        k.setText(oo6.M0(2131747788, null));
-        k.setTypeface(an.o());
-        addView(k, hyg.t(-2, -2, 49, 0, 15, 0, 7));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 14.0f);
-        hrd.X(textView, fqd.W6, null);
-        textView.setGravity(1);
-        textView.setText(oo6.M0(2131747787, null));
-        textView.setMaxWidth(an.M(260.0f));
-        textView.setLineSpacing(an.M(2.0f), 1.0f);
-        addView(textView, hyg.t(-2, -2, 49, 0, 0, 0, 19));
-        y71 y71Var = new y71(null, context, true);
-        y71Var.setUseWrapContent(true);
-        y71Var.f();
-        y71Var.setPadding(an.M(28.0f), 0, an.M(28.0f), 0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
-        spannableStringBuilder.setSpan(new gr2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) oo6.M0(2131747917, null));
-        y71Var.i(spannableStringBuilder, false, true);
-        addView(y71Var, hyg.r(-2, 44, 49));
+        if (obj != null && b03.class == obj.getClass()) {
+            b03 b03Var = (b03) obj;
+            if (Objects.equals(this.a, b03Var.a) && Objects.equals(this.c, b03Var.c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.setImageDrawable(new qi9(R.raw.utyan_empty, an.M(110.0f), an.M(110.0f)));
+    public final int hashCode() {
+        return Objects.hash(this.a, this.c);
     }
 }

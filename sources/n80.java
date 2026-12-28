@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n80 implements f68 {
-    public static final n80 a = new n80();
-    public static final bj4 b = bj4.c("filename");
-    public static final bj4 c = bj4.c("contents");
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    @Override // ga4
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class n80 implements mz7 {
+    public static final n80 a = new n80();
+    public static final kf4 b = kf4.c("timestamp");
+    public static final kf4 c = kf4.c(TeXSymbolParser.TYPE_ATTR);
+    public static final kf4 d = kf4.c("app");
+    public static final kf4 e = kf4.c("device");
+    public static final kf4 f = kf4.c("log");
+    public static final kf4 g = kf4.c("rollouts");
+
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        t33 t33Var = (t33) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, ((bb0) t33Var).a);
-        g68Var.a(c, ((bb0) t33Var).b);
+        t13 t13Var = (t13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.g(b, ((va0) t13Var).a);
+        va0 va0Var = (va0) t13Var;
+        nz7Var.a(c, va0Var.b);
+        nz7Var.a(d, va0Var.c);
+        nz7Var.a(e, va0Var.d);
+        nz7Var.a(f, va0Var.e);
+        nz7Var.a(g, va0Var.f);
     }
 }

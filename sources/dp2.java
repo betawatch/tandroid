@@ -1,72 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class dp2 {
-    public int a;
-    public uh0 b;
+    public static final q75 a = new q75("CommonUtils", "", (byte) 0);
 
-    public abstract void a(int i);
-
-    public abstract int b();
-
-    public abstract boolean c();
-
-    public abstract void d(int i);
-
-    public abstract int e(int i);
-
-    public abstract boolean f();
-
-    public abstract j81 g();
-
-    public abstract double h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract long k();
-
-    public abstract float l();
-
-    public abstract int m();
-
-    public abstract long n();
-
-    public abstract int o();
-
-    public abstract long p();
-
-    public abstract int q();
-
-    public abstract long r();
-
-    public abstract String s();
-
-    public abstract String t();
-
-    public abstract int u();
-
-    public abstract int v();
-
-    public abstract long w();
-
-    public abstract boolean x(int i);
-
-    public final void y() {
-        int u;
-        do {
-            u = u();
-            if (u == 0) {
-                return;
+    public static String a(Context context) {
+        try {
+            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
+        } catch (PackageManager.NameNotFoundException e) {
+            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
+            q75 q75Var = a;
+            if (!Log.isLoggable(q75Var.a, 6)) {
+                return "";
             }
-            int i = this.a;
-            if (i >= 100) {
-                throw new p46("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            String str = q75Var.b;
+            if (str != null) {
+                concat = str.concat(concat);
             }
-            this.a = i + 1;
-            this.a--;
-        } while (x(u));
+            Log.e("CommonUtils", concat);
+            return "";
+        }
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-final class zzgc extends uyb implements j15 {
+final class zzgc extends dob implements kx4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,24 +15,24 @@ final class zzgc extends uyb implements j15 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgc(zzge zzgeVar, long j, String str, RecaptchaAction recaptchaAction, o13 o13Var) {
-        super(2, o13Var);
+    public zzgc(zzge zzgeVar, long j, String str, RecaptchaAction recaptchaAction, uy2 uy2Var) {
+        super(2, uy2Var);
         this.zzd = zzgeVar;
         this.zze = j;
         this.zzf = str;
         this.zzg = recaptchaAction;
     }
 
-    @Override // hi0
-    public final o13 create(Object obj, o13 o13Var) {
-        zzgc zzgcVar = new zzgc(this.zzd, this.zze, this.zzf, this.zzg, o13Var);
+    @Override // oh0
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        zzgc zzgcVar = new zzgc(this.zzd, this.zze, this.zzf, this.zzg, uy2Var);
         zzgcVar.zzh = obj;
         return zzgcVar;
     }
 
-    @Override // j15
+    @Override // kx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgc) create((zzhk) obj, (o13) obj2)).invokeSuspend(fce.a);
+        return ((zzgc) create((zzhk) obj, (uy2) obj2)).invokeSuspend(j4f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0101, code lost:
@@ -45,7 +45,7 @@ final class zzgc extends uyb implements j15 {
      */
     /* JADX WARN: Removed duplicated region for block: B:36:0x00ca  */
     /* JADX WARN: Removed duplicated region for block: B:39:0x00e0  */
-    @Override // hi0
+    @Override // oh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -70,15 +70,15 @@ final class zzgc extends uyb implements j15 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        k23 k23Var = k23.a;
+        qz2 qz2Var = qz2.a;
         try {
             if (i == 0) {
-                c4h.b(obj);
+                gwh.b(obj);
                 zzhkVar = (zzhk) this.zzh;
                 zzge zzgeVar = this.zzd;
                 zzdvVar = zzgeVar.zzb;
                 zzdsVar = zzdv.zzb;
-                if (!g46.a(zzdvVar, zzdsVar)) {
+                if (!uy5.a(zzdvVar, zzdsVar)) {
                     throw new zzcg(zzce.zzb, zzcd.zzas, null, null, 12, null);
                 }
                 double d3 = this.zze;
@@ -91,24 +91,24 @@ final class zzgc extends uyb implements j15 {
                 this.zzb = d5;
                 this.zzc = 1;
                 zzl = zzfpVar.zzl(str, (long) d4, this);
-                if (zzl != k23Var) {
+                if (zzl != qz2Var) {
                     d = d5;
                     zzhkVar2 = zzhkVar;
                 }
-                return k23Var;
+                return qz2Var;
             }
             if (i == 1) {
                 d = this.zzb;
                 zzhkVar = (zzhk) this.zza;
                 zzhk zzhkVar4 = (zzhk) this.zzh;
-                c4h.b(obj);
+                gwh.b(obj);
                 zzhkVar2 = zzhkVar4;
                 zzl = obj;
             } else {
                 if (i == 2) {
                     d2 = this.zzb;
                     zzhk zzhkVar5 = (zzhk) this.zzh;
-                    c4h.b(obj);
+                    gwh.b(obj);
                     zzhkVar2 = zzhkVar5;
                     zza = obj;
                     zzxx zzxxVar = (zzxx) zza;
@@ -125,19 +125,19 @@ final class zzgc extends uyb implements j15 {
                     this.zza = zzhkVar2;
                     this.zzc = 3;
                     zzm = zzfpVar3.zzm(zzk, (long) d2, this);
-                    if (zzm != k23Var) {
+                    if (zzm != qz2Var) {
                         zzhkVar3 = zzhkVar2;
                         this.zzh = zzhkVar3;
                         this.zza = null;
                         this.zzc = 4;
                         zza2 = ((zzhf) zzm).zza(zzhkVar2, this);
                     }
-                    return k23Var;
+                    return qz2Var;
                 }
                 if (i == 3) {
                     zzhk zzhkVar6 = (zzhk) this.zza;
                     zzhkVar3 = (zzhk) this.zzh;
-                    c4h.b(obj);
+                    gwh.b(obj);
                     zzhkVar2 = zzhkVar6;
                     zzm = obj;
                     this.zzh = zzhkVar3;
@@ -148,26 +148,26 @@ final class zzgc extends uyb implements j15 {
                     if (i != 4) {
                         if (i != 5) {
                             zzygVar2 = (zzyg) this.zzh;
-                            c4h.b(obj);
+                            gwh.b(obj);
                             return zzygVar2.zzj();
                         }
                         zzhk zzhkVar7 = (zzhk) this.zza;
                         zzyg zzygVar3 = (zzyg) this.zzh;
-                        c4h.b(obj);
+                        gwh.b(obj);
                         zzhkVar3 = zzhkVar7;
                         zzygVar = zzygVar3;
                         zzo = obj;
                         this.zzh = zzygVar;
                         this.zza = null;
                         this.zzc = 6;
-                        if (zzhj.zzb(zzhkVar3, (zzhf) zzo, this) != k23Var) {
+                        if (zzhj.zzb(zzhkVar3, (zzhf) zzo, this) != qz2Var) {
                             zzygVar2 = zzygVar;
                             return zzygVar2.zzj();
                         }
-                        return k23Var;
+                        return qz2Var;
                     }
                     zzhk zzhkVar8 = (zzhk) this.zzh;
-                    c4h.b(obj);
+                    gwh.b(obj);
                     zzhkVar3 = zzhkVar8;
                     zza2 = obj;
                     zzygVar = (zzyg) zza2;
@@ -183,7 +183,7 @@ final class zzgc extends uyb implements j15 {
             this.zzb = d;
             this.zzc = 2;
             zza = ((zzhf) zzl).zza(zzhkVar, this);
-            if (zza != k23Var) {
+            if (zza != qz2Var) {
                 d2 = d;
                 zzxx zzxxVar2 = (zzxx) zza;
                 zzge zzgeVar22 = this.zzd;
@@ -198,10 +198,10 @@ final class zzgc extends uyb implements j15 {
                 this.zza = zzhkVar2;
                 this.zzc = 3;
                 zzm = zzfpVar3.zzm(zzk2, (long) d2, this);
-                if (zzm != k23Var) {
+                if (zzm != qz2Var) {
                 }
             }
-            return k23Var;
+            return qz2Var;
         } catch (zzcg e) {
             throw e;
         } catch (Exception e2) {

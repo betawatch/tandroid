@@ -1,36 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class va8 extends View {
-    public final Paint a;
-    public float b;
+public final /* synthetic */ class va8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public va8(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(2.0f));
+    public /* synthetic */ va8(m mVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = mVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(4.79f, 0.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-4.27f, -7.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        m mVar = this.b;
+        switch (b) {
+            case 0:
+                mVar.i0 = false;
+                if (tL_error == null) {
+                    p3d p3dVar = (p3d) tLObject;
+                    mVar.e0 = p3dVar;
+                    byte b2 = 1;
+                    if (!TwoStepVerificationActivity.j0(p3dVar, false)) {
+                        qk.u0(mVar.getParentActivity(), ki6.M0(2131743269, null), true);
+                        break;
+                    } else {
+                        yed yedVar = mVar.G0;
+                        if (yedVar != null && mVar.e0.has_password) {
+                            yedVar.password_missing = false;
+                            yedVar.can_save_credentials = true;
+                            mVar.Y0();
+                        }
+                        TwoStepVerificationActivity.n0(mVar.e0);
+                        m mVar2 = mVar.j0;
+                        if (mVar2 != null) {
+                            mVar2.Q0(mVar.e0);
+                        }
+                        if (!mVar.e0.has_password && mVar.h0 == null) {
+                            qa8 qa8Var = new qa8(mVar, b2);
+                            mVar.h0 = qa8Var;
+                            nm.i3(qa8Var, 5000L);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                mVar.E0(tLObject, tL_error);
+                break;
+        }
     }
 }

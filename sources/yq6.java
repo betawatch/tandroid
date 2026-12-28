@@ -1,11 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yq6 {
-    public final int a;
+public final class yq6 implements ja7 {
+    public ja7[] a;
 
-    public yq6(int i) {
-        this.a = i;
+    @Override // ja7
+    public final kb9 a(Class cls) {
+        for (ja7 ja7Var : this.a) {
+            if (ja7Var.b(cls)) {
+                return ja7Var.a(cls);
+            }
+        }
+        qwf.c("No factory is available for message type: ".concat(cls.getName()));
+        return null;
+    }
+
+    @Override // ja7
+    public final boolean b(Class cls) {
+        for (ja7 ja7Var : this.a) {
+            if (ja7Var.b(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

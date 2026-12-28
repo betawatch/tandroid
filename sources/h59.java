@@ -1,46 +1,107 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h59 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h59 extends t3 implements RandomAccess {
+    public static final h59 d = new h59(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public /* synthetic */ h59(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public h59(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.L3(valueAnimator.getAnimatedFraction());
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                }
-                profileActivity.F4(true);
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.F4(true);
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                break;
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        c();
+        if (i < 0 || i > (i2 = this.c)) {
+            ji6.i(this.c, emb.m(i, "Index:", ", Size:"));
+            return;
         }
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[g59.g(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
+        }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    public final void g(int i) {
+        if (i < 0 || i >= this.c) {
+            ji6.i(this.c, emb.m(i, "Index:", ", Size:"));
+        }
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        g(i);
+        return this.b[i];
+    }
+
+    public final h59 h(int i) {
+        if (i >= this.c) {
+            return new h59(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        q78.d();
+        return null;
+    }
+
+    @Override // t3, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        c();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

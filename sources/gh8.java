@@ -1,163 +1,115 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import java.util.ArrayList;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class gh8 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+    public float a = 0.0f;
+    public float b = 25.0f;
+    public float c = 50.0f;
+    public float d = 75.0f;
+    public float e = 100.0f;
+    public float[] f;
 
-    public final void a(String str, float f) {
-        try {
-            dh8 dh8Var = new dh8();
-            dh8Var.a = new ArrayList();
-            dh8Var.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt == 'C') {
-                    ch8 ch8Var = new ch8();
-                    ch8Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    ch8Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    ch8Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    ch8Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    ch8Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    ch8Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    dh8Var.a.add(ch8Var);
-                } else if (charAt == 'L') {
-                    eh8 eh8Var = new eh8();
-                    eh8Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    eh8Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    dh8Var.a.add(eh8Var);
-                } else if (charAt == 'M') {
-                    fh8 fh8Var = new fh8();
-                    fh8Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    fh8Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    dh8Var.a.add(fh8Var);
+    public final float[] a() {
+        float f = this.a;
+        float f2 = this.b / 100.0f;
+        float f3 = this.c / 100.0f;
+        float f4 = this.d / 100.0f;
+        float f5 = this.e;
+        char c = 2;
+        int i = 5;
+        char c2 = '\f';
+        char c3 = '\r';
+        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, f2, 0.5f, f3, 0.75f, f4, 1.0f, f5 / 100.0f, 1.001f, f5 / 100.0f};
+        int i2 = 100;
+        ArrayList arrayList = new ArrayList(100);
+        ArrayList arrayList2 = new ArrayList(100);
+        arrayList2.add(Float.valueOf(fArr[0]));
+        arrayList2.add(Float.valueOf(fArr[1]));
+        int i3 = 1;
+        while (i3 < i) {
+            int i4 = (i3 - 1) << 1;
+            float f6 = fArr[i4];
+            float f7 = fArr[i4 + 1];
+            int i5 = i3 << 1;
+            float f8 = fArr[i5];
+            float f9 = fArr[i5 + 1];
+            int i6 = i3 + 1;
+            int i7 = i6 << 1;
+            char c4 = c;
+            float f10 = fArr[i7];
+            char c5 = c2;
+            float f11 = fArr[i7 + 1];
+            int i8 = (i3 + 2) << 1;
+            float f12 = fArr[i8];
+            float f13 = fArr[i8 + 1];
+            char c6 = c3;
+            int i9 = 1;
+            while (i9 < i2) {
+                float f14 = i9 * 0.01f;
+                float f15 = f14 * f14;
+                float f16 = f15 * f14;
+                float z = ((((((f8 * 3.0f) - f6) - (f10 * 3.0f)) + f12) * f16) + ((((f10 * 4.0f) + ((f6 * 2.0f) - (f8 * 5.0f))) - f12) * f15) + rh4.z(f10, f6, f14, f8 * 2.0f)) * 0.5f;
+                float max = Math.max(0.0f, Math.min(1.0f, ((((((f9 * 3.0f) - f7) - (f11 * 3.0f)) + f13) * f16) + ((((4.0f * f11) + ((2.0f * f7) - (5.0f * f9))) - f13) * f15) + rh4.z(f11, f7, f14, f9 * 2.0f)) * 0.5f));
+                if (z > f6) {
+                    arrayList2.add(Float.valueOf(z));
+                    arrayList2.add(Float.valueOf(max));
                 }
-                i++;
+                if ((i9 - 1) % 2 == 0) {
+                    arrayList.add(Float.valueOf(max));
+                }
+                i9++;
+                i2 = 100;
             }
-            this.c.add(dh8Var);
-        } catch (Exception e) {
-            lk4.g(e, true);
+            arrayList2.add(Float.valueOf(f10));
+            arrayList2.add(Float.valueOf(f11));
+            i3 = i6;
+            c = c4;
+            c2 = c5;
+            c3 = c6;
+            i = 5;
+            i2 = 100;
         }
+        arrayList2.add(Float.valueOf(fArr[c2]));
+        arrayList2.add(Float.valueOf(fArr[c3]));
+        this.f = new float[arrayList.size()];
+        int i10 = 0;
+        while (true) {
+            float[] fArr2 = this.f;
+            if (i10 >= fArr2.length) {
+                break;
+            }
+            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
+            i10++;
+        }
+        int size = arrayList2.size();
+        float[] fArr3 = new float[size];
+        for (int i11 = 0; i11 < size; i11++) {
+            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
+        }
+        return fArr3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r10 < r11) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas, Paint paint, float f) {
-        float f2;
-        float f3;
-        if (this.b != f) {
-            this.b = f;
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            dh8 dh8Var = null;
-            dh8 dh8Var2 = null;
-            for (int i = 0; i < size; i++) {
-                dh8 dh8Var3 = (dh8) arrayList.get(i);
-                if (dh8Var2 != null) {
-                    float f4 = dh8Var2.b;
-                    f3 = dh8Var3.b;
-                }
-                f3 = dh8Var3.b;
-                if (f3 <= f) {
-                    dh8Var2 = dh8Var3;
-                }
-                if ((dh8Var == null || dh8Var.b > f3) && f3 >= f) {
-                    dh8Var = dh8Var3;
-                }
-            }
-            if (dh8Var == dh8Var2) {
-                dh8Var2 = null;
-            }
-            if (dh8Var2 != null && dh8Var == null) {
-                dh8Var = dh8Var2;
-                dh8Var2 = null;
-            }
-            if (dh8Var == null) {
-                return;
-            }
-            ArrayList arrayList2 = dh8Var.a;
-            if (dh8Var2 != null && dh8Var2.a.size() != arrayList2.size()) {
-                return;
-            }
-            this.a.reset();
-            int size2 = arrayList2.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                Object obj = dh8Var2 != null ? dh8Var2.a.get(i2) : null;
-                Object obj2 = arrayList2.get(i2);
-                if (obj != null && obj.getClass() != obj2.getClass()) {
-                    return;
-                }
-                if (dh8Var2 != null) {
-                    float f5 = dh8Var2.b;
-                    f2 = (f - f5) / (dh8Var.b - f5);
-                } else {
-                    f2 = 1.0f;
-                }
-                if (obj2 instanceof fh8) {
-                    fh8 fh8Var = (fh8) obj2;
-                    fh8 fh8Var2 = (fh8) obj;
-                    Path path = this.a;
-                    if (fh8Var2 != null) {
-                        float f6 = fh8Var2.a;
-                        float O = an.O(((fh8Var.a - f6) * f2) + f6);
-                        float f7 = fh8Var2.b;
-                        path.moveTo(O, an.O(((fh8Var.b - f7) * f2) + f7));
-                    } else {
-                        path.moveTo(an.O(fh8Var.a), an.O(fh8Var.b));
-                    }
-                } else if (obj2 instanceof eh8) {
-                    eh8 eh8Var = (eh8) obj2;
-                    eh8 eh8Var2 = (eh8) obj;
-                    Path path2 = this.a;
-                    if (eh8Var2 != null) {
-                        float f8 = eh8Var2.a;
-                        float O2 = an.O(((eh8Var.a - f8) * f2) + f8);
-                        float f9 = eh8Var2.b;
-                        path2.lineTo(O2, an.O(((eh8Var.b - f9) * f2) + f9));
-                    } else {
-                        path2.lineTo(an.O(eh8Var.a), an.O(eh8Var.b));
-                    }
-                } else if (obj2 instanceof ch8) {
-                    ch8 ch8Var = (ch8) obj2;
-                    ch8 ch8Var2 = (ch8) obj;
-                    Path path3 = this.a;
-                    if (ch8Var2 != null) {
-                        float f10 = ch8Var2.c;
-                        float O3 = an.O(((ch8Var.c - f10) * f2) + f10);
-                        float f11 = ch8Var2.d;
-                        float O4 = an.O(((ch8Var.d - f11) * f2) + f11);
-                        float f12 = ch8Var2.e;
-                        float O5 = an.O(((ch8Var.e - f12) * f2) + f12);
-                        float f13 = ch8Var2.f;
-                        float O6 = an.O(((ch8Var.f - f13) * f2) + f13);
-                        float f14 = ch8Var2.a;
-                        float O7 = an.O(((ch8Var.a - f14) * f2) + f14);
-                        float f15 = ch8Var2.b;
-                        path3.cubicTo(O3, O4, O5, O6, O7, an.O(((ch8Var.b - f15) * f2) + f15));
-                    } else {
-                        path3.cubicTo(an.O(ch8Var.c), an.O(ch8Var.d), an.O(ch8Var.e), an.O(ch8Var.f), an.O(ch8Var.a), an.O(ch8Var.b));
-                    }
-                }
-            }
-            this.a.close();
-        }
-        canvas.drawPath(this.a, paint);
+    public final boolean b() {
+        return ((double) Math.abs(this.a - 0.0f)) < 1.0E-5d && ((double) Math.abs(this.b - 25.0f)) < 1.0E-5d && ((double) Math.abs(this.c - 50.0f)) < 1.0E-5d && ((double) Math.abs(this.d - 75.0f)) < 1.0E-5d && ((double) Math.abs(this.e - 100.0f)) < 1.0E-5d;
+    }
+
+    public final void c(NativeByteBuffer nativeByteBuffer) {
+        this.a = nativeByteBuffer.readFloat(true);
+        this.b = nativeByteBuffer.readFloat(true);
+        this.c = nativeByteBuffer.readFloat(true);
+        this.d = nativeByteBuffer.readFloat(true);
+        this.e = nativeByteBuffer.readFloat(true);
+    }
+
+    public final void d(NativeByteBuffer nativeByteBuffer) {
+        nativeByteBuffer.writeFloat(this.a);
+        nativeByteBuffer.writeFloat(this.b);
+        nativeByteBuffer.writeFloat(this.c);
+        nativeByteBuffer.writeFloat(this.d);
+        nativeByteBuffer.writeFloat(this.e);
     }
 }

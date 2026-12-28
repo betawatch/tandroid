@@ -1,149 +1,95 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class abb implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hdb b;
-    public final /* synthetic */ a85[] c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class abb extends cg0 implements uv7 {
+    public final int K;
+    public int L;
+    public String M;
 
-    public /* synthetic */ abb(hdb hdbVar, a85[] a85VarArr, byte b) {
-        this.a = b;
-        this.b = hdbVar;
-        this.c = a85VarArr;
+    public abb(Context context, int i) {
+        super(context);
+        this.M = "tg_placeholders_android";
+        this.K = i;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        a85[] a85VarArr = this.c;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                a85 a85Var = a85VarArr[0];
-                if (a85Var != null) {
-                    a85Var.dismiss();
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.A0) {
+            if (this.M.equals((String) objArr[0])) {
+                v();
+            }
+        }
+    }
+
+    @Override // cg0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        yv7.f(this.K).b(this, yv7.A0);
+    }
+
+    @Override // cg0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yv7.f(this.K).n(this, yv7.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.L != i) {
+            this.L = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.M = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void v() {
+        TLRPC.Document document;
+        lob d;
+        int i = this.K;
+        TLRPC.TL_messages_stickerSet r0 = sy6.e0(i).r0(this.M);
+        if (r0 == null) {
+            r0 = sy6.e0(i).p0(this.M);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.L;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? at3.d(document.thumbs, aje.W6, 0.2f, false) : null;
+                if (d != null) {
+                    d.d = 512;
+                    d.e = 512;
                 }
-                this.b.M1(l.longValue());
-                break;
-            default:
-                Long l2 = (Long) obj;
-                long longValue = l2.longValue();
-                hdb hdbVar = this.b;
-                if (longValue != -97) {
-                    if (l2.longValue() != -99 && l2.longValue() != -98) {
-                        long longValue2 = l2.longValue();
-                        a85 a85Var2 = a85VarArr[0];
-                        TL_stars.TL_starGiftUnique A1 = hdbVar.A1();
-                        if (hdbVar.I2() != null && A1 != null && !TextUtils.isEmpty(A1.slug)) {
-                            df dfVar = new df(3, hdbVar.K0, hdbVar.getContext());
-                            dfVar.r(300L);
-                            ybd ybdVar = new ybd();
-                            ybdVar.peer = wp7.w1(hdbVar.a).n1(longValue2);
-                            ybdVar.slug = A1.slug;
-                            ConnectionsManager.getInstance(hdbVar.a).sendRequestTyped(ybdVar, new oc((byte) 0), new es3(hdbVar, dfVar, a85Var2, longValue2));
-                            break;
-                        }
-                    }
+                if (document == null) {
+                    o(yt5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
                 } else {
-                    a85 a85Var3 = a85VarArr[0];
-                    TL_stars.TL_starGiftUnique A12 = hdbVar.A1();
-                    if (hdbVar.I2() != null && A12 != null && !TextUtils.isEmpty(A12.slug)) {
-                        long e = aee.h(hdbVar.a).e();
-                        TextView textView = new TextView(hdbVar.getContext());
-                        textView.setTextSize(1, 13.0f);
-                        int i = fqd.l5;
-                        hrd.X(textView, i, hdbVar.K0);
-                        textView.setGravity(17);
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
-                        spannableStringBuilder.setSpan(new xn6(an.M(160.0f), textView), 0, spannableStringBuilder.length(), 33);
-                        textView.setText(spannableStringBuilder);
-                        inc[] incVarArr = new inc[1];
-                        long[] jArr = new long[1];
-                        Runnable[] runnableArr = new Runnable[1];
-                        boolean[] zArr = new boolean[1];
-                        ybd ybdVar2 = new ybd();
-                        ybdVar2.peer = wp7.w1(hdbVar.a).n1(e);
-                        ybdVar2.slug = A12.slug;
-                        ConnectionsManager.getInstance(hdbVar.a).sendRequestTyped(ybdVar2, new oc((byte) 0), new sf5(hdbVar, zArr, textView, incVarArr, runnableArr, jArr, (byte) 5));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hdbVar.K0, hdbVar.getContext());
-                        String M0 = oo6.M0(2131749985, null);
-                        df dfVar2 = alertDialog$Builder.a;
-                        dfVar2.V = M0;
-                        dfVar2.X = oo6.M0(2131749983, null);
-                        TLRPC.User f = aee.h(hdbVar.a).f();
-                        LinearLayout linearLayout = new LinearLayout(hdbVar.getContext());
-                        linearLayout.setOrientation(1);
-                        FrameLayout frameLayout = new FrameLayout(hdbVar.getContext());
-                        int M = an.M(20.0f);
-                        int i2 = fqd.d5;
-                        ShapeDrawable Z = fqd.Z(M, fqd.q1(0.045f, fqd.u0(i2, hdbVar.K0)));
-                        drd K = hrd.K(0.045f, i2);
-                        bqd bqdVar = hdbVar.K0;
-                        frameLayout.setBackground(Z);
-                        hrd.j(frameLayout, Z, K, null, bqdVar);
-                        vg0 vg0Var = new vg0(hdbVar.getContext());
-                        vg0Var.setRoundRadius(an.M(21.0f));
-                        je0 je0Var = new je0((bqd) null);
-                        je0Var.q(f);
-                        vg0Var.g(f, je0Var);
-                        frameLayout.addView(vg0Var, hyg.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-                        TextView textView2 = new TextView(hdbVar.getContext());
-                        rw2.t(textView2, 1, 16.0f);
-                        hrd.X(textView2, i2, hdbVar.K0);
-                        textView2.setSingleLine();
-                        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                        textView2.setEllipsize(truncateAt);
-                        textView2.setText(o24.m(nee.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                        frameLayout.addView(textView2, hyg.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
-                        TextView textView3 = new TextView(hdbVar.getContext());
-                        textView3.setTextSize(1, 14.0f);
-                        hrd.X(textView3, i, hdbVar.K0);
-                        textView3.setSingleLine();
-                        textView3.setEllipsize(truncateAt);
-                        if (f != null) {
-                            if (!TextUtils.isEmpty(f.phone)) {
-                                textView3.setText(wm8.g().f("+" + f.phone));
-                            } else if (nee.p(f) != null) {
-                                textView3.setText("@" + nee.p(f));
-                            }
-                        }
-                        frameLayout.addView(textView3, hyg.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
-                        linearLayout.addView(frameLayout, hyg.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
-                        TextView textView4 = new TextView(hdbVar.getContext());
-                        textView4.setTextSize(1, 15.0f);
-                        hrd.X(textView4, i2, hdbVar.K0);
-                        dd9.p(textView4, 17, null, 2131749986);
-                        linearLayout.addView(textView4, hyg.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
-                        LinearLayout linearLayout2 = new LinearLayout(hdbVar.getContext());
-                        linearLayout2.setOrientation(0);
-                        linearLayout2.setGravity(16);
-                        hdbVar.Y0(linearLayout2, R.drawable.msg_openprofile, 14, i, oo6.M0(2131747936, null), true);
-                        hdbVar.Y0(linearLayout2, R.drawable.menu_gift, 14, i, oo6.M0(2131746240, null), false);
-                        linearLayout.addView(linearLayout2, hyg.t(-2, -2, 1, 0, 7, 0, 3));
-                        linearLayout.addView(textView, hyg.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                        alertDialog$Builder.n(linearLayout);
-                        dfVar2.K = (byte) 20;
-                        alertDialog$Builder.j(oo6.M0(2131749987, null), new kr1(hdbVar, e, incVarArr, jArr, a85Var3));
-                        alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-                        dfVar2.setOnDismissListener(new bh(zArr, runnableArr, (byte) 15));
-                        dfVar2.show();
-                        break;
-                    }
+                    this.a.f();
+                    sy6.e0(i).f1(this.M, false, tL_messages_stickerSet == null);
+                    return;
                 }
-                break;
+            }
+        }
+        document = null;
+        d = document != null ? at3.d(document.thumbs, aje.W6, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
         }
     }
 }

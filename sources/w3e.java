@@ -1,32 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w3e implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y3e b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class w3e extends TLMethod {
+    public boolean disabled;
+    private int flags;
+    public p5c peer;
 
-    public /* synthetic */ w3e(y3e y3eVar, byte b) {
-        this.a = b;
-        this.b = y3eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        y3e y3eVar = this.b;
-        switch (b) {
-            case 0:
-                y3eVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y3eVar.h();
-                y3eVar.g();
-                break;
-            default:
-                y3eVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                y3eVar.h.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.togglePeerTranslations";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-461589127);
+        int flag = TLObject.setFlag(this.flags, 1, this.disabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

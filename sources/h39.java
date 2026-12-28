@@ -1,18 +1,24 @@
 // default package
 
-import org.telegram.ui.PrivacyControlActivity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class h39 extends kh3 {
-    public final /* synthetic */ PrivacyControlActivity F;
+public final class h39 {
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public h39(PrivacyControlActivity privacyControlActivity) {
-        this.F = privacyControlActivity;
-    }
-
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        this.F.c.invalidate();
+    public final void a() {
+        this.c = true;
+        if (this.e) {
+            return;
+        }
+        this.d = true;
+        this.b.recycle();
     }
 }

@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u87 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v87 b;
+import android.widget.PopupWindow;
 
-    public /* synthetic */ u87(v87 v87Var, byte b) {
-        this.a = b;
-        this.b = v87Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class u87 implements PopupWindow.OnDismissListener {
+    public final /* synthetic */ w87 a;
+
+    public u87(w87 w87Var) {
+        this.a = w87Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.b();
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        this.a.c();
     }
 }

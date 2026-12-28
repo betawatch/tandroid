@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class OpusDred {
     private static final long DOWNLOAD_TIMEOUT_MS = 120000;
@@ -34,7 +34,7 @@ public final class OpusDred {
     private static boolean waitedInVain;
     private static final ArrayList<Runnable> waiters = new ArrayList<>();
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static final class GroupSettings {
         public static final GroupSettings NONE = new GroupSettings(null, 0, false);
         public final int fixedPacketLossPercent;
@@ -53,13 +53,13 @@ public final class OpusDred {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void download(int i) {
-        if (!aee.h(i).o()) {
-            failed(jl4.p(i, "account ", " is not logged in"));
+        if (!b6f.h(i).o()) {
+            failed(rh4.p(i, "account ", " is not logged in"));
             return;
         }
-        h7d h7dVar = new h7d();
-        h7dVar.version = 1;
-        ConnectionsManager.getInstance(i).sendRequest(h7dVar, new vy0(i, (byte) 5));
+        p0e p0eVar = new p0e();
+        p0eVar.version = 1;
+        ConnectionsManager.getInstance(i).sendRequest(p0eVar, new vx0(i, (byte) 5));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -84,7 +84,7 @@ public final class OpusDred {
     }
 
     private static void failed(String str) {
-        lk4.d("OpusDred: no weights: " + str);
+        tg4.d("OpusDred: no weights: " + str);
         lastFailureTime = SystemClock.elapsedRealtime();
         downloadEnded();
     }
@@ -102,19 +102,19 @@ public final class OpusDred {
     }
 
     private static int groupLossPercent(int i) {
-        return wp7.w1(i).r4.P.f();
+        return gj7.w1(i).r4.P.f();
     }
 
     private static boolean isGroupReceiveKilled(int i) {
-        return wp7.w1(i).r4.Q.f;
+        return gj7.w1(i).r4.Q.f;
     }
 
     private static boolean isKilled(int i) {
-        return wp7.w1(i).r4.R.f;
+        return gj7.w1(i).r4.R.f;
     }
 
     private static boolean isLowEndDevice() {
-        return pwa.o() == 0;
+        return fna.o() == 0;
     }
 
     private static boolean isSavedBlob(File file) {
@@ -140,7 +140,7 @@ public final class OpusDred {
                 } finally {
                 }
             } catch (Exception e) {
-                lk4.g(e, true);
+                tg4.g(e, true);
             }
         }
         return false;
@@ -157,8 +157,8 @@ public final class OpusDred {
         String str;
         if (tLObject instanceof Vector) {
             Vector vector = (Vector) tLObject;
-            if (!vector.objects.isEmpty() && (vector.objects.get(0) instanceof ffc)) {
-                document = ((ffc) vector.objects.get(0)).document;
+            if (!vector.objects.isEmpty() && (vector.objects.get(0) instanceof r1d)) {
+                document = ((r1d) vector.objects.get(0)).document;
                 if (document == null && document.size == WEIGHTS_SIZE) {
                     loadDocument(i, document);
                     return;
@@ -181,24 +181,24 @@ public final class OpusDred {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$download$8(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        an.h3(new nf5((Object) tLObject, (Object) tL_error, i, (byte) 22));
+        nm.h3(new lb5((Object) tLObject, (Object) tL_error, i, (byte) 22));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$loadDocument$10(File file) {
-        an.h3(new is3((byte) 4, save(file)));
+        nm.h3(new ip3((byte) 4, save(file)));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$loadDocument$11(String str, q28 q28Var, m28[] m28VarArr, int i, TLRPC.Document document, int i2, int i3, Object[] objArr) {
+    public static void lambda$loadDocument$11(String str, yv7 yv7Var, uv7[] uv7VarArr, int i, TLRPC.Document document, int i2, int i3, Object[] objArr) {
         File M;
         if (objArr.length < 1 || !str.equals(objArr[0])) {
             return;
         }
-        q28Var.n(m28VarArr[0], q28.a2);
-        m28 m28Var = m28VarArr[0];
-        int i4 = q28.b2;
-        q28Var.n(m28Var, i4);
+        yv7Var.n(uv7VarArr[0], yv7.a2);
+        uv7 uv7Var = uv7VarArr[0];
+        int i4 = yv7.b2;
+        yv7Var.n(uv7Var, i4);
         if (i2 == i4) {
             failed("download failed");
             return;
@@ -207,18 +207,18 @@ public final class OpusDred {
             Object obj = objArr[1];
             if (obj instanceof File) {
                 M = (File) obj;
-                Utilities.e.b(new tt3(M, (byte) 3));
+                Utilities.e.b(new tq3(M, (byte) 3));
             }
         }
-        gk4.I(i);
-        M = gk4.M(document, null, true, true);
-        Utilities.e.b(new tt3(M, (byte) 3));
+        og4.I(i);
+        M = og4.M(document, null, true, true);
+        Utilities.e.b(new tq3(M, (byte) 3));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static void lambda$loadDocument$12(q28 q28Var, m28[] m28VarArr) {
-        q28Var.n(m28VarArr[0], q28.a2);
-        q28Var.n(m28VarArr[0], q28.b2);
+    public static void lambda$loadDocument$12(yv7 yv7Var, uv7[] uv7VarArr) {
+        yv7Var.n(uv7VarArr[0], yv7.a2);
+        yv7Var.n(uv7VarArr[0], yv7.b2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -228,7 +228,7 @@ public final class OpusDred {
             return;
         }
         verifiedPath = weightsFile().getAbsolutePath();
-        lk4.b("OpusDred: weights saved");
+        tg4.b("OpusDred: weights saved");
         downloadEnded();
     }
 
@@ -246,11 +246,11 @@ public final class OpusDred {
             File weightsFile = weightsFile();
             if (isSavedBlob(weightsFile) || (weightsFile.exists() && isTheBlob(weightsFile) && markSaved(weightsFile))) {
                 verifiedPath = weightsFile.getAbsolutePath();
-                an.h3(new i07((byte) 8));
+                nm.h3(new yt6((byte) 8));
                 return;
             }
         }
-        an.h3(new wy0(i, (byte) 10));
+        nm.h3(new wx0(i, (byte) 10));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -262,8 +262,8 @@ public final class OpusDred {
             downloading = true;
             int i2 = downloadGeneration + 1;
             downloadGeneration = i2;
-            an.i3(new wy0(i2, (byte) 11), DOWNLOAD_TIMEOUT_MS);
-            Utilities.e.b(new wy0(i, (byte) 8));
+            nm.i3(new wx0(i2, (byte) 11), DOWNLOAD_TIMEOUT_MS);
+            Utilities.e.b(new wx0(i, (byte) 8));
         }
     }
 
@@ -274,7 +274,7 @@ public final class OpusDred {
         }
         zArr[0] = true;
         waiters.remove(runnableArr[0]);
-        an.r(runnableArr2[0]);
+        nm.r(runnableArr2[0]);
         runnable.run();
     }
 
@@ -284,7 +284,7 @@ public final class OpusDred {
             return;
         }
         waitedInVain = true;
-        lk4.b("OpusDred: no weights after 2000 ms, the call starts without DRED");
+        tg4.b("OpusDred: no weights after 2000 ms, the call starts without DRED");
         runnableArr[0].run();
     }
 
@@ -296,26 +296,26 @@ public final class OpusDred {
         }
         boolean[] zArr = new boolean[1];
         Runnable[] runnableArr = new Runnable[1];
-        runnableArr[0] = new cb7(zArr, runnableArr, r4, runnable, (byte) 15);
-        Runnable[] runnableArr2 = {new sk7(zArr, runnableArr, (byte) 1)};
+        runnableArr[0] = new t47(zArr, runnableArr, r4, runnable, (byte) 15);
+        Runnable[] runnableArr2 = {new de7(zArr, runnableArr, (byte) 1)};
         waiters.add(runnableArr[0]);
-        an.i3(runnableArr2[0], GROUP_CALL_WAIT_MS);
+        nm.i3(runnableArr2[0], GROUP_CALL_WAIT_MS);
     }
 
     private static void loadDocument(final int i, final TLRPC.Document document) {
-        final String t = gk4.t(null, document);
-        final q28 f = q28.f(i);
-        m28 m28Var = new m28() { // from class: p98
-            @Override // m28
+        final String t = og4.t(null, document);
+        final yv7 f = yv7.f(i);
+        uv7 uv7Var = new uv7() { // from class: w28
+            @Override // uv7
             public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
                 OpusDred.lambda$loadDocument$11(t, f, r3, i, document, i2, i3, objArr);
             }
         };
-        final m28[] m28VarArr = {m28Var};
-        f.a(m28Var, q28.a2);
-        f.a(m28VarArr[0], q28.b2);
-        downloadCleanup = new r88(f, m28VarArr);
-        gk4.I(i).a0(document, null, 3, 1);
+        final uv7[] uv7VarArr = {uv7Var};
+        f.a(uv7Var, yv7.a2);
+        f.a(uv7VarArr[0], yv7.b2);
+        downloadCleanup = new z18(f, uv7VarArr);
+        og4.I(i).a0(document, null, 3, 1);
     }
 
     private static boolean markSaved(File file) {
@@ -327,11 +327,11 @@ public final class OpusDred {
         if (verifiedPath != null || isKilled(i)) {
             return;
         }
-        an.h3(new wy0(i, (byte) 9));
+        nm.h3(new wx0(i, (byte) 9));
     }
 
     private static SharedPreferences prefs() {
-        return wp7.g1();
+        return gj7.g1();
     }
 
     private static boolean save(File file) {
@@ -368,7 +368,7 @@ public final class OpusDred {
                     } finally {
                     }
                 } catch (Exception e) {
-                    lk4.g(e, true);
+                    tg4.g(e, true);
                     file2.delete();
                     return false;
                 }
@@ -398,7 +398,7 @@ public final class OpusDred {
             runnable.run();
         } else {
             prefetch(i);
-            an.h3(new sx2(runnable, (byte) 3));
+            nm.h3(new av2(runnable, (byte) 3));
         }
     }
 }

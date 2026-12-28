@@ -1,53 +1,60 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vae extends ReplacementSpan {
-    public final n44 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vae extends TLMethod {
+    public uac area;
+    private int flags;
+    public String hashtag;
+    public int limit;
+    public String offset;
+    public p5c peer;
 
-    public vae(n44 n44Var) {
-        b3h.a(n44Var, "metadata cannot be null");
-        this.b = n44Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        shd shdVar;
+        if (-488736969 != i) {
+            shdVar = null;
+        } else {
+            shdVar = new shd();
+            shdVar.stories = new ArrayList<>();
+            shdVar.chats = new ArrayList<>();
+            shdVar.users = new ArrayList<>();
+        }
+        return (shd) TLObject.TLdeserialize("stories.foundStories", shdVar, inputSerializedData, i, z);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        e44.a().getClass();
-        n44 n44Var = this.b;
-        e4f e4fVar = n44Var.b;
-        Typeface typeface = (Typeface) e4fVar.e;
-        Typeface typeface2 = paint.getTypeface();
-        paint.setTypeface(typeface);
-        canvas.drawText((char[]) e4fVar.c, n44Var.a << 1, 2, f, i4, paint);
-        paint.setTypeface(typeface2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.searchPosts";
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        n44 n44Var = this.b;
-        this.c = abs / (n44Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
-        bt7 b = n44Var.b();
-        int a = b.a(14);
-        if (a != 0) {
-            b.b.getShort(a + b.a);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-780072697);
+        int flag = TLObject.setFlag(this.flags, 1, this.hashtag != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.area != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.peer != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.hashtag);
         }
-        short s = (short) ((n44Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.area.serializeToStream(outputSerializedData);
         }
-        return s;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

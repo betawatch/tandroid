@@ -1,61 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class hc0 {
-    public final Integer a;
-    public final Object b;
-    public final q29 c;
-    public final bd0 d;
+public final class hc0 extends cs7 {
+    public final bs7 a;
+    public final as7 b;
 
-    public hc0(Integer num, Object obj, q29 q29Var, bd0 bd0Var) {
-        this.a = num;
-        if (obj == null) {
-            j9f.i("Null payload");
-            throw null;
-        }
-        this.b = obj;
-        this.c = q29Var;
-        this.d = bd0Var;
-    }
-
-    public static hc0 a(Object obj) {
-        return new hc0(null, obj, q29.a, null);
+    public hc0(bs7 bs7Var, as7 as7Var) {
+        this.a = bs7Var;
+        this.b = as7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof hc0)) {
-            return false;
-        }
-        hc0 hc0Var = (hc0) obj;
-        Integer num = hc0Var.a;
-        Integer num2 = this.a;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
+        if (obj instanceof cs7) {
+            cs7 cs7Var = (cs7) obj;
+            bs7 bs7Var = this.a;
+            if (bs7Var != null ? bs7Var.equals(((hc0) cs7Var).a) : ((hc0) cs7Var).a == null) {
+                as7 as7Var = this.b;
+                hc0 hc0Var = (hc0) cs7Var;
+                if (as7Var != null ? as7Var.equals(hc0Var.b) : hc0Var.b == null) {
+                    return true;
+                }
             }
-        } else if (!num2.equals(num)) {
-            return false;
         }
-        if (!this.b.equals(hc0Var.b) || !this.c.equals(hc0Var.c)) {
-            return false;
-        }
-        bd0 bd0Var = hc0Var.d;
-        bd0 bd0Var2 = this.d;
-        return bd0Var2 == null ? bd0Var == null : bd0Var2.equals(bd0Var);
+        return false;
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        bd0 bd0Var = this.d;
-        return (hashCode ^ (bd0Var != null ? bd0Var.hashCode() : 0)) * 1000003;
+        bs7 bs7Var = this.a;
+        int hashCode = ((bs7Var == null ? 0 : bs7Var.hashCode()) ^ 1000003) * 1000003;
+        as7 as7Var = this.b;
+        return hashCode ^ (as7Var != null ? as7Var.hashCode() : 0);
     }
 
     public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

@@ -1,32 +1,20 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class rm5 implements Runnable {
-    public final /* synthetic */ sm5 a;
-
-    public rm5(sm5 sm5Var) {
-        this.a = sm5Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class rm5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, yv7.C4, 10, -2013375, -1482439, -7666429, 500, 900, yv7.d3, 7, -1214690, -1214690, -6606592, yv7.Y3, 600, yv7.f2, 4, -1926647, -1926647, -6668800, 100, yv7.W4, yv7.u1, 3, -12539616, -12539616, -15244800, 50, yv7.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || !sharedInstance.isMicMute()) {
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || xg2.w(14, sharedInstance.getChat())) {
-            sm5 sm5Var = this.a;
-            an.i3(sm5Var.f, 90L);
-            try {
-                sm5Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = gj7.w1(i).Z3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
             }
-            sm5Var.c = true;
         }
+        return 0;
     }
 }

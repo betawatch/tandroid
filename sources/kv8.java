@@ -1,105 +1,182 @@
 // default package
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import java.util.List;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class kv8 {
-    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
-        builder.addCustomAction(customAction);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class kv8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public wl2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new z40((byte) 4));
+
+    public kv8(zx1 zx1Var, zx1 zx1Var2) {
     }
 
-    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
-        return builder.build();
+    public static String b(String str) {
+        String lowerCase;
+        if (str == null) {
+            return "";
+        }
+        lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        switch (lowerCase) {
+            case "c#":
+                return "csharp";
+            case "fc":
+                return "func";
+            case "c++":
+                return "cpp";
+            case "fif":
+                return "fift";
+            case "tl-b":
+                return "tlb";
+            default:
+                return lowerCase;
+        }
     }
 
-    public static PlaybackState c(PlaybackState.Builder builder) {
-        return builder.build();
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        wl2 a = zx1.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            tg4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    tg4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    tg4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
+        }
     }
 
-    public static PlaybackState.Builder d() {
-        return new PlaybackState.Builder();
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (!it.hasNext()) {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new fv8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+                ArrayList arrayList = (ArrayList) it.next();
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((jv8) obj).a = null;
+                }
+            }
+        }
     }
 
-    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
-        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    public final void d(iv8 iv8Var, dy3 dy3Var) {
+        gv8 gv8Var = new gv8(iv8Var, dy3Var);
+        long j = gv8Var.b;
+        if (j > 8388608) {
+            return;
+        }
+        LinkedHashMap linkedHashMap = this.c;
+        linkedHashMap.put(iv8Var, gv8Var);
+        this.e += j;
+        while (true) {
+            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                return;
+            }
+            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+            this.e -= ((gv8) entry.getValue()).b;
+            linkedHashMap.remove(entry.getKey());
+        }
     }
 
-    public static String f(PlaybackState.CustomAction customAction) {
-        return customAction.getAction();
-    }
-
-    public static long g(PlaybackState playbackState) {
-        return playbackState.getActions();
-    }
-
-    public static long h(PlaybackState playbackState) {
-        return playbackState.getActiveQueueItemId();
-    }
-
-    public static long i(PlaybackState playbackState) {
-        return playbackState.getBufferedPosition();
-    }
-
-    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
-        return playbackState.getCustomActions();
-    }
-
-    public static CharSequence k(PlaybackState playbackState) {
-        return playbackState.getErrorMessage();
-    }
-
-    public static Bundle l(PlaybackState.CustomAction customAction) {
-        return customAction.getExtras();
-    }
-
-    public static int m(PlaybackState.CustomAction customAction) {
-        return customAction.getIcon();
-    }
-
-    public static long n(PlaybackState playbackState) {
-        return playbackState.getLastPositionUpdateTime();
-    }
-
-    public static CharSequence o(PlaybackState.CustomAction customAction) {
-        return customAction.getName();
-    }
-
-    public static float p(PlaybackState playbackState) {
-        return playbackState.getPlaybackSpeed();
-    }
-
-    public static long q(PlaybackState playbackState) {
-        return playbackState.getPosition();
-    }
-
-    public static int r(PlaybackState playbackState) {
-        return playbackState.getState();
-    }
-
-    public static void s(PlaybackState.Builder builder, long j) {
-        builder.setActions(j);
-    }
-
-    public static void t(PlaybackState.Builder builder, long j) {
-        builder.setActiveQueueItemId(j);
-    }
-
-    public static void u(PlaybackState.Builder builder, long j) {
-        builder.setBufferedPosition(j);
-    }
-
-    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
-        builder.setErrorMessage(charSequence);
-    }
-
-    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
-        builder.setState(i, j, f, j2);
+    public final jv8 e(String str, String str2, hv8 hv8Var) {
+        if (str == null) {
+            throw null;
+        }
+        iv8 iv8Var = new iv8(str, b(str2));
+        jv8 jv8Var = new jv8();
+        jv8Var.a = hv8Var;
+        synchronized (this.a) {
+            if (this.f) {
+                throw new IllegalStateException("Service is closed");
+            }
+            ArrayList arrayList = (ArrayList) this.d.get(iv8Var);
+            if (arrayList != null) {
+                arrayList.add(jv8Var);
+                return jv8Var;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(jv8Var);
+            this.d.put(iv8Var, arrayList2);
+            this.b.execute(new nd8(this, iv8Var, (byte) 25));
+            return jv8Var;
+        }
     }
 }

@@ -1,36 +1,188 @@
 // default package
 
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ke7 extends xq {
-    public final /* synthetic */ pe7 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ke7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public ke7(pe7 pe7Var) {
-        this.c = pe7Var;
+    public /* synthetic */ ke7(g36 g36Var, long j, boolean z, v0e v0eVar) {
+        this.a = (byte) 2;
+        this.d = g36Var;
+        this.c = j;
+        this.b = z;
+        this.e = v0eVar;
     }
 
-    @Override // xq
-    public final int i(int i) {
-        pe7 pe7Var = this.c;
-        ge7 ge7Var = pe7Var.f;
-        if (i == 0) {
-            return 100;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ArrayList arrayList;
+        ibc rbcVar;
+        byte b = this.a;
+        byte b2 = 10;
+        boolean z = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                gj7 gj7Var = (gj7) obj2;
+                tub tubVar = (tub) obj;
+                k6d k6dVar = (k6d) tLObject;
+                if (k6dVar != null) {
+                    TLRPC.ChannelParticipant channelParticipant = k6dVar.participant;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantSelf) {
+                        TLRPC.TL_channelParticipantSelf tL_channelParticipantSelf = (TLRPC.TL_channelParticipantSelf) channelParticipant;
+                        byte b3 = 1;
+                        if (tubVar.megagroup) {
+                            xl7 messagesStorage = gj7Var.getMessagesStorage();
+                            long j = tubVar.id;
+                            messagesStorage.getClass();
+                            CountDownLatch countDownLatch = new CountDownLatch(1);
+                            boolean[] zArr = new boolean[1];
+                            messagesStorage.a.b(new uj7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
+                            try {
+                                countDownLatch.await();
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                            if (zArr[0]) {
+                            }
+                        }
+                        nm.h3(new d77(gj7Var, k6dVar, b2));
+                        gj7Var.getMessagesStorage().r1(k6dVar.users, k6dVar.chats, true, true);
+                        long j2 = this.c;
+                        if (z && Math.abs(gj7Var.getConnectionsManager().getCurrentTime() - k6dVar.participant.date) < 86400) {
+                            xl7 messagesStorage2 = gj7Var.getMessagesStorage();
+                            messagesStorage2.getClass();
+                            CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                            boolean[] zArr2 = new boolean[1];
+                            messagesStorage2.a.b(new uj7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
+                            try {
+                                countDownLatch2.await();
+                            } catch (Exception e2) {
+                                messagesStorage2.p(e2, true);
+                            }
+                            if (!zArr2[0]) {
+                                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                                tL_messageService.flags = 256;
+                                int i = gj7Var.getUserConfig().i();
+                                tL_messageService.id = i;
+                                tL_messageService.local_id = i;
+                                tL_messageService.date = k6dVar.participant.date;
+                                tic ticVar = new tic();
+                                tL_messageService.from_id = ticVar;
+                                ticVar.user_id = k6dVar.participant.inviter_id;
+                                pic picVar = new pic();
+                                tL_messageService.peer_id = picVar;
+                                picVar.channel_id = j2;
+                                tL_messageService.media_unread = true;
+                                tL_messageService.unread = true;
+                                tL_messageService.post = true;
+                                if (tL_channelParticipantSelf.via_invite && tL_channelParticipantSelf.inviter_id == gj7Var.getUserConfig().e()) {
+                                    rbcVar = new ccc();
+                                    tL_messageService.action = rbcVar;
+                                } else {
+                                    rbcVar = new rbc();
+                                    tL_messageService.action = rbcVar;
+                                }
+                                rbcVar.users.add(Long.valueOf(gj7Var.getUserConfig().e()));
+                                tL_messageService.dialog_id = -j2;
+                                gj7Var.getUserConfig().u(false);
+                                arrayList = new ArrayList();
+                                ArrayList arrayList2 = new ArrayList();
+                                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
+                                for (int i2 = 0; i2 < k6dVar.users.size(); i2++) {
+                                    qzc qzcVar = k6dVar.users.get(i2);
+                                    concurrentHashMap.put(Long.valueOf(qzcVar.id), qzcVar);
+                                }
+                                arrayList2.add(tL_messageService);
+                                arrayList.add(new xa7(gj7Var.currentAccount, (TLRPC.Message) tL_messageService, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
+                                if (tL_messageService.from_id.user_id != gj7Var.getUserConfig().e()) {
+                                    gj7Var.getMessagesStorage().a.b(new pd7(gj7Var, arrayList, b3));
+                                }
+                                gj7Var.getMessagesStorage().o1(arrayList2, true, true, false, 0, false, 0, 0L);
+                                ArrayList arrayList3 = arrayList;
+                                xl7 messagesStorage3 = gj7Var.getMessagesStorage();
+                                messagesStorage3.a.b(new xj7(messagesStorage3, k6dVar.participant.inviter_id, j2, (byte) 1));
+                                nm.h3(new kg7((Object) gj7Var, j2, (Object) arrayList3, (Object) k6dVar, (byte) 15));
+                                break;
+                            }
+                        }
+                        arrayList = null;
+                        ArrayList arrayList32 = arrayList;
+                        xl7 messagesStorage32 = gj7Var.getMessagesStorage();
+                        messagesStorage32.a.b(new xj7(messagesStorage32, k6dVar.participant.inviter_id, j2, (byte) 1));
+                        nm.h3(new kg7((Object) gj7Var, j2, (Object) arrayList32, (Object) k6dVar, (byte) 15));
+                    }
+                }
+                break;
+            case 1:
+                ru0 ru0Var = (ru0) obj2;
+                ru0Var.getClass();
+                nm.h3(new mu0(ru0Var, tL_error, tLObject, (TwoStepVerificationActivity) obj, this.b, this.c));
+                break;
+            case 2:
+                g36 g36Var = (g36) obj2;
+                v0e v0eVar = (v0e) obj;
+                if (tLObject instanceof sad) {
+                    gj7.w1(g36Var.a).f4(((sad) tLObject).updates, false);
+                } else if (tLObject instanceof tad) {
+                    nm.h3(new b36(g36Var, (tad) tLObject, this.c, (byte) 0));
+                }
+                nm.h3(new di((Object) g36Var, (Object) tL_error, this.b, (Object) v0eVar, (byte) 22));
+                break;
+            case 3:
+                nm.h3(new mu0((zc6) obj2, tLObject, this.c, (String) obj, this.b, tL_error));
+                break;
+            default:
+                gj7 gj7Var2 = (gj7) obj2;
+                qzc qzcVar2 = (qzc) obj;
+                if (tL_error == null) {
+                    if (tLObject instanceof ezc) {
+                        gj7Var2.f4((ezc) tLObject, false);
+                    }
+                    if (z && !n6f.D(qzcVar2)) {
+                        nm.i3(new fh7(gj7Var2, this.c, b2), 1000L);
+                        break;
+                    }
+                }
+                break;
         }
-        int i2 = i - 1;
-        Object J = ge7Var.J(i2);
-        if (J instanceof g2c) {
-            return 100;
-        }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (ge7Var.I() != null || ge7Var.Y != null) {
-            i = i2;
-        }
-        je7 je7Var = pe7Var.d;
-        je7Var.z1();
-        return je7Var.R.get(i);
+    }
+
+    public /* synthetic */ ke7(byte b, long j, uv7 uv7Var, Object obj, boolean z) {
+        this.a = b;
+        this.d = uv7Var;
+        this.e = obj;
+        this.b = z;
+        this.c = j;
+    }
+
+    public /* synthetic */ ke7(zc6 zc6Var, long j, String str, boolean z) {
+        this.a = (byte) 3;
+        this.d = zc6Var;
+        this.c = j;
+        this.e = str;
+        this.b = z;
+    }
+
+    public /* synthetic */ ke7(gj7 gj7Var, boolean z, qzc qzcVar, long j) {
+        this.a = (byte) 4;
+        this.d = gj7Var;
+        this.b = z;
+        this.e = qzcVar;
+        this.c = j;
     }
 }

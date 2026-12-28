@@ -1,25 +1,61 @@
 // default package
 
-import android.graphics.Bitmap;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class nm0 extends ue3 {
-    public Bitmap a;
-    public final /* synthetic */ pm0 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class nm0 {
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public v67 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public nm0(pm0 pm0Var) {
-        this.b = pm0Var;
+    public nm0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    @Override // ue3, p31
-    public final void clear() {
-        this.a = null;
-        super.clear();
+    public final boolean a() {
+        return this.c > 0 && this.e;
     }
 
-    @Override // ue3
-    public final void release() {
-        this.b.o(this);
+    public final boolean b() {
+        return this.c > 0;
+    }
+
+    public final boolean c() {
+        return this.d > 0;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public nm0(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, r4);
+        long j = u;
+        u = 1 + j;
     }
 }

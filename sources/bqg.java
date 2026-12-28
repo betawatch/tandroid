@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class bqg implements f68 {
-    public static final bqg a = new bqg();
-
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)), 4)), 5)));
+public final class bqg extends yog {
+    @Override // yog
+    public final void a(long j, Object obj) {
+        ((mcg) ((smg) y1h.l(j, obj))).a = false;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // yog
+    public final void b(blg blgVar, blg blgVar2, long j) {
+        smg smgVar = (smg) y1h.l(j, blgVar);
+        smg smgVar2 = (smg) y1h.l(j, blgVar2);
+        int size = smgVar.size();
+        int size2 = smgVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((mcg) smgVar).a) {
+                smgVar = smgVar.i(size2 + size);
+            }
+            smgVar.addAll(smgVar2);
         }
-        throw null;
+        if (size > 0) {
+            smgVar2 = smgVar;
+        }
+        y1h.d(j, blgVar, smgVar2);
     }
 }

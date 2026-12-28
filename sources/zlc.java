@@ -1,63 +1,20 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zlc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public int count;
-    private int flags;
-    public boolean inexact;
-    public ArrayList<TLRPC.Message> messages;
-    public int min_date;
-    public int min_msg_id;
-    public int offset_id_offset;
-    public ArrayList<k6c> periods;
-    public ArrayList<TLRPC.User> users;
+public abstract class zlc extends TLObject {
+    public cic peer;
+    public boolean pinned;
+    public int read_inbox_max_id;
+    public int read_outbox_max_id;
+    public int top_message;
+    public int unread_count;
+    public int unread_reactions_count;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.searchResultsCalendar";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.inexact = TLObject.hasFlag(readInt32, 1);
-        this.count = inputSerializedData.readInt32(z);
-        this.min_date = inputSerializedData.readInt32(z);
-        this.min_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.offset_id_offset = inputSerializedData.readInt32(z);
-        }
-        this.periods = Vector.deserialize(inputSerializedData, new xhc((byte) 16), z);
-        this.messages = Vector.deserialize(inputSerializedData, new qjd((byte) 14), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(343859772);
-        int flag = TLObject.setFlag(this.flags, 1, this.inexact);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.min_msg_id);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.offset_id_offset);
-        }
-        Vector.serialize(outputSerializedData, this.periods);
-        Vector.serialize(outputSerializedData, this.messages);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static zlc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zlc) TLObject.TLdeserialize("SavedDialog", i != -1115174036 ? i != 1681948327 ? null : new amc() : new bmc(), inputSerializedData, i, z);
     }
 }

@@ -1,35 +1,13 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class j9d extends TLMethod {
-    public boolean exclude_featured;
-    private int flags;
-    public long hash;
-    public String q;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return tkc.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.searchStickerSets";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(896555914);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.q);
-        outputSerializedData.writeInt64(this.hash);
+public abstract class j9d extends TLObject {
+    public static j9d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (j9d) TLObject.TLdeserialize("help.PromoData", i != -1942390465 ? i != -1728664459 ? i != 145021050 ? null : new k9d() : new l9d() : new TLRPC.TL_help_promoData_layer202(), inputSerializedData, i, z);
     }
 }

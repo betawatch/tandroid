@@ -1,26 +1,42 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class s16 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class s16 implements Iterator {
+    public static final s16 a;
+    public static final /* synthetic */ s16[] b;
 
-    public s16(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    static {
+        s16 s16Var = new s16("INSTANCE", 0);
+        a = s16Var;
+        b = new s16[]{s16Var};
+    }
+
+    public static s16 valueOf(String str) {
+        return (s16) Enum.valueOf(s16.class, str);
+    }
+
+    public static s16[] values() {
+        return (s16[]) b.clone();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        evh.p("no calls to next() since the last call to remove()", false);
     }
 }

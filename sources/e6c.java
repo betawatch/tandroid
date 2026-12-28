@@ -1,33 +1,16 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum e6c implements TLEnum {
-    a(-1376497949),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(-1685456582),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(-170010905),
-    b(-606798099),
-    c(177124030),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(-1041980751),
-    d(-1631091139),
-    e(777640226),
-    f(1490799288),
-    h(505595789);
+public abstract class e6c extends TLObject {
+    public long access_hash;
+    public byte[] file_reference;
+    public long id;
 
-    private final int constructor;
-
-    e6c(int i) {
-        this.constructor = i;
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+    public static e6c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (e6c) TLObject.TLdeserialize("InputPhoto", i != 483901197 ? i != 1001634122 ? null : new f6c((byte) 0) : new f6c((byte) 1), inputSerializedData, i, z);
     }
 }

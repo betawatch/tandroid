@@ -1,27 +1,18 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class jw4 {
-    public String a;
-    public String b;
-    public List c;
+    public final dt4 a;
+    public final long b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jw4)) {
-            return false;
-        }
-        jw4 jw4Var = (jw4) obj;
-        return Objects.equals(this.a, jw4Var.a) && Objects.equals(this.b, jw4Var.b) && Objects.equals(this.c, jw4Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public jw4(dt4 dt4Var, long j) {
+        evh.e("format colorInfo must be set", dt4Var.L != null);
+        int i = dt4Var.A;
+        evh.c(i, "format width must be positive, but is: %s", i > 0);
+        int i2 = dt4Var.B;
+        evh.c(i2, "format height must be positive, but is: %s", i2 > 0);
+        this.a = dt4Var;
+        this.b = j;
     }
 }

@@ -1,372 +1,478 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.channels.FileLock;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class np7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final dv6 d = new dv6();
+public final class np7 implements ny5 {
+    public static final k4i j = new k4i(23);
+    public final hz2 a;
+    public final File b;
+    public final xj1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final oq7 g;
+    public final yob h;
+    public final yob i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public np7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public np7(hz2 hz2Var, File file) {
+        hz2Var.getClass();
+        this.a = hz2Var;
+        this.b = file;
+        Object obj = qp7.b;
+        this.c = new xj1(new aa3(file, null, (byte) 1), z54.a, -2, q21.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new oq7();
+        this.h = new yob(new kp7(this, (byte) 1));
+        this.i = new yob(new kp7(this, (byte) 0));
     }
 
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                jz.c(file, "Unable to create parent directories of ");
+                return;
+            }
+        }
+        if (file.exists()) {
+            return;
+        }
+        file.createNewFile();
+    }
+
+    @Override // ny5
+    public final Object a(na3 na3Var) {
+        if (this.i.b == g8h.c) {
+            return atg.c(this.a, new jp7(this, null, (byte) 1), na3Var);
+        }
+        return new Integer(gna.b.nativeIncrementAndGetCounterValue(((gna) this.i.getValue()).a));
+    }
+
+    @Override // ny5
+    public final Object b(uy2 uy2Var) {
+        if (this.i.b == g8h.c) {
+            return atg.c(this.a, new jp7(this, null, (byte) 0), uy2Var);
+        }
+        return new Integer(gna.b.nativeGetCounterValue(((gna) this.i.getValue()).a));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
+    
+        if (r10.d(r0) != r6) goto L26;
+     */
+    /* JADX WARN: Finally extract failed */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x017c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00b4 A[Catch: all -> 0x00d8, TRY_ENTER, TRY_LEAVE, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00d4 A[Catch: all -> 0x00d8, TRY_ENTER, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
+    /* JADX WARN: Type inference failed for: r8v21, types: [mq7] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.io.Closeable, java.lang.Object, ww4] */
+    @Override // ny5
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static np7 b(int i, String str) {
-        int i2;
-        int i3;
-        int i4;
-        mp7 mp7Var;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        mp7 mp7Var2;
-        int[] iArr;
-        int indexOf;
-        int i9;
-        int indexOf2;
-        String str2 = str;
-        mp7 mp7Var3 = null;
-        if (str2 == null) {
-            return null;
-        }
-        int i10 = 0;
-        int i11 = 1;
-        if (!str2.startsWith("@") || (indexOf2 = str2.indexOf("^")) < 0) {
-            i2 = 0;
-        } else {
-            i2 = Utilities.z(str2.substring(1, indexOf2)).intValue();
-            str2 = str2.substring(indexOf2 + 1);
-        }
-        np7 np7Var = new np7(i, i2);
-        String[] split = str2.split(";");
-        int i12 = 0;
-        while (i12 < split.length) {
-            String str3 = split[i12];
-            if (str3 == null || str3.isEmpty() || str3.charAt(i10) != '#') {
-                i3 = i10;
-                i4 = i11;
-            } else {
-                boolean z = (str3.length() <= i11 || str3.charAt(i11) != 'H') ? i10 : i11;
-                int i13 = z != 0 ? 2 : i11;
-                if (str3.length() <= i13 || str3.charAt(i13) != '[' || (indexOf = str3.indexOf(93)) <= i13) {
-                    i6 = i10;
-                    i7 = i6;
-                } else {
-                    String substring = str3.substring(i13 + 1, indexOf);
-                    if (substring.contains(",")) {
-                        String[] split2 = substring.split(",");
-                        i7 = Utilities.z(split2[i10]).intValue();
-                        i9 = Utilities.z(split2[i11]).intValue();
-                    } else {
-                        i7 = Utilities.z(substring).intValue();
-                        i9 = i10;
+    public final Object c(ww4 ww4Var, uy2 uy2Var) {
+        lp7 lp7Var;
+        Object obj;
+        int i;
+        qz2 qz2Var;
+        oq7 oq7Var;
+        ww4 ww4Var2;
+        Throwable th;
+        Object d;
+        mq7 mq7Var;
+        ww4 ww4Var3;
+        Closeable closeable;
+        FileLock fileLock;
+        FileLock fileLock2;
+        Object invoke;
+        mq7 mq7Var2;
+        try {
+            try {
+                try {
+                    if (uy2Var instanceof lp7) {
+                        lp7Var = (lp7) uy2Var;
+                        int i2 = lp7Var.f;
+                        if ((i2 & TLObject.FLAG_31) != 0) {
+                            lp7Var.f = i2 - TLObject.FLAG_31;
+                            obj = lp7Var.d;
+                            i = lp7Var.f;
+                            qz2Var = qz2.a;
+                            if (i != 0) {
+                                gwh.b(obj);
+                                lp7Var.a = this;
+                                lp7Var.b = ww4Var;
+                                oq7Var = this.g;
+                                lp7Var.c = oq7Var;
+                                lp7Var.f = 1;
+                                ww4Var2 = ww4Var;
+                            } else {
+                                if (i != 1) {
+                                    if (i != 2) {
+                                        if (i != 3) {
+                                            vce.b("call to 'resume' before 'invoke' with coroutine");
+                                            return null;
+                                        }
+                                        fileLock = (FileLock) lp7Var.c;
+                                        closeable = (Closeable) lp7Var.b;
+                                        mq7Var2 = (mq7) lp7Var.a;
+                                        try {
+                                            gwh.b(obj);
+                                            if (fileLock != null) {
+                                                fileLock.release();
+                                            }
+                                            try {
+                                                u1h.a(closeable, null);
+                                                ((oq7) mq7Var2).f(null);
+                                                return obj;
+                                            } catch (Throwable th2) {
+                                                th = th2;
+                                                obj = mq7Var2;
+                                                ((oq7) obj).f(null);
+                                                throw th;
+                                            }
+                                        } catch (Throwable th3) {
+                                            th = th3;
+                                            if (fileLock != null) {
+                                            }
+                                            throw th;
+                                        }
+                                    }
+                                    closeable = (Closeable) lp7Var.c;
+                                    mq7Var = (mq7) lp7Var.b;
+                                    ww4Var3 = (ww4) lp7Var.a;
+                                    try {
+                                        gwh.b(obj);
+                                        fileLock2 = (FileLock) obj;
+                                        try {
+                                            lp7Var.a = mq7Var;
+                                            lp7Var.b = closeable;
+                                            lp7Var.c = fileLock2;
+                                            lp7Var.f = 3;
+                                            invoke = ww4Var3.invoke(lp7Var);
+                                            if (invoke != qz2Var) {
+                                                mq7Var2 = mq7Var;
+                                                fileLock = fileLock2;
+                                                obj = invoke;
+                                                if (fileLock != null) {
+                                                }
+                                                u1h.a(closeable, null);
+                                                ((oq7) mq7Var2).f(null);
+                                                return obj;
+                                            }
+                                            return qz2Var;
+                                        } catch (Throwable th4) {
+                                            fileLock = fileLock2;
+                                            th = th4;
+                                            if (fileLock != null) {
+                                                fileLock.release();
+                                            }
+                                            throw th;
+                                        }
+                                    } catch (Throwable th5) {
+                                        th = th5;
+                                        fileLock = null;
+                                        if (fileLock != null) {
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                ?? r8 = (mq7) lp7Var.c;
+                                ww4 ww4Var4 = (ww4) lp7Var.b;
+                                np7 np7Var = (np7) lp7Var.a;
+                                gwh.b(obj);
+                                oq7Var = r8;
+                                this = np7Var;
+                                ww4Var2 = ww4Var4;
+                            }
+                            FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
+                            k4i k4iVar = j;
+                            lp7Var.a = ww4Var2;
+                            lp7Var.b = oq7Var;
+                            lp7Var.c = fileOutputStream;
+                            lp7Var.f = 2;
+                            d = k4iVar.d(fileOutputStream, lp7Var);
+                            if (d != qz2Var) {
+                                oq7 oq7Var2 = oq7Var;
+                                obj = d;
+                                mq7Var = oq7Var2;
+                                ww4Var3 = ww4Var2;
+                                closeable = fileOutputStream;
+                                fileLock2 = (FileLock) obj;
+                                lp7Var.a = mq7Var;
+                                lp7Var.b = closeable;
+                                lp7Var.c = fileLock2;
+                                lp7Var.f = 3;
+                                invoke = ww4Var3.invoke(lp7Var);
+                                if (invoke != qz2Var) {
+                                }
+                            }
+                            return qz2Var;
+                        }
                     }
-                    int i14 = indexOf + 1;
-                    i6 = i9;
-                    i13 = i14;
+                    k4i k4iVar2 = j;
+                    lp7Var.a = ww4Var2;
+                    lp7Var.b = oq7Var;
+                    lp7Var.c = fileOutputStream;
+                    lp7Var.f = 2;
+                    d = k4iVar2.d(fileOutputStream, lp7Var);
+                    if (d != qz2Var) {
+                    }
+                    return qz2Var;
+                } catch (Throwable th6) {
+                    th = th6;
+                    fileLock = null;
+                    if (fileLock != null) {
+                    }
+                    throw th;
                 }
-                int indexOf3 = str3.indexOf(123);
-                if (indexOf3 < 0) {
-                    mp7Var = mp7Var3;
-                    i3 = i10;
-                    i5 = i11;
-                } else {
-                    try {
-                        mp7Var2 = new mp7();
-                        i3 = i10;
-                    } catch (Exception e) {
-                        e = e;
-                        i3 = i10;
-                    }
-                    try {
-                        iArr = mp7Var2.h;
-                        i8 = i11;
-                    } catch (Exception e2) {
-                        e = e2;
-                        i8 = i11;
-                        boolean z2 = i8;
-                        lk4.g(e, z2);
-                        i4 = z2;
-                        mp7Var = null;
-                        i5 = i4;
-                        if (mp7Var != null) {
+                if (i != 0) {
+                }
+                FileOutputStream fileOutputStream2 = new FileOutputStream((File) this.h.getValue());
+            } catch (Throwable th7) {
+                th = th7;
+            }
+        } catch (Throwable th8) {
+            obj = lp7Var;
+            try {
+                throw th8;
+            } catch (Throwable th9) {
+                u1h.a(ww4Var, th8);
+                throw th9;
+            }
+        }
+        lp7Var = new lp7(this, uy2Var);
+        obj = lp7Var.d;
+        i = lp7Var.f;
+        qz2Var = qz2.a;
+    }
+
+    @Override // ny5
+    public final er4 d() {
+        return this.c;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00d4 A[Catch: all -> 0x00f0, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00dc  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0103  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00ec A[Catch: all -> 0x00f0, TRY_ENTER, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
+    /* JADX WARN: Type inference failed for: r18v0, types: [kx4] */
+    /* JADX WARN: Type inference failed for: r1v13 */
+    /* JADX WARN: Type inference failed for: r1v17 */
+    /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r1v2 */
+    /* JADX WARN: Type inference failed for: r1v20 */
+    /* JADX WARN: Type inference failed for: r1v3 */
+    /* JADX WARN: Type inference failed for: r1v4 */
+    /* JADX WARN: Type inference failed for: r1v5 */
+    /* JADX WARN: Type inference failed for: r3v11 */
+    /* JADX WARN: Type inference failed for: r3v12 */
+    /* JADX WARN: Type inference failed for: r3v13 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Object, mp7] */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v6 */
+    /* JADX WARN: Type inference failed for: r3v7, types: [oq7] */
+    /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
+    @Override // ny5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(kx4 kx4Var, uy2 uy2Var) {
+        ?? r3;
+        ?? r4;
+        ?? r1;
+        oq7 oq7Var;
+        FileLock fileLock;
+        FileLock fileLock2;
+        FileInputStream fileInputStream;
+        boolean z;
+        try {
+            if (uy2Var instanceof mp7) {
+                mp7 mp7Var = (mp7) uy2Var;
+                int i = mp7Var.h;
+                if ((i & TLObject.FLAG_31) != 0) {
+                    mp7Var.h = i - TLObject.FLAG_31;
+                    r3 = mp7Var;
+                    Object obj = r3.e;
+                    r4 = r3.h;
+                    if (r4 == 0) {
+                        if (r4 == 1) {
+                            r1 = r3.d;
+                            oq7Var = r3.a;
+                            try {
+                                gwh.b(obj);
+                                z = r1;
+                                if (z) {
+                                    oq7Var.f(null);
+                                }
+                                return obj;
+                            } catch (Throwable th) {
+                                th = th;
+                                if (r1 != 0) {
+                                }
+                                throw th;
+                            }
                         }
-                        i12++;
-                        i11 = i5;
-                        i10 = i3;
-                        mp7Var3 = null;
-                    }
-                    try {
-                        int[] iArr2 = mp7Var2.g;
-                        mp7Var2.c = Utilities.z(str3.substring(i13, indexOf3)).intValue();
-                        mp7Var2.d = z;
-                        mp7Var2.e = i7;
-                        mp7Var2.f = i6;
-                        String[] split3 = str3.substring(indexOf3 + 1, str3.length() - 1).split("@");
-                        String[] split4 = split3[i3].split(",");
-                        int i15 = i3;
-                        while (i15 < 6) {
-                            int i16 = i15 + 1;
-                            iArr2[i15] = split4.length >= i16 ? Utilities.z(split4[i15]).intValue() : iArr2[i3];
-                            i15 = i16;
+                        if (r4 != 2) {
+                            vce.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
                         }
-                        if (split3.length >= 2) {
-                            String[] split5 = split3[i8].split(",");
-                            int i17 = i3;
-                            while (i17 < 6) {
-                                int i18 = i17 + 1;
-                                iArr[i17] = split5.length >= i18 ? Utilities.z(split5[i17]).intValue() : iArr[i3];
-                                i17 = i18;
+                        boolean z2 = r3.d;
+                        fileLock2 = r3.c;
+                        fileInputStream = r3.b;
+                        oq7 oq7Var2 = r3.a;
+                        try {
+                            gwh.b(obj);
+                            r1 = z2;
+                            r3 = oq7Var2;
+                            if (fileLock2 != null) {
+                                fileLock2.release();
+                            }
+                            try {
+                                u1h.a(fileInputStream, null);
+                                if (r1 != 0) {
+                                    r3.f(null);
+                                }
+                                return obj;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                oq7Var = r3;
+                                if (r1 != 0) {
+                                    oq7Var.f(null);
+                                }
+                                throw th;
+                            }
+                        } catch (Throwable th3) {
+                            th = th3;
+                            if (fileLock2 != null) {
+                            }
+                            throw th;
+                        }
+                    }
+                    gwh.b(obj);
+                    oq7 oq7Var3 = this.g;
+                    boolean e = oq7Var3.e();
+                    qz2 qz2Var = qz2.a;
+                    try {
+                        if (e) {
+                            FileInputStream fileInputStream2 = new FileInputStream((File) this.h.getValue());
+                            try {
+                                try {
+                                    fileLock = fileInputStream2.getChannel().tryLock(0L, Long.MAX_VALUE, true);
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                    fileLock2 = null;
+                                    if (fileLock2 != null) {
+                                    }
+                                    throw th;
+                                }
+                            } catch (IOException e2) {
+                                String message = e2.getMessage();
+                                if (message != null) {
+                                    String str = this.f;
+                                    str.getClass();
+                                    if (message.startsWith(str)) {
+                                        fileLock = null;
+                                    }
+                                }
+                                String message2 = e2.getMessage();
+                                if (message2 == null || !message2.startsWith("Resource deadlock would occur")) {
+                                    throw e2;
+                                }
+                                fileLock = null;
+                            }
+                            try {
+                                Boolean valueOf = Boolean.valueOf(fileLock != null);
+                                r3.a = oq7Var3;
+                                r3.b = fileInputStream2;
+                                r3.c = fileLock;
+                                r3.d = e;
+                                r3.h = 2;
+                                obj = kx4Var.invoke(valueOf, r3);
+                                if (obj != qz2Var) {
+                                    fileLock2 = fileLock;
+                                    r3 = oq7Var3;
+                                    r1 = e;
+                                    fileInputStream = fileInputStream2;
+                                    if (fileLock2 != null) {
+                                    }
+                                    u1h.a(fileInputStream, null);
+                                    if (r1 != 0) {
+                                    }
+                                    return obj;
+                                }
+                            } catch (Throwable th5) {
+                                th = th5;
+                                fileLock2 = fileLock;
+                                if (fileLock2 != null) {
+                                    fileLock2.release();
+                                }
+                                throw th;
                             }
                         } else {
-                            for (int i19 = i3; i19 < 6; i19++) {
-                                iArr[i19] = iArr2[i19];
+                            Boolean bool = Boolean.FALSE;
+                            r3.a = oq7Var3;
+                            r3.d = e;
+                            r3.h = 1;
+                            obj = kx4Var.invoke(bool, r3);
+                            if (obj != qz2Var) {
+                                oq7Var = oq7Var3;
+                                z = e;
+                                if (z) {
+                                }
+                                return obj;
                             }
                         }
-                        mp7Var = mp7Var2;
-                        i5 = i8;
-                    } catch (Exception e3) {
-                        e = e3;
-                        boolean z22 = i8;
-                        lk4.g(e, z22);
-                        i4 = z22;
-                        mp7Var = null;
-                        i5 = i4;
-                        if (mp7Var != null) {
+                        return qz2Var;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        oq7Var = oq7Var3;
+                        r1 = e;
+                        if (r1 != 0) {
                         }
-                        i12++;
-                        i11 = i5;
-                        i10 = i3;
-                        mp7Var3 = null;
-                    }
-                }
-                if (mp7Var != null) {
-                    mp7Var.b = (mp7Var.c >= 7 || i != 0) ? i3 : i5;
-                    if (!mp7Var.d) {
-                        np7Var.c.add(mp7Var);
-                    }
-                    np7Var.d.k(mp7Var.c, mp7Var);
-                }
-                i12++;
-                i11 = i5;
-                i10 = i3;
-                mp7Var3 = null;
-            }
-            mp7Var = null;
-            i5 = i4;
-            if (mp7Var != null) {
-            }
-            i12++;
-            i11 = i5;
-            i10 = i3;
-            mp7Var3 = null;
-        }
-        return np7Var;
-    }
-
-    public static np7 c(int i, ejc ejcVar) {
-        try {
-            np7 np7Var = new np7(i, ejcVar.hash);
-            for (int i2 = 0; i2 < ejcVar.colors.size(); i2++) {
-                mp7 b = mp7.b(ejcVar.colors.get(i2));
-                if (b != null) {
-                    b.b = b.c < 7 && i == 0;
-                    if (!b.d) {
-                        np7Var.c.add(b);
-                    }
-                    np7Var.d.k(b.c, b);
-                }
-            }
-            return np7Var;
-        } catch (Exception e) {
-            lk4.g(e, true);
-            return null;
-        }
-    }
-
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                return i3;
-            }
-            mp7 mp7Var = (mp7) arrayList.get(i2);
-            if (!mp7Var.d && i >= mp7Var.l(z)) {
-                i3++;
-            }
-            i2++;
-        }
-    }
-
-    public final mp7 d(int i) {
-        return (mp7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                return i2;
-            }
-            mp7 mp7Var = (mp7) arrayList.get(i);
-            if (!mp7Var.d) {
-                i2 = Math.max(i2, mp7Var.l(z));
-            }
-            i++;
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                return e;
-            }
-            mp7 mp7Var = (mp7) arrayList.get(i);
-            if (!mp7Var.d) {
-                e = Math.min(e, mp7Var.e);
-            }
-            i++;
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (((mp7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((mp7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
-        }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    z = true;
-                    break;
-                }
-                Object obj = arrayList.get(i2);
-                i2++;
-                if (((mp7) obj).f > 0) {
-                    z = false;
-                    break;
-                }
-            }
-        }
-        return z || !(z3 || z2);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                return sb.toString();
-            }
-            mp7 mp7Var = (mp7) arrayList.get(i2);
-            if (i2 > 0) {
-                sb.append(";");
-            }
-            int[] iArr = mp7Var.h;
-            int[] iArr2 = mp7Var.g;
-            sb.append("#");
-            if (mp7Var.d) {
-                sb.append("H");
-            }
-            if (mp7Var.e != 0 || mp7Var.f != 0) {
-                sb.append("[");
-                sb.append(mp7Var.e);
-                sb.append(",");
-                sb.append(mp7Var.f);
-                sb.append("]");
-            }
-            sb.append(mp7Var.c);
-            sb.append("{");
-            sb.append(iArr2[0]);
-            if (iArr2[1] != iArr2[0]) {
-                sb.append(",");
-                sb.append(iArr2[1]);
-                int i3 = iArr2[2];
-                int i4 = iArr2[0];
-                if (i3 != i4 || iArr2[3] != i4) {
-                    sb.append(",");
-                    sb.append(iArr2[2]);
-                    sb.append(",");
-                    sb.append(iArr2[3]);
-                    int i5 = iArr2[4];
-                    int i6 = iArr2[0];
-                    if (i5 != i6 || iArr2[5] != i6) {
-                        sb.append(",");
-                        sb.append(iArr2[4]);
-                        sb.append(",");
-                        sb.append(iArr2[5]);
+                        throw th;
                     }
                 }
             }
-            if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                sb.append("@");
-                sb.append(iArr[0]);
-                if (iArr[1] != iArr[0]) {
-                    sb.append(",");
-                    sb.append(iArr[1]);
-                    int i7 = iArr[2];
-                    int i8 = iArr[0];
-                    if (i7 != i8 || iArr[3] != i8) {
-                        sb.append(",");
-                        sb.append(iArr[2]);
-                        sb.append(",");
-                        sb.append(iArr[3]);
-                        int i9 = iArr[4];
-                        int i10 = iArr[0];
-                        if (i9 != i10 || iArr[5] != i10) {
-                            sb.append(",");
-                            sb.append(iArr[4]);
-                            sb.append(",");
-                            sb.append(iArr[5]);
-                        }
+            if (r4 == 0) {
+            }
+        } catch (Throwable th7) {
+            try {
+                throw th7;
+            } catch (Throwable th8) {
+                try {
+                    u1h.a(r4, th7);
+                    throw th8;
+                } catch (Throwable th9) {
+                    th = th9;
+                    r1 = this;
+                    oq7Var = r3;
+                    if (r1 != 0) {
                     }
+                    throw th;
                 }
             }
-            sb.append("}");
-            i2++;
         }
+        r3 = new mp7(this, uy2Var);
+        Object obj2 = r3.e;
+        r4 = r3.h;
     }
 }

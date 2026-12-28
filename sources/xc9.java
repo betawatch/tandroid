@@ -1,21 +1,19 @@
 // default package
 
-import java.util.HashMap;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class xc9 extends m9a {
+    public final /* synthetic */ zc9 e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class xc9 {
-    public static final gd9 a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xc9(zc9 zc9Var, wc9 wc9Var) {
+        super(wc9Var);
+        this.e = zc9Var;
+    }
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(xc9.class, ba0.a);
-        hashMap2.remove(xc9.class);
-        hashMap.put(ss7.class, aa0.a);
-        hashMap2.remove(ss7.class);
-        hashMap.put(rs7.class, z90.a);
-        hashMap2.remove(rs7.class);
-        a = new gd9(new HashMap(hashMap), new HashMap(hashMap2));
+    @Override // m9a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

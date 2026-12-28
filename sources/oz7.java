@@ -1,36 +1,58 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oz7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k08 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class oz7 extends n1g implements nr5 {
+    public final Object b;
 
-    public /* synthetic */ oz7(k08 k08Var, byte b) {
-        this.a = b;
-        this.b = k08Var;
+    public oz7(Object obj) {
+        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        k08 k08Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new qq7(k08Var, tLObject, (byte) 21));
-                break;
-            default:
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    k08Var.getClass();
-                    break;
-                } else {
-                    k08Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+    public static nr5 T(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
+        return queryLocalInterface instanceof nr5 ? (nr5) queryLocalInterface : new ydg(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
+    }
+
+    public static Object U(nr5 nr5Var) {
+        if (nr5Var instanceof oz7) {
+            return ((oz7) nr5Var).b;
+        }
+        IBinder asBinder = nr5Var.asBinder();
+        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
+        Field field = null;
+        int i = 0;
+        for (Field field2 : declaredFields) {
+            if (!field2.isSynthetic()) {
+                i++;
+                field = field2;
+            }
+        }
+        if (i != 1) {
+            int length = declaredFields.length;
+            i1g.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+            return null;
+        }
+        dvh.h(field);
+        if (field.isAccessible()) {
+            ji6.l("IObjectWrapper declared field not private!");
+            return null;
+        }
+        field.setAccessible(true);
+        try {
+            return field.get(asBinder);
+        } catch (IllegalAccessException e) {
+            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
+        } catch (NullPointerException e2) {
+            throw new IllegalArgumentException("Binder object is null.", e2);
         }
     }
 }

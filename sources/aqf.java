@@ -1,57 +1,22 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class aqf extends lnf {
-    public final transient shf h;
-    public final transient Object[] n;
-    public final transient boolean r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class aqf extends View {
+    public final /* synthetic */ hqf a;
 
-    public aqf(shf shfVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = shfVar;
-        this.n = objArr;
-        this.r = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aqf(hqf hqfVar, Context context) {
+        super(context);
+        this.a = hqfVar;
     }
 
-    @Override // jjf
-    public final int c(Object[] objArr) {
-        wmf wmfVar = this.f;
-        if (wmfVar == null) {
-            wmfVar = new vpf(this);
-            this.f = wmfVar;
-        }
-        return wmfVar.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        wmf wmfVar = this.f;
-        if (wmfVar == null) {
-            wmfVar = new vpf(this);
-            this.f = wmfVar;
-        }
-        return wmfVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

@@ -1,107 +1,42 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class nff extends o9f implements IInterface {
-    public nff() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class nff extends ub6 {
+    public final /* synthetic */ ih2 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nff(ih2 ih2Var, Context context) {
+        super(context);
+        this.r = ih2Var;
     }
 
-    public void T(jng jngVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // o9f
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw uwb.n(parcel);
-            case 3:
-                throw uwb.n(parcel);
-            case 4:
-                throw uwb.n(parcel);
-            case 5:
-                throw uwb.n(parcel);
-            case 6:
-                throw uwb.n(parcel);
-            case 7:
-                jng jngVar = (jng) krf.a(parcel, jng.CREATOR);
-                krf.b(parcel);
-                T(jngVar);
-                break;
-            case 8:
-                throw uwb.n(parcel);
-            case 9:
-                throw uwb.n(parcel);
-            case 10:
-                throw uwb.n(parcel);
-            case 11:
-                krf.b(parcel);
-                U();
-                break;
-            case 12:
-                throw uwb.n(parcel);
-            case 13:
-                throw uwb.n(parcel);
-            case 14:
-                throw uwb.n(parcel);
-            case 15:
-                throw uwb.n(parcel);
-            case 16:
-                throw uwb.n(parcel);
-            case 17:
-                throw uwb.n(parcel);
-            case 18:
-                throw uwb.n(parcel);
-            case 19:
-                throw uwb.n(parcel);
-            case 20:
-                throw uwb.n(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw uwb.n(parcel);
-            case 23:
-                throw uwb.n(parcel);
-            case 26:
-                throw uwb.n(parcel);
-            case 27:
-                throw uwb.n(parcel);
-            case 28:
-                throw uwb.n(parcel);
-            case 29:
-                throw uwb.n(parcel);
-            case q28.S /* 30 */:
-                throw uwb.n(parcel);
-            case 34:
-                throw uwb.n(parcel);
-            case 35:
-                throw uwb.n(parcel);
-            case 36:
-                throw uwb.n(parcel);
-            case 37:
-                throw uwb.n(parcel);
-            case 38:
-                throw uwb.n(parcel);
-            case 39:
-                throw uwb.n(parcel);
-            case 40:
-                throw uwb.n(parcel);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((nm.M(21.0f) + r6.getRight()) > ((sff) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // ub6, gg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, fg9 fg9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - nm.M(21.0f) < 0)) {
+            j += nm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= nm.M(60.0f);
         }
-        parcel2.writeNoException();
-        return true;
+        int k = k(p(), view);
+        int max = Math.max(yv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            fg9Var.b(-j, -k, max, this.j);
+        }
     }
 }

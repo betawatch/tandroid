@@ -1,90 +1,102 @@
 // default package
 
 import android.content.Context;
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class go2 extends vo2 {
-    public final /* synthetic */ int l2;
-    public final /* synthetic */ int m2;
-    public final /* synthetic */ io2 n2;
+public final class go2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public final /* synthetic */ po2 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public go2(io2 io2Var, Context context, int i, int i2) {
+    public go2(po2 po2Var, Context context) {
         super(context);
-        this.n2 = io2Var;
-        this.l2 = i;
-        this.m2 = i2;
-        this.T1 = 1.0f;
-        this.U1 = new a8b(this, vo2.h2);
-        this.V1 = new a8b(this, vo2.i2);
-        this.W1 = new a8b(this, vo2.j2);
-        this.X1 = new a8b(this, vo2.k2);
-        this.Y1 = true;
-        this.Z1 = 1.0f;
-        this.a2 = 1.0f;
-        this.g2 = false;
-        setBackground(null);
-        hrd.X(this, fqd.A6, null);
-        setMovementMethod(null);
-        addTextChangedListener(new d7(this, (byte) 14));
+        this.d = po2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(nm.M(3.0f));
+    }
+
+    public final void a() {
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.o1}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        float M = nm.M(6.0f);
+        float a = trh.a(((f - M) + (nm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        this.c = a;
+        po2 po2Var = this.d;
+        po2Var.A0(ro2.p(po2Var.o1, (int) (a * 255.0f)), 1);
+        invalidate();
     }
 
     @Override // android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() != 4) {
-            int keyCode = keyEvent.getKeyCode();
-            io2 io2Var = this.n2;
-            int length = io2Var.f.length;
-            int i = this.l2;
-            if (i < length) {
-                if (keyEvent.getAction() != 1) {
-                    return isFocused();
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = nm.M(6.0f);
+        RectF rectF = nm.P;
+        float f = height - M;
+        float f2 = height + M;
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.save();
+        po2 po2Var = this.d;
+        path = po2Var.n1;
+        path.rewind();
+        path2 = po2Var.n1;
+        path2.addRoundRect(rectF, nm.M(16.0f), nm.M(16.0f), Path.Direction.CW);
+        path3 = po2Var.n1;
+        canvas.clipPath(path3);
+        z38.I1(canvas, rectF, nm.M(6.0f));
+        canvas.restore();
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.drawRoundRect(rectF, nm.M(16.0f), nm.M(16.0f), this.a);
+        float M2 = nm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        z38.J1(max, height, strokeWidth, ro2.p(po2Var.o1, (int) (this.c * 255.0f)), canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked == 1) {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
                 }
-                if (keyCode == 67) {
-                    int length2 = io2Var.f[i].length();
-                    vo2[] vo2VarArr = io2Var.f;
-                    if (length2 == 1) {
-                        vo2VarArr[i].F();
-                        io2Var.f[i].setText("");
-                        return true;
-                    }
-                    if (vo2VarArr[i].length() == 0 && i > 0) {
-                        int i2 = i - 1;
-                        vo2 vo2Var = io2Var.f[i2];
-                        vo2Var.setSelection(vo2Var.length());
-                        for (int i3 = 0; i3 < i; i3++) {
-                            vo2[] vo2VarArr2 = io2Var.f;
-                            if (i3 == i2) {
-                                vo2VarArr2[i2].requestFocus();
-                            } else {
-                                vo2VarArr2[i3].clearFocus();
-                            }
-                        }
-                        io2Var.f[i2].F();
-                        io2Var.f[i2].setText("");
-                        return true;
-                    }
-                }
-                if (keyCode >= 7 && keyCode <= 16) {
-                    String num = Integer.toString(keyCode - 7);
-                    if (io2Var.f[i].getText() != null && num.equals(io2Var.f[i].getText().toString())) {
-                        if (i >= this.m2 - 1) {
-                            io2Var.a();
-                            return true;
-                        }
-                        io2Var.f[i + 1].requestFocus();
-                        return true;
-                    }
-                    if (io2Var.f[i].length() > 0) {
-                        io2Var.f[i].F();
-                    }
-                    io2Var.f[i].setText(num);
-                }
-                return true;
             }
+            return true;
         }
-        return false;
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

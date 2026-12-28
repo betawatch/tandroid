@@ -1,103 +1,213 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import androidx.core.widget.NestedScrollView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jf8 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rg8 b;
+public final class jf8 extends dz0 {
+    public final TextView k1;
+    public final sa9 l1;
+    public final pa9 m1;
+    public final fc6 n1;
+    public final long o1;
+    public boolean p1;
+    public xzb q1;
+    public int r1;
+    public int s1;
+    public int t1;
 
-    public /* synthetic */ jf8(rg8 rg8Var, byte b) {
-        this.a = b;
-        this.b = rg8Var;
+    public jf8(Context context, jj5 jj5Var, vub vubVar, long j, boolean z) {
+        super(context, false);
+        boolean z2;
+        xzb xzbVar;
+        this.o1 = j;
+        this.s0 = true;
+        this.x0 = false;
+        this.w0 = false;
+        F(aje.X5);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.addView(linearLayout);
+        ImageView imageView = new ImageView(context);
+        int i = aje.c6;
+        wu9 d0 = aje.d0(aje.u0(i, this.K0), 1, -1);
+        yje M = cke.M(i);
+        wie wieVar = this.K0;
+        imageView.setBackground(d0);
+        cke.j(imageView, d0, null, M, wieVar);
+        cke.s(imageView, aje.sj, this.K0, PorterDuff.Mode.SRC_ATOP);
+        imageView.setImageResource(R.drawable.ic_layer_close);
+        imageView.setOnClickListener(new hq6(this, (byte) 16));
+        int M2 = nm.M(8.0f);
+        imageView.setPadding(M2, M2, M2, M2);
+        frameLayout.addView(imageView, nqh.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
+        fc6 fc6Var = new fc6(context, jj5Var, this, true, z);
+        this.n1 = fc6Var;
+        fc6Var.setPermanent(true);
+        sa9 sa9Var = new sa9(context);
+        this.l1 = sa9Var;
+        pa9 pa9Var = new pa9(R.raw.shared_link_enter, nm.M(90.0f), nm.M(90.0f), false, null);
+        this.m1 = pa9Var;
+        pa9Var.L(42);
+        sa9Var.setAnimation(pa9Var);
+        fc6Var.e(0, null, false);
+        fc6Var.b(true);
+        fc6Var.setDelegate(new e58(this, (byte) 6));
+        TextView textView = new TextView(context);
+        textView.setText(ki6.M0(2131748791, null));
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        cke.X(textView, aje.A6, null);
+        TextView textView2 = new TextView(context);
+        textView2.setText(ki6.M0(z ? 2131748549 : 2131748550, null));
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        cke.X(textView2, aje.d5, null);
+        textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
+        TextView textView3 = new TextView(context);
+        this.k1 = textView3;
+        textView3.setText(ki6.M0(2131748334, null));
+        textView3.setGravity(17);
+        textView3.setEllipsize(TextUtils.TruncateAt.END);
+        textView3.setSingleLine(true);
+        textView3.setTypeface(nm.o());
+        textView3.setTextSize(1, 14.0f);
+        int i2 = aje.xi;
+        cke.X(textView3, i2, null);
+        int M3 = nm.M(8.0f);
+        int p = ro2.p(aje.v0(null, i2, false), yv7.E1);
+        wu9 h0 = aje.h0(M3, M3, M3, M3, 0, p, p);
+        yje g = cke.g(i2, yv7.E1);
+        textView3.setBackground(h0);
+        cke.j(textView3, h0, null, g, null);
+        textView3.setLetterSpacing(0.025f);
+        textView3.setOnClickListener(new k35(this, vubVar, jj5Var, (byte) 15));
+        linearLayout.addView(sa9Var, nqh.t(90, 90, 1, 0, 33, 0, 0));
+        linearLayout.addView(textView, nqh.t(-1, -2, 1, 60, 10, 60, 0));
+        linearLayout.addView(textView2, nqh.t(-1, -2, 1, 28, 7, 28, 2));
+        linearLayout.addView(fc6Var, nqh.o(-1, -2));
+        linearLayout.addView(textView3, nqh.t(-1, 48, 1, 14, -2, 14, 6));
+        NestedScrollView nestedScrollView = new NestedScrollView(context);
+        nestedScrollView.setVerticalScrollBarEnabled(false);
+        nestedScrollView.addView(frameLayout);
+        this.Q = nestedScrollView;
+        tub O0 = gj7.w1(b6f.w0).O0(Long.valueOf(j));
+        if (O0 != null && pe2.t0(O0)) {
+            fc6Var.setLink("https://t.me/" + pe2.K(O0, false));
+            textView3.setVisibility(8);
+        } else {
+            if (vubVar == null || (xzbVar = vubVar.exported_invite) == null) {
+                z2 = false;
+                z0(false);
+                sa9Var.setBackground(aje.I(nm.M(90.0f), aje.v0(null, i2, z2)));
+                int M4 = nm.M(8.0f);
+                int p2 = ro2.p(aje.v0(null, i2, z2), yv7.E1);
+                textView3.setBackground(aje.h0(M4, M4, M4, M4, 0, p2, p2));
+                int v0 = aje.v0(null, aje.Bi, z2);
+                pa9Var.M(v0, "Top");
+                pa9Var.M(v0, "Bottom");
+                pa9Var.M(v0, "Center");
+                fc6Var.h();
+                int v02 = aje.v0(null, aje.b5, z2);
+                this.s1 = v02;
+                p0(v02);
+                this.r1 = v0;
+            }
+            fc6Var.setLink(xzbVar.link);
+        }
+        z2 = false;
+        sa9Var.setBackground(aje.I(nm.M(90.0f), aje.v0(null, i2, z2)));
+        int M42 = nm.M(8.0f);
+        int p22 = ro2.p(aje.v0(null, i2, z2), yv7.E1);
+        textView3.setBackground(aje.h0(M42, M42, M42, M42, 0, p22, p22));
+        int v03 = aje.v0(null, aje.Bi, z2);
+        pa9Var.M(v03, "Top");
+        pa9Var.M(v03, "Bottom");
+        pa9Var.M(v03, "Center");
+        fc6Var.h();
+        int v022 = aje.v0(null, aje.b5, z2);
+        this.s1 = v022;
+        p0(v022);
+        this.r1 = v03;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        rg8 rg8Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 6 || i == 5) {
-                    rg8Var.P.callOnClick();
-                    break;
-                }
-            case 1:
-                if (i == 5) {
-                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = rg8Var.c0;
-                    if (intValue < editTextBoldCursorArr.length) {
-                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr2 = rg8Var.c0;
-                        if (isFocusable) {
-                            editTextBoldCursorArr2[intValue].requestFocus();
-                        } else {
-                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            an.x1(textView);
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 5) {
-                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr3 = rg8Var.e0;
-                    if (intValue2 < editTextBoldCursorArr3.length) {
-                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr4 = rg8Var.e0;
-                        if (isFocusable2) {
-                            editTextBoldCursorArr4[intValue2].requestFocus();
-                        } else {
-                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            an.x1(textView);
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 3:
-                if (i == 5) {
-                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr5 = rg8Var.c0;
-                    if (intValue3 < editTextBoldCursorArr5.length) {
-                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr6 = rg8Var.c0;
-                        if (isFocusable3) {
-                            editTextBoldCursorArr6[intValue3].requestFocus();
-                        } else {
-                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            an.x1(textView);
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 4:
-                if (i == 5 || i == 6) {
-                    rg8Var.P.callOnClick();
-                    break;
-                }
-            case 5:
-                if (i == 6 || i == 5) {
-                    rg8Var.P.callOnClick();
-                    break;
-                }
-            default:
-                if (i == 5) {
-                    rg8Var.c0[2].requestFocus();
-                } else if (i == 6) {
-                    rg8Var.P.callOnClick();
-                }
-                break;
+    public final void A0(vub vubVar, jj5 jj5Var) {
+        xq6 xq6Var = new xq6(vubVar.id, 0, 0L);
+        xq6Var.u0(vubVar, vubVar.exported_invite);
+        jj5Var.presentFragment(xq6Var);
+        super.dismiss();
+    }
+
+    @Override // dz0
+    public final ArrayList O() {
+        return new ArrayList();
+    }
+
+    @Override // dz0
+    public final void m0() {
+        super.m0();
+        try {
+            sa9 sa9Var = this.l1;
+            if (sa9Var != null) {
+                aje.B1(aje.v0(null, aje.xi, false), sa9Var.getBackground());
+            }
+            int p = ro2.p(aje.v0(null, aje.xi, false), yv7.E1);
+            TextView textView = this.k1;
+            if (textView != null && p != this.t1) {
+                this.t1 = p;
+                aje.G1(textView.getBackground(), p, true);
+            }
+            int v0 = aje.v0(null, aje.Bi, false);
+            pa9 pa9Var = this.m1;
+            if (pa9Var != null && v0 != this.r1) {
+                this.r1 = v0;
+                pa9Var.M(v0, "Top");
+                pa9Var.M(v0, "Bottom");
+                pa9Var.M(v0, "Center");
+            }
+            int v02 = aje.v0(null, aje.b5, false);
+            if (v02 != this.s1) {
+                this.s1 = v02;
+                p0(v02);
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        return true;
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        super.show();
+        nm.i3(new su7(this, (byte) 27), 50L);
+    }
+
+    @Override // dz0
+    public final void x(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.h6));
+        hashSet.add(Integer.valueOf(aje.Bi));
+    }
+
+    public final void z0(boolean z) {
+        if (this.p1) {
+            return;
+        }
+        this.p1 = true;
+        exd exdVar = new exd();
+        exdVar.legacy_revoke_permanent = true;
+        exdVar.peer = gj7.w1(this.a).n1(-this.o1);
+        ConnectionsManager.getInstance(this.a).sendRequest(exdVar, new ka1(this, z, (byte) 9));
     }
 }

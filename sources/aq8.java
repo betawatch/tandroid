@@ -1,186 +1,222 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.lang.ref.WeakReference;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.t;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ShareActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aq8 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class aq8 extends c6 {
+    public final /* synthetic */ iq8 a;
 
-    public /* synthetic */ aq8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public aq8(iq8 iq8Var) {
+        this.a = iq8Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        qi9 qi9Var;
-        WeakReference weakReference;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                ((PhotoViewer) obj).T1 = null;
-                break;
-            case 1:
-                j19 j19Var = (j19) obj;
-                pg4 pg4Var = j19Var.l2;
-                if (pg4Var != null) {
-                    pg4Var.setDialogVisible(false);
+    @Override // c6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        iq8 iq8Var = this.a;
+        boolean[] zArr = iq8Var.x;
+        CharSequence[] charSequenceArr = iq8Var.w;
+        yv1 yv1Var = iq8Var.f;
+        if (i == -1) {
+            if (iq8Var.r0(true)) {
+                iq8Var.finishFragment();
+                return;
+            }
+            return;
+        }
+        if (i == 1) {
+            int i9 = 0;
+            if (iq8Var.h0) {
+                CharSequence[] charSequenceArr2 = {o82.n0(iq8Var.I)};
+                i6 = ((e) iq8Var).currentAccount;
+                ArrayList<TLRPC.MessageEntity> Z = sy6.e0(i6).Z(charSequenceArr2, true, true);
+                CharSequence charSequence = charSequenceArr2[0];
+                int size = Z.size();
+                for (int i10 = 0; i10 < size; i10++) {
+                    TLRPC.MessageEntity messageEntity = Z.get(i10);
+                    if (messageEntity.offset + messageEntity.length > charSequence.length()) {
+                        messageEntity.length = charSequence.length() - messageEntity.offset;
+                    }
                 }
-                j19Var.k2.setPaused(false);
-                break;
-            case 2:
-                PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) obj;
-                boolean g = privacyControlActivity.x0.g();
-                qi9 qi9Var2 = privacyControlActivity.y0;
-                if (!g) {
-                    qi9Var2.L(86);
-                    privacyControlActivity.z0.e.d();
-                    break;
-                } else {
-                    qi9Var2.J(0, false, false);
-                    break;
-                }
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                RectF rectF = ProfileActivity.o7;
-                boolean g2 = profileActivity.u0.g();
-                qi9 qi9Var3 = profileActivity.Y;
-                if (!g2) {
-                    qi9Var3.L(86);
-                    profileActivity.Z.L(86);
-                    b59 b59Var = profileActivity.d0;
-                    if (b59Var != null) {
-                        y49 i = b59.i(14, b59Var.a);
-                        if (i != null && (qi9Var = i.k) != null) {
-                            qi9Var.start();
+                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = new TLRPC.TL_messageMediaToDo();
+                osc oscVar = new osc();
+                tL_messageMediaToDo.todo = oscVar;
+                oscVar.others_can_append = iq8Var.L;
+                oscVar.others_can_complete = iq8Var.N;
+                oscVar.title = new TLRPC.TL_textWithEntities();
+                tL_messageMediaToDo.todo.title.text = charSequence.toString();
+                tL_messageMediaToDo.todo.title.entities = Z;
+                if (iq8Var.r != null) {
+                    int i11 = 0;
+                    i7 = 0;
+                    while (true) {
+                        int[] iArr = iq8Var.r;
+                        if (i11 >= iArr.length) {
+                            break;
                         }
-                    } else {
-                        profileActivity.s.d();
-                    }
-                    ymd ymdVar = profileActivity.Q2;
-                    if (ymdVar != null) {
-                        ymdVar.getImageView().d();
-                        break;
+                        i7 = Math.max(i7, iArr[i11]);
+                        i11++;
                     }
                 } else {
-                    qi9Var3.J(0, false, false);
-                    profileActivity.Z.J(0, false, false);
-                    break;
+                    i7 = 0;
                 }
-                break;
-            case 4:
-                an.x1((j72) obj);
-                break;
-            case 5:
-                ((fx9) obj).S0 = null;
-                break;
-            case 6:
-                an.x1((hda) obj);
-                break;
-            case 7:
-                ((pia) obj).v(0.0f);
-                break;
-            case 8:
-                ShareActivity shareActivity = (ShareActivity) obj;
-                int i2 = ShareActivity.b;
-                if (!shareActivity.isFinishing()) {
-                    shareActivity.finish();
-                }
-                shareActivity.a = null;
-                break;
-            case 9:
-                ((uab) obj).run();
-                break;
-            case 10:
-                ((qr9) obj).run();
-                break;
-            case 11:
-                gvb gvbVar = (gvb) obj;
-                if (dialogInterface == gvbVar.y0) {
-                    gvbVar.y0 = null;
-                    gvbVar.U();
-                    break;
-                }
-                break;
-            case 12:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.r = null;
-                themeActivity.h = null;
-                themeActivity.n = null;
-                break;
-            case 13:
-                ThemeEditorView themeEditorView = ((t) obj).d;
-                themeEditorView.n = null;
-                if (themeEditorView.d != null) {
-                    an.x3(themeEditorView.j, themeEditorView.c, themeEditorView.i);
-                    try {
-                        themeEditorView.j.addView(themeEditorView.c, themeEditorView.i);
-                        themeEditorView.e();
-                        break;
-                    } catch (Exception unused) {
-                        return;
+                for (int i12 = 0; i12 < charSequenceArr.length; i12++) {
+                    if (!TextUtils.isEmpty(o82.n0(charSequenceArr[i12]))) {
+                        CharSequence[] charSequenceArr3 = {o82.n0(charSequenceArr[i12])};
+                        i8 = ((e) iq8Var).currentAccount;
+                        ArrayList<TLRPC.MessageEntity> Z2 = sy6.e0(i8).Z(charSequenceArr3, true, true);
+                        CharSequence charSequence2 = charSequenceArr3[0];
+                        int size2 = Z2.size();
+                        for (int i13 = 0; i13 < size2; i13++) {
+                            TLRPC.MessageEntity messageEntity2 = Z2.get(i13);
+                            if (messageEntity2.offset + messageEntity2.length > charSequence2.length()) {
+                                messageEntity2.length = charSequence2.length() - messageEntity2.offset;
+                            }
+                        }
+                        nsc nscVar = new nsc();
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        nscVar.title = tL_textWithEntities;
+                        tL_textWithEntities.text = charSequence2.toString();
+                        nscVar.title.entities = Z2;
+                        int[] iArr2 = iq8Var.r;
+                        if (iArr2 == null || i12 >= iArr2.length) {
+                            i7++;
+                            nscVar.id = i7;
+                        } else {
+                            nscVar.id = iArr2[i12];
+                        }
+                        tL_messageMediaToDo.todo.list.add(nscVar);
                     }
                 }
-                break;
-            case 14:
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
-                twoStepVerificationActivity.getNotificationCenter().k(56, new Object[0]);
-                twoStepVerificationActivity.finishFragment();
-                break;
-            case 15:
-                efe efeVar = (efe) obj;
-                efeVar.l = false;
-                if (gfe.b != null && (weakReference = gfe.e) != null && weakReference.get() == efeVar) {
-                    gfe.b.d = null;
-                    break;
+                if (yv1Var.f8()) {
+                    qk.J(yv1Var.getParentActivity(), yv1Var.a(), new ed8(this, tL_messageMediaToDo, (byte) 11));
+                    return;
+                } else {
+                    iq8Var.i0.a(tL_messageMediaToDo);
+                    iq8Var.finishFragment();
+                    return;
                 }
-                break;
-            case 16:
-                ((jpe) obj).x0.b();
-                break;
-            case 17:
-                u6e u6eVar = (u6e) obj;
-                if (u6eVar != null) {
-                    u6eVar.run();
-                    break;
+            }
+            if (iq8Var.P && iq8Var.a.getAlpha() != 1.0f) {
+                int i14 = 0;
+                while (i9 < zArr.length) {
+                    if (!TextUtils.isEmpty(o82.n0(charSequenceArr[i9])) && zArr[i9]) {
+                        i14++;
+                    }
+                    i9++;
                 }
-                break;
-            case 18:
-                TLRPC.User user = (TLRPC.User) obj;
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(new nze(user));
-                    break;
+                if (i14 <= 0) {
+                    for (int i15 = iq8Var.r0; i15 < iq8Var.r0 + iq8Var.H; i15++) {
+                        kg9 N = iq8Var.c.N(i15);
+                        if (N != null) {
+                            View view = N.a;
+                            if (view instanceof lq8) {
+                                lq8 lq8Var = (lq8) view;
+                                if (lq8Var.getTop() > nm.M(40.0f)) {
+                                    iq8Var.h.c(lq8Var.getCheckBox());
+                                    return;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+                    }
+                    return;
                 }
-                break;
-            default:
-                nze nzeVar = (nze) obj;
-                EditTextBoldCursor editTextBoldCursor = nzeVar.L;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    an.J3(nzeVar.L);
-                    break;
+                return;
+            }
+            CharSequence[] charSequenceArr4 = {o82.n0(iq8Var.I)};
+            i2 = ((e) iq8Var).currentAccount;
+            ArrayList<TLRPC.MessageEntity> Z3 = sy6.e0(i2).Z(charSequenceArr4, true, true);
+            CharSequence charSequence3 = charSequenceArr4[0];
+            int size3 = Z3.size();
+            for (int i16 = 0; i16 < size3; i16++) {
+                TLRPC.MessageEntity messageEntity3 = Z3.get(i16);
+                if (messageEntity3.offset + messageEntity3.length > charSequence3.length()) {
+                    messageEntity3.length = charSequence3.length() - messageEntity3.offset;
                 }
-                break;
+            }
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = new TLRPC.TL_messageMediaPoll();
+            vjc vjcVar = new vjc();
+            tL_messageMediaPoll.poll = vjcVar;
+            vjcVar.multiple_choice = iq8Var.O;
+            vjcVar.quiz = iq8Var.P;
+            vjcVar.public_voters = !iq8Var.K;
+            vjcVar.question = new TLRPC.TL_textWithEntities();
+            tL_messageMediaPoll.poll.question.text = charSequence3.toString();
+            tL_messageMediaPoll.poll.question.entities = Z3;
+            ArrayList arrayList = new ArrayList(iq8Var.n);
+            int i17 = 0;
+            while (i17 < charSequenceArr.length) {
+                if (TextUtils.isEmpty(o82.n0(charSequenceArr[i17]))) {
+                    i5 = i9;
+                } else {
+                    CharSequence[] charSequenceArr5 = new CharSequence[1];
+                    charSequenceArr5[i9] = o82.n0(charSequenceArr[i17]);
+                    i4 = ((e) iq8Var).currentAccount;
+                    ArrayList<TLRPC.MessageEntity> Z4 = sy6.e0(i4).Z(charSequenceArr5, true, true);
+                    CharSequence charSequence4 = charSequenceArr5[i9];
+                    int size4 = Z4.size();
+                    int i18 = i9;
+                    while (i18 < size4) {
+                        TLRPC.MessageEntity messageEntity4 = Z4.get(i18);
+                        int i19 = i9;
+                        if (messageEntity4.offset + messageEntity4.length > charSequence4.length()) {
+                            messageEntity4.length = charSequence4.length() - messageEntity4.offset;
+                        }
+                        i18++;
+                        i9 = i19;
+                    }
+                    i5 = i9;
+                    TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_pollAnswer.text = tL_textWithEntities2;
+                    tL_textWithEntities2.text = charSequence4.toString();
+                    tL_pollAnswer.text.entities = Z4;
+                    byte[] bArr = new byte[1];
+                    tL_pollAnswer.option = bArr;
+                    bArr[i5] = (byte) (tL_messageMediaPoll.poll.answers.size() + 48);
+                    if ((iq8Var.O || iq8Var.P) && zArr[i17]) {
+                        arrayList.add(Integer.valueOf(tL_messageMediaPoll.poll.answers.size()));
+                    }
+                    tL_messageMediaPoll.poll.answers.add(tL_pollAnswer);
+                }
+                i17++;
+                i9 = i5;
+            }
+            int i20 = i9;
+            tL_messageMediaPoll.results = new sjc();
+            CharSequence n0 = o82.n0(iq8Var.J);
+            if (n0 != null) {
+                tL_messageMediaPoll.results.solution = n0.toString();
+                CharSequence[] charSequenceArr6 = new CharSequence[1];
+                charSequenceArr6[i20] = n0;
+                i3 = ((e) iq8Var).currentAccount;
+                ArrayList<TLRPC.MessageEntity> Z5 = sy6.e0(i3).Z(charSequenceArr6, true, true);
+                if (Z5 != null && !Z5.isEmpty()) {
+                    tL_messageMediaPoll.results.solution_entities = Z5;
+                }
+                if (!TextUtils.isEmpty(tL_messageMediaPoll.results.solution)) {
+                    tL_messageMediaPoll.results.flags |= 16;
+                }
+            }
+            if (yv1Var.f8()) {
+                qk.J(yv1Var.getParentActivity(), yv1Var.a(), new ed8(this, tL_messageMediaPoll, arrayList));
+            } else {
+                iq8Var.i0.a(tL_messageMediaPoll);
+                iq8Var.finishFragment();
+            }
         }
     }
 }

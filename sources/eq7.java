@@ -1,355 +1,504 @@
 // default package
 
+import android.content.Intent;
+import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.KeyEvent;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicPlayerService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ms7 b;
-    public final /* synthetic */ dv6 c;
+public final class eq7 extends i37 {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ eq7(ms7 ms7Var, dv6 dv6Var, byte b) {
-        this.a = b;
-        this.b = ms7Var;
-        this.c = dv6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ eq7(Object obj, byte b) {
+        super((byte) 1);
+        this.g = b;
+        this.h = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x02ba  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x02bf  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x02c4  */
-    /* JADX WARN: Removed duplicated region for block: B:118:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x02d2  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x02d7  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x02dc  */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x02e3  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLitePreparedStatement sQLitePreparedStatement;
-        SQLiteCursor sQLiteCursor;
-        SQLitePreparedStatement sQLitePreparedStatement2;
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        SQLitePreparedStatement executeFast;
-        iaa iaaVar;
-        byte b = this.a;
-        dv6 dv6Var = this.c;
-        ms7 ms7Var = this.b;
-        int i = 0;
+    @Override // i37
+    public final void A(String str, Bundle bundle) {
+        switch (this.g) {
+            case 1:
+                t(str);
+                break;
+            default:
+                super.A(str, bundle);
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void G(long j) {
+        byte b = this.g;
+        Object obj = this.h;
         switch (b) {
             case 0:
-                try {
-                    ArrayList arrayList = new ArrayList();
-                    int m = dv6Var.m();
-                    for (int i2 = 0; i2 < m; i2++) {
-                        SQLiteCursor queryFinalized = ms7Var.b.queryFinalized("SELECT mid, uid FROM webpage_pending_v2 WHERE id = " + dv6Var.j(i2), new Object[0]);
-                        try {
-                            dv6 dv6Var2 = new dv6();
-                            while (queryFinalized.next()) {
-                                long longValue = queryFinalized.longValue(1);
-                                ArrayList arrayList2 = (ArrayList) dv6Var2.f(longValue);
-                                if (arrayList2 == null) {
-                                    arrayList2 = new ArrayList();
-                                    dv6Var2.k(longValue, arrayList2);
-                                }
-                                arrayList2.add(Integer.valueOf(queryFinalized.intValue(0)));
-                            }
-                            queryFinalized.dispose();
-                            if (!dv6Var2.i()) {
-                                int m2 = dv6Var2.m();
-                                for (int i3 = 0; i3 < m2; i3++) {
-                                    long j = dv6Var2.j(i3);
-                                    ArrayList arrayList3 = (ArrayList) dv6Var2.n(i3);
-                                    SQLiteDatabase sQLiteDatabase3 = ms7Var.b;
-                                    Locale locale = Locale.US;
-                                    SQLiteCursor queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT mid, data FROM messages_v2 WHERE mid IN (" + TextUtils.join(",", arrayList3) + ") AND uid = " + j, new Object[0]);
-                                    while (queryFinalized2.next()) {
-                                        try {
-                                            int intValue = queryFinalized2.intValue(0);
-                                            NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
-                                            if (byteBufferValue != null) {
-                                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                                TLdeserialize.readAttachPath(byteBufferValue, ms7Var.getUserConfig().n);
-                                                byteBufferValue.reuse();
-                                                TLRPC.MessageMedia messageMedia = TLdeserialize.media;
-                                                if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                                                    TLdeserialize.id = intValue;
-                                                    messageMedia.webpage = (TLRPC.WebPage) dv6Var.n(i2);
-                                                    arrayList.add(TLdeserialize);
-                                                }
-                                            }
-                                        } catch (Exception e) {
-                                            e = e;
-                                            sQLiteCursor = queryFinalized2;
-                                            sQLitePreparedStatement = null;
-                                            sQLitePreparedStatement2 = null;
-                                            try {
-                                                ms7Var.p(e, true);
-                                                if (sQLiteCursor != null) {
-                                                    sQLiteCursor.dispose();
-                                                }
-                                                if (sQLitePreparedStatement2 != null) {
-                                                    sQLitePreparedStatement2.dispose();
-                                                }
-                                                if (sQLitePreparedStatement != null) {
-                                                    sQLitePreparedStatement.dispose();
-                                                }
-                                                sQLiteDatabase2 = ms7Var.b;
-                                                if (sQLiteDatabase2 == null) {
-                                                    return;
-                                                }
-                                                sQLiteDatabase2.commitTransaction();
-                                                return;
-                                            } catch (Throwable th) {
-                                                th = th;
-                                                if (sQLiteCursor != null) {
-                                                    sQLiteCursor.dispose();
-                                                }
-                                                if (sQLitePreparedStatement2 != null) {
-                                                    sQLitePreparedStatement2.dispose();
-                                                }
-                                                if (sQLitePreparedStatement != null) {
-                                                    sQLitePreparedStatement.dispose();
-                                                }
-                                                sQLiteDatabase = ms7Var.b;
-                                                if (sQLiteDatabase != null) {
-                                                    sQLiteDatabase.commitTransaction();
-                                                }
-                                                throw th;
-                                            }
-                                        } catch (Throwable th2) {
-                                            th = th2;
-                                            sQLiteCursor = queryFinalized2;
-                                            sQLitePreparedStatement = null;
-                                            sQLitePreparedStatement2 = null;
-                                            if (sQLiteCursor != null) {
-                                            }
-                                            if (sQLitePreparedStatement2 != null) {
-                                            }
-                                            if (sQLitePreparedStatement != null) {
-                                            }
-                                            sQLiteDatabase = ms7Var.b;
-                                            if (sQLiteDatabase != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    }
-                                    queryFinalized2.dispose();
-                                }
-                            }
-                        } catch (Exception e2) {
-                            e = e2;
-                            sQLiteCursor = queryFinalized;
-                        } catch (Throwable th3) {
-                            th = th3;
-                            sQLiteCursor = queryFinalized;
-                        }
-                    }
-                    if (arrayList.isEmpty()) {
-                        sQLiteDatabase2 = ms7Var.b;
-                        if (sQLiteDatabase2 == null) {
-                            return;
-                        }
-                    } else {
-                        ms7Var.b.beginTransaction();
-                        SQLitePreparedStatement executeFast2 = ms7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
-                        try {
-                            executeFast = ms7Var.b.executeFast("UPDATE media_v4 SET data = ? WHERE mid = ? AND uid = ?");
-                            while (i < arrayList.size()) {
-                                try {
-                                    TLRPC.Message message = (TLRPC.Message) arrayList.get(i);
-                                    hh7.E5(message);
-                                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                                    message.serializeToStream(nativeByteBuffer);
-                                    executeFast2.requery();
-                                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
-                                    executeFast2.bindInteger(2, message.id);
-                                    executeFast2.bindLong(3, hh7.E0(message));
-                                    executeFast2.step();
-                                    executeFast.requery();
-                                    executeFast.bindByteBuffer(1, nativeByteBuffer);
-                                    executeFast.bindInteger(2, message.id);
-                                    executeFast.bindLong(3, hh7.E0(message));
-                                    executeFast.step();
-                                    nativeByteBuffer.reuse();
-                                    i++;
-                                } catch (Exception e3) {
-                                    e = e3;
-                                    sQLitePreparedStatement2 = executeFast2;
-                                    sQLitePreparedStatement = executeFast;
-                                    sQLiteCursor = null;
-                                    ms7Var.p(e, true);
-                                    if (sQLiteCursor != null) {
-                                    }
-                                    if (sQLitePreparedStatement2 != null) {
-                                    }
-                                    if (sQLitePreparedStatement != null) {
-                                    }
-                                    sQLiteDatabase2 = ms7Var.b;
-                                    if (sQLiteDatabase2 == null) {
-                                    }
-                                    sQLiteDatabase2.commitTransaction();
-                                    return;
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    sQLitePreparedStatement2 = executeFast2;
-                                    sQLitePreparedStatement = executeFast;
-                                    sQLiteCursor = null;
-                                    if (sQLiteCursor != null) {
-                                    }
-                                    if (sQLitePreparedStatement2 != null) {
-                                    }
-                                    if (sQLitePreparedStatement != null) {
-                                    }
-                                    sQLiteDatabase = ms7Var.b;
-                                    if (sQLiteDatabase != null) {
-                                    }
-                                    throw th;
-                                }
-                            }
-                            executeFast2.dispose();
-                        } catch (Exception e4) {
-                            e = e4;
-                            sQLitePreparedStatement2 = executeFast2;
-                            sQLitePreparedStatement = null;
-                        } catch (Throwable th5) {
-                            th = th5;
-                            sQLitePreparedStatement2 = executeFast2;
-                            sQLitePreparedStatement = null;
-                        }
-                        try {
-                            executeFast.dispose();
-                            ms7Var.b.commitTransaction();
-                            an.h3(new j71(ms7Var, arrayList, (byte) 9));
-                            sQLiteDatabase2 = ms7Var.b;
-                            if (sQLiteDatabase2 == null) {
-                                return;
-                            }
-                        } catch (Exception e5) {
-                            e = e5;
-                            sQLitePreparedStatement = executeFast;
-                            sQLiteCursor = null;
-                            sQLitePreparedStatement2 = null;
-                            ms7Var.p(e, true);
-                            if (sQLiteCursor != null) {
-                            }
-                            if (sQLitePreparedStatement2 != null) {
-                            }
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            sQLiteDatabase2 = ms7Var.b;
-                            if (sQLiteDatabase2 == null) {
-                            }
-                            sQLiteDatabase2.commitTransaction();
-                            return;
-                        } catch (Throwable th6) {
-                            th = th6;
-                            sQLitePreparedStatement = executeFast;
-                            sQLiteCursor = null;
-                            sQLitePreparedStatement2 = null;
-                            if (sQLiteCursor != null) {
-                            }
-                            if (sQLitePreparedStatement2 != null) {
-                            }
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            sQLiteDatabase = ms7Var.b;
-                            if (sQLiteDatabase != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Exception e6) {
-                    e = e6;
-                    sQLitePreparedStatement = null;
-                } catch (Throwable th7) {
-                    th = th7;
-                    sQLitePreparedStatement = null;
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null) {
+                    MediaController.x().f0(xa7Var, (j / 1000) / ((float) xa7Var.P0()));
+                    boolean z = MusicPlayerService.s;
+                    ((MusicPlayerService) obj).f(j);
+                    break;
                 }
-                sQLiteDatabase2.commitTransaction();
-                return;
+                break;
             case 1:
-                int m3 = dv6Var.m();
-                for (int i4 = 0; i4 < m3; i4++) {
-                    ms7Var.getNotificationCenter().k(52, Long.valueOf(dv6Var.j(i4)), dv6Var.n(i4));
+                xa7 xa7Var2 = MediaController.x().y0;
+                if (xa7Var2 != null) {
+                    MediaController.x().f0(xa7Var2, (float) ((j / 1000.0d) / xa7Var2.P0()));
+                    break;
                 }
-                return;
-            case 2:
-                jaa J1 = ms7Var.getMessagesController().J1();
-                ArrayList arrayList4 = J1.j;
-                ArrayList arrayList5 = new ArrayList();
-                boolean z = false;
-                for (int i5 = 0; i5 < dv6Var.m(); i5++) {
-                    long j2 = dv6Var.j(i5);
-                    ArrayList arrayList6 = (ArrayList) dv6Var.n(i5);
-                    int i6 = 0;
-                    for (int i7 = 0; i7 < arrayList6.size(); i7++) {
-                        i6 = Math.max(i6, ((Integer) arrayList6.get(i7)).intValue());
+                break;
+            default:
+                kii.v.b("onSeekTo %d", Long.valueOf(j));
+                ai9 ai9Var = ((kii) obj).n;
+                if (ai9Var != null) {
+                    ai9Var.q(new x27(j));
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void M(int i) {
+        byte b = this.g;
+        Object obj = this.h;
+        int i2 = 0;
+        int i3 = 1;
+        switch (b) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
+                if (i == 1) {
+                    i3 = 2;
+                } else if (i != 2 && i != 3) {
+                    i3 = 0;
+                }
+                fna.F(i3);
+                MusicPlayerService.g();
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null) {
+                    musicPlayerService.a(xa7Var, false);
+                    break;
+                }
+                break;
+            case 1:
+                if (i == 1) {
+                    i2 = 2;
+                } else if (i == 2 || i == 3) {
+                    i2 = 1;
+                }
+                fna.F(i2);
+                ((dfe) obj).f();
+                nm.h3(new ghb(this, (byte) 13));
+                break;
+            default:
+                super.M(i);
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void P(int i) {
+        byte b = this.g;
+        Object obj = this.h;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
+                if (i == 1 || i == 2) {
+                    if (!fna.J0) {
+                        MediaController.x().j0(2);
                     }
-                    int i8 = 0;
-                    while (true) {
-                        if (i8 >= arrayList4.size()) {
-                            iaaVar = null;
-                        } else if (((iaa) arrayList4.get(i8)).a == j2) {
-                            iaaVar = (iaa) arrayList4.get(i8);
-                        } else {
-                            i8++;
-                        }
+                } else if (fna.J0) {
+                    MediaController.x().j0(0);
+                }
+                w37 w37Var = MusicPlayerService.w;
+                if (w37Var != null) {
+                    w37Var.o0(fna.J0 ? 1 : 0);
+                }
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null) {
+                    musicPlayerService.a(xa7Var, false);
+                    break;
+                }
+                break;
+            case 1:
+                if (i != 1 && i != 2) {
+                    z = false;
+                }
+                if (z != fna.J0) {
+                    MediaController.x().j0(z ? 2 : 0);
+                }
+                ((dfe) obj).b.o0(fna.J0 ? 1 : 0);
+                nm.h3(new ghb(this, (byte) 13));
+                break;
+            default:
+                super.P(i);
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void S() {
+        switch (this.g) {
+            case 0:
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null && xa7Var.V3()) {
+                    MediaController.x().S(false);
+                    break;
+                }
+                break;
+            case 1:
+                xa7 xa7Var2 = MediaController.x().y0;
+                if (xa7Var2 != null && xa7Var2.V3()) {
+                    MediaController.x().S(false);
+                    break;
+                }
+                break;
+            default:
+                kii.v.b("onSkipToNext", new Object[0]);
+                ai9 ai9Var = ((kii) this.h).n;
+                if (ai9Var != null) {
+                    dvh.e("Must be called from the main thread.");
+                    if (!ai9Var.w()) {
+                        ai9.t();
+                        break;
+                    } else {
+                        ai9.x(new j8g(ai9Var, (byte) 2));
+                        break;
                     }
-                    if (iaaVar != null) {
-                        if (iaaVar.i) {
-                            int max = Math.max(0, iaaVar.e - arrayList6.size());
-                            int i9 = iaaVar.e;
-                            if (max != i9) {
-                                iaaVar.e = Math.max(0, i9 - arrayList6.size());
-                                z = true;
+                }
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void V() {
+        switch (this.g) {
+            case 0:
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null && xa7Var.V3()) {
+                    MediaController.x().T();
+                    break;
+                }
+                break;
+            case 1:
+                xa7 xa7Var2 = MediaController.x().y0;
+                if (xa7Var2 != null && xa7Var2.V3()) {
+                    MediaController.x().T();
+                    break;
+                }
+                break;
+            default:
+                kii.v.b("onSkipToPrevious", new Object[0]);
+                ai9 ai9Var = ((kii) this.h).n;
+                if (ai9Var != null) {
+                    dvh.e("Must be called from the main thread.");
+                    if (!ai9Var.w()) {
+                        ai9.t();
+                        break;
+                    } else {
+                        ai9.x(new j8g(ai9Var, (byte) 1));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void Y(long j) {
+        switch (this.g) {
+            case 1:
+                MediaController.x().R((int) j);
+                break;
+            default:
+                super.Y(j);
+                break;
+        }
+    }
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    @Override // i37
+    public final void f(String str) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
+                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
+                    fna.F((fna.O0 + 1) % 3);
+                    MusicPlayerService.g();
+                    j40 j40Var = j40.R2;
+                    if (j40Var != null) {
+                        j40Var.T0();
+                    }
+                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+                    if (fna.J0) {
+                        MediaController.x().j0(0);
+                    } else {
+                        MediaController.x().j0(2);
+                    }
+                    w37 w37Var = MusicPlayerService.w;
+                    if (w37Var != null) {
+                        w37Var.o0(fna.J0 ? 1 : 0);
+                    }
+                    j40 j40Var2 = j40.R2;
+                    if (j40Var2 != null) {
+                        j40Var2.T0();
+                    }
+                }
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null) {
+                    boolean z = MusicPlayerService.s;
+                    musicPlayerService.a(xa7Var, false);
+                    break;
+                }
+                break;
+            case 1:
+                dfe dfeVar = (dfe) obj;
+                if (!"org.telegram.android.musicplayer.repeat".equals(str)) {
+                    if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+                        MediaController.x().j0(fna.J0 ? 0 : 2);
+                        dfeVar.b.o0(fna.J0 ? 1 : 0);
+                        break;
+                    }
+                } else {
+                    fna.F((fna.O0 + 1) % 3);
+                    dfeVar.f();
+                    break;
+                }
+                break;
+            default:
+                kii kiiVar = (kii) obj;
+                kii.v.b("onCustomAction with action = %s", str);
+                switch (str.hashCode()) {
+                    case -1699820260:
+                        if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
+                            long j = -kiiVar.e.c;
+                            ai9 ai9Var = kiiVar.n;
+                            if (ai9Var != null) {
+                                long min = Math.min(ai9Var.g(), Math.max(0L, ai9Var.a() + j));
+                                ai9 ai9Var2 = kiiVar.n;
+                                if (ai9Var2 != null) {
+                                    ai9Var2.q(new x27(min));
+                                    break;
+                                }
                             }
                         }
-                        if (iaaVar.i && iaaVar.e <= 0) {
-                            J1.i(iaaVar.a);
-                        } else if (iaaVar.c <= i6) {
-                            arrayList5.add(iaaVar);
+                        break;
+                    case -668151673:
+                        if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
+                            hia hiaVar = kiiVar.d;
+                            if (hiaVar != null) {
+                                hiaVar.b(true);
+                                break;
+                            }
                         }
-                        z = true;
-                    }
+                        break;
+                    case -124479363:
+                        if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
+                            hia hiaVar2 = kiiVar.d;
+                            if (hiaVar2 != null) {
+                                hiaVar2.b(false);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1362116196:
+                        if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
+                            long j2 = kiiVar.e.c;
+                            ai9 ai9Var3 = kiiVar.n;
+                            if (ai9Var3 != null) {
+                                long min2 = Math.min(ai9Var3.g(), Math.max(0L, ai9Var3.a() + j2));
+                                ai9 ai9Var4 = kiiVar.n;
+                                if (ai9Var4 != null) {
+                                    ai9Var4.q(new x27(min2));
+                                    break;
+                                }
+                            }
+                        }
+                        break;
                 }
-                if (z) {
-                    if (arrayList5.isEmpty()) {
-                        J1.k();
-                        return;
-                    }
-                    int i10 = J1.a;
-                    long e7 = aee.h(i10).e();
-                    ms7 b0 = ms7.b0(i10);
-                    b0.a.b(new oh9((Object) J1, (Object) b0, (Object) arrayList5, e7, (byte) 1));
-                    return;
+                Intent intent = new Intent(str);
+                intent.setComponent(kiiVar.g);
+                kiiVar.a.sendBroadcast(intent);
+                break;
+        }
+    }
+
+    @Override // i37
+    public final boolean i(Intent intent) {
+        ai9 ai9Var;
+        switch (this.g) {
+            case 2:
+                kii.v.b("onMediaButtonEvent", new Object[0]);
+                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
+                if (keyEvent == null) {
+                    return true;
                 }
-                return;
+                if ((keyEvent.getKeyCode() != 127 && keyEvent.getKeyCode() != 126) || (ai9Var = ((kii) this.h).n) == null) {
+                    return true;
+                }
+                ai9Var.r();
+                return true;
             default:
-                c57 mediaDataController = ms7Var.getMediaDataController();
-                mediaDataController.w1.b();
-                if (dv6Var != null) {
-                    int m4 = dv6Var.m();
-                    while (i < m4) {
-                        long j3 = dv6Var.j(i);
-                        Integer num = (Integer) dv6Var.n(i);
-                        num.intValue();
-                        mediaDataController.w1.k(j3, num);
-                        i++;
-                    }
-                    return;
+                return super.i(intent);
+        }
+    }
+
+    @Override // i37
+    public final void k() {
+        switch (this.g) {
+            case 0:
+                MediaController.x().P(MediaController.x().y0, true);
+                break;
+            case 1:
+                MediaController.x().P(MediaController.x().y0, true);
+                break;
+            default:
+                kii.v.b("onPause", new Object[0]);
+                ai9 ai9Var = ((kii) this.h).n;
+                if (ai9Var != null) {
+                    ai9Var.r();
+                    break;
                 }
-                return;
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void n() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                MediaController.x().Q(MediaController.x().y0);
+                break;
+            case 1:
+                dfe dfeVar = (dfe) obj;
+                xa7 xa7Var = MediaController.x().y0;
+                if (xa7Var != null) {
+                    MediaController.x().Q(xa7Var);
+                    break;
+                } else if (dfeVar.d != 0) {
+                    q(ss6.r(new StringBuilder(), dfeVar.d, "_0"), null);
+                    break;
+                }
+                break;
+            default:
+                kii.v.b("onPlay", new Object[0]);
+                ai9 ai9Var = ((kii) obj).n;
+                if (ai9Var != null) {
+                    ai9Var.r();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void q(String str, Bundle bundle) {
+        switch (this.g) {
+            case 1:
+                dfe dfeVar = (dfe) this.h;
+                w37 w37Var = dfeVar.b;
+                if (!TextUtils.isEmpty(str)) {
+                    String[] split = str.split("_");
+                    if (split.length == 2) {
+                        try {
+                            long parseLong = Long.parseLong(split[0]);
+                            int parseInt = Integer.parseInt(split[1]);
+                            ArrayList arrayList = (ArrayList) dfeVar.j.f(parseLong);
+                            if (arrayList != null) {
+                                ArrayList arrayList2 = (ArrayList) dfeVar.k.f(parseLong);
+                                if (parseInt >= 0 && parseInt < arrayList.size()) {
+                                    dfeVar.d = parseLong;
+                                    gj7.w1(dfeVar.c).c4.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
+                                    MediaController.x().m0(arrayList, (xa7) arrayList.get(parseInt), 0L, false, null, 0L);
+                                    w37Var.l0(arrayList2);
+                                    if (!fj3.D(parseLong)) {
+                                        tub tubVar = (tub) dfeVar.i.f(-parseLong);
+                                        ((j37) w37Var.b).a.setQueueTitle(tubVar != null ? tubVar.title : "DELETED CHAT");
+                                        break;
+                                    } else {
+                                        qzc qzcVar = (qzc) dfeVar.h.f(parseLong);
+                                        ((j37) w37Var.b).a.setQueueTitle(qzcVar != null ? hx2.m(0, qzcVar.first_name, qzcVar.last_name) : "DELETED USER");
+                                        break;
+                                    }
+                                }
+                            } else {
+                                dfeVar.e(new pdb(this, str, bundle, (byte) 9), parseLong);
+                                break;
+                            }
+                        } catch (Exception e) {
+                            tg4.g(e, true);
+                            return;
+                        }
+                    }
+                }
+                break;
+            default:
+                super.q(str, bundle);
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void t(String str) {
+        String str2;
+        switch (this.g) {
+            case 1:
+                dfe dfeVar = (dfe) this.h;
+                ArrayList arrayList = dfeVar.g;
+                if (str != null && str.length() != 0) {
+                    String lowerCase = str.toLowerCase();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        long longValue = ((Long) arrayList.get(i)).longValue();
+                        if (!fj3.D(longValue)) {
+                            tub tubVar = (tub) dfeVar.i.f(-longValue);
+                            if (tubVar != null && (str2 = tubVar.title) != null && str2.toLowerCase().contains(lowerCase)) {
+                                q(longValue + "_0", null);
+                                break;
+                            }
+                        } else {
+                            qzc qzcVar = (qzc) dfeVar.h.f(longValue);
+                            if (qzcVar != null) {
+                                String str3 = qzcVar.first_name;
+                                String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
+                                String str4 = qzcVar.last_name;
+                                String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
+                                if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
+                                    q(longValue + "_0", null);
+                                    break;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // i37
+    public final void x(String str, Bundle bundle) {
+        switch (this.g) {
+            case 1:
+                q(str, bundle);
+                break;
+            default:
+                super.x(str, bundle);
+                break;
         }
     }
 }

@@ -1,34 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class v6e extends y7b {
-    public final s63 b0;
-    public final /* synthetic */ y6e c0;
+public final class v6e extends TLMethod {
+    private int flags;
+    public f7c stargift;
+    public boolean unsave;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v6e(y6e y6eVar, Context context) {
-        super(context);
-        this.c0 = y6eVar;
-        this.b0 = new s63((byte) 13);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // y7b, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int M = an.M(8.0f) + this.c0.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), q28.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        c8b.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = an.P;
-        rectF.set((getWidth() - M) - an.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.b0.l(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.saveStarGift";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(707422588);
+        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

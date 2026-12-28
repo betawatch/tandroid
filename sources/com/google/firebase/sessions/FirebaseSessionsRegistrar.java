@@ -4,96 +4,97 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class FirebaseSessionsRegistrar implements ComponentRegistrar {
 
     @Deprecated
     public static final String LIBRARY_NAME = "fire-sessions";
-    private static final cs4 Companion = new cs4();
-    private static final zg9 appContext = zg9.a(Context.class);
-    private static final zg9 firebaseApp = zg9.a(xq4.class);
-    private static final zg9 firebaseInstallationsApi = zg9.a(gr4.class);
-    private static final zg9 backgroundDispatcher = new zg9(fg0.class, e23.class);
-    private static final zg9 blockingDispatcher = new zg9(ln0.class, e23.class);
-    private static final zg9 transportFactory = zg9.a(d8e.class);
-    private static final zg9 firebaseSessionsComponent = zg9.a(xr4.class);
+    private static final ho4 Companion = new ho4();
+    private static final z89 appContext = z89.a(Context.class);
+    private static final z89 firebaseApp = z89.a(dn4.class);
+    private static final z89 firebaseInstallationsApi = z89.a(mn4.class);
+    private static final z89 backgroundDispatcher = new z89(mf0.class, kz2.class);
+    private static final z89 blockingDispatcher = new z89(pm0.class, kz2.class);
+    private static final z89 transportFactory = z89.a(m0f.class);
+    private static final z89 firebaseSessionsComponent = z89.a(do4.class);
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final ur4 getComponents$lambda$0(av2 av2Var) {
-        return (ur4) ((oa3) ((xr4) av2Var.g(firebaseSessionsComponent))).p.get();
+    public static final ao4 getComponents$lambda$0(ms2 ms2Var) {
+        return (ao4) ((t73) ((do4) ms2Var.i(firebaseSessionsComponent))).p.get();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final xr4 getComponents$lambda$1(av2 av2Var) {
-        Object g = av2Var.g(appContext);
-        g.getClass();
-        Object g2 = av2Var.g(backgroundDispatcher);
-        g2.getClass();
-        Object g3 = av2Var.g(blockingDispatcher);
-        g3.getClass();
-        Object g4 = av2Var.g(firebaseApp);
-        g4.getClass();
-        Object g5 = av2Var.g(firebaseInstallationsApi);
-        g5.getClass();
-        kd9 f = av2Var.f(transportFactory);
-        f.getClass();
-        oa3 oa3Var = new oa3();
-        oa3Var.a = yo4.D((xq4) g4);
-        yo4 D = yo4.D((Context) g);
-        oa3Var.b = D;
-        oa3Var.c = fw3.a(new yr4(D, (byte) 1));
-        oa3Var.d = fw3.a(dkf.a);
-        oa3Var.e = yo4.D((gr4) g5);
-        oa3Var.f = fw3.a(new yr4(oa3Var.a, (byte) 0));
-        yo4 D2 = yo4.D((b23) g3);
-        oa3Var.g = D2;
-        oa3Var.h = fw3.a(new m49(oa3Var.f, D2));
-        oa3Var.i = yo4.D((b23) g2);
-        oa3Var.j = fw3.a(new ts4(oa3Var.c, fw3.a(new iq2(oa3Var.d, oa3Var.e, oa3Var.f, oa3Var.h, fw3.a(new sg8(oa3Var.i, oa3Var.d, fw3.a(new si4(oa3Var.b, oa3Var.g, (byte) 2)), false, (byte) 10)), (byte) 11)), (byte) 29));
-        id9 a = fw3.a(ikf.a);
-        oa3Var.k = a;
-        oa3Var.l = fw3.a(new si4(oa3Var.d, a, (byte) 28));
-        oa3Var.m = fw3.a(new iq2(oa3Var.a, oa3Var.e, oa3Var.j, fw3.a(new gk3((Object) yo4.D(f), (byte) 5)), oa3Var.i, (byte) 15));
-        oa3Var.n = fw3.a(new s63((Object) oa3Var.b, (Object) oa3Var.g, (Object) fw3.a(new zk8(oa3Var.l, (byte) 19)), (byte) 8));
-        id9 a2 = fw3.a(new m49(oa3Var.b, oa3Var.k));
-        id9 id9Var = oa3Var.j;
-        id9 id9Var2 = oa3Var.l;
-        id9 id9Var3 = oa3Var.m;
-        id9 id9Var4 = oa3Var.d;
-        id9 id9Var5 = oa3Var.n;
-        yo4 yo4Var = oa3Var.i;
-        sl4 sl4Var = new sl4();
-        sl4Var.a = id9Var;
-        sl4Var.b = id9Var2;
-        sl4Var.c = id9Var3;
-        sl4Var.d = id9Var4;
-        sl4Var.e = id9Var5;
-        sl4Var.f = a2;
-        sl4Var.h = yo4Var;
-        id9 a3 = fw3.a(sl4Var);
-        oa3Var.o = a3;
-        oa3Var.p = fw3.a(new e4f(oa3Var.a, oa3Var.j, oa3Var.i, fw3.a(new qr8((Object) a3, (byte) 13)), (byte) 5));
-        return oa3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final do4 getComponents$lambda$1(ms2 ms2Var) {
+        Object i = ms2Var.i(appContext);
+        i.getClass();
+        Object i2 = ms2Var.i(backgroundDispatcher);
+        i2.getClass();
+        Object i3 = ms2Var.i(blockingDispatcher);
+        i3.getClass();
+        Object i4 = ms2Var.i(firebaseApp);
+        i4.getClass();
+        Object i5 = ms2Var.i(firebaseInstallationsApi);
+        i5.getClass();
+        n59 h = ms2Var.h(transportFactory);
+        h.getClass();
+        t73 t73Var = new t73();
+        t73Var.a = yd3.p0((dn4) i4);
+        yd3 p0 = yd3.p0((Context) i);
+        t73Var.b = p0;
+        t73Var.c = et3.a(new bf3((Object) p0, (byte) 17));
+        t73Var.d = et3.a(acg.a);
+        t73Var.e = yd3.p0((mn4) i5);
+        t73Var.f = et3.a(new e84(t73Var.a, (byte) 1));
+        yd3 p02 = yd3.p0((hz2) i3);
+        t73Var.g = p02;
+        t73Var.h = et3.a(new xw8(t73Var.f, p02));
+        t73Var.i = yd3.p0((hz2) i2);
+        t73Var.j = et3.a(new cj9(t73Var.c, et3.a(new un2(t73Var.d, t73Var.e, t73Var.f, t73Var.h, et3.a(new wa7((Object) t73Var.i, (Object) t73Var.d, (Object) et3.a(new dy3((Object) t73Var.b, (Object) t73Var.g, (byte) 6)), (byte) 14)), (byte) 12)), false, (byte) 5));
+        l59 a = et3.a(fcg.a);
+        t73Var.k = a;
+        t73Var.l = et3.a(new ck9(t73Var.d, a, 0 == true ? 1 : 0, (byte) 4));
+        t73Var.m = et3.a(new un2(t73Var.a, t73Var.e, t73Var.j, et3.a(new e84(yd3.p0(h), 0 == true ? 1 : 0)), t73Var.i, (byte) 17));
+        t73Var.n = et3.a(new bl2((Object) t73Var.b, (Object) t73Var.g, (Object) et3.a(new q19(t73Var.l, (byte) 13)), (byte) 11));
+        l59 a2 = et3.a(new xw8(t73Var.b, t73Var.k));
+        l59 l59Var = t73Var.j;
+        l59 l59Var2 = t73Var.l;
+        l59 l59Var3 = t73Var.m;
+        l59 l59Var4 = t73Var.d;
+        l59 l59Var5 = t73Var.n;
+        yd3 yd3Var = t73Var.i;
+        ai4 ai4Var = new ai4();
+        ai4Var.a = l59Var;
+        ai4Var.b = l59Var2;
+        ai4Var.c = l59Var3;
+        ai4Var.d = l59Var4;
+        ai4Var.e = l59Var5;
+        ai4Var.f = a2;
+        ai4Var.h = yd3Var;
+        l59 a3 = et3.a(ai4Var);
+        t73Var.o = a3;
+        t73Var.p = et3.a(new fha(t73Var.a, t73Var.j, t73Var.i, et3.a(new ph8((Object) a3, (byte) 16)), (byte) 6));
+        return t73Var;
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<pu2> getComponents() {
-        ou2 b = pu2.b(ur4.class);
+    public List<bs2> getComponents() {
+        as2 b = bs2.b(ao4.class);
         b.a = LIBRARY_NAME;
-        b.a(wk3.a(firebaseSessionsComponent));
-        b.f = new zq4((byte) 10);
+        b.a(bi3.a(firebaseSessionsComponent));
+        b.f = new fn4((byte) 10);
         b.c(2);
-        pu2 b2 = b.b();
-        ou2 b3 = pu2.b(xr4.class);
+        bs2 b2 = b.b();
+        as2 b3 = bs2.b(do4.class);
         b3.a = "fire-sessions-component";
-        b3.a(wk3.a(appContext));
-        b3.a(wk3.a(backgroundDispatcher));
-        b3.a(wk3.a(blockingDispatcher));
-        b3.a(wk3.a(firebaseApp));
-        b3.a(wk3.a(firebaseInstallationsApi));
-        b3.a(new wk3(transportFactory, 1, 1));
-        b3.f = new zq4((byte) 11);
-        return bq2.b(b2, b3.b(), syg.a(LIBRARY_NAME, "3.0.8"));
+        b3.a(bi3.a(appContext));
+        b3.a(bi3.a(backgroundDispatcher));
+        b3.a(bi3.a(blockingDispatcher));
+        b3.a(bi3.a(firebaseApp));
+        b3.a(bi3.a(firebaseInstallationsApi));
+        b3.a(new bi3(transportFactory, 1, 1));
+        b3.f = new fn4((byte) 11);
+        return nn2.b(b2, b3.b(), tqh.a(LIBRARY_NAME, "3.0.8"));
     }
 }

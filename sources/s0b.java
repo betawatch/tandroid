@@ -1,21 +1,30 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class s0b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c3b b;
+    public final /* synthetic */ gfd c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class s0b {
-    public final int a;
-    public final int b;
-    public final r0b c;
-    public final /* synthetic */ t0b d;
+    public /* synthetic */ s0b(c3b c3bVar, gfd gfdVar, byte b) {
+        this.a = b;
+        this.b = c3bVar;
+        this.c = gfdVar;
+    }
 
-    public s0b(t0b t0bVar, Context context, int i) {
-        this.d = t0bVar;
-        this.b = i;
-        int i2 = t0bVar.d2;
-        t0bVar.d2 = i2 + 1;
-        this.a = (i2 & 65535) | 65536;
-        this.c = new r0b(this, context, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gfd gfdVar = this.c;
+        c3b c3bVar = this.b;
+        switch (b) {
+            case 0:
+                gj7.w1(c3bVar.a).f4(gfdVar.updates, false);
+                break;
+            default:
+                gj7.w1(c3bVar.a).f4(gfdVar.updates, false);
+                break;
+        }
     }
 }

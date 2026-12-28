@@ -1,41 +1,67 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class oj2 extends th2 {
-    public final /* synthetic */ boolean[] g1;
-    public final /* synthetic */ long h1;
-    public final /* synthetic */ gk2 i1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class oj2 {
+    public final te0 a;
+    public final axe b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public long m;
+    public long[] n;
+    public int[] o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oj2(gk2 gk2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = gk2Var;
-        this.g1 = zArr;
-        this.h1 = j3;
+    public oj2(int i, te0 te0Var, axe axeVar, boolean z) {
+        int i2 = te0Var.d;
+        this.a = te0Var;
+        this.f = z;
+        int a = te0Var.a();
+        boolean z2 = true;
+        if (a != 1 && a != 2) {
+            z2 = false;
+        }
+        evh.f(z2);
+        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
+        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
+        long j = te0Var.b * 1000000;
+        long j2 = te0Var.c;
+        String str = t7f.a;
+        this.e = t7f.g0(i2, j, j2, RoundingMode.DOWN);
+        this.b = axeVar;
+        this.d = a == 2 ? i3 | 1650720768 : -1;
+        this.m = -1L;
+        this.n = new long[512];
+        this.o = new int[512];
+        this.g = i2;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            gk2 gk2Var = this.i1;
-            if (w51.a(gk2Var)) {
-                long j = this.h1;
-                if (j > 0) {
-                    TLRPC.User b2 = getMessagesController().b2(Long.valueOf(j));
-                    if (b2 != null) {
-                        w51.C(b2.first_name, gk2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat O0 = getMessagesController().O0(Long.valueOf(-j));
-                if (O0 != null) {
-                    w51.C(O0.title, gk2Var).j();
-                }
-            }
+    public final h7a a(int i) {
+        return new h7a((this.e / this.g) * this.o[i], this.n[i]);
+    }
+
+    public final e7a b(long j) {
+        if (this.l == 0) {
+            h7a h7aVar = new h7a(0L, this.m);
+            return new e7a(h7aVar, h7aVar);
         }
+        int i = (int) (j / (this.e / this.g));
+        int e = t7f.e(this.o, i, true, true);
+        if (this.o[e] == i) {
+            h7a a = a(e);
+            return new e7a(a, a);
+        }
+        h7a a2 = a(e);
+        int i2 = e + 1;
+        return i2 < this.n.length ? new e7a(a2, a(i2)) : new e7a(a2, a2);
     }
 }

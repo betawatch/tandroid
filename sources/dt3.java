@@ -1,75 +1,8 @@
 // default package
 
-import android.media.AudioRecord;
-import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class dt3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
-    public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile lu3 g;
-    public double h;
-    public int i;
-
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
-    }
-
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
-        }
-        return copyOfRange;
-    }
-
-    public final int c() {
-        int i;
-        synchronized (this.a) {
-            i = this.c;
-        }
-        return i;
-    }
-
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
-        }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
-            }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
-                }
-            } catch (InterruptedException unused2) {
-            }
-            this.e.release();
-            this.e = null;
-        }
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class dt3 extends t3 implements RandomAccess {
 }

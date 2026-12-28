@@ -1,25 +1,24 @@
 // default package
 
 import android.util.Log;
-import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ll {
-    public final /* synthetic */ ml a;
+public final class ll extends dl6 {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    public /* synthetic */ ll(ml mlVar) {
-        this.a = mlVar;
-    }
-
-    public final void a(xr2 xr2Var) {
-        ml mlVar = this.a;
-        synchronized (mlVar) {
-            ((ArrayList) mlVar.b).add(xr2Var);
-            Object obj = mlVar.c;
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
-            }
+    @Override // dl6
+    public final void b(String str) {
+        switch (this.a) {
+            case 0:
+                Log.d("isoparser", ((String) this.b) + ":" + str);
+                break;
+            default:
+                ((Logger) this.b).log(Level.FINE, str);
+                break;
         }
     }
 }

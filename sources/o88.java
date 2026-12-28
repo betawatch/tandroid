@@ -1,43 +1,103 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o88 implements ege {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.TL_textWithEntities d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ bqd f;
-    public final /* synthetic */ ege g;
-    public final /* synthetic */ w51 h;
-    public final /* synthetic */ Runnable i;
-    public final /* synthetic */ Runnable j;
-    public final /* synthetic */ e89 k;
-    public final /* synthetic */ v9b l;
+public final /* synthetic */ class o88 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u98 b;
 
-    public /* synthetic */ o88(Context context, int i, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, bqd bqdVar, ege egeVar, w51 w51Var, Runnable runnable, Runnable runnable2, e89 e89Var, v9b v9bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = tL_textWithEntities;
-        this.e = z;
-        this.f = bqdVar;
-        this.g = egeVar;
-        this.h = w51Var;
-        this.i = runnable;
-        this.j = runnable2;
-        this.k = e89Var;
-        this.l = v9bVar;
+    public /* synthetic */ o88(u98 u98Var, byte b) {
+        this.a = b;
+        this.b = u98Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        v9b v9bVar = this.l;
-        w88.d(this.a, this.b, (TL_stars.TL_starGiftUnique) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, v9bVar);
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        u98 u98Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 6 || i == 5) {
+                    u98Var.P.callOnClick();
+                    break;
+                }
+            case 1:
+                if (i == 5) {
+                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr = u98Var.c0;
+                    if (intValue < editTextBoldCursorArr.length) {
+                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr2 = u98Var.c0;
+                        if (isFocusable) {
+                            editTextBoldCursorArr2[intValue].requestFocus();
+                        } else {
+                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            nm.x1(textView);
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 5) {
+                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr3 = u98Var.e0;
+                    if (intValue2 < editTextBoldCursorArr3.length) {
+                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr4 = u98Var.e0;
+                        if (isFocusable2) {
+                            editTextBoldCursorArr4[intValue2].requestFocus();
+                        } else {
+                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            nm.x1(textView);
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 5) {
+                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr5 = u98Var.c0;
+                    if (intValue3 < editTextBoldCursorArr5.length) {
+                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr6 = u98Var.c0;
+                        if (isFocusable3) {
+                            editTextBoldCursorArr6[intValue3].requestFocus();
+                        } else {
+                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            nm.x1(textView);
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 4:
+                if (i == 5 || i == 6) {
+                    u98Var.P.callOnClick();
+                    break;
+                }
+            case 5:
+                if (i == 6 || i == 5) {
+                    u98Var.P.callOnClick();
+                    break;
+                }
+            default:
+                if (i == 5) {
+                    u98Var.c0[2].requestFocus();
+                } else if (i == 6) {
+                    u98Var.P.callOnClick();
+                }
+                break;
+        }
+        return true;
     }
 }

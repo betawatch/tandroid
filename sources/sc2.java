@@ -1,35 +1,25 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sc2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bd2 b;
+public final class sc2 extends ClickableSpan {
+    public final qzc a;
+    public final /* synthetic */ tc2 b;
 
-    public /* synthetic */ sc2(bd2 bd2Var, byte b) {
-        this.a = b;
-        this.b = bd2Var;
+    public sc2(tc2 tc2Var, qzc qzcVar) {
+        this.b = tc2Var;
+        this.a = qzcVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        bd2 bd2Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new cr1(bd2Var, tL_error, tLObject, (byte) 14));
-                break;
-            case 1:
-                an.h3(new uc2(bd2Var, (byte) 2));
-                break;
-            default:
-                bd2Var.getClass();
-                an.h3(new uc2(bd2Var, (byte) 3));
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        od2 od2Var = this.b.a;
+        hd2 hd2Var = od2Var.rb;
+        if (hd2Var != null) {
+            hd2Var.W1(od2Var, this.a, 0.0f, 0.0f);
         }
     }
 }

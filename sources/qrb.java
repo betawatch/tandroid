@@ -1,54 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class qrb extends LinearLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final /* synthetic */ rrb e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qrb extends TLObject {
+    private int flags;
+    public boolean offline_only;
+    public asb recipients;
+    public rrb schedule;
+    public int shortcut_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qrb(rrb rrbVar, Activity activity) {
-        super(activity);
-        this.e = rrbVar;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public static qrb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (qrb) TLObject.TLdeserialize("businessAwayMessage", -283809188 != i ? null : new qrb(), inputSerializedData, i, z);
     }
 
-    public final void a(RectF rectF, int i) {
-        rrb rrbVar = this.e;
-        FrameLayout frameLayout = i <= -1 ? rrbVar.b : i >= 1 ? rrbVar.f : rrbVar.d;
-        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - an.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "businessAwayMessage";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        rrb rrbVar = this.e;
-        int floor = (int) Math.floor(rrbVar.r);
-        RectF rectF = this.a;
-        a(rectF, floor);
-        int ceil = (int) Math.ceil(rrbVar.r);
-        RectF rectF2 = this.b;
-        a(rectF2, ceil);
-        float f = rrbVar.r;
-        float floor2 = f - ((float) Math.floor(f));
-        RectF rectF3 = this.c;
-        an.Z1(floor2, rectF, rectF2, rectF3);
-        int q1 = fqd.q1(0.15f, fr2.f(rrbVar.n, -1, -16777216));
-        Paint paint = this.d;
-        paint.setColor(q1);
-        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
-        super.dispatchDraw(canvas);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.offline_only = TLObject.hasFlag(readInt32, 1);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.schedule = rrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt322 = inputSerializedData.readInt32(z);
+        this.recipients = (asb) TLObject.TLdeserialize("businessRecipients", 554733559 != readInt322 ? null : new asb(), inputSerializedData, readInt322, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-283809188);
+        int flag = TLObject.setFlag(this.flags, 1, this.offline_only);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.schedule.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

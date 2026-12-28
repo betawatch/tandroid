@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vsg implements f68 {
-    public static final vsg a = new vsg();
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    static {
-        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract class vsg {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(d8f d8fVar) {
+        boolean z;
+        if (d8fVar == null || b) {
+            z = false;
+        } else {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(d8fVar);
+            z = true;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b() {
+        if (a || b) {
+            return;
         }
-        throw null;
+        a = true;
+        c = new ArrayList();
+        d = new LongSparseArray();
+        Utilities.e.b(new sd((byte) 12));
+    }
+
+    public static void c(f21 f21Var) {
+        if (f21Var == null || f21Var.d == null) {
+            return;
+        }
+        b();
+        f21 f21Var2 = (f21) d.get(f21Var.a);
+        if (f21Var2 != null) {
+            f21Var2.d = f21Var.d;
+        } else {
+            c.add(f21Var);
+            d.put(f21Var.a, f21Var);
+        }
+        byte b2 = 11;
+        nm.r(new sd(b2));
+        nm.i3(new sd(b2), 1000L);
     }
 }

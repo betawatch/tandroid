@@ -1,43 +1,58 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zy2 extends go9 {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ ContactsActivity c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class zy2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
 
-    public zy2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
+    public final int c(bv3 bv3Var) {
+        int intValue;
+        synchronized (this.a) {
+            intValue = this.b.containsKey(bv3Var) ? ((Integer) this.b.get(bv3Var)).intValue() : 0;
+        }
+        return intValue;
     }
 
-    @Override // go9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i != 1) {
-            this.b = false;
-            return;
+    public final void g(bv3 bv3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(bv3Var);
+            if (num == null) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(bv3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(bv3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(bv3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(bv3Var, Integer.valueOf(num.intValue() - 1));
+            }
         }
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.H && contactsActivity.y) {
-            an.x1(contactsActivity.getParentActivity().getCurrentFocus());
-        }
-        this.b = true;
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s == null || contactsActivity.H) {
-            return;
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
         }
-        boolean z = i2 > 0;
-        if (i2 != 0 && this.a && (z || this.b)) {
-            contactsActivity.w = !z;
-            contactsActivity.m0();
-        }
-        this.a = true;
+        return it;
     }
 }

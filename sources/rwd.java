@@ -1,48 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rwd extends c4 {
-    public static final Parcelable.Creator<rwd> CREATOR = new vjf(9);
-    public final pwd a;
-    public final String b;
+public final class rwd extends TLMethod {
+    public p5c peer;
+    public int top_msg_id;
 
-    static {
-        new rwd("supported", null);
-        new rwd("not-supported", null);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return w9d.a(inputSerializedData, i, z);
     }
 
-    public rwd(String str, String str2) {
-        t2h.h(str);
-        try {
-            this.a = pwd.a(str);
-            this.b = str2;
-        } catch (qwd e) {
-            throw new IllegalArgumentException(e);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteTopicHistory";
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rwd)) {
-            return false;
-        }
-        rwd rwdVar = (rwd) obj;
-        return qbh.a(this.a, rwdVar.a) && qbh.a(this.b, rwdVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-763269360);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.top_msg_id);
     }
 }

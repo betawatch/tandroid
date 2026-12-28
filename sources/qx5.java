@@ -1,99 +1,78 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qx5 implements dc3 {
-    public final dc3 a;
-    public final int b;
-    public final nc9 c;
-    public final byte[] d;
-    public int e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qx5 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    private final Path d;
+    private final Path e;
+    public final /* synthetic */ s f;
 
-    public qx5(dc3 dc3Var, int i, nc9 nc9Var) {
-        v2h.f(i > 0);
-        this.a = dc3Var;
-        this.b = i;
-        this.c = nc9Var;
-        this.d = new byte[1];
-        this.e = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qx5(s sVar, Context context) {
+        super(context);
+        this.f = sVar;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new Path();
+        this.e = new Path();
     }
 
-    @Override // dc3
-    public final void addTransferListener(k5e k5eVar) {
-        k5eVar.getClass();
-        this.a.addTransferListener(k5eVar);
-    }
-
-    @Override // dc3
-    public final void close() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // dc3
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // dc3
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // dc3
-    public final long open(jc3 jc3Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // vb3
-    public final int read(byte[] bArr, int i, int i2) {
-        int i3 = this.e;
-        dc3 dc3Var = this.a;
-        if (i3 == 0) {
-            byte[] bArr2 = this.d;
-            int i4 = 0;
-            if (dc3Var.read(bArr2, 0, 1) != -1) {
-                int i5 = (bArr2[0] & q28.d4) << 4;
-                if (i5 != 0) {
-                    byte[] bArr3 = new byte[i5];
-                    int i6 = i5;
-                    while (i6 > 0) {
-                        int read = dc3Var.read(bArr3, i4, i6);
-                        if (read != -1) {
-                            i4 += read;
-                            i6 -= read;
-                        }
-                    }
-                    while (true) {
-                        if (i5 <= 0) {
-                            break;
-                        }
-                        if (bArr3[i5 - 1] == 0) {
-                            i5--;
-                        } else {
-                            td8 td8Var = new td8(i5, bArr3);
-                            nc9 nc9Var = this.c;
-                            long max = !nc9Var.y ? nc9Var.s : Math.max(nc9Var.H.n(true), nc9Var.s);
-                            int a = td8Var.a();
-                            m4e m4eVar = nc9Var.x;
-                            m4eVar.getClass();
-                            m4eVar.e(a, td8Var);
-                            m4eVar.a(max, 1, a, 0, null);
-                            nc9Var.y = true;
-                        }
-                    }
-                }
-                i3 = this.b;
-                this.e = i3;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        s sVar = this.f;
+        int[] iArr = sVar.z2;
+        gp4 gp4Var = sVar.M;
+        if (sVar.I2 > 0.001f) {
+            gp4Var.getLocationInWindow(iArr);
+            int i = iArr[0];
+            int i2 = iArr[1];
+            getLocationInWindow(iArr);
+            float width = (gp4Var.getWidth() / 2.0f) + (i - iArr[0]);
+            float height = (gp4Var.getHeight() + (i2 - iArr[1])) - nm.M(3.0f);
+            float M = nm.M(44.0f);
+            float M2 = ((nm.M(160.0f) - M) * sVar.I2) + M;
+            float f = M / 2.0f;
+            RectF rectF = this.c;
+            rectF.set(width - f, height - M2, width + f, height);
+            Paint paint = this.b;
+            paint.setColor(-218959120);
+            paint.setShadowLayer(nm.M(8.0f), 0.0f, nm.M(2.0f), 687865856);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            this.d.rewind();
+            Path path = this.d;
+            Path.Direction direction = Path.Direction.CW;
+            path.addRoundRect(rectF, f, f, direction);
+            this.e.rewind();
+            this.e.addRect(rectF.left - 1.0f, rectF.bottom - (rectF.height() * sVar.H2), rectF.right + 1.0f, rectF.bottom + 1.0f, direction);
+            this.d.op(this.e, Path.Op.INTERSECT);
+            LinearGradient linearGradient = new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, -167772169, -167775545, Shader.TileMode.CLAMP);
+            Paint paint2 = this.a;
+            paint2.setShader(linearGradient);
+            canvas.drawPath(this.d, paint2);
+            Drawable drawable = gp4Var.getDrawable();
+            if (drawable != null) {
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                int intrinsicHeight = drawable.getIntrinsicHeight();
+                canvas.save();
+                g59.m(intrinsicHeight, 2.0f, height - f, width - (intrinsicWidth / 2.0f), canvas);
+                drawable.draw(canvas);
+                canvas.restore();
             }
-            return -1;
         }
-        int read2 = dc3Var.read(bArr, i, Math.min(i3, i2));
-        if (read2 != -1) {
-            this.e -= read2;
-        }
-        return read2;
     }
 }

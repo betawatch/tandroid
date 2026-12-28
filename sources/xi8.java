@@ -1,52 +1,62 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xi8 implements xfe {
+public final /* synthetic */ class xi8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ m28 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ PhotoViewer b;
 
-    public /* synthetic */ xi8(m28 m28Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+    public /* synthetic */ xi8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.d = m28Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+        this.b = photoViewer;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        m28 m28Var = this.d;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                ((xj8) m28Var).P0((boolean[]) obj4, this.b, this.c, (ui8) obj3, (kcb) obj, (e31) obj2);
+                Drawable[] drawableArr = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, true, false, false);
                 break;
-            default:
-                hdb hdbVar = (hdb) m28Var;
-                f75 f75Var = (f75) obj3;
-                ((e31) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    qbb qbbVar = hdbVar.O2;
-                    if (qbbVar != null) {
-                        qbbVar.a(this.b, this.c, f75Var != null);
-                    }
-                    if (f75Var != null) {
-                        an.h3(new x65(f75Var, (byte) 3));
-                        hdbVar.P0 = true;
-                    }
-                    hdbVar.dismiss();
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.j2();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, false, false, false);
+                break;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.A(false, false);
+                v22 v22Var = photoViewer.e2;
+                if (v22Var != null) {
+                    v22Var.V(true);
+                }
+                e eVar = photoViewer.o4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
                     break;
                 }
+                break;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.w7 = null;
+                break;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.A(true, false);
+                break;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.G2();
                 break;
         }
     }

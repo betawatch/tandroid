@@ -1,63 +1,98 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class kph extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public abstract class kph implements Cloneable {
+    public final oph a;
+    public oph b;
+    public boolean c = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kph(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
-        this.e = m3Var;
+    public kph(oph ophVar) {
+        this.a = ophVar;
+        this.b = (oph) ophVar.d(4);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        if (isEmpty) {
-            m3Var.k();
+    public static void b(oph ophVar, oph ophVar2) {
+        gyh gyhVar = gyh.c;
+        gyhVar.getClass();
+        gyhVar.a(ophVar.getClass()).e(ophVar, ophVar2);
+    }
+
+    public final void a(oph ophVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        b(this.b, ophVar);
+    }
+
+    public final void c(byte[] bArr, int i, smh smhVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            gyh gyhVar = gyh.c;
+            oph ophVar = this.b;
+            gyhVar.getClass();
+            zyh a = gyhVar.a(ophVar.getClass());
+            oph ophVar2 = this.b;
+            bdg bdgVar = new bdg();
+            smhVar.getClass();
+            a.c(ophVar2, bArr, 0, i, bdgVar);
+        } catch (hrh e) {
+            throw e;
+        } catch (IOException e2) {
+            wte.i("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw hrh.a();
         }
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public final /* synthetic */ Object clone() {
+        kph kphVar = (kph) this.a.d(5);
+        kphVar.a(e());
+        return kphVar;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+    public final void d() {
+        oph ophVar = (oph) this.b.d(4);
+        b(ophVar, this.b);
+        this.b = ophVar;
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
+    public final oph e() {
+        boolean z = this.c;
+        oph ophVar = this.b;
+        if (z) {
+            return ophVar;
+        }
+        gyh gyhVar = gyh.c;
+        gyhVar.getClass();
+        gyhVar.a(ophVar.getClass()).b(ophVar);
+        this.c = true;
+        return this.b;
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kph(m3 m3Var) {
-        super(m3Var, (char) 0);
-        this.e = m3Var;
+    public final oph f() {
+        oph e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                gyh gyhVar = gyh.c;
+                gyhVar.getClass();
+                z = gyhVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new vr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

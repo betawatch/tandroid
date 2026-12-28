@@ -1,242 +1,204 @@
 // default package
 
-import android.graphics.Typeface;
-import android.graphics.fonts.Font;
-import android.graphics.fonts.SystemFonts;
-import android.os.Build;
+import android.text.Editable;
 import android.text.TextUtils;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
+import android.text.TextWatcher;
+import java.util.Calendar;
 import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class jb8 {
-    public static final jb8 e;
-    public static final List f;
-    public static final List g;
-    public static ArrayList h;
-    public static boolean i;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final ts4 d;
+public final class jb8 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ m d;
 
-    static {
-        byte b = 17;
-        jb8 jb8Var = new jb8("roboto", "PhotoEditorTypefaceRoboto", new ts4(new ns7((byte) 22), b));
-        e = jb8Var;
-        f = Arrays.asList(jb8Var, new jb8("italic", "PhotoEditorTypefaceItalic", new ts4(new ns7((byte) 23), b)), new jb8("serif", "PhotoEditorTypefaceSerif", new ts4(new ns7((byte) 24), b)), new jb8("condensed", "PhotoEditorTypefaceCondensed", new ts4(new ns7((byte) 25), b)), new jb8("mono", "PhotoEditorTypefaceMono", new ts4(new ns7((byte) 26), b)), new jb8("mw_bold", "PhotoEditorTypefaceMerriweather", new ts4(new ns7((byte) 27), b)));
-        g = Arrays.asList("Google Sans", "Dancing Script", "Carrois Gothic SC", "Cutive Mono", "Droid Sans Mono", "Coming Soon");
+    public jb8(m mVar) {
+        this.d = mVar;
     }
 
-    public jb8(final Font font, String str) {
-        this.a = str;
-        this.c = str;
-        this.b = null;
-        this.d = new ts4((Object) new hb8() { // from class: eb8
-            @Override // hb8
-            public final Typeface a() {
-                Typeface createFromFile;
-                createFromFile = Typeface.createFromFile(font.getFile());
-                return createFromFile;
-            }
-        }, (byte) 17);
-    }
-
-    public static List a() {
-        ArrayList arrayList = h;
-        if (arrayList != null) {
-            return arrayList;
-        }
-        if (arrayList == null && !i) {
-            i = true;
-            Utilities.i.b(new i07((byte) 9));
-        }
-        return f;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00d4, code lost:
-    
-        if (r8 == null) goto L37;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
+    @Override // android.text.TextWatcher
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void c() {
-        gb8 gb8Var;
-        RandomAccessFile randomAccessFile;
-        ArrayList arrayList = new ArrayList(f);
-        if (Build.VERSION.SDK_INT >= 29) {
-            Iterator<Font> it = SystemFonts.getAvailableFonts().iterator();
-            HashMap hashMap = new HashMap();
-            while (true) {
-                gb8 gb8Var2 = null;
-                gb8Var2 = null;
-                gb8Var2 = null;
-                gb8Var2 = null;
-                RandomAccessFile randomAccessFile2 = null;
-                if (!it.hasNext()) {
-                    break;
-                }
-                Font h2 = ns7.h(it.next());
-                if (!h2.getFile().getName().contains("Noto")) {
-                    File file = h2.getFile();
-                    if (file != null) {
-                        try {
-                            randomAccessFile = new RandomAccessFile(file, "r");
-                            try {
-                                try {
-                                    int readInt = randomAccessFile.readInt();
-                                    if (readInt == 65536 || readInt == 1330926671) {
-                                        int readUnsignedShort = randomAccessFile.readUnsignedShort();
-                                        randomAccessFile.skipBytes(6);
-                                        int i2 = 0;
-                                        while (true) {
-                                            if (i2 < readUnsignedShort) {
-                                                int readInt2 = randomAccessFile.readInt();
-                                                randomAccessFile.skipBytes(4);
-                                                int readInt3 = randomAccessFile.readInt();
-                                                randomAccessFile.readInt();
-                                                if (readInt2 == 1851878757) {
-                                                    randomAccessFile.seek(readInt3 + 2);
-                                                    int readUnsignedShort2 = randomAccessFile.readUnsignedShort();
-                                                    int readUnsignedShort3 = randomAccessFile.readUnsignedShort();
-                                                    HashMap hashMap2 = new HashMap();
-                                                    for (int i3 = 0; i3 < readUnsignedShort2; i3++) {
-                                                        ib8 ib8Var = new ib8(randomAccessFile);
-                                                        hashMap2.put(Integer.valueOf(ib8Var.b), ib8Var);
-                                                    }
-                                                    gb8 gb8Var3 = new gb8();
-                                                    gb8Var3.a = h2;
-                                                    int i4 = readInt3 + readUnsignedShort3;
-                                                    gb8Var3.b = e(randomAccessFile, i4, (ib8) hashMap2.get(1));
-                                                    gb8Var3.c = e(randomAccessFile, i4, (ib8) hashMap2.get(2));
-                                                    try {
-                                                        randomAccessFile.close();
-                                                    } catch (Exception unused) {
-                                                    }
-                                                    gb8Var2 = gb8Var3;
-                                                } else {
-                                                    i2++;
-                                                }
-                                            }
-                                        }
-                                    }
-                                } catch (Exception e2) {
-                                    e = e2;
-                                    lk4.g(e, true);
-                                }
-                            } catch (Throwable th) {
-                                th = th;
-                                randomAccessFile2 = randomAccessFile;
-                                if (randomAccessFile2 != null) {
-                                    try {
-                                        randomAccessFile2.close();
-                                    } catch (Exception unused2) {
-                                    }
-                                }
-                                throw th;
-                            }
-                        } catch (Exception e3) {
-                            e = e3;
-                            randomAccessFile = null;
-                        } catch (Throwable th2) {
-                            th = th2;
-                        }
-                        try {
-                            randomAccessFile.close();
-                            break;
-                        } catch (Exception unused3) {
-                        }
-                    }
-                    if (gb8Var2 != null) {
-                        fb8 fb8Var = (fb8) hashMap.get(gb8Var2.b);
-                        if (fb8Var == null) {
-                            fb8Var = new fb8();
-                            fb8Var.a = new ArrayList();
-                            hashMap.put(gb8Var2.b, fb8Var);
-                        }
-                        fb8Var.a.add(gb8Var2);
-                    }
-                }
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        int i2;
+        int i3;
+        b03 b03Var;
+        m mVar = this.d;
+        if (mVar.s0) {
+            return;
+        }
+        boolean z = true;
+        EditTextBoldCursor editTextBoldCursor = mVar.f[1];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        if (this.a == 3) {
+            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i4 = 0;
+        while (i4 < obj.length()) {
+            int i5 = i4 + 1;
+            String substring = obj.substring(i4, i5);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
             }
-            Iterator it2 = g.iterator();
-            while (it2.hasNext()) {
-                fb8 fb8Var2 = (fb8) hashMap.get((String) it2.next());
-                if (fb8Var2 != null) {
-                    ArrayList arrayList2 = fb8Var2.a;
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 >= arrayList2.size()) {
-                            gb8Var = null;
-                            break;
-                        } else {
-                            if ("Bold".equalsIgnoreCase(((gb8) arrayList2.get(i5)).c)) {
-                                gb8Var = (gb8) arrayList2.get(i5);
-                                break;
-                            }
-                            i5++;
-                        }
-                    }
-                    if (gb8Var == null) {
-                        int i6 = 0;
-                        while (true) {
-                            if (i6 >= arrayList2.size()) {
-                                gb8Var = null;
-                                break;
-                            } else {
-                                if ("Regular".equalsIgnoreCase(((gb8) arrayList2.get(i6)).c)) {
-                                    gb8Var = (gb8) arrayList2.get(i6);
-                                    break;
-                                }
-                                i6++;
-                            }
-                        }
-                        if (gb8Var == null && !arrayList2.isEmpty()) {
-                            gb8Var = (gb8) arrayList2.get(0);
-                        }
-                    }
-                    if (gb8Var != null) {
-                        arrayList.add(new jb8(gb8Var.a, ("Regular".equals(gb8Var.c) || TextUtils.isEmpty(gb8Var.c)) ? gb8Var.b : gb8Var.b + " " + gb8Var.c));
-                    }
+            i4 = i5;
+        }
+        mVar.s0 = true;
+        cke.X(mVar.f[1], aje.A6, mVar.c1);
+        if (sb.length() > 4) {
+            sb.setLength(4);
+        }
+        if (sb.length() < 2) {
+            this.b = false;
+        }
+        if (!this.b) {
+            if (sb.length() == 1) {
+                int intValue = Utilities.A(sb.toString()).intValue();
+                if (intValue != 1 && intValue != 0) {
+                    sb.insert(0, "0");
+                    selectionStart++;
                 }
+            } else if (sb.length() == 2) {
+                int intValue2 = Utilities.A(sb.toString()).intValue();
+                if (intValue2 > 12 || intValue2 == 0) {
+                    cke.X(mVar.f[1], aje.j7, mVar.c1);
+                } else {
+                    z = false;
+                }
+                selectionStart++;
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                mVar.s0 = false;
             }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            mVar.s0 = false;
         }
-        an.h3(new ng(arrayList, (byte) 8));
+        int i6 = sb.length() > 2 ? 2 : 1;
+        String[] strArr = new String[i6];
+        strArr[0] = sb.substring(0, 2);
+        if (i6 == 2) {
+            strArr[1] = sb.substring(2);
+        }
+        if (sb.length() == 4 && i6 == 2) {
+            int intValue3 = Utilities.A(strArr[0]).intValue();
+            int intValue4 = Utilities.A(strArr[1]).intValue() + 2000;
+            Calendar calendar = Calendar.getInstance();
+            i = ((e) mVar).currentAccount;
+            if (b6f.h(i).d().startsWith("7") || ((b03Var = mVar.E0) != null && b03Var.c.equals("7"))) {
+                i2 = 2022;
+                i3 = 1;
+            } else {
+                i2 = calendar.get(1);
+                i3 = calendar.get(2) + 1;
+            }
+            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
+                cke.X(mVar.f[1], aje.j7, mVar.c1);
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                mVar.s0 = false;
+            }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            mVar.s0 = false;
+        }
+        int intValue5 = Utilities.A(strArr[0]).intValue();
+        if (intValue5 > 12 || intValue5 == 0) {
+            cke.X(mVar.f[1], aje.j7, mVar.c1);
+            if (!z && sb.length() == 4) {
+                mVar.f[mVar.m0 ? (char) 2 : (char) 3].requestFocus();
+            }
+            if (sb.length() == 2) {
+                if (sb.length() > 2 && sb.charAt(2) != '/') {
+                    sb.insert(2, '/');
+                }
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                }
+                mVar.s0 = false;
+            }
+            sb.append('/');
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            mVar.s0 = false;
+        }
+        z = false;
+        if (!z) {
+            mVar.f[mVar.m0 ? (char) 2 : (char) 3].requestFocus();
+        }
+        if (sb.length() == 2) {
+        }
+        selectionStart++;
+        editTextBoldCursor.setText(sb);
+        if (selectionStart >= 0) {
+        }
+        mVar.s0 = false;
     }
 
-    public static String e(RandomAccessFile randomAccessFile, int i2, ib8 ib8Var) {
-        if (ib8Var == null) {
-            return null;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
+            this.a = 1;
+            return;
         }
-        randomAccessFile.seek(i2 + ib8Var.d);
-        byte[] bArr = new byte[ib8Var.c];
-        randomAccessFile.read(bArr);
-        return new String(bArr, ib8Var.a == 1 ? StandardCharsets.UTF_16BE : StandardCharsets.UTF_8);
+        if (i2 != 1 || i3 != 0) {
+            this.a = -1;
+            return;
+        }
+        if (charSequence.charAt(i) != '/' || i <= 0) {
+            this.a = 2;
+            return;
+        }
+        this.b = false;
+        this.a = 3;
+        this.c = i - 1;
     }
 
-    public final Typeface b() {
-        ts4 ts4Var = this.d;
-        Typeface typeface = (Typeface) ts4Var.c;
-        if (typeface != null) {
-            return typeface;
-        }
-        Typeface a = ((hb8) ts4Var.b).a();
-        ts4Var.c = a;
-        return a;
-    }
-
-    public jb8(String str, String str2, ts4 ts4Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = null;
-        this.d = ts4Var;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

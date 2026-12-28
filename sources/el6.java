@@ -1,56 +1,53 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class el6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final f15 b;
+public final class el6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public el6(List list, f15 f15Var) {
-        list.getClass();
-        this.a = list;
-        this.b = f15Var;
+    public el6(String str, String str2) {
+        dvh.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        this.b = str.length() <= 23;
+        this.c = TextUtils.isEmpty(str2) ? null : ss6.o("[", str2, "] ");
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr), exc);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public final void b(String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr));
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator();
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new dl6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

@@ -1,236 +1,239 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class jq0 {
-    public static HashMap a;
+public final class jq0 extends FrameLayout {
+    public final wie a;
+    public final cg0 b;
+    public final ImageView c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final kd6 h;
 
-    public static void a(long j, List list, ege egeVar, ege egeVar2) {
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aee.w0);
-        wp7 w1 = wp7.w1(aee.w0);
-        xfd xfdVar = new xfd();
-        xfdVar.slots = new ArrayList<>();
-        xfdVar.peer = w1.n1(-j);
-        xfdVar.flags |= 1;
-        xfdVar.slots.addAll(list);
-        connectionsManager.sendRequest(xfdVar, new aq0(egeVar2, w1, egeVar, (byte) 0), 66);
+    public jq0(Activity activity, wie wieVar) {
+        super(activity);
+        this.a = wieVar;
+        LinearLayout m = rh4.m(activity, 0);
+        m.setPadding(nm.M(16.0f), nm.M(5.0f), nm.M(8.0f), nm.M(5.0f));
+        cxh.b(m, 0.025f, 1.4f);
+        addView(m, nqh.e(-1, -1, yv7.D1));
+        int i = aje.xi;
+        Drawable W = aje.W(aje.q1(0.1f, aje.u0(i, wieVar)), 0, 0);
+        yje K = cke.K(0.1f, i);
+        setBackground(W);
+        cke.j(this, W, null, K, wieVar);
+        LinearLayout m2 = rh4.m(activity, 1);
+        m.addView(m2, nqh.p(-1, -2, 1.0f, 3));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(0);
+        m2.addView(linearLayout, nqh.q(-1, -2, 0.0f, 51, 0, 0, 0, 0));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        int i2 = aje.A6;
+        cke.X(textView, i2, wieVar);
+        textView.setTypeface(nm.o());
+        linearLayout.addView(textView, nqh.p(-2, -2, 0.0f, 16));
+        yv7.i(textView);
+        TextView textView2 = new TextView(activity);
+        this.f = textView2;
+        textView2.setTextSize(1, 11.0f);
+        cke.X(textView2, i, wieVar);
+        cxh.b(textView2, 0.1f, 1.5f);
+        textView2.setPadding(nm.M(6.33f), 0, nm.M(6.33f), 0);
+        ShapeDrawable Z = aje.Z(nm.M(9.0f), aje.q1(0.1f, aje.u0(i, wieVar)));
+        yje K2 = cke.K(0.1f, i);
+        textView2.setBackground(Z);
+        cke.j(textView2, Z, K2, null, wieVar);
+        textView2.setText(ki6.M0(2131753110, null));
+        linearLayout.addView(textView2, nqh.q(-2, 17, 0.0f, 19, 5, 1, 0, 0));
+        TextView textView3 = new TextView(activity);
+        this.e = textView3;
+        textView3.setVisibility(8);
+        textView3.setTextSize(1, 14.0f);
+        cke.X(textView3, i2, wieVar);
+        textView3.setTypeface(nm.o());
+        m2.addView(textView3, nqh.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
+        yv7.i(textView3);
+        kd6 kd6Var = new kd6(activity, null);
+        this.h = kd6Var;
+        kd6Var.setTextSize(1, 13.0f);
+        cke.G(kd6Var, aje.Rc, wieVar);
+        cke.X(kd6Var, i2, wieVar);
+        m2.addView(kd6Var, nqh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        yv7.i(kd6Var);
+        cg0 cg0Var = new cg0(activity);
+        this.b = cg0Var;
+        cg0Var.setRoundRadius(nm.M(4.0f));
+        cg0Var.setVisibility(8);
+        m.addView(cg0Var, nqh.t(48, 48, 53, 10, 0, 2, 2));
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setBackground(aje.d0(5, aje.q1(0.2f, aje.u0(aje.Q5, wieVar)), -1));
+        cxh.a(imageView);
+        imageView.setImageResource(R.drawable.msg_close);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        cke.s(imageView, aje.Oe, wieVar, PorterDuff.Mode.SRC_IN);
+        imageView.setOnClickListener(new z20((byte) 1));
+        imageView.setVisibility(8);
+        m.addView(imageView, nqh.t(32, 32, 53, 10, 3, 0, 2));
     }
 
-    public static int b() {
-        return (int) wp7.w1(aee.w0).r4.M0.f();
-    }
-
-    public static ArrayList c(int i, List list) {
-        ArrayList arrayList = new ArrayList();
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) it.next();
-            String str = tL_premiumGiftCodeOption.store_product;
-            if (tL_premiumGiftCodeOption.users == i) {
-                arrayList.add(tL_premiumGiftCodeOption);
-            }
-        }
-        if (arrayList.isEmpty()) {
-            Iterator it2 = list.iterator();
-            while (it2.hasNext()) {
-                TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2 = (TLRPC.TL_premiumGiftCodeOption) it2.next();
-                if (tL_premiumGiftCodeOption2.users == 1) {
-                    arrayList.add(tL_premiumGiftCodeOption2);
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public static List d(ArrayList arrayList) {
-        if (!j()) {
-            return arrayList;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
-            if (tL_premiumGiftCodeOption.store_product != null) {
-                arrayList2.add(tL_premiumGiftCodeOption);
-            }
-        }
-        return arrayList2;
-    }
-
-    public static void e(hh7 hh7Var, ege egeVar, ege egeVar2) {
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aee.w0);
-        wp7 w1 = wp7.w1(aee.w0);
-        gcd gcdVar = new gcd();
-        gcdVar.msg_id = hh7Var.i1();
-        gcdVar.peer = w1.n1(hh7.F1(hh7Var.k.peer_id));
-        connectionsManager.sendRequest(gcdVar, new cq0(egeVar2, egeVar, (byte) 1));
-    }
-
-    public static ArrayList f(long j) {
-        ArrayList arrayList = new ArrayList();
-        wp7 w1 = wp7.w1(aee.w0);
-        ArrayList arrayList2 = w1.y;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i);
-            if (cm3.y(dialog.id) && xg2.R(w1.O0(Long.valueOf(-dialog.id)))) {
-                long j2 = dialog.id;
-                if ((-j2) != j) {
-                    arrayList.add(w1.n1(j2));
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public static long g() {
-        return wp7.w1(aee.w0).r4.P0.f();
-    }
-
-    public static int h() {
-        return (int) wp7.w1(aee.w0).r4.N0.f();
-    }
-
-    public static long i() {
-        return wp7.w1(aee.w0).r4.Q0.f();
-    }
-
-    public static boolean j() {
-        if (z31.b()) {
-            return false;
-        }
-        return vk0.h().j();
-    }
-
-    public static boolean k() {
-        return wp7.w1(aee.w0).r4.M0.f() > 0;
-    }
-
-    public static int l(int i, TLRPC.Chat chat, ege egeVar) {
-        Pair pair;
-        if (chat == null) {
-            HashMap hashMap = a;
-            List list = null;
-            if (hashMap != null && (pair = (Pair) hashMap.get(Integer.valueOf(i))) != null && System.currentTimeMillis() - ((Long) pair.first).longValue() < 1800000) {
-                list = (List) pair.second;
-            }
-            if (list != null) {
-                egeVar.a(list);
-                return -1;
-            }
-        }
-        wp7 w1 = wp7.w1(i);
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-        kcd kcdVar = new kcd();
-        if (chat != null) {
-            kcdVar.boost_peer = w1.n1(-chat.id);
-        }
-        return connectionsManager.sendRequest(kcdVar, new io7((Object) chat, i, (Object) egeVar, (byte) 1));
-    }
-
-    public static void m(ArrayList arrayList, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.Chat chat, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, ege egeVar, ege egeVar2) {
-        int i = aee.w0;
-        HashMap hashMap = a;
-        if (hashMap != null) {
-            hashMap.remove(Integer.valueOf(i));
-        }
-        boolean j = j();
-        int i2 = aee.w0;
-        if (j) {
-            wp7 w1 = wp7.w1(i2);
-            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aee.w0);
-            TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = new TLRPC.TL_inputStorePaymentPremiumGiftCode();
-            tL_inputStorePaymentPremiumGiftCode.users = new ArrayList<>();
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                TLObject tLObject = (TLObject) obj;
-                if (tLObject instanceof TLRPC.User) {
-                    tL_inputStorePaymentPremiumGiftCode.users.add(w1.u1((TLRPC.User) tLObject));
-                }
-            }
-            if (chat != null) {
-                tL_inputStorePaymentPremiumGiftCode.flags = 1;
-                tL_inputStorePaymentPremiumGiftCode.boost_peer = w1.n1(-chat.id);
-            }
-            if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                tL_inputStorePaymentPremiumGiftCode.flags |= 2;
-                tL_inputStorePaymentPremiumGiftCode.message = tL_textWithEntities;
-            }
-            q53 q53Var = new q53();
-            q53Var.c = "inapp";
-            q53Var.b = tL_premiumGiftCodeOption.store_product;
-            vk0.h().o(Arrays.asList(q53Var.a()), new ej((Object) tL_inputStorePaymentPremiumGiftCode, (Object) tL_premiumGiftCodeOption, (Object) connectionsManager, (Object) egeVar2, (Object) egeVar, (Object) eVar, (byte) 2));
+    /* JADX WARN: Removed duplicated region for block: B:13:0x013b  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x014b  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x016e  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x013e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(final yv1 yv1Var, final xa7 xa7Var, m00 m00Var, gn1 gn1Var) {
+        boolean z;
+        boolean z2;
+        float measureText;
+        float measureText2;
+        if (xa7Var == null) {
             return;
         }
-        wp7 w12 = wp7.w1(i2);
-        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(aee.w0);
-        icd icdVar = new icd();
-        TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode = new TLRPC.TL_inputInvoicePremiumGiftCode();
-        TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode2 = new TLRPC.TL_inputStorePaymentPremiumGiftCode();
-        tL_inputStorePaymentPremiumGiftCode2.users = new ArrayList<>();
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            TLObject tLObject2 = (TLObject) obj2;
-            if (tLObject2 instanceof TLRPC.User) {
-                tL_inputStorePaymentPremiumGiftCode2.users.add(w12.u1((TLRPC.User) tLObject2));
+        String str = xa7Var.S0;
+        TextView textView = this.d;
+        CharSequence m = nz3.m(str, textView.getPaint().getFontMetricsInt(), false, null, 0);
+        CharSequence charSequence = xa7Var.v;
+        kd6 kd6Var = this.h;
+        CharSequence m2 = nz3.m(charSequence, kd6Var.getPaint().getFontMetricsInt(), false, null, 0);
+        String str2 = xa7Var.T0;
+        TLRPC.MessageMedia messageMedia = xa7Var.a1;
+        ImageView imageView = this.c;
+        cg0 cg0Var = this.b;
+        if (messageMedia != null) {
+            cg0Var.setVisibility(0);
+            imageView.setVisibility(8);
+            TLRPC.MessageMedia messageMedia2 = xa7Var.a1;
+            TLRPC.Document document = messageMedia2.document;
+            if (document != null) {
+                TLRPC.PhotoSize y = og4.y(document.thumbs, 48, false, null, false);
+                yt5 b = yt5.b(xa7Var.a1.document);
+                yt5 c = yt5.c(y, xa7Var.a1.document);
+                z = true;
+                cg0Var.h(0, 0L, b, c, null, "48_48", "48_48", null);
+            } else {
+                TLRPC.Photo photo = messageMedia2.photo;
+                if (photo != null) {
+                    TLRPC.PhotoSize y2 = og4.y(photo.sizes, 48, true, null, true);
+                    TLRPC.PhotoSize y3 = og4.y(xa7Var.a1.photo.sizes, 48, true, y2, false);
+                    z = true;
+                    cg0Var.h(0, 0L, yt5.i(y2, xa7Var.a1.photo), yt5.i(y3, xa7Var.a1.photo), null, "48_48", "48_48", null);
+                } else {
+                    z = true;
+                }
             }
+        } else {
+            z = true;
+            TLRPC.Photo photo2 = xa7Var.V0;
+            if (photo2 == null) {
+                cg0Var.setVisibility(8);
+                imageView.setVisibility(0);
+                z2 = false;
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131744711, null));
+                int i = aje.xi;
+                wie wieVar = this.a;
+                spannableStringBuilder.setSpan(new at4(i, wieVar), 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) " \u2009");
+                spannableStringBuilder.append(m);
+                measureText = textView.getPaint().measureText(spannableStringBuilder.toString());
+                float M = nm.q.x - nm.M(44.660004f);
+                TextView textView2 = this.f;
+                measureText2 = ((M - textView2.getPaint().measureText(textView2.getText().toString())) - nm.M(32.0f)) - nm.M(!z2 ? 58.0f : 0.0f);
+                TextView textView3 = this.e;
+                if (measureText <= measureText2) {
+                    spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131744711, null));
+                    spannableStringBuilder.setSpan(new at4(i, wieVar), 0, spannableStringBuilder.length(), 33);
+                    textView3.setVisibility(0);
+                    textView3.setText(m);
+                } else {
+                    textView3.setVisibility(8);
+                }
+                textView.setText(spannableStringBuilder);
+                kd6Var.setText(m2);
+                kd6Var.setOnLinkPressListener(new jd6() { // from class: iq0
+                    @Override // jd6
+                    public final void a(ClickableSpan clickableSpan) {
+                        xa7 xa7Var2 = xa7Var;
+                        yv1 yv1Var2 = yv1Var;
+                        yv1Var2.ja(xa7Var2, false, false);
+                        if (clickableSpan instanceof URLSpan) {
+                            String url = ((URLSpan) clickableSpan).getURL();
+                            if (url != null) {
+                                url = url.trim();
+                            }
+                            if (url != null && (url.startsWith("$") || url.startsWith("#"))) {
+                                yv1Var2.Da(url, true);
+                                return;
+                            }
+                        }
+                        clickableSpan.onClick(jq0.this.h);
+                    }
+                });
+                textView2.setOnClickListener(new j1(m00Var, (byte) 18));
+                setOnClickListener(new th((Object) this, (Object) yv1Var, (Object) xa7Var, (Object) str2, (byte) 4));
+                imageView.setOnClickListener(new j1(gn1Var, (byte) 19));
+            }
+            TLRPC.PhotoSize y4 = og4.y(photo2.sizes, 48, true, null, true);
+            cg0Var.h(0, 0L, yt5.i(y4, xa7Var.V0), yt5.i(og4.y(xa7Var.V0.sizes, 48, true, y4, false), xa7Var.V0), null, "48_48", "48_48", null);
+            cg0Var.setVisibility(0);
+            imageView.setVisibility(8);
         }
-        if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-            tL_inputStorePaymentPremiumGiftCode2.flags |= 2;
-            tL_inputStorePaymentPremiumGiftCode2.message = tL_textWithEntities;
+        z2 = z;
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131744711, null));
+        int i2 = aje.xi;
+        wie wieVar2 = this.a;
+        spannableStringBuilder2.setSpan(new at4(i2, wieVar2), 0, spannableStringBuilder2.length(), 33);
+        spannableStringBuilder2.append((CharSequence) " \u2009");
+        spannableStringBuilder2.append(m);
+        measureText = textView.getPaint().measureText(spannableStringBuilder2.toString());
+        float M2 = nm.q.x - nm.M(44.660004f);
+        TextView textView22 = this.f;
+        measureText2 = ((M2 - textView22.getPaint().measureText(textView22.getText().toString())) - nm.M(32.0f)) - nm.M(!z2 ? 58.0f : 0.0f);
+        TextView textView32 = this.e;
+        if (measureText <= measureText2) {
         }
-        if (chat != null) {
-            tL_inputStorePaymentPremiumGiftCode2.flags |= 1;
-            tL_inputStorePaymentPremiumGiftCode2.boost_peer = w12.n1(-chat.id);
-        }
-        tL_inputStorePaymentPremiumGiftCode2.currency = tL_premiumGiftCodeOption.currency;
-        tL_inputStorePaymentPremiumGiftCode2.amount = tL_premiumGiftCodeOption.amount;
-        tL_inputInvoicePremiumGiftCode.purpose = tL_inputStorePaymentPremiumGiftCode2;
-        tL_inputInvoicePremiumGiftCode.option = tL_premiumGiftCodeOption;
-        JSONObject u = nz0.u(eVar.getResourceProvider(), false);
-        if (u != null) {
-            e1c e1cVar = new e1c();
-            icdVar.theme_params = e1cVar;
-            e1cVar.data = u.toString();
-        }
-        icdVar.invoice = tL_inputInvoicePremiumGiftCode;
-        connectionsManager2.sendRequest(icdVar, new dq0((Object) egeVar2, (Object) w12, (Object) tL_inputInvoicePremiumGiftCode, (Object) eVar, (Object) egeVar, (byte) 1));
-    }
-
-    public static int n(long j) {
-        if (j < System.currentTimeMillis() + 120000) {
-            j = System.currentTimeMillis() + 120000;
-        }
-        return (int) (j / 1000);
-    }
-
-    public static void o(int i, ArrayList arrayList) {
-        HashMap hashMap = a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            a = hashMap;
-        }
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(System.currentTimeMillis()), arrayList));
+        textView.setText(spannableStringBuilder2);
+        kd6Var.setText(m2);
+        kd6Var.setOnLinkPressListener(new jd6() { // from class: iq0
+            @Override // jd6
+            public final void a(ClickableSpan clickableSpan) {
+                xa7 xa7Var2 = xa7Var;
+                yv1 yv1Var2 = yv1Var;
+                yv1Var2.ja(xa7Var2, false, false);
+                if (clickableSpan instanceof URLSpan) {
+                    String url = ((URLSpan) clickableSpan).getURL();
+                    if (url != null) {
+                        url = url.trim();
+                    }
+                    if (url != null && (url.startsWith("$") || url.startsWith("#"))) {
+                        yv1Var2.Da(url, true);
+                        return;
+                    }
+                }
+                clickableSpan.onClick(jq0.this.h);
+            }
+        });
+        textView22.setOnClickListener(new j1(m00Var, (byte) 18));
+        setOnClickListener(new th((Object) this, (Object) yv1Var, (Object) xa7Var, (Object) str2, (byte) 4));
+        imageView.setOnClickListener(new j1(gn1Var, (byte) 19));
     }
 }

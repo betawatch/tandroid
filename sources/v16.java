@@ -1,50 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class v16 extends xl2 {
-    public final h61 s;
-    public ea7 w;
-    public long x;
-    public volatile boolean y;
+public abstract class v16 {
+    public static final Integer a;
 
-    public v16(dc3 dc3Var, jc3 jc3Var, bx4 bx4Var, int i, Object obj, h61 h61Var) {
-        super(dc3Var, jc3Var, 2, bx4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = h61Var;
-    }
-
-    @Override // nn6
-    public final void a() {
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
         try {
-            jc3 b = this.b.b(this.x);
-            kkb kkbVar = this.r;
-            og3 og3Var = new og3(kkbVar, b.e, kkbVar.open(b));
-            while (!this.y) {
-                try {
-                    int b2 = this.s.a.b(og3Var, h61.s);
-                    boolean z = false;
-                    v2h.q(b2 != 1);
-                    if (b2 == 0) {
-                        z = true;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                } finally {
-                    this.x = og3Var.d - this.b.e;
-                    this.s.a();
-                }
-            }
-        } finally {
-            xng.a(this.r);
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-    }
-
-    @Override // nn6
-    public final void p() {
-        this.y = true;
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

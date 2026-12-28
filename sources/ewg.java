@@ -1,56 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ewg extends c4 {
-    public static final Parcelable.Creator<ewg> CREATOR = new y8g((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
+public final class ewg implements mz7 {
+    public static final ewg a = new ewg();
+    public static final kf4 b = new kf4("identifyLanguageConfidenceThreshold", h50.o(emb.q(rag.class, new k9g(1))));
+    public static final kf4 c = new kf4("identifyAllLanguagesConfidenceThreshold", h50.o(emb.q(rag.class, new k9g(2))));
+    public static final kf4 d = new kf4("confidenceThreshold", h50.o(emb.q(rag.class, new k9g(3))));
 
-    public ewg(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        Object obj2;
-        String str;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ewg.class == obj.getClass()) {
-            ewg ewgVar = (ewg) obj;
-            if (this.b == ewgVar.b && this.c == ewgVar.c && ((str = this.a) == (obj2 = ewgVar.a) || (str != null && str.equals(obj2)))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return w50.k(rw2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 1, this.a);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        s4h.s(parcel, r);
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, null);
+        nz7Var.a(c, null);
+        nz7Var.a(d, ((nih) obj).a);
     }
 }

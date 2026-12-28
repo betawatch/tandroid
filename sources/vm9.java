@@ -1,53 +1,237 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.webrtc.ScreenCapturerAndroid;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vm9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ pn9 e;
+public final /* synthetic */ class vm9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public vm9(pn9 pn9Var, View view, Path path, RectF rectF) {
-        this.e = pn9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    public /* synthetic */ vm9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int u0 = fqd.u0(fqd.X5, this.e.r2);
-        Paint paint = this.a;
-        paint.setColor(fr2.p(u0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                nm.J3(((xm9) obj).Y1.d);
+                break;
+            case 1:
+                ((dn9) obj).invalidate();
+                break;
+            case 2:
+                rse rseVar = (rse) obj;
+                rseVar.d = null;
+                rseVar.e = null;
+                rseVar.f = null;
+                rseVar.g = null;
+                rseVar.g(null);
+                break;
+            case 3:
+                ((uo9) obj).invalidateSelf();
+                break;
+            case 4:
+                ((bp9) obj).c();
+                break;
+            case 5:
+                xr9 xr9Var = (xr9) obj;
+                ft9 ft9Var = xr9Var.e;
+                if (ft9Var == null || !ft9Var.G()) {
+                    xr9Var.w.k0();
+                    break;
+                }
+                break;
+            case 6:
+                View view = ((ds9) obj).b0;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = ((es9) obj).h;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
+                }
+                break;
+            case 8:
+                hd2 hd2Var = ((ft9) obj).F;
+                if (hd2Var != null) {
+                    hd2Var.n();
+                    break;
+                }
+                break;
+            case 9:
+                et9 et9Var = (et9) obj;
+                et9Var.N = null;
+                if (et9Var.U == null) {
+                    if (et9Var.Q != null) {
+                        et9Var.O = true;
+                        View view3 = et9Var.W;
+                        if (view3 != null) {
+                            try {
+                                view3.performHapticFeedback(0);
+                            } catch (Exception unused) {
+                            }
+                        }
+                        et9Var.g(et9Var.Q, true);
+                        hd6 hd6Var = et9Var.M;
+                        if (hd6Var != null) {
+                            hd6Var.e(true);
+                            break;
+                        }
+                    }
+                } else {
+                    et9Var.O = true;
+                    View view4 = et9Var.W;
+                    if (view4 != null) {
+                        try {
+                            view4.performHapticFeedback(0);
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    es9 es9Var = et9Var.U;
+                    ft9 ft9Var2 = et9Var.a;
+                    od2 od2Var = ft9Var2.E;
+                    hd2 hd2Var2 = ft9Var2.F;
+                    es9Var.getClass();
+                    if (od2Var != null && hd2Var2 != null) {
+                        hd2Var2.k0(od2Var, es9Var.b);
+                        break;
+                    }
+                }
+                break;
+            case 10:
+                ku9 ku9Var = (ku9) obj;
+                if (ku9Var.k0 && ku9Var.l0() != ku9Var.o0) {
+                    ku9Var.r0("on screen, settled after start", true);
+                    break;
+                }
+                break;
+            case 11:
+                ((tl3) obj).invalidate();
+                break;
+            case 12:
+                eye eyeVar = ((eye[]) obj)[0];
+                if (eyeVar != null) {
+                    eyeVar.b();
+                    break;
+                }
+                break;
+            case 13:
+                md1 md1Var = (md1) obj;
+                if (md1Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) md1Var.getParent()).removeView(md1Var);
+                    break;
+                }
+                break;
+            case 14:
+                ((ly9) obj).a.C(false);
+                break;
+            case 15:
+                ny9 ny9Var = (ny9) ((f98) obj).b;
+                if (!ny9Var.w && ny9Var.Y != null) {
+                    tg4.b("[LivePlayer] stream asks to rejoin");
+                    ny9Var.a0 = true;
+                    ny9Var.n();
+                    break;
+                }
+                break;
+            case 16:
+                ty9 ty9Var = (ty9) ((q19) obj).b;
+                if (!ty9Var.w && ty9Var.R != null) {
+                    tg4.b("[LivePlayer] stream asks to rejoin");
+                    ty9Var.K();
+                    break;
+                }
+                break;
+            case 17:
+                ug6 ug6Var = ((sy9) obj).a.b0;
+                if (ug6Var != null) {
+                    ug6Var.run();
+                    break;
+                }
+                break;
+            case 18:
+                oz9 oz9Var = ((lz9) obj).h;
+                xm8 xm8Var = oz9Var.a;
+                if (xm8Var != null) {
+                    xm8Var.e();
+                }
+                nz9 nz9Var = oz9Var.f;
+                if (nz9Var != null) {
+                    nz9Var.a();
+                    break;
+                }
+                break;
+            case 19:
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
+                saveToGallerySettingsActivity.w.clear();
+                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
+                saveToGallerySettingsActivity.m0();
+                break;
+            case 20:
+                ((ScreenCapturerAndroid) obj).updateVirtualDisplay();
+                break;
+            case 21:
+                lk5 lk5Var = (lk5) obj;
+                lk5Var.dismiss();
+                e21.u(lk5Var.getContext(), ki6.M0(2131746182, null));
+                break;
+            case 22:
+                ((h4a) obj).invalidateSelf();
+                break;
+            case 23:
+                ((r4a) obj).f.setVisibility(8);
+                break;
+            case 24:
+                ((hm3) obj).r();
+                break;
+            case 25:
+                y5a y5aVar = (y5a) obj;
+                ArrayList arrayList = y5aVar.f;
+                if (!arrayList.isEmpty()) {
+                    y5aVar.getMessagesController().e4(arrayList, null, null, false, 0);
+                    arrayList.clear();
+                    break;
+                }
+                break;
+            case 26:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((e98) obj).c;
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    break;
+                }
+                break;
+            case 27:
+                n6a n6aVar = (n6a) ((p77) obj).b;
+                n6aVar.U = true;
+                n6aVar.R.invalidate();
+                n6aVar.c.invalidate();
+                break;
+            case 28:
+                ((q6a) obj).k();
+                break;
+            default:
+                od2 od2Var2 = ((d7a) obj).n;
+                if (od2Var2 != null) {
+                    od2Var2.invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,151 +1,277 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import android.app.Activity;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class km8 extends m4f {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public re d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class km8 implements s87 {
+    public int H;
+    public int J;
+    public int K;
+    public Runnable L;
+    public Runnable M;
+    public mg2 N;
+    public final Activity a;
+    public final View b;
+    public final zj1 c;
+    public final vta d;
+    public final kn0 e;
+    public final a75 f;
+    public final an0 h;
+    public final sr1 n;
+    public final wie r;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
+    public boolean w;
+    public boolean y;
+    public boolean x = true;
+    public int I = -1;
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] a(byte[] bArr) {
-        boolean o0;
-        boolean z;
-        int i;
-        int i2;
-        re reVar = new re(bArr.length + 1, (byte) 3);
-        reVar.u0(bArr);
-        int[] iArr = new int[1];
-        boolean[] zArr = new boolean[1];
-        do {
-            o0 = reVar.o0(iArr[0]);
-            int i3 = iArr[0];
-            iArr[0] = i3 + 1;
-            if (o0) {
-                int i4 = i3 / 8;
-                ((ByteBuffer) reVar.c).put(i4, (byte) (reVar.l0(i4) & (~(1 << (i3 % 8)))));
-            }
-            int v0 = reVar.v0(iArr, 2);
-            if (v0 == 0) {
-                int i5 = ((iArr[0] + 7) & (-8)) / 8;
-                int l0 = (reVar.l0(i5) & 255) + ((reVar.l0(i5 + 1) & 255) << 8);
-                iArr[0] = ((i5 + 4) + l0) << 3;
-                if (l0 == 0) {
-                    z = true;
-                    i = reVar.b;
-                    i2 = iArr[0];
-                    if (i <= i2 / 8) {
-                        o0 = true;
-                    }
-                    if (o0 && z) {
-                        zArr[0] = true;
-                    }
-                }
-            } else if (v0 == 1) {
-                os4 os4Var = os4.e;
-                js4 js4Var = js4.e;
-                while (true) {
-                    int q = os4Var.q(reVar, iArr);
-                    if (q == 256) {
-                        break;
-                    }
-                    if (q < 0 || q > 255) {
-                        zj3.e(reVar, iArr, q);
-                        zj3.c(reVar, iArr, js4Var);
-                    }
-                }
-            } else {
-                if (v0 != 2) {
-                    throw new n60(String.format("[%s] Bad compression type '11' at the bit index '%d'.", km8.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                hs[] hsVarArr = new hs[2];
-                zj3.d(reVar, iArr, hsVarArr);
-                hs hsVar = hsVarArr[0];
-                hs hsVar2 = hsVarArr[1];
-                while (true) {
-                    int q2 = hsVar.q(reVar, iArr);
-                    if (q2 == 256) {
-                        break;
-                    }
-                    if (q2 < 0 || q2 > 255) {
-                        zj3.e(reVar, iArr, q2);
-                        zj3.c(reVar, iArr, hsVar2);
-                    }
-                }
-            }
-            z = false;
-            i = reVar.b;
-            i2 = iArr[0];
-            if (i <= i2 / 8) {
-            }
-            if (o0) {
-                zArr[0] = true;
-            }
-        } while (!o0);
-        if (zArr[0]) {
-            return reVar.y0(0, g09.h(i2, 1, 8, -3));
-        }
-        int i6 = i2 % 8;
-        if (i6 == 0 || i6 == 6 || i6 == 7) {
-            reVar.t0(0);
-        }
-        int i7 = iArr[0];
-        iArr[0] = i7 + 3;
-        return reVar.y0(0, ((i7 + 2) / 8) + 1);
+    public km8(Activity activity, View view, zj1 zj1Var, vta vtaVar, kn0 kn0Var, a75 a75Var, an0 an0Var, sr1 sr1Var, wie wieVar) {
+        this.a = activity;
+        this.b = view;
+        this.c = zj1Var;
+        this.d = vtaVar;
+        this.e = kn0Var;
+        this.f = a75Var;
+        this.h = an0Var;
+        this.n = sr1Var;
+        this.r = wieVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, wieVar, activity);
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i != 32768 && bArr.length >= i) {
-            return bArr;
-        }
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            Deflater deflater = new Deflater(-1, true);
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr, 0, bArr.length);
-            deflaterOutputStream.close();
-            deflater.end();
-            return a(byteArrayOutputStream.toByteArray());
-        } catch (Exception e2) {
-            throw new l4f(42, w50.i("Failed to compress the message: ", e2.getMessage()), e2);
-        }
+    @Override // s87
+    public final boolean a() {
+        return true;
     }
 
-    public final byte[] c(byte[] bArr) {
-        re reVar = new re(bArr.length + 4, (byte) 3);
-        reVar.u0(bArr);
-        reVar.u0(e);
-        re reVar2 = this.d;
-        if (reVar2 == null) {
-            reVar2 = new re(0, (byte) 3);
-            this.d = reVar2;
+    @Override // s87
+    public final void b(vta vtaVar, r7 r7Var) {
+        boolean z = vtaVar != null;
+        this.w = z;
+        this.c.D0(z);
+    }
+
+    @Override // s87
+    public final boolean c(r7 r7Var, RectF rectF) {
+        this.c.K0(rectF);
+        if (this.x) {
+            rectF.bottom += nm.M(6.0f);
+            return true;
         }
-        int i = reVar2.b;
-        try {
-            yj3.a(reVar, reVar2);
-            re reVar3 = this.d;
-            byte[] y0 = reVar3.y0(i, reVar3.b);
-            re reVar4 = this.d;
-            if (((ByteBuffer) reVar4.c).capacity() > 0) {
-                int i2 = reVar4.b;
-                byte[] y02 = reVar4.y0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(y02);
-                reVar4.c = wrap;
-                wrap.position(y02.length);
-                reVar4.b = y02.length;
-            }
-            return y0;
-        } catch (Exception e2) {
-            throw new l4f(43, w50.i("Failed to decompress the message: ", e2.getMessage()), e2);
+        rectF.top -= nm.M(6.0f);
+        return true;
+    }
+
+    @Override // s87
+    public final boolean d() {
+        return false;
+    }
+
+    public final void e(FrameLayout frameLayout, int i, Runnable runnable) {
+        frameLayout.setBackground(aje.d0(aje.q1(0.12f, aje.u0(aje.y8, this.r)), 2, -1));
+        frameLayout.setMinimumWidth(nm.M(220.0f));
+        frameLayout.setOnClickListener(new jm8(this, runnable, (byte) 0));
+        this.s.a(frameLayout, nqh.o(-1, i));
+        this.J = nm.M(i) + this.J;
+    }
+
+    @Override // s87
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // s87
+    public final boolean g(r7 r7Var) {
+        return false;
+    }
+
+    @Override // s87
+    public final int getButtonsGlassBackgroundColor() {
+        return this.n.l();
+    }
+
+    @Override // s87
+    public final an0 getButtonsGlassColorProvider() {
+        return this.n;
+    }
+
+    @Override // s87
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override // s87
+    public final int getMenuDimAlpha() {
+        return 51;
+    }
+
+    @Override // s87
+    public final int getMenuExtraBelow() {
+        return this.H;
+    }
+
+    @Override // s87
+    public final an0 getMenuGlassColorProvider() {
+        return this.h;
+    }
+
+    @Override // s87
+    public final View getMenuHostView() {
+        return this.c.X0();
+    }
+
+    @Override // s87
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override // s87
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override // s87
+    public final int getMenuMaxHeight() {
+        return this.K;
+    }
+
+    @Override // s87
+    public final wie getMenuResourcesProvider() {
+        return this.r;
+    }
+
+    @Override // s87
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override // s87
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override // s87
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override // s87
+    public final View getMenuView() {
+        return this.b;
+    }
+
+    @Override // s87
+    public final vta getOpenMenuOverlay() {
+        if (this.w) {
+            return this.d;
         }
+        return null;
+    }
+
+    @Override // s87
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // s87
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // s87
+    public final /* synthetic */ float j(RectF rectF) {
+        ss6.a(this, rectF);
+        return 0.0f;
+    }
+
+    @Override // s87
+    public final boolean k() {
+        return this.x;
+    }
+
+    @Override // s87
+    public final boolean l(r7 r7Var) {
+        return true;
+    }
+
+    @Override // s87
+    public final in0 m(vta vtaVar) {
+        in0 c = this.e.c(vtaVar, null, false);
+        c.q(this.h);
+        vs8.s(c, nm.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override // s87
+    public final boolean n() {
+        return false;
+    }
+
+    public final void o() {
+        vta vtaVar = this.d;
+        if (vtaVar.g(this)) {
+            return;
+        }
+        RectF rectF = new RectF();
+        zj1 zj1Var = this.c;
+        zj1Var.K0(rectF);
+        View X0 = zj1Var.X0();
+        int[] iArr = new int[2];
+        X0.getLocationInWindow(iArr);
+        Rect rect = new Rect();
+        X0.getWindowVisibleDisplayFrame(rect);
+        float M = nm.M(24.0f) + this.J;
+        int i = this.K;
+        if (i > 0) {
+            M = Math.min(M, i);
+        }
+        int i2 = this.I;
+        int i3 = rect.bottom;
+        if (i2 > 0) {
+            i3 = Math.min(i3, i2);
+        }
+        float f = iArr[1];
+        float f2 = i3 - (rectF.bottom + f);
+        float f3 = (f + rectF.top) - rect.top;
+        int i4 = 0;
+        boolean z = f2 < M && f2 <= f3;
+        this.x = z;
+        if (z && f3 < M) {
+            i4 = (int) emb.z(M, f3, f2 - nm.M(8.0f), 0.0f);
+        }
+        this.H = i4;
+        this.L = null;
+        vtaVar.setOnClosed(new im8(this, (byte) 1));
+        vtaVar.h(this, null, this.s);
+    }
+
+    @Override // s87
+    public final void setMenuGlassFrostedProgress(float f) {
+        a75 a75Var = this.f;
+        if (a75Var != null) {
+            a75Var.k(f);
+        }
+        mg2 mg2Var = this.N;
+        if (mg2Var != null) {
+            ((blf) mg2Var.b).setEditMenuProgress(f);
+        }
+        if (f > 0.9f) {
+            this.y = true;
+        }
+        if (!this.y || f >= 0.06f) {
+            return;
+        }
+        vta vtaVar = this.d;
+        if (vtaVar.L || !this.w) {
+            return;
+        }
+        this.y = false;
+        vtaVar.post(new im8(this, (byte) 0));
     }
 }

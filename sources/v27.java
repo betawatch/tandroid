@@ -1,48 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v27 implements Runnable {
-    public final /* synthetic */ c57 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ int n;
+import android.media.MediaRouter;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ v27(c57 c57Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
-        this.a = c57Var;
-        this.b = j;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = j2;
-        this.n = i4;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class v27 extends MediaRouter.VolumeCallback {
+    public final u27 a;
+
+    public v27(u27 u27Var) {
+        this.a = u27Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j = this.b;
-        boolean B = cm3.B(j);
-        boolean z = this.c;
-        int i = this.d;
-        byte b = this.e;
-        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
-        c57 c57Var = this.a;
-        long j2 = this.h;
-        if (z2 || (this.f == 1 && !B)) {
-            c57Var.g0(b, this.n, j, j2, false);
-        }
-        if (z2) {
-            return;
-        }
-        if (!z) {
-            c57Var.M1(b, i, j, j2);
-        }
-        c57Var.getNotificationCenter().k(q28.Y, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

@@ -1,74 +1,62 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class k8f extends z9h {
-    public final WindowInsetsController a;
-    public final Window b;
+public final class k8f extends c4 {
+    public static final Parcelable.Creator<k8f> CREATOR = new sbg((byte) 22);
+    public final ArrayList a;
 
-    public k8f(Window window, h8a h8aVar) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public k8f(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override // z9h
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override // z9h
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 16) != 0;
-    }
-
-    @Override // z9h
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 8) != 0;
-    }
-
-    @Override // z9h
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override // z9h
-    public final void e(boolean z) {
-        if (z) {
-            h(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(8, 8);
-        } else {
-            i(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(0, 8);
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    l8f l8fVar = (l8f) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) l8fVar.c);
+                    jSONArray2.put((int) l8fVar.b);
+                    jSONArray2.put((int) l8fVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            wte.i("Error encoding UvmEntries to JSON object", e);
+            return null;
         }
     }
 
-    @Override // z9h
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof k8f)) {
+            return false;
+        }
+        ArrayList arrayList = ((k8f) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
-    @Override // z9h
-    public final void g() {
-        this.a.show(519);
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
     }
 
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.p(parcel, 1, this.a);
+        wwh.s(parcel, r);
     }
 }

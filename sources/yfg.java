@@ -1,21 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yfg implements f68 {
-    public static final yfg a = new yfg();
-    public static final bj4 b = new bj4("imageFormat", w50.o(vsf.i(uuf.class, new mtf(1))));
-    public static final bj4 c = new bj4("originalImageSize", w50.o(vsf.i(uuf.class, new mtf(2))));
-    public static final bj4 d = new bj4("compressedImageSize", w50.o(vsf.i(uuf.class, new mtf(3))));
-    public static final bj4 e = new bj4("isOdmlImage", w50.o(vsf.i(uuf.class, new mtf(4))));
+public final class yfg extends jcg {
+    public static final yfg r = new yfg(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        y0h y0hVar = (y0h) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, y0hVar.a);
-        g68Var.a(c, y0hVar.b);
-        g68Var.a(d, null);
-        g68Var.a(e, null);
+    public yfg(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override // jcg, gbg
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // gbg
+    public final int g() {
+        return this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        l8i.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // gbg
+    public final int h() {
+        return 0;
+    }
+
+    @Override // gbg
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,59 +1,98 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class q7a implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ z7a a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class q7a extends v7a {
+    public final long d;
+    public final long e;
+    public final ArrayList f;
+    public final long g;
+    public final long h;
+    public final long i;
 
-    public q7a(z7a z7aVar) {
-        this.a = z7aVar;
+    public q7a(cb9 cb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
+        super(cb9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+        this.f = arrayList;
+        this.i = j5;
+        this.g = j6;
+        this.h = j7;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        z7a z7aVar = this.a;
-        z7aVar.u0 = surface;
-        z7aVar.v();
+    public final long c(long j, long j2) {
+        long e = e(j);
+        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        z7a z7aVar = this.a;
-        Surface surface = z7aVar.u0;
-        z7aVar.u0 = null;
-        bn6 bn6Var = new bn6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (!z7aVar.v0 || sharedInstance == null) {
-            z7aVar.v0 = false;
-            bn6Var.run();
-        } else {
-            z7aVar.v0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, bn6Var);
+    public final long d(long j, long j2) {
+        long e = e(j);
+        long j3 = this.d;
+        if (e == -1) {
+            long j4 = this.g;
+            if (j4 != -9223372036854775807L) {
+                return Math.max(j3, g((j2 - this.h) - j4, j));
+            }
         }
-        return false;
+        return j3;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        z7a z7aVar = this.a;
-        if (z7aVar.x0) {
-            return;
+    public abstract long e(long j);
+
+    public final long f(long j, long j2) {
+        long j3 = this.b;
+        long j4 = this.d;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            return (((t7a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
         }
-        z7aVar.x0 = true;
-        an.r(z7aVar.P0);
-        z7aVar.w.setVisibility(8);
-        z7aVar.x.setVisibility(8);
-        z7aVar.p();
-        z7aVar.j();
+        long e = e(j2);
+        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    public final long g(long j, long j2) {
+        long e = e(j2);
+        long j3 = this.d;
+        if (e != 0) {
+            if (this.f != null) {
+                long j4 = (e + j3) - 1;
+                long j5 = j3;
+                while (j5 <= j4) {
+                    long j6 = ((j4 - j5) / 2) + j5;
+                    long h = h(j6);
+                    if (h < j) {
+                        j5 = j6 + 1;
+                    } else {
+                        if (h <= j) {
+                            return j6;
+                        }
+                        j4 = j6 - 1;
+                    }
+                }
+                return j5 == j3 ? j5 : j4;
+            }
+            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
+            if (j7 >= j3) {
+                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
+            }
+        }
+        return j3;
+    }
+
+    public final long h(long j) {
+        ArrayList arrayList = this.f;
+        long j2 = j - this.d;
+        long j3 = arrayList != null ? ((t7a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
+        String str = t7f.a;
+        return t7f.g0(j3, 1000000L, this.b, RoundingMode.DOWN);
+    }
+
+    public abstract cb9 i(zj9 zj9Var, long j);
+
+    public boolean j() {
+        return this.f != null;
     }
 }

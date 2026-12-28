@@ -1,56 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class lag implements Cloneable {
-    public final jcg a;
-    public jcg b;
+public final class lag {
+    public static final lag a;
+    public static final /* synthetic */ lag[] b;
 
-    public lag(jcg jcgVar) {
-        this.a = jcgVar;
-        if (jcgVar.m()) {
-            no6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (jcg) jcgVar.d(4);
+    static {
+        lag lagVar = new lag("DEFAULT", 0);
+        a = lagVar;
+        b = new lag[]{lagVar, new lag("SIGNED", 1), new lag("FIXED", 2)};
     }
 
-    public final jcg a() {
-        boolean m = this.b.m();
-        jcg jcgVar = this.b;
-        if (m) {
-            jcgVar.getClass();
-            okg.c.a(jcgVar.getClass()).zzf(jcgVar);
-            jcgVar.j();
-            jcgVar = this.b;
-        }
-        jcgVar.getClass();
-        if (jcg.c(jcgVar, true)) {
-            return jcgVar;
-        }
-        throw new aog();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        jcg jcgVar = (jcg) this.a.d(4);
-        okg.c.a(jcgVar.getClass()).zzg(jcgVar, this.b);
-        this.b = jcgVar;
-    }
-
-    public final Object clone() {
-        lag lagVar = (lag) this.a.d(5);
-        boolean m = this.b.m();
-        jcg jcgVar = this.b;
-        if (m) {
-            jcgVar.getClass();
-            okg.c.a(jcgVar.getClass()).zzf(jcgVar);
-            jcgVar.j();
-            jcgVar = this.b;
-        }
-        lagVar.b = jcgVar;
-        return lagVar;
+    public static lag[] values() {
+        return (lag[]) b.clone();
     }
 }

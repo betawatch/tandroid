@@ -1,18 +1,19 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class wog {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+public final class wog implements mz7 {
+    public static final wog a = new wog();
+
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 31 || !(i == 26 || i == 27)) {
-            return i2 >= 33 && i == 30;
-        }
-        return true;
+        throw null;
     }
 }

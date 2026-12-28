@@ -1,72 +1,90 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class x63 extends FrameLayout {
-    public final j4b a;
-    public final ImageView b;
-    public boolean c;
-    public byte d;
+public final class x63 extends v9a {
+    public final /* synthetic */ vc9 i2;
+    public final /* synthetic */ e j2;
+    public final /* synthetic */ b73 k2;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x63(int i, bqd bqdVar, Context context) {
-        super(context);
-        this.d = i;
-        j4b j4bVar = new j4b(context);
-        this.a = j4bVar;
-        j4bVar.setTextSize(16);
-        j4bVar.setGravity(oo6.a0 ? 5 : 3);
-        int i2 = fqd.i6;
-        hrd.W(j4bVar, i2, bqdVar);
-        j4bVar.setTag(Integer.valueOf(i2));
-        addView(j4bVar);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        setWillNotDraw(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x63(b73 b73Var, e eVar, Context context, int i, boolean z, wie wieVar, vc9 vc9Var, e eVar2) {
+        super(eVar, context, false, null, i, z, wieVar, 16);
+        this.k2 = b73Var;
+        this.i2 = vc9Var;
+        this.j2 = eVar2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawLine(an.M(this.d), getMeasuredHeight() - 1, an.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), fqd.h0);
+    @Override // v9a
+    public final void k() {
+        this.k2.a.invalidate();
+    }
+
+    @Override // v9a
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        u6a u6aVar = this.k2.c;
+        vc9 vc9Var = this.i2;
+        e eVar = this.j2;
+        if (eVar != null && !vc9Var.E0 && vc9Var.getWindowType() != 13 && !b6f.h(eVar.getCurrentAccount()).p()) {
+            try {
+                u6aVar.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+            new u41(u6aVar, null).r(document, nm.X2(ki6.M0(2131743310, null)), ki6.M0(2131746599, null), new va2(this, (byte) 27)).j();
+            return;
+        }
+        if (l == null && document == null) {
+            return;
+        }
+        if (document != null) {
+            cn.g(b6f.w0).e(document);
+        }
+        long longValue = l == null ? document.id : l.longValue();
+        id9 id9Var = new id9();
+        id9Var.g = longValue;
+        id9Var.h = longValue;
+        vc9Var.i(view, id9Var, false);
+        nm.x1(u6aVar);
+    }
+
+    @Override // v9a
+    public final void o() {
+        b73 b73Var = this.k2;
+        if (b73Var.w) {
+            return;
+        }
+        b73Var.w = true;
+        if (!b73Var.d) {
+            b73Var.b.updateViewLayout(b73Var.c, b73Var.b(true));
+        }
+        e eVar = this.j2;
+        if (eVar instanceof yv1) {
+            ((yv1) eVar).pa();
+        }
+        vc9 vc9Var = this.i2;
+        if (vc9Var.getDelegate() != null) {
+            vc9Var.getDelegate().L();
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        int i5 = i3 - i;
-        j4b j4bVar = this.a;
-        int textHeight = ((i4 - i2) - j4bVar.getTextHeight()) / 2;
-        boolean z2 = oo6.a0;
-        ImageView imageView = this.b;
-        if (z2) {
-            M = (getMeasuredWidth() - j4bVar.getMeasuredWidth()) - an.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
-        } else {
-            M = an.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
-        }
-        j4bVar.layout(M, textHeight, j4bVar.getMeasuredWidth() + M, j4bVar.getMeasuredHeight() + textHeight);
-        int M2 = !oo6.a0 ? (an.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - an.M(25.0f);
-        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    @Override // v9a
+    public final void p(f9a f9aVar, id9 id9Var) {
+        this.i2.i(f9aVar, id9Var, false);
+        nm.x1(this.k2.c);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        Typeface typeface = an.a;
-        this.a.measure(g09.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), TLObject.FLAG_30));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
-        setMeasuredDimension(size, an.M(50.0f));
+    @Override // v9a
+    public final boolean s() {
+        vc9 vc9Var = this.i2;
+        if (vc9Var.getDelegate() != null) {
+            return vc9Var.getDelegate().L();
+        }
+        return false;
     }
 }

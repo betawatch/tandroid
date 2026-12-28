@@ -1,162 +1,20 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class se extends cf {
-    public float k;
-    public ValueAnimator l;
-    public boolean m;
-    public final b1 n;
-    public final /* synthetic */ df o;
+public final class se extends FrameLayout {
+    public int a;
+    public float b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public se(df dfVar) {
-        super(dfVar);
-        this.o = dfVar;
-        this.n = new b1(this, (byte) 11);
-    }
-
-    @Override // cf
-    public final void c() {
-        this.m = false;
-        an.r(this.n);
-        ValueAnimator valueAnimator = this.l;
-        if (valueAnimator != null) {
-            this.l = null;
-            valueAnimator.cancel();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.b > 0.0f && Color.alpha(this.a) > 0) {
+            canvas.drawColor(aje.q1(this.b, this.a));
         }
-    }
-
-    @Override // cf
-    public final ValueAnimator e() {
-        return r(0.0f);
-    }
-
-    @Override // cf
-    public final View f() {
-        return this.o.b1;
-    }
-
-    @Override // cf
-    public final float h() {
-        df dfVar = this.o;
-        Window window = dfVar.getWindow();
-        return (!this.i || window == null) ? dfVar.R0 : window.getAttributes().dimAmount;
-    }
-
-    @Override // cf
-    public final View i() {
-        return this.o.b1;
-    }
-
-    @Override // cf
-    public final void k(boolean z) {
-        if (z && this.m) {
-            b1 b1Var = this.n;
-            an.r(b1Var);
-            an.h3(b1Var);
-        }
-    }
-
-    @Override // cf
-    public final void n(int i) {
-        Window window = this.o.getWindow();
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.copyFrom(window.getAttributes());
-        layoutParams.width = i;
-        try {
-            window.setAttributes(layoutParams);
-        } catch (Throwable th) {
-            lk4.g(th, true);
-        }
-    }
-
-    @Override // cf
-    public final void o(View view) {
-        df dfVar = this.o;
-        if (dfVar.a <= 0) {
-            dfVar.setContentView(view);
-            return;
-        }
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
-        layoutParams.gravity = 17;
-        dfVar.setContentView(view, layoutParams);
-    }
-
-    @Override // cf
-    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
-        df dfVar = this.o;
-        if (dfVar.j0 == 3) {
-            layoutParams.width = -1;
-        } else {
-            if (dfVar.Q0) {
-                layoutParams.dimAmount = dfVar.R0;
-                layoutParams.flags |= 2;
-            } else {
-                layoutParams.dimAmount = 0.0f;
-                layoutParams.flags &= -3;
-            }
-            layoutParams.width = dfVar.e();
-        }
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 28) {
-            layoutParams.layoutInDisplayCutoutMode = 0;
-        }
-        if (!z || i < 30) {
-            return;
-        }
-        this.i = true;
-        layoutParams.windowAnimations = R.style.DialogNoAnimation;
-        float f = (layoutParams.flags & 2) != 0 ? layoutParams.dimAmount : 0.0f;
-        this.k = f;
-        if (f > 0.0f) {
-            layoutParams.dimAmount = 0.0f;
-        }
-    }
-
-    @Override // cf
-    public final void q() {
-        Window window = this.o.getWindow();
-        View peekDecorView = window != null ? window.peekDecorView() : null;
-        this.m = true;
-        b1 b1Var = this.n;
-        if (window != null && (window.getAttributes().flags & 131072) == 0 && (peekDecorView == null || !peekDecorView.hasWindowFocus())) {
-            an.i3(b1Var, 500L);
-            return;
-        }
-        if (this.m) {
-            this.m = false;
-            an.r(b1Var);
-            ValueAnimator r = r(this.k);
-            if (r != null) {
-                r.start();
-            }
-        }
-    }
-
-    public final ValueAnimator r(float f) {
-        Window window = this.o.getWindow();
-        if (window == null || this.k <= 0.0f) {
-            return null;
-        }
-        ValueAnimator valueAnimator = this.l;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f2 = window.getAttributes().dimAmount;
-        ho7 ho7Var = new ho7(this, new ValueAnimator[]{r7}, window, (byte) 1);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        ofFloat.addUpdateListener(new f0(ho7Var, (byte) 6));
-        ofFloat.setDuration(220L).setInterpolator(c93.g);
-        this.l = ofFloat;
-        return ofFloat;
+        super.dispatchDraw(canvas);
     }
 }

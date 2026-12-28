@@ -1,35 +1,19 @@
 // default package
 
-import android.os.Build;
-import java.lang.reflect.Field;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class s1h {
-    public static Boolean a;
-    public static int b;
+public final class s1h implements mz7 {
+    public static final s1h a = new s1h();
 
-    public static boolean a() {
-        Boolean bool;
-        int intValue;
-        Boolean bool2 = a;
-        if (bool2 != null) {
-            return bool2.booleanValue();
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
-            declaredField.setAccessible(true);
-            intValue = ((Integer) declaredField.get(null)).intValue();
-        } catch (Exception unused) {
-            bool = Boolean.FALSE;
-            a = bool;
-        }
-        if (intValue < 100000) {
-            return false;
-        }
-        b = intValue - 90000;
-        bool = Boolean.TRUE;
-        a = bool;
-        return bool.booleanValue();
+        throw null;
     }
 }

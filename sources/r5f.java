@@ -1,72 +1,49 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class r5f implements fz2 {
+    public final r5f a;
+    public final oa3 b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class r5f {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
-
-    public r5f(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
+    public r5f(r5f r5fVar, oa3 oa3Var) {
+        this.a = r5fVar;
+        this.b = oa3Var;
     }
 
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
+    public final void a(oa3 oa3Var) {
+        if (this.b == oa3Var) {
+            vce.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
+            return;
+        }
+        r5f r5fVar = this.a;
+        if (r5fVar != null) {
+            r5fVar.a(oa3Var);
+        }
     }
 
-    public static r5f b(byte[] bArr) {
-        if (bArr.length < 24 || (bArr.length & 3) != 0) {
-            throw a();
-        }
-        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
-            throw a();
-        }
-        int i = order.getInt(8);
-        int i2 = order.getInt(12);
-        long j = order.getInt(16) << 2;
-        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
-            throw a();
-        }
-        int i3 = (int) j;
-        int i4 = order.getInt(i3);
-        int i5 = i3 + 4;
-        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
-            throw a();
-        }
-        int[] iArr = new int[i4];
-        int i6 = i5;
-        int[] iArr2 = new int[i4];
-        for (int i7 = 0; i7 < i4; i7++) {
-            int i8 = i6 + 4;
-            if (i8 > bArr.length) {
-                throw a();
-            }
-            int i9 = order.getInt(i6);
-            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
-                throw a();
-            }
-            iArr[i7] = i8;
-            iArr2[i7] = i9;
-            i6 += ((i9 + 3) & (-4)) + 4;
-        }
-        if (i6 <= bArr.length) {
-            return new r5f(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
-        }
-        throw a();
+    @Override // hz2
+    public final Object fold(Object obj, kx4 kx4Var) {
+        return kx4Var.invoke(obj, this);
+    }
+
+    @Override // hz2
+    public final fz2 get(gz2 gz2Var) {
+        return wdh.a(this, gz2Var);
+    }
+
+    @Override // fz2
+    public final gz2 getKey() {
+        return k1i.e;
+    }
+
+    @Override // hz2
+    public final hz2 minusKey(gz2 gz2Var) {
+        return wdh.b(this, gz2Var);
+    }
+
+    @Override // hz2
+    public final hz2 plus(hz2 hz2Var) {
+        return wdh.c(this, hz2Var);
     }
 }

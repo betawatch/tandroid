@@ -1,22 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rp9 {
-    public dq9 a;
-    public dq9 b;
-    public yk6 c;
-    public hg4[] d;
-    public boolean e;
-    public short f;
+import android.view.View;
 
-    public final ts4 a() {
-        boolean z = false;
-        t2h.a("Must set register function", this.a != null);
-        t2h.a("Must set unregister function", this.b != null);
-        t2h.a("Must set holder", this.c != null);
-        wk6 wk6Var = this.c.b;
-        t2h.i(wk6Var, "Key must not be null");
-        return new ts4(new scf(this, this.c, this.d, this.e, this.f), new y4b(this, wk6Var, z, (byte) 11), (byte) 24);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rp9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mq9 b;
+    public final /* synthetic */ nm0 c;
+
+    public /* synthetic */ rp9(mq9 mq9Var, nm0 nm0Var, byte b) {
+        this.a = b;
+        this.b = mq9Var;
+        this.c = nm0Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nm0 nm0Var = this.c;
+        mq9 mq9Var = this.b;
+        switch (b) {
+            case 0:
+                View L1 = mq9Var.L1(nm0Var);
+                if (L1 instanceof hu9) {
+                    hu9 hu9Var = (hu9) L1;
+                    hu9Var.A();
+                    hu9Var.getEditText().setSelection(0);
+                    break;
+                }
+                break;
+            case 1:
+                mq9Var.i3(nm0Var);
+                break;
+            case 2:
+                mq9Var.i3(nm0Var);
+                break;
+            case 3:
+                mq9Var.j3(nm0Var);
+                break;
+            case 4:
+                mq9Var.i3(nm0Var);
+                break;
+            default:
+                mq9Var.i3(nm0Var);
+                break;
+        }
     }
 }

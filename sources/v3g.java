@@ -1,48 +1,22 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class v3g implements ServiceConnection {
-    public final int a;
-    public final /* synthetic */ aj0 b;
+public final class v3g extends c3i {
+    public final WeakReference a;
 
-    public v3g(aj0 aj0Var, int i) {
-        this.b = aj0Var;
-        this.a = i;
+    public v3g(w3g w3gVar) {
+        this.a = new WeakReference(w3gVar);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        aj0 aj0Var = this.b;
-        if (iBinder == null) {
-            aj0Var.z();
+    @Override // c3i
+    public final void a() {
+        w3g w3gVar = (w3g) this.a.get();
+        if (w3gVar == null) {
             return;
         }
-        synchronized (aj0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            aj0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof vff)) ? new vff(iBinder) : (vff) queryLocalInterface;
-        }
-        aj0 aj0Var2 = this.b;
-        int i = this.a;
-        lgg lggVar = new lgg(aj0Var2, 0, null);
-        amf amfVar = aj0Var2.k;
-        amfVar.sendMessage(amfVar.obtainMessage(7, i, -1, lggVar));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        aj0 aj0Var = this.b;
-        synchronized (aj0Var.m) {
-            aj0Var.n = null;
-        }
-        aj0 aj0Var2 = this.b;
-        int i = this.a;
-        amf amfVar = aj0Var2.k;
-        amfVar.sendMessage(amfVar.obtainMessage(6, i, 1));
+        w3gVar.g();
     }
 }

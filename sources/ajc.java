@@ -1,28 +1,24 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class ajc extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ajc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        cjc cjcVar;
-        if (i == 639736408) {
-            cjc cjcVar2 = new cjc();
-            cjcVar2.colors = new ArrayList<>();
-            cjcVar = cjcVar2;
-        } else if (i != 1987928555) {
-            cjcVar = null;
-        } else {
-            bjc bjcVar = new bjc();
-            bjcVar.palette_colors = new ArrayList<>();
-            bjcVar.bg_colors = new ArrayList<>();
-            bjcVar.story_colors = new ArrayList<>();
-            cjcVar = bjcVar;
-        }
-        return (ajc) TLObject.TLdeserialize("help.PeerColorSet", cjcVar, inputSerializedData, i, z);
+public final class ajc extends xic {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phoneCallDiscardReasonMigrateConferenceCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1615072777);
+        outputSerializedData.writeString(this.slug);
     }
 }

@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.text.Editable;
+import android.text.TextWatcher;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class m35 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final fl2 e;
+public final class m35 implements TextWatcher {
+    public final /* synthetic */ n35 a;
 
-    public m35(String str, String str2, String str3, String str4, fl2 fl2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = fl2Var;
+    public m35(n35 n35Var) {
+        this.a = n35Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof m35)) {
-            return false;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        int indexOf;
+        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
+        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
         }
-        m35 m35Var = (m35) obj;
-        return this.a.equals(m35Var.a) && this.b.equals(m35Var.b) && this.c.equals(m35Var.c) && this.d.equals(m35Var.d) && this.e == m35Var.e;
+        n35 n35Var = this.a;
+        n35Var.A0(!z ? uk.i(editable.toString(), n35Var.z1.a) : uk.j(0L, n35Var.z1.a), false, false, true);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,32 +1,23 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class of6 extends FrameLayout {
-    public TextView a;
+public final class of6 {
+    public final oe5 a;
+    public boolean c;
+    public volatile boolean d;
+    public Thread e;
+    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
+    public long f = 1;
 
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(an.M(54.0f), i));
+    public of6(oe5 oe5Var) {
+        this.a = oe5Var;
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
-    }
-
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-an.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    public static boolean a() {
+        return DictationAsr.a0() && gj7.g1().getBoolean("asr_live_captions", false);
     }
 }

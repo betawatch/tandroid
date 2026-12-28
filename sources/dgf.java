@@ -1,32 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class dgf extends c4 {
-    public static final Parcelable.Creator<dgf> CREATOR = new kff((byte) 11);
-    public final long a;
+public abstract class dgf {
+    public static final Method a;
+    public static final boolean b;
 
-    public dgf(long j) {
-        this.a = j;
+    static {
+        b = Build.VERSION.SDK_INT >= 27;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (declaredMethod.isAccessible()) {
+                return;
+            }
+            declaredMethod.setAccessible(true);
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof dgf) && this.a == ((dgf) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        s4h.s(parcel, r);
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = fef.a;
+        return view.getLayoutDirection() == 1;
     }
 }

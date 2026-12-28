@@ -1,28 +1,38 @@
 // default package
 
-import java.nio.charset.CharsetEncoder;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class it7 {
-    public final int a;
-    public final byte b;
-    public final boolean c;
-    public final int d;
-    public final it7 e;
-    public final int f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class it7 extends View implements e16 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final /* synthetic */ st7 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public it7(String str, int i, int i2, mz3 mz3Var, int i3, it7 it7Var) {
-        CharsetEncoder[] charsetEncoderArr = mz3Var.a;
-        this.a = i;
-        this.b = i2;
-        boolean z = i2 == 1 && str.charAt(i) == 65535;
-        this.c = z;
-        this.d = i3;
-        this.e = it7Var;
-        int length = z ? 1 : i2 == 2 ? str.substring(i, i + 2).getBytes(charsetEncoderArr[i3].charset()).length : String.valueOf(str.charAt(i)).getBytes(charsetEncoderArr[i3].charset()).length;
-        length = (it7Var != null ? it7Var.d : 0) != i3 ? length + 3 : length;
-        this.f = it7Var != null ? length + it7Var.f : length;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public it7(st7 st7Var, Context context) {
+        super(context);
+        this.d = st7Var;
+        this.a = new Paint();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(aje.X5);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, h50.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{ro2.p(themedColor, (alpha * yv7.I3) / yv7.H4), ro2.p(themedColor, (alpha * yv7.F2) / yv7.H4), ro2.p(themedColor, (alpha * 96) / yv7.H4), ro2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+        }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

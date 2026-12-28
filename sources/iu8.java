@@ -1,85 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class iu8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+public final /* synthetic */ class iu8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ku8 b;
 
-    public iu8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
+    public /* synthetic */ iu8(ku8 ku8Var, byte b) {
+        this.a = b;
+        this.b = ku8Var;
     }
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ku8 ku8Var = this.b;
+        switch (b) {
+            case 0:
+                String str = "https://t.me/giftcode/" + ku8Var.L2;
+                zm3 zm3Var = new zm3(rh4.k(3, "onlySelect", "dialogsType", true));
+                zm3Var.H2 = new ed8(ku8Var, str, (byte) 14);
+                ku8Var.q1.presentFragment(zm3Var);
+                ku8Var.dismiss();
+                break;
+            default:
+                xt8 xt8Var = new xt8(ku8Var.q1, b6f.w0, null, null, null, ku8Var.K0);
+                xt8Var.D2 = true;
+                xt8Var.E2 = true;
+                xt8Var.W1 = true;
+                ku8Var.q1.showDialog(xt8Var);
+                break;
         }
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new qk8(this, surfaceTexture, (byte) 15));
-            return false;
-        }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
-            }
-        }
-    }
-
-    public void setFirstFrameCallback(Runnable runnable) {
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
-    }
-
-    @Override // android.view.TextureView
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
     }
 }

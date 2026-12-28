@@ -1,23 +1,47 @@
 // default package
 
-import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.content.Context;
+import android.graphics.Typeface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e38 extends m38 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class e38 extends f38 {
+    public final l7 P;
 
-    @Override // m38
-    public final void b(j61 j61Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) j61Var.c;
-        if (i >= 34) {
-            t28.d(builder, t28.b(u28.a(t28.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            t28.d(builder, t28.b(t28.a(), this.e, this.f));
+    public e38(Context context) {
+        super(context, null);
+        l7 l7Var = new l7((byte) 5, context, this);
+        this.P = l7Var;
+        l7Var.setTextSize(1, 18.0f);
+        cke.X(l7Var, aje.A6, null);
+        cke.D(l7Var, aje.B6, null);
+        l7Var.setBackground(null);
+        l7Var.setSingleLine(true);
+        l7Var.setInputType(1);
+        l7Var.setTypeface(Typeface.DEFAULT);
+        cke.l(l7Var, 30, aje.f6, null);
+        l7Var.setCursorWidth(1.5f);
+        l7Var.setPadding(nm.M(15.0f), 0, nm.M(15.0f), 0);
+        e(l7Var);
+        addView(l7Var, nqh.e(-1, -2, 16));
+    }
+
+    public EditTextBoldCursor getEditText() {
+        return this.P;
+    }
+
+    public void setHint(String str) {
+        setText(str);
+    }
+
+    @Override // f38, tie
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 }

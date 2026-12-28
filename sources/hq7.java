@@ -1,130 +1,147 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hq7 implements Runnable {
-    public final /* synthetic */ ms7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ int f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class hq7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final r0a b = new r0a();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final qu3 j;
 
-    public /* synthetic */ hq7(ms7 ms7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = ms7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.e = arrayList;
-        this.f = i3;
+    public hq7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new qu3(this, (byte) 26);
+        this.e = obj;
+        this.g = -1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00b9  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.MessageReplies messageReplies;
-        NativeByteBuffer byteBufferValue;
-        ms7 ms7Var = this.a;
-        int i = this.b;
-        long j = this.c;
-        int i2 = this.d;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            SQLitePreparedStatement executeFast = ms7Var.b.executeFast("UPDATE messages_v2 SET replies_data = ? WHERE mid = ? AND uid = ?");
-            try {
-                SQLiteDatabase sQLiteDatabase = ms7Var.b;
-                Locale locale = Locale.ENGLISH;
-                long j2 = -j;
-                sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT replies_data FROM messages_v2 WHERE mid = " + i + " AND uid = " + j2, new Object[0]);
-                try {
-                    if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                        messageReplies = null;
-                    } else {
-                        messageReplies = TLRPC.MessageReplies.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        byteBufferValue.reuse();
-                    }
-                    sQLiteCursor.dispose();
-                    if (messageReplies != null) {
-                        int i3 = messageReplies.replies + i2;
-                        messageReplies.replies = i3;
-                        if (i3 < 0) {
-                            messageReplies.replies = 0;
-                        }
-                        ArrayList<TLRPC.Peer> arrayList = this.e;
-                        if (arrayList != null) {
-                            messageReplies.recent_repliers = arrayList;
-                            messageReplies.flags |= 2;
-                        }
-                        int i4 = this.f;
-                        if (i4 != 0) {
-                            messageReplies.max_id = i4;
-                        }
-                        executeFast.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(messageReplies.getObjectSize());
-                        messageReplies.serializeToStream(nativeByteBuffer);
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i);
-                        executeFast.bindLong(3, j2);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    }
-                    executeFast.dispose();
-                } catch (Exception e) {
-                    e = e;
-                    sQLitePreparedStatement = executeFast;
-                    try {
-                        ms7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLitePreparedStatement = executeFast;
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (sQLiteCursor != null) {
-                    }
-                    throw th;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                sQLiteCursor = null;
-            } catch (Throwable th3) {
-                th = th3;
-                sQLiteCursor = null;
-            }
-        } catch (Exception e3) {
-            e = e3;
-            sQLiteCursor = null;
-        } catch (Throwable th4) {
-            th = th4;
-            sQLiteCursor = null;
+    public static void a(String str) {
+        jt.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
         }
+        vce.b(ss6.o("Cannot invoke ", str, " on a background thread"));
+    }
+
+    public final void b(ng6 ng6Var) {
+        if (ng6Var.b) {
+            if (!ng6Var.e()) {
+                ng6Var.a(false);
+                return;
+            }
+            int i = ng6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            ng6Var.c = i2;
+            ng6Var.a.G0(this.e);
+        }
+    }
+
+    public final void c(ng6 ng6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (ng6Var != null) {
+                b(ng6Var);
+                ng6Var = null;
+            } else {
+                r0a r0aVar = this.b;
+                p0a p0aVar = new p0a(r0aVar);
+                r0aVar.c.put(p0aVar, Boolean.FALSE);
+                while (p0aVar.hasNext()) {
+                    b((ng6) ((Map.Entry) p0aVar.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
+                }
+            }
+        } while (this.i);
+        this.h = false;
+    }
+
+    public final void d(da6 da6Var, pz7 pz7Var) {
+        Object obj;
+        a("observe");
+        if (da6Var.m().b != u96.a) {
+            mg6 mg6Var = new mg6(this, da6Var, pz7Var);
+            r0a r0aVar = this.b;
+            o0a c = r0aVar.c(pz7Var);
+            if (c != null) {
+                obj = c.b;
+            } else {
+                o0a o0aVar = new o0a(pz7Var, mg6Var);
+                r0aVar.d++;
+                o0a o0aVar2 = r0aVar.b;
+                if (o0aVar2 == null) {
+                    r0aVar.a = o0aVar;
+                    r0aVar.b = o0aVar;
+                } else {
+                    o0aVar2.c = o0aVar;
+                    o0aVar.d = o0aVar2;
+                    r0aVar.b = o0aVar;
+                }
+                obj = null;
+            }
+            ng6 ng6Var = (ng6) obj;
+            if (ng6Var == null) {
+                da6Var.m().a(mg6Var);
+            } else {
+                if (ng6Var.d(da6Var)) {
+                    return;
+                }
+                ji6.l("Cannot add the same observer with different lifecycles");
+            }
+        }
+    }
+
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            z = this.f == k;
+            this.f = obj;
+        }
+        if (z) {
+            jt.a().b(this.j);
+        }
+    }
+
+    public void h(pz7 pz7Var) {
+        a("removeObserver");
+        ng6 ng6Var = (ng6) this.b.g(pz7Var);
+        if (ng6Var == null) {
+            return;
+        }
+        ng6Var.c();
+        ng6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

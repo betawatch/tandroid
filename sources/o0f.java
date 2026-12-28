@@ -1,82 +1,44 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o0f implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class o0f {
+    public final vc0 a;
+    public final String b;
+    public final v64 c;
+    public final dye d;
+    public final p0f e;
 
-    public /* synthetic */ o0f(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public o0f(vc0 vc0Var, String str, v64 v64Var, dye dyeVar, p0f p0fVar) {
+        this.a = vc0Var;
+        this.b = str;
+        this.c = v64Var;
+        this.d = dyeVar;
+        this.e = p0fVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                p0f p0fVar = (p0f) obj;
-                EditText editText = p0fVar.a;
-                TextView[] textViewArr = p0fVar.R;
-                TextView textView = textViewArr[i];
-                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                    String charSequence = textViewArr[i].getText().toString();
-                    editText.setText(charSequence);
-                    editText.setSelection(charSequence.length());
-                    p0fVar.a();
-                    p0fVar.a();
-                    Runnable runnable = p0fVar.r;
-                    if (runnable != null) {
-                        editText.post(runnable);
-                        break;
-                    }
-                }
-                break;
-            default:
-                nde ndeVar = (nde) obj;
-                int i2 = ndeVar.b.i.q;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        File g = a.a.g();
-                        if (g != null) {
-                            an.w2(g, "Telegram.apk", "application/vnd.android.package-archive", ndeVar.d, null, false);
-                            break;
-                        }
-                    } else {
-                        ((ApplicationLoaderImpl) a.a).getClass();
-                        hk0 e = hk0.e();
-                        if (e.j) {
-                            HttpGetFileTask httpGetFileTask = e.l;
-                            if (httpGetFileTask != null) {
-                                httpGetFileTask.cancel(false);
-                            }
-                            e.j = false;
-                            q28.e().k(q28.Z4, new Object[0]);
-                        }
-                        ndeVar.updateAppUpdateViews(i, true);
-                        break;
-                    }
-                } else {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    hk0.e().b(false);
-                    ndeVar.updateAppUpdateViews(i, true);
-                    break;
-                }
-                break;
+    public final void a(rb0 rb0Var, q0f q0fVar) {
+        dye dyeVar = this.d;
+        if (dyeVar == null) {
+            i1g.h("Null transformer");
+            return;
         }
+        p0f p0fVar = this.e;
+        kf3 kf3Var = p0fVar.c;
+        vc0 b = this.a.b(rb0Var.c);
+        sb0 sb0Var = new sb0();
+        sb0Var.h = new HashMap();
+        sb0Var.f = Long.valueOf(p0fVar.a.f());
+        sb0Var.g = Long.valueOf(p0fVar.b.f());
+        sb0Var.a = this.b;
+        sb0Var.e = new o64(this.c, (byte[]) dyeVar.apply(rb0Var.b));
+        sb0Var.c = rb0Var.a;
+        lc0 lc0Var = rb0Var.d;
+        if (lc0Var != null) {
+            sb0Var.d = lc0Var.a;
+        }
+        kf3Var.b.execute(new mp1(kf3Var, b, q0fVar, sb0Var.b(), (byte) 12));
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x00 implements View.OnClickListener {
+public final /* synthetic */ class x00 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i10 b;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ wie c;
+    public final /* synthetic */ TL_stars.StarGift d;
 
-    public /* synthetic */ x00(i10 i10Var, byte b) {
+    public /* synthetic */ x00(Context context, wie wieVar, TL_stars.StarGift starGift, byte b) {
         this.a = b;
-        this.b = i10Var;
+        this.b = context;
+        this.c = wieVar;
+        this.d = starGift;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        i10 i10Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                i10Var.dismiss();
+                e10.X0(this.c, this.b, this.d);
                 break;
-            case 1:
-                int value = i10Var.W1.getValue();
-                int e = (int) i10Var.f2.e();
-                if (value >= e) {
-                    i10Var.X0(value);
-                    break;
-                } else {
-                    an.E3(i10Var.U1);
-                    w50.w(oo6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new w51(i10Var.c, i10Var.K0), R.raw.info, 36);
-                    break;
-                }
             default:
-                i10Var.W1.setValueAnimated((int) i10Var.f2.e());
+                e10.X0(this.c, this.b, this.d);
                 break;
         }
     }

@@ -1,36 +1,26 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class bn8 extends NestedScrollView {
-    public View c0;
-    public final /* synthetic */ in8 d0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bn8(in8 in8Var, Activity activity) {
-        super(activity);
-        this.d0 = in8Var;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView
-    public final int c(Rect rect) {
-        if (this.c0 == null || this.d0.m1.getTop() != getPaddingTop()) {
-            return 0;
-        }
-        int c = super.c(rect);
-        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
-        return currentActionBarHeight > 0 ? g09.C(10.0f, currentActionBarHeight, c) : c;
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        this.c0 = view2;
-        super.requestChildFocus(view, view2);
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class bn8 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
+    public an8[] f;
+    public an8[] g;
+    public an8[] h;
+    public an8[] i;
+    public Bitmap j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public Bitmap o;
+    public int p;
+    public Bitmap q;
+    public String r;
 }

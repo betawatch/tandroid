@@ -1,14 +1,40 @@
 // default package
 
-import android.os.Build;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class nx5 {
-    public static final d16 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nx5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
+    public final /* synthetic */ int c;
 
-    static {
-        Integer valueOf = Integer.valueOf(q28.a4);
-        a = Build.VERSION.SDK_INT < 32 ? d16.p(4, 12, valueOf, 6396, 4) : d16.t(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    public /* synthetic */ nx5(s sVar, int i, byte b) {
+        this.a = b;
+        this.b = sVar;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        xx5 xx5Var;
+        byte b = this.a;
+        int i = this.c;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                if (i == sVar.J1 && (xx5Var = sVar.a) != null) {
+                    ((qm1) xx5Var).b.Md.a(false, true);
+                    break;
+                }
+                break;
+            default:
+                if (i == sVar.J1) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    break;
+                }
+                break;
+        }
     }
 }

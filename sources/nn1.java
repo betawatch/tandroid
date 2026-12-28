@@ -1,230 +1,85 @@
 // default package
 
-import android.graphics.Color;
-import android.text.TextUtils;
-import java.text.SimpleDateFormat;
+import android.content.Context;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class nn1 {
-    public long[] a;
-    public float[] b;
-    public String[] c;
-    public ArrayList d = new ArrayList();
-    public long e = 0;
-    public long f = Long.MAX_VALUE;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public int i;
-    public int j;
-    public long k;
+public final /* synthetic */ class nn1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ uv7 e;
 
-    public nn1(JSONObject jSONObject) {
-        this.i = 0;
-        this.j = 0;
-        JSONArray jSONArray = jSONObject.getJSONArray("columns");
-        jSONArray.length();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
-            if (jSONArray2.getString(0).equals("x")) {
-                int length = jSONArray2.length() - 1;
-                this.a = new long[length];
-                int i2 = 0;
-                while (i2 < length) {
-                    int i3 = i2 + 1;
-                    this.a[i2] = jSONArray2.getLong(i3);
-                    i2 = i3;
+    public /* synthetic */ nn1(yv1 yv1Var, long j, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = yv1Var;
+        this.d = j;
+        this.b = z;
+        this.c = z2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 2131751837;
+        long j = this.d;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        uv7 uv7Var = this.e;
+        switch (b) {
+            case 0:
+                ((yv1) uv7Var).n9(j, z2, z);
+                break;
+            case 1:
+                tp2 tp2Var = (tp2) uv7Var;
+                String M0 = ki6.M0(2131751838, null);
+                if (z2) {
+                    i = 2131751840;
+                } else if (z) {
+                    i = 2131751839;
                 }
-            } else {
-                mn1 mn1Var = new mn1();
-                this.d.add(mn1Var);
-                int length2 = jSONArray2.length() - 1;
-                mn1Var.c = jSONArray2.getString(0);
-                mn1Var.a = new long[length2];
-                int i4 = 0;
-                while (i4 < length2) {
-                    int i5 = i4 + 1;
-                    mn1Var.a[i4] = jSONArray2.getLong(i5);
-                    long j = mn1Var.a[i4];
-                    if (j > mn1Var.e) {
-                        mn1Var.e = j;
-                    }
-                    if (j < mn1Var.f) {
-                        mn1Var.f = j;
-                    }
-                    i4 = i5;
+                qk.s0(tp2Var, M0, ki6.M0(i, null), ki6.M0(2131745885, null), true, new np2(tp2Var, j, (byte) 0));
+                break;
+            case 2:
+                tq2 tq2Var = (tq2) uv7Var;
+                Context context = tq2Var.getContext();
+                wie wieVar = tq2Var.K0;
+                String M02 = ki6.M0(2131751838, null);
+                if (z2) {
+                    i = 2131751840;
+                } else if (z) {
+                    i = 2131751839;
                 }
-            }
-            long[] jArr = this.a;
-            if (jArr.length > 1) {
-                this.k = jArr[1] - jArr[0];
-            } else {
-                this.k = 86400000L;
-            }
-            e();
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("colors");
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("names");
-        try {
-            d(jSONObject.getString("xTickFormatter"));
-            this.i = d(jSONObject.getString("yTickFormatter"));
-            d(jSONObject.getString("xTooltipFormatter"));
-            this.j = d(jSONObject.getString("yTooltipFormatter"));
-        } catch (Exception unused) {
-        }
-        Pattern compile = Pattern.compile("(.*)(#.*)");
-        for (int i6 = 0; i6 < this.d.size(); i6++) {
-            mn1 mn1Var2 = (mn1) this.d.get(i6);
-            if (optJSONObject != null) {
-                Matcher matcher = compile.matcher(optJSONObject.getString(mn1Var2.c));
-                if (matcher.matches()) {
-                    if (!TextUtils.isEmpty(matcher.group(1))) {
-                        mn1Var2.g = v7h.d("statisticChartLine_" + matcher.group(1).toLowerCase());
-                    }
-                    int parseColor = Color.parseColor(matcher.group(2));
-                    mn1Var2.h = parseColor;
-                    mn1Var2.i = fr2.f(0.85f, -1, parseColor);
+                ze M = qk.M(context, wieVar, M02, ki6.M0(i, null), ki6.M0(2131745885, null), new tu((Object) tq2Var, j, (byte) 10));
+                M.show();
+                TextView textView = (TextView) M.d(-1);
+                if (textView != null) {
+                    cke.X(textView, aje.k7, null);
+                    break;
                 }
-            }
-            if (optJSONObject2 != null) {
-                mn1Var2.d = optJSONObject2.getString(mn1Var2.c);
-            }
-        }
-    }
-
-    public static int d(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return 0;
-        }
-        if (str.contains("TON")) {
-            return 1;
-        }
-        return str.contains("XTR") ? 2 : 0;
-    }
-
-    public final int a(float f, int i) {
-        int length = this.b.length - 1;
-        if (f == 1.0f) {
-            return length;
-        }
-        int i2 = length;
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr = this.b;
-            float f2 = fArr[i3];
-            if ((f > f2 && (i3 == length || f < fArr[i3 + 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i2;
-    }
-
-    public final int b(float f, int i, int i2) {
-        float[] fArr = this.b;
-        int length = fArr.length;
-        if (f <= fArr[i]) {
-            return i;
-        }
-        if (f >= fArr[i2]) {
-            return i2;
-        }
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr2 = this.b;
-            float f2 = fArr2[i3];
-            if ((f > f2 && (i3 == length - 1 || f < fArr2[i3 + 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i2;
-    }
-
-    public final int c(float f) {
-        int length;
-        int i = 0;
-        if (f == 0.0f || (length = this.b.length) < 2) {
-            return 0;
-        }
-        int i2 = length - 1;
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr = this.b;
-            float f2 = fArr[i3];
-            if ((f < f2 && (i3 == 0 || f > fArr[i3 - 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i;
-    }
-
-    public void e() {
-        long[] jArr = this.a;
-        int length = jArr.length;
-        if (length == 0) {
-            return;
-        }
-        long j = jArr[0];
-        long j2 = jArr[length - 1];
-        float[] fArr = new float[length];
-        this.b = fArr;
-        if (length == 1) {
-            fArr[0] = 1.0f;
-        } else {
-            for (int i = 0; i < length; i++) {
-                this.b[i] = (this.a[i] - j) / (j2 - j);
-            }
-        }
-        for (int i2 = 0; i2 < this.d.size(); i2++) {
-            if (((mn1) this.d.get(i2)).e > this.e) {
-                this.e = ((mn1) this.d.get(i2)).e;
-            }
-            if (((mn1) this.d.get(i2)).f < this.f) {
-                this.f = ((mn1) this.d.get(i2)).f;
-            }
-            ((mn1) this.d.get(i2)).b = new si4(((mn1) this.d.get(i2)).a);
-        }
-        long j3 = this.k;
-        this.c = new String[((int) ((j2 - j) / j3)) + 10];
-        SimpleDateFormat simpleDateFormat = j3 == 1 ? null : j3 < 86400000 ? new SimpleDateFormat("HH:mm") : new SimpleDateFormat("MMM d");
-        int i3 = 0;
-        while (true) {
-            String[] strArr = this.c;
-            int length2 = strArr.length;
-            long j4 = this.k;
-            if (i3 >= length2) {
-                long[] jArr2 = this.a;
-                this.g = j4 / (jArr2[jArr2.length - 1] - jArr2[0]);
-                return;
-            } else {
-                if (j4 == 1) {
-                    strArr[i3] = String.format(Locale.ENGLISH, "%02d:00", Integer.valueOf(i3));
-                } else {
-                    strArr[i3] = simpleDateFormat.format(new Date((i3 * this.k) + j));
+                break;
+            default:
+                gj7 gj7Var = (gj7) uv7Var;
+                ArrayList arrayList = z2 ? gj7Var.r0 : gj7Var.q0;
+                if (!z) {
+                    arrayList.remove(Long.valueOf(j));
+                    break;
+                } else if (!arrayList.contains(Long.valueOf(j))) {
+                    arrayList.add(Long.valueOf(j));
+                    break;
                 }
-                i3++;
-            }
+                break;
         }
+    }
+
+    public /* synthetic */ nn1(uv7 uv7Var, boolean z, boolean z2, long j, byte b) {
+        this.a = b;
+        this.e = uv7Var;
+        this.b = z;
+        this.c = z2;
+        this.d = j;
     }
 }

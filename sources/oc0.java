@@ -1,38 +1,41 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class oc0 {
-    public final String a;
-    public final ArrayList b;
+    public final long a;
+    public final long b;
+    public final Set c;
 
-    public oc0(String str, ArrayList arrayList) {
-        if (str == null) {
-            j9f.i("Null userAgent");
-            throw null;
-        }
-        this.a = str;
-        this.b = arrayList;
+    public oc0(long j, long j2, Set set) {
+        this.a = j;
+        this.b = j2;
+        this.c = set;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof oc0)) {
-            return false;
+        if (obj instanceof oc0) {
+            oc0 oc0Var = (oc0) obj;
+            if (this.a == oc0Var.a && this.b == oc0Var.b && this.c.equals(oc0Var.c)) {
+                return true;
+            }
         }
-        oc0 oc0Var = (oc0) obj;
-        return this.a.equals(oc0Var.a) && this.b.equals(oc0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.a;
+        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
+        long j2 = this.b;
+        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

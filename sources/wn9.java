@@ -1,21 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class wn9 {
-    public abstract void a();
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class wn9 extends c3f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        c3f.h(new wn9());
     }
 
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        xa7 xa7Var;
+        v67 v67Var;
+        xn9 xn9Var = (xn9) view;
+        nm0 nm0Var = (nm0) d3fVar.H;
+        hq9 hq9Var = (hq9) d3fVar.I;
+        xn9Var.a = nm0Var;
+        xn9Var.W = hq9Var;
+        xn9Var.Q = ki6.a0;
+        xn9Var.c(nm0Var);
+        xn9Var.J.b();
+        TLRPC.Document i = xn9Var.i();
+        if (xn9Var.b0 != i) {
+            xn9Var.b0 = i;
+            if (i == null) {
+                xa7Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(i.id).hashCode();
+                tL_message.peer_id = new tic();
+                tic ticVar = new tic();
+                tL_message.from_id = ticVar;
+                cic cicVar = tL_message.peer_id;
+                int i2 = xn9Var.n;
+                long e = b6f.h(i2).e();
+                cicVar.user_id = e;
+                ticVar.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = i;
+                tL_message.flags |= 768;
+                nm0 nm0Var2 = xn9Var.a;
+                if (nm0Var2 != null && (v67Var = nm0Var2.g) != null && !TextUtils.isEmpty(v67Var.e)) {
+                    tL_message.attachPath = xn9Var.a.g.e;
+                }
+                xa7Var = new xa7(i2, tL_message, false, true);
+            }
+            xn9Var.a0 = xa7Var;
+        }
+        xn9Var.g(i);
+        xn9Var.l();
+        if (xn9Var.R) {
+            xn9Var.m(false);
+        }
+        xn9Var.requestLayout();
+        xn9Var.invalidate();
     }
 
-    public void e(int i, int i2) {
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        xn9 xn9Var = new xn9(i, wieVar, context);
+        xn9Var.setBackground(new uo9(aje.u0(aje.X5, wieVar)));
+        xn9Var.d0 = true;
+        return xn9Var;
+    }
+
+    @Override // c3f
+    public final boolean f() {
+        return false;
     }
 }

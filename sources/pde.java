@@ -1,49 +1,185 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pde implements z13 {
-    public final pde a;
-    public final kd3 b;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TableRow;
+import android.widget.TextView;
 
-    public pde(pde pdeVar, kd3 kd3Var) {
-        this.a = pdeVar;
-        this.b = kd3Var;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pde extends FrameLayout {
+    public final TableRow H;
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final cg0 f;
+    public final cg0 h;
+    public final wie n;
+    public final Paint r;
+    private final Path s;
+    public final RectF w;
+    public final FrameLayout x;
+    public final FrameLayout y;
 
-    public final void a(kd3 kd3Var) {
-        if (this.b == kd3Var) {
-            ujd.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
-            return;
+    public pde(Context context, wie wieVar) {
+        super(context);
+        float f;
+        int i;
+        float f2;
+        int i2;
+        boolean z;
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = new Path();
+        this.w = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        this.n = wieVar;
+        TextView b = b(ki6.M0(2131753478, null), false);
+        TextView b2 = b(ki6.M0(2131753134, null), false);
+        TextView b3 = b(ki6.M0(2131753456, null), false);
+        TextView b4 = b(ki6.M0(2131753277, null), false);
+        TextView b5 = b(ki6.M0(2131753495, null), false);
+        TextView b6 = b(null, true);
+        this.a = b6;
+        TextView b7 = b(null, true);
+        this.b = b7;
+        TextView b8 = b(null, false);
+        this.c = b8;
+        TextView b9 = b(null, true);
+        this.d = b9;
+        TextView b10 = b(null, false);
+        this.e = b10;
+        cg0 cg0Var = new cg0(context);
+        this.f = cg0Var;
+        cg0Var.setRoundRadius(nm.M(12.0f));
+        cg0 cg0Var2 = new cg0(context);
+        this.h = cg0Var2;
+        cg0Var2.setRoundRadius(nm.M(12.0f));
+        TableRow tableRow = new TableRow(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i = 5;
+            f = 0.0f;
+        } else {
+            f = 12.0f;
+            i = 3;
         }
-        pde pdeVar = this.a;
-        if (pdeVar != null) {
-            pdeVar.a(kd3Var);
+        frameLayout.addView(cg0Var, nqh.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
+        boolean z3 = ki6.a0;
+        frameLayout.addView(b6, nqh.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
+        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, ki6.a0 ? 1.0f : 0.0f);
+        layoutParams.gravity = 16;
+        if (ki6.a0) {
+            tableRow.addView(frameLayout, layoutParams);
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow.addView(b, new TableRow.LayoutParams(-2, -2));
+            tableRow.addView(frameLayout, layoutParams);
         }
+        frameLayout.setPadding(0, nm.M(6.0f), 0, nm.M(6.0f));
+        TableRow tableRow2 = new TableRow(context);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.y = frameLayout2;
+        boolean z4 = ki6.a0;
+        if (z4) {
+            i2 = 5;
+            f2 = 0.0f;
+        } else {
+            f2 = 12.0f;
+            i2 = 3;
+        }
+        frameLayout2.addView(cg0Var2, nqh.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
+        boolean z5 = ki6.a0;
+        frameLayout2.addView(b7, nqh.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
+        TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, ki6.a0 ? 1.0f : 0.0f);
+        layoutParams2.gravity = 16;
+        if (ki6.a0) {
+            tableRow2.addView(frameLayout2, layoutParams2);
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow2.addView(b2, new TableRow.LayoutParams(-2, -2));
+            tableRow2.addView(frameLayout2, layoutParams2);
+        }
+        frameLayout2.setPadding(0, nm.M(6.0f), 0, nm.M(6.0f));
+        TableRow tableRow3 = new TableRow(context);
+        if (ki6.a0) {
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow3.addView(b3, new TableRow.LayoutParams(-2, -2));
+            tableRow3.addView(b8, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow4 = new TableRow(context);
+        this.H = tableRow4;
+        if (ki6.a0) {
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow4.addView(b4, new TableRow.LayoutParams(-2, -2));
+            tableRow4.addView(b9, new TableRow.LayoutParams(-2, -2));
+        }
+        TableRow tableRow5 = new TableRow(context);
+        if (ki6.a0) {
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2, 1.0f));
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+        } else {
+            tableRow5.addView(b5, new TableRow.LayoutParams(-2, -2));
+            tableRow5.addView(b10, new TableRow.LayoutParams(-2, -2));
+        }
+        nde ndeVar = new nde(this, context, wieVar);
+        ndeVar.addView(tableRow);
+        ndeVar.addView(tableRow2);
+        ndeVar.addView(tableRow3);
+        ndeVar.addView(tableRow4);
+        ndeVar.addView(tableRow5);
+        if (ki6.a0) {
+            z = true;
+            ndeVar.setColumnShrinkable(0, true);
+        } else {
+            z = true;
+            ndeVar.setColumnShrinkable(1, true);
+        }
+        addView(ndeVar, nqh.c(-2.0f, -1));
+        ndeVar.setOutlineProvider(new hk((byte) 19));
+        ndeVar.setClipToOutline(z);
+        setPaddingRelative(nm.M(14.0f), nm.M(18.0f), nm.M(14.0f), 0);
     }
 
-    @Override // b23
-    public final Object fold(Object obj, j15 j15Var) {
-        return j15Var.invoke(obj, this);
-    }
-
-    @Override // b23
-    public final z13 get(a23 a23Var) {
-        return wkg.a(this, a23Var);
-    }
-
-    @Override // z13
-    public final a23 getKey() {
-        return m9h.e;
-    }
-
-    @Override // b23
-    public final b23 minusKey(a23 a23Var) {
-        return wkg.b(this, a23Var);
-    }
-
-    @Override // b23
-    public final b23 plus(b23 b23Var) {
-        return wkg.c(this, b23Var);
+    public final TextView b(String str, boolean z) {
+        TextView textView;
+        int i;
+        wie wieVar = this.n;
+        if (z) {
+            textView = new kd6(getContext(), wieVar);
+            cke.G(textView, aje.D6, wieVar);
+            i = aje.g5;
+        } else {
+            textView = new TextView(getContext());
+            i = aje.d5;
+        }
+        cke.X(textView, i, wieVar);
+        textView.setTextSize(1, 14.0f);
+        if (!z) {
+            textView.setGravity(ki6.a0 ? 5 : 3);
+        }
+        if (str == null) {
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
+            return textView;
+        }
+        textView.setTypeface(nm.o());
+        textView.setText(str);
+        cke.h(aje.Y6, wieVar, textView);
+        textView.setPadding(nm.M(ki6.a0 ? 32.0f : 12.0f), nm.M(11.0f), nm.M(ki6.a0 ? 12.0f : 32.0f), nm.M(11.0f));
+        return textView;
     }
 }

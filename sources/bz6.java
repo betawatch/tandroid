@@ -1,111 +1,17 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class bz6 {
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class bz6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public t11 c;
-    public long d;
-
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.b;
-        t11 t11Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(t11Var, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            t11Var.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public long getSize() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(oo6.a0 ? 0.0f : an.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(20.0f) : 0), getMeasuredHeight() - 1, fqd.h0);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(80.0f), TLObject.FLAG_30));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - an.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(w50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), an.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
-        this.c.measure(g09.g(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(oo6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, an.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
-            } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
-                } else {
-                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
-                }
-                f2 = max + f;
-            }
-        }
-        this.c.setProgress(Math.min(1.0f, f2));
-    }
-
-    public void setText(String str) {
-        this.a.setText(str);
+    public final void a(long j) {
+        evh.f(j == Long.MIN_VALUE || j >= 0);
+        this.b = j;
     }
 }

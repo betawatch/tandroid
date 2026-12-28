@@ -2,9 +2,8 @@
 
 import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -24,21 +23,21 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 e0Var.dismiss();
                 break;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = e0Var.R1;
-                if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
+                lpb lpbVar = e0Var.R1;
+                if (lpbVar instanceof npb) {
                     int i = e0Var.b2 + 1;
                     e0Var.b2 = i;
-                    c0c[] c0cVarArr = e0Var.c2;
+                    mpb[] mpbVarArr = e0Var.c2;
                     byte b2 = 0;
-                    if (i >= c0cVarArr.length) {
+                    if (i >= mpbVarArr.length) {
                         e0Var.b2 = 0;
                         i = 0;
                     }
-                    if (c0cVarArr[i] == null) {
-                        suc sucVar = new suc();
-                        sucVar.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
-                        sucVar.num = i;
-                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(sucVar, new oc(b2), new c0(e0Var, i, b2));
+                    if (mpbVarArr[i] == null) {
+                        eod eodVar = new eod();
+                        eodVar.tone = ozh.b(lpbVar);
+                        eodVar.num = i;
+                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(eodVar, new lc(b2), new c0(e0Var, i, b2));
                     }
                     e0Var.a2.O(true);
                     break;

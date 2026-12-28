@@ -1,61 +1,35 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.Iterator;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m61 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o61 b;
+    public final /* synthetic */ n61 c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class m61 implements AutoCloseable {
-    public final String[] a;
-    public final ArrayDeque b;
-
-    public m61(Object obj, String str, ArrayDeque arrayDeque) {
-        this.b = arrayDeque;
-        if (obj != null) {
-            arrayDeque.addFirst(new l61(obj, str));
-            if (Log.isLoggable("CarApp.Bun", 2)) {
-                int min = Math.min(arrayDeque.size(), 11);
-                String[] strArr = this.a;
-                if (strArr == null) {
-                    strArr = new String[12];
-                    this.a = strArr;
-                }
-                String str2 = strArr[min];
-                if (str2 == null) {
-                    char[] cArr = new char[min];
-                    Arrays.fill(cArr, ' ');
-                    String str3 = new String(cArr);
-                    str2 = min == 11 ? str3.concat("...") : str3;
-                    this.a[min] = str2;
-                }
-                Log.v("CarApp.Bun", str2.concat(o61.i(obj.getClass()) + " " + str));
-            }
-        }
+    public /* synthetic */ m61(o61 o61Var, n61 n61Var, byte b) {
+        this.a = b;
+        this.b = o61Var;
+        this.c = n61Var;
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        ArrayDeque arrayDeque = this.b;
-        int min = Math.min(arrayDeque.size(), 8);
-        Iterator descendingIterator = arrayDeque.descendingIterator();
-        while (descendingIterator.hasNext()) {
-            int i = min - 1;
-            if (min <= 0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        n61 n61Var = this.c;
+        o61 o61Var = this.b;
+        switch (b) {
+            case 0:
+                o61Var.a.post(new m61(o61Var, n61Var, b2));
                 break;
-            }
-            sb.append(((l61) descendingIterator.next()).a());
-            min = i;
+            default:
+                o61Var.f0 = false;
+                y92 y92Var = o61Var.a;
+                y92Var.getMessageObject().N0 = true;
+                n61Var.f.clear();
+                y92Var.invalidate();
+                break;
         }
-        if (descendingIterator.hasNext()) {
-            sb.append("[...]");
-        }
-        return sb.toString();
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.b.removeFirst();
     }
 }

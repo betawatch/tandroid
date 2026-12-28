@@ -1,35 +1,45 @@
 // default package
 
-import android.os.Build;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class d00 extends p8f {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ Object N;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum d00 implements Parcelable {
+    b("none"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF19("indirect"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF29("direct");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d00(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.M = b;
-        this.N = obj;
+    public static final Parcelable.Creator<d00> CREATOR = new sbg((byte) 10);
+    public final String a;
+
+    d00(String str) {
+        this.a = str;
     }
 
-    @Override // p8f
-    public final h8f b(h8f h8fVar) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 0:
-                if (h8fVar == null || ((m00) obj).i(h8fVar)) {
-                    return h8fVar;
-                }
-                int i = Build.VERSION.SDK_INT;
-                x7f w7fVar = i >= 34 ? new w7f(h8fVar) : i >= 30 ? new v7f(h8fVar) : i >= 29 ? new u7f(h8fVar) : new t7f(h8fVar);
-                w7fVar.c(8, r26.e);
-                return w7fVar.b();
-            default:
-                return ((qx1) obj).a7(h8fVar);
+    public static d00 a(String str) {
+        for (d00 d00Var : values()) {
+            if (str.equals(d00Var.a)) {
+                return d00Var;
+            }
         }
+        throw new c00(ss6.o("Attestation conveyance preference ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

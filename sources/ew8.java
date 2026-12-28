@@ -1,29 +1,45 @@
 // default package
 
-import android.media.metrics.LogSessionId;
-import android.os.Build;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ew8 {
-    public static final ew8 c;
-    public final String a;
-    public final dw8 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ew8 implements f05, af9, ej5 {
+    public final /* synthetic */ gw8 a;
 
-    static {
-        new ew8("");
-        c = new ew8("preload");
+    public /* synthetic */ ew8(gw8 gw8Var) {
+        this.a = gw8Var;
     }
 
-    public ew8(String str) {
-        this.a = str;
-        this.b = Build.VERSION.SDK_INT >= 31 ? new dw8() : null;
+    @Override // ej5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
+        }
+        this.a.i0();
     }
 
-    public final synchronized LogSessionId a() {
-        dw8 dw8Var;
-        dw8Var = this.b;
-        dw8Var.getClass();
-        return dw8Var.a;
+    @Override // af9
+    public final boolean f(int i, View view) {
+        gw8 gw8Var = this.a;
+        if (i < gw8Var.r || i >= gw8Var.s) {
+            return false;
+        }
+        if (!gw8Var.H) {
+            throw null;
+        }
+        gw8Var.h0(Long.valueOf(gw8Var.getMessagesController().C0.keyAt(i - gw8Var.r)), view);
+        return true;
+    }
+
+    @Override // f05
+    public final Object k(Object obj) {
+        if (((Integer) obj).intValue() == this.a.x) {
+            return Integer.valueOf(aje.q1(0.12f, aje.v0(null, aje.j7, false)));
+        }
+        return null;
     }
 }

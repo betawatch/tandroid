@@ -1,31 +1,38 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vqe implements xfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-
-    public /* synthetic */ vqe(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+public enum vqe extends vre {
+    public vqe() {
+        super("CommentEndDash", 47);
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
-                break;
-            default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        voe voeVar = fpeVar.n;
+        char d = xl1Var.d();
+        uqe uqeVar = vre.n0;
+        if (d == 0) {
+            fpeVar.m(this);
+            StringBuilder sb = voeVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            fpeVar.c = uqeVar;
+            return;
+        }
+        if (d == '-') {
+            fpeVar.c = vre.p0;
+            return;
+        }
+        if (d == 65535) {
+            fpeVar.l(this);
+            fpeVar.i();
+            fpeVar.c = vre.a;
+        } else {
+            StringBuilder sb2 = voeVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            fpeVar.c = uqeVar;
         }
     }
 }

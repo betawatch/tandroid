@@ -1,60 +1,76 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xm4 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LongSparseIntArray b;
-
-    public /* synthetic */ xm4(LongSparseIntArray longSparseIntArray, byte b) {
-        this.a = b;
-        this.b = longSparseIntArray;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class xm4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, wm4 wm4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, wm4Var, null);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
-        switch (b) {
-            case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i <= i2) {
-                    if (i < i2) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 <= i4) {
-                    if (i3 < i4) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 >= i6) {
-                    if (i5 > i6) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
         }
-        return -1;
+        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return null;
+        }
+        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static bl2 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject == null) {
+            return null;
+        }
+        if (cryptoObject.getCipher() != null) {
+            return new bl2(cryptoObject.getCipher());
+        }
+        if (cryptoObject.getSignature() != null) {
+            return new bl2(cryptoObject.getSignature());
+        }
+        if (cryptoObject.getMac() != null) {
+            return new bl2(cryptoObject.getMac());
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(bl2 bl2Var) {
+        if (bl2Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) bl2Var.d;
+        Signature signature = (Signature) bl2Var.b;
+        Cipher cipher = (Cipher) bl2Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac != null) {
+            return new FingerprintManager.CryptoObject(mac);
+        }
+        return null;
     }
 }

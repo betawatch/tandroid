@@ -1,40 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aeh extends zoh {
-    private static final aeh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-    private int zzi;
+public final class aeh implements mz7 {
+    public static final aeh a = new aeh();
+    public static final kf4 b = new kf4("maxMs", h50.o(fhg.h(mkg.class, new hig(1))));
+    public static final kf4 c = new kf4("minMs", h50.o(fhg.h(mkg.class, new hig(2))));
+    public static final kf4 d = new kf4("avgMs", h50.o(fhg.h(mkg.class, new hig(3))));
+    public static final kf4 e = new kf4("firstQuartileMs", h50.o(fhg.h(mkg.class, new hig(4))));
+    public static final kf4 f = new kf4("medianMs", h50.o(fhg.h(mkg.class, new hig(5))));
+    public static final kf4 g = new kf4("thirdQuartileMs", h50.o(fhg.h(mkg.class, new hig(6))));
 
-    static {
-        aeh aehVar = new aeh();
-        zzb = aehVar;
-        zoh.e(aeh.class, aehVar);
-    }
-
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", jgg.s, "zzf", qr5.s, "zzg", vt7.s, "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new aeh();
-        }
-        if (i2 == 4) {
-            return new ajg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        f5i f5iVar = (f5i) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, f5iVar.a);
+        nz7Var.a(c, f5iVar.b);
+        nz7Var.a(d, f5iVar.c);
+        nz7Var.a(e, f5iVar.d);
+        nz7Var.a(f, f5iVar.e);
+        nz7Var.a(g, f5iVar.f);
     }
 }

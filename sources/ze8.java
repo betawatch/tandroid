@@ -1,69 +1,89 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ze8 extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ze8 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final qq g = new qq((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final pa9 t;
+    public final pa9 u;
 
-    static {
-        yae.h(new ze8());
+    public ze8(Context context) {
+        this.m = context.getDrawable(R.drawable.media_share);
+        this.o = context.getDrawable(R.drawable.media_like);
+        this.n = context.getDrawable(R.drawable.media_repost);
+        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(R.drawable.media_more);
+        this.r = context.getDrawable(R.drawable.menu_stream_pip);
+        this.s = context.getDrawable(R.drawable.msg_delete);
+        this.u = new pa9(R.raw.media_mute_unmute, nm.M(28.0f), nm.M(28.0f), true, null);
+        pa9 pa9Var = new pa9(R.raw.media_mute_unmute, nm.M(28.0f), nm.M(28.0f), true, null);
+        this.t = pa9Var;
+        pa9Var.J(20, false, true);
+        pa9Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int p = ro2.p(-16777216, yv7.m1);
+        this.d = context.getDrawable(R.drawable.shadow_story_top);
+        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(p);
+        this.f = new ColorDrawable(ro2.f(0.1f, -16777216, -1));
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        af8 af8Var = (af8) view;
-        e5c e5cVar = (e5c) zaeVar.H;
-        View.OnClickListener onClickListener = zaeVar.E;
-        bqd bqdVar = af8Var.d;
-        FrameLayout frameLayout = af8Var.e;
-        vg0 vg0Var = af8Var.f;
-        af8Var.w = e5cVar.id;
-        long j = e5cVar.software_emoji_id;
-        if (j != 0) {
-            vg0Var.setAnimatedEmojiDrawable(pn.m(af8Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            vg0Var.setColorFilter(null);
-            af8Var.a = false;
-            vg0Var.setScaleX(1.0f);
-            vg0Var.setScaleY(1.0f);
-        } else {
-            int M = an.M(4.0f);
-            int i = fqd.A6;
-            hrd.B(frameLayout, fqd.Z(M, fqd.q1(0.04f, fqd.u0(i, bqdVar))), hrd.K(0.04f, i), bqdVar);
-            af8Var.a();
-            vg0Var.setImageResource(R.drawable.msg2_permissions);
-            vg0Var.setScaleX(0.666f);
-            vg0Var.setScaleY(0.666f);
-            vg0Var.setAnimatedEmojiDrawable(null);
+    public final void a(boolean z, boolean z2) {
+        pa9 pa9Var = this.u;
+        if (!z2) {
+            pa9Var.J(z ? 20 : 0, false, false);
+            pa9Var.L(z ? 20 : 0);
+            return;
         }
-        boolean isEmpty = TextUtils.isEmpty(e5cVar.name);
-        TextView textView = af8Var.h;
-        if (isEmpty) {
-            textView.setText(oo6.M0(2131747193, null));
-        } else {
-            textView.setText(e5cVar.name);
+        if (z) {
+            if (pa9Var.e0 > 20) {
+                pa9Var.J(0, false, false);
+            }
+            pa9Var.L(20);
+            pa9Var.start();
+            return;
         }
-        int i2 = e5cVar.last_usage_date;
-        TextView textView2 = af8Var.n;
-        if (i2 != 0) {
-            textView2.setText(oo6.a0(null, null, 2131747199, oo6.x(i2, false)));
-        } else {
-            textView2.setText(oo6.a0(null, null, 2131747212, oo6.x(e5cVar.date, false)));
+        int i = pa9Var.e0;
+        if (i == 0 || i >= 43) {
+            return;
         }
-        af8Var.r.setOnClickListener(onClickListener);
-        af8Var.s = z;
-        af8Var.setWillNotDraw(!z);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new af8(i, bqdVar, context);
+        pa9Var.L(43);
+        pa9Var.start();
     }
 }

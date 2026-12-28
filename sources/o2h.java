@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class o2h implements f68 {
-    public static final o2h a = new o2h();
+import java.lang.ref.WeakReference;
 
-    static {
-        uwb.w(vsf.h(psf.class, new kqf(1)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class o2h extends WeakReference {
+    public final int a;
+
+    public o2h(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == o2h.class) {
+            if (this == obj) {
+                return true;
+            }
+            o2h o2hVar = (o2h) obj;
+            if (this.a == o2hVar.a && get() == o2hVar.get()) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

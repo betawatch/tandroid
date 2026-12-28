@@ -1,24 +1,76 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i2e implements ve {
-    public final /* synthetic */ k2e a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class i2e extends TLMethod {
+    public b9c bot;
+    public boolean compact;
+    private int flags;
+    public boolean from_bot_menu;
+    public boolean fullscreen;
+    public p5c peer;
+    public String platform;
+    public t6c reply_to;
+    public p5c send_as;
+    public boolean silent;
+    public String start_param;
+    public vxb theme_params;
+    public String url;
 
-    public /* synthetic */ i2e(k2e k2eVar) {
-        this.a = k2eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return s2d.a(inputSerializedData, i, z);
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        n2e n2eVar = this.a.a;
-        Iterator it = n2eVar.e.iterator();
-        while (it.hasNext()) {
-            n2eVar.h0(((Integer) it.next()).intValue());
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.requestWebView";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(647873217);
+        int flag = TLObject.setFlag(this.flags, 16, this.from_bot_menu);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 32, this.silent);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.compact);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 256, this.fullscreen);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 2, this.url != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 8, this.start_param != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 4, this.theme_params != null);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 1, this.reply_to != null);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, TLObject.FLAG_13, this.send_as != null);
+        this.flags = flag9;
+        outputSerializedData.writeInt32(flag9);
+        this.peer.serializeToStream(outputSerializedData);
+        this.bot.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.url);
         }
-        n2eVar.e.clear();
-        n2eVar.i0();
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.start_param);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reply_to.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
+        }
     }
 }

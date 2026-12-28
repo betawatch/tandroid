@@ -1,126 +1,84 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rle {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rle extends od2 {
+    public final GestureDetector Ke;
+    public final rm Le;
+    public final rm Me;
+    public final /* synthetic */ int Ne;
+    public final /* synthetic */ ule Oe;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rle(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rle(ule uleVar, Context context, int i, wie wieVar, Context context2, int i2) {
+        super(context, i, false, null, wieVar);
+        this.Oe = uleVar;
+        this.Ne = i2;
+        this.Ke = new GestureDetector(context2, new cp3(this, (byte) 2));
+        h63 h63Var = h63.g;
+        this.Le = new rm(this, 180L, h63Var, 0);
+        this.Me = new rm(this, 180L, h63Var, 0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    yle.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    yle.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    yle.d(view, ((Boolean) obj).booleanValue());
-                    break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int u0;
+        int u02;
+        xa7 messageObject = getMessageObject();
+        rm rmVar = this.Me;
+        rm rmVar2 = this.Le;
+        sd0 sd0Var = this.J7;
+        if (messageObject == null || getMessageObject().e1 < 0) {
+            rmVar2.a(sd0Var.b(), false);
+            boolean z = sd0Var.g;
+            int i = sd0Var.e;
+            if (z) {
+                yie i2 = aje.I.i(false);
+                i = aje.y(aje.I, i2 != null ? i2.c : 0, i);
             }
-            return;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(yle.c(view));
-                    break;
-                case 1:
-                    tag = yle.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(yle.b(view));
-                    break;
-            }
+            rmVar.a(i, false);
         } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
-            }
-        }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
+            int i3 = getMessageObject().e1;
+            if (i3 >= 14) {
+                l01 l01Var = gj7.w1(b6f.w0).K3;
+                xi7 g = l01Var != null ? l01Var.g(i3) : null;
+                if (g != null) {
+                    int f = g.f();
+                    u0 = aje.u0(aje.j8[sd0.e(f)], this.pc);
+                    u02 = aje.u0(aje.k8[sd0.e(f)], this.pc);
                 } else {
-                    z = false;
-                    break;
+                    long j = i3;
+                    u0 = aje.u0(aje.j8[sd0.d(j)], this.pc);
+                    u02 = aje.u0(aje.k8[sd0.d(j)], this.pc);
                 }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
-        }
-        if (z2) {
-            View.AccessibilityDelegate e = dme.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
+            } else {
+                long j2 = i3;
+                u0 = aje.u0(aje.j8[sd0.d(j2)], this.pc);
+                u02 = aje.u0(aje.k8[sd0.d(j2)], this.pc);
             }
-            dme.l(view, r4Var);
-            view.setTag(i3, obj);
-            dme.h(this.d, view);
+            sd0Var.h(rmVar2.a(u0, false), rmVar.a(u02, false));
         }
+        if (getAvatarImage() != null && getAvatarImage().R0 != 0.0f) {
+            getAvatarImage().g0(getAvatarImage().O0, (getMeasuredHeight() - getAvatarImage().R0) - nm.M(4.0f), getAvatarImage().Q0, getAvatarImage().R0);
+            getAvatarImage().o0((int) (getAvatarImage().R0 / 2.0f));
+            getAvatarImage().g(canvas);
+        } else if (this.Ne == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // od2, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.Oe.a()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        this.Ke.onTouchEvent(motionEvent);
+        return true;
     }
 }

@@ -1,82 +1,105 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import java.io.Serializable;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y94 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class y94 implements pcf, q50, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final /* synthetic */ ea4 a;
 
-    public /* synthetic */ y94(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    public y94(ea4 ea4Var) {
+        this.a = ea4Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ea4 ea4Var = this.a;
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new ir1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        ea4Var.t1(surface);
+        ea4Var.U = surface;
+        ea4Var.g1(i, i2);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ea4 ea4Var = this.a;
+        ArrayList arrayList = ea4Var.t0;
+        int size = arrayList.size();
         int i = 0;
-        Object obj = this.d;
-        int i2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                aa4 aa4Var = (aa4) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < 3) {
-                    aa4Var.f[i] = an.V1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
-                    i++;
-                }
-                aa4Var.a();
-                break;
-            case 1:
-                c65 c65Var = (c65) obj2;
-                int[] iArr = (int[]) obj;
-                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
-                int i3 = iArr[0];
-                if (round != i3) {
-                    c65Var.q1.scrollBy(0, round - i3);
-                    iArr[0] = round;
-                    break;
-                }
-                break;
-            case 2:
-                pb6 pb6Var = (pb6) obj2;
-                pb6Var.p1.a = fr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                lb6 lb6Var = pb6Var.G0;
-                if (lb6Var != null) {
-                    lb6Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                sc8 sc8Var = (sc8) obj2;
-                sc8Var.g1.a = fr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                bc8 bc8Var = sc8Var.x0;
-                if (bc8Var != null) {
-                    bc8Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((vya) obj2).e.F1.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ((cya) obj).invalidate();
-                break;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((ccf) ((gbf) obj)).N.onSurfaceDestroyed(surfaceTexture)) {
+                return false;
+            }
+        }
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new wy3(this, surfaceTexture));
+            return true;
+        }
+        ea4Var.t1(null);
+        ea4Var.g1(0, 0);
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ea4 ea4Var = this.a;
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new mu(this, surfaceTexture, i, i2));
+        } else {
+            ea4Var.g1(i, i2);
         }
     }
 
-    public /* synthetic */ y94(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        ea4 ea4Var = this.a;
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new b04(this, surfaceTexture, (byte) 11));
+            return;
+        }
+        ArrayList arrayList = ea4Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ccf) ((gbf) obj)).N.onSurfaceTextureUpdated(surfaceTexture);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.g1(i2, i3);
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        ea4 ea4Var = this.a;
+        if (ea4Var.W) {
+            ea4Var.t1(surfaceHolder.getSurface());
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        ea4 ea4Var = this.a;
+        if (ea4Var.W) {
+            ea4Var.t1(null);
+        }
+        ea4Var.g1(0, 0);
     }
 }

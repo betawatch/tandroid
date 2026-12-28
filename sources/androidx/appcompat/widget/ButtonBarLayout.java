@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class ButtonBarLayout extends LinearLayout {
     public boolean a;
@@ -19,9 +19,9 @@ public class ButtonBarLayout extends LinearLayout {
     public ButtonBarLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.c = -1;
-        int[] iArr = li9.k;
+        int[] iArr = ka9.k;
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, iArr);
-        dme.k(this, context, iArr, attributeSet, obtainStyledAttributes, 0);
+        fef.k(this, context, iArr, attributeSet, obtainStyledAttributes, 0);
         this.a = obtainStyledAttributes.getBoolean(0, true);
         obtainStyledAttributes.recycle();
         if (getOrientation() == 1) {
@@ -109,7 +109,7 @@ public class ButtonBarLayout extends LinearLayout {
                 i5 = getPaddingBottom() + measuredHeight;
             }
         }
-        WeakHashMap weakHashMap = dme.a;
+        WeakHashMap weakHashMap = fef.a;
         if (getMinimumHeight() != i5) {
             setMinimumHeight(i5);
             if (i2 == 0) {

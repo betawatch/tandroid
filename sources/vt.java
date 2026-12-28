@@ -1,79 +1,729 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import java.lang.reflect.Array;
+import java.util.AbstractList;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vt extends c4 {
-    public static final Parcelable.Creator<vt> CREATOR = new rqf(27);
-    public final String a;
-    public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final Boolean n;
-    public final Boolean r;
+public final class vt extends AbstractList implements List {
+    public static final Object[] d = new Object[0];
+    public int a;
+    public Object[] b = d;
+    public int c;
 
-    public vt(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = uri;
-        this.f = str4;
-        this.h = str5;
-        this.n = bool;
-        this.r = bool2;
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        int i3 = this.c;
+        if (i < 0 || i > i3) {
+            as3.f(h50.h(i, i3, "index: ", ", size: "));
+            return;
+        }
+        if (i == i3) {
+            addLast(obj);
+            return;
+        }
+        if (i == 0) {
+            addFirst(obj);
+            return;
+        }
+        n();
+        g(this.c + 1);
+        int m = m(this.a + i);
+        int i4 = this.c;
+        if (i < ((i4 + 1) >> 1)) {
+            if (m == 0) {
+                Object[] objArr = this.b;
+                objArr.getClass();
+                i2 = objArr.length - 1;
+            } else {
+                i2 = m - 1;
+            }
+            int i5 = this.a;
+            if (i5 == 0) {
+                Object[] objArr2 = this.b;
+                objArr2.getClass();
+                i5 = objArr2.length;
+            }
+            int i6 = i5 - 1;
+            int i7 = this.a;
+            Object[] objArr3 = this.b;
+            if (i2 >= i7) {
+                objArr3[i6] = objArr3[i7];
+                eu.c(i7, i7 + 1, i2 + 1, objArr3, objArr3);
+            } else {
+                eu.c(i7 - 1, i7, objArr3.length, objArr3, objArr3);
+                Object[] objArr4 = this.b;
+                objArr4[objArr4.length - 1] = objArr4[0];
+                eu.c(0, 1, i2 + 1, objArr4, objArr4);
+            }
+            this.b[i2] = obj;
+            this.a = i6;
+        } else {
+            int m2 = m(this.a + i4);
+            Object[] objArr5 = this.b;
+            if (m < m2) {
+                eu.c(m + 1, m, m2, objArr5, objArr5);
+            } else {
+                eu.c(1, 0, m2, objArr5, objArr5);
+                Object[] objArr6 = this.b;
+                objArr6[0] = objArr6[objArr6.length - 1];
+                eu.c(m + 1, m, objArr6.length - 1, objArr6, objArr6);
+            }
+            this.b[m] = obj;
+        }
+        this.c++;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vt)) {
+    @Override // java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        collection.getClass();
+        int i2 = this.c;
+        if (i < 0 || i > i2) {
+            as3.f(h50.h(i, i2, "index: ", ", size: "));
             return false;
         }
-        vt vtVar = (vt) obj;
-        return og1.d(this.a, vtVar.a) && og1.d(this.b, vtVar.b) && og1.d(this.c, vtVar.c) && og1.d(this.d, vtVar.d) && og1.d(this.e, vtVar.e) && og1.d(this.f, vtVar.f) && og1.d(this.h, vtVar.h);
+        if (collection.isEmpty()) {
+            return false;
+        }
+        if (i == this.c) {
+            return addAll(collection);
+        }
+        n();
+        g(collection.size() + this.c);
+        int m = m(this.a + this.c);
+        int m2 = m(this.a + i);
+        int size = collection.size();
+        if (i >= ((this.c + 1) >> 1)) {
+            int i3 = m2 + size;
+            Object[] objArr = this.b;
+            if (m2 < m) {
+                int i4 = size + m;
+                if (i4 <= objArr.length) {
+                    eu.c(i3, m2, m, objArr, objArr);
+                } else if (i3 >= objArr.length) {
+                    eu.c(i3 - objArr.length, m2, m, objArr, objArr);
+                } else {
+                    int length = m - (i4 - objArr.length);
+                    eu.c(0, length, m, objArr, objArr);
+                    Object[] objArr2 = this.b;
+                    eu.c(i3, m2, length, objArr2, objArr2);
+                }
+            } else {
+                eu.c(size, 0, m, objArr, objArr);
+                Object[] objArr3 = this.b;
+                if (i3 >= objArr3.length) {
+                    eu.c(i3 - objArr3.length, m2, objArr3.length, objArr3, objArr3);
+                } else {
+                    eu.c(0, objArr3.length - size, objArr3.length, objArr3, objArr3);
+                    Object[] objArr4 = this.b;
+                    eu.c(i3, m2, objArr4.length - size, objArr4, objArr4);
+                }
+            }
+            c(m2, collection);
+            return true;
+        }
+        int i5 = this.a;
+        int i6 = i5 - size;
+        Object[] objArr5 = this.b;
+        if (m2 < i5) {
+            eu.c(i6, i5, objArr5.length, objArr5, objArr5);
+            Object[] objArr6 = this.b;
+            if (size >= m2) {
+                eu.c(objArr6.length - size, 0, m2, objArr6, objArr6);
+            } else {
+                eu.c(objArr6.length - size, 0, size, objArr6, objArr6);
+                Object[] objArr7 = this.b;
+                eu.c(0, size, m2, objArr7, objArr7);
+            }
+        } else if (i6 >= 0) {
+            eu.c(i6, i5, m2, objArr5, objArr5);
+        } else {
+            i6 += objArr5.length;
+            int i7 = m2 - i5;
+            int length2 = objArr5.length - i6;
+            if (length2 >= i7) {
+                eu.c(i6, i5, m2, objArr5, objArr5);
+            } else {
+                eu.c(i6, i5, i5 + length2, objArr5, objArr5);
+                Object[] objArr8 = this.b;
+                eu.c(0, this.a + length2, m2, objArr8, objArr8);
+            }
+        }
+        this.a = i6;
+        c(k(m2 - size), collection);
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
+    public final void addFirst(Object obj) {
+        n();
+        g(this.c + 1);
+        int i = this.a;
+        if (i == 0) {
+            Object[] objArr = this.b;
+            objArr.getClass();
+            i = objArr.length;
+        }
+        int i2 = i - 1;
+        this.a = i2;
+        this.b[i2] = obj;
+        this.c++;
     }
 
-    public final String toString() {
-        ArrayList arrayList = this.c;
-        int size = arrayList == null ? 0 : arrayList.size();
-        String valueOf = String.valueOf(this.e);
-        StringBuilder m = uwb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        m.append(size);
-        m.append(", senderAppIdentifier: ");
-        m.append(this.d);
-        m.append(", senderAppLaunchUrl: ");
-        cz6.w(m, valueOf, ", iconUrl: ", this.f, ", type: ");
-        m.append(this.h);
-        return m.toString();
+    public final void addLast(Object obj) {
+        n();
+        g(this.c + 1);
+        this.b[m(this.a + this.c)] = obj;
+        this.c++;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        s4h.l(parcel, 6, this.d);
-        s4h.k(parcel, 7, this.e, i);
-        s4h.l(parcel, 8, this.f);
-        s4h.l(parcel, 9, this.h);
-        s4h.a(parcel, 10, this.n);
-        s4h.a(parcel, 11, this.r);
-        s4h.s(parcel, r);
+    public final void c(int i, Collection collection) {
+        Iterator it = collection.iterator();
+        int length = this.b.length;
+        while (i < length && it.hasNext()) {
+            this.b[i] = it.next();
+            i++;
+        }
+        int i2 = this.a;
+        for (int i3 = 0; i3 < i2 && it.hasNext(); i3++) {
+            this.b[i3] = it.next();
+        }
+        this.c = collection.size() + this.c;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        if (!isEmpty()) {
+            n();
+            l(this.a, m(this.a + this.c));
+        }
+        this.a = 0;
+        this.c = 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) != -1;
+    }
+
+    public final void g(int i) {
+        if (i < 0) {
+            vce.b("Deque is too big.");
+            return;
+        }
+        Object[] objArr = this.b;
+        if (i <= objArr.length) {
+            return;
+        }
+        if (objArr == d) {
+            if (i < 10) {
+                i = 10;
+            }
+            this.b = new Object[i];
+            return;
+        }
+        int length = objArr.length;
+        int i2 = length + (length >> 1);
+        if (i2 - i < 0) {
+            i2 = i;
+        }
+        if (i2 - 2147483639 > 0) {
+            i2 = i > 2147483639 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2147483639;
+        }
+        Object[] objArr2 = new Object[i2];
+        eu.c(0, this.a, objArr.length, objArr, objArr2);
+        Object[] objArr3 = this.b;
+        int length2 = objArr3.length;
+        int i3 = this.a;
+        eu.c(length2 - i3, 0, i3, objArr3, objArr2);
+        this.a = 0;
+        this.b = objArr2;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        int i2 = this.c;
+        if (i >= 0 && i < i2) {
+            return this.b[m(this.a + i)];
+        }
+        as3.f(h50.h(i, i2, "index: ", ", size: "));
+        return null;
+    }
+
+    public final int h(int i) {
+        this.b.getClass();
+        if (i == r0.length - 1) {
+            return 0;
+        }
+        return i + 1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        int i;
+        int m = m(this.a + this.c);
+        int i2 = this.a;
+        if (i2 < m) {
+            while (i2 < m) {
+                if (uy5.a(obj, this.b[i2])) {
+                    i = this.a;
+                } else {
+                    i2++;
+                }
+            }
+            return -1;
+        }
+        if (i2 < m) {
+            return -1;
+        }
+        int length = this.b.length;
+        while (true) {
+            if (i2 >= length) {
+                for (int i3 = 0; i3 < m; i3++) {
+                    if (uy5.a(obj, this.b[i3])) {
+                        i2 = i3 + this.b.length;
+                        i = this.a;
+                    }
+                }
+                return -1;
+            }
+            if (uy5.a(obj, this.b[i2])) {
+                i = this.a;
+                break;
+            }
+            i2++;
+        }
+        return i2 - i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return this.c == 0;
+    }
+
+    public final int k(int i) {
+        return i < 0 ? i + this.b.length : i;
+    }
+
+    public final void l(int i, int i2) {
+        Object[] objArr = this.b;
+        if (i < i2) {
+            eu.e(i, i2, objArr);
+        } else {
+            Arrays.fill(objArr, i, objArr.length, (Object) null);
+            eu.e(0, i2, this.b);
+        }
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int length;
+        int i;
+        int m = m(this.a + this.c);
+        int i2 = this.a;
+        if (i2 < m) {
+            length = m - 1;
+            if (i2 <= length) {
+                while (!uy5.a(obj, this.b[length])) {
+                    if (length != i2) {
+                        length--;
+                    }
+                }
+                i = this.a;
+                return length - i;
+            }
+            return -1;
+        }
+        if (i2 > m) {
+            while (true) {
+                m--;
+                Object[] objArr = this.b;
+                if (-1 >= m) {
+                    objArr.getClass();
+                    length = objArr.length - 1;
+                    int i3 = this.a;
+                    if (i3 <= length) {
+                        while (!uy5.a(obj, this.b[length])) {
+                            if (length != i3) {
+                                length--;
+                            }
+                        }
+                        i = this.a;
+                    }
+                } else if (uy5.a(obj, objArr[m])) {
+                    length = m + this.b.length;
+                    i = this.a;
+                    break;
+                }
+            }
+        }
+        return -1;
+    }
+
+    public final int m(int i) {
+        Object[] objArr = this.b;
+        return i >= objArr.length ? i - objArr.length : i;
+    }
+
+    public final void n() {
+        ((AbstractList) this).modCount++;
+    }
+
+    public final Object o(int i) {
+        int i2 = this.c;
+        if (i < 0 || i >= i2) {
+            as3.f(h50.h(i, i2, "index: ", ", size: "));
+            return null;
+        }
+        if (i == i2 - 1) {
+            return removeLast();
+        }
+        if (i == 0) {
+            return removeFirst();
+        }
+        n();
+        int m = m(this.a + i);
+        Object[] objArr = this.b;
+        Object obj = objArr[m];
+        int i3 = this.c;
+        int i4 = i3 >> 1;
+        int i5 = this.a;
+        if (i < i4) {
+            if (m >= i5) {
+                eu.c(i5 + 1, i5, m, objArr, objArr);
+            } else {
+                eu.c(1, 0, m, objArr, objArr);
+                Object[] objArr2 = this.b;
+                objArr2[0] = objArr2[objArr2.length - 1];
+                int i6 = this.a;
+                eu.c(i6 + 1, i6, objArr2.length - 1, objArr2, objArr2);
+            }
+            Object[] objArr3 = this.b;
+            int i7 = this.a;
+            objArr3[i7] = null;
+            this.a = h(i7);
+        } else {
+            int m2 = m((i3 - 1) + i5);
+            Object[] objArr4 = this.b;
+            int i8 = m + 1;
+            if (m <= m2) {
+                eu.c(m, i8, m2 + 1, objArr4, objArr4);
+            } else {
+                eu.c(m, i8, objArr4.length, objArr4, objArr4);
+                Object[] objArr5 = this.b;
+                objArr5[objArr5.length - 1] = objArr5[0];
+                eu.c(0, 1, m2 + 1, objArr5, objArr5);
+            }
+            this.b[m2] = null;
+        }
+        this.c--;
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        o(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        int m;
+        Object[] objArr;
+        collection.getClass();
+        boolean z = false;
+        z = false;
+        z = false;
+        if (!isEmpty() && this.b.length != 0) {
+            int m2 = m(this.a + this.c);
+            int i = this.a;
+            if (i < m2) {
+                m = i;
+                while (true) {
+                    objArr = this.b;
+                    if (i >= m2) {
+                        break;
+                    }
+                    Object obj = objArr[i];
+                    if (collection.contains(obj)) {
+                        z = true;
+                    } else {
+                        this.b[m] = obj;
+                        m++;
+                    }
+                    i++;
+                }
+                eu.e(m, m2, objArr);
+            } else {
+                int length = this.b.length;
+                boolean z2 = false;
+                int i2 = i;
+                while (i < length) {
+                    Object[] objArr2 = this.b;
+                    Object obj2 = objArr2[i];
+                    objArr2[i] = null;
+                    if (collection.contains(obj2)) {
+                        z2 = true;
+                    } else {
+                        this.b[i2] = obj2;
+                        i2++;
+                    }
+                    i++;
+                }
+                m = m(i2);
+                for (int i3 = 0; i3 < m2; i3++) {
+                    Object[] objArr3 = this.b;
+                    Object obj3 = objArr3[i3];
+                    objArr3[i3] = null;
+                    if (collection.contains(obj3)) {
+                        z2 = true;
+                    } else {
+                        this.b[m] = obj3;
+                        m = h(m);
+                    }
+                }
+                z = z2;
+            }
+            if (z) {
+                n();
+                this.c = k(m - this.a);
+            }
+        }
+        return z;
+    }
+
+    public final Object removeFirst() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("ArrayDeque is empty.");
+        }
+        n();
+        Object[] objArr = this.b;
+        int i = this.a;
+        Object obj = objArr[i];
+        objArr[i] = null;
+        this.a = h(i);
+        this.c--;
+        return obj;
+    }
+
+    public final Object removeLast() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("ArrayDeque is empty.");
+        }
+        n();
+        int m = m((size() - 1) + this.a);
+        Object[] objArr = this.b;
+        Object obj = objArr[m];
+        objArr[m] = null;
+        this.c--;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        yng.a(i, i2, this.c);
+        int i3 = i2 - i;
+        if (i3 == 0) {
+            return;
+        }
+        if (i3 == this.c) {
+            clear();
+            return;
+        }
+        if (i3 == 1) {
+            o(i);
+            return;
+        }
+        n();
+        int i4 = this.c - i2;
+        int i5 = this.a;
+        if (i < i4) {
+            int m = m((i - 1) + i5);
+            int m2 = m(this.a + (i2 - 1));
+            while (i > 0) {
+                int i6 = m + 1;
+                int min = Math.min(i, Math.min(i6, m2 + 1));
+                Object[] objArr = this.b;
+                int i7 = m2 - min;
+                int i8 = m - min;
+                eu.c(i7 + 1, i8 + 1, i6, objArr, objArr);
+                m = k(i8);
+                m2 = k(i7);
+                i -= min;
+            }
+            int m3 = m(this.a + i3);
+            l(this.a, m3);
+            this.a = m3;
+        } else {
+            int m4 = m(i5 + i2);
+            int m5 = m(this.a + i);
+            int i9 = this.c;
+            while (true) {
+                i9 -= i2;
+                if (i9 <= 0) {
+                    break;
+                }
+                Object[] objArr2 = this.b;
+                i2 = Math.min(i9, Math.min(objArr2.length - m4, objArr2.length - m5));
+                Object[] objArr3 = this.b;
+                int i10 = m4 + i2;
+                eu.c(m5, m4, i10, objArr3, objArr3);
+                m4 = m(i10);
+                m5 = m(m5 + i2);
+            }
+            int m6 = m(this.a + this.c);
+            l(k(m6 - i3), m6);
+        }
+        this.c -= i3;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        int m;
+        Object[] objArr;
+        collection.getClass();
+        boolean z = false;
+        z = false;
+        z = false;
+        if (!isEmpty() && this.b.length != 0) {
+            int m2 = m(this.a + this.c);
+            int i = this.a;
+            if (i < m2) {
+                m = i;
+                while (true) {
+                    objArr = this.b;
+                    if (i >= m2) {
+                        break;
+                    }
+                    Object obj = objArr[i];
+                    if (collection.contains(obj)) {
+                        this.b[m] = obj;
+                        m++;
+                    } else {
+                        z = true;
+                    }
+                    i++;
+                }
+                eu.e(m, m2, objArr);
+            } else {
+                int length = this.b.length;
+                boolean z2 = false;
+                int i2 = i;
+                while (i < length) {
+                    Object[] objArr2 = this.b;
+                    Object obj2 = objArr2[i];
+                    objArr2[i] = null;
+                    if (collection.contains(obj2)) {
+                        this.b[i2] = obj2;
+                        i2++;
+                    } else {
+                        z2 = true;
+                    }
+                    i++;
+                }
+                m = m(i2);
+                for (int i3 = 0; i3 < m2; i3++) {
+                    Object[] objArr3 = this.b;
+                    Object obj3 = objArr3[i3];
+                    objArr3[i3] = null;
+                    if (collection.contains(obj3)) {
+                        this.b[m] = obj3;
+                        m = h(m);
+                    } else {
+                        z2 = true;
+                    }
+                }
+                z = z2;
+            }
+            if (z) {
+                n();
+                this.c = k(m - this.a);
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        int i2 = this.c;
+        if (i < 0 || i >= i2) {
+            as3.f(h50.h(i, i2, "index: ", ", size: "));
+            return null;
+        }
+        int m = m(this.a + i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[m];
+        objArr[m] = obj;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.c;
+        if (length < i) {
+            Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), i);
+            newInstance.getClass();
+            objArr = (Object[]) newInstance;
+        }
+        int m = m(this.a + this.c);
+        int i2 = this.a;
+        if (i2 < m) {
+            eu.d(i2, m, 2, this.b, objArr);
+        } else if (!isEmpty()) {
+            Object[] objArr2 = this.b;
+            eu.c(0, this.a, objArr2.length, objArr2, objArr);
+            Object[] objArr3 = this.b;
+            eu.c(objArr3.length - this.a, 0, m, objArr3, objArr);
+        }
+        int i3 = this.c;
+        if (i3 < objArr.length) {
+            objArr[i3] = null;
+        }
+        return objArr;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ Object remove(int i) {
+        return o(i);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final Object[] toArray() {
+        return toArray(new Object[this.c]);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        addLast(obj);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        collection.getClass();
+        if (collection.isEmpty()) {
+            return false;
+        }
+        n();
+        g(collection.size() + this.c);
+        c(m(this.a + this.c), collection);
+        return true;
     }
 }

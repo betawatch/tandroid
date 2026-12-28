@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vzf {
-    public final jzf a;
-    public final Integer b;
-    public final yzg c;
+public final class vzf extends uzf {
+    public vzf() {
+    }
 
-    public /* synthetic */ vzf(ymf ymfVar) {
-        this.a = (jzf) ymfVar.b;
-        this.b = (Integer) ymfVar.c;
-        this.c = (yzg) ymfVar.d;
+    @Override // uzf, wzf
+    public void c(int i, dx5 dx5Var) {
+        this.c.setInsets(f0g.a(i), dx5Var.d());
+    }
+
+    @Override // uzf, wzf
+    public void d(int i, dx5 dx5Var) {
+        this.c.setInsetsIgnoringVisibility(f0g.a(i), dx5Var.d());
+    }
+
+    @Override // uzf, wzf
+    public void j(int i, boolean z) {
+        this.c.setVisible(f0g.a(i), z);
+    }
+
+    public vzf(g0g g0gVar) {
+        super(g0gVar);
     }
 }

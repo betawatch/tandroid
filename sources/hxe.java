@@ -1,41 +1,54 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hxe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ xfe c;
-    public final /* synthetic */ bjd d;
-    public final /* synthetic */ String e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class hxe {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final wwe b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    public /* synthetic */ hxe(WalletEngine2 walletEngine2, xfe xfeVar, bjd bjdVar, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = xfeVar;
-        this.d = bjdVar;
-        this.e = str;
+    static {
+        String str = t7f.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        bjd bjdVar = this.d;
-        xfe xfeVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(xfeVar, bjdVar, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(xfeVar, bjdVar, str);
-                break;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(xfeVar, bjdVar, str);
-                break;
+    public hxe(wwe wweVar, boolean z, int[] iArr, boolean[] zArr) {
+        int i2 = wweVar.a;
+        this.a = i2;
+        boolean z2 = false;
+        evh.f(i2 == iArr.length && i2 == zArr.length);
+        this.b = wweVar;
+        if (z && i2 > 1) {
+            z2 = true;
         }
+        this.c = z2;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || hxe.class != obj.getClass()) {
+            return false;
+        }
+        hxe hxeVar = (hxe) obj;
+        return this.c == hxeVar.c && this.b.equals(hxeVar.b) && Arrays.equals(this.d, hxeVar.d) && Arrays.equals(this.e, hxeVar.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

@@ -1,16 +1,63 @@
 // default package
 
-import android.content.AsyncQueryHandler;
-import android.os.Message;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class f28 extends AsyncQueryHandler {
-    @Override // android.content.AsyncQueryHandler, android.os.Handler
-    public final void handleMessage(Message message) {
-        try {
-            super.handleMessage(message);
-        } catch (Throwable unused) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f28 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i28 b;
+
+    public /* synthetic */ f28(i28 i28Var, byte b) {
+        this.a = b;
+        this.b = i28Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        i28 i28Var = this.b;
+        switch (b) {
+            case 0:
+                TextView textView = i28Var.t1;
+                g16 I = g16.I(i28Var.c, i28Var.K0, textView);
+                int[] iArr = i28.y1;
+                for (int i = 0; i < 6; i++) {
+                    int i2 = iArr[i];
+                    I.h(new sk7((Object) i28Var, i2, (byte) 7), ki6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == i28Var.w1);
+                }
+                I.Y(5);
+                i28Var.x0(textView, I, true);
+                break;
+            case 1:
+                i28 i28Var2 = this.b;
+                v61 v61Var = i28Var2.u1;
+                if (v61Var.h0 && !v61Var.U) {
+                    if (gj7.w1(i28Var2.a).B2()) {
+                        jog.b(i28Var2.a);
+                        break;
+                    } else {
+                        nm.x1(i28Var2.q1);
+                        long j = i28Var2.v1;
+                        int i3 = i28Var2.w1;
+                        v61Var.setLoading(true);
+                        int i4 = i28Var2.a;
+                        String str = i28Var2.k1.slug;
+                        wt7 wt7Var = new wt7(i28Var2, j, i3, (byte) 1);
+                        HashMap hashMap = l18.a;
+                        vfa.B(i4);
+                        long D = vfa.D();
+                        xl7 b0 = xl7.b0(i4);
+                        b0.a.b(new be2(b0, D, str, j, i3, wt7Var));
+                        break;
+                    }
+                }
+                break;
+            default:
+                cof.Y0(i28Var.a, i28Var.K0, i28Var.getContext());
+                break;
         }
     }
 }

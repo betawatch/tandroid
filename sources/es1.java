@@ -1,44 +1,67 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class es1 implements r90 {
-    public final /* synthetic */ qx1 a;
+public final class es1 extends qc2 {
+    public Runnable W;
+    public final /* synthetic */ yv1 X;
 
-    public es1(qx1 qx1Var) {
-        this.a = qx1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public es1(yv1 yv1Var, yv1 yv1Var2, cs1 cs1Var, wie wieVar) {
+        super(yv1Var2, cs1Var, wieVar);
+        this.X = yv1Var;
     }
 
-    @Override // r90
-    public final void dismiss() {
-        o8 o8Var = this.a.p9;
-        if (o8Var != null) {
-            o8Var.dismiss();
+    @Override // qe3
+    public final void F() {
+        yv1 yv1Var = this.X;
+        if (yv1Var.qa == -1) {
+            yv1Var.qa = yv1Var.getNotificationCenter().p(yv1.ee, yv1Var.qa, false);
         }
     }
 
-    @Override // r90
-    public final void o(int i, int i2) {
-        qx1 qx1Var = this.a;
-        qx1Var.getMessagesController().c5(i, qx1Var.q6);
-        if (qx1Var.z8 == null && qx1Var.y8 == null) {
-            return;
+    @Override // qc2, qe3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            nm.r(runnable);
+            this.W = null;
         }
-        qx1Var.o6();
-        UndoView undoView = qx1Var.R3;
-        if (undoView == null) {
-            return;
-        }
-        long j = qx1Var.q6;
-        TLRPC.User user = qx1Var.f;
-        TLRPC.UserFull userFull = qx1Var.z8;
-        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : qx1Var.y8.ttl_period), null, null);
+        ds1 ds1Var = new ds1(this, (byte) 0);
+        this.W = ds1Var;
+        nm.h3(ds1Var);
     }
 
-    @Override // r90
-    public final void r() {
+    @Override // qc2
+    public final void W() {
+        yv1 yv1Var = this.X;
+        yv1Var.qa = yv1Var.getNotificationCenter().p(yv1.ee, yv1Var.qa, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            nm.r(runnable);
+            this.W = null;
+        }
+        if (y21.a) {
+            tg4.b("chatItemAnimator disable notifications");
+        }
+        o1 o1Var = yv1Var.e0.getAdjustPanLayoutHelper().h;
+        nm.r(o1Var);
+        o1Var.run();
+        ey1 ey1Var = yv1Var.e0.P4;
+        nm.r(ey1Var);
+        ey1Var.run();
+    }
+
+    @Override // qc2, qe3, tf9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            nm.r(runnable);
+        }
+        ds1 ds1Var = new ds1(this, (byte) 1);
+        this.W = ds1Var;
+        nm.h3(ds1Var);
     }
 }

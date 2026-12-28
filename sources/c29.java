@@ -1,87 +1,59 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class c29 extends FrameLayout {
-    public float a;
-    public final b29 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final /* synthetic */ q09 w;
+public final /* synthetic */ class c29 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ FrameLayout d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c29(q09 q09Var, Context context) {
-        super(context);
-        this.w = q09Var;
-        this.f = true;
-        b29 b29Var = new b29(this, context);
-        this.b = b29Var;
-        ImageReceiver imageReceiver = new ImageReceiver(b29Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(b29Var);
-        this.d = imageReceiver2;
-        imageReceiver.x0 = false;
-        imageReceiver2.x0 = false;
-        setClipChildren(false);
-        addView(b29Var, hyg.e(-1, -2, 21));
+    public /* synthetic */ c29(FrameLayout frameLayout, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.e;
-        b29 b29Var = this.b;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                this.h = z2 ? 1.0f : 0.0f;
-            }
-            b29Var.invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
+        switch (b) {
+            case 0:
+                loa loaVar = (loa) frameLayout;
+                if (loaVar.e.h() && loaVar.h.getCurrentPosition() != 0) {
+                    loaVar.a();
+                    break;
+                } else {
+                    int i = this.c;
+                    if (!z) {
+                        z35.c1(false, ml0.a(i).b());
+                        break;
+                    } else {
+                        w45 w45Var = new w45(loaVar.getContext(), i, loaVar.c, null, null);
+                        w45Var.W0(ml0.a(i).c(loaVar.c));
+                        w45Var.show();
+                        break;
+                    }
+                }
+                break;
+            default:
+                uqa uqaVar = (uqa) frameLayout;
+                e eVar = uqaVar.k1;
+                if (!z) {
+                    eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                    xjb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                    break;
+                } else {
+                    uqaVar.b1(this.c, uqaVar.c1, eVar);
+                    break;
+                }
         }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                this.n = z ? 1.0f : 0.0f;
-            }
-            b29Var.invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.H();
-        this.d.H();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.J();
-        this.d.J();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.v3 * 0.6f);
-        b29 b29Var = this.b;
-        ViewGroup.LayoutParams layoutParams = b29Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = b29Var.getLayoutParams();
-        int M = i3 - an.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
     }
 }

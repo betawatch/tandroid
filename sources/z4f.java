@@ -1,85 +1,118 @@
 // default package
 
-import android.net.Uri;
 import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class z4f {
-    public int a;
-    public long b;
-    public long c;
-    public long d;
-    public String e;
-    public String f;
-    public int g;
-    public int h;
-    public long i;
-    public TLRPC.BotApp j;
-    public boolean k;
-    public String l;
-    public TLRPC.User m;
-    public byte n;
-    public boolean o;
-    public boolean p;
-    public TLObject q;
-    public long r;
+    public final boolean a;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ a5f g;
+    public final ArrayList b = new ArrayList();
+    public String c = "";
+    public int f = -1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static z4f b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
-        z4f z4fVar = new z4f();
-        z4fVar.a = i;
-        z4fVar.b = j;
-        z4fVar.c = j2;
-        z4fVar.e = str;
-        z4fVar.f = str2;
-        z4fVar.g = i2;
-        z4fVar.h = i3;
-        z4fVar.i = j3;
-        z4fVar.j = botApp;
-        z4fVar.k = z;
-        z4fVar.l = str3;
-        z4fVar.m = user;
-        z4fVar.n = i4;
-        z4fVar.o = z2;
-        z4fVar.p = z3;
-        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
-            try {
-                Uri parse = Uri.parse(str2);
-                z4fVar.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
-                z4fVar.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
-                return z4fVar;
-            } catch (Exception e) {
-                lk4.g(e, true);
+    public z4f(a5f a5fVar, boolean z) {
+        this.g = a5fVar;
+        this.a = z;
+    }
+
+    public final void a() {
+        String str;
+        String str2;
+        if (this.d || this.e) {
+            return;
+        }
+        this.d = true;
+        a5f a5fVar = this.g;
+        dl9 dl9Var = a5fVar.S1;
+        String str3 = this.c;
+        dl9Var.getClass();
+        r6e r6eVar = new r6e();
+        r6eVar.gift_ids = new ArrayList<>();
+        r6eVar.attributes = new ArrayList<>();
+        r6eVar.offerable = this.a;
+        r6eVar.offset = str3;
+        r6eVar.limit = 30;
+        ArrayList<Long> arrayList = r6eVar.gift_ids;
+        ArrayList arrayList2 = dl9Var.b;
+        arrayList.addAll(arrayList2);
+        boolean m = dl9Var.m();
+        dl9Var.l(r6eVar.attributes, !m);
+        if (!TextUtils.isEmpty(dl9Var.c)) {
+            boolean startsWith = dl9Var.c.startsWith("#");
+            String str4 = dl9Var.c;
+            String replace = startsWith ? str4.substring(1).replace(",", "") : str4.replace(",", "");
+            if (replace.matches("\\d{1,9}")) {
+                r6eVar.gift_num = Integer.parseInt(replace);
+            } else {
+                String lowerCase = dl9Var.c.toLowerCase();
+                int i = 0;
+                if (!m && dl9Var.l.isEmpty()) {
+                    ArrayList arrayList3 = dl9Var.h;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList3.get(i2);
+                        i2++;
+                        tpc tpcVar = (tpc) obj;
+                        if (tpcVar.document != null && (str2 = tpcVar.name) != null && str2.toLowerCase().contains(lowerCase)) {
+                            jpc jpcVar = new jpc();
+                            jpcVar.document_id = tpcVar.document.id;
+                            r6eVar.attributes.add(jpcVar);
+                        }
+                    }
+                }
+                if (dl9Var.m.isEmpty()) {
+                    ArrayList arrayList4 = dl9Var.i;
+                    int size2 = arrayList4.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList4.get(i3);
+                        i3++;
+                        rpc rpcVar = (rpc) obj2;
+                        String str5 = rpcVar.name;
+                        if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
+                            ipc ipcVar = new ipc();
+                            ipcVar.backdrop_id = rpcVar.backdrop_id;
+                            r6eVar.attributes.add(ipcVar);
+                        }
+                    }
+                }
+                if (dl9Var.n.isEmpty()) {
+                    ArrayList arrayList5 = dl9Var.j;
+                    int size3 = arrayList5.size();
+                    int i4 = 0;
+                    while (i4 < size3) {
+                        Object obj3 = arrayList5.get(i4);
+                        i4++;
+                        xpc xpcVar = (xpc) obj3;
+                        if (xpcVar.document != null && (str = xpcVar.name) != null && str.toLowerCase().contains(lowerCase)) {
+                            kpc kpcVar = new kpc();
+                            kpcVar.document_id = xpcVar.document.id;
+                            r6eVar.attributes.add(kpcVar);
+                        }
+                    }
+                }
+                if (arrayList2.isEmpty()) {
+                    ArrayList arrayList6 = o5b.v(dl9Var.a, false).H;
+                    int size4 = arrayList6.size();
+                    while (i < size4) {
+                        Object obj4 = arrayList6.get(i);
+                        i++;
+                        TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
+                        String str6 = starGift.title;
+                        if (str6 != null && str6.toLowerCase().contains(lowerCase)) {
+                            r6eVar.gift_ids.add(Long.valueOf(starGift.id));
+                        }
+                    }
+                }
             }
         }
-        return z4fVar;
-    }
-
-    public final void a(TLObject tLObject) {
-        this.q = tLObject;
-        this.r = System.currentTimeMillis();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof z4f)) {
-            return false;
-        }
-        z4f z4fVar = (z4f) obj;
-        if (this.a != z4fVar.a || this.b != z4fVar.b || this.c != z4fVar.c || !TextUtils.equals(this.f, z4fVar.f) || this.g != z4fVar.g || this.h != z4fVar.h) {
-            return false;
-        }
-        TLRPC.BotApp botApp = this.j;
-        long j = botApp == null ? 0L : botApp.id;
-        TLRPC.BotApp botApp2 = z4fVar.j;
-        if (j != (botApp2 == null ? 0L : botApp2.id) || this.k != z4fVar.k || !TextUtils.equals(this.l, z4fVar.l)) {
-            return false;
-        }
-        TLRPC.User user = this.m;
-        long j2 = user == null ? 0L : user.id;
-        TLRPC.User user2 = z4fVar.m;
-        return j2 == (user2 != null ? user2.id : 0L) && this.n == z4fVar.n;
+        this.f = ConnectionsManager.getInstance(a5fVar.a).sendRequest(r6eVar, new kpa(this, (byte) 18));
     }
 }

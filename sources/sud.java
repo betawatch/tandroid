@@ -1,48 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sud implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bvd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ sud(bvd bvdVar, byte b) {
-        this.a = b;
-        this.b = bvdVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sud extends TLMethod {
+    public vxb id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bvd bvdVar = this.b;
-        switch (b) {
-            case 0:
-                bvdVar.x();
-                break;
-            case 1:
-                zud zudVar = bvdVar.Q;
-                if (zudVar != null) {
-                    long j = zudVar.a;
-                    if (j > 0) {
-                        bvdVar.L = j;
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                uud uudVar = bvdVar.a;
-                if (uudVar != null) {
-                    uudVar.T1();
-                    break;
-                }
-                break;
-            default:
-                uud uudVar2 = bvdVar.a;
-                if (uudVar2 != null) {
-                    uudVar2.S();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.acceptTermsOfService";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-294455398);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

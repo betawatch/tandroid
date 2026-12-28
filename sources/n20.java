@@ -1,95 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n20 {
-    public final hyb a;
-    public final Handler b;
-    public ce4 c;
-    public c20 d;
-    public byte f;
-    public q20 h;
-    public float g = 1.0f;
-    public byte e = 0;
+public final class n20 extends Exception {
+    public final int a;
+    public final boolean b;
 
-    public n20(Context context, Looper looper, ce4 ce4Var) {
-        this.a = e6h.a(new m20(context, (byte) 0));
-        this.c = ce4Var;
-        this.b = new Handler(looper);
-    }
-
-    public final void a() {
-        byte b = this.e;
-        if (b == 1 || b == 0 || this.h == null) {
-            return;
-        }
-        z20.a((AudioManager) this.a.get(), this.h);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i) {
-        if (this.e != i) {
-            this.e = i;
-            float f = i == 4 ? 0.2f : 1.0f;
-            if (this.g != f) {
-                this.g = f;
-                ce4 ce4Var = this.c;
-                if (ce4Var != null) {
-                    ce4Var.h.j(34);
-                }
-            }
-        }
-    }
-
-    public final int c(int i, boolean z) {
-        byte b;
-        o20 o20Var;
-        byte b2 = 0;
-        if (i == 1 || (b = this.f) != 1) {
-            a();
-            b(0);
-            return 1;
-        }
-        byte b3 = this.e;
-        if (z) {
-            if (b3 != 2) {
-                q20 q20Var = this.h;
-                if (q20Var == null) {
-                    if (q20Var == null) {
-                        o20Var = new o20();
-                        c20 c20Var = c20.i;
-                        o20Var.a = b;
-                    } else {
-                        o20 o20Var2 = new o20();
-                        o20Var2.a = q20Var.a;
-                        o20Var = o20Var2;
-                    }
-                    c20 c20Var2 = this.d;
-                    boolean z2 = c20Var2 != null && c20Var2.a == 1;
-                    c20Var2.getClass();
-                    this.h = new q20(o20Var.a, new l20(this, b2), this.b, c20Var2, z2, true);
-                }
-                int i2 = z20.i((AudioManager) this.a.get(), this.h);
-                if (i2 == 1 || i2 == 2) {
-                    b(2);
-                    return 1;
-                }
-                b(1);
-                return -1;
-            }
-        } else {
-            if (b3 == 1) {
-                return -1;
-            }
-            if (b3 == 3) {
-                return 0;
-            }
-        }
-        return 1;
+    public n20(int i, boolean z) {
+        super(emb.j(i, "AudioOutput write failed: "));
+        this.b = z;
+        this.a = i;
     }
 }

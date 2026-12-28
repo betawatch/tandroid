@@ -1,14 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class jq4 extends tu9 {
-    public final float c;
-    public final int d;
+import java.util.ArrayList;
 
-    public jq4(float f, float f2, float f3, int i) {
-        super(f, f2);
-        this.c = f3;
-        this.d = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class jq4 implements ew3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ j53 b;
+
+    public jq4(j53 j53Var, ArrayList arrayList) {
+        this.b = j53Var;
+        this.a = arrayList;
+    }
+
+    @Override // ew3
+    public final void a(xxa xxaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = xxaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(xxaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
+        }
     }
 }

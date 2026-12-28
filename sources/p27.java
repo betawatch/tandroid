@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c57 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
+import android.media.MediaRoute2Info;
+import java.util.Set;
 
-    public /* synthetic */ p27(c57 c57Var, boolean z, int i, byte b) {
-        this.a = b;
-        this.b = c57Var;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class p27 {
+    public static void a(MediaRoute2Info.Builder builder, j17 j17Var) {
+        if (j17Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(j17Var.a());
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        boolean z = this.c;
-        c57 c57Var = this.b;
-        switch (b) {
-            case 0:
-                c57Var.u0[z ? 1 : 0] = i;
-                break;
-            default:
-                c57Var.A0[z ? 1 : 0] = false;
-                c57Var.B0[z ? 1 : 0] = true;
-                c57Var.u0[z ? 1 : 0] = i;
-                break;
-        }
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

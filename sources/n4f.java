@@ -1,112 +1,26 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n4f {
-    public final vt7 a;
-    public short b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class n4f extends ColorDrawable {
+    public final int a;
+    public final wie b;
 
-    public n4f() {
-        vt7 vt7Var = new vt7();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = vt7Var;
+    public n4f(int i, wie wieVar) {
+        super(aje.u0(i, wieVar));
+        this.a = i;
+        this.b = wieVar;
     }
 
-    public final k4f a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            no6.j("The given URI is null.");
-            return null;
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int u0 = aje.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
         }
-        if (s < 0) {
-            no6.j("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            no6.j("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            no6.j("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = lt7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        no6.j("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            no6.j("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        no6.j("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    c6b c6bVar = new c6b(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ua(str2, i), s, null, null);
-                    c6bVar.d = 1;
-                    c6bVar.e = (short) 250;
-                    c6bVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = cz6.n(str3, "?", rawQuery);
-                    }
-                    return new k4f(z, userInfo, str2, str3, c6bVar);
-                }
-                host = matcher.group(2);
-            }
-        }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
-        }
-        no6.j("The scheme part is empty.");
-        return null;
+        super.draw(canvas);
     }
 }

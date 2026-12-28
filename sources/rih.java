@@ -1,44 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rih extends zoh {
-    private static final rih zzb;
-    private int zzd;
-    private long zze;
-    private fph zzf;
-    private fph zzg;
-
-    static {
-        rih rihVar = new rih();
-        zzb = rihVar;
-        zoh.e(rih.class, rihVar);
+public abstract class rih {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = qv3.d;
+        int i2 = sv3.a;
+        return j2;
     }
 
-    public rih() {
-        dqh dqhVar = dqh.d;
-        this.zzf = dqhVar;
-        this.zzg = dqhVar;
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = qv3.d;
+        int i2 = sv3.a;
+        return j2;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static final long c(int i, uv3 uv3Var) {
+        if (uv3Var.compareTo(uv3.d) > 0) {
+            return d(i, uv3Var);
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        return b(TimeUnit.NANOSECONDS.convert(i, uv3Var.a));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
+    
+        if (r5 > 4611686018427387903L) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long d(long j, uv3 uv3Var) {
+        TimeUnit timeUnit = uv3Var.a;
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
+        if ((-convert) <= j && j <= convert) {
+            return b(timeUnit2.convert(j, timeUnit));
         }
-        if (i2 == 3) {
-            return new rih();
-        }
-        if (i2 == 4) {
-            return new ajg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
+        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
+        convert2 = j2;
+        return a(convert2);
     }
 }

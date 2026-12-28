@@ -1,45 +1,75 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class ga1 extends fa1 {
-    public final ArrayList f;
-    public final /* synthetic */ ta1 h;
+public final /* synthetic */ class ga1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ za1 b;
+    public final /* synthetic */ ze c;
+    public final /* synthetic */ HashSet d;
+    public final /* synthetic */ j4c e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ga1(ta1 ta1Var, int i) {
-        super(i);
-        this.h = ta1Var;
-        this.f = new ArrayList();
+    public /* synthetic */ ga1(za1 za1Var, ze zeVar, HashSet hashSet, j4c j4cVar, boolean z, byte b) {
+        this.a = b;
+        this.b = za1Var;
+        this.c = zeVar;
+        this.d = hashSet;
+        this.e = j4cVar;
+        this.f = z;
     }
 
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return !(this instanceof oa1);
-    }
-
-    @Override // fa1
-    public void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        aa1 aa1Var = this.h.h;
-        if (aa1Var != null) {
-            byte b = this.d;
-            ArrayList arrayList3 = b == 1 ? aa1Var.d : b == 2 ? aa1Var.e : b == 3 ? aa1Var.f : b == 5 ? aa1Var.g : b == 4 ? aa1Var.h : null;
-            if (arrayList3 != null) {
-                for (int i = 0; i < arrayList3.size(); i++) {
-                    z91 z91Var = (z91) arrayList3.get(i);
-                    ma1 ma1Var = new ma1(2, true);
-                    ma1Var.d = z91Var;
-                    arrayList2.add(ma1Var);
-                }
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final za1 za1Var = this.b;
+                za1Var.getClass();
+                final byte b = 0;
+                final ze zeVar = this.c;
+                final HashSet hashSet = this.d;
+                final j4c j4cVar = this.e;
+                final boolean z = this.f;
+                nm.h3(new Runnable() { // from class: ja1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        switch (b) {
+                            case 0:
+                                za1Var.q0(zeVar, tLObject, hashSet, j4cVar, z, tL_error);
+                                break;
+                            default:
+                                za1Var.p0(zeVar, tLObject, hashSet, j4cVar, z, tL_error);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b2 = 1;
+                final za1 za1Var2 = this.b;
+                final ze zeVar2 = this.c;
+                final HashSet hashSet2 = this.d;
+                final j4c j4cVar2 = this.e;
+                final boolean z2 = this.f;
+                nm.h3(new Runnable() { // from class: ja1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        switch (b2) {
+                            case 0:
+                                za1Var2.q0(zeVar2, tLObject, hashSet2, j4cVar2, z2, tL_error);
+                                break;
+                            default:
+                                za1Var2.p0(zeVar2, tLObject, hashSet2, j4cVar2, z2, tL_error);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        E(arrayList, arrayList2);
     }
 }

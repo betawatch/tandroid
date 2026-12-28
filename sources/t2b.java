@@ -1,118 +1,102 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t2b implements f50 {
-    public long b;
-    public long c;
-    public b50 d;
-    public b50 e;
-    public ByteBuffer f;
-    public ByteBuffer g;
-    public ByteBuffer h;
-    public long i;
-    public long j;
-    public boolean k;
+public final class t2b extends FrameLayout {
+    public final tza a;
+    public final s2b b;
+    public final s2b c;
+    public final s2b d;
+    public boolean e;
+    public final bl2 f;
+    public final RectF h;
 
-    @Override // f50
-    public final boolean c() {
-        return this.k && this.i >= this.j && !this.h.hasRemaining();
+    public t2b(Context context, wie wieVar, tza tzaVar) {
+        super(context);
+        this.f = new bl2((byte) 17);
+        this.h = new RectF();
+        this.a = tzaVar;
+        s2b s2bVar = new s2b(context, wieVar);
+        this.b = s2bVar;
+        s2b s2bVar2 = new s2b(context, wieVar);
+        this.c = s2bVar2;
+        s2b s2bVar3 = new s2b(context, wieVar);
+        this.d = s2bVar3;
+        addView(s2bVar, nqh.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(s2bVar2, nqh.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(s2bVar3, nqh.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
     }
 
-    @Override // f50
-    public final ByteBuffer d() {
-        if (this.k && !this.h.hasRemaining()) {
-            long j = this.i;
-            long j2 = this.j;
-            if (j < j2) {
-                long j3 = (j2 - j) * this.d.d;
-                v2h.q(j3 >= 0);
-                if (this.g.capacity() == 0) {
-                    this.g = ByteBuffer.allocateDirect(this.d.d << 12).order(ByteOrder.nativeOrder());
-                }
-                this.g.clear();
-                if (j3 < this.g.capacity()) {
-                    this.g.limit((int) j3);
-                }
-                this.i += this.g.remaining() / this.d.d;
-                return this.g;
+    public final void a(j2b j2bVar, float f, boolean z, j2b j2bVar2, float f2, boolean z2, j2b j2bVar3, float f3, boolean z3) {
+        tza tzaVar = this.a;
+        s2b s2bVar = this.b;
+        if (j2bVar != null) {
+            if (z) {
+                f = Math.max(0.5f, f);
             }
+            s2bVar.setVisibility(0);
+            s2bVar.f(j2bVar.a, j2bVar.b, tzaVar);
+            s2bVar.setTranslationY(nm.M(36.0f) * ((f - 0.5f) / 1.5f));
+        } else {
+            s2bVar.setVisibility(4);
         }
-        ByteBuffer byteBuffer = this.h;
-        this.h = f50.a;
-        return byteBuffer;
-    }
-
-    @Override // f50
-    public final void e(d50 d50Var) {
-        b50 b50Var = this.e;
-        this.d = b50Var;
-        long j = this.c;
-        this.b = j;
-        this.j = ufe.s(b50Var.a, j);
-        this.i = 0L;
-        ByteBuffer byteBuffer = f50.a;
-        this.g = byteBuffer;
-        this.f = byteBuffer;
-        this.h = byteBuffer;
-        this.k = false;
-        v2h.q(!isActive() || d50Var.a == 0);
-    }
-
-    @Override // f50
-    public final void f(ByteBuffer byteBuffer) {
-        if (byteBuffer.hasRemaining()) {
-            this.i += byteBuffer.remaining() / this.d.d;
-            int remaining = byteBuffer.remaining();
-            if (this.f.capacity() < remaining) {
-                this.f = ByteBuffer.allocateDirect(remaining).order(ByteOrder.nativeOrder());
-            } else {
-                this.f.clear();
+        s2b s2bVar2 = this.c;
+        if (j2bVar2 != null) {
+            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
+            s2bVar2.setVisibility(0);
+            s2bVar2.f(j2bVar2.a, j2bVar2.b, tzaVar);
+            s2bVar2.setTranslationY(nm.M(36.0f) * max);
+            if (z2 && max <= 0.0f && !this.e) {
+                this.e = true;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new ul(s2bVar2, (byte) 2));
+                ofFloat.setDuration(180L);
+                ofFloat.start();
             }
-            this.f.put(byteBuffer).flip();
-            this.h = this.f;
+        } else {
+            s2bVar2.setVisibility(4);
         }
-    }
-
-    @Override // f50
-    public final b50 g(b50 b50Var) {
-        if (!ufe.P(b50Var.c)) {
-            throw new e50(b50Var);
+        s2b s2bVar3 = this.d;
+        if (j2bVar3 == null) {
+            s2bVar3.setVisibility(4);
+            return;
         }
-        this.e = b50Var;
-        return b50Var;
+        float f4 = f3;
+        if (z3) {
+            f4 = Math.max(0.5f, f4);
+        }
+        s2bVar3.setVisibility(0);
+        s2bVar3.f(j2bVar3.a, j2bVar3.b, tzaVar);
+        s2bVar3.setTranslationY(nm.M(36.0f) * ((f4 - 0.5f) / 1.5f));
     }
 
-    @Override // f50
-    public final void h() {
-        this.k = true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
+        super.dispatchDraw(canvas);
+        canvas.save();
+        float width = getWidth();
+        float M = nm.M(8.0f);
+        RectF rectF = this.h;
+        rectF.set(0.0f, 0.0f, width, M);
+        bl2 bl2Var = this.f;
+        bl2Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(0.0f, getHeight() - nm.M(8.0f), getWidth(), getHeight());
+        bl2Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // f50
-    public final boolean isActive() {
-        return (this.d.equals(b50.e) || this.b == -9223372036854775807L) ? false : true;
-    }
-
-    @Override // f50
-    public final void reset() {
-        b50 b50Var = b50.e;
-        this.e = b50Var;
-        this.d = b50Var;
-        this.j = 0L;
-        this.b = -9223372036854775807L;
-        this.c = -9223372036854775807L;
-        this.i = 0L;
-        ByteBuffer byteBuffer = f50.a;
-        this.g = byteBuffer;
-        this.f = byteBuffer;
-        this.k = false;
-    }
-
-    @Override // f50
-    public final long i(long j) {
-        return j;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(37.66f), TLObject.FLAG_30));
     }
 }

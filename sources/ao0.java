@@ -1,71 +1,199 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.content.SharedPreferences;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ao0 extends c0g {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final /* synthetic */ eo0 c;
+public final /* synthetic */ class ao0 implements d8f {
+    public final /* synthetic */ byte a;
 
-    public ao0(eo0 eo0Var) {
-        this.c = eo0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public /* synthetic */ ao0(jj1 jj1Var) {
+        this.a = (byte) 3;
     }
 
-    @Override // c0g
-    public final void b(Canvas canvas, va5 va5Var) {
-        eo0 eo0Var = this.c;
-        do0 do0Var = eo0Var.V;
-        int i = eo0Var.c;
-        if (i != 0) {
-            int q1 = fqd.q1(i / 255.0f, eo0Var.y);
-            if (Color.alpha(eo0Var.x) > 0 && i == 255) {
-                float f = eo0Var.a0;
-                if (f > 0.0f) {
-                    float f2 = eo0Var.Y;
-                    float f3 = eo0Var.Z;
-                    int q12 = fqd.q1(f, eo0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, 0.0f, f3, q12);
-                    do0Var.d(canvas, paint, eo0Var.X);
+    @Override // d8f
+    public final void a(Object obj) {
+        xa7 messageObject;
+        xa7 messageObject2;
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                if (view instanceof db) {
+                    ((db) view).setChecked(false);
+                    break;
                 }
-            }
-            Rect rect = do0Var.m;
-            float f4 = rect.left;
-            float f5 = eo0Var.d;
-            float f6 = f4 + f5;
-            float f7 = rect.top;
-            float f8 = eo0Var.e;
-            float f9 = f7 + f8;
-            float f10 = rect.right;
-            float f11 = f10 + f5;
-            float f12 = rect.bottom;
-            float f13 = f12 + f8;
-            boolean z = i != 255;
-            if (z) {
-                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
-            }
-            canvas.save();
-            canvas.clipPath(do0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f6, -f9);
-            va5Var.h(f6, f9, f11, f13, canvas);
-            canvas.restore();
-            if (Color.alpha(q1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(q1);
-                do0Var.c(canvas, paint2);
-            }
-            if (z) {
-                canvas.restore();
-            }
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                jj1.n1((View) obj);
+                break;
+            case 4:
+                View view2 = (View) obj;
+                if ((view2 instanceof od2) && (messageObject = ((od2) view2).getMessageObject()) != null) {
+                    messageObject.M1 = true;
+                    messageObject.H = true;
+                    break;
+                }
+                break;
+            case 5:
+                View view3 = (View) obj;
+                if ((view3 instanceof od2) && (messageObject2 = ((od2) view3).getMessageObject()) != null) {
+                    messageObject2.M1 = true;
+                    break;
+                }
+                break;
+            case 6:
+                View view4 = (View) obj;
+                if (view4 instanceof l99) {
+                    ((l99) view4).c.invalidate();
+                    break;
+                }
+                break;
+            case 7:
+                View view5 = (View) obj;
+                view5.setAlpha(1.0f);
+                view5.setTranslationX(0.0f);
+                view5.setTranslationY(0.0f);
+                break;
+            case 8:
+                ((View) obj).setTranslationY(0.0f);
+                break;
+            case 9:
+                ((yj3) ((View) obj)).invalidate();
+                break;
+            case 10:
+                break;
+            case 11:
+                View view6 = (View) obj;
+                if (view6 instanceof xy0) {
+                    ((xy0) view6).getTextView().invalidate();
+                    break;
+                } else {
+                    view6.invalidate();
+                    break;
+                }
+            case 12:
+                ((View) obj).invalidate();
+                break;
+            case 13:
+                ((ed5) obj).a();
+                break;
+            case 14:
+                ((ed5) obj).b();
+                break;
+            case 15:
+                ((Boolean) obj).getClass();
+                break;
+            case 16:
+                break;
+            case 17:
+                View view7 = (View) obj;
+                if (view7 instanceof m77) {
+                    m77 m77Var = (m77) view7;
+                    m77Var.b.invalidate();
+                    m77Var.c.invalidate();
+                    break;
+                } else if (view7 instanceof l99) {
+                    ((l99) view7).c.invalidate();
+                    break;
+                } else {
+                    view7.invalidate();
+                    break;
+                }
+            case 18:
+                Long l = (Long) obj;
+                if (l != null && l.longValue() != Long.MAX_VALUE) {
+                    e T = LaunchActivity.T();
+                    if (T != null) {
+                        T.presentFragment(ProfileActivity.m3(l.longValue()));
+                        break;
+                    }
+                } else {
+                    nm.h3(new yt6((byte) 5));
+                    break;
+                }
+                break;
+            case 19:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                break;
+            case 20:
+                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 21:
+                RectF rectF = ProfileActivity.o7;
+                break;
+            case 22:
+                View view8 = (View) obj;
+                if (view8 instanceof l99) {
+                    ((l99) view8).d.a(false, true);
+                    break;
+                }
+                break;
+            case 23:
+                HashSet hashSet = (HashSet) obj;
+                String str = ki6.D0().B.f;
+                hashSet.addAll(gm9.k0());
+                SharedPreferences.Editor edit = gj7.g1().edit();
+                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
+                    edit.remove("translate_button_restricted_languages");
+                } else {
+                    edit.putStringSet("translate_button_restricted_languages", hashSet);
+                }
+                edit.putInt("translate_button_restricted_languages_version", 2).apply();
+                gm9.s = false;
+                for (int i = 0; i < 4; i++) {
+                    try {
+                        gj7.w1(i).o4.g();
+                    } catch (Exception unused) {
+                    }
+                }
+                break;
+            case 24:
+                yv7.e().k(((Boolean) obj).booleanValue() ? 101 : yv7.m1, 4);
+                break;
+            case 25:
+                View view9 = (View) obj;
+                view9.setScaleX(1.0f);
+                view9.setScaleY(1.0f);
+                break;
+            case 26:
+                break;
+            case 27:
+                View view10 = (View) obj;
+                if (view10 instanceof xab) {
+                    ((xab) view10).a(true);
+                    break;
+                }
+                break;
+            default:
+                View view11 = (View) obj;
+                if (view11 instanceof xab) {
+                    ((xab) view11).c(true);
+                    break;
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ ao0(byte b) {
+        this.a = b;
     }
 }

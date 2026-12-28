@@ -1,27 +1,38 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class u50 {
-    public static final u50 a;
-    public static final u50 b;
-    public static final /* synthetic */ u50[] c;
+    public final dt4 a;
+    public final av5 b;
+    public final cne c;
+    public final a67 d;
 
-    static {
-        u50 u50Var = new u50("DISABLED", 0);
-        a = u50Var;
-        u50 u50Var2 = new u50("RNNOISE", 1);
-        b = u50Var2;
-        c = new u50[]{u50Var, u50Var2};
+    public u50(fha fhaVar) {
+        this.a = (dt4) fhaVar.b;
+        this.b = (av5) fhaVar.c;
+        this.c = (cne) fhaVar.d;
+        this.d = (a67) fhaVar.e;
     }
 
-    public static u50 valueOf(String str) {
-        return (u50) Enum.valueOf(u50.class, str);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof u50)) {
+            return false;
+        }
+        u50 u50Var = (u50) obj;
+        return this.a.equals(u50Var.a) && Objects.equals(this.b, u50Var.b) && this.c.equals(u50Var.c) && Objects.equals(this.d, u50Var.d);
     }
 
-    public static u50[] values() {
-        return (u50[]) c.clone();
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 961;
+        av5 av5Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (av5Var == null ? 0 : av5Var.hashCode())) * 31)) * 31;
+        a67 a67Var = this.d;
+        return hashCode2 + (a67Var != null ? a67Var.hashCode() : 0);
     }
 }

@@ -1,66 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class q69 extends dn {
-    public final /* synthetic */ ProfileActivity Z0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class q69 extends c4 {
+    public static final Parcelable.Creator<q69> CREATOR = new sbg((byte) 2);
+    public final rch a;
+    public final String b;
+    public final String c;
+    public final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q69(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
+    public q69(String str, byte[] bArr, String str2, String str3) {
+        dvh.h(bArr);
+        this.a = rch.o(bArr.length, bArr);
+        dvh.h(str);
+        this.b = str;
+        this.c = str2;
+        dvh.h(str3);
+        this.d = str3;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof q69)) {
+            return false;
+        }
+        q69 q69Var = (q69) obj;
+        return tth.a(this.a, q69Var.a) && tth.a(this.b, q69Var.b) && tth.a(this.c, q69Var.c) && tth.a(this.d, q69Var.d);
     }
 
-    @Override // j4b
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = fr2.f(profileActivity.R5, i, fqd.u0(fqd.s6, profileActivity.D0));
-        super.setTextColor(f);
-        o89 o89Var = profileActivity.U6;
-        if (o89Var == null || o89Var.c == (q1 = fqd.q1(1.4f, fqd.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        o89Var.c = q1;
-        o89Var.invalidateSelf();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        tdb tdbVar = profileActivity.W;
-        if (tdbVar != null) {
-            tdbVar.setTranslationX(f - profileActivity.B2());
-        }
+    public final String toString() {
+        StringBuilder p = vs8.p("PublicKeyCredentialUserEntity{\n id=", grg.b(this.a.p()), ", \n name='");
+        p.append(this.b);
+        p.append("', \n icon='");
+        p.append(this.c);
+        p.append("', \n displayName='");
+        return h50.k(p, this.d, "'}");
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            an.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
-        }
-        tdb tdbVar = profileActivity.W;
-        if (tdbVar != null) {
-            tdbVar.setTranslationY(f - an.M(7.0f));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.c(parcel, 2, this.a.p());
+        wwh.l(parcel, 3, this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.l(parcel, 5, this.d);
+        wwh.s(parcel, r);
     }
 }

@@ -1,114 +1,65 @@
 // default package
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pt7 {
+    public float a;
+    public float b;
+    public xxa c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final /* synthetic */ st7 g;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pt7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
-
-    public pt7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ki3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
+    public pt7(st7 st7Var, float f, float f2) {
+        this.g = st7Var;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
+    public final void a(float f) {
+        this.f = false;
+        this.b = f;
+        if (this.c == null) {
+            xxa xxaVar = new xxa(new op4(this.a));
+            this.c = xxaVar;
+            xxaVar.m = mq1.k(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new j30(this, (byte) 7));
+            this.c.a(new yx0(this, (byte) 6));
+        }
+        xxa xxaVar2 = this.c;
+        if (!xxaVar2.f) {
+            float f2 = this.a;
+            if (f2 == f) {
+                return;
+            }
+            xxaVar2.b = f2;
+            xxaVar2.c = true;
+        }
+        boolean z = f > this.a;
+        this.d = z;
+        xxaVar2.c(z ? f + 0.004f : f - 0.004f);
     }
 
-    @Override // java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.e(this);
+    public final boolean b() {
+        if (this.f) {
+            return true;
+        }
+        xxa xxaVar = this.c;
+        return xxaVar != null && xxaVar.f;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque == null || deque.size() > 1) {
-            this.a.execute(new i9a(runnable, (byte) 3));
+    public final void c(float f) {
+        this.f = true;
+        xxa xxaVar = this.c;
+        if (xxaVar != null && xxaVar.f) {
+            xxaVar.d();
+        }
+        if (this.a == f) {
             return;
         }
-        deque.add(runnable);
-        if (deque.size() <= 1) {
-            do {
-                runnable.run();
-                deque.removeFirst();
-                runnable = (Runnable) deque.peekFirst();
-            } while (runnable != null);
-        }
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
+        this.a = f;
+        this.g.D1();
     }
 }

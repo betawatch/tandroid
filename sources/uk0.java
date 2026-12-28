@@ -1,9 +1,40 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface uk0 {
-    void b(yk0 yk0Var, List list);
+public abstract class uk0 {
+    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+    }
+
+    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+    }
+
+    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
+        return builder.build();
+    }
+
+    public static BiometricPrompt.Builder d(Context context) {
+        return new BiometricPrompt.Builder(context);
+    }
+
+    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
+        builder.setNegativeButton(charSequence, executor, onClickListener);
+    }
+
+    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
+    }
 }

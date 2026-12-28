@@ -1,34 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class dyf {
-    public static final int a(ru ruVar, Object obj, int i) {
-        int i2 = ruVar.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        try {
-            int b = g46.b(i2, i, ruVar.a);
-            if (b < 0 || g46.a(obj, ruVar.b[b])) {
-                return b;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class dyf {
+    public final ArrayList a = new ArrayList();
+
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
             }
-            int i3 = b + 1;
-            while (i3 < i2 && ruVar.a[i3] == i) {
-                if (g46.a(obj, ruVar.b[i3])) {
-                    return i3;
-                }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
                 i3++;
-            }
-            for (int i4 = b - 1; i4 >= 0 && ruVar.a[i4] == i; i4--) {
-                if (g46.a(obj, ruVar.b[i4])) {
-                    return i4;
+            } else {
+                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                    return false;
                 }
+                this.a.remove(i3);
             }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            vh.b();
-            return 0;
         }
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

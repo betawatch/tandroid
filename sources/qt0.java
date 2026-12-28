@@ -1,31 +1,281 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qt0 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yt0 b;
+public final class qt0 {
+    public final SensorManager a;
+    public Sensor b;
+    public long c;
+    public Sensor d;
+    public long e;
+    public Sensor f;
+    public Sensor g;
+    public long h;
+    public Sensor i;
+    public long j;
+    public cx0 k;
+    public boolean l;
+    public qz m;
+    public nt0 o;
+    public nt0 q;
+    public nt0 s;
+    public final mt0 n = new mt0(this, (byte) 0);
+    public final mt0 p = new mt0(this, (byte) 1);
+    public final ot0 r = new ot0(this);
+    public final pt0 t = new pt0(this);
 
-    public /* synthetic */ qt0(yt0 yt0Var, byte b) {
-        this.a = b;
-        this.b = yt0Var;
+    public qt0(Context context) {
+        this.a = (SensorManager) context.getSystemService("sensor");
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        yt0 yt0Var = this.b;
-        switch (b) {
-            case 0:
-                uxa uxaVar = yt0Var.J;
-                aob aobVar = yt0Var.a;
-                uxaVar.a(aobVar == null ? "" : aobVar.E);
-                break;
-            default:
-                yt0Var.J.b(yt0Var.a.E);
-                break;
+    public static int a(long j) {
+        if (j >= 160) {
+            return 3;
         }
+        return j >= 60 ? 2 : 1;
+    }
+
+    public final void b() {
+        if (this.l) {
+            return;
+        }
+        this.l = true;
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            Sensor sensor = this.b;
+            if (sensor != null) {
+                sensorManager.unregisterListener(this.n, sensor);
+            }
+            qz qzVar = this.m;
+            if (qzVar != null) {
+                nm.r(qzVar);
+                this.m = null;
+            }
+            Sensor sensor2 = this.d;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(this.p, sensor2);
+            }
+            nt0 nt0Var = this.o;
+            if (nt0Var != null) {
+                nm.r(nt0Var);
+                this.o = null;
+            }
+            Sensor sensor3 = this.g;
+            ot0 ot0Var = this.r;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(ot0Var, sensor3);
+            }
+            Sensor sensor4 = this.f;
+            if (sensor4 != null) {
+                sensorManager.unregisterListener(ot0Var, sensor4);
+            }
+            nt0 nt0Var2 = this.q;
+            if (nt0Var2 != null) {
+                nm.r(nt0Var2);
+                this.q = null;
+            }
+            Sensor sensor5 = this.i;
+            if (sensor5 != null) {
+                sensorManager.unregisterListener(this.t, sensor5);
+            }
+            nt0 nt0Var3 = this.s;
+            if (nt0Var3 != null) {
+                nm.r(nt0Var3);
+                this.s = null;
+            }
+        }
+    }
+
+    public final boolean c(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.b == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(1);
+            this.b = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.c = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.n, defaultSensor, a(j));
+            }
+        }
+        return true;
+    }
+
+    public final boolean d(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        if (this.d == null) {
+            Sensor defaultSensor = sensorManager.getDefaultSensor(4);
+            this.d = defaultSensor;
+            if (defaultSensor == null) {
+                return false;
+            }
+            this.e = j;
+            if (!this.l) {
+                sensorManager.registerListener(this.p, defaultSensor, a(j));
+            }
+        }
+        return true;
+    }
+
+    public final boolean e(long j, boolean z) {
+        Sensor sensor;
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        pt0 pt0Var = this.t;
+        ot0 ot0Var = this.r;
+        if (z) {
+            if (this.i != null) {
+                nt0 nt0Var = this.s;
+                if (nt0Var != null) {
+                    nm.r(nt0Var);
+                    this.s = null;
+                }
+                if (!this.l && (sensor = this.i) != null) {
+                    sensorManager.unregisterListener(pt0Var, sensor);
+                }
+                this.i = null;
+            }
+            if (this.f == null || this.g == null) {
+                this.g = sensorManager.getDefaultSensor(1);
+                Sensor defaultSensor = sensorManager.getDefaultSensor(2);
+                this.f = defaultSensor;
+                Sensor sensor2 = this.g;
+                if (sensor2 == null || defaultSensor == null) {
+                    return false;
+                }
+                this.h = j;
+                if (!this.l) {
+                    sensorManager.registerListener(ot0Var, sensor2, a(j));
+                    sensorManager.registerListener(ot0Var, this.f, a(j));
+                    return true;
+                }
+            }
+        } else {
+            if (this.f != null || this.g != null) {
+                nt0 nt0Var2 = this.q;
+                if (nt0Var2 != null) {
+                    nm.r(nt0Var2);
+                    this.q = null;
+                }
+                if (!this.l) {
+                    Sensor sensor3 = this.g;
+                    if (sensor3 != null) {
+                        sensorManager.unregisterListener(ot0Var, sensor3);
+                    }
+                    Sensor sensor4 = this.f;
+                    if (sensor4 != null) {
+                        sensorManager.unregisterListener(ot0Var, sensor4);
+                    }
+                }
+                this.g = null;
+                this.f = null;
+            }
+            if (this.i == null) {
+                Sensor defaultSensor2 = sensorManager.getDefaultSensor(15);
+                this.i = defaultSensor2;
+                if (defaultSensor2 == null) {
+                    return false;
+                }
+                this.j = j;
+                if (!this.l) {
+                    sensorManager.registerListener(pt0Var, defaultSensor2, a(j));
+                }
+            }
+        }
+        return true;
+    }
+
+    public final boolean f() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.b;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.n, sensor);
+        }
+        qz qzVar = this.m;
+        if (qzVar != null) {
+            nm.r(qzVar);
+            this.m = null;
+        }
+        this.b = null;
+        return true;
+    }
+
+    public final boolean g() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.d;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.p, sensor);
+        }
+        nt0 nt0Var = this.o;
+        if (nt0Var != null) {
+            nm.r(nt0Var);
+            this.o = null;
+        }
+        this.d = null;
+        return true;
+    }
+
+    public final boolean h() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.g;
+        if (sensor == null && this.f == null && this.i == null) {
+            return true;
+        }
+        if (!this.l) {
+            ot0 ot0Var = this.r;
+            if (sensor != null) {
+                sensorManager.unregisterListener(ot0Var, sensor);
+            }
+            Sensor sensor2 = this.f;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(ot0Var, sensor2);
+            }
+            Sensor sensor3 = this.i;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(this.t, sensor3);
+            }
+        }
+        nt0 nt0Var = this.q;
+        if (nt0Var != null) {
+            nm.r(nt0Var);
+            this.q = null;
+        }
+        nt0 nt0Var2 = this.s;
+        if (nt0Var2 != null) {
+            nm.r(nt0Var2);
+            this.s = null;
+        }
+        this.g = null;
+        this.f = null;
+        this.i = null;
+        return true;
     }
 }

@@ -1,50 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class a83 extends t83 {
-    public final /* synthetic */ byte T;
-    public final /* synthetic */ FrameLayout U;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class a83 {
+    public final dt4 a;
+    public final dv5 b;
+    public final v7a c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a83(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.T = b;
-        this.U = frameLayout;
-    }
-
-    @Override // t83
-    public final int getCurrentHeight() {
-        int currentHeight;
-        int currentHeight2;
-        byte b = this.T;
-        FrameLayout frameLayout = this.U;
-        switch (b) {
-            case 0:
-                currentHeight = ((d83) frameLayout).getCurrentHeight();
-                return currentHeight;
-            default:
-                currentHeight2 = ((i83) frameLayout).getCurrentHeight();
-                return currentHeight2;
-        }
-    }
-
-    @Override // t83
-    public final int getCurrentWidth() {
-        int currentWidth;
-        int currentWidth2;
-        byte b = this.T;
-        FrameLayout frameLayout = this.U;
-        switch (b) {
-            case 0:
-                currentWidth = ((d83) frameLayout).getCurrentWidth();
-                return currentWidth;
-            default:
-                currentWidth2 = ((i83) frameLayout).getCurrentWidth();
-                return currentWidth2;
-        }
+    public a83(dt4 dt4Var, ArrayList arrayList, v7a v7aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = dt4Var;
+        this.b = dv5.q(arrayList);
+        this.c = v7aVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

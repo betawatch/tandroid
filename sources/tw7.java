@@ -1,406 +1,195 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.app.Notification;
+import android.content.res.ColorStateList;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class tw7 extends FrameLayout {
-    public final RectF H;
-    public final Paint I;
-    public final RectF J;
-    public final RectF K;
-    private final Path L;
-    public boolean M;
-    public final go N;
-    public vmd O;
-    private final Path P;
-    public boolean Q;
-    public final to0 a;
-    public final za b;
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
-    public int f;
-    public final o47 h;
-    public final o71 n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public vmd x;
-    private final Path y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tw7 extends uw7 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final of8 g;
+    public String h;
+    public Boolean i;
 
-    /* JADX WARN: Type inference failed for: r5v0, types: [ow7] */
-    public tw7(Activity activity, ta3 ta3Var, po0 po0Var) {
-        super(activity);
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        final itb itbVar = (itb) this;
-        this.h = new o47(itbVar, (byte) 16);
-        this.n = new o71(this);
-        this.r = new RectF();
-        this.s = new RectF();
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.w = paint;
-        Path path = new Path();
-        this.y = path;
-        this.H = new RectF();
-        this.I = new Paint(1);
-        this.J = new RectF();
-        this.K = new RectF();
-        this.L = new Path();
-        this.N = new go(this, 0L, 320L, c93.h);
-        this.P = new Path();
-        this.Q = true;
-        path.rewind();
-        path.moveTo(-an.M(4.33f), -an.M(4.33f));
-        path.lineTo(an.M(4.33f), an.M(4.33f));
-        path.moveTo(-an.M(4.33f), an.M(4.33f));
-        path.lineTo(an.M(4.33f), -an.M(4.33f));
-        final byte b2 = 0;
-        this.a = new to0(po0Var, this, 0, !itbVar.S.v0.c());
-        setPadding(an.M(12.0f), an.M(12.0f), an.M(12.0f), an.M(44.0f));
-        za zaVar = new za(itbVar, activity, aee.w0, (ow7) new xfe() { // from class: ow7
-            @Override // xfe
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b2;
-                int i = 0;
-                itb itbVar2 = itbVar;
-                switch (b3) {
-                    case 0:
-                        ArrayList arrayList = (ArrayList) obj;
-                        kce kceVar = (kce) obj2;
-                        kceVar.M();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < itbVar2.d.size(); i3++) {
-                            Integer num = (Integer) itbVar2.d.get(i3);
-                            int intValue = num.intValue();
-                            vqb vqbVar = (vqb) itbVar2.c.get(intValue);
-                            int i4 = rw7.b;
-                            zae M = zae.M(rw7.class);
-                            M.d = intValue;
-                            M.H = vqbVar;
-                            M.A = i2;
-                            M.N(itbVar2.f == intValue);
-                            M.f = itbVar2.e.contains(num);
-                            M.E = new v0(itbVar2, intValue, (byte) 13);
-                            arrayList.add(M);
-                            if (itbVar2.e.contains(num)) {
-                                i2++;
-                            }
-                        }
-                        kceVar.L();
-                        break;
-                    default:
-                        ((Integer) obj).getClass();
-                        ArrayList arrayList2 = (ArrayList) obj2;
-                        itbVar2.d.clear();
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj3 = arrayList2.get(i);
-                            i++;
-                            itbVar2.d.add(Integer.valueOf(((zae) obj3).d));
-                        }
-                        an.e0(itbVar2.b, new sh7(itbVar2, (byte) 3));
-                        break;
-                }
-            }
-        }, new as6(itbVar, (byte) 19), ta3Var);
-        this.b = zaVar;
-        zaVar.j3.r = false;
-        zaVar.setClipToPadding(false);
-        zaVar.setClipChildren(false);
-        zaVar.setPadding(an.M(2.0f), 0, an.M(2.0f), 0);
-        addView(zaVar, hyg.e(-2, q28.E1, 85));
-        zaVar.I1(true);
-        zaVar.N1(new xfe() { // from class: ow7
-            @Override // xfe
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b;
-                int i = 0;
-                itb itbVar2 = itbVar;
-                switch (b3) {
-                    case 0:
-                        ArrayList arrayList = (ArrayList) obj;
-                        kce kceVar = (kce) obj2;
-                        kceVar.M();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < itbVar2.d.size(); i3++) {
-                            Integer num = (Integer) itbVar2.d.get(i3);
-                            int intValue = num.intValue();
-                            vqb vqbVar = (vqb) itbVar2.c.get(intValue);
-                            int i4 = rw7.b;
-                            zae M = zae.M(rw7.class);
-                            M.d = intValue;
-                            M.H = vqbVar;
-                            M.A = i2;
-                            M.N(itbVar2.f == intValue);
-                            M.f = itbVar2.e.contains(num);
-                            M.E = new v0(itbVar2, intValue, (byte) 13);
-                            arrayList.add(M);
-                            if (itbVar2.e.contains(num)) {
-                                i2++;
-                            }
-                        }
-                        kceVar.L();
-                        break;
-                    default:
-                        ((Integer) obj).getClass();
-                        ArrayList arrayList2 = (ArrayList) obj2;
-                        itbVar2.d.clear();
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj3 = arrayList2.get(i);
-                            i++;
-                            itbVar2.d.add(Integer.valueOf(((zae) obj3).d));
-                        }
-                        an.e0(itbVar2.b, new sh7(itbVar2, (byte) 3));
-                        break;
-                }
-            }
-        }, true);
-        d(false, false);
-        setWillNotDraw(false);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(-1);
+    public tw7() {
+        of8 of8Var = new of8();
+        of8Var.a = "";
+        of8Var.b = null;
+        of8Var.c = null;
+        of8Var.d = null;
+        of8Var.e = false;
+        of8Var.f = false;
+        this.g = of8Var;
     }
 
-    public abstract void a(to0 to0Var, Canvas canvas, RectF rectF, float f);
-
-    public final void b(Canvas canvas, RectF rectF, float f, float f2) {
-        if (f2 < 1.0f) {
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f2), 31);
+    @Override // uw7
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        of8 of8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", of8Var.a);
+        bundle.putBundle("android.messagingStyleUser", of8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
         }
-        boolean c = ((itb) this).S.v0.c();
-        Paint paint = this.I;
-        to0 to0Var = this.a;
-        if (c) {
-            a(to0Var, canvas, rectF, f);
-            paint.setAlpha(38);
-            canvas.drawRoundRect(rectF, f, f, paint);
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", sw7.a(arrayList));
+        }
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", sw7.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:67:0x0125  */
+    @Override // uw7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(h51 h51Var) {
+        boolean booleanValue;
+        sw7 sw7Var;
+        boolean z;
+        int size;
+        Notification.Builder builder = (Notification.Builder) h51Var.c;
+        lw7 lw7Var = this.a;
+        int i = 0;
+        if (lw7Var == null || lw7Var.a.getApplicationInfo().targetSdkVersion >= 28 || this.i != null) {
+            Boolean bool = this.i;
+            if (bool != null) {
+                booleanValue = bool.booleanValue();
+            }
+            booleanValue = false;
         } else {
-            Paint[] d = to0Var.d();
-            if (d[1] == null) {
-                paint.setAlpha(128);
-                canvas.drawRoundRect(rectF, f, f, paint);
-            } else {
-                Paint paint2 = d[0];
-                if (paint2 != null) {
-                    canvas.drawRoundRect(rectF, f, f, paint2);
-                }
-                Paint paint3 = d[1];
-                if (paint3 != null) {
-                    canvas.drawRoundRect(rectF, f, f, paint3);
-                }
-                paint.setAlpha((int) (f2 * 51.0f));
-                canvas.drawRoundRect(rectF, f, f, paint);
+            if (this.h != null) {
+                booleanValue = true;
             }
+            booleanValue = false;
         }
-        if (f2 < 1.0f) {
-            canvas.restore();
-        }
-    }
-
-    public final int c(int i) {
-        if (!this.d.contains(Integer.valueOf(i))) {
-            return -1;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < Math.min(i, this.c.size()); i3++) {
-            if (this.d.contains(Integer.valueOf(i3))) {
-                i2++;
+        this.i = Boolean.valueOf(booleanValue);
+        int i2 = Build.VERSION.SDK_INT;
+        ArrayList arrayList = this.e;
+        if (i2 >= 24) {
+            of8 of8Var = this.g;
+            Notification.MessagingStyle a = i2 >= 28 ? pw7.a(sp.G(of8Var)) : nw7.b(of8Var.a);
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                nw7.a(a, ((sw7) obj).b());
             }
-        }
-        return i2;
-    }
-
-    public final void d(boolean z, boolean z2) {
-        if (this.Q != z) {
-            this.Q = z;
-            za zaVar = this.b;
-            zaVar.animate().cancel();
-            if (z2) {
-                zaVar.setVisibility(0);
-                g09.u(zaVar.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.65f).scaleY(z ? 1.0f : 0.65f).setListener(new op4((byte) 15, this, z)).setUpdateListener(new jg6(this, (byte) 9)), c93.h, 360L);
-            } else {
-                zaVar.setVisibility(z ? 0 : 8);
-                zaVar.setAlpha(z ? 1.0f : 0.0f);
-                zaVar.setScaleX(z ? 1.0f : 0.65f);
-                zaVar.setScaleY(z ? 1.0f : 0.65f);
-                invalidate();
-            }
-            if (z && this.M) {
-                this.M = false;
-                invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.n.a(0.1f);
-        canvas.save();
-        float width = getWidth() - an.M(42.0f);
-        float height = getHeight() - an.M(34.0f);
-        float width2 = getWidth() - an.M(12.0f);
-        float height2 = getHeight() - an.M(4.0f);
-        RectF rectF = this.r;
-        rectF.set(width, height, width2, height2);
-        RectF rectF2 = this.s;
-        rectF2.set(rectF);
-        rectF2.inset(-an.M(8.0f), -an.M(8.0f));
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        b(canvas, rectF, rectF.width() / 2.0f, 1.0f);
-        float M = an.M(2.0f);
-        Paint paint = this.w;
-        paint.setStrokeWidth(M);
-        paint.setAlpha(q28.d4);
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) - an.M(0.9f), paint);
-        vmd vmdVar = this.x;
-        za zaVar = this.b;
-        if (vmdVar != null) {
-            vmdVar.c(rectF.centerX() - (this.x.c / 2.0f), rectF.centerY() - an.M(0.6f), 1.0f - zaVar.getAlpha(), -1, canvas);
-        }
-        if (zaVar.getAlpha() > 0.0f) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), rectF.centerY());
-            paint.setAlpha((int) (zaVar.getAlpha() * 255.0f));
-            canvas.drawPath(this.y, paint);
-            canvas.restore();
-        }
-        canvas.restore();
-        if (this.O != null) {
-            float e = this.N.e(this.M);
-            if (e > 0.0f) {
-                float V1 = an.V1(0.6f, 1.0f, e);
-                float j = this.O.j() + an.M(11.0f) + an.M(11.0f);
-                float M2 = an.M(32.0f);
-                float f = rectF.right - j;
-                float M3 = (rectF.top - an.M(9.66f)) - M2;
-                float f2 = rectF.right;
-                float M4 = rectF.top - an.M(9.66f);
-                RectF rectF3 = this.J;
-                rectF3.set(f, M3, f2, M4);
-                rectF3.set(rectF3.right - (rectF3.width() * V1), rectF3.bottom - (rectF3.height() * V1), rectF3.right, rectF3.bottom);
-                rectF3.offset(0.0f, (1.0f - e) * an.M(4.0f));
-                this.L.rewind();
-                float M5 = an.M(8.0f);
-                float f3 = rectF3.left;
-                float f4 = rectF3.top;
-                RectF rectF4 = this.K;
-                rectF4.set(f3, f4, f3 + M5, f4 + M5);
-                this.L.arcTo(rectF4, 180.0f, 90.0f, false);
-                float f5 = rectF3.right;
-                float f6 = rectF3.top;
-                rectF4.set(f5 - M5, f6, f5, f6 + M5);
-                this.L.arcTo(rectF4, 270.0f, 90.0f, false);
-                float f7 = rectF3.right;
-                float f8 = rectF3.bottom;
-                rectF4.set(f7 - M5, f8 - M5, f7, f8);
-                this.L.arcTo(rectF4, 0.0f, 90.0f, false);
-                this.L.lineTo(rectF3.right - an.M(8.0f), rectF3.bottom);
-                this.L.lineTo(rectF3.right - an.M(14.5f), rectF3.bottom + an.M(5.66f));
-                this.L.lineTo(rectF3.right - an.M(21.0f), rectF3.bottom);
-                float f9 = rectF3.left;
-                float f10 = rectF3.bottom;
-                rectF4.set(f9, f10 - M5, f9 + M5, f10);
-                this.L.arcTo(rectF4, 90.0f, 90.0f, false);
-                this.L.close();
-                rectF3.bottom += an.M(5.66f);
-                canvas.save();
-                canvas.clipPath(this.L);
-                b(canvas, rectF3, M5, e);
-                canvas.restore();
-                canvas.save();
-                canvas.scale(V1, V1, rectF3.right, rectF3.bottom);
-                this.O.c((rectF.right - j) + an.M(11.0f), (rectF.top - an.M(9.66f)) - (M2 / 2.0f), e, -1, canvas);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        za zaVar = this.b;
-        if (view != zaVar) {
-            return super.drawChild(canvas, view, j);
-        }
-        float x = zaVar.getX();
-        float y = zaVar.getY();
-        float x2 = zaVar.getX() + zaVar.getWidth();
-        float y2 = zaVar.getY() + zaVar.getHeight();
-        RectF rectF = this.H;
-        rectF.set(x, y, x2, y2);
-        an.j3(rectF, zaVar.getScaleX(), zaVar.getPivotX() + zaVar.getX(), zaVar.getPivotY() + zaVar.getY());
-        b(canvas, rectF, an.M(10.0f), zaVar.getAlpha());
-        this.P.rewind();
-        this.P.addRoundRect(rectF, an.M(10.0f), an.M(10.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.P);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        za zaVar = this.b;
-        zaVar.setPivotX(zaVar.getWidth() - an.M(15.0f));
-        zaVar.setPivotY(zaVar.getHeight());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(176.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = this.r.contains(motionEvent.getX(), motionEvent.getY());
-        int action = motionEvent.getAction();
-        o71 o71Var = this.n;
-        if (action == 0) {
-            o71Var.c(contains);
-            if (this.Q && !contains) {
-                if (!this.H.contains(motionEvent.getX(), motionEvent.getY())) {
-                    d(false, true);
-                    return true;
+            if (Build.VERSION.SDK_INT >= 26) {
+                ArrayList arrayList2 = this.f;
+                int size3 = arrayList2.size();
+                while (i < size3) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    ow7.a(a, ((sw7) obj2).b());
                 }
             }
-        } else if (motionEvent.getAction() == 2) {
-            if (!contains) {
-                o71Var.c(false);
+            if (this.i.booleanValue() || Build.VERSION.SDK_INT >= 28) {
+                nw7.c(a, this.h);
             }
-        } else if (motionEvent.getAction() == 1) {
-            if (o71Var.i) {
-                d(!this.Q, true);
+            if (Build.VERSION.SDK_INT >= 28) {
+                pw7.b(a, this.i.booleanValue());
             }
-            o71Var.c(false);
-        } else if (motionEvent.getAction() == 3) {
-            o71Var.c(false);
-        }
-        return o71Var.i || super.onTouchEvent(motionEvent);
-    }
-
-    public void setSelected(int i) {
-        if (this.f == i) {
+            a.setBuilder(builder);
             return;
         }
-        this.f = i;
-        an.e0(this.b, new dt0(this, i, (byte) 2));
+        int size4 = arrayList.size() - 1;
+        while (true) {
+            if (size4 >= 0) {
+                sw7Var = (sw7) arrayList.get(size4);
+                if (!TextUtils.isEmpty(sw7Var.c.a)) {
+                    break;
+                } else {
+                    size4--;
+                }
+            } else {
+                sw7Var = !arrayList.isEmpty() ? (sw7) h50.g(1, arrayList) : null;
+            }
+        }
+        if (this.h != null && this.i.booleanValue()) {
+            builder.setContentTitle(this.h);
+        } else if (sw7Var != null) {
+            builder.setContentTitle("");
+            builder.setContentTitle(sw7Var.c.a);
+        }
+        if (sw7Var != null) {
+            builder.setContentText(this.h != null ? d(sw7Var) : sw7Var.a);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (this.h == null) {
+            for (int size5 = arrayList.size() - 1; size5 >= 0; size5--) {
+                if (((sw7) arrayList.get(size5)).c.a != null) {
+                }
+            }
+            z = false;
+            for (size = arrayList.size() - 1; size >= 0; size--) {
+                sw7 sw7Var2 = (sw7) arrayList.get(size);
+                CharSequence d = z ? d(sw7Var2) : sw7Var2.a;
+                if (size != arrayList.size() - 1) {
+                    spannableStringBuilder.insert(0, (CharSequence) "\n");
+                }
+                spannableStringBuilder.insert(0, d);
+            }
+            new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
+        }
+        z = true;
+        while (size >= 0) {
+        }
+        new Notification.BigTextStyle(builder).setBigContentTitle(null).bigText(spannableStringBuilder);
+    }
+
+    @Override // uw7
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    }
+
+    public final SpannableStringBuilder d(sw7 sw7Var) {
+        String str = sj0.b;
+        sj0 sj0Var = TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1 ? sj0.e : sj0.d;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = sw7Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
+            }
+        }
+        SpannableStringBuilder c = sj0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = sw7Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
+        }
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) sj0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public tw7(of8 of8Var) {
+        if (!TextUtils.isEmpty(of8Var.a)) {
+            this.g = of8Var;
+        } else {
+            ji6.l("User's name must not be empty.");
+            throw null;
+        }
     }
 }

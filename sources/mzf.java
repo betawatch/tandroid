@@ -1,19 +1,136 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class mzf implements f68 {
-    public static final mzf a = new mzf();
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mzf implements View.OnApplyWindowInsetsListener {
+    public final ezf a;
+    public g0g b;
+
+    public mzf(FrameLayout frameLayout, ezf ezfVar) {
+        g0g g0gVar;
+        this.a = ezfVar;
+        WeakHashMap weakHashMap = fef.a;
+        g0g a = ydf.a(frameLayout);
+        if (a != null) {
+            int i = Build.VERSION.SDK_INT;
+            g0gVar = (i >= 34 ? new vzf(a) : i >= 30 ? new uzf(a) : i >= 29 ? new tzf(a) : new szf(a)).b();
+        } else {
+            g0gVar = null;
+        }
+        this.b = g0gVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        int[] iArr;
+        boolean z;
+        if (!view.isLaidOut()) {
+            this.b = g0g.h(view, windowInsets);
+            return view.getTag(R.id.tag_on_apply_window_listener) != null ? windowInsets : view.onApplyWindowInsets(windowInsets);
         }
-        throw null;
+        g0g h = g0g.h(view, windowInsets);
+        d0g d0gVar = h.a;
+        g0g g0gVar = this.b;
+        if (g0gVar == null) {
+            WeakHashMap weakHashMap = fef.a;
+            g0gVar = ydf.a(view);
+            this.b = g0gVar;
+        }
+        if (g0gVar == null) {
+            this.b = h;
+            if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
+            }
+        } else {
+            ezf i = nzf.i(view);
+            if (i == null || !Objects.equals(i.a, h)) {
+                int[] iArr2 = new int[1];
+                int[] iArr3 = new int[1];
+                g0g g0gVar2 = this.b;
+                int i2 = 1;
+                while (i2 <= 512) {
+                    dx5 f = d0gVar.f(i2);
+                    dx5 f2 = g0gVar2.a.f(i2);
+                    int i3 = f.a;
+                    int i4 = f.d;
+                    int i5 = f.c;
+                    int i6 = f.b;
+                    int i7 = f2.a;
+                    int i8 = f2.d;
+                    int i9 = f2.c;
+                    int i10 = f2.b;
+                    if (i3 > i7 || i6 > i10 || i5 > i9 || i4 > i8) {
+                        iArr = iArr2;
+                        z = true;
+                    } else {
+                        iArr = iArr2;
+                        z = false;
+                    }
+                    if (z != (i3 < i7 || i6 < i10 || i5 < i9 || i4 < i8)) {
+                        if (z) {
+                            iArr[0] = iArr[0] | i2;
+                        } else {
+                            iArr3[0] = iArr3[0] | i2;
+                        }
+                    }
+                    i2 <<= 1;
+                    iArr2 = iArr;
+                }
+                boolean z2 = false;
+                int i11 = iArr2[0];
+                int i12 = iArr3[0];
+                int i13 = i11 | i12;
+                if (i13 == 0) {
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
+                } else {
+                    g0g g0gVar3 = this.b;
+                    rzf rzfVar = new rzf(i13, (i11 & 8) != 0 ? nzf.e : (i12 & 8) != 0 ? nzf.f : (i11 & 519) != 0 ? nzf.g : (i12 & 519) != 0 ? nzf.h : null, (i13 & 8) != 0 ? 160L : 250L);
+                    rzfVar.a.d(0.0f);
+                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(rzfVar.a.a());
+                    dx5 f3 = d0gVar.f(i13);
+                    dx5 f4 = g0gVar3.a.f(i13);
+                    int min = Math.min(f3.a, f4.a);
+                    int i14 = f3.b;
+                    int i15 = f4.b;
+                    int min2 = Math.min(i14, i15);
+                    int i16 = f3.c;
+                    int i17 = f4.c;
+                    int min3 = Math.min(i16, i17);
+                    int i18 = f3.d;
+                    int i19 = f4.d;
+                    ck9 ck9Var = new ck9(dx5.b(min, min2, min3, Math.min(i18, i19)), dx5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), z2, (byte) 15);
+                    nzf.f(view, rzfVar, h, false);
+                    duration.addUpdateListener(new lzf(rzfVar, h, g0gVar3, i13, view));
+                    duration.addListener(new e98((Object) rzfVar, view, (byte) 28));
+                    te1 te1Var = new te1(view, rzfVar, ck9Var, duration, (byte) 1);
+                    if (view != null) {
+                        k28 k28Var = new k28(view, te1Var);
+                        view.getViewTreeObserver().addOnPreDrawListener(k28Var);
+                        view.addOnAttachStateChangeListener(k28Var);
+                    } else {
+                        i1g.h("view == null");
+                    }
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
+                }
+            } else if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
+            }
+        }
+        return windowInsets;
     }
 }

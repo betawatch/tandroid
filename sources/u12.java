@@ -1,36 +1,68 @@
 // default package
 
-import org.telegram.ui.Components.l;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u12 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l b;
-    public final /* synthetic */ a22 c;
+public final class u12 extends FrameLayout {
+    private final Path a;
+    public final bl2 b;
+    public int c;
+    public final /* synthetic */ v22 d;
 
-    public /* synthetic */ u12(l lVar, a22 a22Var, byte b) {
-        this.a = b;
-        this.b = lVar;
-        this.c = a22Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u12(v22 v22Var, Context context) {
+        super(context);
+        this.d = v22Var;
+        this.a = new Path();
+        this.b = new bl2((byte) 17);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a22 a22Var = this.c;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                lVar.removeView(a22Var);
-                if (lVar.a == a22Var) {
-                    lVar.a = null;
-                    break;
-                }
-                break;
-            default:
-                lVar.removeView(a22Var);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        v22 v22Var = this.d;
+        in0 in0Var = v22Var.N1;
+        if (in0Var != null) {
+            in0Var.setBounds(0, (int) v22Var.c3, getMeasuredWidth(), getMeasuredHeight());
+            in0Var.draw(canvas);
         }
+        float M = nm.M(20.0f);
+        int M2 = nm.M(7.0f);
+        int M3 = nm.M(7.0f);
+        RectF rectF = nm.P;
+        float f = M2;
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, yv7.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), nm.M(6.0f) + M2);
+        bl2 bl2Var = this.b;
+        bl2Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - nm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        bl2Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        ImageView imageView = this.d.F0;
+        int top = i5 - imageView.getTop();
+        super.onLayout(z, i, i2, i3, i4);
+        this.c = getHeight();
+        if (imageView.getVisibility() != 0 || getHeight() - imageView.getTop() == top) {
+            return;
+        }
+        imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
+        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(h63.h).start();
     }
 }

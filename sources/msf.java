@@ -1,160 +1,97 @@
 // default package
 
-import j$.util.Map;
-import java.io.Serializable;
-import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class msf implements Map, Serializable, j$.util.Map {
-    public static final Map.Entry[] b = new Map.Entry[0];
-    public transient wsf a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class msf extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public hpf c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    @Override // java.util.Map
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final wsf entrySet() {
-        wsf wsfVar = this.a;
-        if (wsfVar == null) {
-            xtf xtfVar = (xtf) this;
-            wsfVar = xtfVar.isEmpty() ? ewf.J : new ptf(xtfVar);
-            this.a = wsfVar;
+    public msf(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setSingleLine(true);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(21);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(nm.r1("fonts/rmedium.ttf"));
+        addView(textView);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImportantForAccessibility(2);
+        addView(imageView, nqh.c(16.0f, 16));
+    }
+
+    public final void a() {
+        float height = (((getHeight() * 0.5f) - nm.M(19.0f)) * this.d) + nm.M(19.0f);
+        float width = getWidth() - (c() * 0.5f);
+        TextView textView = this.a;
+        textView.setPivotX(textView.getWidth());
+        textView.setPivotY(textView.getHeight() * 0.5f);
+        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
+        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
+        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
+        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
+        ImageView imageView = this.b;
+        imageView.setTranslationX(width - nm.M(8.0f));
+        imageView.setTranslationY(height - nm.M(8.0f));
+        imageView.setAlpha(1.0f - this.d);
+        hpf hpfVar = this.c;
+        if (hpfVar != null) {
+            hpfVar.setTranslationX(width - nm.M(20.0f));
+            this.c.setTranslationY(height - nm.M(20.0f));
+            this.c.setPivotX(nm.M(20.0f));
+            this.c.setPivotY(nm.M(20.0f));
+            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
+            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
+            this.c.setAlpha(this.f ? 0.0f : this.d);
         }
-        return wsfVar;
     }
 
-    @Override // java.util.Map
-    public final void clear() {
-        throw new UnsupportedOperationException();
+    public final float b() {
+        return ((nm.M(7.0f) - nm.M(2.0f)) * this.d) + nm.M(2.0f);
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
+    public final float c() {
+        return ((nm.M(23.0f) - nm.M(16.0f)) * this.d) + nm.M(16.0f);
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return get(obj) != null;
-    }
-
-    @Override // java.util.Map
-    public final boolean containsValue(Object obj) {
-        return ((xtf) this).d.contains(obj);
-    }
-
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.a;
+        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
+        this.b.layout(0, 0, nm.M(16.0f), nm.M(16.0f));
+        hpf hpfVar = this.c;
+        if (hpfVar != null) {
+            hpfVar.layout(0, 0, nm.M(40.0f), nm.M(40.0f));
         }
-        if (obj instanceof java.util.Map) {
-            return ((xtf) this).entrySet().equals(((java.util.Map) obj).entrySet());
+        a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), TLObject.FLAG_30);
+        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), TLObject.FLAG_30));
+        hpf hpfVar = this.c;
+        if (hpfVar != null) {
+            hpfVar.measure(View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), TLObject.FLAG_30));
         }
-        return false;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    @Override // java.util.Map
-    public abstract Object get(Object obj);
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final Object getOrDefault(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        return obj3 != null ? obj3 : obj2;
-    }
-
-    @Override // java.util.Map
-    public final int hashCode() {
-        return fch.a(entrySet());
-    }
-
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        return ((xtf) this).size() == 0;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.-CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    public final String toString() {
-        xtf xtfVar = (xtf) this;
-        int size = xtfVar.size();
-        if (size < 0) {
-            no6.j(uwb.i(size, "size cannot be negative but was: "));
-            return null;
-        }
-        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
-        sb.append('{');
-        boolean z = true;
-        for (Map.Entry entry : xtfVar.entrySet()) {
-            if (!z) {
-                sb.append(", ");
-            }
-            sb.append(entry.getKey());
-            sb.append('=');
-            sb.append(entry.getValue());
-            z = false;
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.-CC.$default$replace(this, obj, obj2, obj3);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
-        return Map.-CC.$default$remove(this, obj, obj2);
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + emb.A(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(nm.M(40.0f), i2));
     }
 }

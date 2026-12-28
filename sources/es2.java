@@ -1,38 +1,58 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class es2 implements cge, dge, v68, ds7 {
-    public final /* synthetic */ hs2 a;
+public final /* synthetic */ class es2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ls2 b;
 
-    public /* synthetic */ es2(hs2 hs2Var) {
-        this.a = hs2Var;
+    public /* synthetic */ es2(ls2 ls2Var, byte b) {
+        this.a = b;
+        this.b = ls2Var;
     }
 
-    @Override // v68
-    public final h8f C1(View view, h8f h8fVar) {
-        r26 f = h8fVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return h8f.b;
-    }
-
-    @Override // dge
-    public final Boolean e(zae zaeVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.l0(zaeVar, view));
-    }
-
-    @Override // cge
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.k0((zae) obj);
-    }
-
-    @Override // ds7
-    public final void p(boolean z) {
-        hs2 hs2Var = this.a;
-        hs2Var.finishFragment();
-        hs2Var.getNotificationCenter().k(q28.L2, Long.valueOf(-hs2Var.c), null, hs2Var.M, Boolean.valueOf(z));
+    public final void a() {
+        byte b = this.a;
+        ls2 ls2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((aq) ls2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    fs2 fs2Var = ls2Var.x;
+                    HashMap hashMap = fs2Var.b;
+                    HashMap hashMap2 = fs2Var.a;
+                    Bundle bundle = fs2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        fs2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            fs2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                bu4 bu4Var = (bu4) ((cu4) ls2Var).N.b;
+                bu4Var.d.b(bu4Var, bu4Var, null);
+                break;
+        }
     }
 }

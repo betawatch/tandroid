@@ -1,27 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class z94 extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class z94 implements kaf, xo8 {
+    public kaf a;
+    public z94 b;
 
-    static {
-        yae.h(new z94());
+    @Override // kaf
+    public final void a(long j, long j2, dt4 dt4Var, MediaFormat mediaFormat) {
+        kaf kafVar = this.a;
+        if (kafVar != null) {
+            kafVar.a(j, j2, dt4Var, mediaFormat);
+        }
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        aa4 aa4Var = (aa4) view;
-        aa4Var.n = (ege) zaeVar.H;
-        aa4Var.r = zaeVar;
-        aa4Var.b(zaeVar.A, false);
+    public final void b() {
+        z94 z94Var = this.b;
+        if (z94Var != null) {
+            z94Var.b();
+        }
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new aa4(context, bqdVar);
+    public final void c() {
+        z94 z94Var = this.b;
+        if (z94Var != null) {
+            z94Var.c();
+        }
+    }
+
+    @Override // xo8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (kaf) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (z94) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            wte.g();
+        }
     }
 }

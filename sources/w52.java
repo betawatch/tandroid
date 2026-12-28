@@ -1,12 +1,66 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface w52 {
-    void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
+public final class w52 extends ag9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a62 b;
 
-    void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
+    public /* synthetic */ w52(a62 a62Var, byte b) {
+        this.a = b;
+        this.b = a62Var;
+    }
+
+    @Override // ag9
+    public final void a(RecyclerView recyclerView, int i) {
+        ue9 ue9Var;
+        byte b = this.a;
+        a62 a62Var = this.b;
+        switch (b) {
+            case 0:
+                ov ovVar = a62Var.j0;
+                v22 v22Var = a62Var.d;
+                boolean z = i != 0;
+                a62Var.f0 = z;
+                if (!z && a62Var.d0 != null) {
+                    a62Var.d0 = null;
+                }
+                if (i == 0) {
+                    int q0 = v22Var.q0();
+                    int i2 = v22Var.s;
+                    if (((v22Var.i3.b[0] - i2) - q0) + i2 < v22Var.N0() && (ue9Var = (ue9) ovVar.N(0)) != null) {
+                        View view = ue9Var.a;
+                        if (view.getTop() > 0) {
+                            ovVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (i == 1 && a62Var.x0 && a62Var.y0) {
+                    v22 v22Var2 = a62Var.d;
+                    v22Var2.j(v22Var2.getCurrentFocus());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // ag9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                a62 a62Var = this.b;
+                a62Var.x0();
+                if (a62Var.d0 != null) {
+                    a62Var.e0 += i2;
+                }
+                a62Var.d.q1(a62Var, i2);
+                break;
+        }
+    }
 }

@@ -1,33 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f73 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g73 b;
-    public final /* synthetic */ q45 c;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ f73(g73 g73Var, q45 q45Var, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class f73 extends ImageView {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final /* synthetic */ Object c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f73(Object obj, Context context, Object obj2, byte b) {
+        super(context);
         this.a = b;
-        this.b = g73Var;
-        this.c = q45Var;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        q45 q45Var = this.c;
-        g73 g73Var = this.b;
-        switch (b) {
-            case 0:
-                g73Var.e().v(q45Var);
-                break;
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
             case 1:
-                g73Var.e().v(q45Var);
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), nm.M(360.0f));
+                ns5 ns5Var = (ns5) this.c;
+                if (ns5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(nm.M(120.0f), ((((ns5Var.a.getHeight() - ns5Var.a.getPaddingTop()) - ns5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - nm.M(16.0f)));
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
                 break;
             default:
-                g73Var.e().v(q45Var);
+                super.onMeasure(i, i2);
                 break;
         }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                h73 h73Var = (h73) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (h73Var.n || h73Var.f)) {
+                    h73Var.n = false;
+                    h73Var.f = false;
+                    removeCallbacks(h73Var.r);
+                    removeCallbacks(h73Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((bf3) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f73(vc9 vc9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = vc9Var;
     }
 }

@@ -1,117 +1,79 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.StateSet;
-import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ln2 extends ip {
-    public final Rect s;
-    public Drawable w;
-    public boolean x;
+public final class ln2 extends kp4 {
+    public static int c0;
+    public final /* synthetic */ byte b0;
 
-    public ln2(Context context) {
-        super(context, false, false, false);
-        this.s = new Rect();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ln2(Context context, wie wieVar, byte b) {
+        super(context, wieVar);
+        this.b0 = b;
     }
 
-    public Rect getClickBounds() {
-        return this.s;
-    }
-
-    @Override // ip, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.w != null) {
-            Rect bounds = getDrawable().getBounds();
-            Rect rect = this.s;
-            rect.set(bounds);
-            int ceil = (int) Math.ceil(getDrawable().c());
-            if (getDrawable().b == 3) {
-                rect.right = rect.left + ceil;
-            } else if (getDrawable().b == 5) {
-                rect.left = rect.right - ceil;
-            } else if (getDrawable().b == 17) {
-                int i = (rect.left + rect.right) / 2;
-                int i2 = ceil / 2;
-                rect.left = i - i2;
-                rect.right = i + i2;
+    public static int g(View view) {
+        int i = 0;
+        if (view.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view.getParent();
+            int i2 = 0;
+            while (i < viewGroup.getChildCount()) {
+                View childAt = viewGroup.getChildAt(i);
+                if ((childAt instanceof upf) && childAt.getMeasuredHeight() > 0) {
+                    i2 = Math.max(i2, childAt.getMeasuredHeight());
+                }
+                i++;
             }
-            rect.left -= getPaddingLeft();
-            rect.top -= getPaddingTop();
-            rect.right = getPaddingRight() + rect.right;
-            rect.bottom = getPaddingBottom() + rect.bottom;
-            this.w.setBounds(rect);
-            this.w.draw(canvas);
+            i = i2;
         }
-        super.onDraw(canvas);
+        return i > 0 ? i : c0;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (motionEvent.getAction() == 0 && contains) {
-            this.x = true;
-            Drawable drawable = this.w;
-            if (drawable != null) {
-                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
-                this.w.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-            }
-            invalidate();
-            return contains;
+    @Override // kp4
+    public final int getColumnsCount() {
+        switch (this.b0) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
+            default:
+                return super.getColumnsCount();
         }
-        if (motionEvent.getAction() == 1) {
-            if (this.x && contains) {
-                callOnClick();
-            }
-            this.x = false;
-            Drawable drawable2 = this.w;
-            if (drawable2 != null) {
-                drawable2.setState(StateSet.NOTHING);
-                return contains;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.x = false;
-            Drawable drawable3 = this.w;
-            if (drawable3 != null) {
-                drawable3.setState(StateSet.NOTHING);
-            }
-        }
-        return contains;
     }
 
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+    @Override // kp4
+    public final int getViewType() {
+        switch (this.b0) {
+            case 3:
+                return 2;
+            default:
+                return super.getViewType();
         }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
     }
 
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        Drawable drawable2 = this.w;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+    @Override // kp4, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.b0) {
+            case 0:
+                int g = g(this);
+                if (g > 0) {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), g);
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(104.0f));
+                break;
         }
-        this.w = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.w || super.verifyDrawable(drawable);
     }
 }

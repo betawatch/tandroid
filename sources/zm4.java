@@ -1,34 +1,48 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zm4 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yn4 b;
-
-    public /* synthetic */ zm4(yn4 yn4Var, byte b) {
-        this.a = b;
-        this.b = yn4Var;
-    }
-
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        yn4 yn4Var = this.b;
-        switch (b) {
-            case 0:
-                yn4Var.finishFragment();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class zm4 extends y50 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public zm4(int i, String str) {
+        super(str, r0);
+        String str2;
+        switch (i) {
+            case 55501:
+                str2 = "The carrier associated with this SIM is not supported.";
                 break;
-            case 1:
-            case 3:
-                yn4Var.A0((TL_chatlists.TL_exportedChatlistInvite) obj);
+            case 55502:
+                str2 = "Invalid digital credential response.";
                 break;
-            case 2:
+            case 55503:
+                str2 = "Integrity check failed in an unexpected place.";
+                break;
+            case 55504:
+                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
+                break;
+            case 55505:
+                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
+                break;
+            case 55506:
+                str2 = "The Android Credential Manager has failed unexpectedly.";
+                break;
+            case 55507:
+                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
+                break;
+            case 55508:
+                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
+                break;
+            case 55509:
+                str2 = "An Activity context is required to call this API.";
+                break;
             default:
-                yn4Var.z0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                str2 = "An unexpected error has occurred.";
                 break;
         }
+        Throwable th = new Throwable(str2);
+        dvh.g(str, "Detail message must not be empty");
     }
 }

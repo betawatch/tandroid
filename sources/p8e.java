@@ -1,42 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class p8e {
-    public final /* synthetic */ y8e a;
-    public final /* synthetic */ b9e b;
+public final class p8e extends TLMethod {
+    public p5c join_as;
+    public p5c peer;
 
-    public p8e(b9e b9eVar, y8e y8eVar) {
-        this.b = b9eVar;
-        this.a = y8eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public final int a() {
-        return this.b.s.w;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.saveDefaultGroupCallJoinAs";
     }
 
-    public final void b(boolean z) {
-        b9e b9eVar = this.b;
-        r8e r8eVar = b9eVar.n;
-        if (z) {
-            un9 adapter = r8eVar.getAdapter();
-            jnb jnbVar = b9eVar.w;
-            if (adapter == jnbVar) {
-                return;
-            } else {
-                r8eVar.setAdapter(jnbVar);
-            }
-        } else {
-            un9 adapter2 = r8eVar.getAdapter();
-            a9e a9eVar = b9eVar.s;
-            if (adapter2 == a9eVar) {
-                return;
-            } else {
-                r8eVar.setAdapter(a9eVar);
-            }
-        }
-        if (r8eVar.getAdapter().b() > 0) {
-            b9eVar.r.h1(0, an.M(58.0f) + (-r8eVar.getPaddingTop()) + b9eVar.I, false);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1465786252);
+        this.peer.serializeToStream(outputSerializedData);
+        this.join_as.serializeToStream(outputSerializedData);
     }
 }

@@ -1,27 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e7e implements xb6, wb6 {
-    public final /* synthetic */ z7e a;
-    public final /* synthetic */ hh7 b;
-    public final /* synthetic */ p41 c;
-    public final /* synthetic */ jt2 d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ e7e(z7e z7eVar, hh7 hh7Var, p41 p41Var, jt2 jt2Var) {
-        this.a = z7eVar;
-        this.b = hh7Var;
-        this.c = p41Var;
-        this.d = jt2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class e7e extends TLMethod {
+    public long amount;
+    public String slug;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return vfd.a(inputSerializedData, i, z);
     }
 
-    @Override // xb6
-    public final void a(String str) {
-        an.h3(new qeb(this.a, this.b, str, this.c, this.d, (byte) 11));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.updateStarGiftOnchainPrice";
     }
 
-    @Override // wb6
-    public final void n(Exception exc) {
-        an.h3(new nab((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 18));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1035934769);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

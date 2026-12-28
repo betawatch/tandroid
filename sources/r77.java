@@ -1,55 +1,63 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class r77 extends zl3 {
-    public boolean E0 = false;
-    public cr F0;
-    public r87 G0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class r77 implements Comparator {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
 
-    public r77() {
-        this.u0 = true;
-        Dialog dialog = this.z0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    public r77(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override // zl3, xx4
-    public final void I() {
-        super.I();
-        cr crVar = this.F0;
-        if (crVar == null || this.E0) {
-            return;
-        }
-        ((q77) crVar).i(false);
-    }
-
-    @Override // zl3
-    public final Dialog P() {
-        if (this.E0) {
-            l87 l87Var = new l87(n());
-            this.F0 = l87Var;
-            l87Var.i(this.G0);
-        } else {
-            this.F0 = new q77(n());
-        }
-        return this.F0;
-    }
-
-    @Override // xx4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.Y = true;
-        cr crVar = this.F0;
-        if (crVar != null) {
-            if (this.E0) {
-                ((l87) crVar).j();
+    public final int a(w77 w77Var) {
+        TLRPC.Document document = w77Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i >= Math.min(20, arrayList2.size())) {
+                        return -1;
+                    }
+                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                        return (arrayList2.size() - i) + 1000000;
+                    }
+                    i++;
+                }
             } else {
-                ((q77) crVar).s();
+                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                    return i2 + 2000000;
+                }
+                i2++;
             }
         }
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        w77 w77Var = (w77) obj;
+        w77 w77Var2 = (w77) obj2;
+        boolean V2 = xa7.V2(w77Var.a, true);
+        if (V2 == xa7.V2(w77Var2.a, true)) {
+            int a = a(w77Var);
+            int a2 = a(w77Var2);
+            if (a > a2) {
+                return -1;
+            }
+            if (a >= a2) {
+                return 0;
+            }
+        } else if (V2) {
+            return -1;
+        }
+        return 1;
     }
 }

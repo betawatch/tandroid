@@ -1,33 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wif extends tt2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ vt2 h;
+import org.telegram.messenger.voip.VoIPService;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wif(vt2 vt2Var, byte b) {
-        super(vt2Var, (char) 0);
-        this.f = b;
-        this.h = vt2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wif implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+
+    public /* synthetic */ wif(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    @Override // tt2
-    public final Object b(int i) {
-        byte b = this.f;
-        vt2 vt2Var = this.h;
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                Object[] objArr = vt2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new ujf(vt2Var, i);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                break;
             default:
-                Object[] objArr2 = vt2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                break;
         }
     }
 }

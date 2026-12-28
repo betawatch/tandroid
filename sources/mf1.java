@@ -1,63 +1,18 @@
 // default package
 
-import androidx.car.app.g;
-import androidx.car.app.media.OpenMicrophoneResponse;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class mf1 {
-    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
-    public static final String AUDIO_CONTENT_MIME = "audio/l16";
-    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
-    private static final int RECORDSTATE_RECORDING = 1;
-    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
-    private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
-    private OpenMicrophoneResponse mOpenMicrophoneResponse;
-    private int mRecordingState = 0;
-    private final Object mRecordingStateLock = new Object();
+public final class mf1 {
+    public static final ua c = new ua((byte) 18);
+    public final j63 a;
+    public final int b;
 
-    public static mf1 create(g gVar) {
-        throw null;
+    public mf1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
+        this.a = new j63(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, z ? i3 : -16777216, TLObject.FLAG_31, 0.0f, 0);
+        this.b = i4;
     }
-
-    public int read(byte[] bArr, int i, int i2) {
-        synchronized (this.mRecordingStateLock) {
-            int i3 = this.mRecordingState;
-            if (i3 == 0) {
-                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
-            }
-            if (i3 != 2) {
-                return readInternal(bArr, i, i2);
-            }
-            return -1;
-        }
-    }
-
-    public abstract int readInternal(byte[] bArr, int i, int i2);
-
-    public void startRecording() {
-        synchronized (this.mRecordingStateLock) {
-            if (this.mRecordingState == 0) {
-                throw null;
-            }
-            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
-        }
-    }
-
-    public void stopRecording() {
-        synchronized (this.mRecordingStateLock) {
-            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
-            if (openMicrophoneResponse != null) {
-                if (this.mRecordingState != 2) {
-                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
-                }
-                this.mOpenMicrophoneResponse = null;
-            }
-            stopRecordingInternal();
-            this.mRecordingState = 0;
-        }
-    }
-
-    public abstract void stopRecordingInternal();
 }

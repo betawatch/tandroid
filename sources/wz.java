@@ -1,49 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wz implements bd9 {
-    public final byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class wz {
+    public static final wz j = new wz(0, 0, 0, 0, 0, 0, 0, 0, false);
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wz(int i) {
-        this.a = i;
+    public wz(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return bd9.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof bd9)) {
-            return false;
-        }
-        bd9 bd9Var = (bd9) obj;
-        return this.a == bd9Var.tag() && ad9.a.equals(bd9Var.intEncoding());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (ad9.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // bd9
-    public final ad9 intEncoding() {
-        return ad9.a;
-    }
-
-    @Override // bd9
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ad9.a + ')';
+        StringBuilder sb = new StringBuilder("SheetInsets{");
+        sb.append(this.b);
+        sb.append(",");
+        sb.append(this.c);
+        sb.append(",");
+        sb.append(this.d);
+        sb.append(",");
+        sb.append(this.e);
+        sb.append(" nav=");
+        sb.append(this.f);
+        sb.append(" ime=");
+        sb.append(this.g);
+        sb.append(" corners=");
+        sb.append(this.h);
+        sb.append(",");
+        sb.append(this.i);
+        return h50.k(sb, this.a ? "" : " none", "}");
     }
 }

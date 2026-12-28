@@ -1,30 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qb8 implements Runnable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qb8 implements d8f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rtb b;
+    public final /* synthetic */ uc8 b;
 
-    public /* synthetic */ qb8(rtb rtbVar, byte b) {
+    public /* synthetic */ qb8(uc8 uc8Var, byte b) {
         this.a = b;
-        this.b = rtbVar;
+        this.b = uc8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // d8f
+    public final void a(Object obj) {
         byte b = this.a;
-        rtb rtbVar = this.b;
+        uc8 uc8Var = this.b;
         switch (b) {
             case 0:
-                ic8 ic8Var = rtbVar.U1;
-                if (ic8Var != null) {
-                    ic8Var.E0();
+                Integer num = (Integer) obj;
+                ms1 ms1Var = uc8Var.M;
+                if (ms1Var != null) {
+                    ms1Var.E(num.intValue());
                     break;
                 }
                 break;
             default:
-                rtbVar.k2.t1.setVisibility(8);
+                uc8Var.r = false;
+                uc8Var.U.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    uc8Var.I0();
+                    uc8Var.finishFragment();
+                    uc8Var.Q0();
+                    break;
+                }
                 break;
         }
     }

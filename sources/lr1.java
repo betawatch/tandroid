@@ -1,44 +1,67 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lr1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ qx1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+public final class lr1 extends d21 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ od2 f;
+    public final /* synthetic */ yv1 g;
 
-    public /* synthetic */ lr1(qx1 qx1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = qx1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public /* synthetic */ lr1(yv1 yv1Var, int i, od2 od2Var, byte b) {
+        this.d = b;
+        this.g = yv1Var;
+        this.e = i;
+        this.f = od2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        qx1 qx1Var = this.b;
-        switch (b) {
+    @Override // d21
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                qx1Var.v9(tL_attachMenuBot, tL_error, user);
+                if (!z) {
+                    nm.i3(new xe((Object) this, this.e, (byte) 16), 240L);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    nm.i3(new xe((Object) this, this.e, (byte) 19), 240L);
+                    break;
+                }
                 break;
             default:
-                qx1Var.t9(tL_attachMenuBot, tL_error, user);
+                if (!z) {
+                    nm.i3(new xe((Object) this, this.e, (byte) 20), 240L);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ lr1(qx1 qx1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = qx1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
+    @Override // d21
+    public final void d() {
+        byte b = this.d;
+        od2 od2Var = this.f;
+        int i = this.e;
+        yv1 yv1Var = this.g;
+        switch (b) {
+            case 0:
+                yv1Var.Gc = i;
+                yv1Var.Hc = 6;
+                od2Var.invalidate();
+                break;
+            case 1:
+                yv1Var.Gc = i;
+                yv1Var.Hc = 5;
+                yv1Var.Jc = null;
+                od2Var.invalidate();
+                break;
+            default:
+                yv1Var.Gc = i;
+                yv1Var.Hc = 7;
+                od2Var.invalidate();
+                break;
+        }
     }
 }

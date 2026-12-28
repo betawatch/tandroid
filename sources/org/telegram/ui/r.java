@@ -2,55 +2,89 @@ package org.telegram.ui;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class r extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
+    public final /* synthetic */ PhotoViewer b;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public r(s sVar, int i) {
-        this.b = sVar;
+    public r(PhotoViewer photoViewer, int i) {
+        this.b = photoViewer;
         this.a = i;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        if (this.b.b.u8) {
-            PhotoViewer photoViewer = this.b.b;
-            if (photoViewer.v1) {
-                photoViewer.Q2();
-            }
+        float min;
+        int i;
+        PhotoViewer photoViewer = this.b;
+        photoViewer.s6 = null;
+        photoViewer.T0.setVisibility(8);
+        photoViewer.W0.setVisibility(8);
+        photoViewer.r0.setVisibility(8);
+        photoViewer.J.setVisibility(8);
+        photoViewer.i1.setVisibility(8);
+        photoViewer.j1.setVisibility(8);
+        photoViewer.k1.setVisibility(8);
+        sg8 sg8Var = photoViewer.G1;
+        if (sg8Var != null) {
+            sg8Var.setVisibility(4);
         }
-        if (this.a == 3) {
-            PhotoViewer photoViewer2 = this.b.b;
-            photoViewer2.Q1(false, true, true, photoViewer2.R4);
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        PhotoViewer photoViewer = this.b.b;
-        photoViewer.T0.setVisibility(0);
-        if (photoViewer.U2()) {
-            photoViewer.r0.setVisibility(0);
-        } else {
-            photoViewer.W0.setVisibility(0);
-        }
-        photoViewer.J.setVisibility(0);
+        photoViewer.s1.setVisibility(8);
+        photoViewer.s1.setAlpha(0.0f);
+        photoViewer.s1.setTranslationY(-nm.M(10.0f));
+        photoViewer.S0.setRotationX(0.0f);
+        photoViewer.s1.setEnabled(false);
+        photoViewer.O = false;
         if (photoViewer.m2) {
-            qs8 qs8Var = photoViewer.U1;
-            qs8Var.setVisibility(qs8Var.getTag() != null ? 0 : 4);
+            photoViewer.U1.setVisibility(4);
         }
-        if (photoViewer.h2 || photoViewer.i2) {
-            return;
-        }
-        int i = photoViewer.g2;
-        if ((i == 0 || i == 4 || ((i == 2 || i == 5) && photoViewer.j7.size() > 1)) && !photoViewer.i4) {
-            photoViewer.R0.setVisibility(0);
-            photoViewer.S0.setVisibility(0);
+        int i2 = photoViewer.g2;
+        if (i2 == 0 || i2 == 4 || ((i2 == 2 || i2 == 5) && photoViewer.j7.size() > 1)) {
+            photoViewer.R0.setVisibility(8);
+            photoViewer.S0.setVisibility(8);
             photoViewer.E2();
         }
+        Bitmap m = photoViewer.E4.m();
+        if (photoViewer.g2 == 11) {
+            photoViewer.k6 = photoViewer.a6;
+            photoViewer.j6 = photoViewer.Z5;
+            photoViewer.l6 = photoViewer.c6;
+            photoViewer.m6 = photoViewer.d6;
+            photoViewer.h6 = 0.0f;
+        }
+        if (m != null) {
+            float p = photoViewer.E4.p();
+            float n = photoViewer.E4.n();
+            float min2 = Math.min(photoViewer.j0(2) / p, photoViewer.g0(2, false) / n);
+            if (photoViewer.g2 == 1) {
+                photoViewer.f6 = -nm.M(36.0f);
+                min = photoViewer.k0(false);
+            } else {
+                photoViewer.f6 = (-nm.M(93.0f)) + (!photoViewer.s ? nm.m / 2 : 0);
+                nu6 nu6Var = (nu6) photoViewer.Z4.d;
+                min = (nu6Var == null || !((i = nu6Var.k) == 90 || i == 270)) ? Math.min(photoViewer.j0(photoViewer.w4) / p, photoViewer.h0() / n) : Math.min(photoViewer.j0(photoViewer.w4) / n, photoViewer.h0() / p);
+            }
+            photoViewer.g6 = min2 / min;
+            Rect rect = photoViewer.w2;
+            photoViewer.e6 = (rect.left / 2) - (rect.right / 2);
+            photoViewer.p6 = System.currentTimeMillis();
+            photoViewer.T6 = true;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        photoViewer.r6 = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer, fp.g, 0.0f, 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.getToolsView(), (Property<FrameLayout, Float>) View.TRANSLATION_Y, nm.M(186.0f), 0.0f));
+        photoViewer.r6.setDuration(200L);
+        photoViewer.r6.addListener(new gx7(this, (byte) 17));
+        photoViewer.r6.start();
     }
 }

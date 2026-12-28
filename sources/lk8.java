@@ -1,108 +1,85 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class lk8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fm8 b;
+    public final /* synthetic */ e51 b;
 
-    public /* synthetic */ lk8(fm8 fm8Var, byte b) {
+    public /* synthetic */ lk8(e51 e51Var, byte b) {
         this.a = b;
-        this.b = fm8Var;
+        this.b = e51Var;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        wn2 wn2Var;
         byte b = this.a;
-        boolean z = false;
-        byte b2 = 1;
-        fm8 fm8Var = this.b;
+        e51 e51Var = this.b;
         switch (b) {
             case 0:
-                fm8Var.b0(true);
+                PhotoViewer photoViewer = (PhotoViewer) e51Var.c;
+                il8 il8Var = photoViewer.I2;
+                if (il8Var != null) {
+                    ccf ccfVar = photoViewer.J2;
+                    if (il8Var.e != ccfVar) {
+                        il8Var.c = false;
+                        il8Var.d = false;
+                        if (il8Var.b) {
+                            il8Var.a++;
+                            il8Var.b = false;
+                        }
+                        il8Var.setImageResource(R.color.transparent);
+                    }
+                    if (ccfVar != null) {
+                        ea4 ea4Var = ccfVar.d;
+                        if (ea4Var != null) {
+                            try {
+                                ea4Var.B1();
+                                dt4 dt4Var = ea4Var.S;
+                                if (dt4Var != null && (wn2Var = dt4Var.L) != null) {
+                                    int i = wn2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = ccfVar.U() - ccfVar.S();
+                        if (!il8Var.c && !il8Var.d && !il8Var.b && U < 5250.0f) {
+                            Uri uri = ccfVar.J;
+                            int i2 = il8Var.a + 1;
+                            il8Var.a = i2;
+                            Utilities.e.b(new lb5((Object) il8Var, (Object) uri, i2, (byte) 26));
+                            il8Var.b = true;
+                        }
+                    }
+                    il8Var.e = ccfVar;
+                    break;
+                }
                 break;
             case 1:
-                fm8Var.R0(false);
-                wp7.g1().edit().putInt("taptostorysoundhint", wp7.g1().getInt("taptostorysoundhint", 0) + 1).apply();
-                break;
-            case 2:
-                fm8Var.N1.setVisibility(8);
-                break;
-            case 3:
-                if (!fm8Var.n0.K0) {
-                    fm8Var.d3 = null;
-                    if (fm8Var.l0 == null) {
-                        ls5 ls5Var = new ls5(fm8Var.getContext(), 3);
-                        ls5Var.p(1.0f, -22.0f);
-                        fm8Var.l0 = ls5Var;
-                        ls5Var.i(fr2.p(fr2.f(0.13f, -16777216, -1), q28.P3));
-                        ls5 ls5Var2 = fm8Var.l0;
-                        ls5Var2.b0 = false;
-                        ls5Var2.v(oo6.M0(2131745963, null));
-                        fm8Var.l0.setPadding(an.M(8.0f), 0, an.M(8.0f), an.M(1.0f));
-                        fm8Var.G0.addView(fm8Var.l0, hyg.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, fm8Var.b2 ? 0.0f : 56.0f));
-                    }
-                    fm8Var.l0.y();
-                    pwa.I(true);
-                    break;
-                }
-                break;
-            case 4:
-                fm8Var.E0();
-                break;
-            case 5:
-                ((xub) fm8Var.u1).b(true);
-                break;
-            case 6:
-                fm8Var.B0();
-                break;
-            case 7:
-                fm8Var.o3 = 0L;
-                yk8 yk8Var = fm8Var.F1;
-                if (yk8Var != null) {
-                    yk8Var.R(true);
-                    fm8Var.F1.Q2();
-                    fm8Var.b0(true);
-                    break;
-                }
-                break;
-            case 8:
-                Activity X = an.X(fm8Var.getContext());
-                if (X != null) {
-                    qk8 qk8Var = new qk8(fm8Var, X, b2);
-                    gvb gvbVar = ((xub) fm8Var.u1).d;
-                    fvb fvbVar = gvbVar.D0;
-                    if (fvbVar != null) {
-                        z = fvbVar.release(qk8Var);
-                        gvbVar.D0 = null;
-                    }
-                    if (!z) {
-                        an.i3(qk8Var, 80L);
-                        break;
-                    }
-                }
-                break;
-            case 9:
-                gvb gvbVar2 = ((xub) fm8Var.u1).d;
-                gvbVar2.l1 = false;
-                gvbVar2.U();
-                break;
-            case 10:
-                fm8Var.y0(null);
-                break;
-            case 11:
-                gvb gvbVar3 = fm8Var.n0;
-                if (gvbVar3 != null) {
-                    gvbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
-                    break;
-                }
+                il8 il8Var2 = ((PhotoViewer) e51Var.c).I2;
+                int i3 = il8.r;
+                il8Var2.a();
                 break;
             default:
-                fm8Var.x3 = true;
-                fm8Var.setActive(false);
+                il8 il8Var3 = ((PhotoViewer) e51Var.c).I2;
+                int i4 = il8.r;
+                il8Var3.a();
                 break;
         }
     }

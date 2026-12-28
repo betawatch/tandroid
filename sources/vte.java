@@ -1,153 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vte implements ylf {
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vte implements d6, ti7, s02, c08, bf9 {
+    public final /* synthetic */ uue a;
 
-    public vte(Context context, Looper looper, rzb rzbVar) {
-        this.c = new y4b(context.getApplicationContext(), (byte) 7);
-        this.d = rzbVar.a(looper, null);
-        this.e = rzbVar.a(Looper.getMainLooper(), null);
+    public /* synthetic */ vte(uue uueVar) {
+        this.a = uueVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        tzb tzbVar = (tzb) this.d;
-        if (z && z2) {
-            tzbVar.f(new i64(this, z, z2, (byte) 5));
-            return;
-        }
-        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        ((tzb) this.e).g(new pse(this, atomicBoolean, (byte) 4), 1000L);
-        tzbVar.f(new yc1((Object) this, (Object) atomicBoolean, z, z2, (byte) 6));
+    @Override // ti7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.S0(tL_error);
     }
 
-    public final void b(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            if (this.a) {
-                a(true, z);
-            }
-        }
+    @Override // s02
+    public final void c(boolean z, boolean z2) {
+        uue uueVar = this.a;
+        uueVar.Y0.j(uueVar.V0.f(), z, z2);
     }
 
-    @Override // ylf
-    public final ArrayList e(n26 n26Var) {
-        if (((yfh) this.e) == null) {
-            zzb();
-        }
-        yfh yfhVar = (yfh) this.e;
-        t2h.h(yfhVar);
-        if (!this.a) {
-            try {
-                yfhVar.V(yfhVar.R(), 1);
-                this.a = true;
-            } catch (RemoteException e) {
-                throw new ot7("Failed to init thin image labeler.", e);
-            }
-        }
-        int i = n26Var.b;
-        int i2 = n26Var.c;
-        int a = bjg.a(n26Var.d);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        Bitmap bitmap = n26Var.a;
-        t2h.h(bitmap);
-        h68 h68Var = new h68(bitmap);
-        try {
-            Parcel R = yfhVar.R();
-            int i3 = erf.a;
-            R.writeStrongBinder(h68Var);
-            R.writeInt(1);
-            int r = s4h.r(R, 20293);
-            s4h.q(R, 1, 4);
-            R.writeInt(-1);
-            s4h.q(R, 2, 4);
-            R.writeInt(i);
-            s4h.q(R, 3, 4);
-            R.writeInt(i2);
-            s4h.q(R, 4, 4);
-            R.writeInt(a);
-            s4h.q(R, 5, 8);
-            R.writeLong(elapsedRealtime);
-            s4h.s(R, r);
-            Parcel T = yfhVar.T(R, 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(igh.CREATOR);
-            T.recycle();
-            ArrayList arrayList = new ArrayList();
-            int size = createTypedArrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = createTypedArrayList.get(i4);
-                i4++;
-                igh ighVar = (igh) obj;
-                arrayList.add(new ly5(ighVar.b, ighVar.d, ighVar.a, ighVar.c));
-            }
-            return arrayList;
-        } catch (RemoteException e2) {
-            throw new ot7("Failed to run thin image labeler.", e2);
-        }
+    @Override // bf9
+    public final boolean e(float f, float f2, int i, View view) {
+        return this.a.R0(view, f);
     }
 
-    @Override // ylf
-    public final void zzb() {
-        fgh aghVar;
-        Context context = (Context) this.c;
-        if (((yfh) this.e) != null) {
-            return;
-        }
-        try {
-            IBinder b = kz3.c(context, kz3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
-            int i = dgh.b;
-            if (b == null) {
-                aghVar = null;
-            } else {
-                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
-                aghVar = queryLocalInterface instanceof fgh ? (fgh) queryLocalInterface : new agh(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
+    @Override // d6
+    public final void l(Canvas canvas, float f, Rect rect, Paint paint) {
+        if (fna.f()) {
+            uue uueVar = this.a;
+            if (uueVar.m1 != null) {
+                canvas.save();
+                canvas.translate(0.0f, -f);
+                uueVar.m1.n(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
+                canvas.restore();
+                int alpha = paint.getAlpha();
+                paint.setAlpha(yv7.H2);
+                canvas.drawRect(rect, paint);
+                paint.setAlpha(alpha);
+                return;
             }
-            this.e = ((agh) aghVar).Z(new h68(context), new ngh(((oy5) this.d).a, -1));
-        } catch (RemoteException e) {
-            throw new ot7("Failed to create thin image labeler.", e);
-        } catch (hz3 unused) {
-            if (!this.b) {
-                n98.a(context);
-                this.b = true;
-            }
-            throw new ot7("Waiting for the label optional module to be downloaded. Please wait.", 14);
         }
+        canvas.drawRect(rect, paint);
     }
 
-    @Override // ylf
-    public final void zzc() {
-        yfh yfhVar = (yfh) this.e;
-        if (yfhVar != null) {
-            try {
-                yfhVar.V(yfhVar.R(), 2);
-            } catch (RemoteException unused) {
-                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
-            }
-            this.e = null;
-            this.a = false;
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        int i = g0gVar.a.f(519).d;
+        uue uueVar = this.a;
+        uueVar.k1 = i;
+        que queVar = uueVar.v0;
+        if (queVar != null) {
+            queVar.setPadding(0, 0, 0, i);
         }
+        xse xseVar = uueVar.n;
+        if (xseVar != null) {
+            ((TextView) xseVar.d).setTranslationY((-uueVar.k1) - uueVar.j1);
+        }
+        uueVar.h.setTranslationY(((-uueVar.b1) - uueVar.k1) - uueVar.j1);
+        uueVar.K0();
+        return g0g.b;
     }
 
-    public vte(Context context, oy5 oy5Var) {
-        this.c = context;
-        this.d = oy5Var;
+    @Override // bf9
+    public final void j() {
+    }
+
+    @Override // bf9
+    public final void p(float f) {
     }
 }

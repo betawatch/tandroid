@@ -1,45 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class dah extends rb5 {
-    @Override // aj0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        return queryLocalInterface instanceof x8g ? (x8g) queryLocalInterface : new x8g(iBinder);
+public final class dah implements mz7 {
+    public static final dah a = new dah();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
-    @Override // aj0
-    public final hg4[] f() {
-        return juf.c;
-    }
-
-    @Override // aj0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override // aj0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // aj0
-    public final boolean x() {
-        return false;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

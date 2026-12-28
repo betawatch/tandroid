@@ -1,107 +1,85 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class hv9 implements rod {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final /* synthetic */ Object c;
+public final /* synthetic */ class hv9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov9 b;
+    public final /* synthetic */ qv9 c;
 
-    public hv9(StaticLayout staticLayout, Rect rect) {
-        this.b = staticLayout;
-        this.c = rect;
+    public /* synthetic */ hv9(ov9 ov9Var, qv9 qv9Var, byte b) {
+        this.a = b;
+        this.b = ov9Var;
+        this.c = qv9Var;
     }
 
-    @Override // rod
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ew9 ew9Var;
+        byte b = 2;
+        switch (this.a) {
             case 0:
-                return (StaticLayout) obj;
-            default:
-                a7f a7fVar = (a7f) obj;
-                b7f b7fVar = a7fVar.h;
-                if (b7fVar != null) {
-                    return b7fVar;
+                ov9 ov9Var = this.b;
+                qv9 qv9Var = this.c;
+                ov9Var.getClass();
+                hv9 hv9Var = new hv9(ov9Var, qv9Var, (byte) 3);
+                Handler handler = ov9Var.n;
+                if (handler != null) {
+                    handler.post(hv9Var);
+                    return;
                 }
-                b7f b7fVar2 = new b7f(a7fVar);
-                a7fVar.h = b7fVar2;
-                return b7fVar2;
-        }
-    }
-
-    @Override // rod
-    public final Rect c() {
-        switch (this.a) {
-            case 0:
-                return (Rect) this.c;
-            default:
-                return null;
-        }
-    }
-
-    @Override // rod
-    public final CharSequence getPrefix() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override // rod
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((t2a) this.c).a0;
-        }
-    }
-
-    @Override // rod
-    public final CharSequence getText() {
-        switch (this.a) {
-            case 0:
-                StaticLayout staticLayout = (StaticLayout) this.b;
-                if (staticLayout != null) {
-                    return staticLayout.getText();
+                return;
+            case 1:
+                ov9 ov9Var2 = this.b;
+                qv9 qv9Var2 = this.c;
+                ov9Var2.getClass();
+                hv9 hv9Var2 = new hv9(ov9Var2, qv9Var2, b);
+                Handler handler2 = ov9Var2.n;
+                if (handler2 != null) {
+                    handler2.post(hv9Var2);
+                    return;
                 }
-                return null;
-            default:
-                Layout a = a();
-                if (a != null) {
-                    return a.getText();
+                return;
+            case 2:
+                ov9 ov9Var3 = this.b;
+                qv9 qv9Var3 = this.c;
+                if (ov9Var3.V && !ov9Var3.Z && ov9Var3.w == qv9Var3) {
+                    ov9Var3.f();
+                    if (ov9Var3.i0 == 0) {
+                        ov9Var3.i0 = qv9Var3.f;
+                    }
+                    ov9Var3.j.b("common A/V start completed: segmentElapsedMs=" + ov9.y(ov9Var3.G0));
+                    ox9 ox9Var = (ox9) ov9Var3.k.b;
+                    ox9Var.i.post(new ax9(ox9Var, b));
+                    return;
                 }
-                return null;
-        }
-    }
-
-    @Override // rod
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return 0;
+                return;
             default:
-                t2a t2aVar = (t2a) this.c;
-                return (t2aVar.Y - t2aVar.p0) + ((a7f) this.b).b;
+                ov9 ov9Var4 = this.b;
+                qv9 qv9Var4 = this.c;
+                if (!ov9Var4.V || ov9Var4.Z || ov9Var4.w != qv9Var4 || ov9Var4.z == null || (ew9Var = ov9Var4.v) == null) {
+                    return;
+                }
+                try {
+                    long j = qv9Var4.G;
+                    if (j <= 0) {
+                        throw new IllegalArgumentException("Invalid recording time origin");
+                    }
+                    ew9Var.z = j;
+                    ew9Var.t0 = -1L;
+                    ew9Var.u0 = 0L;
+                    ew9Var.v0 = -1L;
+                    ew9Var.A = Long.MAX_VALUE;
+                    ew9Var.Y0 = true;
+                    ov9Var4.j.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + ov9.y(ov9Var4.G0));
+                    return;
+                } catch (RuntimeException e) {
+                    ov9Var4.f();
+                    ov9Var4.R(e);
+                    return;
+                }
         }
-    }
-
-    @Override // rod
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((t2a) this.c).Z + ((a7f) this.b).c;
-        }
-    }
-
-    public hv9(t2a t2aVar, a7f a7fVar) {
-        this.c = t2aVar;
-        this.b = a7fVar;
     }
 }

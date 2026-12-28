@@ -1,38 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zyc extends TLMethod {
-    public t2c chatlist;
+public final class zyc extends zsc {
+    public ssc session;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        phc phcVar;
-        if (279670215 != i) {
-            phcVar = null;
-        } else {
-            phcVar = new phc();
-            phcVar.invites = new ArrayList<>();
-            phcVar.chats = new ArrayList<>();
-            phcVar.users = new ArrayList<>();
-        }
-        return (phc) TLObject.TLdeserialize("chatlists.exportedInvites", phcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateWalletTonConnectSession";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatlists.getExportedInvites";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session = ssc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-838608253);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1352896014);
+        this.session.serializeToStream(outputSerializedData);
     }
 }

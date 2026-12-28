@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gob b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class dob extends vy2 implements ux4 {
+    private final int arity;
 
-    public /* synthetic */ dob(gob gobVar, byte b) {
-        this.a = b;
-        this.b = gobVar;
+    public dob(int i, uy2 uy2Var) {
+        super(uy2Var);
+        this.arity = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gob gobVar = this.b;
-        switch (b) {
-            case 0:
-                gobVar.u = false;
-                gobVar.w = true;
-                q28.f(gobVar.c).k(q28.G5, gobVar, Boolean.FALSE);
-                break;
-            case 1:
-                gobVar.z = false;
-                break;
-            case 2:
-                gobVar.k.clear();
-                gobVar.d(true);
-                break;
-            default:
-                q28.f(gobVar.c).k(q28.G5, gobVar);
-                break;
+    @Override // ux4
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override // oh0
+    public String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
         }
+        xg9.a.getClass();
+        return yg9.a(this);
     }
 }

@@ -1,13 +1,131 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class prf {
-    public final t3g a;
-    public final kc4 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
 
-    public prf(t3g t3gVar, kc4 kc4Var) {
-        this.a = t3gVar;
-        this.b = kc4Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class prf {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
+
+    public prf() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
+    }
+
+    public final orf a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
+        }
+        orf orfVar = new orf();
+        orfVar.l = 1.0f;
+        orfVar.a = f2;
+        orfVar.b = f3;
+        double d = f4;
+        orfVar.c = ((float) Math.cos(d)) * f5;
+        orfVar.d = ((float) Math.sin(d)) * f5;
+        orfVar.e = f6;
+        orfVar.f = f7;
+        orfVar.g = f8;
+        orfVar.k = f[this.b.nextInt(6)];
+        orfVar.h = e(0.0f, 90.0f);
+        orfVar.i = e(-180.0f, 180.0f);
+        arrayList.add(orfVar);
+        return orfVar;
+    }
+
+    public final void b(float f2, float f3) {
+        float f4 = nm.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            orf orfVar = (orf) arrayList.get(size);
+            float f2 = orfVar.j + min;
+            orfVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= orfVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-orfVar.g) * min);
+                    float f3 = orfVar.c * exp;
+                    orfVar.c = f3;
+                    float f4 = orfVar.d * exp;
+                    orfVar.d = f4;
+                    orfVar.a = (f3 * min) + orfVar.a;
+                    orfVar.b = (f4 * min) + orfVar.b;
+                    orfVar.h = (orfVar.i * min) + orfVar.h;
+                    float f5 = orfVar.j / orfVar.f;
+                    float j = du2.j(f5, 0.35f, 0.65f, 1.0f, 0.0f);
+                    float min2 = (1.0f - ((3.0f - (j * 2.0f)) * (j * j))) * Math.min(1.0f, 8.0f * f5) * orfVar.l;
+                    float B = emb.B(f5, 0.5f, 1.0f, orfVar.e);
+                    int save = canvas.save();
+                    canvas.translate(orfVar.a, orfVar.b);
+                    canvas.rotate(orfVar.h);
+                    canvas.scale(B, B);
+                    int i = orfVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return rh4.z(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        this.a.clear();
+        float f2 = nm.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                prf prfVar = this;
+                orf a = prfVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = prfVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = prfVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = nm.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

@@ -1,59 +1,27 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gj implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
+public final class gj extends cg0 {
+    final Path K;
 
-    public /* synthetic */ gj(byte b) {
-        this.a = b;
+    public gj(Context context) {
+        super(context);
+        this.K = new Path();
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                an.x1(textView);
-                break;
-            case 1:
-                if (i != 6) {
-                    break;
-                } else {
-                    an.x1(textView);
-                    break;
-                }
-            case 2:
-                if (i == 6) {
-                    textView.clearFocus();
-                    an.x1(textView);
-                    break;
-                }
-                break;
-            case 3:
-                if (i == 6) {
-                    textView.clearFocus();
-                    an.x1(textView);
-                    break;
-                }
-                break;
-            case 4:
-                if (i != 6) {
-                    break;
-                } else {
-                    an.x1(textView);
-                    break;
-                }
-            default:
-                if (i != 6) {
-                    break;
-                } else {
-                    an.x1(textView);
-                    break;
-                }
-        }
-        return false;
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.K.rewind();
+        this.K.addCircle(nm.M(54.0f), nm.M(53.0f), nm.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

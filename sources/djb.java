@@ -1,100 +1,77 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class djb implements fn9, zf4 {
-    public final /* synthetic */ fkb a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class djb extends e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xjb b;
 
-    public /* synthetic */ djb(fkb fkbVar) {
-        this.a = fkbVar;
-    }
-
-    @Override // zf4
-    public final void P(int i, float f, float f2, ag4 ag4Var) {
-        this.a.B0();
-    }
-
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        final fkb fkbVar = this.a;
-        df[] dfVarArr = fkbVar.k0;
-        ljb ljbVar = fkbVar.a0;
-        int i2 = ljbVar.M;
-        final byte b = 0;
-        final byte b2 = 1;
-        if (i < i2 || i > ljbVar.N) {
-            int i3 = ljbVar.Y;
-            if (i >= i3 && i <= ljbVar.Z) {
-                ((zjb) fkbVar.U.get(i - i3)).c(fkbVar.a, fkbVar, dfVarArr, true);
-                return true;
-            }
-            int i4 = ljbVar.V;
-            if (i >= i4 && i <= ljbVar.W) {
-                ((zjb) fkbVar.S.get(i - i4)).c(fkbVar.a, fkbVar, dfVarArr, true);
-                return true;
-            }
-            int i5 = ljbVar.b0;
-            if (i >= i5 && i <= ljbVar.c0) {
-                ((zjb) fkbVar.T.get(i - i5)).c(fkbVar.a, fkbVar, dfVarArr, true);
-                return true;
-            }
-        } else {
-            final hh7 hh7Var = ((dkb) fkbVar.C0.get(i - i2)).b;
-            if (!hh7Var.I4()) {
-                w66 K = w66.K(fkbVar, view);
-                K.b(R.drawable.msg_stats, oo6.M0(2131742995, null), new Runnable() { // from class: cjb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b;
-                        hh7 hh7Var2 = hh7Var;
-                        fkb fkbVar2 = fkbVar;
-                        switch (b3) {
-                            case 0:
-                                fkbVar2.presentFragment(new sj7(hh7Var2));
-                                break;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", fkbVar2.b);
-                                bundle.putInt("message_id", hh7Var2.i1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                fkbVar2.presentFragment(new qx1(bundle), false);
-                                break;
-                        }
-                    }
-                }, false);
-                K.b(R.drawable.msg_msgbubble3, oo6.M0(2131742996, null), new Runnable() { // from class: cjb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        hh7 hh7Var2 = hh7Var;
-                        fkb fkbVar2 = fkbVar;
-                        switch (b3) {
-                            case 0:
-                                fkbVar2.presentFragment(new sj7(hh7Var2));
-                                break;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", fkbVar2.b);
-                                bundle.putInt("message_id", hh7Var2.i1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                fkbVar2.presentFragment(new qx1(bundle), false);
-                                break;
-                        }
-                    }
-                }, false);
-                K.Z(fkbVar.W.c1(view, false));
-                K.c0();
-                return true;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public djb(xjb xjbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = xjbVar;
+                super(null);
+                this.currentAccount = xjbVar.c;
+                break;
+            default:
+                this.b = xjbVar;
+                break;
         }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        xjb xjbVar = this.b;
+        switch (b) {
+        }
+        return xjbVar.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final wie getResourceProvider() {
+        byte b = this.a;
+        xjb xjbVar = this.b;
+        switch (b) {
+            case 0:
+                return new gw0(xjbVar.a, (byte) 8);
+            default:
+                return new gw0(xjbVar.a, (byte) 9);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
         return false;
     }
 
-    @Override // zf4
-    public final void e0(float f, int i) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

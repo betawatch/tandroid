@@ -1,16 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.ui.SessionsActivity;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class aja extends kh3 {
-    public final /* synthetic */ fja F;
+public final class aja {
+    public final /* synthetic */ SessionsActivity a;
 
-    public aja(fja fjaVar) {
-        this.F = fjaVar;
-    }
-
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        this.F.W0();
+    public aja(SessionsActivity sessionsActivity) {
+        this.a = sessionsActivity;
     }
 }

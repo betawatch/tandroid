@@ -1,153 +1,128 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qve extends View {
-    public ValueAnimator H;
-    public final Paint a;
-    private final Path b;
-    public final PathMeasure c;
-    public final String d;
-    public final RectF e;
-    public final float[] f;
-    public final float[] h;
-    public String n;
-    public float[] r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qve {
+    public final Context a;
+    public final im7 b;
+    public final wa7 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final ove g;
+    public final bu d = new bu(0);
+    public boolean f = false;
 
-    public qve(Context context, String str) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = new PathMeasure();
-        this.e = new RectF();
-        this.f = new float[2];
-        this.h = new float[2];
-        this.d = bwe.v0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
-        paint.setColor(-16747826);
-        paint.setTextSize(an.M(12.0f));
-        paint.setTypeface(an.r1("fonts/rmono.ttf"));
+    public qve(im7 im7Var, ove oveVar, wa7 wa7Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = im7Var;
+        this.g = oveVar;
+        this.c = wa7Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    public final void a() {
-        if (!isAttachedToWindow() || this.x <= 0.0f) {
-            return;
+    public static boolean a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            return true;
         }
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
-        this.H = ofFloat;
-        ofFloat.setDuration(Math.max(1L, (long) ((this.x / an.M(24.0f)) * 1000.0f)));
-        this.H.setInterpolator(new LinearInterpolator());
-        this.H.setRepeatCount(-1);
-        this.H.addUpdateListener(new zqb(this, (byte) 26));
-        this.H.start();
+        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.H = null;
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.r == null || this.w <= 0.0f || this.x <= 0.0f) {
-            return;
-        }
-        int i = 0;
-        float f = 0.0f;
-        while (i < this.n.length()) {
-            float f2 = this.r[i] * this.s;
-            float f3 = ((f2 / 2.0f) + f) - this.y;
-            float f4 = this.w;
-            float f5 = f3 % f4;
-            if (f5 < 0.0f) {
-                f5 += f4;
-            }
-            if (this.n.charAt(i) != ' ') {
-                PathMeasure pathMeasure = this.c;
-                float[] fArr = this.f;
-                if (pathMeasure.getPosTan(f5, fArr, this.h)) {
-                    canvas.save();
-                    canvas.translate(fArr[0], fArr[1]);
-                    canvas.rotate((float) Math.toDegrees(Math.atan2(r7[1], r7[0])));
-                    canvas2 = canvas;
-                    canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, an.M(3.0f), this.a);
-                    canvas2.restore();
-                    f += f2;
-                    i++;
-                    canvas = canvas2;
+    public final void b(bte bteVar) {
+        synchronized (this.d) {
+            String str = bteVar.c;
+            if (this.d.containsKey(str)) {
+                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+                if (taskCompletionSource != null) {
+                    taskCompletionSource.setResult(null);
+                }
+                if (arrayDeque.isEmpty()) {
+                    this.d.remove(str);
                 }
             }
-            canvas2 = canvas;
-            f += f2;
-            i++;
-            canvas = canvas2;
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = an.M(12.0f) + an.M(266.0f);
-        RectF rectF = this.e;
-        rectF.set(((i - an.M(212.0f)) / 2.0f) - an.M(12.0f), an.M(22.0f) - an.M(12.0f), ((an.M(212.0f) + i) / 2.0f) + an.M(12.0f), M);
-        this.b.reset();
-        this.b.addRoundRect(rectF, an.M(32.0f), an.M(32.0f), Path.Direction.CW);
-        Path path = this.b;
-        PathMeasure pathMeasure = this.c;
-        pathMeasure.setPath(path, true);
-        this.w = pathMeasure.getLength();
-        Paint paint = this.a;
-        String str = this.d;
-        int e = dd9.e(this.w, paint.measureText(str), 1);
-        StringBuilder sb = new StringBuilder(str.length() * e);
-        int i5 = 0;
-        for (int i6 = 0; i6 < e; i6++) {
-            sb.append(str);
+    public final synchronized void c(boolean z) {
+        this.f = z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d() {
+        bte a;
+        while (true) {
+            synchronized (this) {
+                a = this.g.a();
+                if (a == null) {
+                    break;
+                }
+            }
+            wa7 wa7Var = this.c;
+            try {
+                String str = a.b;
+                String str2 = a.a;
+                int hashCode = str.hashCode();
+                if (hashCode != 83) {
+                    if (hashCode == 85 && str.equals("U")) {
+                        ln4 ln4Var = (ln4) ((mn4) wa7Var.b);
+                        String str3 = ((bc0) wa7.s(ln4Var.f())).a;
+                        ((FirebaseMessaging) wa7Var.d).a();
+                        wa7Var.O(str2, str3, (String) wa7.s(ln4Var.e()), "unsubscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
+                    }
+                } else {
+                    if (str.equals("S")) {
+                        ln4 ln4Var2 = (ln4) ((mn4) wa7Var.b);
+                        String str4 = ((bc0) wa7.s(ln4Var2.f())).a;
+                        ((FirebaseMessaging) wa7Var.d).a();
+                        wa7Var.O(str2, str4, (String) wa7.s(ln4Var2.e()), "subscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                    }
+                }
+                this.g.c(a);
+                b(a);
+            } catch (IOException e) {
+                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
+                    if (e.getMessage() != null) {
+                        throw e;
+                    }
+                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
+                    return false;
+                }
+                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
+                return false;
+            }
         }
-        String sb2 = sb.toString();
-        this.n = sb2;
-        this.r = new float[sb2.length()];
-        float f = 0.0f;
-        while (i5 < this.n.length()) {
-            int i7 = i5 + 1;
-            this.r[i5] = paint.measureText(this.n, i5, i7);
-            f += this.r[i5];
-            i5 = i7;
+        if (a()) {
+            Log.d("FirebaseMessaging", "topic sync succeeded");
         }
-        float f2 = this.w;
-        this.s = f2 / f;
-        this.x = f2 / e;
-        a();
+        return true;
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new sve(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

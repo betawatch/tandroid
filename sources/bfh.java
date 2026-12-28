@@ -1,29 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class bfh extends c4 implements ru9 {
-    public static final Parcelable.Creator<bfh> CREATOR = new gah(12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
-
-    @Override // ru9
-    public final Status a() {
-        return this.a;
+public abstract class bfh {
+    public static final sy2 a(hz2 hz2Var) {
+        if (hz2Var.get(gn7.b) == null) {
+            hz2Var = hz2Var.plus(new j26());
+        }
+        return new sy2(hz2Var);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.k(parcel, 1, this.a, i);
-        s4h.p(parcel, 2, this.b);
-        s4h.m(parcel, 3, this.c);
-        s4h.s(parcel, r);
+    public static final Object b(kx4 kx4Var, uy2 uy2Var) {
+        n2a n2aVar = new n2a(uy2Var, uy2Var.getContext());
+        return g1i.a(n2aVar, n2aVar, kx4Var);
     }
 }

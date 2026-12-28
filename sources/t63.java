@@ -1,34 +1,65 @@
 // default package
 
-import android.content.Context;
+import android.database.Cursor;
+import android.util.Log;
+import android.widget.Filter;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t63 implements jd9 {
-    public final /* synthetic */ byte a;
-    public final v9 b;
+public final class t63 extends Filter {
+    public s63 a;
 
-    public /* synthetic */ t63(v9 v9Var, byte b) {
-        this.a = b;
-        this.b = v9Var;
+    @Override // android.widget.Filter
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
-    @Override // jd9
-    public final Object get() {
-        byte b = this.a;
-        v9 v9Var = this.b;
-        switch (b) {
-            case 0:
-                return new s63(v9Var.a, (Object) new wte(), (Object) new m9h((byte) 29), (byte) 0);
-            case 1:
-                String packageName = ((Context) v9Var.a).getPackageName();
-                if (packageName != null) {
-                    return packageName;
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
+    @Override // android.widget.Filter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
+        Cursor cursor;
+        knb knbVar = (knb) this.a;
+        SearchView searchView = knbVar.w;
+        String charSequence2 = charSequence == null ? "" : charSequence.toString();
+        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
+            try {
+                cursor = knbVar.f(knbVar.x, charSequence2);
+            } catch (RuntimeException e) {
+                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
+            }
+            if (cursor != null) {
+                cursor.getCount();
+                Filter.FilterResults filterResults = new Filter.FilterResults();
+                if (cursor == null) {
+                    filterResults.count = cursor.getCount();
+                    filterResults.values = cursor;
+                } else {
+                    filterResults.count = 0;
+                    filterResults.values = null;
                 }
-                j9f.i("Cannot return null from a non-@Nullable @Provides method");
-                return null;
-            default:
-                return new eba(eba.d, (Context) v9Var.a, "com.google.android.datatransport.events");
+                return filterResults;
+            }
         }
+        cursor = null;
+        Filter.FilterResults filterResults2 = new Filter.FilterResults();
+        if (cursor == null) {
+        }
+        return filterResults2;
+    }
+
+    @Override // android.widget.Filter
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        s63 s63Var = this.a;
+        Cursor cursor = s63Var.c;
+        Object obj = filterResults.values;
+        if (obj == null || obj == cursor) {
+            return;
+        }
+        s63Var.b((Cursor) obj);
     }
 }

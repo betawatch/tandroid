@@ -1,25 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class oe4 extends c4 {
-    public static final Parcelable.Creator<oe4> CREATOR = new z51((byte) 17);
-    public final Bundle a;
+public final /* synthetic */ class oe4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ xe4 c;
 
-    public oe4(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public /* synthetic */ oe4(String str, xe4 xe4Var, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = xe4Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = s4h.r(parcel, 20293);
-        s4h.b(parcel, 1, this.a);
-        s4h.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xe4 xe4Var = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                ue4.h(str).b(xe4Var);
+                break;
+            default:
+                af4 h = ue4.h(str);
+                h.c();
+                h.l = xe4Var;
+                h.d();
+                break;
+        }
     }
 }

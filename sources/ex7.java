@@ -1,107 +1,182 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-import sun.misc.Unsafe;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ex7 extends pla implements cx7 {
-    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(ex7.class, Object.class, "owner$volatile");
-    public static final /* synthetic */ long i = cz.a.objectFieldOffset(ex7.class.getDeclaredField("owner$volatile"));
-    private volatile /* synthetic */ Object owner$volatile = cmf.a;
+public final class ex7 extends c4 {
+    public static final Parcelable.Creator<ex7> CREATOR;
+    public static final m7h c0;
+    public static final int[] d0;
+    public final int H;
+    public final int I;
+    public final int J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final int W;
+    public final int X;
+    public final int Y;
+    public final ivg Z;
+    public final ArrayList a;
+    public final boolean a0;
+    public final int[] b;
+    public final boolean b0;
+    public final long c;
+    public final String d;
+    public final int e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public final boolean c() {
-        return Math.max(cz.a.getIntVolatile(this, pla.e), 0) == 0;
-    }
-
-    public final Object d(o13 o13Var) {
-        boolean e = e();
-        fce fceVar = fce.a;
-        if (!e) {
-            sd1 a = q1g.a(hwg.a(o13Var));
-            try {
-                a(new dx7(this, a));
-                Object q = a.q();
-                k23 k23Var = k23.a;
-                if (q != k23Var) {
-                    q = fceVar;
-                }
-                if (q == k23Var) {
-                    return q;
-                }
-            } catch (Throwable th) {
-                a.z();
-                throw th;
+    static {
+        m5h m5hVar = y5h.n;
+        Object[] objArr = {MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK, MediaIntentReceiver.ACTION_STOP_CASTING};
+        for (int i = 0; i < 2; i++) {
+            if (objArr[i] == null) {
+                i1g.h(emb.j(i, "at index "));
+                return;
             }
         }
-        return fceVar;
+        c0 = y5h.z(2, objArr);
+        d0 = new int[]{0, 1};
+        CREATOR = new f7g((byte) 5);
     }
 
-    public final boolean e() {
-        ex7 ex7Var;
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = pla.e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile > 1) {
-                while (true) {
-                    Unsafe unsafe2 = cz.a;
-                    long j2 = pla.e;
-                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
-                    if (intVolatile2 <= 1) {
-                        ex7Var = this;
-                        break;
-                    }
-                    ex7 ex7Var2 = this;
-                    ex7Var = ex7Var2;
-                    if (!unsafe2.compareAndSwapInt(ex7Var2, j2, intVolatile2, 1)) {
-                        this = ex7Var;
-                    }
-                }
-            } else {
-                ex7Var = this;
-                if (intVolatile <= 0) {
-                    return false;
-                }
-                if (unsafe.compareAndSwapInt(ex7Var, j, intVolatile, intVolatile - 1)) {
-                    unsafe.putObjectVolatile(ex7Var, i, (Object) null);
-                    return true;
-                }
-            }
-            this = ex7Var;
+    public ex7(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
+        ivg ivgVar;
+        this.a = new ArrayList(list);
+        this.b = Arrays.copyOf(iArr, iArr.length);
+        this.c = j;
+        this.d = str;
+        this.e = i;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.H = i10;
+        this.I = i11;
+        this.J = i12;
+        this.K = i13;
+        this.L = i14;
+        this.M = i15;
+        this.N = i16;
+        this.O = i17;
+        this.P = i18;
+        this.Q = i19;
+        this.R = i20;
+        this.S = i21;
+        this.T = i22;
+        this.U = i23;
+        this.V = i24;
+        this.W = i25;
+        this.X = i26;
+        this.Y = i27;
+        this.a0 = z;
+        this.b0 = z2;
+        if (iBinder == null) {
+            ivgVar = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
+            ivgVar = queryLocalInterface instanceof ivg ? (ivg) queryLocalInterface : new ivg(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
         }
+        this.Z = ivgVar;
     }
 
-    public final void f(Object obj) {
-        while (this.c()) {
-            Unsafe unsafe = cz.a;
-            long j = i;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            cy2 cy2Var = cmf.a;
-            if (objectVolatile != cy2Var) {
-                if (objectVolatile != obj && obj != null) {
-                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
-                }
-                while (true) {
-                    Unsafe unsafe2 = cz.a;
-                    ex7 ex7Var = this;
-                    if (unsafe2.compareAndSwapObject(ex7Var, i, objectVolatile, cy2Var)) {
-                        ex7Var.b();
-                        return;
-                    } else {
-                        if (unsafe2.getObjectVolatile(ex7Var, j) != objectVolatile) {
-                            this = ex7Var;
-                            break;
-                        }
-                        this = ex7Var;
-                    }
-                }
-            }
-        }
-        ujd.b("This mutex is not locked");
-    }
-
-    public final String toString() {
-        return "Mutex@" + he3.a(this) + "[isLocked=" + c() + ",owner=" + cz.a.getObjectVolatile(this, i) + ']';
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.n(parcel, 2, this.a);
+        int[] iArr = this.b;
+        wwh.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
+        wwh.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        wwh.l(parcel, 5, this.d);
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(this.e);
+        wwh.q(parcel, 7, 4);
+        parcel.writeInt(this.f);
+        wwh.q(parcel, 8, 4);
+        parcel.writeInt(this.h);
+        wwh.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        wwh.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        wwh.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        wwh.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        wwh.q(parcel, 13, 4);
+        parcel.writeInt(this.x);
+        wwh.q(parcel, 14, 4);
+        parcel.writeInt(this.y);
+        wwh.q(parcel, 15, 4);
+        parcel.writeInt(this.H);
+        wwh.q(parcel, 16, 4);
+        parcel.writeInt(this.I);
+        wwh.q(parcel, 17, 4);
+        parcel.writeInt(this.J);
+        wwh.q(parcel, 18, 4);
+        parcel.writeInt(this.K);
+        wwh.q(parcel, 19, 4);
+        parcel.writeInt(this.L);
+        wwh.q(parcel, 20, 4);
+        parcel.writeInt(this.M);
+        wwh.q(parcel, 21, 4);
+        parcel.writeInt(this.N);
+        wwh.q(parcel, 22, 4);
+        parcel.writeInt(this.O);
+        wwh.q(parcel, 23, 4);
+        parcel.writeInt(this.P);
+        wwh.q(parcel, 24, 4);
+        parcel.writeInt(this.Q);
+        wwh.q(parcel, 25, 4);
+        parcel.writeInt(this.R);
+        wwh.q(parcel, 26, 4);
+        parcel.writeInt(this.S);
+        wwh.q(parcel, 27, 4);
+        parcel.writeInt(this.T);
+        wwh.q(parcel, 28, 4);
+        parcel.writeInt(this.U);
+        wwh.q(parcel, 29, 4);
+        parcel.writeInt(this.V);
+        wwh.q(parcel, 30, 4);
+        parcel.writeInt(this.W);
+        wwh.q(parcel, 31, 4);
+        parcel.writeInt(this.X);
+        wwh.q(parcel, 32, 4);
+        parcel.writeInt(this.Y);
+        ivg ivgVar = this.Z;
+        wwh.f(parcel, 33, ivgVar == null ? null : ivgVar.b);
+        wwh.q(parcel, 34, 4);
+        parcel.writeInt(this.a0 ? 1 : 0);
+        wwh.q(parcel, 35, 4);
+        parcel.writeInt(this.b0 ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

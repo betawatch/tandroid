@@ -1,53 +1,25 @@
 // default package
 
+import android.accounts.Account;
+import android.accounts.OperationCanceledException;
+import android.content.AbstractThreadedSyncAdapter;
+import android.content.ContentProviderClient;
+import android.content.SyncResult;
 import android.os.Bundle;
+import org.telegram.messenger.ContactsSyncAdapterService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class lx2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
-
-    static {
-        String str = ufe.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-    }
-
-    public lx2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static lx2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        v2h.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
+public final class lx2 extends AbstractThreadedSyncAdapter {
+    @Override // android.content.AbstractThreadedSyncAdapter
+    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
+        try {
+            lx2 lx2Var = ContactsSyncAdapterService.a;
+            if (y21.a) {
+                tg4.b("performSync: " + account.toString());
+            }
+        } catch (OperationCanceledException e) {
+            tg4.g(e, true);
         }
-        return new lx2(i2, i3, string, i4, bundle2, i5);
     }
 }

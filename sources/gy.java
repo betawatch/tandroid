@@ -1,26 +1,17 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class gy extends l52 {
-    public boolean g0;
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.g0 = true;
-        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
-        this.g0 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - an.M(56.0f)) - an.m, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g0) {
-            return;
-        }
-        super.requestLayout();
-    }
+public final class gy extends TL_iv.PageBlock {
+    public boolean a;
+    public boolean b;
+    public hy c;
+    public TL_iv.PageBlock d;
+    public TL_iv.RichText e;
+    public String f;
+    public kx i;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 }

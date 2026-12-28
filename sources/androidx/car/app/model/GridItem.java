@@ -2,16 +2,16 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class GridItem implements g66 {
+public final class GridItem implements q06 {
     public static final int IMAGE_TYPE_ICON = 1;
     public static final int IMAGE_TYPE_LARGE = 2;
     private final Badge mBadge;
     private final CarIcon mImage;
     private final int mImageType;
     private final boolean mIsLoading;
-    private final g78 mOnClickDelegate;
+    private final n08 mOnClickDelegate;
     private final CarText mText;
     private final CarText mTitle;
 
@@ -53,7 +53,7 @@ public final class GridItem implements g66 {
         return this.mImageType;
     }
 
-    public g78 getOnClickDelegate() {
+    public n08 getOnClickDelegate() {
         return this.mOnClickDelegate;
     }
 
@@ -77,7 +77,7 @@ public final class GridItem implements g66 {
         return "[title: " + CarText.toShortString(this.mTitle) + ", text: " + CarText.toShortString(this.mText) + ", image: " + this.mImage + ", isLoading: " + this.mIsLoading + ", badge: " + this.mBadge + "]";
     }
 
-    public GridItem(nh5 nh5Var) {
+    public GridItem(ld5 ld5Var) {
         throw null;
     }
 }

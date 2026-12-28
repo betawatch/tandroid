@@ -1,79 +1,224 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.util.SparseIntArray;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class tg4 extends ej0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tg4 {
+    public static boolean j = false;
+    public static volatile tg4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public is3 d;
+    public File e;
+    public File f;
+    public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public tg4(int i, bqd bqdVar, Context context) {
-        super(context, bqdVar);
-        SparseIntArray sparseIntArray;
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.f = i;
-        ArrayList arrayList2 = new ArrayList();
-        wp7 w1 = wp7.w1(aee.w0);
-        if (i == 0) {
-            arrayList2.add(new rg4(R.drawable.msg_stories_order, 20, oo6.M0(2131746505, null), oo6.M0(2131746504, null)));
-            arrayList2.add(new rg4(R.drawable.msg_stories_stealth, 15, oo6.M0(2131746499, null), oo6.M0(2131746498, null)));
-            arrayList2.add(new rg4(R.drawable.menu_quality_hd, 25, oo6.M0(2131746503, null), oo6.M0(2131746502, null)));
-            arrayList2.add(new rg4(R.drawable.msg_stories_views, 16, oo6.M0(2131746497, null), oo6.M0(2131746496, null)));
-            arrayList2.add(new rg4(R.drawable.msg_stories_timer, 17, oo6.M0(2131746509, null), oo6.M0(2131746508, null)));
-            arrayList2.add(new rg4(R.drawable.msg_stories_save, 18, oo6.M0(2131746501, null), oo6.M0(2131746500, null)));
-            arrayList2.add(new rg4(R.drawable.msg_stories_caption, 21, oo6.M0(2131746511, null), oo6.M0(2131746510, null)));
-            arrayList2.add(new rg4(R.drawable.msg_stories_link, 19, oo6.M0(2131746507, null), oo6.M0(2131746506, null)));
-        } else if (i == 1) {
-            sparseIntArray = w1.K0;
-            arrayList2.add(new rg4(R.drawable.menu_premium_location, 29, oo6.M0(2131746619, null), oo6.M0(2131746618, null)));
-            arrayList2.add(new rg4(R.drawable.menu_premium_clock, 30, oo6.M0(2131746617, null), oo6.M0(2131746616, null)));
-            arrayList2.add(new rg4(R.drawable.menu_quickreply, 31, oo6.M0(2131746615, null), oo6.M0(2131746614, null)));
-            arrayList2.add(new rg4(R.drawable.menu_feature_status, 32, oo6.M0(2131746623, null), oo6.M0(2131746622, null)));
-            arrayList2.add(new rg4(R.drawable.menu_premium_away, 33, oo6.M0(2131746630, null), oo6.M0(2131746629, null)));
-            arrayList2.add(new rg4(R.drawable.menu_premium_chatbot, 34, oo6.M0(2131746625, null), oo6.M0(2131746624, null)));
-            arrayList2.add(new rg4(R.drawable.menu_feature_intro, 36, oo6.M0(2131746621, null), oo6.M0(2131746620, null)));
-            arrayList2.add(new rg4(R.drawable.menu_premium_chatlink, 37, oo6.M0(2131746628, null), oo6.M0(2131746627, null)));
-            if (sparseIntArray != null) {
-                Collections.sort(arrayList2, new b21(sparseIntArray, (byte) 5));
+    public static void a() {
+        File[] listFiles;
+        h();
+        File R0 = nm.R0();
+        if (R0 == null || (listFiles = R0.listFiles()) == null) {
+            return;
+        }
+        for (File file : listFiles) {
+            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                j();
+                file.delete();
             }
-            arrayList.add(new rg4(0));
-            arrayList.addAll(arrayList2);
-            arrayList.add(new rg4(2));
-            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-            this.e = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint();
-            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{fqd.v0(null, fqd.uk, false), fqd.v0(null, fqd.vk, false), fqd.v0(null, fqd.wk, false), fqd.v0(null, fqd.xk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
         }
-        sparseIntArray = null;
-        if (sparseIntArray != null) {
+    }
+
+    public static void b(String str) {
+        if (y21.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new nw2(str, (byte) 4));
+            }
         }
-        arrayList.add(new rg4(0));
-        arrayList.addAll(arrayList2);
-        arrayList.add(new rg4(2));
-        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-        this.e = createBitmap2;
-        Canvas canvas2 = new Canvas(createBitmap2);
-        Paint paint2 = new Paint();
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{fqd.v0(null, fqd.uk, false), fqd.v0(null, fqd.vk, false), fqd.v0(null, fqd.wk, false), fqd.v0(null, fqd.xk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
+    }
+
+    public static void c(boolean z) {
+        if (z || System.currentTimeMillis() - l >= 30000) {
+            l = System.currentTimeMillis();
+            try {
+                Debug.dumpHprofData(new File(nm.R0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+            } catch (Exception e) {
+                g(e, true);
+            }
+        }
+    }
+
+    public static void d(String str) {
+        if (y21.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new nw2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (y21.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.b(new b04(str, th, (byte) 25));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (y21.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof sg4) && z) {
+                Typeface typeface = nm.a;
+                a.a(th);
+            }
+            byte b = 0;
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                xl7 b0 = xl7.b0(b6f.w0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(b0.c);
+                arrayList.add(b0.d);
+                arrayList.add(b0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        nm.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
+                }
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.b(new rg4(th, b));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (y21.a) {
+            if (th instanceof OutOfMemoryError) {
+                j();
+                c(false);
+            }
+            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof sg4)) {
+                Typeface typeface = nm.a;
+                a.a(th);
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.b(new rg4(th, (byte) 1));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static tg4 j() {
+        tg4 tg4Var;
+        tg4 tg4Var2 = k;
+        if (tg4Var2 != null) {
+            return tg4Var2;
+        }
+        synchronized (tg4.class) {
+            tg4Var = k;
+            if (tg4Var == null) {
+                tg4Var = new tg4();
+                tg4Var.a = null;
+                tg4Var.b = null;
+                tg4Var.c = null;
+                tg4Var.d = null;
+                tg4Var.e = null;
+                tg4Var.f = null;
+                tg4Var.h = null;
+                tg4Var.i = null;
+                k = tg4Var;
+                if (y21.a) {
+                    tg4Var.k();
+                }
+            }
+        }
+        return tg4Var;
+    }
+
+    public static void l(String str) {
+        if (y21.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.b(new nw2(str, (byte) 2));
+            }
+        }
+    }
+
+    public final void k() {
+        File R0;
+        if (this.g) {
+            return;
+        }
+        Locale locale = Locale.US;
+        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+        this.c = fastDateFormat;
+        String format = fastDateFormat.format(System.currentTimeMillis());
+        try {
+            R0 = nm.R0();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (R0 == null) {
+            return;
+        }
+        this.e = new File(R0, format + ".txt");
+        this.i = new File(R0, format + "_mtproto.txt");
+        try {
+            this.d = new is3("logQueue");
+            this.e.createNewFile();
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+            this.a = outputStreamWriter;
+            outputStreamWriter.write("-----start log " + format + "-----\n");
+            this.a.flush();
+            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+            this.h = outputStreamWriter2;
+            outputStreamWriter2.write("-----start log " + format + "-----\n");
+            this.h.flush();
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+        this.g = true;
     }
 }

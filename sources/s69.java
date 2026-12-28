@@ -1,136 +1,100 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class s69 extends AnimatorListenerAdapter {
+public final /* synthetic */ class s69 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ u69 b;
 
-    public /* synthetic */ s69(ProfileActivity profileActivity, byte b) {
+    public /* synthetic */ s69(u69 u69Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
+        this.b = u69Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                profileActivity.g6 = null;
-                break;
-            case 4:
-                profileActivity.R1 = false;
-                profileActivity.a.S0 = true;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        da5 da5Var;
-        a aVar;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        u69 u69Var = this.b;
         switch (b) {
             case 0:
-                da5Var = ((e) profileActivity).glassEngine;
-                da5Var.g();
-                aVar = ((e) profileActivity).actionBar;
-                aVar.K(profileActivity.t2 ? 1090519039 : profileActivity.B6 != null ? 553648127 : fqd.u0(fqd.Z7, profileActivity.D0), false);
-                o69 o69Var = profileActivity.i0;
-                ImageReceiver imageReceiver = o69Var.b0;
-                fo l = imageReceiver.l();
-                if (l != null) {
-                    l.w(o69Var);
+                u69Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3 xi3Var = u69Var.H;
+                if (xi3Var != null) {
+                    xi3Var.invalidate();
+                    break;
                 }
-                imageReceiver.f();
-                oz5 oz5Var = o69Var.d0;
-                if (oz5Var != null) {
-                    oz5Var.a();
-                    o69Var.d0 = null;
-                }
-                o69Var.c0 = 0.0f;
-                o69Var.invalidate();
-                profileActivity.L0 = false;
-                profileActivity.F4(false);
                 break;
             case 1:
-                if (profileActivity.g6 != null && !profileActivity.j6) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    profileActivity.h6 = animatorSet;
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.y5, 1.0f));
-                    profileActivity.h6.setDuration(100L);
-                    profileActivity.h6.addListener(new f49(this, (byte) 1));
-                    profileActivity.h6.start();
+                u69Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3 xi3Var2 = u69Var.H;
+                if (xi3Var2 != null) {
+                    xi3Var2.invalidate();
+                    break;
                 }
-                profileActivity.F4(false);
-                profileActivity.g6 = null;
                 break;
             case 2:
-                super.onAnimationEnd(animator);
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.k3(true);
+                u69Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3 xi3Var3 = u69Var.H;
+                if (xi3Var3 != null) {
+                    xi3Var3.invalidate();
+                    break;
+                }
                 break;
             case 3:
-                AnimatorSet animatorSet2 = profileActivity.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    profileActivity.w = null;
+                u69Var.getClass();
+                u69Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                xi3 xi3Var4 = u69Var.H;
+                if (xi3Var4 != null) {
+                    xi3Var4.invalidate();
                     break;
                 }
                 break;
             case 4:
-                profileActivity.R1 = false;
-                profileActivity.a.S0 = true;
-                profileActivity.n2.removeListener(this);
-                profileActivity.g1.setBackgroundColor(-16777216);
-                profileActivity.b0.setVisibility(8);
-                profileActivity.r0.setVisibility(0);
-                profileActivity.r0.setAlpha(1.0f);
+                u69Var.getClass();
+                u69Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u69Var.F = true;
+                xi3 xi3Var5 = u69Var.H;
+                if (xi3Var5 != null) {
+                    xi3Var5.invalidate();
+                    break;
+                }
                 break;
             case 5:
-                profileActivity.n2.removeListener(this);
-                profileActivity.r0.setVisibility(8);
-                profileActivity.r0.setAlpha(1.0f);
+                u69Var.getClass();
+                u69Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u69Var.F = false;
+                xi3 xi3Var6 = u69Var.H;
+                if (xi3Var6 != null) {
+                    xi3Var6.invalidate();
+                    break;
+                }
+                break;
+            case 6:
+                u69Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3 xi3Var7 = u69Var.H;
+                if (xi3Var7 != null) {
+                    xi3Var7.invalidate();
+                }
+                sn0 sn0Var = u69Var.I;
+                if (sn0Var != null) {
+                    sn0Var.invalidate();
+                    break;
+                }
                 break;
             default:
-                profileActivity.A0 = null;
-                profileActivity.fragmentView.invalidate();
+                u69Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3 xi3Var8 = u69Var.H;
+                if (xi3Var8 != null) {
+                    xi3Var8.invalidate();
+                }
+                sn0 sn0Var2 = u69Var.I;
+                if (sn0Var2 != null) {
+                    sn0Var2.invalidate();
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.o7;
-                ProfileActivity profileActivity = this.b;
-                profileActivity.Q3(false);
-                profileActivity.r0.setAnimatedFileMaybe(profileActivity.i0.getImageReceiver().l());
-                profileActivity.r0.L();
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
-    }
-
-    private final void a(Animator animator) {
     }
 }

@@ -1,43 +1,74 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gn3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ yp3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+public final class gn3 extends jge {
+    public long H;
+    public int I;
+    public int J;
+    public final /* synthetic */ kn3 K;
+    public boolean x;
+    public float y;
 
-    public /* synthetic */ gn3(yp3 yp3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = yp3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gn3(kn3 kn3Var, Context context) {
+        super(context);
+        this.K = kn3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.g4(this.d, this.c, this.e, this.f);
-                break;
-            default:
-                this.b.S4(this.c, this.d, false, this.e, this.f);
-                break;
+    @Override // jge
+    public final void a() {
+        kn3 kn3Var = this.K;
+        Drawable drawable = kn3Var.S;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = kn3Var.S;
+            int i = this.I;
+            drawable2.setBounds(i, this.J, bounds.width() + i, bounds.height() + this.J);
         }
     }
 
-    public /* synthetic */ gn3(yp3 yp3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = yp3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
+    @Override // jge
+    public final void b() {
+        kn3 kn3Var = this.K;
+        Drawable drawable = kn3Var.S;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * nm.M(3.0f));
+            int i = bounds.left;
+            this.I = i;
+            int i2 = bounds.top;
+            this.J = i2;
+            kn3Var.S.setBounds(i + M, nm.M(1.0f) + i2, bounds.width() + this.I + M, bounds.height() + nm.M(1.0f) + this.J);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.H;
+            if (j > 17) {
+                j = 17;
+            }
+            this.H = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (z) {
+                float f2 = f - (j / 664.0f);
+                this.y = f2;
+                if (f2 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
+                }
+            } else {
+                float f3 = (j / 664.0f) + f;
+                this.y = f3;
+                if (f3 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
+                }
+            }
+            getTextView().invalidate();
+        }
     }
 }

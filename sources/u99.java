@@ -1,39 +1,29 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u99 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pa9 b;
+public final /* synthetic */ class u99 implements Interpolator {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Interpolator d;
 
-    public /* synthetic */ u99(pa9 pa9Var, byte b) {
-        this.a = b;
-        this.b = pa9Var;
+    public /* synthetic */ u99(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        pa9 pa9Var = this.b;
-        switch (b) {
-            case 0:
-                pa9Var.f(true);
-                pne pneVar = pa9Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                pneVar.f(i, pa9Var.e.f(i) + 1);
-                e eVar = pa9Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).H3(true);
-                }
-                pa9Var.r();
-                break;
-            default:
-                pa9Var.e.b(new u99(pa9Var, (byte) 0), (String) obj);
-                break;
-        }
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        return z ? 1.0f - interpolator.getInterpolation(1.0f - trh.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(trh.a(f4, 0.0f, 1.0f));
     }
 }

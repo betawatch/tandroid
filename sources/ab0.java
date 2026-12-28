@@ -2,43 +2,66 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ab0 extends u33 {
-    public final List a;
+public final class ab0 extends h13 {
+    public final String a;
     public final String b;
+    public final List c;
+    public final h13 d;
+    public final int e;
 
-    public ab0(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public ab0(String str, String str2, List list, h13 h13Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = list;
+        this.d = h13Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof u33)) {
-            return false;
+        if (obj instanceof h13) {
+            ab0 ab0Var = (ab0) ((h13) obj);
+            if (this.a.equals(ab0Var.a)) {
+                String str = ab0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.c.equals(ab0Var.c)) {
+                        h13 h13Var = ab0Var.d;
+                        h13 h13Var2 = this.d;
+                        if (h13Var2 != null ? h13Var2.equals(h13Var) : h13Var == null) {
+                            if (this.e == ab0Var.e) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
         }
-        ab0 ab0Var = (ab0) ((u33) obj);
-        if (!this.a.equals(ab0Var.a)) {
-            return false;
-        }
-        String str = ab0Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
+        return false;
     }
 
     public final int hashCode() {
         int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
         String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
+        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
+        h13 h13Var = this.d;
+        return ((hashCode2 ^ (h13Var != null ? h13Var.hashCode() : 0)) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
+        StringBuilder sb = new StringBuilder("Exception{type=");
         sb.append(this.a);
-        sb.append(", orgId=");
-        return w50.k(sb, this.b, "}");
+        sb.append(", reason=");
+        sb.append(this.b);
+        sb.append(", frames=");
+        sb.append(this.c);
+        sb.append(", causedBy=");
+        sb.append(this.d);
+        sb.append(", overflowCount=");
+        return emb.k(sb, this.e, "}");
     }
 }

@@ -1,29 +1,19 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class f9h {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
-        }
+public final class f9h implements mz7 {
+    public static final f9h a = new f9h();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return 0;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            return str.getBytes("UTF-8").length;
-        } catch (UnsupportedEncodingException unused) {
-            throw new RuntimeException();
-        }
+        throw null;
     }
 }

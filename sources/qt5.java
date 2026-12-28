@@ -1,37 +1,39 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qt5 {
-    public final pt5 a;
-    public final HashMap b;
-    public final ArrayList c;
-    public String d;
+public final /* synthetic */ class qt5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st5 b;
+    public final /* synthetic */ Boolean c;
 
-    public qt5(pt5 pt5Var, String str, Uri uri, int i) {
-        this.a = pt5Var;
-        HashMap hashMap = new HashMap();
-        this.b = hashMap;
-        hashMap.put(str, uri);
-        this.d = str;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        if (i != -1) {
-            arrayList.add(Integer.valueOf(i));
+    public /* synthetic */ qt5(st5 st5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = st5Var;
+        this.c = bool;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        st5 st5Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                st5Var.h.u.remove(st5Var.a.e);
+                nm.h3(new qt5(st5Var, bool, b2));
+                break;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                lt5 lt5Var = st5Var.a;
+                if (!booleanValue) {
+                    yv7.f(lt5Var.o).k(yv7.b2, lt5Var.e, 2);
+                    break;
+                } else {
+                    yv7.f(lt5Var.o).k(yv7.a2, lt5Var.e, lt5Var.p);
+                    break;
+                }
         }
-    }
-
-    public final d16 a() {
-        return d16.q(this.b.keySet());
-    }
-
-    public final Uri b() {
-        Uri uri = (Uri) this.b.get(this.d);
-        uri.getClass();
-        return uri;
     }
 }

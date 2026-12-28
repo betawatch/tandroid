@@ -1,200 +1,127 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Parcelable;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ au9 c;
-    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
+public final class x1b extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final sn f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
-    public /* synthetic */ x1b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, au9 au9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = au9Var;
+    public x1b(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new sn(1.0f, this, 0L, 420L, h63.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
-    
-        if (r9 != 5) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String str;
-        String str2;
-        u1b u1bVar;
-        sm8[] sm8VarArr;
-        PersistableBundle persistableBundle;
-        byte b = this.a;
-        au9 au9Var = this.c;
-        ArrayList arrayList = this.b;
-        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str3 = (String) obj;
-                    shortcutInfoCompatSaverImpl.b.remove(str3);
-                    vk6 vk6Var = (vk6) shortcutInfoCompatSaverImpl.c.remove(str3);
-                    if (vk6Var != null) {
-                        vk6Var.cancel(false);
-                    }
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
+            return;
+        }
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.f(true, 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 1.0f;
+        float f3 = this.f.f(false, 1.0f);
+        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
+        }
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(nm.M(2.0f));
+        this.n.rewind();
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float i2 = du2.i(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((i2 - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((i2 + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
+        int i3 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i3 >= length) {
+                matrix.reset();
+                float f4 = min / 100.0f;
+                matrix.postScale(f4, f4);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient = this.h;
+                radialGradient.setLocalMatrix(matrix);
+                Paint paint2 = this.c;
+                paint2.setShader(radialGradient);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+                canvas.restore();
+                return;
+            }
+            if (radialGradientArr[i3] == null) {
+                f = f3;
+            } else {
+                f = f3;
+                float pow = (float) Math.pow(f2 - Math.abs(i3 - f3), 0.5d);
+                if (pow > 0.0f) {
+                    matrix.reset();
+                    float f5 = min / 100.0f;
+                    matrix.postScale(f5, f5);
+                    matrix.postTranslate(width, height);
+                    radialGradientArr[i3].setLocalMatrix(matrix);
+                    RadialGradient radialGradient2 = radialGradientArr[i3];
+                    Paint paint3 = this.a;
+                    paint3.setShader(radialGradient2);
+                    float f6 = pow * 255.0f;
+                    paint3.setAlpha((int) (0.3f * f6));
+                    paint.setShader(radialGradientArr[i3]);
+                    paint.setAlpha((int) f6);
+                    canvas.drawPath(this.n, paint3);
+                    canvas.drawPath(this.n, paint);
                 }
-                shortcutInfoCompatSaverImpl.h(au9Var);
-                break;
-            default:
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    u1b u1bVar2 = (u1b) obj2;
-                    Set set = u1bVar2.j;
-                    if (set != null && !set.isEmpty()) {
-                        IconCompat iconCompat = u1bVar2.h;
-                        if (iconCompat != null) {
-                            int i3 = iconCompat.i();
-                            if (i3 != 1) {
-                                if (i3 == 2) {
-                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
-                                    str2 = null;
-                                    u1bVar = new u1b();
-                                    u1bVar.a = u1bVar2.a;
-                                    u1bVar.b = u1bVar2.b;
-                                    Intent[] intentArr = u1bVar2.c;
-                                    u1bVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                                    u1bVar.d = u1bVar2.d;
-                                    u1bVar.e = u1bVar2.e;
-                                    u1bVar.f = u1bVar2.f;
-                                    u1bVar.g = u1bVar2.g;
-                                    u1bVar.h = u1bVar2.h;
-                                    u1bVar.k = u1bVar2.k;
-                                    u1bVar.l = u1bVar2.l;
-                                    u1bVar.m = u1bVar2.m;
-                                    sm8VarArr = u1bVar2.i;
-                                    if (sm8VarArr != null) {
-                                        u1bVar.i = (sm8[]) Arrays.copyOf(sm8VarArr, sm8VarArr.length);
-                                    }
-                                    if (u1bVar2.j != null) {
-                                        u1bVar.j = new HashSet(u1bVar2.j);
-                                    }
-                                    persistableBundle = u1bVar2.n;
-                                    if (persistableBundle != null) {
-                                        u1bVar.n = persistableBundle;
-                                    }
-                                    u1bVar.h = null;
-                                    if (TextUtils.isEmpty(u1bVar.e)) {
-                                        no6.j("Shortcut must have a non-empty label");
-                                        break;
-                                    } else {
-                                        Intent[] intentArr2 = u1bVar.c;
-                                        if (intentArr2 == null || intentArr2.length == 0) {
-                                            no6.j("Shortcut must have an intent");
-                                            break;
-                                        } else {
-                                            a2b a2bVar = new a2b(u1bVar, str, str2);
-                                            Bitmap f = str2 != null ? u1bVar2.h.f() : null;
-                                            String str4 = u1bVar2.b;
-                                            shortcutInfoCompatSaverImpl.b.put(str4, a2bVar);
-                                            if (f != null) {
-                                                y15 y15Var = new y15((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 14);
-                                                au9 au9Var2 = new au9();
-                                                shortcutInfoCompatSaverImpl.e.submit(new dwf((Object) au9Var2, (Object) y15Var, (byte) 12));
-                                                vk6 vk6Var2 = (vk6) shortcutInfoCompatSaverImpl.c.put(str4, au9Var2);
-                                                if (vk6Var2 != null) {
-                                                    vk6Var2.cancel(false);
-                                                }
-                                                au9Var2.b(new p12(this, str4, au9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    break;
-                                }
-                            }
-                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
-                            str = null;
-                            u1bVar = new u1b();
-                            u1bVar.a = u1bVar2.a;
-                            u1bVar.b = u1bVar2.b;
-                            Intent[] intentArr3 = u1bVar2.c;
-                            u1bVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
-                            u1bVar.d = u1bVar2.d;
-                            u1bVar.e = u1bVar2.e;
-                            u1bVar.f = u1bVar2.f;
-                            u1bVar.g = u1bVar2.g;
-                            u1bVar.h = u1bVar2.h;
-                            u1bVar.k = u1bVar2.k;
-                            u1bVar.l = u1bVar2.l;
-                            u1bVar.m = u1bVar2.m;
-                            sm8VarArr = u1bVar2.i;
-                            if (sm8VarArr != null) {
-                            }
-                            if (u1bVar2.j != null) {
-                            }
-                            persistableBundle = u1bVar2.n;
-                            if (persistableBundle != null) {
-                            }
-                            u1bVar.h = null;
-                            if (TextUtils.isEmpty(u1bVar.e)) {
-                            }
-                        }
-                        str = null;
-                        str2 = null;
-                        u1bVar = new u1b();
-                        u1bVar.a = u1bVar2.a;
-                        u1bVar.b = u1bVar2.b;
-                        Intent[] intentArr32 = u1bVar2.c;
-                        u1bVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
-                        u1bVar.d = u1bVar2.d;
-                        u1bVar.e = u1bVar2.e;
-                        u1bVar.f = u1bVar2.f;
-                        u1bVar.g = u1bVar2.g;
-                        u1bVar.h = u1bVar2.h;
-                        u1bVar.k = u1bVar2.k;
-                        u1bVar.l = u1bVar2.l;
-                        u1bVar.m = u1bVar2.m;
-                        sm8VarArr = u1bVar2.i;
-                        if (sm8VarArr != null) {
-                        }
-                        if (u1bVar2.j != null) {
-                        }
-                        persistableBundle = u1bVar2.n;
-                        if (persistableBundle != null) {
-                        }
-                        u1bVar.h = null;
-                        if (TextUtils.isEmpty(u1bVar.e)) {
-                        }
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(au9Var);
-                break;
+            }
+            i3++;
+            f3 = f;
+            f2 = 1.0f;
         }
     }
 }

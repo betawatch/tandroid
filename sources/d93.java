@@ -1,31 +1,42 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.Layout;
-import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class d93 {
-    public CharSequence a = null;
-    public Bitmap b = null;
-    public Layout.Alignment c = null;
-    public Layout.Alignment d = null;
-    public float e = -3.4028235E38f;
-    public int f = TLObject.FLAG_31;
-    public int g = TLObject.FLAG_31;
-    public float h = -3.4028235E38f;
-    public int i = TLObject.FLAG_31;
-    public int j = TLObject.FLAG_31;
-    public float k = -3.4028235E38f;
-    public float l = -3.4028235E38f;
-    public final float m = -3.4028235E38f;
-    public final boolean n = false;
-    public final int o = -16777216;
-    public int p = TLObject.FLAG_31;
-    public float q;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d93 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ DataSettingsActivity a;
+    public final /* synthetic */ SharedPreferences b;
+    public final /* synthetic */ int c;
 
-    public final e93 a() {
-        return new e93(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
+    public /* synthetic */ d93(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
+            }
+        } else {
+            i2 = 0;
+        }
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.Y = true;
+        }
+        m82 m82Var = dataSettingsActivity.a;
+        if (m82Var != null) {
+            m82Var.g(this.c);
+        }
     }
 }

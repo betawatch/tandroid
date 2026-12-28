@@ -1,36 +1,54 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class g31 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public p3f d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class g31 extends FrameLayout {
+    public final /* synthetic */ h31 a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        p3f p3fVar = new p3f();
-        this.d = p3fVar;
-        p3fVar.readParams(inputSerializedData, z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g31(h31 h31Var, Context context) {
+        super(context);
+        this.a = h31Var;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    @Override // android.view.ViewGroup
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        h31 h31Var = this.a;
+        super.removeView(view);
+        try {
+            h31Var.dismiss();
+        } catch (Exception unused) {
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+        n41.h(h31Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        h31 h31Var = this.a;
+        WindowManager.LayoutParams layoutParams = h31Var.b;
+        if (layoutParams == null) {
+            return;
+        }
+        int i = layoutParams.flags;
+        if (z) {
+            layoutParams.flags = i & (-17);
+        } else {
+            layoutParams.flags = i | 16;
+        }
+        h31Var.getWindow().setAttributes(layoutParams);
     }
 }

@@ -1,50 +1,91 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
-import java.util.ArrayList;
+import android.R;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gm2 extends c4 {
-    public static final Parcelable.Creator<gm2> CREATOR = new rqf((byte) 2);
-    public LatLng a;
-    public double b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public ArrayList r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gm2 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.k(parcel, 2, this.a, i);
-        double d = this.b;
-        s4h.q(parcel, 3, 8);
-        parcel.writeDouble(d);
-        float f = this.c;
-        s4h.q(parcel, 4, 4);
-        parcel.writeFloat(f);
-        int i2 = this.d;
-        s4h.q(parcel, 5, 4);
-        parcel.writeInt(i2);
-        int i3 = this.e;
-        s4h.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        float f2 = this.f;
-        s4h.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        s4h.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        s4h.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        s4h.p(parcel, 10, this.r);
-        s4h.s(parcel, r);
+    public /* synthetic */ gm2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
+        int i;
+        switch (this.a) {
+            case 0:
+                hm2 hm2Var = (hm2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    ul2 ul2Var = hm2Var.getParent() instanceof ul2 ? (ul2) hm2Var.getParent() : null;
+                    if (ul2Var != null && (clipboardManager = (ClipboardManager) hm2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            ul2Var.c(charSequence, true);
+                        }
+                    }
+                    hm2Var.m();
+                }
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, R.id.paste, 0, R.string.paste);
+                break;
+        }
+        return true;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((do9) this.b).length() == 0) {
+                    for (int size = menu.size() - 1; size >= 0; size--) {
+                        int itemId = menu.getItem(size).getItemId();
+                        if (itemId != 16908322 && itemId != 16908337) {
+                            menu.removeItem(itemId);
+                        }
+                    }
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

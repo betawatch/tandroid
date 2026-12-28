@@ -1,27 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iv0 implements xfe {
+public final /* synthetic */ class iv0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rv0 b;
+    public final /* synthetic */ f38 b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    public /* synthetic */ iv0(rv0 rv0Var, byte b) {
+    public /* synthetic */ iv0(f38 f38Var, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = rv0Var;
+        this.b = f38Var;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        f38 f38Var = this.b;
+        switch (b) {
             case 0:
-                this.b.x0(false, 0L, (u2c) obj, (TwoStepVerificationActivity) obj2);
+                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 1:
+                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             default:
-                this.b.w0((ArrayList) obj);
+                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
         }
     }

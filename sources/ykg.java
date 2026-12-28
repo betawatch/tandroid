@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class ykg implements f68 {
-    public static final ykg a = new ykg();
+public final class ykg implements ssg {
+    public static final ykg b = new ykg(0);
+    public final /* synthetic */ byte a;
 
-    static {
-        uwb.w(vsf.i(uuf.class, new mtf(1)));
+    public /* synthetic */ ykg(byte b2) {
+        this.a = b2;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // ssg
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return blg.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        throw null;
+    }
+
+    @Override // ssg
+    public final jwg zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!blg.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (jwg) blg.d(cls.asSubclass(blg.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

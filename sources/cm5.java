@@ -1,30 +1,119 @@
 // default package
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cm5 implements Runnable {
+public final class cm5 extends x1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ GroupCallMessage b;
+    public final im0 b;
+    public final Serializable c;
 
-    public /* synthetic */ cm5(GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessage;
+    public cm5() {
+        this.a = (byte) 1;
+        this.b = new aw5();
+        this.c = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
-        switch (b) {
-            case 0:
-                groupCallMessage.notifyStateUpdate();
-                break;
-            default:
-                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        switch (this.a) {
+            case 1:
+                ((ArrayList) this.c).add(charSequence);
                 break;
         }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
+    @Override // x1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                do {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (i = 0; i < size + 1; i++) {
+                        sb.append((CharSequence) arrayList.get(i));
+                        sb.append('\n');
+                    }
+                    ((aw5) this.b).g = sb.toString();
+                    break;
+                } while (i2 == -1);
+                StringBuilder sb2 = new StringBuilder();
+                while (i < size + 1) {
+                }
+                ((aw5) this.b).g = sb2.toString();
+                break;
+        }
+    }
+
+    @Override // x1
+    public final im0 e() {
+        byte b = this.a;
+        im0 im0Var = this.b;
+        switch (b) {
+            case 0:
+                return (bm5) im0Var;
+            default:
+                return (aw5) im0Var;
+        }
+    }
+
+    @Override // x1
+    public final void g(jw5 jw5Var) {
+        switch (this.a) {
+            case 0:
+                jw5Var.a((String) this.c, (bm5) this.b);
+                break;
+        }
+    }
+
+    @Override // x1
+    public final km2 h(bt3 bt3Var) {
+        switch (this.a) {
+            case 0:
+                return null;
+            default:
+                if (bt3Var.g >= 4) {
+                    return new km2(-1, bt3Var.c + 4, false);
+                }
+                if (bt3Var.h) {
+                    return km2.a(bt3Var.e);
+                }
+                return null;
+        }
+    }
+
+    public cm5(int i, String str) {
+        this.a = (byte) 0;
+        bm5 bm5Var = new bm5();
+        this.b = bm5Var;
+        bm5Var.g = i;
+        this.c = str;
     }
 }

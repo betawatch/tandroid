@@ -1,42 +1,96 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nq1 implements ege {
+public final class nq1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Long d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ yv1 b;
 
-    public /* synthetic */ nq1(Object obj, long j, long j2, Long l, byte b) {
+    public /* synthetic */ nq1(yv1 yv1Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = yv1Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        int i;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cs1 cs1Var;
         byte b = this.a;
-        Object obj2 = this.e;
+        yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                ((qx1) obj2).da(this.b, this.c, this.d, (Boolean) obj);
+                yv1Var.nb = 0.0f;
+                yv1Var.W7();
+                break;
+            case 1:
+                s sVar = yv1Var.u3;
+                if (sVar != null) {
+                    sVar.setIsMessageTransition(false);
+                    yv1Var.u3.v();
+                    yv1Var.u3.setVisibility(4);
+                    break;
+                }
+                break;
+            case 2:
+                yv1Var.ja = nm.M(30.0f);
+                yv1Var.W7();
+                break;
+            case 3:
+                if (yv1Var.fragmentView != null && (cs1Var = yv1Var.E0) != null) {
+                    cs1Var.invalidate();
+                    yv1Var.fragmentView.invalidate();
+                    break;
+                }
+                break;
+            case 4:
+                yv1Var.V.setVisibility(4);
+                break;
+            case 5:
+                if (animator.equals(yv1Var.z3)) {
+                    yv1Var.z3 = null;
+                    break;
+                }
+                break;
+            case 6:
+                if (animator.equals(yv1Var.z3)) {
+                    yv1Var.z3 = null;
+                    break;
+                }
+                break;
+            case 7:
+                if (animator.equals(yv1Var.A3)) {
+                    yv1Var.B3 = 1.0f;
+                    yv1Var.md();
+                    yv1Var.A3 = null;
+                    break;
+                }
+                break;
+            case 8:
+                if (animator.equals(yv1Var.A3)) {
+                    yv1Var.B3 = 0.0f;
+                    yv1Var.md();
+                    yv1Var.A3 = null;
+                    break;
+                }
+                break;
+            case 9:
+                yv1Var.fa = false;
+                if (animator.equals(yv1Var.z3)) {
+                    yv1Var.z3 = null;
+                    break;
+                }
+                break;
+            case 10:
+                yv1Var.m5 = null;
                 break;
             default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((ht1) obj2).b).currentAccount;
-                boolean z = false;
-                tfb v = tfb.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
-                }
-                v.h0(this.b, this.c, z, true);
+                yv1Var.nb = 1.0f;
+                yv1Var.e0.setVisibility(4);
+                yv1Var.h1.setVisibility(4);
+                yv1Var.W7();
                 break;
         }
     }

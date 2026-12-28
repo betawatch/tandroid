@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class xfh extends zoh {
-    private static final xfh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        xfh xfhVar = new xfh();
-        zzb = xfhVar;
-        zoh.e(xfh.class, xfhVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xfh extends c4 {
+    public static final Parcelable.Creator<xfh> CREATOR = new u0h((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public xfh(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", hoh.r, "zzf", nch.r});
-        }
-        if (i2 == 3) {
-            return new xfh();
-        }
-        if (i2 == 4) {
-            return new ajg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        wwh.p(parcel, 4, this.c);
+        wwh.s(parcel, r);
     }
 }

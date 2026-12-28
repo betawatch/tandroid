@@ -13,12 +13,12 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class t2 implements vk6 {
+public abstract class t2 implements se6 {
     public static final boolean d;
-    public static final ef6 e;
-    public static final xvf f;
+    public static final e96 e;
+    public static final tng f;
     public static final Object h;
     public volatile Object a;
     public volatile k2 b;
@@ -27,14 +27,14 @@ public abstract class t2 implements vk6 {
     static {
         boolean z;
         Throwable th;
-        xvf n2Var;
+        tng n2Var;
         try {
             z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
         } catch (SecurityException unused) {
             z = false;
         }
         d = z;
-        e = new ef6(t2.class, (byte) 0);
+        e = new e96(t2.class, (byte) 0);
         Throwable th2 = null;
         try {
             n2Var = new r2();
@@ -50,11 +50,11 @@ public abstract class t2 implements vk6 {
         }
         f = n2Var;
         if (th2 != null) {
-            ef6 ef6Var = e;
-            Logger a = ef6Var.a();
+            e96 e96Var = e;
+            Logger a = e96Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            ef6Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            e96Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -135,11 +135,11 @@ public abstract class t2 implements vk6 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Object i(vk6 vk6Var) {
+    public static Object i(se6 se6Var) {
         Object obj;
         Throwable th;
-        if (vk6Var instanceof o2) {
-            Object obj2 = ((t2) vk6Var).a;
+        if (se6Var instanceof o2) {
+            Object obj2 = ((t2) se6Var).a;
             if (obj2 instanceof h2) {
                 h2 h2Var = (h2) obj2;
                 if (h2Var.a) {
@@ -149,8 +149,8 @@ public abstract class t2 implements vk6 {
             Objects.requireNonNull(obj2);
             return obj2;
         }
-        if (vk6Var instanceof t2) {
-            t2 t2Var = (t2) vk6Var;
+        if (se6Var instanceof t2) {
+            t2 t2Var = (t2) se6Var;
             if (t2Var instanceof o2) {
                 Object obj3 = t2Var.a;
                 if (obj3 instanceof j2) {
@@ -164,7 +164,7 @@ public abstract class t2 implements vk6 {
             if (th != null) {
             }
         }
-        boolean isCancelled = vk6Var.isCancelled();
+        boolean isCancelled = se6Var.isCancelled();
         boolean z = true;
         if ((!d) && isCancelled) {
             h2 h2Var2 = h2.d;
@@ -175,7 +175,7 @@ public abstract class t2 implements vk6 {
         while (true) {
             try {
                 try {
-                    obj = vk6Var.get();
+                    obj = se6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -192,12 +192,12 @@ public abstract class t2 implements vk6 {
                 if (isCancelled) {
                     return new h2(false, e3);
                 }
-                return new j2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + vk6Var, e3));
+                return new j2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + se6Var, e3));
             } catch (ExecutionException e4) {
                 if (!isCancelled) {
                     return new j2(e4.getCause());
                 }
-                return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + vk6Var, e4));
+                return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + se6Var, e4));
             } catch (Exception e5) {
                 e = e5;
                 return new j2(e);
@@ -209,7 +209,7 @@ public abstract class t2 implements vk6 {
         if (!isCancelled) {
             return obj == null ? h : obj;
         }
-        return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + vk6Var));
+        return new h2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + se6Var));
     }
 
     public final void a(StringBuilder sb) {
@@ -251,11 +251,11 @@ public abstract class t2 implements vk6 {
         sb.append("]");
     }
 
-    @Override // vk6
+    @Override // se6
     public final void b(Runnable runnable, Executor executor) {
         k2 k2Var;
         k2 k2Var2 = k2.d;
-        v2h.l(executor, "Executor was null.");
+        evh.l(executor, "Executor was null.");
         if (!isDone() && (k2Var = this.b) != k2Var2) {
             k2 k2Var3 = new k2(runnable, executor);
             do {
@@ -290,12 +290,12 @@ public abstract class t2 implements vk6 {
                 if (!(obj instanceof m2)) {
                     break;
                 }
-                vk6 vk6Var = ((m2) obj).b;
-                if (!(vk6Var instanceof o2)) {
-                    vk6Var.cancel(z);
+                se6 se6Var = ((m2) obj).b;
+                if (!(se6Var instanceof o2)) {
+                    se6Var.cancel(z);
                     break;
                 }
-                this = (t2) vk6Var;
+                this = (t2) se6Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof m2)) {
                     break;
@@ -353,10 +353,10 @@ public abstract class t2 implements vk6 {
                 s2 s2Var3 = new s2();
                 z = true;
                 while (true) {
-                    xvf xvfVar = f;
-                    xvfVar.f(s2Var3, s2Var2);
+                    tng tngVar = f;
+                    tngVar.f(s2Var3, s2Var2);
                     j2 = j3;
-                    if (!xvfVar.c(this, s2Var2, s2Var3)) {
+                    if (!tngVar.c(this, s2Var2, s2Var3)) {
                         s2Var2 = this.c;
                         if (s2Var2 == s2Var) {
                             break;
@@ -388,7 +388,7 @@ public abstract class t2 implements vk6 {
                     String obj3 = timeUnit.toString();
                     Locale locale = Locale.ROOT;
                     String lowerCase = obj3.toLowerCase(locale);
-                    StringBuilder o = g09.o(j, "Waited ", " ");
+                    StringBuilder o = vs8.o(j, "Waited ", " ");
                     o.append(timeUnit.toString().toLowerCase(locale));
                     String sb = o.toString();
                     if (nanos + 1000 < j2) {
@@ -405,14 +405,14 @@ public abstract class t2 implements vk6 {
                             concat = str.concat(" ");
                         }
                         if (z2) {
-                            concat = g09.n(nanos2, concat, " nanoseconds ");
+                            concat = vs8.n(nanos2, concat, " nanoseconds ");
                         }
                         sb = concat.concat("delay)");
                     }
                     if (isDone()) {
                         throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
                     }
-                    throw new TimeoutException(cz6.n(sb, " for ", t2Var));
+                    throw new TimeoutException(ss6.o(sb, " for ", t2Var));
                 }
                 Object obj4 = this.a;
                 if ((obj4 != null ? z : false) && (!(obj4 instanceof m2))) {
@@ -499,22 +499,22 @@ public abstract class t2 implements vk6 {
         return true;
     }
 
-    public final boolean n(vk6 vk6Var) {
+    public final boolean n(se6 se6Var) {
         j2 j2Var;
-        vk6Var.getClass();
+        se6Var.getClass();
         Object obj = this.a;
         if (obj == null) {
-            if (vk6Var.isDone()) {
-                if (f.b(this, null, i(vk6Var))) {
+            if (se6Var.isDone()) {
+                if (f.b(this, null, i(se6Var))) {
                     f(this, false);
                     return true;
                 }
                 return false;
             }
-            m2 m2Var = new m2(this, vk6Var);
+            m2 m2Var = new m2(this, se6Var);
             if (f.b(this, null, m2Var)) {
                 try {
-                    vk6Var.b(m2Var, bv3.a);
+                    se6Var.b(m2Var, bs3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -529,7 +529,7 @@ public abstract class t2 implements vk6 {
             obj = this.a;
         }
         if (obj instanceof h2) {
-            vk6Var.cancel(((h2) obj).a);
+            se6Var.cancel(((h2) obj).a);
         }
         return false;
     }
@@ -562,12 +562,12 @@ public abstract class t2 implements vk6 {
             Object obj = this.a;
             if (obj instanceof m2) {
                 sb.append(", setFuture=[");
-                vk6 vk6Var = ((m2) obj).b;
+                se6 se6Var = ((m2) obj).b;
                 try {
-                    if (vk6Var == this) {
+                    if (se6Var == this) {
                         sb.append("this future");
                     } else {
-                        sb.append(vk6Var);
+                        sb.append(se6Var);
                     }
                 } catch (Exception | StackOverflowError e2) {
                     sb.append("Exception thrown from implementation: ");
@@ -584,7 +584,7 @@ public abstract class t2 implements vk6 {
                     str = "Exception thrown from implementation: " + e3.getClass();
                 }
                 if (str != null) {
-                    g09.A(", info=[", str, "]", sb);
+                    vs8.A(", info=[", str, "]", sb);
                 }
             }
             if (isDone()) {
@@ -612,9 +612,9 @@ public abstract class t2 implements vk6 {
             if (s2Var2 != s2Var) {
                 s2 s2Var3 = new s2();
                 do {
-                    xvf xvfVar = f;
-                    xvfVar.f(s2Var3, s2Var2);
-                    if (xvfVar.c(this, s2Var2, s2Var3)) {
+                    tng tngVar = f;
+                    tngVar.f(s2Var3, s2Var2);
+                    if (tngVar.c(this, s2Var2, s2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

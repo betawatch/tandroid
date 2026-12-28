@@ -1,113 +1,350 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import java.util.HashSet;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kr8 extends mo9 {
-    public final float k;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
-    public int l = 0;
-    public int m = 0;
+public final class kr8 extends hh0 implements w6a, yt3, tie {
+    public int H;
+    public int I;
+    public boolean J;
+    public StaticLayout K;
+    public int L;
+    public int M;
+    public int N;
+    public boolean e;
+    public xa7 f;
+    public int h;
+    public TextPaint n;
+    public x6a r;
+    public m49 s;
+    public int w;
+    public int x;
+    public byte y;
 
-    public kr8(Context context) {
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    @Override // yt3
+    public final void H(boolean z) {
+        u();
     }
 
-    @Override // mo9
-    public final PointF a(int i) {
-        bo9 bo9Var = this.c;
-        if (bo9Var instanceof vh6) {
-            return ((vh6) bo9Var).D0(i);
-        }
-        return null;
+    @Override // yt3
+    public final void T(String str) {
+        u();
     }
 
-    @Override // mo9
-    public final void d(int i, int i2, lo9 lo9Var) {
-        if (this.b.y.r() == 0) {
-            h();
+    @Override // w6a
+    public final void g(float f) {
+        xa7 xa7Var = this.f;
+        if (xa7Var == null) {
             return;
         }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
+        xa7Var.b0 = f;
+        MediaController.x().f0(this.f, f);
+    }
+
+    public final xa7 getMessageObject() {
+        return this.f;
+    }
+
+    @Override // yt3
+    public int getObserverTag() {
+        return this.N;
+    }
+
+    @Override // yt3
+    public final void j(long j, long j2) {
+        this.s.a(Math.min(1.0f, j / j2));
+        if (this.y != 3) {
+            u();
         }
-        this.l = i4;
-        int i5 = this.m;
-        int i6 = i5 - i2;
-        int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
-        if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                lo9Var.d = this.a;
-                h();
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        au3.q(this.h).v(this);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f != null) {
+            if (!this.e) {
+                requestLayout();
+                return;
+            }
+            Point point = nm.q;
+            int i = point.y;
+            int i2 = point.x;
+            if (getParent() instanceof View) {
+                View view = (View) getParent();
+                int measuredWidth = view.getMeasuredWidth();
+                i = view.getMeasuredHeight();
+                i2 = measuredWidth;
+            }
+            aje.k3.o((int) getY(), i2, i);
+            x97 x97Var = aje.k3;
+            int measuredWidth2 = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            if (x97Var != null) {
+                x97Var.setBounds(0, 0, measuredWidth2, measuredHeight);
+            }
+            aje.k3.draw(canvas);
+            if (this.f == null) {
+                return;
+            }
+            canvas.save();
+            byte b = this.y;
+            if (b == 0 || b == 1) {
+                canvas.translate(this.w, this.x);
+                this.r.b(canvas);
             } else {
-                mo9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                lo9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                canvas.translate(nm.M(12.0f) + this.w, this.x);
+                m49 m49Var = this.s;
+                float f = m49Var.e / 2;
+                float f2 = m49Var.f / 2.0f;
+                canvas.drawRect(0.0f, f - f2, m49Var.d, f2 + f, m49Var.a);
+                float f3 = m49Var.e / 2;
+                canvas.drawRect(0.0f, f3 - f2, m49Var.c * m49Var.d, f2 + f3, m49Var.b);
+            }
+            canvas.restore();
+            byte b2 = this.y;
+            this.n.setColor(-6182221);
+            Drawable drawable = aje.O4[b2][this.J ? 1 : 0];
+            int M = nm.M(36.0f);
+            hh0.r(((M - drawable.getIntrinsicWidth()) / 2) + this.H, ((M - drawable.getIntrinsicHeight()) / 2) + this.I, drawable);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate(this.L, nm.M(18.0f));
+            this.K.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        m49 m49Var = this.s;
+        if (this.f != null) {
+            this.w = nm.M(54.0f);
+            this.H = nm.M(10.0f);
+            this.L = (getMeasuredWidth() - this.M) - nm.M(16.0f);
+            this.r.h((getMeasuredWidth() - nm.M(70.0f)) - this.M, nm.M(30.0f));
+            m49Var.d = (getMeasuredWidth() - nm.M(94.0f)) - this.M;
+            m49Var.e = nm.M(30.0f);
+            this.x = nm.M(13.0f);
+            this.I = nm.M(10.0f);
+            v();
+            if (z || !this.e) {
+                this.e = true;
             }
         }
     }
 
-    @Override // mo9
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(56.0f));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0129, code lost:
     
-        if (r4 >= 0) goto L13;
+        if (r1 <= (r0 + r4)) goto L58;
      */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
-    @Override // mo9
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void g(View view, lo9 lo9Var) {
-        int i;
-        int ceil;
-        bo9 bo9Var = this.c;
-        if (bo9Var != null && bo9Var.d()) {
-            co9 co9Var = (co9) view.getLayoutParams();
-            int w = bo9.w(view) - ((ViewGroup.MarginLayoutParams) co9Var).leftMargin;
-            int x = bo9.x(view) + ((ViewGroup.MarginLayoutParams) co9Var).rightMargin;
-            int C = bo9Var.C();
-            int D = bo9Var.m - bo9Var.D();
-            if (w <= C || x >= D) {
-                int i2 = x - w;
-                int i3 = (D - C) - i2;
-                int i4 = i2 + i3;
-                i = i3 - w;
-                if (i <= 0) {
-                    i = i4 - x;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        boolean e = this.r.e(motionEvent.getX() - this.w, motionEvent.getY() - this.x, motionEvent.getAction());
+        if (e) {
+            if (motionEvent.getAction() == 0) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            invalidate();
+            return e;
+        }
+        int M = nm.M(36.0f);
+        if (motionEvent.getAction() == 0) {
+            if (x >= this.H && x <= r5 + M) {
+                if (y >= this.I && y <= r0 + M) {
+                    this.J = true;
+                    invalidate();
+                    e = true;
                 }
-                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-                if (Math.max(q28.J2, ceil) <= 0) {
-                    lo9Var.b(-i, 0, Math.max(400, ceil), this.j);
-                    return;
+            }
+        } else if (this.J) {
+            if (motionEvent.getAction() == 1) {
+                this.J = false;
+                playSoundEffect(0);
+                byte b = this.y;
+                if (b == 0) {
+                    boolean Q = MediaController.x().Q(this.f);
+                    if (!this.f.a4()) {
+                        TLRPC.Message message = this.f.k;
+                        if (message.media_unread && message.peer_id.channel_id == 0) {
+                            gj7.w1(this.h).E3(this.f);
+                            this.f.k.media_unread = false;
+                        }
+                    }
+                    if (Q) {
+                        this.y = (byte) 1;
+                        invalidate();
+                    }
+                } else if (b == 1) {
+                    if (MediaController.x().P(this.f, true)) {
+                        this.y = (byte) 0;
+                        invalidate();
+                    }
+                } else if (b == 2) {
+                    og4.I(this.h).a0(this.f.I0(), this.f, 1, 0);
+                    this.y = (byte) 4;
+                    invalidate();
+                } else if (b == 3) {
+                    og4.I(this.h).g(this.f.I0());
+                    this.y = (byte) 2;
+                    invalidate();
                 }
-                return;
+                invalidate();
+            } else if (motionEvent.getAction() == 3) {
+                this.J = false;
+                invalidate();
+            } else if (motionEvent.getAction() == 2) {
+                if (x >= this.H && x <= r3 + M) {
+                    if (y >= this.I) {
+                    }
+                }
+                this.J = false;
+                invalidate();
             }
         }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (Math.max(q28.J2, ceil) <= 0) {
+        return !e ? super.onTouchEvent(motionEvent) : e;
+    }
+
+    public void setMessageObject(xa7 xa7Var) {
+        if (this.f != xa7Var) {
+            this.h = xa7Var.K1;
+            x6a x6aVar = this.r;
+            int i = aje.fe;
+            int v0 = aje.v0(null, i, false);
+            int v02 = aje.v0(null, i, false);
+            int i2 = aje.ie;
+            x6aVar.f(v0, v02, aje.v0(null, i2, false), aje.v0(null, i2, false), aje.v0(null, aje.he, false));
+            m49 m49Var = this.s;
+            m49Var.a.setColor(-2497813);
+            m49Var.b.setColor(-7944712);
+            this.f = xa7Var;
+            this.e = false;
+            requestLayout();
+        }
+        u();
+    }
+
+    public final void u() {
+        m49 m49Var = this.s;
+        String W0 = this.f.W0();
+        og4.I(this.h);
+        boolean exists = og4.P(this.f.k, false, true).exists();
+        int i = this.h;
+        if (exists) {
+            au3.q(i).v(this);
+            boolean H = MediaController.x().H(this.f);
+            if (!H || (H && MediaController.x().G())) {
+                this.y = (byte) 0;
+            } else {
+                this.y = (byte) 1;
+            }
+            m49Var.a(0.0f);
+        } else {
+            au3.q(i).a(W0, null, this);
+            if (og4.I(this.h).V(W0)) {
+                this.y = (byte) 3;
+                Float s = xt5.z().s(W0);
+                if (s != null) {
+                    m49Var.a(s.floatValue());
+                } else {
+                    m49Var.a(0.0f);
+                }
+            } else {
+                this.y = (byte) 2;
+                m49Var.a(0.0f);
+            }
+        }
+        v();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        try {
+            x6a x6aVar = this.r;
+            if (x6aVar == null || this.f == null) {
+                return;
+            }
+            int i = aje.fe;
+            int v0 = aje.v0(null, i, false);
+            int v02 = aje.v0(null, i, false);
+            int i2 = aje.ie;
+            x6aVar.f(v0, v02, aje.v0(null, i2, false), aje.v0(null, i2, false), aje.v0(null, aje.he, false));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    @Override // mo9
-    public final void e() {
+    public final void v() {
+        int i;
+        TextPaint textPaint = this.n;
+        xa7 xa7Var = this.f;
+        if (xa7Var == null) {
+            return;
+        }
+        x6a x6aVar = this.r;
+        if (!x6aVar.e) {
+            x6aVar.g(xa7Var.b0);
+        }
+        if (!MediaController.x().H(this.f)) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= this.f.I0().attributes.size()) {
+                    i = 0;
+                    break;
+                }
+                TLRPC.DocumentAttribute documentAttribute = this.f.I0().attributes.get(i2);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
+                    i = (int) documentAttribute.duration;
+                    break;
+                }
+                i2++;
+            }
+        } else {
+            i = this.f.i0;
+        }
+        String h0 = nm.h0(i, true, false);
+        this.M = (int) Math.ceil(textPaint.measureText(h0));
+        this.K = new StaticLayout(h0, textPaint, this.M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        invalidate();
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // w6a
+    public final void i(float f) {
+    }
+
+    @Override // yt3
+    public final void n(long j, long j2) {
     }
 }

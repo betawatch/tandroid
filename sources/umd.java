@@ -1,92 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.LinkedHashMap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class umd extends jv2 {
-    public s4e d;
-    public kw7 e;
-    public i05 f;
-    public final g95 h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class umd extends TLMethod {
+    public boolean enabled;
 
-    public umd(g95 g95Var, qie qieVar) {
-        super(qieVar);
-        this.h = g95Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // k95
-    public final void C() {
-        this.d.getClass();
-        qie qieVar = (qie) this.a;
-        s4e s4eVar = this.d;
-        Objects.requireNonNull(s4eVar);
-        qieVar.f(new lj3(s4eVar, (byte) 2), true);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.toggleSponsoredMessages";
     }
 
-    @Override // jv2, k95
-    public final void M(n95 n95Var) {
-        ((qie) this.a).f(new dh1(this, n95Var, (byte) 5), true);
-    }
-
-    @Override // jv2
-    public final synchronized void e() {
-        s4e s4eVar = this.d;
-        s4eVar.getClass();
-        s4eVar.M0();
-        super.e();
-    }
-
-    @Override // jv2
-    public final int g() {
-        int size;
-        s4e s4eVar = this.d;
-        s4eVar.getClass();
-        synchronized (s4eVar) {
-            size = ((ArrayDeque) s4eVar.f).size();
-        }
-        return size;
-    }
-
-    @Override // jv2
-    public final void j(final int i, final long j) {
-        final i05 i05Var = this.f;
-        i05Var.getClass();
-        this.e.getClass();
-        ((qie) this.a).f(new pie() { // from class: tmd
-            @Override // pie
-            public final void run() {
-                umd umdVar = umd.this;
-                int i2 = i;
-                i05 i05Var2 = i05Var;
-                long j2 = j;
-                bx4 bx4Var = i05Var2.a;
-                n95 n95Var = new n95(i2, -1, bx4Var.A, bx4Var.B);
-                s4e s4eVar = umdVar.d;
-                s4eVar.getClass();
-                s4eVar.s(n95Var, j2);
-                int i3 = i05Var2.a.A;
-                LinkedHashMap linkedHashMap = ie3.a;
-                synchronized (ie3.class) {
-                }
-            }
-        }, true);
-    }
-
-    @Override // jv2
-    public final void n(i05 i05Var, boolean z) {
-        this.f = i05Var;
-    }
-
-    @Override // jv2
-    public final void p(kw7 kw7Var) {
-        this.e = kw7Var;
-    }
-
-    @Override // jv2
-    public final void q(gi3 gi3Var) {
-        this.d = new s4e(this.h, gi3Var, (qie) this.a);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1176919155);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

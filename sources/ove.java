@@ -1,37 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ove extends nwe {
-    public final /* synthetic */ bwe q0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ove {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public wa7 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ove(bwe bweVar, Context context) {
-        super(context);
-        this.q0 = bweVar;
+    public ove(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        bwe bweVar = this.q0;
-        if (bweVar.r <= 0 || getMeasuredHeight() <= bweVar.r) {
-            return;
+    public final synchronized bte a() {
+        bte bteVar;
+        String N = this.b.N();
+        Pattern pattern = bte.d;
+        bteVar = null;
+        if (!TextUtils.isEmpty(N)) {
+            String[] split = N.split("!", -1);
+            if (split.length == 2) {
+                bteVar = new bte(split[0], split[1]);
+            }
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, bweVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
+        return bteVar;
     }
 
-    @Override // nwe
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        bwe bweVar = this.q0;
-        bweVar.n1(bweVar.I0);
-        bweVar.o1(fArr);
+    public final synchronized void b() {
+        this.b = wa7.w(this.a, this.c);
+    }
+
+    public final synchronized void c(bte bteVar) {
+        this.b.R(bteVar.c);
     }
 }

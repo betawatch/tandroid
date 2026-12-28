@@ -1,82 +1,134 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.util.Log;
+import android.view.View;
+import android.view.Window;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class sf3 {
-    public final h61 a;
-    public final hs9 b;
-    public final pj0 c;
-    public final fb3 d;
-    public final long e;
-    public final long f;
+public final class sf3 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final /* synthetic */ Object c;
 
-    public sf3(long j, hs9 hs9Var, pj0 pj0Var, h61 h61Var, long j2, fb3 fb3Var) {
-        this.e = j;
-        this.b = hs9Var;
-        this.c = pj0Var;
-        this.f = j2;
-        this.a = h61Var;
-        this.d = fb3Var;
+    public sf3(mse mseVar) {
+        this.a = (byte) 2;
+        this.c = mseVar;
+        Context context = mseVar.a.getContext();
+        CharSequence charSequence = mseVar.h;
+        w8 w8Var = new w8();
+        w8Var.e = TLObject.FLAG_12;
+        w8Var.g = TLObject.FLAG_12;
+        w8Var.l = null;
+        w8Var.m = null;
+        w8Var.n = false;
+        w8Var.o = false;
+        w8Var.p = 16;
+        w8Var.i = context;
+        w8Var.a = charSequence;
+        this.b = w8Var;
     }
 
-    public final sf3 a(long j, hs9 hs9Var) {
-        long B0;
-        fb3 b = this.b.b();
-        fb3 b2 = hs9Var.b();
-        if (b == null || b2 == null || !b.s1() || b.Z1(j) == 0 || b2.Z1(j) == 0) {
-            return new sf3(j, hs9Var, this.c, this.a, this.f, b2);
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00b9  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00be  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                if (!zm3.I4) {
+                    zm3.I4 = true;
+                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                    String str = "Blue";
+                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                    if (aje.Q0(string) == null || aje.Q0(string).o()) {
+                        string = "Blue";
+                    }
+                    String str2 = "Dark Blue";
+                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                    if (aje.Q0(string2) == null || !aje.Q0(string2).o()) {
+                        string2 = "Dark Blue";
+                    }
+                    zie zieVar = aje.I;
+                    if (!string.equals(string2)) {
+                        str2 = string2;
+                    } else if (zieVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                        str2 = string2;
+                        boolean o = aje.I.o();
+                        boolean z = !o;
+                        zie Q0 = o ? aje.Q0(str2) : aje.Q0(str);
+                        pa9 pa9Var = ((uf3) this.c).d;
+                        pa9Var.L(o ? pa9Var.e[0] - 1 : 0);
+                        ((uf3) this.c).e.getImageView().d();
+                        int[] iArr = {(((uf3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, g59.v(3.0f, ((uf3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
+                        ((uf3) this.c).e.getImageView().getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        int i2 = iArr[1];
+                        yv7.e().k(yv7.C4, Q0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((uf3) this.c).e.getImageView(), ((uf3) this.c).e, new yw2((Object) this, this.b, (byte) 28));
+                        break;
+                    }
+                    str = string;
+                    boolean o2 = aje.I.o();
+                    boolean z2 = !o2;
+                    if (o2) {
+                    }
+                    pa9 pa9Var2 = ((uf3) this.c).d;
+                    pa9Var2.L(o2 ? pa9Var2.e[0] - 1 : 0);
+                    ((uf3) this.c).e.getImageView().d();
+                    int[] iArr2 = {(((uf3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, g59.v(3.0f, ((uf3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
+                    ((uf3) this.c).e.getImageView().getLocationInWindow(iArr2);
+                    int i3 = iArr2[0];
+                    int i22 = iArr2[1];
+                    yv7.e().k(yv7.C4, Q0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((uf3) this.c).e.getImageView(), ((uf3) this.c).e, new yw2((Object) this, this.b, (byte) 28));
+                }
+                break;
+            case 1:
+                o17 o17Var = (o17) this.c;
+                q17 q17Var = o17Var.z.r;
+                o27 o27Var = (o27) this.b;
+                q17Var.H = o27Var;
+                o27Var.l();
+                o17Var.w.setVisibility(4);
+                o17Var.x.setVisibility(0);
+                break;
+            case 2:
+                mse mseVar = (mse) this.c;
+                Window.Callback callback = mseVar.k;
+                if (callback != null && mseVar.l) {
+                    callback.onMenuItemSelected(0, (w8) this.b);
+                    break;
+                }
+                break;
+            default:
+                try {
+                    ((Context) this.b).startActivity((Intent) this.c);
+                    break;
+                } catch (ActivityNotFoundException e) {
+                    Log.e("DeferredLifecycleHelper", "Failed to start resolution intent", e);
+                    return;
+                }
         }
-        long Z1 = b.Z1(j);
-        long R1 = b.R1();
-        long f = b.f(R1);
-        long j2 = Z1 + R1;
-        long j3 = j2 - 1;
-        long t = b.t(j3, j) + b.f(j3);
-        long R12 = b2.R1();
-        long f2 = b2.f(R12);
-        long j4 = this.f;
-        if (t == f2) {
-            B0 = (j2 - R12) + j4;
-        } else {
-            if (t < f2) {
-                throw new ck0();
-            }
-            B0 = f2 < f ? j4 - (b2.B0(f, j) - R1) : (b.B0(f2, j) - R12) + j4;
-        }
-        return new sf3(j, hs9Var, this.c, this.a, B0, b2);
     }
 
-    public final long b(long j) {
-        fb3 fb3Var = this.d;
-        fb3Var.getClass();
-        long j2 = this.e;
-        long y = fb3Var.y(j2, j) + this.f;
-        fb3Var.getClass();
-        return (fb3Var.b2(j2, j) + y) - 1;
+    public /* synthetic */ sf3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final long c() {
-        fb3 fb3Var = this.d;
-        fb3Var.getClass();
-        return fb3Var.Z1(this.e);
-    }
-
-    public final long d(long j) {
-        long e = e(j);
-        fb3 fb3Var = this.d;
-        fb3Var.getClass();
-        return fb3Var.t(j - this.f, this.e) + e;
-    }
-
-    public final long e(long j) {
-        fb3 fb3Var = this.d;
-        fb3Var.getClass();
-        return fb3Var.f(j - this.f);
-    }
-
-    public final boolean f(long j, long j2) {
-        fb3 fb3Var = this.d;
-        fb3Var.getClass();
-        return fb3Var.s1() || j2 == -9223372036854775807L || d(j) <= j2;
+    public sf3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

@@ -1,19 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hvf implements f68 {
-    public static final hvf a = new hvf();
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class hvf {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e;
+    public boolean f;
+    public boolean g;
+    public j2d h;
+    public boolean i;
+    public k2d j;
+    public int k;
+    public yn1 l;
+    public final ArrayList m = new ArrayList();
+
+    public hvf(int i) {
+        this.a = i;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a() {
+        yn1 yn1Var;
+        if (this.c) {
+            return;
         }
-        throw null;
+        this.c = true;
+        if (!this.g) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+        }
+        if (this.i || (yn1Var = this.l) == null) {
+            return;
+        }
+        yn1Var.run();
+    }
+
+    public final j2d b() {
+        j2d j2dVar;
+        if (!fna.r0 && (j2dVar = this.h) != null) {
+            return j2dVar;
+        }
+        k2d k2dVar = this.j;
+        if (k2dVar != null) {
+            return k2dVar;
+        }
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void d(cx0 cx0Var) {
+        if (this.c) {
+            return;
+        }
+        k2d k2dVar = this.j;
+        if (k2dVar != null) {
+            jvf.o(k2dVar);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = cx0Var.getUrl();
+        this.e = cx0Var.getProgress();
+        this.f = cx0Var.b;
+        yn1 yn1Var = this.l;
+        if (yn1Var != null) {
+            yn1Var.run();
+        }
+        this.l = jvf.e(cx0Var, new fvf(this, (byte) 1));
     }
 }

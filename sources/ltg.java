@@ -1,59 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ltg extends nff {
-    public xag b;
+public final class ltg implements mz7 {
+    public static final ltg a = new ltg();
 
-    @Override // nff
-    public final void T(jng jngVar) {
-        String str;
-        int i = jngVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = hjg.a(i);
-                break;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        tcg tcgVar = new tcg(new Status(i, str, null, null), jngVar.b);
-        xag xagVar = this.b;
-        if (xagVar != null) {
-            xagVar.a(tcgVar);
-            this.b = null;
-        }
+        throw null;
     }
 }

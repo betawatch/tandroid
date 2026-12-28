@@ -1,49 +1,74 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class d98 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class d98 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ u98 c;
 
-    public d98(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
+    public /* synthetic */ d98(u98 u98Var, boolean z, byte b) {
+        this.a = b;
+        this.c = u98Var;
+        this.b = z;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        u98 u98Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = u98Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    u98Var.Q = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = u98Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    u98Var.Q = null;
+                    break;
+                }
+                break;
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        u98 u98Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = u98Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        u98Var.R.setVisibility(4);
+                        break;
+                    } else {
+                        u98Var.P.getContentView().setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = u98Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        u98Var.T.setVisibility(4);
+                        break;
+                    } else {
+                        u98Var.S.setVisibility(4);
+                        break;
+                    }
+                }
+                break;
         }
-        view2.removeOnAttachStateChangeListener(this);
     }
 }

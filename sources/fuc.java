@@ -1,30 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fuc extends TLMethod {
-    public l1c purpose;
-    public i1c verification;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fuc extends zsc {
+    public ArrayList<wxb> dc_options;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (tfc) TLObject.TLdeserialize("account.EmailVerified", i != -507835039 ? i != 731303195 ? null : new ufc() : new vfc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateDcOptions";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.verifyEmail";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dc_options = Vector.deserialize(inputSerializedData, new dpb((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(53322959);
-        this.purpose.serializeToStream(outputSerializedData);
-        this.verification.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1906403213);
+        Vector.serialize(outputSerializedData, this.dc_options);
     }
 }

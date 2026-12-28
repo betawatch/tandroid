@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class h2g implements f68 {
-    public static final h2g a = new h2g();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        uwb.w(uwb.o(thf.class, new sgf(1)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h2g extends c4 {
+    public static final Parcelable.Creator<h2g> CREATOR = new r37((byte) 21);
+    public final String a;
+
+    public h2g(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.s(parcel, r);
     }
 }

@@ -1,78 +1,41 @@
 // default package
 
-import android.os.Bundle;
-import java.util.LinkedHashMap;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class jnf {
-    public static final qr5 a = new qr5();
-    public static final vt7 b = new vt7();
-    public static final yn2 c = new yn2(26);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class jnf extends TextView {
+    public final ehf a;
+    public final /* synthetic */ za5 b;
 
-    public static final kaa a(w63 w63Var) {
-        w63Var.getClass();
-        raa raaVar = (raa) w63Var.b(a);
-        if (raaVar == null) {
-            no6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-            return null;
-        }
-        ome omeVar = (ome) w63Var.b(b);
-        if (omeVar == null) {
-            no6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
-        }
-        Bundle bundle = (Bundle) w63Var.b(c);
-        String str = (String) w63Var.b(tfh.e);
-        if (str == null) {
-            no6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-            return null;
-        }
-        qaa d = raaVar.g().d();
-        maa maaVar = d instanceof maa ? (maa) d : null;
-        if (maaVar == null) {
-            ujd.b("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = c(omeVar).b;
-        kaa kaaVar = (kaa) linkedHashMap.get(str);
-        if (kaaVar != null) {
-            return kaaVar;
-        }
-        Class[] clsArr = kaa.f;
-        maaVar.a();
-        Bundle bundle2 = maaVar.c;
-        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
-        Bundle bundle4 = maaVar.c;
-        if (bundle4 != null) {
-            bundle4.remove(str);
-        }
-        Bundle bundle5 = maaVar.c;
-        if (bundle5 != null && bundle5.isEmpty()) {
-            maaVar.c = null;
-        }
-        kaa a2 = x4h.a(bundle3, bundle);
-        linkedHashMap.put(str, a2);
-        return a2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jnf(Context context, za5 za5Var) {
+        super(context);
+        this.b = za5Var;
+        this.a = new ehf(this, (byte) 13);
     }
 
-    public static final void b(raa raaVar) {
-        uf6 uf6Var = raaVar.m().b;
-        if (uf6Var != uf6.b && uf6Var != uf6.c) {
-            no6.j("Failed requirement.");
-        } else if (raaVar.g().d() == null) {
-            maa maaVar = new maa(raaVar.g(), (ome) raaVar);
-            raaVar.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", maaVar);
-            raaVar.m().a(new mm9(maaVar, (byte) 2));
+    public final void a() {
+        ehf ehfVar = this.a;
+        removeCallbacks(ehfVar);
+        int o = this.b.o();
+        setText(o > 0 ? ki6.a0(null, null, 2131742379, za5.c(o)) : ki6.M0(2131742378, null));
+        if (o <= 0 || !isAttachedToWindow()) {
+            return;
         }
+        postDelayed(ehfVar, 1000L);
     }
 
-    public static final naa c(ome omeVar) {
-        jgg jggVar = new jgg();
-        nme f = omeVar.f();
-        w63 d = omeVar instanceof pq5 ? ((pq5) omeVar).d() : u63.b;
-        f.getClass();
-        d.getClass();
-        return (naa) new sg8(f, jggVar, d).P(dp9.a(naa.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

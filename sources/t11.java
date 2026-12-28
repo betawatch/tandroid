@@ -1,55 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class t11 extends wfa {
-    public final /* synthetic */ byte q0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class t11 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t11(Context context, bsd bsdVar) {
-        super(bsdVar, context, false);
-        this.q0 = (byte) 3;
+    public /* synthetic */ t11(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // wfa, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.q0) {
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
+                u11 u11Var = (u11) obj;
+                VideoSink incomingVideoSink = u11Var.v.a.getIncomingVideoSink(u11Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    break;
                 }
                 break;
             case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
+                Iterator it = ((xz9) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
                 }
                 break;
             default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
                 break;
         }
-        return d(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t11(Context context, boolean z, bqd bqdVar, byte b) {
-        super(bqdVar, context, z);
-        this.q0 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t11(Context context) {
-        super(context);
-        this.q0 = (byte) 1;
     }
 }

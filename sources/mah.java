@@ -1,25 +1,19 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.os.Process;
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class mah {
-    public static boolean a() {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
-            Class cls = Integer.TYPE;
-            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
-        } catch (Exception e) {
-            lk4.g(e, true);
-            return true;
-        }
+public final class mah implements mz7 {
+    public static final mah a = new mah();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
     }
 
-    public static boolean b() {
-        return !TextUtils.isEmpty(an.n1("ro.miui.ui.version.name"));
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

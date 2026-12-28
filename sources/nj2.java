@@ -1,33 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class nj2 extends g2 {
+    public static final /* synthetic */ ae3 e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class nj2 implements qh2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ gk2 b;
-
-    public nj2(gk2 gk2Var, TLObject tLObject) {
-        this.b = gk2Var;
-        this.a = tLObject;
+    static {
+        mc4 mc4Var = new mc4(nj2.class, "ChunkOffsetBox.java");
+        e = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    @Override // qh2
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
-    }
-
-    @Override // qh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
-        }
+    public final String toString() {
+        fha b = mc4.b(e, this, this);
+        hk9.a().getClass();
+        hk9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        s8b s8bVar = (s8b) this;
+        mq1.q(mc4.b(s8b.h, s8bVar, s8bVar));
+        return emb.k(sb, s8bVar.f.length, "]");
     }
 }

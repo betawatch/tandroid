@@ -1,137 +1,151 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import java.nio.charset.Charset;
+import java.nio.charset.CharsetEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.charset.UnsupportedCharsetException;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class mw3 extends on9 {
-    public final bqd c;
-    public final int d;
-    public final boolean e;
-    public final ArrayList f;
-    public final z09 h;
-    public int n;
-    public hw3 r;
-    public final boolean s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mw3 {
+    public static final ArrayList c = new ArrayList();
+    public final CharsetEncoder[] a;
+    public final int b;
 
-    public mw3(int i, bqd bqdVar) {
-        ArrayList arrayList = new ArrayList();
-        this.f = arrayList;
-        this.s = true;
-        this.c = bqdVar;
-        z09 z09Var = new z09(fqd.uk, fqd.vk, fqd.wk, fqd.xk, bqdVar);
-        this.h = z09Var;
-        z09Var.o = 0.0f;
-        z09Var.p = 0.0f;
-        z09Var.q = 1.0f;
-        wp7 w1 = wp7.w1(i);
-        String M0 = oo6.M0(2131749021, null);
-        ft ftVar = w1.r4;
-        arrayList.add(new nw3(ftVar.B3.f(), ftVar.C3.f(), M0, oo6.a0(null, null, 2131749022, Integer.valueOf(ftVar.C3.f()))));
-        String M02 = oo6.M0(2131746812, null);
-        tw2 tw2Var = ftVar.u1;
-        arrayList.add(new nw3(ftVar.t1.f(), tw2Var.f(), M02, oo6.a0(null, null, 2131746813, Integer.valueOf(tw2Var.f()))));
-        String M03 = oo6.M0(2131746153, null);
-        tw2 tw2Var2 = ftVar.v1;
-        arrayList.add(new nw3(ftVar.x3.f(), tw2Var2.f(), M03, oo6.a0(null, null, 2131746154, Integer.valueOf(tw2Var2.f()))));
-        String M04 = oo6.M0(2131745464, null);
-        tw2 tw2Var3 = ftVar.k1;
-        arrayList.add(new nw3(ftVar.j1.f(), tw2Var3.f(), M04, oo6.a0(null, null, 2131745465, Integer.valueOf(tw2Var3.f()))));
-        String M05 = oo6.M0(2131750762, null);
-        tw2 tw2Var4 = ftVar.m1;
-        arrayList.add(new nw3(ftVar.l1.f(), tw2Var4.f(), M05, oo6.a0(null, null, 2131750763, Integer.valueOf(tw2Var4.f()))));
-        arrayList.add(new nw3(ftVar.A1.f(), ftVar.B1.f(), oo6.M0(2131753673, null), oo6.a0(null, null, 2131753674, Integer.valueOf(tw2Var4.f()))));
-        arrayList.add(new nw3(ftVar.w1.f(), ftVar.x1.f(), oo6.M0(2131752497, null), oo6.a0(null, null, 2131752498, Integer.valueOf(tw2Var4.f()))));
-        String M06 = oo6.M0(2131750529, null);
-        tw2 tw2Var5 = ftVar.q1;
-        arrayList.add(new nw3(ftVar.p1.f(), tw2Var5.f(), M06, oo6.a0(null, null, 2131750530, Integer.valueOf(tw2Var5.f()))));
-        String M07 = oo6.M0(2131752139, null);
-        tw2 tw2Var6 = ftVar.s1;
-        arrayList.add(new nw3(ftVar.r1.f(), tw2Var6.f(), M07, oo6.a0(null, null, 2131752140, Integer.valueOf(tw2Var6.f()))));
-        arrayList.add(new nw3(3, 4, oo6.M0(2131751733, null), oo6.a0(null, null, 2131751734, 4)));
-        String M08 = oo6.M0(2131744842, null);
-        tw2 tw2Var7 = ftVar.h2;
-        arrayList.add(new nw3(ftVar.g2.f(), tw2Var7.f(), M08, oo6.a0(null, null, 2131744843, Integer.valueOf(tw2Var7.f()))));
-        this.d = 1;
-        this.e = true;
-        this.d = arrayList.size() + 1;
-    }
-
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return false;
-    }
-
-    @Override // un9
-    public final int b() {
-        return this.d;
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        return i == 0 ? 2 : 0;
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        if (qo9Var.f == 0) {
-            ow3 ow3Var = (ow3) qo9Var.a;
-            int i2 = i - (this.e ? 1 : 0);
-            ArrayList arrayList = this.f;
-            ow3Var.a((nw3) arrayList.get(i2));
-            LimitPreviewView limitPreviewView = ow3Var.c;
-            limitPreviewView.J = ((nw3) arrayList.get(i2)).e;
-            limitPreviewView.c = this.n;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v2, types: [android.view.ViewGroup, b6] */
-    /* JADX WARN: Type inference failed for: r15v5, types: [ow3] */
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        ns4 ns4Var;
-        Context context = viewGroup.getContext();
-        bqd bqdVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                ?? ow3Var = new ow3(context, bqdVar);
-                hw3 hw3Var = this.r;
-                LimitPreviewView limitPreviewView = ow3Var.c;
-                limitPreviewView.setParentViewForGradien(hw3Var);
-                limitPreviewView.setStaticGradinet(this.h);
-                ns4Var = ow3Var;
-            } else {
-                ns4Var = new ns4(context, 16, (byte) 0);
+    static {
+        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
+        for (int i = 0; i < 20; i++) {
+            String str = strArr[i];
+            yl1 yl1Var = (yl1) yl1.e.get(str);
+            if (yl1Var != null && yl1Var.b == null && !Charset.isSupported(yl1Var.name())) {
+                yl1Var = null;
             }
-        } else if (this.s) {
-            ?? b6Var = new b6(context, (byte) 13);
-            LinearLayout j = dd9.j(context, 0);
-            ImageView imageView = new ImageView(context);
-            imageView.setImageDrawable(a19.c(context.getDrawable(R.drawable.other_2x_large), a19.d().a));
-            j.addView(imageView, hyg.d(40, 28.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
-            TextView textView = new TextView(context);
-            textView.setText(oo6.M0(2131751272, null));
-            textView.setGravity(17);
-            textView.setTextSize(1, 20.0f);
-            hrd.X(textView, fqd.A6, bqdVar);
-            textView.setTypeface(an.o());
-            j.addView(textView, hyg.e(-2, -2, 16));
-            b6Var.addView(j, hyg.e(-2, -2, 17));
-            ns4Var = b6Var;
-        } else {
-            ns4Var = new ns4(context, 64, (byte) 0);
+            if (yl1Var != null) {
+                try {
+                    c.add(Charset.forName(str).newEncoder());
+                } catch (UnsupportedCharsetException unused) {
+                }
+            }
         }
-        return cz6.h(ns4Var, ns4Var, -1, -2);
+    }
+
+    public mw3(String str, Charset charset) {
+        int i;
+        boolean z;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(StandardCharsets.ISO_8859_1.newEncoder());
+        int i2 = 0;
+        boolean z2 = charset != null && charset.name().startsWith("UTF");
+        int i3 = 0;
+        while (true) {
+            i = -1;
+            if (i3 >= str.length()) {
+                break;
+            }
+            char charAt = str.charAt(i3);
+            boolean c2 = c(i3, str);
+            String substring = c2 ? str.substring(i3, i3 + 2) : null;
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                CharsetEncoder charsetEncoder = (CharsetEncoder) obj;
+                if (substring == null) {
+                    if (charAt != 65535 && !b(charsetEncoder, charAt)) {
+                    }
+                    z = true;
+                    break;
+                } else if (charsetEncoder.canEncode(substring)) {
+                    z = true;
+                    break;
+                }
+            }
+            z = false;
+            if (!z) {
+                ArrayList arrayList2 = c;
+                int size2 = arrayList2.size();
+                int i5 = 0;
+                while (i5 < size2) {
+                    Object obj2 = arrayList2.get(i5);
+                    i5++;
+                    CharsetEncoder charsetEncoder2 = (CharsetEncoder) obj2;
+                    if (substring != null) {
+                        if (charsetEncoder2.canEncode(substring)) {
+                            arrayList.add(charsetEncoder2);
+                            z = true;
+                            break;
+                        }
+                    } else if (b(charsetEncoder2, charAt)) {
+                        arrayList.add(charsetEncoder2);
+                        z = true;
+                        break;
+                    }
+                }
+            }
+            z2 = z ? z2 : true;
+            if (c2) {
+                i3++;
+            }
+            i3++;
+        }
+        if (arrayList.size() != 1 || z2) {
+            this.a = new CharsetEncoder[arrayList.size() + 2];
+            int size3 = arrayList.size();
+            int i6 = 0;
+            int i7 = 0;
+            while (i7 < size3) {
+                Object obj3 = arrayList.get(i7);
+                i7++;
+                this.a[i6] = (CharsetEncoder) obj3;
+                i6++;
+            }
+            this.a[i6] = StandardCharsets.UTF_8.newEncoder();
+            this.a[i6 + 1] = StandardCharsets.UTF_16BE.newEncoder();
+        } else {
+            this.a = new CharsetEncoder[]{(CharsetEncoder) arrayList.get(0)};
+        }
+        if (charset != null) {
+            while (true) {
+                CharsetEncoder[] charsetEncoderArr = this.a;
+                if (i2 < charsetEncoderArr.length) {
+                    if (charsetEncoderArr[i2] != null && charset.name().equals(this.a[i2].charset().name())) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+        }
+        this.b = i;
+    }
+
+    public static boolean b(CharsetEncoder charsetEncoder, char c2) {
+        if (!charsetEncoder.canEncode(c2)) {
+            return false;
+        }
+        Charset charset = charsetEncoder.charset();
+        if (!charset.equals(glb.b)) {
+            return true;
+        }
+        if (c2 != '\\' && c2 != '~' && c2 != 165 && c2 != 8254) {
+            return true;
+        }
+        String valueOf = String.valueOf(c2);
+        return valueOf.equals(new String(valueOf.getBytes(charset), charset));
+    }
+
+    public static boolean c(int i, String str) {
+        int i2 = i + 1;
+        return i2 < str.length() && Character.isHighSurrogate(str.charAt(i)) && Character.isLowSurrogate(str.charAt(i2));
+    }
+
+    public final boolean a(int i, String str) {
+        int length = str.length();
+        CharsetEncoder[] charsetEncoderArr = this.a;
+        return length == 1 ? b(charsetEncoderArr[i], str.charAt(0)) : charsetEncoderArr[i].canEncode(str);
     }
 }

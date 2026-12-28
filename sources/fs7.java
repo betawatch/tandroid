@@ -1,7 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface fs7 {
-    void a(int i);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public class fs7 extends d01 implements tie {
+    public o4f R1;
+    public final ViewGroup S1;
+    public final Paint T1;
+    public float U1;
+
+    public fs7(Context context, ViewGroup viewGroup, wie wieVar) {
+        super(context, (e) null, true, false, wieVar);
+        this.T1 = new Paint();
+        this.t1 = 0.1f;
+        this.S1 = viewGroup;
+        kf9 kf9Var = this.m1;
+        int i = this.v0;
+        kf9Var.setPadding(i, 0, i, 0);
+        updateColors();
+        this.R1.O(false);
+    }
+
+    @Override // d01
+    public final jf9 C0(kf9 kf9Var) {
+        o4f o4fVar = new o4f(kf9Var, getContext(), this.a, 0, true, new iz4((Object) this, (byte) 22), this.K0);
+        this.R1 = o4fVar;
+        return o4fVar;
+    }
+
+    @Override // d01
+    public void K0(float f) {
+        this.U1 = f;
+        if (this.H != null) {
+            this.H.setTranslationY(Math.max((this.b.getY() + f) + this.u0, this.H.getHeight() + (nm.M(56.0f) + nm.m)) - this.H.getBottom());
+        }
+    }
+
+    @Override // dz0
+    public final void S(Canvas canvas) {
+        float width;
+        float f;
+        uy0 uy0Var = this.c;
+        float height = uy0Var.getHeight();
+        float max = Math.max(height - nm.n, this.b.getY() + this.U1 + this.u0);
+        if (max >= height) {
+            return;
+        }
+        if (this.b.getWidth() < uy0Var.getWidth()) {
+            f = this.b.getX() + this.v0;
+            width = (this.b.getX() + this.b.getWidth()) - this.v0;
+        } else {
+            width = uy0Var.getWidth();
+            f = 0.0f;
+        }
+        canvas.drawRect(f, max, width, height, this.T1);
+    }
+
+    public int U0() {
+        return aje.u0(aje.U6, this.K0);
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.U6));
+    }
+
+    @Override // dz0, android.app.Dialog
+    public void show() {
+        if (getWindow() != null) {
+            nm.T(getWindow());
+        }
+        super.show();
+        int U0 = U0();
+        u0(U0);
+        nm.n3(this, nm.B(U0) > 0.721f);
+        if (getWindow() != null) {
+            getWindow().getDecorView().requestApplyInsets();
+        }
+    }
+
+    @Override // dz0
+    public final void u0(int i) {
+        super.u0(i);
+        nm.t3(this, 0, false, null);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        int U0 = U0();
+        this.T1.setColor(U0);
+        p0(U0);
+        E(U0);
+        ViewGroup viewGroup = this.S1;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
+    }
 }

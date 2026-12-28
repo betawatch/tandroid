@@ -1,95 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface eu8 {
-    boolean A();
+public final class eu8 extends ru8 {
+    public final /* synthetic */ m82 R;
 
-    boolean D0();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eu8(m82 m82Var, Context context) {
+        super(context);
+        this.R = m82Var;
+    }
 
-    void E(Rect rect);
-
-    View F(LaunchActivity launchActivity);
-
-    void G(View view);
-
-    boolean G0();
-
-    boolean H();
-
-    void H0(int i);
-
-    void I(View view);
-
-    View J();
-
-    boolean L();
-
-    void M(iu8 iu8Var);
-
-    int N();
-
-    void P();
-
-    int R();
-
-    void S(float f);
-
-    boolean U();
-
-    boolean V();
-
-    zv8 X();
-
-    boolean a0();
-
-    void b();
-
-    void c(long j);
-
-    void e0();
-
-    boolean g();
-
-    long getDuration();
-
-    void i();
-
-    void i0(View view);
-
-    long j();
-
-    void m(View view);
-
-    int p();
-
-    void p0();
-
-    void q(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    int q0();
-
-    h5a r0();
-
-    boolean t();
-
-    float t0();
-
-    void w0(int i, ArrayList arrayList);
-
-    void x0(Canvas canvas, int i, int i2);
-
-    boolean y();
-
-    boolean z(boolean z, float f, ega egaVar);
-
-    boolean z0();
+    @Override // ru8, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        fu8 fu8Var = (fu8) this.R.e;
+        if (this.r.getVisibility() == 0) {
+            RectF rectF = nm.P;
+            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
+            fu8Var.n.r0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, fu8Var.n.S);
+            canvas.drawRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), fu8Var.n.r0.f);
+        }
+        super.dispatchDraw(canvas);
+    }
 }

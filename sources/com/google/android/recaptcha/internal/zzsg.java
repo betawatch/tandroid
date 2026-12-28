@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 final class zzsg implements zztq {
     private static final zzsg zza = new zzsg();
@@ -15,13 +15,13 @@ final class zzsg implements zztq {
     @Override // com.google.android.recaptcha.internal.zztq
     public final zztp zzb(Class cls) {
         if (!zzsn.class.isAssignableFrom(cls)) {
-            no6.j("Unsupported message type: ".concat(cls.getName()));
+            ji6.l("Unsupported message type: ".concat(cls.getName()));
             return null;
         }
         try {
             return (zztp) zzsn.zzu(cls.asSubclass(zzsn.class)).zzh(3, null, null);
         } catch (Exception e) {
-            mvd.h("Unable to get message info for ".concat(cls.getName()), e);
+            wte.i("Unable to get message info for ".concat(cls.getName()), e);
             return null;
         }
     }

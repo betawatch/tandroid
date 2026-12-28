@@ -1,26 +1,53 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ra4 extends InputFilter.LengthFilter {
-    public final /* synthetic */ ta4 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public interface ra4 {
+    boolean a(int i, long j);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ra4(ta4 ta4Var) {
-        super(128);
-        this.a = ta4Var;
-    }
+    void b(long j, long j2, long j3, List list, bt6[] bt6VarArr);
 
-    @Override // android.text.InputFilter.LengthFilter, android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && filter.length() == 0) {
-            an.E3(this.a.a);
-            oz0.H.a();
-        }
-        return filter;
-    }
+    wwe c();
+
+    int d();
+
+    int e(dt4 dt4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, lj2 lj2Var, List list);
+
+    void h(boolean z);
+
+    dt4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    dt4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

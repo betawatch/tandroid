@@ -1,111 +1,58 @@
 // default package
 
-import android.net.Uri;
-import android.system.ErrnoException;
-import android.system.OsConstants;
-import android.text.TextUtils;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.RandomAccessFile;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fj4 extends ji0 {
-    public RandomAccessFile a;
-    public Uri b;
-    public long c;
-    public boolean d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fj4 implements re, af9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hk4 b;
 
-    @Override // dc3
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                RandomAccessFile randomAccessFile = this.a;
-                if (randomAccessFile != null) {
-                    randomAccessFile.close();
-                }
-            } catch (IOException e) {
-                throw new ej4(e, 2000);
-            }
-        } finally {
-            this.a = null;
-            if (this.d) {
-                this.d = false;
-                transferEnded();
-            }
-        }
+    public /* synthetic */ fj4(hk4 hk4Var, byte b) {
+        this.a = b;
+        this.b = hk4Var;
     }
 
-    @Override // dc3
-    public final Uri getUri() {
-        return this.b;
+    @Override // af9
+    public final boolean f(int i, View view) {
+        hk4 hk4Var = this.b;
+        zj4 zj4Var = (zj4) hk4Var.T.get(i);
+        if (zj4Var == null || !(view instanceof y5f)) {
+            return false;
+        }
+        y5f y5fVar = (y5f) view;
+        hk4Var.J0(zj4Var, y5fVar.getName(), y5fVar.getCurrentObject(), zj4Var.g);
+        return true;
     }
 
-    @Override // dc3
-    public final long open(jc3 jc3Var) {
-        Uri uri = jc3Var.a;
-        long j = jc3Var.e;
-        this.b = uri;
-        transferInitializing(jc3Var);
-        try {
-            String path = uri.getPath();
-            path.getClass();
-            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
-            this.a = randomAccessFile;
-            try {
-                randomAccessFile.seek(j);
-                long j2 = jc3Var.f;
-                if (j2 == -1) {
-                    j2 = this.a.length() - j;
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        hk4 hk4Var = this.b;
+        switch (b) {
+            case 0:
+                hk4Var.E0();
+                break;
+            case 1:
+            default:
+                hk4Var.finishFragment();
+                break;
+            case 2:
+                byte b2 = 3;
+                ze zeVar2 = null;
+                if (hk4Var.getParentActivity() != null) {
+                    ze zeVar3 = new ze(3, null, hk4Var.getParentActivity());
+                    zeVar3.m0 = false;
+                    zeVar3.show();
+                    zeVar2 = zeVar3;
                 }
-                this.c = j2;
-                if (j2 < 0) {
-                    throw new ej4(null, null, 2008);
-                }
-                this.d = true;
-                transferStarted(jc3Var);
-                return this.c;
-            } catch (IOException e) {
-                throw new ej4(e, 2000);
-            }
-        } catch (FileNotFoundException e2) {
-            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
-                throw new ej4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
-            }
-            String path2 = uri.getPath();
-            String query = uri.getQuery();
-            String fragment = uri.getFragment();
-            StringBuilder m = uwb.m("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
-            m.append(fragment);
-            throw new ej4(m.toString(), e2, 1004);
-        } catch (SecurityException e3) {
-            throw new ej4(e3, 2006);
-        } catch (RuntimeException e4) {
-            throw new ej4(e4, 2000);
-        }
-    }
-
-    @Override // vb3
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.c;
-        if (j == 0) {
-            return -1;
-        }
-        try {
-            RandomAccessFile randomAccessFile = this.a;
-            String str = ufe.a;
-            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
-            if (read > 0) {
-                this.c -= read;
-                bytesTransferred(read);
-            }
-            return read;
-        } catch (IOException e) {
-            throw new ej4(e, 2000);
+                f4e f4eVar = new f4e();
+                f4eVar.id = hk4Var.r.a;
+                hk4Var.getConnectionsManager().sendRequest(f4eVar, new i04(hk4Var, zeVar2, b2));
+                break;
+            case 3:
+                hk4Var.E0();
+                break;
         }
     }
 }

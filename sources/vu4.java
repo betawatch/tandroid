@@ -1,14 +1,54 @@
 // default package
 
-import android.view.animation.Interpolator;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vu4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vu4 {
+    public static final wta b = new wta(0);
+    public final /* synthetic */ bv4 a;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    public vu4(bv4 bv4Var) {
+        this.a = bv4Var;
+    }
+
+    public static Class b(ClassLoader classLoader, String str) {
+        wta wtaVar = b;
+        wta wtaVar2 = (wta) wtaVar.get(classLoader);
+        if (wtaVar2 == null) {
+            wtaVar2 = new wta(0);
+            wtaVar.put(classLoader, wtaVar2);
+        }
+        Class cls = (Class) wtaVar2.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        Class<?> cls2 = Class.forName(str, false, classLoader);
+        wtaVar2.put(str, cls2);
+        return cls2;
+    }
+
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new vr2(ss6.o("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new vr2(ss6.o("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final zt4 a(String str) {
+        try {
+            return (zt4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new vr2(ss6.o("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new vr2(ss6.o("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new vr2(ss6.o("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new vr2(ss6.o("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
     }
 }

@@ -1,64 +1,32 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class brd {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public bqd f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public erd n;
-    public frd o;
+public final class brd extends TLMethod {
+    public h2c channel;
+    public ArrayList<b9c> users = new ArrayList<>();
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kcd.a(inputSerializedData, i, z);
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        bqd bqdVar = this.f;
-        if (bqdVar == null) {
-            WeakReference weakReference = this.e;
-            bqdVar = weakReference != null ? (bqd) weakReference.get() : null;
-        }
-        return hrd.P(i, i2, b, f, bqdVar);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.inviteToChannel";
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, bqd bqdVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (bqdVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = bqdVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = bqdVar;
-        } else {
-            this.e = new WeakReference(bqdVar);
-            this.f = null;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-907854508);
+        this.channel.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

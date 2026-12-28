@@ -1,54 +1,42 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vm1 {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vm1 implements v7f {
     public final /* synthetic */ byte a;
-    public char[] b;
-    public int c;
+    public final /* synthetic */ yv1 b;
 
-    public final void a(int i, int i2) {
-        int i3 = i2 + i;
-        char[] cArr = this.b;
-        if (cArr.length <= i3) {
-            int i4 = i << 1;
-            if (i3 < i4) {
-                i3 = i4;
-            }
-            this.b = Arrays.copyOf(cArr, i3);
-        }
+    public /* synthetic */ vm1(yv1 yv1Var, byte b) {
+        this.a = b;
+        this.b = yv1Var;
     }
 
-    public final void b() {
-        um1 um1Var = um1.c;
-        char[] cArr = this.b;
-        um1Var.getClass();
-        cArr.getClass();
-        synchronized (um1Var) {
-            int i = um1Var.b;
-            if (cArr.length + i < qu.a) {
-                um1Var.b = i + cArr.length;
-                um1Var.a.addLast(cArr);
-            }
+    @Override // v7f
+    public final Object run() {
+        byte b = this.a;
+        yv1 yv1Var = this.b;
+        switch (b) {
+            case 0:
+                return yv1Var.getSimpleMenuOverlay();
+            default:
+                if (crh.e(65536) && jie.c()) {
+                    jie jieVar = yv1Var.C0;
+                    if (jieVar == null || jieVar.e) {
+                        if (yv1Var.getParentActivity() != null && jie.c() && yv1Var.E0 != null && yv1Var.q1 != null) {
+                            jie jieVar2 = yv1Var.C0;
+                            if (jieVar2 != null) {
+                                nm.F2(jieVar2);
+                            }
+                            jie jieVar3 = new jie(yv1Var.getParentActivity(), new nj1(yv1Var, r1, (byte) 5));
+                            yv1Var.C0 = jieVar3;
+                            jie[] jieVarArr = {jieVar3};
+                            pu1 pu1Var = yv1Var.q1;
+                            pu1Var.addView(jieVar3, pu1Var.indexOfChild(yv1Var.E0) + 1, nqh.c(-1.0f, -1));
+                        }
+                    }
+                    return yv1Var.C0;
+                }
+                return null;
         }
-    }
-
-    public final void c(String str) {
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return;
-        }
-        a(this.c, length);
-        str.getChars(0, str.length(), this.b, this.c);
-        this.c += length;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-        }
-        return new String(this.b, 0, this.c);
     }
 }

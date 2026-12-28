@@ -1,50 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yj0 extends c4 {
-    public static final Parcelable.Creator<yj0> CREATOR = new mbf((byte) 21);
-    public final boolean a;
-    public final byte[] b;
-    public final String c;
+public final /* synthetic */ class yj0 implements bk0, v69 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ck0 b;
 
-    public yj0(boolean z, byte[] bArr, String str) {
-        if (z) {
-            t2h.h(bArr);
-            t2h.h(str);
-        }
-        this.a = z;
-        this.b = bArr;
-        this.c = str;
+    public /* synthetic */ yj0(ck0 ck0Var, byte b) {
+        this.a = b;
+        this.b = ck0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yj0)) {
-            return false;
-        }
-        yj0 yj0Var = (yj0) obj;
-        return this.a == yj0Var.a && Arrays.equals(this.b, yj0Var.b) && Objects.equals(this.c, yj0Var.c);
+    @Override // v69
+    public final void a(fk0 fk0Var, List list) {
+        this.b.m(fk0Var, list, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        s4h.c(parcel, 2, this.b);
-        s4h.l(parcel, 3, this.c);
-        s4h.s(parcel, r);
+    @Override // bk0
+    public final void e(fk0 fk0Var, List list) {
+        byte b = this.a;
+        this.b.n(fk0Var, list);
     }
 }

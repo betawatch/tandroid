@@ -1,138 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.TreeSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yc7 {
-    public final Context a;
-    public final String b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yc7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dd7 b;
 
-    public yc7(Context context) {
-        this.b = Build.VERSION.SDK_INT > 28 ? "date_modified" : "datetaken";
-        this.a = context;
+    public /* synthetic */ yc7(dd7 dd7Var, byte b) {
+        this.a = b;
+        this.b = dd7Var;
     }
 
-    public final long[] a(Uri uri, boolean z) {
-        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            int count = query.getCount();
-            long[] jArr = new long[count];
-            int i = 0;
-            while (query.moveToNext() && i < count) {
-                int i2 = i + 1;
-                jArr[i] = (z ? 4294967296L : 0L) | (query.getInt(0) & 4294967295L);
-                i = i2;
-            }
-            if (i != count) {
-                jArr = Arrays.copyOf(jArr, i);
-            }
-            query.close();
-            return jArr;
-        } catch (Throwable th) {
-            if (query == null) {
-                throw th;
-            }
-            try {
-                query.close();
-                throw th;
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-                throw th;
-            }
-        }
-    }
-
-    public final s63 b(String str, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
-        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
-        return new s63(arrayList.toArray(new n25[0]), arrayList2.toArray(new n25[0]), (Object) hashMap, (byte) 10);
-    }
-
-    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
-        int i;
-        int i2;
-        int i3;
-        String str2 = this.b;
-        int i4 = 8;
-        int i5 = 7;
-        int i6 = 6;
-        int i7 = 4;
-        int i8 = 2;
-        int i9 = 5;
-        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            arrayList.ensureCapacity(arrayList.size() + query.getCount());
-            while (query.moveToNext()) {
-                String string = query.getString(3);
-                if (!TextUtils.isEmpty(string)) {
-                    int i10 = query.getInt(1);
-                    if (hashMap.containsKey(Integer.valueOf(i10))) {
-                        i = i8;
-                    } else {
-                        i = i8;
-                        hashMap.put(Integer.valueOf(i10), query.getString(i));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final dd7 dd7Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                nm.h3(new Runnable() { // from class: xc7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        dd7 dd7Var2 = dd7Var;
+                        switch (b3) {
+                            case 0:
+                                dd7Var2.o0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                dd7Var2.m0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                dd7Var2.n0(tLObject2, tL_error2);
+                                break;
+                        }
                     }
-                    int i11 = query.getInt(0);
-                    int i12 = i7;
-                    long j = query.getLong(i12);
-                    if (z) {
-                        i3 = 0;
-                        i2 = i9;
-                    } else {
-                        i2 = i9;
-                        i3 = query.getInt(i2);
+                });
+                break;
+            case 1:
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: xc7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        dd7 dd7Var2 = dd7Var;
+                        switch (b32) {
+                            case 0:
+                                dd7Var2.o0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                dd7Var2.m0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                dd7Var2.n0(tLObject2, tL_error2);
+                                break;
+                        }
                     }
-                    int i13 = i6;
-                    int i14 = i5;
-                    int i15 = i4;
-                    arrayList.add(new n25(i11, i10, i3, z ? (int) (query.getLong(i2) / 1000) : 0, query.getInt(i13), query.getInt(i14), j, query.getLong(i15), string, z));
-                    i7 = i12;
-                    i8 = i;
-                    i9 = i2;
-                    i6 = i13;
-                    i5 = i14;
-                    i4 = i15;
-                }
-            }
-            query.close();
-        } finally {
+                });
+                break;
+            default:
+                final byte b4 = 2;
+                nm.h3(new Runnable() { // from class: xc7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        dd7 dd7Var2 = dd7Var;
+                        switch (b32) {
+                            case 0:
+                                dd7Var2.o0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                dd7Var2.m0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                dd7Var2.n0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-    }
-
-    public final vi4 d() {
-        if (Build.VERSION.SDK_INT < 30) {
-            return null;
-        }
-        Context context = this.a;
-        TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
-        if (treeSet.size() != 1) {
-            return null;
-        }
-        String str = (String) treeSet.iterator().next();
-        String str2 = str + ":" + MediaStore.getVersion(context, str);
-        long generation = MediaStore.getGeneration(context, str);
-        vi4 vi4Var = new vi4();
-        vi4Var.a = str2;
-        vi4Var.b = generation;
-        return vi4Var;
     }
 }

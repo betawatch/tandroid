@@ -1,49 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class spb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kqb b;
-    public final /* synthetic */ s63 c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-    public /* synthetic */ spb(kqb kqbVar, s63 s63Var, byte b) {
-        this.a = b;
-        this.b = kqbVar;
-        this.c = s63Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class spb extends ppb {
+    public static final int constructor = -653423106;
+
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "attachMenuBot";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        s63 s63Var = this.c;
-        kqb kqbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!kqbVar.i) {
-                    kqbVar.f = s63Var;
-                    kqbVar.a();
-                    Runnable runnable2 = kqbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (s63Var != null) {
-                    kqb.M = kqbVar.b;
-                    kqb.N = s63Var;
-                }
-                if (!kqbVar.i) {
-                    kqbVar.f = s63Var;
-                    if (s63Var != null && (runnable = kqbVar.e) != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inactive = TLObject.hasFlag(readInt32, 1);
+        this.has_settings = TLObject.hasFlag(this.flags, 2);
+        this.request_write_access = TLObject.hasFlag(this.flags, 4);
+        this.show_in_attach_menu = TLObject.hasFlag(this.flags, 8);
+        this.show_in_side_menu = TLObject.hasFlag(this.flags, 16);
+        this.side_menu_disclaimer_needed = TLObject.hasFlag(this.flags, 32);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_types = Vector.deserializeEnum(inputSerializedData, new wbe((byte) 1), z);
         }
+        this.icons = Vector.deserialize(inputSerializedData, new wbe((byte) 2), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 1, this.inactive);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.has_settings);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.request_write_access);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.show_in_attach_menu);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.show_in_side_menu);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.side_menu_disclaimer_needed);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.short_name);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeEnum(outputSerializedData, this.peer_types);
+        }
+        Vector.serialize(outputSerializedData, this.icons);
     }
 }

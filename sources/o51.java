@@ -1,78 +1,128 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class o51 extends k41 {
-    public final bf0 a;
-    public final nj6 b;
-    public final nj6 c;
+public final class o51 extends FrameLayout {
+    public float H;
+    public final int a;
+    public final sd0 b;
+    public final cg0 c;
     public final LinearLayout d;
+    public final vo e;
+    public final vo f;
+    public final wk2 h;
+    public final ImageView n;
+    public boolean r;
+    public long s;
+    public long w;
+    public int x;
+    public String y;
 
-    public o51(bqd bqdVar, Context context, boolean z) {
-        super(context, bqdVar);
-        v41 v41Var;
-        bf0 bf0Var = new bf0(context, false);
-        this.a = bf0Var;
-        bf0Var.setStyle(11);
-        bf0Var.setAvatarsTextSize(an.M(18.0f));
-        addView(bf0Var, hyg.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
-        if (z) {
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.d = linearLayout;
-            linearLayout.setOrientation(1);
-            addView(linearLayout, hyg.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
-            v41 v41Var2 = new v41(context, null, (byte) 2);
-            this.b = v41Var2;
-            q28.i(v41Var2);
-            Typeface typeface = Typeface.SANS_SERIF;
-            v41Var2.setTypeface(typeface);
-            v41Var2.setTextSize(1, 14.0f);
-            v41Var2.setTypeface(an.o());
-            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-            v41Var2.setEllipsize(truncateAt);
-            v41Var2.setMaxLines(1);
-            linearLayout.addView(v41Var2);
-            nj6 nj6Var = new nj6(context, null);
-            this.c = nj6Var;
-            nj6Var.setTypeface(typeface);
-            nj6Var.setTextSize(1, 12.0f);
-            nj6Var.setEllipsize(truncateAt);
-            nj6Var.setSingleLine(false);
-            nj6Var.setMaxLines(3);
-            hrd.G(nj6Var, fqd.pj, bqdVar);
-            linearLayout.addView(nj6Var, hyg.t(-2, -2, 0, 0, 0, 0, 0));
-            v41Var = v41Var2;
-        } else {
-            v41Var = new v41(context, null, (byte) 1);
-            this.b = v41Var;
-            q28.i(v41Var);
-            v41Var.setTypeface(Typeface.SANS_SERIF);
-            v41Var.setTextSize(1, 15.0f);
-            v41Var.setEllipsize(TextUtils.TruncateAt.END);
-            v41Var.setPadding(0, an.M(8.0f), 0, an.M(8.0f));
-            v41Var.setGravity(oo6.a0 ? 5 : 3);
-            addView(v41Var, hyg.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
-        }
-        hrd.G(v41Var, fqd.pj, bqdVar);
-        setTextColor(getThemedColor(fqd.qj));
-        setBackground(getThemedColor(fqd.oj));
+    public o51(yv1 yv1Var, wie wieVar, Activity activity) {
+        super(activity);
+        this.a = yv1Var.getCurrentAccount();
+        this.r = false;
+        cg0 cg0Var = new cg0(activity);
+        this.c = cg0Var;
+        qzc b2 = yv1Var.getMessagesController().b2(Long.valueOf(this.w));
+        sd0 sd0Var = new sd0((wie) null);
+        this.b = sd0Var;
+        sd0Var.p(b2);
+        cg0Var.setRoundRadius(nm.M(16.0f));
+        cg0Var.g(b2, sd0Var);
+        addView(cg0Var, nqh.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        vo voVar = new vo(activity, false, false, false);
+        this.e = voVar;
+        voVar.n = false;
+        voVar.getDrawable().r(true, false);
+        voVar.setTypeface(nm.o());
+        voVar.setTextSize(nm.M(14.0f));
+        voVar.setText(n6f.r(b2));
+        cke.U(voVar, aje.A6, wieVar);
+        voVar.setEllipsizeByGradient(true);
+        linearLayout.addView(voVar, nqh.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
+        vo voVar2 = new vo(activity, false, false, false);
+        this.f = voVar2;
+        voVar2.n = false;
+        voVar2.getDrawable().r(true, false);
+        voVar2.setTextSize(nm.M(13.0f));
+        voVar2.setText(ki6.M0(2131753654, null));
+        cke.U(voVar2, aje.Re, wieVar);
+        voVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(voVar2, nqh.o(-1, 17));
+        addView(linearLayout, nqh.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
+        wk2 wk2Var = new wk2(activity);
+        this.h = wk2Var;
+        wk2Var.getDrawable().r(true, true);
+        wk2Var.b(0.75f, 350L, h63.h);
+        wk2Var.setScaleProperty(0.6f);
+        wk2Var.setTypeface(nm.o());
+        int M = nm.M(14.0f);
+        int i = aje.xi;
+        int u0 = aje.u0(i, wieVar);
+        int s = aje.s(aje.u0(i, wieVar), aje.q1(0.12f, -1));
+        wu9 h0 = aje.h0(M, M, M, M, u0, s, s);
+        yje M2 = cke.M(i);
+        wk2Var.setBackground(h0);
+        cke.j(wk2Var, h0, M2, null, wieVar);
+        wk2Var.setTextSize(nm.M(14.0f));
+        wk2Var.setGravity(5);
+        cke.U(wk2Var, aje.Bi, wieVar);
+        wk2Var.setPadding(nm.M(13.0f), 0, nm.M(13.0f), 0);
+        wk2Var.setOnClickListener(new j1(this, (byte) 27));
+        wk2Var.setOnWidthUpdatedListener(new n51(this, (byte) 0));
+        wk2Var.setText(ki6.M0(this.r ? 2131753655 : 2131753652, null));
+        addView(wk2Var, nqh.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.n = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.msg_mini_customize);
+        int i2 = aje.c6;
+        wu9 L = aje.L(aje.u0(i2, wieVar), 0, 0);
+        yje M3 = cke.M(i2);
+        imageView.setBackground(L);
+        cke.j(imageView, L, null, M3, wieVar);
+        cke.s(imageView, aje.Oe, wieVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setOnClickListener(new b0(this, yv1Var, wieVar, (byte) 11));
+        addView(imageView, nqh.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
     }
 
-    @Override // t41
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public final void a(int i, long j, long j2, String str) {
+        this.s = j;
+        this.w = j2;
+        this.y = str;
+        this.x = i;
+        this.r = (i & 1) != 0;
+        qzc b2 = gj7.w1(this.a).b2(Long.valueOf(j2));
+        sd0 sd0Var = this.b;
+        sd0Var.p(b2);
+        this.c.g(b2, sd0Var);
+        this.e.setText(n6f.r(b2));
+        this.f.setText(ki6.M0(this.r ? 2131753653 : 2131753654, null));
+        this.h.setText(ki6.M0(this.r ? 2131753655 : 2131753652, null));
     }
 
-    public void setTextColor(int i) {
-        this.b.setTextColor(i);
-        nj6 nj6Var = this.c;
-        if (nj6Var != null) {
-            nj6Var.setTextColor(i);
-        }
+    public final void b() {
+        float f = this.H;
+        float c = this.h.getDrawable().c() + f + r1.getPaddingLeft() + r1.getPaddingRight() + nm.M(12.0f);
+        this.e.setRightPadding(c);
+        this.f.setRightPadding(c);
+    }
+
+    public void setLeftMargin(float f) {
+        this.H = f;
+        this.c.setTranslationX(f);
+        this.d.setTranslationX(f);
+        b();
     }
 }

@@ -1,15 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class fm6 extends CharacterStyle {
-    public final float a = 0.75f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fm6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gm6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    public /* synthetic */ fm6(gm6 gm6Var, String str, String str2, byte b) {
+        this.a = b;
+        this.b = gm6Var;
+        this.c = str;
+        this.d = str2;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                nm.h3(new cm6(this.b, tL_error, this.c, this.d, tLObject));
+                break;
+            default:
+                nm.h3(new cm6(this.b, tL_error, tLObject, this.c, this.d));
+                break;
+        }
     }
 }

@@ -1,25 +1,43 @@
 // default package
 
-import android.os.Build;
-import android.os.IBinder;
-import java.util.UUID;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class k81 {
-    public static final int a;
-    public static final UUID b;
-    public static final UUID c;
-    public static final UUID d;
-    public static final UUID e;
-    public static final UUID f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class k81 extends View implements tie {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public sn d;
 
-    static {
-        a = Build.VERSION.SDK_INT >= 30 ? IBinder.getSuggestedMaxIpcSizeBytes() : 65536;
-        b = new UUID(0L, 0L);
-        c = new UUID(1186680826959645954L, -5988876978535335093L);
-        d = new UUID(-2129748144642739255L, 8654423357094679310L);
-        e = new UUID(-1301668207276963122L, -6645017420763422227L);
-        f = new UUID(-7348484286925749626L, -6083546864340672619L);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.f(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), this.a);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = aje.H6;
+            paint.setColor(aje.v0(null, i, false));
+            this.b.setColor(aje.q1(0.2f, aje.v0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

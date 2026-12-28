@@ -1,30 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class on7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fy2 b;
-    public final /* synthetic */ int c;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 
-    public /* synthetic */ on7(fy2 fy2Var, int i, byte b) {
-        this.a = b;
-        this.b = fy2Var;
-        this.c = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class on7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
+
+    public on7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fy2 fy2Var = this.b;
-        switch (b) {
-            case 0:
-                fy2Var.accept(Integer.valueOf(i));
-                break;
-            default:
-                fy2Var.accept(Integer.valueOf(i));
-                break;
-        }
+    public final se6 a(Callable callable) {
+        return (se6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public /* synthetic */ void close() {
+        a3.f(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new l1f(Executors.callable(runnable, obj));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return (se6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        return super.toString() + "[" + this.a + "]";
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return (se6) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return (se6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new l1f(callable);
     }
 }

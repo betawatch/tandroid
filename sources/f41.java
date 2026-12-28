@@ -1,114 +1,36 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class f41 extends FrameLayout {
-    public final /* synthetic */ p51 H;
-    public final t41 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final /* synthetic */ FrameLayout y;
+public class f41 extends j31 {
+    public final ImageView a;
+    public final kd6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f41(p51 p51Var, t41 t41Var, FrameLayout frameLayout) {
-        super(t41Var.getContext());
-        this.H = p51Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = t41Var;
-        GestureDetector gestureDetector = new GestureDetector(t41Var.getContext(), new e51(this, t41Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(t41Var);
+    public f41(Context context, wie wieVar) {
+        super(context, wieVar);
+        int i = aje.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        cke.s(imageView, i, wieVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, nqh.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        kd6 kd6Var = new kd6(context, null);
+        this.b = kd6Var;
+        kd6Var.setDisablePaddingsOffsetY(true);
+        kd6Var.setSingleLine();
+        cke.X(kd6Var, i, wieVar);
+        kd6Var.setTypeface(Typeface.SANS_SERIF);
+        kd6Var.setTextSize(1, 15.0f);
+        addView(kd6Var, nqh.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        View.OnClickListener onClickListener;
-        boolean z = this.e;
-        t41 t41Var = this.a;
-        if (!z) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            Rect rect = this.b;
-            t41Var.getHitRect(rect);
-            if (!rect.contains((int) x, (int) y)) {
-                return false;
-            }
-        }
-        this.c.onTouchEvent(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        FrameLayout frameLayout = this.y;
-        p51 p51Var = this.H;
-        byte b = 1;
-        if (actionMasked == 0) {
-            if (!this.e && !this.s) {
-                t41Var.animate().cancel();
-                this.n = 0.0f;
-                this.h = 0.0f;
-                this.r = false;
-                this.f = t41Var.getTranslationX();
-                System.currentTimeMillis();
-                p51 p51Var2 = t41Var.bulletin;
-                this.d = p51Var2 == null || p51Var2.n;
-                this.e = true;
-                p51Var.i(false);
-                if (frameLayout.getParent() != null) {
-                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                if (t41Var.onClickListener != null) {
-                    t41Var.setPressed(true);
-                    return true;
-                }
-            }
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
-            if (!this.s) {
-                if (Math.abs(this.f) > t41Var.getWidth() / 3.0f) {
-                    float signum = Math.signum(this.f) * t41Var.getWidth();
-                    float f = this.f;
-                    t41Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(an.G).withEndAction(new gv(this, signum, b)).start();
-                    this.e = false;
-                    p51Var.i(true);
-                    if (frameLayout.getParent() != null) {
-                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
-                    }
-                    if (t41Var.onClickListener != null) {
-                        t41Var.setPressed(false);
-                    }
-                } else {
-                    t41Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
-                }
-            }
-            if (actionMasked == 1 && t41Var.isPressed() && (onClickListener = t41Var.onClickListener) != null && !this.r) {
-                onClickListener.onClick(t41Var);
-            }
-            this.e = false;
-            p51Var.i(true);
-            if (frameLayout.getParent() != null) {
-            }
-            if (t41Var.onClickListener != null) {
-            }
-        }
-        return true;
+    @Override // s31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

@@ -2,26 +2,35 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class aec extends p8c {
-    public TL_stories.TL_storiesStealthMode stealth_mode;
+public class aec extends ibc {
+    public long auto_setting_from;
+    public int period;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateStoriesStealthMode";
+        return "messageActionSetMessagesTTL";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stealth_mode = TL_stories.TL_storiesStealthMode.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.auto_setting_from = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(738741697);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1007897979);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.period);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.auto_setting_from);
+        }
     }
 }

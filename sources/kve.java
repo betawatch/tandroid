@@ -1,15 +1,8 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class kve {
-    public final /* synthetic */ TL_wallet.nftItem a;
-    public final /* synthetic */ bwe b;
-
-    public kve(bwe bweVar, TL_wallet.nftItem nftitem) {
-        this.b = bweVar;
-        this.a = nftitem;
-    }
+    public long a;
+    public Boolean b;
 }

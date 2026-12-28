@@ -11,7 +11,7 @@ import java.lang.ref.SoftReference;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class FirebaseInstanceIdReceiver extends BroadcastReceiver {
     public static SoftReference a;
@@ -37,10 +37,10 @@ public final class FirebaseInstanceIdReceiver extends BroadcastReceiver {
             return 500;
         }
         Intent putExtras = new Intent("com.google.firebase.messaging.NOTIFICATION_DISMISS").putExtras(extras);
-        if (!b0h.d(putExtras)) {
+        if (!fsh.d(putExtras)) {
             return -1;
         }
-        b0h.c("_nd", putExtras.getExtras());
+        fsh.c("_nd", putExtras.getExtras());
         return -1;
     }
 
@@ -56,11 +56,11 @@ public final class FirebaseInstanceIdReceiver extends BroadcastReceiver {
             SoftReference softReference = a;
             ExecutorService executorService2 = softReference != null ? (ExecutorService) softReference.get() : null;
             if (executorService2 == null) {
-                executorService2 = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool(new r58("firebase-iid-executor")));
+                executorService2 = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool(new zy7("firebase-iid-executor")));
                 a = new SoftReference(executorService2);
             }
             executorService = executorService2;
         }
-        executorService.execute(new p6(this, intent, context, isOrderedBroadcast, goAsync));
+        executorService.execute(new o6(this, intent, context, isOrderedBroadcast, goAsync));
     }
 }

@@ -2,36 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class oxc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public TLRPC.ChannelParticipantsFilter filter;
-    public long hash;
-    public int limit;
-    public int offset;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class oxc extends zsc {
+    public long channel_id;
+    public int read_max_id;
+    public cic saved_peer_id;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ghc) TLObject.TLdeserialize("channels.ChannelParticipants", i != -1699676497 ? i != -266911767 ? null : new ihc() : new hhc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateReadMonoForumInbox";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.getParticipants";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.read_max_id = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2010044880);
-        this.channel.serializeToStream(outputSerializedData);
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(2008081266);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

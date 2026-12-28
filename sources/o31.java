@@ -1,64 +1,40 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.animation.ObjectAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class o31 {
-    public static final List a = Arrays.asList(new m31(), new h31(), new j31(), new l31(), new i31(), new k31());
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class o31 implements r31 {
+    public long a;
 
-    public float a() {
-        return 0.85f;
+    public o31(xa7 xa7Var) {
+        this.a = xa7.E0(xa7Var.k);
+        xa7Var.j1();
     }
 
-    public int b() {
-        return -16777216;
+    @Override // r31
+    public final void I(s31 s31Var, c31 c31Var, d31 d31Var, px pxVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(s31Var, s31.IN_OUT_OFFSET_Y2, s31Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(sw3.c);
+        ofFloat.addListener(new u5((Runnable) c31Var, (Runnable) d31Var, (byte) 7));
+        ofFloat.addUpdateListener(new rl(pxVar, s31Var, (byte) 4));
+        ofFloat.start();
     }
 
-    public float c() {
-        return 0.25f;
+    public final boolean a(up6 up6Var) {
+        return up6Var.b == this.a && pp5.c(up6Var);
     }
 
-    public int d() {
-        return R.raw.photo_arrow;
-    }
-
-    public float e() {
-        return 1.0f;
-    }
-
-    public float f() {
-        return 0.4f;
-    }
-
-    public float g() {
-        return 1.0f;
-    }
-
-    public String h(int i) {
-        if (i == 0) {
-            return "blitWithMask";
-        }
-        if (i == 1) {
-            return "compositeWithMask";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.15f;
-    }
-
-    public int k() {
-        return R.drawable.paint_radial_brush;
+    @Override // r31
+    public final void d(s31 s31Var, c31 c31Var, nt0 nt0Var, h62 h62Var) {
+        s31Var.setInOutOffset(s31Var.getMeasuredHeight());
+        h62Var.accept(Float.valueOf(s31Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(s31Var, s31.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(sw3.d);
+        ofFloat.addListener(new u5((Runnable) c31Var, (Runnable) nt0Var, (byte) 6));
+        ofFloat.addUpdateListener(new rl(h62Var, s31Var, (byte) 5));
+        ofFloat.start();
     }
 }

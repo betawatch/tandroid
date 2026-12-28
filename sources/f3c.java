@@ -2,31 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f3c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int folder_id;
-    public TLRPC.InputPeer peer;
+public final class f3c extends d3c {
+    public h2c community;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputFolderPeer";
+        return "inputDialogPeerCommunity";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.folder_id = inputSerializedData.readInt32(z);
+        this.community = h2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-70073706);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.folder_id);
+        outputSerializedData.writeInt32(1777300164);
+        this.community.serializeToStream(outputSerializedData);
     }
 }

@@ -1,171 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class unf {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0146 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static z5b a(mf4 mf4Var, boolean z) {
-        z5b z5bVar;
-        boolean z2;
-        int i;
-        long j;
-        int i2;
-        int i3;
-        long j2;
-        boolean z3;
-        int[] iArr;
-        long length = mf4Var.getLength();
-        long j3 = -1;
-        long j4 = 4096;
-        if (length != -1 && length <= 4096) {
-            j4 = length;
-        }
-        int i4 = (int) j4;
-        td8 td8Var = new td8(64);
-        int i5 = 0;
-        int i6 = 0;
-        boolean z4 = false;
-        while (i6 < i4) {
-            td8Var.K(8);
-            if (!mf4Var.e(td8Var.a, i5, 8, true)) {
-                break;
-            }
-            long C = td8Var.C();
-            int m = td8Var.m();
-            if (C == 1) {
-                mf4Var.b(8, 8, td8Var.a);
-                i2 = 16;
-                td8Var.M(16);
-                i = i6;
-                j = td8Var.u();
-            } else {
-                if (C == 0) {
-                    long length2 = mf4Var.getLength();
-                    if (length2 != j3) {
-                        C = (length2 - mf4Var.h()) + 8;
-                    }
-                }
-                i = i6;
-                j = C;
-                i2 = 8;
-            }
-            long j5 = i2;
-            if (j < j5) {
-                z5bVar = null;
-                if (m != 1718773093 || i2 != 8) {
-                    return new xz(m, j, i2);
-                }
-                j = j5;
-            } else {
-                z5bVar = null;
-            }
-            int i7 = i + i2;
-            if (m == 1836019574 || m == 1970628964) {
-                i4 += (int) j;
-                i3 = m;
-                if (length != -1 && i4 > length) {
-                    i4 = (int) length;
-                }
-                if (i3 == 1836019574) {
-                    i6 = i7;
-                    j3 = -1;
-                    i5 = 0;
-                }
-            } else {
-                i3 = m;
-            }
-            if (i3 != 1953653099 && i3 != 1835297121 && i3 != 1835626086) {
-                if (i3 == 1836019558 || i3 == 1836475768) {
-                    z2 = true;
-                    break;
-                }
-                if (i3 == 1835295092) {
-                    z4 = true;
-                }
-                if (i3 == 1937007212 && j > 1000000) {
-                    break;
-                }
-                j2 = length;
-                if ((i7 + j) - j5 >= i4) {
-                    break;
-                }
-                int i8 = (int) (j - j5);
-                i6 = i7 + i8;
-                if (i3 == 1718909296) {
-                    if (i8 < 8) {
-                        return new xz(i3, i8, 8);
-                    }
-                    td8Var.K(i8);
-                    int i9 = 0;
-                    mf4Var.b(0, i8, td8Var.a);
-                    int m2 = td8Var.m();
-                    int i10 = m2 >>> 8;
-                    int[] iArr2 = a;
-                    if (i10 != 3368816) {
-                        for (int i11 = 0; i11 < 29; i11++) {
-                            if (iArr2[i11] != m2) {
-                            }
-                        }
-                        td8Var.O(4);
-                        int a2 = td8Var.a() / 4;
-                        if (!z4 || a2 <= 0) {
-                            z3 = z4;
-                            iArr = z5bVar;
-                        } else {
-                            int[] iArr3 = new int[a2];
-                            int i12 = 0;
-                            while (i12 < a2) {
-                                int m3 = td8Var.m();
-                                iArr3[i12] = m3;
-                                if ((m3 >>> 8) != 3368816) {
-                                    for (int i13 = i9; i13 < 29; i13++) {
-                                        if (iArr2[i13] != m3) {
-                                        }
-                                    }
-                                    i12++;
-                                    i9 = 0;
-                                }
-                                iArr = iArr3;
-                                z3 = true;
-                                break;
-                            }
-                            iArr = iArr3;
-                            z3 = z4;
-                        }
-                        if (z3) {
-                            return new re(iArr, m2);
-                        }
-                        z4 = z3;
-                    }
-                    z4 = true;
-                    td8Var.O(4);
-                    int a22 = td8Var.a() / 4;
-                    if (z4) {
-                    }
-                    z3 = z4;
-                    iArr = z5bVar;
-                    if (z3) {
-                    }
-                } else if (i8 != 0) {
-                    mf4Var.m(i8);
-                }
-            } else {
-                j2 = length;
-                i6 = i7;
-            }
-            length = j2;
-            j3 = -1;
-            i5 = 0;
-        }
-        z5bVar = null;
-        z2 = false;
-        return !z4 ? hoh.d : z != z2 ? z2 ? n16.c : n16.d : z5bVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class unf extends FrameLayout implements tie {
+    public final wie a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
+
+    public unf(Context context, wie wieVar) {
+        super(context);
+        this.a = wieVar;
+        setPadding(nm.M(36.0f), nm.M(8.0f), nm.M(36.0f), nm.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, nqh.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        du2.t(textView, 1, 14.0f);
+        TextView l = g59.l(linearLayout, textView, nqh.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = l;
+        l.setTextSize(1, 14.0f);
+        linearLayout.addView(l, nqh.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
+    }
+
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.t6));
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        int i = aje.A6;
+        wie wieVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(aje.u0(i, wieVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(aje.u0(i, wieVar));
+        this.d.setTextColor(aje.u0(aje.t6, wieVar));
     }
 }

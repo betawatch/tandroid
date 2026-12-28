@@ -1,48 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum yxd extends izd {
-    public yxd() {
-        super("AttributeValue_singleQuoted", 38);
+public final class yxd extends TLMethod {
+    public int random_length;
+    public int version;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (abd) TLObject.TLdeserialize("messages.DhConfig", i != -1058912715 ? i != 740433629 ? null : new bbd() : new cbd(), inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        String g = hn1Var.g(izd.I0);
-        int length = g.length();
-        nwd nwdVar = swdVar.i;
-        if (length > 0) {
-            nwdVar.w(g);
-        } else {
-            nwdVar.j = true;
-        }
-        char d = hn1Var.d();
-        if (d == 0) {
-            swdVar.m(this);
-            swdVar.i.v((char) 65533);
-            return;
-        }
-        if (d == 65535) {
-            swdVar.l(this);
-            swdVar.c = izd.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                swdVar.i.v(d);
-                return;
-            } else {
-                swdVar.c = izd.h0;
-                return;
-            }
-        }
-        int[] c = swdVar.c('\'', true);
-        nwd nwdVar2 = swdVar.i;
-        if (c != null) {
-            nwdVar2.x(c);
-        } else {
-            nwdVar2.v('&');
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getDhConfig";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(651135312);
+        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(this.random_length);
     }
 }

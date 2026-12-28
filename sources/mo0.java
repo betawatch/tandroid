@@ -1,74 +1,104 @@
 // default package
 
-import android.graphics.Color;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mo0 extends jo0 {
-    public final /* synthetic */ bqd s;
+public final class mo0 extends View {
+    public final uo a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mo0(bqd bqdVar, bqd bqdVar2) {
-        super(bqdVar);
-        this.s = bqdVar2;
+    public mo0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        uo uoVar = new uo(false, false, true);
+        this.a = uoVar;
+        uoVar.n(0.3f, 250L, h63.h);
+        uoVar.setCallback(this);
+        uoVar.w(nm.M(11.5f));
+        uoVar.x(nm.o());
+        uoVar.u(-1);
+        uoVar.t("", true, true);
+        uoVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    @Override // jo0, wn0
-    public final int D1() {
-        bqd bqdVar = this.s;
-        return fqd.h1(bqdVar) ? fqd.u0(fqd.ra, bqdVar) : a(this.b);
-    }
-
-    @Override // jo0, wn0
-    public final int F0() {
-        int a = a(this.d);
-        bqd bqdVar = this.s;
-        if (!fqd.h1(bqdVar) || Color.alpha(fqd.u0(fqd.qa, bqdVar)) == 0) {
-            return a;
+    public final void a(int i, boolean z) {
+        if (!mp0.k()) {
+            i = 0;
         }
-        return 0;
-    }
-
-    @Override // jo0
-    public final float b() {
-        return fqd.h1(this.s) ? an.O(1.0f) : this.r;
-    }
-
-    @Override // jo0
-    public final float c() {
-        return fqd.h1(this.s) ? an.O(2.25f) : this.n;
-    }
-
-    @Override // jo0, wn0
-    public final int l0() {
-        int a = a(this.c);
-        bqd bqdVar = this.s;
-        if (!fqd.h1(bqdVar) || Color.alpha(fqd.u0(fqd.qa, bqdVar)) == 0) {
-            return a;
+        if (i > 0) {
+            setVisibility(0);
         }
-        return 0;
-    }
-
-    @Override // jo0, wn0
-    public final float n1() {
-        return an.O(0.6f);
-    }
-
-    @Override // jo0, wn0
-    public final int o1() {
-        bqd bqdVar = this.s;
-        if (fqd.h1(bqdVar)) {
-            return fqd.u0(fqd.sa, bqdVar);
+        uo uoVar = this.a;
+        if (z) {
+            uoVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 17));
+                this.c.addListener(new g0(this, (byte) 23));
+                h50.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
         }
-        return 0;
+        this.d = i;
+        int length = uoVar.i.length();
+        uoVar.t("x" + i, z, true);
+        int length2 = uoVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
     }
 
-    @Override // jo0, wn0
-    public final int y0() {
-        bqd bqdVar = this.s;
-        if (fqd.h1(bqdVar)) {
-            return fqd.u0(fqd.qa, bqdVar);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(nm.M(3.0f), nm.M(3.0f));
+        Rect rect = nm.Q;
+        int M = nm.M(8.0f);
+        uo uoVar = this.a;
+        rect.set(0, 0, M + ((int) uoVar.c()), nm.M(20.0f));
+        RectF rectF = nm.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-        return 0;
+        canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), nm.M(19.0f));
+        uoVar.setBounds(rect);
+        uoVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + nm.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(26.0f), TLObject.FLAG_30));
     }
 }

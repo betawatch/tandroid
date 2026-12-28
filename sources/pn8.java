@@ -1,46 +1,57 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class pn8 extends ip6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class pn8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.d;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(R.drawable.permissions_camera1);
-            imageView.setImageResource(R.drawable.permissions_camera2);
-            textView.setText(oo6.M0(2131752536, null));
-            imageView2.setLayoutParams(hyg.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(hyg.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    public pn8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i3 < 0 || i4 < 0 || i5 < 0 || i6 < 0 || i5 > i - i3 || i6 > i2 - i4) {
+            ji6.l("Crop rectangle does not fit within image data.");
+            throw null;
         }
-        imageView2.setImageResource(R.drawable.permissions_gallery1);
-        imageView.setImageResource(R.drawable.permissions_gallery2);
-        textView.setText(oo6.M0(2131750356, null));
-        imageView2.setLayoutParams(hyg.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(hyg.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+    }
+
+    @Override // ip6
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
+        }
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i == i3) {
+            System.arraycopy(null, i5, bArr, 0, i4);
+            throw null;
+        }
+        if (i2 <= 0) {
+            return bArr;
+        }
+        System.arraycopy(null, i5, bArr, 0, i);
+        throw null;
+    }
+
+    @Override // ip6
+    public final byte[] b(int i, byte[] bArr) {
+        if (i < 0 || i >= this.b) {
+            throw new IllegalArgumentException(emb.j(i, "Requested row is outside the image: "));
+        }
+        int i2 = this.a;
+        if (bArr == null || bArr.length < i2) {
+            bArr = new byte[i2];
+        }
+        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+        throw null;
     }
 }

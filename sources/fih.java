@@ -1,40 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fih extends zoh {
-    private static final fih zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
+import java.math.RoundingMode;
 
-    static {
-        fih fihVar = new fih();
-        zzb = fihVar;
-        zoh.e(fih.class, fihVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class fih {
+    public static boolean a(double d) {
+        if (jih.b(d)) {
+            return d == 0.0d || 52 - Long.numberOfTrailingZeros(jih.a(d)) <= Math.getExponent(d);
+        }
+        return false;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return Byte.valueOf(this.zzh);
+    public static boolean b(double d) {
+        if (d > 0.0d && jih.b(d)) {
+            long a = jih.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", jgg.r, "zzf", "zzg", qr5.y});
+        return false;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(double d) {
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        evh.e("x must be positive and finite", d > 0.0d && jih.b(d));
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) < -1022) {
+            return c(d * 4.503599627370496E15d) - 52;
         }
-        if (i2 == 3) {
-            return new fih();
+        switch (jt3.a[roundingMode.ordinal()]) {
+            case 1:
+                rrh.b(b(d));
+                return !r2 ? exponent + 1 : exponent;
+            case 2:
+                if (!r2) {
+                }
+                break;
+            case 3:
+                r2 = !b(d);
+                if (!r2) {
+                }
+                break;
+            case 4:
+                r2 = exponent < 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 5:
+                r2 = exponent >= 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                    r2 = true;
+                }
+                if (!r2) {
+                }
+                break;
+            default:
+                ua5.i();
+                return 0;
         }
-        if (i2 == 4) {
-            return new ajg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        this.zzh = zohVar == null ? (byte) 0 : (byte) 1;
-        return null;
     }
 }

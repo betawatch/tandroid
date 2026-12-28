@@ -1,71 +1,35 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ma6 {
-    public final HashMap a = new HashMap();
-    public final short b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ma6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ na6 b;
+    public final /* synthetic */ oa6 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ma6(int i) {
-        this.b = i;
+    public /* synthetic */ ma6(oa6 oa6Var, na6 na6Var, byte b) {
+        this.a = b;
+        this.c = oa6Var;
+        this.b = na6Var;
     }
 
-    public static String b(int i, String str) {
-        if (str != null) {
-            str = str.trim();
-            if (str.length() > i) {
-                return str.substring(0, i);
-            }
-        }
-        return str;
-    }
-
-    public final synchronized Map a() {
-        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
-    }
-
-    public final synchronized boolean c(String str, String str2) {
-        String b = b(this.b, str);
-        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
-            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
-            return false;
-        }
-        String b2 = b(this.b, str2);
-        String str3 = (String) this.a.get(b);
-        if (str3 == null ? b2 == null : str3.equals(b2)) {
-            return false;
-        }
-        HashMap hashMap = this.a;
-        if (str2 == null) {
-            b2 = "";
-        }
-        hashMap.put(b, b2);
-        return true;
-    }
-
-    public final synchronized void d(Map map) {
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str == null) {
-                throw new IllegalArgumentException("Custom attribute key must not be null.");
-            }
-            String b = b(this.b, str);
-            if (this.a.size() < 64 || this.a.containsKey(b)) {
-                String str2 = (String) entry.getValue();
-                this.a.put(b, str2 == null ? "" : b(this.b, str2));
-            } else {
-                i++;
-            }
-        }
-        if (i > 0) {
-            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        oa6 oa6Var = this.c;
+        na6 na6Var = this.b;
+        switch (b) {
+            case 0:
+                na6Var.f = null;
+                oa6Var.a();
+                break;
+            default:
+                na6Var.f = null;
+                oa6Var.a();
+                break;
         }
     }
 }

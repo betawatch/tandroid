@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class w2h {
-    public static void a(Object obj, String str) {
+public final class w2h implements mz7 {
+    public static final w2h a = new w2h();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            return;
+            throw new ClassCastException();
         }
-        j9f.i(str);
+        throw null;
     }
 }

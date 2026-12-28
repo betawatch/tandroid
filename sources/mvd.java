@@ -1,148 +1,60 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import com.google.firebase.datatransport.TransportRegistrar;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TimestampAligner;
-import org.webrtc.TurnCustomizer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mvd implements NativeLifecycleLock.NativeDisposer, ve, erd, frd, wb6, Vector.TLDeserializer, h8e, dv2, f45, d1f {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class mvd extends TLMethod {
+    public int button_id;
+    public int flags;
+    public String match_code;
+    public int msg_id;
+    public p5c peer;
+    public boolean share_phone_number;
+    public a9c tonconnect_session;
+    public String url;
+    public boolean write_allowed;
 
-    public /* synthetic */ mvd(byte b) {
-        this.a = b;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return mzc.a(inputSerializedData, i, z);
     }
 
-    public static /* synthetic */ void f() {
-        throw new ClassCastException();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.acceptUrlAuth";
     }
 
-    public static /* synthetic */ void g(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static /* synthetic */ void h(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static /* synthetic */ void i(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    public static /* synthetic */ void j(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static /* synthetic */ void m(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    @Override // d1f
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
-    }
-
-    @Override // frd
-    public final void d(int i, View view) {
-        a5e a5eVar = (a5e) view;
-        ShapeDrawable shapeDrawable = a5eVar.m0;
-        if (shapeDrawable != null) {
-            shapeDrawable.getPaint().setColor(i);
-            a5eVar.m0.invalidateSelf();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(417156754);
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.url != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.match_code != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.tonconnect_session != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
         }
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 7:
-                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
-            default:
-                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 0:
-                TimestampAligner.lambda$dispose$1(j);
-                break;
-            default:
-                TurnCustomizer.lambda$dispose$0(j);
-                break;
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.match_code);
         }
-    }
-
-    @Override // erd
-    public final int e(View view) {
-        ShapeDrawable shapeDrawable = ((a5e) view).m0;
-        if (shapeDrawable != null) {
-            return shapeDrawable.getPaint().getColor();
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.tonconnect_session.serializeToStream(outputSerializedData);
         }
-        return 0;
-    }
-
-    @Override // f45
-    public final Object k(Object obj) {
-        int i = wce.W1;
-        return 0;
-    }
-
-    @Override // wb6
-    public final void n(Exception exc) {
-        lk4.g(exc, true);
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        switch (this.a) {
-            case 1:
-                dfVar.dismiss();
-                break;
-            case 2:
-                dfVar.dismiss();
-                break;
-            case 24:
-                dfVar.dismiss();
-                break;
-            default:
-                dfVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // dv2
-    public final Object x(iq2 iq2Var) {
-        d8e lambda$getComponents$0;
-        d8e lambda$getComponents$1;
-        d8e lambda$getComponents$2;
-        switch (this.a) {
-            case 9:
-                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(iq2Var);
-                return lambda$getComponents$0;
-            case 10:
-                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(iq2Var);
-                return lambda$getComponents$1;
-            default:
-                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(iq2Var);
-                return lambda$getComponents$2;
-        }
-    }
-
-    @Override // h8e
-    public final void c(Exception exc) {
     }
 }

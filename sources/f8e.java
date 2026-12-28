@@ -1,44 +1,35 @@
 // default package
 
-import java.util.HashMap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class f8e {
-    public final ld0 a;
-    public final String b;
-    public final ka4 c;
-    public final p5e d;
-    public final g8e e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class f8e extends TLMethod {
+    public h4c call;
+    private int flags;
+    public b9c user_id;
+    public boolean video;
 
-    public f8e(ld0 ld0Var, String str, ka4 ka4Var, p5e p5eVar, g8e g8eVar) {
-        this.a = ld0Var;
-        this.b = str;
-        this.c = ka4Var;
-        this.d = p5eVar;
-        this.e = g8eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    public final void a(hc0 hc0Var, h8e h8eVar) {
-        p5e p5eVar = this.d;
-        if (p5eVar == null) {
-            j9f.i("Null transformer");
-            return;
-        }
-        g8e g8eVar = this.e;
-        di3 di3Var = g8eVar.c;
-        ld0 b = this.a.b(hc0Var.c);
-        ic0 ic0Var = new ic0();
-        ic0Var.h = new HashMap();
-        ic0Var.f = Long.valueOf(g8eVar.a.t());
-        ic0Var.g = Long.valueOf(g8eVar.b.t());
-        ic0Var.a = this.b;
-        ic0Var.e = new da4(this.c, (byte[]) p5eVar.apply(hc0Var.b));
-        ic0Var.c = hc0Var.a;
-        bd0 bd0Var = hc0Var.d;
-        if (bd0Var != null) {
-            ic0Var.d = bd0Var.a;
-        }
-        di3Var.b.execute(new wq1(di3Var, b, h8eVar, ic0Var.b(), (byte) 12));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.inviteConferenceCallParticipant";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1124981115);
+        int flag = TLObject.setFlag(this.flags, 1, this.video);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.call.serializeToStream(outputSerializedData);
+        this.user_id.serializeToStream(outputSerializedData);
     }
 }

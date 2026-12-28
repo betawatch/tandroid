@@ -1,67 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class er7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
+public final class er7 {
+    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
+    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public final String a;
+    public final String b;
 
-    public /* synthetic */ er7(ms7 ms7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.e = ms7Var;
-        this.b = j;
-        this.d = z;
-        this.f = inputPeer;
-        this.c = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.PeerSettings peerSettings;
-        byte b = this.a;
-        TLObject tLObject = this.f;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ((ms7) obj).getMessagesController().R3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
-                break;
-            default:
-                tfb tfbVar = (tfb) obj;
-                int i = tfbVar.a;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    long j = this.b;
-                    long j2 = this.c;
-                    if (j == 0) {
-                        TLRPC.UserFull c2 = wp7.w1(i).c2(j2);
-                        if (c2 != null && (peerSettings = c2.settings) != null) {
-                            peerSettings.flags &= -16385;
-                            peerSettings.charge_paid_message_stars = 0L;
-                        }
-                        wp7.w1(i).c4.edit().putLong(cz6.m(j2, "dialog_bar_paying_"), 0L).apply();
-                        wp7.w1(i).n3(wp7.w1(i).b2(Long.valueOf(j2)), wp7.w1(i).O0(Long.valueOf(-j2)), true);
-                        a03.r(i).D(true);
-                        q28.f(i).k(q28.U3, Long.valueOf(j2));
-                        break;
-                    } else {
-                        tfbVar.a0(-j, j2, this.d);
-                        break;
-                    }
-                }
-                break;
+    public er7(String str) {
+        String str2;
+        this.a = str;
+        str2 = "";
+        if (str != null) {
+            Matcher matcher = c.matcher(str);
+            str2 = matcher.find() ? matcher.group(1) : "";
+            Matcher matcher2 = d.matcher(str);
+            this.b = matcher2.find() ? matcher2.group(2) : null;
+        } else {
+            this.b = "UTF-8";
         }
-    }
-
-    public /* synthetic */ er7(tfb tfbVar, TLObject tLObject, long j, long j2, boolean z) {
-        this.e = tfbVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
+        if ("multipart/form-data".equalsIgnoreCase(str2)) {
+            Matcher matcher3 = e.matcher(str);
+            if (matcher3.find()) {
+                matcher3.group(2);
+            }
+        }
     }
 }

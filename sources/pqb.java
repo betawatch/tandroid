@@ -1,35 +1,88 @@
 // default package
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class pqb {
-    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class pqb extends oqb {
+    public static final int constructor = 1300890265;
+
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "botInfo";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
         }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new oqb(storyItem).readParams(nativeByteBuffer, true);
-        } else {
-            zq4.h(uwb.i(readInt32, "(story) can't read params version = "));
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.menu_button = jrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.privacy_policy_url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.app_settings = TL_bots.botAppSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.verifier_settings = TL_bots.BotVerifierSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
-    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
-        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
-            return null;
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 64, this.has_preview_medias);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.user_id);
         }
-        oqb oqbVar = new oqb(storyItem);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(oqbVar.getObjectSize());
-            oqbVar.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.commands);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.menu_button.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeString(this.privacy_policy_url);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.app_settings.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.verifier_settings.serializeToStream(outputSerializedData);
         }
     }
 }

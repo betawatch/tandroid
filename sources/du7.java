@@ -1,89 +1,48 @@
 // default package
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class du7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gu7 b;
+    public final /* synthetic */ q2a c;
+    public final /* synthetic */ String d;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class du7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
-
-    public du7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public /* synthetic */ du7(gu7 gu7Var, q2a q2aVar, String str, byte b) {
+        this.a = b;
+        this.b = gu7Var;
+        this.c = q2aVar;
+        this.d = str;
     }
 
-    public final vk6 a(Callable callable) {
-        return (vk6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.f(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new g9e(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return (vk6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return (vk6) super.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return (vk6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new g9e(callable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        q2a q2aVar = this.c;
+        gu7 gu7Var = this.b;
+        switch (b) {
+            case 0:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(gu7Var.a).i(ki6.M0(2131742645, null)).j();
+                break;
+            case 1:
+                gu7Var.getClass();
+                q2aVar.dismiss();
+                nm.g("@".concat(str));
+                u41.b0(gu7Var.a).i(ki6.M0(2131743114, null)).j();
+                break;
+            case 2:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(gu7Var.a).i(ki6.M0(2131752496, null)).j();
+                break;
+            default:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(gu7Var.a).i(ki6.M0(2131745899, null)).j();
+                break;
+        }
     }
 }

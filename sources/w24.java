@@ -1,44 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class w24 extends ine {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ x34 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class w24 implements ur5 {
+    public zie a;
+    public TLRPC.TL_theme b;
+    public wwb c;
+    public int d;
+    public int e = -1;
+    public SparseIntArray f;
+    public String g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
 
-    public w24(x34 x34Var, boolean z, Context context) {
-        this.c = x34Var;
-        this.a = z;
-        this.b = context;
-    }
-
-    @Override // ine
-    public final void b(View view, int i, int i2) {
-        h34 h34Var = (h34) view;
-        if (this.a) {
-            i = 1;
+    public final long a() {
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme != null) {
+            return tL_theme.id;
         }
-        h34Var.a(i);
+        wwb wwbVar = this.c;
+        if (wwbVar != null) {
+            return wwbVar.gift.gift_id;
+        }
+        return 0L;
     }
 
-    @Override // ine
-    public final View d(int i) {
-        Context context = this.b;
-        x34 x34Var = this.c;
-        return i == 1 ? new g34(x34Var, context) : new m34(x34Var, context);
-    }
-
-    @Override // ine
-    public final int e() {
-        return this.a ? 1 : 3;
-    }
-
-    @Override // ine
-    public final int h(int i) {
-        return (i == 0 || i == 1) ? 0 : 1;
+    public final hsc b(int i) {
+        ArrayList<hsc> arrayList;
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme == null) {
+            wwb wwbVar = this.c;
+            if (wwbVar != null) {
+                arrayList = wwbVar.theme_settings;
+            }
+            return null;
+        }
+        arrayList = tL_theme.settings;
+        if (arrayList != null && i >= 0 && arrayList.size() > i) {
+            return arrayList.get(i);
+        }
+        return null;
     }
 }

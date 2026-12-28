@@ -4,9 +4,9 @@ import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class r2 extends xvf {
+public final class r2 extends tng {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -30,14 +30,14 @@ public final class r2 extends xvf {
                 f = unsafe.objectFieldOffset(s2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                mvd.j(e2);
+                wte.l(e2);
             }
         } catch (PrivilegedActionException e3) {
-            mvd.h("Could not initialize intrinsics", e3.getCause());
+            wte.i("Could not initialize intrinsics", e3.getCause());
         }
     }
 
-    @Override // xvf
+    @Override // tng
     public final boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -57,7 +57,7 @@ public final class r2 extends xvf {
         }
     }
 
-    @Override // xvf
+    @Override // tng
     public final boolean b(t2 t2Var, Object obj, Object obj2) {
         while (true) {
             Unsafe unsafe = a;
@@ -77,7 +77,7 @@ public final class r2 extends xvf {
         }
     }
 
-    @Override // xvf
+    @Override // tng
     public final boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -97,7 +97,7 @@ public final class r2 extends xvf {
         }
     }
 
-    @Override // xvf
+    @Override // tng
     public final k2 d(t2 t2Var) {
         k2 k2Var;
         k2 k2Var2 = k2.d;
@@ -110,7 +110,7 @@ public final class r2 extends xvf {
         return k2Var;
     }
 
-    @Override // xvf
+    @Override // tng
     public final s2 e(t2 t2Var) {
         s2 s2Var;
         s2 s2Var2 = s2.c;
@@ -123,12 +123,12 @@ public final class r2 extends xvf {
         return s2Var;
     }
 
-    @Override // xvf
+    @Override // tng
     public final void f(s2 s2Var, s2 s2Var2) {
         a.putObject(s2Var, f, s2Var2);
     }
 
-    @Override // xvf
+    @Override // tng
     public final void g(s2 s2Var, Thread thread) {
         a.putObject(s2Var, e, thread);
     }

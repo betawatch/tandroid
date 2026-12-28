@@ -1,31 +1,26 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qbd extends TLMethod {
-    public TLRPC.InputUser bot;
-    public TLRPC.InputPeer peer;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return tmc.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.connectStarRefBot";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2127901834);
-        this.peer.serializeToStream(outputSerializedData);
-        this.bot.serializeToStream(outputSerializedData);
+public abstract class qbd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static qbd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        rbd rbdVar;
+        if (i == 410107472) {
+            rbd rbdVar2 = new rbd();
+            rbdVar2.users = new ArrayList<>();
+            rbdVar = rbdVar2;
+        } else if (i != 572915951) {
+            rbdVar = null;
+        } else {
+            sbd sbdVar = new sbd();
+            sbdVar.users = new ArrayList<>();
+            rbdVar = sbdVar;
+        }
+        return (qbd) TLObject.TLdeserialize("messages.ExportedChatInvite", rbdVar, inputSerializedData, i, z);
     }
 }

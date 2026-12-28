@@ -1,65 +1,44 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class z89 {
+    public final Class a;
+    public final Class b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class z89 implements ql3 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ s79 c;
-
-    public z89(s79 s79Var, e eVar, Context context) {
-        this.c = s79Var;
-        this.a = eVar;
-        this.b = context;
+    public z89(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    @Override // ql3
-    public final void k(ul3 ul3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().S1().J(ul3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), ul3Var.getDialogId(), new vob(this.c));
+    public static z89 a(Class cls) {
+        return new z89(y89.class, cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // ql3
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // ql3
-    public final void r() {
-        e eVar = this.a;
-        nob S1 = eVar.getMessagesController().S1();
-        ArrayList arrayList = S1.h;
-        if (arrayList.isEmpty()) {
-            return;
+        if (obj == null || z89.class != obj.getClass()) {
+            return false;
         }
-        boolean z = S1.D(0, cm3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = cm3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || S1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
+        z89 z89Var = (z89) obj;
+        if (this.b.equals(z89Var.b)) {
+            return this.a.equals(z89Var.a);
         }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new vob(this.c), false);
+        return false;
     }
 
-    @Override // ql3
-    public final void o(ul3 ul3Var) {
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
     }
 
-    @Override // ql3
-    public final void u(ul3 ul3Var) {
-    }
-
-    @Override // ql3
-    public final void v(ul3 ul3Var) {
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == y89.class) {
+            return cls.getName();
+        }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

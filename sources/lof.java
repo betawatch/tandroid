@@ -1,57 +1,55 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lof extends hlf {
-    public final transient shf h;
-    public final transient Object[] n;
-    public final transient boolean r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class lof extends vo {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ oof w;
 
-    public lof(shf shfVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = shfVar;
-        this.n = objArr;
-        this.r = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lof(oof oofVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = oofVar;
     }
 
-    @Override // jjf
-    public final int c(Object[] objArr) {
-        mkf mkfVar = this.f;
-        if (mkfVar == null) {
-            mkfVar = new gof(this);
-            this.f = mkfVar;
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override // vo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 29;
+        oof oofVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = oofVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, oofVar.c0 / c) : 1.0f) - a) * oofVar.b0) + a;
+                oofVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float f = (1.0f - oofVar.b0) * oofVar.k0.f(false, oofVar.i0);
+                uo drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                oofVar.c(f, new uce(drawable, b2), new qkf(this, canvas, (byte) 12));
+                canvas.restoreToCount(save);
+                break;
+            default:
+                float f2 = (1.0f - oofVar.b0) * oofVar.k0.f(false, oofVar.i0);
+                uo drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                oofVar.c(f2, new uce(drawable2, b2), new qkf(this, canvas, (byte) 13));
+                break;
         }
-        return mkfVar.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        mkf mkfVar = this.f;
-        if (mkfVar == null) {
-            mkfVar = new gof(this);
-            this.f = mkfVar;
-        }
-        return mkfVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
     }
 }

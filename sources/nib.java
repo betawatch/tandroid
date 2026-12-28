@@ -1,353 +1,284 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class nib extends View implements ypd {
-    public PorterDuffColorFilter a;
-    public int b;
-    public final boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Paint f;
-    public final go h;
-    public float n;
-    public mib r;
-    public ege s;
-    public final /* synthetic */ oib w;
+public final /* synthetic */ class nib implements CameraView.CameraViewDelegate, re, y9f, igb, c08, j1g, lhb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xjb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nib(oib oibVar, Context context, boolean z) {
-        super(context);
-        this.w = oibVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new go(this, 0L, 320L, c93.h);
-        this.c = z;
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(an.M(3.0f));
-        paint.setColor(fqd.u0(fqd.b5, oibVar.k1));
+    public /* synthetic */ nib(xjb xjbVar, byte b) {
+        this.a = b;
+        this.b = xjbVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ArrayList arrayList = this.d;
-        this.n = this.h.f(false, arrayList.size());
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            ((mib) arrayList2.get(i)).a(canvas);
-            i++;
+    @Override // y9f
+    public final void a(lk4 lk4Var) {
+        kgb kgbVar;
+        wu6 wu6Var;
+        if (lk4Var == null || (kgbVar = this.b.O1) == null || (wu6Var = kgbVar.a1) == null) {
+            return;
         }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((mib) arrayList.get(i2)).a(canvas);
-        }
+        lk4Var.c(new mk4(wu6Var));
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((mib) arrayList.get(i)).k.H();
-            i++;
+    @Override // j1g
+    public final void b(float f) {
+        xjb xjbVar = this.b;
+        cjb cjbVar = xjbVar.F0;
+        if (cjbVar != null) {
+            xjbVar.X1 = f;
+            cjbVar.setZoom(f);
         }
+        xjbVar.j0(true);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((mib) arrayList.get(i)).k.J();
-            i++;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        mib mibVar;
-        ege egeVar;
-        if (motionEvent.getAction() == 0) {
-            mib mibVar2 = this.r;
-            if (mibVar2 != null) {
-                mibVar2.q.c(false);
-            }
-            this.r = null;
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.d;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((mib) arrayList.get(i)).b.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.r = (mib) arrayList.get(i);
-                    break;
-                }
-                i++;
-            }
-            mib mibVar3 = this.r;
-            if (mibVar3 != null) {
-                mibVar3.q.c(true);
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (motionEvent.getAction() == 1 && (mibVar = this.r) != null && !mibVar.p && mibVar.b.contains(motionEvent.getX(), motionEvent.getY()) && (egeVar = this.s) != null) {
-                egeVar.a(Long.valueOf(this.r.j));
-            }
-            mib mibVar4 = this.r;
-            if (mibVar4 != null) {
-                mibVar4.q.c(false);
-            }
-            this.r = null;
-        }
-        return this.r != null;
-    }
-
-    public void setMyPrivacy(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            mib mibVar = (mib) arrayList.get(i);
-            if (mibVar.i) {
-                mibVar.b(j);
-                return;
-            }
-            i++;
-        }
-    }
-
-    public void setOnSenderClickListener(ege egeVar) {
-        this.s = egeVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r10v3, types: [go] */
-    /* JADX WARN: Type inference failed for: r11v4, types: [go] */
-    /* JADX WARN: Type inference failed for: r2v10 */
-    /* JADX WARN: Type inference failed for: r2v11 */
-    /* JADX WARN: Type inference failed for: r2v7 */
-    /* JADX WARN: Type inference failed for: r2v8, types: [android.graphics.Typeface] */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    /* JADX WARN: Type inference failed for: r7v0, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r8v0 */
-    /* JADX WARN: Type inference failed for: r8v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r8v5 */
-    /* JADX WARN: Type inference failed for: r9v16 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v3 */
-    /* JADX WARN: Type inference failed for: r9v4 */
-    /* JADX WARN: Type inference failed for: r9v5, types: [mib] */
-    /* JADX WARN: Type inference failed for: r9v6, types: [java.lang.Object, mib] */
-    /* JADX WARN: Type inference failed for: r9v7, types: [java.lang.Object, mib] */
-    /* JADX WARN: Type inference failed for: r9v9, types: [mib] */
-    public void setSenders(ArrayList<jib> arrayList) {
-        ArrayList arrayList2;
-        gr2[] gr2VarArr;
-        ?? r7;
-        ?? r8;
-        ?? r9;
-        ?? r2;
-        String s;
-        ArrayList<jib> arrayList3 = arrayList;
-        int i = 0;
-        while (true) {
-            arrayList2 = this.d;
-            int size = arrayList2.size();
-            gr2VarArr = null;
-            jib jibVar = null;
-            r7 = this.e;
-            r8 = 1;
-            if (i >= size) {
-                break;
-            }
-            mib mibVar = (mib) arrayList2.get(i);
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                jib jibVar2 = arrayList3.get(i2);
-                boolean z = jibVar2.b;
-                if ((z && mibVar.i) || (!mibVar.i && !z && jibVar2.c == mibVar.j)) {
-                    jibVar = arrayList3.get(i2);
-                    break;
-                }
-            }
-            if (jibVar == null) {
-                mibVar.k.J();
-                arrayList2.remove(i);
-                i--;
-                mibVar.a = -1;
-                r7.add(mibVar);
-            }
-            i++;
-        }
-        int i3 = 0;
-        while (i3 < arrayList3.size()) {
-            jib jibVar3 = arrayList3.get(i3);
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                mib mibVar2 = (mib) arrayList2.get(i4);
-                if (!mibVar2.i) {
-                    if (!jibVar3.b && mibVar2.j == jibVar3.c) {
-                        r9 = (mib) arrayList2.get(i4);
-                        break;
+    @Override // lhb
+    public final void c(final aib aibVar, final boolean z, final boolean z2, boolean z3, final boolean z4, final p5c p5cVar, final int i, oeb oebVar, final ghb ghbVar) {
+        int i2 = 0;
+        switch (this.a) {
+            case 11:
+                ArrayList arrayList = aibVar.b;
+                xjb xjbVar = this.b;
+                if (xjbVar.O1 != null) {
+                    xjbVar.b1.x(5, true);
+                    xjbVar.O1.E0 = aibVar;
+                    int i3 = xjbVar.c;
+                    int i4 = fb1.b;
+                    SerializedData serializedData = new SerializedData(true);
+                    fb1.c(serializedData, aibVar);
+                    SerializedData serializedData2 = new SerializedData(serializedData.length());
+                    serializedData.cleanup();
+                    fb1.c(serializedData2, aibVar);
+                    gj7.w1(i3).d4.edit().putString("story_privacy2", Utilities.f(serializedData2.toByteArray())).apply();
+                    serializedData2.cleanup();
+                    kgb kgbVar = xjbVar.O1;
+                    kgbVar.G0 = z3;
+                    kgbVar.H0 = z2;
+                    kgbVar.F0.clear();
+                    xjbVar.O1.F0.addAll(arrayList);
+                    kgb kgbVar2 = xjbVar.O1;
+                    kgbVar2.l = true;
+                    kgbVar2.v0 = p5cVar;
+                    ArrayList arrayList2 = xjbVar.L1;
+                    if (arrayList2 != null) {
+                        int size = arrayList2.size();
+                        while (i2 < size) {
+                            Object obj = arrayList2.get(i2);
+                            i2++;
+                            kgb kgbVar3 = (kgb) obj;
+                            kgbVar3.E0 = aibVar;
+                            ArrayList arrayList3 = kgbVar3.F0;
+                            kgbVar3.G0 = z3;
+                            kgbVar3.H0 = z2;
+                            arrayList3.clear();
+                            arrayList3.addAll(arrayList);
+                            kgbVar3.l = true;
+                            kgbVar3.v0 = p5cVar;
+                        }
                     }
+                    xjbVar.g(new oeb(xjbVar, oebVar, (byte) 18));
+                    break;
+                }
+                break;
+            default:
+                String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
+                final xjb xjbVar2 = this.b;
+                nuh.b(strArr, strArr, new d8f() { // from class: mib
+                    @Override // d8f
+                    public final void a(Object obj2) {
+                        boolean z5;
+                        final boolean z6;
+                        final xjb xjbVar3 = xjb.this;
+                        int i5 = xjbVar3.c;
+                        boolean booleanValue = ((Boolean) obj2).booleanValue();
+                        final ghb ghbVar2 = ghbVar;
+                        if (!booleanValue) {
+                            ghbVar2.run();
+                            return;
+                        }
+                        cjb cjbVar = xjbVar3.F0;
+                        if (cjbVar == null || cjbVar.isFrontface()) {
+                            z5 = true;
+                            z6 = true;
+                        } else {
+                            z6 = false;
+                            z5 = true;
+                        }
+                        final yae yaeVar = new yae();
+                        yaeVar.privacy_rules = new ArrayList<>();
+                        yaeVar.noforwards = z2 ^ z5;
+                        p5c p5cVar2 = p5cVar;
+                        yaeVar.peer = p5cVar2 == null ? new y5c() : p5cVar2;
+                        final long e = (p5cVar2 == null || (p5cVar2 instanceof y5c)) ? b6f.h(i5).e() : fj3.m(p5cVar2);
+                        yaeVar.privacy_rules.addAll(aibVar.b);
+                        yaeVar.random_id = Utilities.b.nextLong();
+                        final boolean z7 = z4;
+                        yaeVar.rtmp_stream = z7;
+                        yaeVar.messages_enabled = Boolean.valueOf(z);
+                        yaeVar.send_paid_messages_stars = Long.valueOf(i);
+                        ConnectionsManager.getInstance(i5).sendRequest(yaeVar, new RequestDelegate() { // from class: pib
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                nm.h3(new r4b(xjb.this, tLObject, yaeVar, z7, e, z6, tL_error, ghbVar2));
+                            }
+                        });
+                    }
+                });
+                break;
+        }
+    }
+
+    @Override // igb
+    public final Bitmap g(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b.O1.L.getAbsolutePath(), options);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        xjb xjbVar = this.b;
+        String B = xjbVar.B();
+        if (TextUtils.equals(B, xjbVar.E())) {
+            B = null;
+        }
+        xjbVar.e0(xjbVar.j0 == 0 ? B : null);
+        k1g k1gVar = xjbVar.Z0;
+        if (k1gVar != null) {
+            xjbVar.X1 = 0.0f;
+            k1gVar.b(false, 0.0f);
+        }
+        xjbVar.m0(true);
+    }
+
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        dx5 J0 = nm.J0(g0gVar, false);
+        int i = J0.a;
+        xjb xjbVar = this.b;
+        xjbVar.c0 = i;
+        xjbVar.d0 = J0.b;
+        xjbVar.e0 = J0.c;
+        xjbVar.f0 = J0.d;
+        xjbVar.n.requestLayout();
+        return g0g.b;
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        kgb kgbVar = null;
+        xjb xjbVar = this.b;
+        switch (b) {
+            case 1:
+                xjbVar.getClass();
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    xjbVar.b.startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+            case 2:
+            case 4:
+            case 7:
+            case 8:
+            default:
+                kgb kgbVar2 = xjbVar.O1;
+                if (kgbVar2 == null || kgbVar2.g || ((kgbVar2.n && !kgbVar2.u) || !kgbVar2.c)) {
+                    kgbVar = kgbVar2;
                 } else {
-                    if (jibVar3.b) {
-                        r9 = (mib) arrayList2.get(i4);
-                        break;
-                    }
+                    gj7.w1(xjbVar.c).S1().w.b(xjbVar.O1);
+                    xjbVar.O1 = null;
                 }
-            }
-            r9 = gr2VarArr;
-            if (r9 == null) {
-                for (int i5 = 0; i5 < r7.size(); i5++) {
-                    mib mibVar3 = (mib) r7.get(i5);
-                    if (!mibVar3.i) {
-                        if (!jibVar3.b && mibVar3.j == jibVar3.c) {
-                            r9 = (mib) r7.get(i5);
-                            break;
-                        }
+                if (kgbVar != null && (kgbVar.o || kgbVar.g || (kgbVar.n && !kgbVar.u))) {
+                    xjbVar.p(true);
+                    break;
+                } else {
+                    xjbVar.J(0, true);
+                    break;
+                }
+            case 3:
+                xjbVar.getClass();
+                try {
+                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    xjbVar.b.startActivity(intent2);
+                    break;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                    return;
+                }
+            case 5:
+                try {
+                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    xjbVar.b.startActivity(intent3);
+                    break;
+                } catch (Exception e3) {
+                    tg4.g(e3, true);
+                    return;
+                }
+            case 6:
+                xjbVar.getClass();
+                try {
+                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    xjbVar.b.startActivity(intent4);
+                    break;
+                } catch (Exception e4) {
+                    tg4.g(e4, true);
+                    return;
+                }
+            case 9:
+                int i2 = xjbVar.c;
+                kgb kgbVar3 = xjbVar.O1;
+                if (kgbVar3 != null) {
+                    kgbVar3.D0 = gj7.w1(i2).s5();
+                    xjbVar.Z1 = !xjbVar.O1.c;
+                    xjbVar.g(null);
+                    xjbVar.j();
+                    xjbVar.k();
+                    xjbVar.x();
+                    kgb kgbVar4 = xjbVar.O1;
+                    kgbVar4.i(true);
+                    kgbVar4.C0 = xjbVar.g1.getText();
+                    xjbVar.O1 = null;
+                    xjbVar.W(kgbVar4, true);
+                    pu3 pu3Var = gj7.w1(i2).S1().w;
+                    if (kgbVar4.c) {
+                        pu3Var.d(kgbVar4);
                     } else {
-                        if (jibVar3.b) {
-                            r9 = (mib) r7.get(i5);
-                            break;
+                        ArrayList arrayList = pu3Var.b;
+                        if (!kgbVar4.u) {
+                            pu3Var.e(kgbVar4);
+                            kgbVar4.b = Utilities.b.nextLong();
+                            ou3 ou3Var = new ou3(kgbVar4);
+                            arrayList.remove(kgbVar4);
+                            arrayList.add(0, kgbVar4);
+                            pu3Var.a(ou3Var);
                         }
                     }
+                    xjbVar.J(0, true);
+                    break;
                 }
-                if (r9 != null) {
-                    r7.remove(r9);
-                    r9.k.H();
-                    arrayList2.add(r9);
-                }
-            }
-            if (r9 == null) {
-                r9 = new mib(this, jibVar3.b, jibVar3.c);
-                r9.d.f(r8, 0.0f);
-                arrayList2.add(r9);
-                r9.c.f(r8, (arrayList3.size() - r8) - i3);
-            }
-            nib nibVar = r9.w;
-            oib oibVar = nibVar.w;
-            r9.a = (arrayList3.size() - r8) - i3;
-            long j = jibVar3.d;
-            Paint paint = r9.h;
-            r9.o = new vmd(xhb.c1("⭐️".concat(oo6.E(j, ',')), 0.85f, gr2VarArr), 12.0f, an.r1("fonts/num.otf"));
-            boolean z2 = nibVar.c;
-            int i6 = oibVar.l1;
-            if (z2) {
-                int i7 = (int) j;
-                r9.f = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(16.0f), new int[]{es5.b(i6, i7, 4), es5.b(i6, i7, 3)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                r9.r = fr2.f(0.5f, es5.b(i6, i7, 4), es5.b(i6, i7, 3));
-                paint.setShader(r9.f);
-            } else {
-                paint.setShader(null);
-                r9.r = -1002750;
-                paint.setColor(-1002750);
-            }
-            Drawable drawable = r9.s;
-            if (drawable != null) {
-                drawable.setColorFilter(new PorterDuffColorFilter(r9.r, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.c) {
-                int i8 = i3 + 1;
-                r9.v = i8;
-                r9.u = new vmd(String.valueOf(i8), 10.0f, an.r1("fonts/num.otf"));
-                if (i8 > 0 && r9.s == null) {
-                    Drawable mutate = nibVar.getContext().getResources().getDrawable(R.drawable.filled_stream_crown).mutate();
-                    r9.s = mutate;
-                    int i9 = r9.r;
-                    PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                    mutate.setColorFilter(new PorterDuffColorFilter(i9, mode));
-                    Drawable mutate2 = nibVar.getContext().getResources().getDrawable(R.drawable.filled_stream_crown_outline).mutate();
-                    r9.t = mutate2;
-                    mutate2.setColorFilter(new PorterDuffColorFilter(fqd.u0(fqd.b5, oibVar.k1), mode));
-                }
-            }
-            if (jibVar3.b) {
-                r9.b(this.w.x1);
-            } else {
-                boolean z3 = jibVar3.a;
-                if (!r9.i && r9.p != z3) {
-                    r9.p = z3;
-                    if (z3) {
-                        r2 = null;
-                        s = oo6.M0(2131744501, null);
-                    } else {
-                        r2 = null;
-                        s = cm3.s(r9.j);
-                    }
-                    r9.n = new vmd(s, 12.0f, r2);
-                    nibVar.invalidate();
-                    i3++;
-                    arrayList3 = arrayList;
-                    gr2VarArr = r2;
-                    r8 = 1;
-                }
-            }
-            r2 = null;
-            i3++;
-            arrayList3 = arrayList;
-            gr2VarArr = r2;
-            r8 = 1;
+                break;
         }
-        invalidate();
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        Drawable drawable;
-        ArrayList arrayList = this.d;
-        try {
-            int u0 = fqd.u0(fqd.b5, this.w.k1);
-            this.f.setColor(u0);
-            if (this.a == null || u0 != this.b) {
-                this.b = u0;
-                this.a = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                mib mibVar = (mib) arrayList.get(i);
-                if (mibVar != null && (drawable = mibVar.t) != null) {
-                    ColorFilter colorFilter = drawable.getColorFilter();
-                    PorterDuffColorFilter porterDuffColorFilter = this.a;
-                    if (colorFilter != porterDuffColorFilter) {
-                        mibVar.t.setColorFilter(porterDuffColorFilter);
-                    }
-                }
-            }
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

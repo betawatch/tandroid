@@ -2,28 +2,57 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class bqc extends TLMethod {
-    public String username;
+public final class bqc extends aqc {
+    public final /* synthetic */ byte b;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public /* synthetic */ bqc(byte b) {
+        this.b = b;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.checkUsername";
+        switch (this.b) {
+            case 0:
+                return "starGiftAuctionRound";
+            default:
+                return "starGiftAuctionRoundExtendable";
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.b) {
+            case 0:
+                this.num = inputSerializedData.readInt32(z);
+                this.duration = inputSerializedData.readInt32(z);
+                break;
+            default:
+                this.num = inputSerializedData.readInt32(z);
+                this.duration = inputSerializedData.readInt32(z);
+                this.extend_top = inputSerializedData.readInt32(z);
+                this.current_window = inputSerializedData.readInt32(z);
+                break;
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(655677548);
-        outputSerializedData.writeString(this.username);
+        switch (this.b) {
+            case 0:
+                outputSerializedData.writeInt32(984483112);
+                outputSerializedData.writeInt32(this.num);
+                outputSerializedData.writeInt32(this.duration);
+                break;
+            default:
+                outputSerializedData.writeInt32(178266597);
+                outputSerializedData.writeInt32(this.num);
+                outputSerializedData.writeInt32(this.duration);
+                outputSerializedData.writeInt32(this.extend_top);
+                outputSerializedData.writeInt32(this.current_window);
+                break;
+        }
     }
 }

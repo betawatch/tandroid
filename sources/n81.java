@@ -1,52 +1,71 @@
 // default package
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n81 {
-    public static final String b = sr2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class n81 extends la {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    public n81() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = sr2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    public n81(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    public static n81 b(int i, long j, String str, int i2) {
+        n81 n81Var = new n81(11);
+        n81Var.f = i;
+        n81Var.d = str;
+        n81Var.g = j;
+        n81Var.h = i2;
+        n81Var.j = false;
+        return n81Var;
     }
 
-    public final String toString() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj == null || n81.class != obj.getClass()) {
+                return false;
+            }
+            n81 n81Var = (n81) obj;
+            int i = this.a;
+            if (i != n81Var.a) {
+                return false;
+            }
+            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                if (i == 3) {
+                    return Objects.equals(this.d, n81Var.d);
+                }
+                if (i == 1) {
+                    return Objects.equals(this.e, n81Var.e);
+                }
+                if (i == 11) {
+                    if (this.f != n81Var.f || this.g != n81Var.g) {
+                        return false;
+                    }
+                } else if (i != 7 || this.c != n81Var.c) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    public n81(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public n81(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

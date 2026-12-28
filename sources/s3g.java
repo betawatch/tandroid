@@ -1,22 +1,44 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class s3g extends w63 {
-    public final nt7 b;
+public final class s3g implements w75, x75 {
+    public final /* synthetic */ t3g a;
 
-    public s3g(nt7 nt7Var) {
-        super((byte) 4);
-        this.b = nt7Var;
+    public /* synthetic */ s3g(t3g t3gVar) {
+        this.a = t3gVar;
     }
 
-    @Override // w63
-    public final Object a(Object obj) {
-        oy5 oy5Var = (oy5) obj;
-        Context b = this.b.b();
-        wb5.b.getClass();
-        return new pmg(oy5Var, qc5.a(b) >= 204700000 ? new vte(b, oy5Var) : new j61(b, oy5Var), qfh.c());
+    @Override // w75
+    public final void onConnected(Bundle bundle) {
+        t3g t3gVar = this.a;
+        dvh.h(t3gVar.L);
+        nsa nsaVar = t3gVar.w;
+        dvh.h(nsaVar);
+        nsaVar.B(new r3g(t3gVar));
+    }
+
+    @Override // x75
+    public final void onConnectionFailed(vu2 vu2Var) {
+        t3g t3gVar = this.a;
+        ReentrantLock reentrantLock = t3gVar.b;
+        reentrantLock.lock();
+        try {
+            if (t3gVar.x && !vu2Var.b()) {
+                t3gVar.f();
+                t3gVar.a();
+            } else {
+                t3gVar.g(vu2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override // w75
+    public final void onConnectionSuspended(int i) {
     }
 }

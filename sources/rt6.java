@@ -1,338 +1,319 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.Surface;
-import android.view.View;
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.media.MediaCodecInfo;
+import android.os.Build;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.p;
-import org.webrtc.IceCandidate;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-import org.webrtc.SdpObserver;
-import org.webrtc.StatsObserver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rt6 implements ve, OnCompleteListener, vtd, nz, ey2, dc7, ip7, en9, vj3, y23, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class rt6 {
+    public static final HashMap a = new HashMap();
 
-    public /* synthetic */ rt6(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public static void a(String str, ArrayList arrayList) {
+        if ("audio/raw".equals(str)) {
+            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((it6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                arrayList.add(it6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
+            }
+            Collections.sort(arrayList, new a11(new ji6((byte) 11), (byte) 7));
+        }
+        if (Build.VERSION.SDK_INT >= 32 || arrayList.size() <= 1 || !"OMX.qti.audio.decoder.flac".equals(((it6) arrayList.get(0)).a)) {
+            return;
+        }
+        arrayList.add((it6) arrayList.remove(0));
     }
 
-    @Override // y23
-    public final void D0(v23 v23Var) {
-        rg8 rg8Var = (rg8) this.b;
-        int intValue = ((Integer) ((View) this.c).getTag()).intValue();
-        EditTextBoldCursor editTextBoldCursor = rg8Var.c0[intValue];
-        String str = v23Var.d;
-        if (intValue == 5) {
-            rg8Var.s = str;
+    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
+        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
+        codecProfileLevel.profile = i;
+        codecProfileLevel.level = i2;
+        return codecProfileLevel;
+    }
+
+    public static String c(dt4 dt4Var) {
+        km2 e;
+        boolean z;
+        String str = dt4Var.t;
+        if ("audio/eac3-joc".equals(str)) {
+            if (Objects.equals(Build.MANUFACTURER, "Google")) {
+                return null;
+            }
+            return "audio/eac3";
+        }
+        if ("audio/vnd.dts.hd".equals(str) || "audio/vnd.dts.uhd;profile=p2".equals(str)) {
+            return "audio/vnd.dts";
+        }
+        if ("video/dolby-vision".equals(str) && (e = lm2.e(dt4Var)) != null && (z = e.c)) {
+            evh.q(z);
+            int i = e.a;
+            if (i == 16 || i == 256) {
+                return "video/hevc";
+            }
+            if (i == 512) {
+                return "video/avc";
+            }
+            if (i == 1024) {
+                wn2 wn2Var = dt4Var.L;
+                if (wn2Var != null && wn2Var.c == 6 && wn2Var.b == 1) {
+                    return null;
+                }
+                return "video/av01";
+            }
+        }
+        if ("video/mv-hevc".equals(str)) {
+            return "video/hevc";
+        }
+        return null;
+    }
+
+    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
+        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
+            if (str3.equalsIgnoreCase(str2)) {
+                return str3;
+            }
+        }
+        if (str2.equals("video/dolby-vision")) {
+            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
+                return "video/hevcdv";
+            }
+            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
+                return "video/dv_hevc";
+            }
+            return null;
+        }
+        if (str2.equals("video/mv-hevc")) {
+            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
+                return "video/x-mvhevc";
+            }
+            return null;
+        }
+        if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
+            return "audio/x-lg-alac";
+        }
+        if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
+            return "audio/x-lg-flac";
+        }
+        if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
+            return "audio/lg-ac3";
+        }
+        return null;
+    }
+
+    public static synchronized List e(String str, boolean z, boolean z2) {
+        synchronized (rt6.class) {
+            nt6 nt6Var = new nt6(str, z, z2);
+            HashMap hashMap = a;
+            List list = (List) hashMap.get(nt6Var);
+            if (list != null) {
+                return list;
+            }
+            ArrayList f = f(nt6Var, new e51(z, z2, str.equals("video/mv-hevc")));
+            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
+                f = f(nt6Var, new chi((byte) 22));
+                if (!f.isEmpty()) {
+                    cdg.g("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((it6) f.get(0)).a);
+                }
+            }
+            a(str, f);
+            dv5 q = dv5.q(f);
+            hashMap.put(nt6Var, q);
+            return q;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x00ac, code lost:
+    
+        if (r3 != r11) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x0068, code lost:
+    
+        if (r11 == false) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x0059, code lost:
+    
+        if (r17 != false) goto L19;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00fe A[Catch: Exception -> 0x0148, TRY_ENTER, TryCatch #2 {Exception -> 0x0148, blocks: (B:3:0x000a, B:5:0x001f, B:7:0x0029, B:11:0x011d, B:12:0x002f, B:14:0x003f, B:42:0x00f6, B:45:0x00fe, B:47:0x0104, B:50:0x0125, B:51:0x0146), top: B:2:0x000a }] */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0125 A[ADDED_TO_REGION, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ArrayList f(nt6 nt6Var, pt6 pt6Var) {
+        boolean z;
+        String str;
+        int i;
+        boolean j;
+        boolean z2;
+        nt6 nt6Var2 = nt6Var;
+        boolean z3 = nt6Var2.b;
+        try {
+            ArrayList arrayList = new ArrayList();
+            String str2 = nt6Var2.a;
+            int p0 = pt6Var.p0();
+            boolean M0 = pt6Var.M0();
+            int i2 = 0;
+            while (i2 < p0) {
+                MediaCodecInfo d = pt6Var.d(i2);
+                int i3 = Build.VERSION.SDK_INT;
+                if (i3 < 29 || !d.isAlias()) {
+                    String name = d.getName();
+                    if (h(d, name, M0, str2)) {
+                        int i4 = i2;
+                        String d2 = d(d, name, str2);
+                        if (d2 != null) {
+                            try {
+                                MediaCodecInfo.CodecCapabilities capabilitiesForType = d.getCapabilitiesForType(d2);
+                                boolean v = pt6Var.v("tunneled-playback", d2, capabilitiesForType);
+                                boolean j0 = pt6Var.j0("tunneled-playback", capabilitiesForType);
+                                if (!nt6Var2.c) {
+                                    if (!j0) {
+                                        boolean v2 = pt6Var.v("secure-playback", d2, capabilitiesForType);
+                                        boolean j02 = pt6Var.j0("secure-playback", capabilitiesForType);
+                                        if (!z3) {
+                                            if (!j02) {
+                                                boolean i5 = i(d, str2);
+                                                z = M0;
+                                                try {
+                                                    j = j(d, str2);
+                                                    if (i3 >= 29) {
+                                                        z2 = d.isVendor();
+                                                    } else {
+                                                        String c = iqg.c(d.getName());
+                                                        z2 = (c.startsWith("omx.google.") || c.startsWith("c2.android.") || c.startsWith("c2.google.")) ? false : true;
+                                                    }
+                                                    if (!z) {
+                                                        if (z3) {
+                                                            boolean z4 = z2;
+                                                            i = i4;
+                                                            if (v2) {
+                                                                str = name;
+                                                                try {
+                                                                    arrayList.add(it6.i(name + ".secure", str2, d2, capabilitiesForType, i5, j, z4, true));
+                                                                    break;
+                                                                } catch (Exception e) {
+                                                                    e = e;
+                                                                    if (Build.VERSION.SDK_INT != 23) {
+                                                                    }
+                                                                    cdg.d("MediaCodecUtil", "Failed to query codec " + str + " (" + d2 + ")");
+                                                                    throw e;
+                                                                }
+                                                            }
+                                                            continue;
+                                                        }
+                                                    }
+                                                    i = i4;
+                                                } catch (Exception e2) {
+                                                    e = e2;
+                                                    str = name;
+                                                    i = i4;
+                                                    if (Build.VERSION.SDK_INT != 23 || arrayList.isEmpty()) {
+                                                        cdg.d("MediaCodecUtil", "Failed to query codec " + str + " (" + d2 + ")");
+                                                        throw e;
+                                                    }
+                                                    cdg.d("MediaCodecUtil", "Skipping codec " + str + " (failed to query capabilities)");
+                                                    i2 = i + 1;
+                                                    nt6Var2 = nt6Var;
+                                                    M0 = z;
+                                                }
+                                                try {
+                                                    arrayList.add(it6.i(name, str2, d2, capabilitiesForType, i5, j, z2, false));
+                                                } catch (Exception e3) {
+                                                    e = e3;
+                                                    str = name;
+                                                    if (Build.VERSION.SDK_INT != 23) {
+                                                    }
+                                                    cdg.d("MediaCodecUtil", "Failed to query codec " + str + " (" + d2 + ")");
+                                                    throw e;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e4) {
+                                e = e4;
+                                z = M0;
+                                str = name;
+                            }
+                            i2 = i + 1;
+                            nt6Var2 = nt6Var;
+                            M0 = z;
+                        }
+                        z = M0;
+                        i = i4;
+                        i2 = i + 1;
+                        nt6Var2 = nt6Var;
+                        M0 = z;
+                    }
+                }
+                z = M0;
+                i = i2;
+                i2 = i + 1;
+                nt6Var2 = nt6Var;
+                M0 = z;
+            }
+            return arrayList;
+        } catch (Exception e5) {
+            throw new ot6("Failed to query underlying media codecs", e5);
+        }
+    }
+
+    public static oh9 g(dt4 dt4Var, boolean z, boolean z2) {
+        Iterable e;
+        List e2 = e(dt4Var.t, z, z2);
+        String c = c(dt4Var);
+        if (c == null) {
+            xr4 xr4Var = dv5.b;
+            e = oh9.e;
         } else {
-            rg8Var.w = str;
+            e = e(c, z, z2);
         }
-        editTextBoldCursor.setText(v23Var.a);
+        bv5 p = dv5.p();
+        p.d(e2);
+        p.d(e);
+        return p.g();
     }
 
-    @Override // ey2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 6:
-                gc7 gc7Var = (gc7) obj3;
-                r4e r4eVar = (r4e) obj2;
-                kw8 kw8Var = (kw8) obj;
-                v06 v06Var = r4eVar.H;
-                if (!v06Var.isEmpty()) {
-                    q4e c = r4eVar.a().c();
-                    xce it = v06Var.values().iterator();
-                    while (it.hasNext()) {
-                        o4e o4eVar = (o4e) it.next();
-                        i4e i4eVar = (i4e) gc7Var.d.n.get(o4eVar.a.b);
-                        if (i4eVar == null || o4eVar.a.a != i4eVar.a) {
-                            c.a(o4eVar);
-                        } else {
-                            c.a(new o4e(i4eVar, o4eVar.b));
-                        }
-                    }
-                    r4eVar = c.b();
-                }
-                kw8Var.M(r4eVar);
-                break;
-            case 7:
-                gc7 gc7Var2 = (gc7) obj3;
-                Surface surface = (Surface) obj2;
-                kw8 kw8Var2 = (kw8) obj;
-                ((ma7) gc7Var2.a.get()).getClass();
-                if (surface != null) {
-                    ec7 ec7Var = new ec7(surface);
-                    gc7Var2.n = ec7Var;
-                    kw8Var2.Q(ec7Var);
-                    break;
-                } else {
-                    kw8Var2.Q(null);
-                    gc7Var2.n = null;
-                    break;
-                }
-            case 8:
-            case 9:
-            default:
-                jr jrVar = (jr) obj3;
-                ((nc7) obj).i(jrVar.b, (jc7) jrVar.c, (b67) obj2);
-                break;
-            case 10:
-                l97 l97Var = (l97) obj2;
-                ma7 ma7Var = (ma7) ((gc7) obj3).a.get();
-                if (ma7Var != null && !ma7Var.i()) {
-                    g06 c2 = wtg.c(Boolean.TRUE);
-                    ia7 ia7Var = new ia7(ma7Var, l97Var, false);
-                    c2.b(new y15((Object) c2, (Object) ia7Var, (byte) 0), new ti2(ma7Var, (byte) 2));
-                    break;
-                }
-                break;
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
+        if (mediaCodecInfo.isEncoder()) {
+            return false;
         }
-    }
-
-    @Override // nz
-    public final vk6 apply(Object obj) {
-        j97 j97Var = (j97) obj;
-        ((ma7) this.b).s((l97) this.c, j97Var);
-        return wtg.c(j97Var);
-    }
-
-    @Override // ip7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        fy2 fy2Var = (fy2) this.b;
-        TLRPC.User user = (TLRPC.User) this.c;
-        if (fy2Var != null) {
-            fy2Var.accept(user);
+        if (!z && str.endsWith(".secure")) {
+            return false;
         }
-        return tL_error == null || !"USER_PRIVACY_RESTRICTED".equals(tL_error.text);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$removeTrack$27;
-        Boolean lambda$setConfiguration$12;
-        Boolean lambda$removeIceCandidates$15;
-        Boolean lambda$addIceCandidate$13;
-        byte b = this.a;
-        Object obj = this.c;
-        PeerConnection peerConnection = (PeerConnection) this.b;
-        switch (b) {
-            case 22:
-                lambda$removeTrack$27 = peerConnection.lambda$removeTrack$27((RtpSender) obj);
-                return lambda$removeTrack$27;
-            case 23:
-            case 25:
-            default:
-                lambda$addIceCandidate$13 = peerConnection.lambda$addIceCandidate$13((IceCandidate) obj);
-                return lambda$addIceCandidate$13;
-            case 24:
-                lambda$setConfiguration$12 = peerConnection.lambda$setConfiguration$12((PeerConnection.RTCConfiguration) obj);
-                return lambda$setConfiguration$12;
-            case 26:
-                lambda$removeIceCandidates$15 = peerConnection.lambda$removeIceCandidates$15((IceCandidate[]) obj);
-                return lambda$removeIceCandidates$15;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
+            String str3 = Build.DEVICE;
+            if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
+                return false;
+            }
         }
+        return (i == 23 && "audio/eac3-joc".equals(str2) && "OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) ? false : true;
     }
 
-    @Override // en9
-    public final void d(float f, float f2, int i, View view) {
-        ((NotificationsCustomSettingsActivity) this.b).s0((Context) this.c, view, i, f, f2);
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
+        return Build.VERSION.SDK_INT >= 29 ? mediaCodecInfo.isHardwareAccelerated() : !j(mediaCodecInfo, str);
     }
 
-    @Override // vj3
-    public final void g(kd9 kd9Var) {
-        vj3 vj3Var = (vj3) this.b;
-        vj3 vj3Var2 = (vj3) this.c;
-        vj3Var.g(kd9Var);
-        vj3Var2.g(kd9Var);
-    }
-
-    @Override // dc7
-    public final Object m(ma7 ma7Var, l97 l97Var, int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        dc7 dc7Var = (dc7) this.b;
-        switch (b) {
-            case 8:
-                return ma7Var.i() ? wtg.c(new vra(-100)) : ufe.m0((vk6) dc7Var.m(ma7Var, l97Var, i), new vy2((Object) ma7Var, (Object) l97Var, obj, (byte) 16));
-            default:
-                return ma7Var.i() ? wtg.c(new vra(-100)) : ufe.m0((vk6) dc7Var.m(ma7Var, l97Var, i), new vy2((Object) ma7Var, (Object) l97Var, obj, (byte) 17));
+    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isSoftwareOnly();
         }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        int i2;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((au6) obj2).u((Context) obj);
-                break;
-            case 1:
-                uu6 uu6Var = (uu6) obj2;
-                ((boolean[]) obj)[0] = true;
-                if (uu6Var.o()) {
-                    oc ocVar = new oc(b2);
-                    CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-                    uu6Var.g0 = cancellationTokenSource;
-                    Context context = uu6Var.getContext();
-                    i2 = ((e) uu6Var.m0).currentAccount;
-                    CancellationToken token = cancellationTokenSource.getToken();
-                    bt6 bt6Var = new bt6((Object) uu6Var, (Object) cancellationTokenSource, (byte) 8);
-                    TaskCompletionSource taskCompletionSource = new TaskCompletionSource(token);
-                    context.getClass();
-                    om0 om0Var = new om0(context, (byte) 1);
-                    Runnable[] runnableArr = new Runnable[1];
-                    token.onCanceledRequested(new tx3((Object) runnableArr, (byte) 24));
-                    fvc fvcVar = new fvc();
-                    fvcVar.api_id = z31.d;
-                    fvcVar.api_hash = z31.e;
-                    ArrayList<Long> arrayList = new ArrayList<>();
-                    for (int i3 = 0; i3 < 4; i3++) {
-                        aee h = aee.h(i3);
-                        if (h.o()) {
-                            arrayList.add(Long.valueOf(h.e()));
-                        }
-                    }
-                    fvcVar.except_ids = arrayList;
-                    byte b3 = 2;
-                    runnableArr[0] = new ux2(i2, ConnectionsManager.getInstance(i2).sendRequestTyped(fvcVar, new oc(b2), new pr4(token, taskCompletionSource, runnableArr, om0Var, context, bt6Var, i2), 8), b3);
-                    if (token.isCancellationRequested()) {
-                        runnableArr[0].run();
-                    }
-                    taskCompletionSource.getTask().addOnCompleteListener(ocVar, new rt6(uu6Var, cancellationTokenSource, b3)).addOnSuccessListener(ocVar, new qu6(uu6Var)).addOnFailureListener(ocVar, new qu6(uu6Var));
-                    break;
-                }
-                break;
-            case 3:
-                Activity activity = (Activity) obj;
-                ((uu6) obj2).b0 = activity.shouldShowRequestPermissionRationale(i3b.c());
-                activity.requestPermissions((String[]) new LinkedHashSet(Arrays.asList("android.permission.READ_PHONE_STATE", i3b.c())).toArray(new String[0]), 241);
-                break;
-            case 12:
-                ((boolean[]) obj)[0] = true;
-                ((ge7) obj2).Q();
-                break;
-            case 15:
-                ((o88) obj2).a((TL_stars.TL_starGiftUnique) obj);
-                break;
-            case 17:
-                rg8 rg8Var = (rg8) obj2;
-                boolean[] zArr = (boolean[]) obj;
-                if (!rg8Var.z0) {
-                    rg8Var.w1.clear();
-                }
-                rg8Var.x1.clear();
-                yf8 yf8Var = rg8Var.F1;
-                yf8Var.d.k1(rg8Var.I, rg8Var.J, rg8Var.K, zArr[0], null, null, yf8Var.b);
-                rg8Var.finishFragment();
-                break;
-            case 18:
-                int[] iArr = ((rg8) obj2).y;
-                iArr[2] = 0;
-                iArr[1] = 0;
-                iArr[0] = 0;
-                ((EditTextBoldCursor) obj).setText(oo6.M0(2131747059, null));
-                break;
-            case 20:
-                ((rg8) obj2).C1((chc) obj);
-                break;
-            default:
-                p pVar = (p) obj2;
-                pVar.f0 = true;
-                pVar.e0.email_unconfirmed_pattern = (String) obj;
-                pVar.X0();
-                break;
+        if (sm7.i(str)) {
+            return true;
         }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        uu6 uu6Var = (uu6) this.b;
-        CancellationTokenSource cancellationTokenSource = (CancellationTokenSource) this.c;
-        df dfVar = uu6Var.h0;
-        if (dfVar != null) {
-            dfVar.dismiss();
-            uu6Var.h0 = null;
+        String c = iqg.c(mediaCodecInfo.getName());
+        if (c.startsWith("arc.")) {
+            return false;
         }
-        if (uu6Var.g0 == cancellationTokenSource) {
-            uu6Var.g0 = null;
+        if (c.startsWith("omx.google.") || c.startsWith("omx.ffmpeg.")) {
+            return true;
         }
-    }
-
-    @Override // vtd
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 4:
-                vz6 vz6Var = (vz6) obj2;
-                vz6Var.W.set(vz6Var.A((si4) obj, vz6Var.Q, 0));
-                break;
-            default:
-                ((PeerConnection) obj2).lambda$setLocalDescription$6((SdpObserver) obj);
-                break;
+        if ((c.startsWith("omx.sec.") && c.contains(".sw.")) || c.equals("omx.qcom.video.decoder.hevcswvdec") || c.startsWith("c2.android.") || c.startsWith("c2.google.")) {
+            return true;
         }
-    }
-
-    @Override // en9
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$getStats$31;
-        RtpSender lambda$addTrack$24;
-        RtpTransceiver lambda$addTransceiver$28;
-        byte b = this.a;
-        Object obj = this.c;
-        PeerConnection peerConnection = (PeerConnection) this.b;
-        switch (b) {
-            case 23:
-                lambda$getStats$31 = peerConnection.lambda$getStats$31((StatsObserver) obj, j);
-                return lambda$getStats$31;
-            case 24:
-            default:
-                lambda$addTransceiver$28 = peerConnection.lambda$addTransceiver$28((RtpTransceiver.RtpTransceiverInit) obj, j);
-                return lambda$addTransceiver$28;
-            case 25:
-                lambda$addTrack$24 = peerConnection.lambda$addTrack$24((List) obj, j);
-                return lambda$addTrack$24;
-        }
-    }
-
-    @Override // en9
-    public final void q(View view, float f, float f2) {
+        return (c.startsWith("omx.") || c.startsWith("c2.")) ? false : true;
     }
 }

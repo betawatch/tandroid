@@ -1,28 +1,24 @@
 // default package
 
-import android.media.MediaCodec;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class rz6 extends qe3 {
-    public final int a;
+public final class rz6 {
+    public final byte a;
+    public final int b;
+    public final dt4 c;
+    public final int d;
+    public final Object e;
+    public final long f;
+    public final long g;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public rz6(IllegalStateException illegalStateException, sz6 sz6Var) {
-        super(r0.toString(), illegalStateException);
-        int i;
-        StringBuilder sb = new StringBuilder("Decoder failed: ");
-        sb.append(sz6Var == null ? null : sz6Var.a);
-        if (illegalStateException instanceof MediaCodec.CodecException) {
-            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
-            codecException.getDiagnosticInfo();
-            i = codecException.getErrorCode();
-        } else {
-            i = 0;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public rz6(int i, int i2, dt4 dt4Var, int i3, Object obj, long j, long j2) {
         this.a = i;
+        this.b = i2;
+        this.c = dt4Var;
+        this.d = i3;
+        this.e = obj;
+        this.f = j;
+        this.g = j2;
     }
 }

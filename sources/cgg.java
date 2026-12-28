@@ -1,48 +1,33 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cgg extends c4 {
-    public static final Parcelable.Creator<cgg> CREATOR = new y8g(19);
-    public final k2h[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+public final class cgg extends jcg {
+    public final /* synthetic */ hgg h;
 
-    public cgg(k2h[] k2hVarArr, String str, boolean z, Account account) {
-        this.a = k2hVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgg(hgg hggVar) {
+        super((byte) 0);
+        this.h = hggVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof cgg) {
-            cgg cggVar = (cgg) obj;
-            if (m1h.a(this.b, cggVar.b) && m1h.a(Boolean.valueOf(this.c), Boolean.valueOf(cggVar.c)) && m1h.a(this.d, cggVar.d) && Arrays.equals(this.a, cggVar.a)) {
-                return true;
-            }
-        }
-        return false;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        hgg hggVar = this.h;
+        l8i.a(i, hggVar.r ? 1 : 0);
+        Object[] objArr = hggVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.o(parcel, 1, this.a, i);
-        s4h.l(parcel, 2, this.b);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        s4h.k(parcel, 4, this.d, i);
-        s4h.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

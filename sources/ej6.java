@@ -1,65 +1,51 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ej6 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+public final class ej6 extends ag9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qj6 b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
+    public /* synthetic */ ej6(qj6 qj6Var, byte b) {
+        this.a = b;
+        this.b = qj6Var;
+    }
+
+    @Override // ag9
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        qj6 qj6Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1 && qj6Var.x0 && qj6Var.y0) {
+                    nm.x1(qj6Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                boolean z = i != 0;
+                qj6Var.Q = z;
+                if (!z && qj6Var.L != null) {
+                    qj6Var.L = null;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i = this.a;
-        this.a = webPage != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
-        }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
-        }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+    @Override // ag9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                qj6 qj6Var = this.b;
+                qj6Var.V0(false);
+                if (qj6Var.L != null) {
+                    qj6Var.N += i2;
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,35 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mqe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ Runnable e;
-
-    public /* synthetic */ mqe(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+public enum mqe extends vre {
+    public mqe() {
+        super("Rcdata", 2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
-                break;
-            default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char i = xl1Var.i();
+        if (i == 0) {
+            fpeVar.m(this);
+            xl1Var.a();
+            fpeVar.f((char) 65533);
+        } else {
+            if (i == '&') {
+                fpeVar.a(vre.d);
+                return;
+            }
+            if (i == '<') {
+                fpeVar.a(vre.s);
+            } else if (i != 65535) {
+                fpeVar.h(xl1Var.g('&', '<', 0));
+            } else {
+                fpeVar.g(new xoe());
+            }
         }
     }
 }

@@ -1,26 +1,34 @@
 // default package
 
-import java.text.CollationKey;
-import java.text.Collator;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class wz2 extends Collator {
-    @Override // java.text.Collator
-    public final int compare(String str, String str2) {
-        if (str == null || str2 == null) {
-            return 0;
+public final class wz2 {
+    public final vz2 a;
+    public long b;
+    public boolean c;
+    public final va2 d = new va2(this, (byte) 21);
+
+    public wz2(vz2 vz2Var) {
+        this.a = vz2Var;
+    }
+
+    public final void a(long j) {
+        if (this.c && this.b == j) {
+            return;
         }
-        return str.compareTo(str2);
+        this.b = j;
+        if (j <= 0) {
+            b();
+            return;
+        }
+        this.c = true;
+        va2 va2Var = this.d;
+        nm.r(va2Var);
+        nm.i3(va2Var, 1000L);
     }
 
-    @Override // java.text.Collator
-    public final CollationKey getCollationKey(String str) {
-        return null;
-    }
-
-    @Override // java.text.Collator
-    public final int hashCode() {
-        return 0;
+    public final void b() {
+        this.c = false;
+        nm.r(this.d);
     }
 }

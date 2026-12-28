@@ -1,29 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class mz9 extends yae {
-    public static final /* synthetic */ int b = 0;
+public final class mz9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    static {
-        yae.h(new mz9());
+    public mz9() {
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        tub chat = sharedInstance != null ? sharedInstance.getChat() : null;
+        sd0 sd0Var = new sd0((wie) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            sd0Var.o(chat);
+            imageReceiver.d = sharedInstance.getAccount();
+        }
+        imageReceiver.o0(60);
+        imageReceiver.k1 = new tb9((Object) this, (byte) 17);
+        imageReceiver.H();
+        imageReceiver.b0(chat != null ? yt5.a(1, chat) : null, "100_100", sd0Var, null, chat, 0);
+        a();
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        ((nz9) view).h((jn0) zaeVar.H, (ay9) zaeVar.I);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new nz9(context, bqdVar);
-    }
-
-    @Override // yae
-    public final boolean f() {
-        return false;
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.g(canvas);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & yv7.d4;
+                int i5 = (i3 >> 8) & yv7.d4;
+                int i6 = i3 & yv7.d4;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * yv7.M1) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * yv7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * yv7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
+                }
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
+            }
+        }
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
+        }
+        this.b = videoFrame;
     }
 }

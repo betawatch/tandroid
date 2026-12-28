@@ -1,37 +1,43 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vgf extends rb5 {
-    @Override // aj0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vgf implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lhf b;
+    public final /* synthetic */ VoIPService c;
+
+    public /* synthetic */ vgf(lhf lhfVar, VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = lhfVar;
+        this.c = voIPService;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        VoIPService voIPService = this.c;
+        lhf lhfVar = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new xgf(lhfVar, (byte) 8));
+                int i = lhfVar.P;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
+                }
+                break;
+            default:
+                nm.h3(new xgf(lhfVar, (byte) 10));
+                int i2 = lhfVar.P;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        return queryLocalInterface instanceof xff ? (xff) queryLocalInterface : new xff(iBinder);
-    }
-
-    @Override // aj0
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override // aj0
-    public final boolean x() {
-        return true;
     }
 }

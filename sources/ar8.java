@@ -1,23 +1,35 @@
 // default package
 
-import org.telegram.ui.PhotoViewer;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ar8 implements Runnable {
-    public final /* synthetic */ PhotoViewer a;
+public final class ar8 implements Comparator {
+    public final /* synthetic */ ir8 a;
 
-    public ar8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public ar8(ir8 ir8Var) {
+        this.a = ir8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        PhotoViewer photoViewer = this.a;
-        hh7 hh7Var = photoViewer.V4;
-        if (hh7Var == null) {
-            return;
+    public final int a(hr8 hr8Var) {
+        ojc ojcVar = this.a.r1;
+        int size = ojcVar.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(ojcVar.answers.get(i).option, hr8Var.d)) {
+                return i;
+            }
         }
-        gk4.I(hh7Var.K1).e0(photoViewer.V4.I0(), true, false);
+        return 0;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int a = a((hr8) obj);
+        int a2 = a((hr8) obj2);
+        if (a > a2) {
+            return 1;
+        }
+        return a < a2 ? -1 : 0;
     }
 }

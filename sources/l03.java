@@ -1,36 +1,40 @@
 // default package
 
-import android.content.ClipData;
-import android.net.Uri;
-import android.os.Bundle;
-import android.view.ContentInfo;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class l03 implements m03 {
-    public final ContentInfo.Builder a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l03 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public l03(ClipData clipData, int i) {
-        this.a = k03.a(clipData, i);
+    static {
+        c3f.h(new l03());
     }
 
-    @Override // m03
-    public final q03 build() {
-        return new q03(new o03(this.a.build()));
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        yaa yaaVar = (yaa) view;
+        yaaVar.w = (t8d) d3fVar.H;
+        yaaVar.f();
+        yaaVar.setDivider(z);
+        yaaVar.c(d3fVar.e, false);
     }
 
-    @Override // m03
-    public final void c(Uri uri) {
-        this.a.setLinkUri(uri);
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.K(d3fVar2);
     }
 
-    @Override // m03
-    public final void d(int i) {
-        this.a.setFlags(i);
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        yaa yaaVar = new yaa(context, wieVar);
+        yaaVar.setBackground(null);
+        return yaaVar;
     }
 
-    @Override // m03
-    public final void setExtras(Bundle bundle) {
-        this.a.setExtras(bundle);
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.L(d3fVar2);
     }
 }

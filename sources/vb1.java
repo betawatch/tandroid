@@ -1,40 +1,29 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vb1 extends FragmentContextView {
-    public final /* synthetic */ byte a1 = 0;
-    public final /* synthetic */ e b1;
+public final /* synthetic */ class vb1 implements fw3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bc1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vb1(h2e h2eVar, Context context, h2e h2eVar2) {
-        super(context, h2eVar2, null, false, null);
-        this.b1 = h2eVar;
+    public /* synthetic */ vb1(bc1 bc1Var, byte b) {
+        this.a = b;
+        this.b = bc1Var;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        e eVar = this.b1;
+    @Override // fw3
+    public final void a(xxa xxaVar, float f, float f2) {
+        byte b = this.a;
+        bc1 bc1Var = this.b;
         switch (b) {
             case 0:
-                fc1 fc1Var = (fc1) eVar;
-                fc1Var.L.j(fc1Var.M, i == 0, true);
+                bc1Var.g0 = bc1Var.S ? f / 500.0f : 1.0f - (f / 500.0f);
+                bc1Var.fragmentView.invalidate();
                 break;
             default:
-                h2e h2eVar = (h2e) eVar;
-                h2eVar.Y0.j(h2eVar.J0, i == 0, true);
+                bc1Var.J = f / 500.0f;
+                bc1Var.fragmentView.invalidate();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vb1(fc1 fc1Var, Context context, fc1 fc1Var2, tb1 tb1Var, bqd bqdVar) {
-        super(context, fc1Var2, tb1Var, false, bqdVar);
-        this.b1 = fc1Var;
     }
 }

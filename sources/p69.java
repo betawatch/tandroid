@@ -1,24 +1,49 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class p69 extends m99 {
-    public final /* synthetic */ ProfileActivity w1;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class p69 implements Parcelable {
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p69(ProfileActivity profileActivity, Context context, long j, a aVar, d69 d69Var, o69 o69Var, i99 i99Var, e99 e99Var) {
-        super(context, j, aVar, d69Var, o69Var, i99Var, e99Var);
-        this.w1 = profileActivity;
+    /* JADX INFO: Fake field, exist only in values array */
+    p69 EF5;
+    public static final /* synthetic */ p69[] a = {new p69("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<p69> CREATOR = new sbg((byte) 1);
+
+    public static p69 a(String str) {
+        for (p69 p69Var : values()) {
+            p69Var.getClass();
+            if (str.equals("public-key")) {
+                return p69Var;
+            }
+        }
+        throw new o69(ss6.o("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    @Override // m99
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.w1;
-        profileActivity.C5 = f;
-        profileActivity.V1();
+    public static p69 valueOf(String str) {
+        return (p69) Enum.valueOf(p69.class, str);
+    }
+
+    public static p69[] values() {
+        return (p69[]) a.clone();
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

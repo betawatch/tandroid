@@ -1,41 +1,51 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class y8e {
-    public String[] a = new String[0];
+public final class y8e extends TLMethod {
+    public h4c call;
+    private int flags;
+    public Boolean join_muted;
+    public Boolean messages_enabled;
+    public boolean reset_invite_hash;
+    public Long send_paid_messages_stars;
 
-    public boolean a() {
-        return false;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    public String[] b() {
-        return this.a;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.toggleGroupCallSettings";
     }
 
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(r8e r8eVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(r8e r8eVar, if9 if9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1757179150);
+        int flag = TLObject.setFlag(this.flags, 2, this.reset_invite_hash);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.join_muted != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.messages_enabled != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.send_paid_messages_stars != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.call.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.join_muted.booleanValue());
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.messages_enabled.booleanValue());
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt64(this.send_paid_messages_stars.longValue());
+        }
     }
 }

@@ -1,45 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Bundle;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ck6 extends x1 {
-    public final ak6 a;
-    public boolean b;
-    public int c;
+public final class ck6 implements LocationListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ck6(ak6 ak6Var) {
-        this.a = ak6Var;
+    public /* synthetic */ ck6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // x1
-    public final boolean b(en0 en0Var) {
-        if (!(en0Var instanceof hk6)) {
-            return false;
+    @Override // android.location.LocationListener
+    public final void onLocationChanged(Location location) {
+        switch (this.a) {
+            case 0:
+                ek6 ek6Var = (ek6) this.b;
+                if (location != null) {
+                    Location location2 = ek6Var.s;
+                    if (location2 != null && (this == ek6Var.h || this == ek6Var.n)) {
+                        if (!ek6Var.H && location.distanceTo(location2) > 20.0f) {
+                            ek6Var.m(location);
+                            ek6Var.w = SystemClock.elapsedRealtime() - 25000;
+                            break;
+                        }
+                    } else {
+                        ek6Var.m(location);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                qq qqVar = (qq) this.b;
+                if (location != null && ((i7a) qqVar.e) != null) {
+                    if (y21.a) {
+                        tg4.b("found location " + location);
+                    }
+                    qqVar.f = location;
+                    if (location.getAccuracy() < 100.0f) {
+                        ((rfa) qqVar.a).Q(location);
+                        i7a i7aVar = (i7a) qqVar.e;
+                        if (i7aVar != null) {
+                            nm.r(i7aVar);
+                        }
+                        qqVar.c();
+                        break;
+                    }
+                }
+                break;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) this.b;
+                if (location != null) {
+                    themeActivity.S0 = false;
+                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
+                    locationManager.removeUpdates(themeActivity.Y0);
+                    locationManager.removeUpdates(themeActivity.Z0);
+                    themeActivity.P0(location, false);
+                    break;
+                }
+                break;
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
     }
 
-    @Override // x1
-    public final en0 e() {
-        return this.a;
+    @Override // android.location.LocationListener
+    public final void onProviderDisabled(String str) {
+        byte b = this.a;
     }
 
-    @Override // x1
-    public final boolean f() {
-        return true;
+    @Override // android.location.LocationListener
+    public final void onProviderEnabled(String str) {
+        byte b = this.a;
     }
 
-    @Override // x1
-    public final yo2 h(bw3 bw3Var) {
-        if (bw3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return yo2.a(bw3Var.b);
+    @Override // android.location.LocationListener
+    public final void onStatusChanged(String str, int i, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    private final void a(String str) {
+    }
+
+    private final void b(String str) {
+    }
+
+    private final void c(String str) {
+    }
+
+    private final void d(String str) {
+    }
+
+    private final void e(String str) {
+    }
+
+    private final void f(String str) {
+    }
+
+    private final void g(String str, int i, Bundle bundle) {
+    }
+
+    private final void h(String str, int i, Bundle bundle) {
+    }
+
+    private final void i(String str, int i, Bundle bundle) {
     }
 }

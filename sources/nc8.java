@@ -1,28 +1,169 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class nc8 extends ar9 {
-    public final /* synthetic */ rtb I;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class nc8 extends Drawable {
+    public static final /* synthetic */ int j = 0;
+    public float a = nm.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final an i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nc8(rtb rtbVar, Context context, cd8 cd8Var, Bitmap bitmap, Bitmap bitmap2, po0 po0Var) {
-        super(context, cd8Var, bitmap, bitmap2, po0Var);
-        this.I = rtbVar;
+    public nc8(int i, int i2, int i3, long j2) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        an anVar = new an(nm.M(14.0f), null);
+        this.i = anVar;
+        anVar.j(j2, false);
     }
 
-    @Override // ar9
-    public final void g(o31 o31Var) {
-        int indexOf = o31.a.indexOf(o31Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    public static nc8 a(int i, int i2) {
+        if (i2 < 7) {
+            int[] iArr = aje.l8;
+            return new nc8(aje.v0(null, iArr[i2], false), aje.v0(null, iArr[i2], false), aje.v0(null, iArr[i2], false));
         }
-        rtb rtbVar = this.I;
-        rtbVar.O0.b(indexOf);
-        rtbVar.s(o31Var);
+        l01 l01Var = gj7.w1(i).K3;
+        return b(l01Var != null ? l01Var.g(i2) : null, false);
+    }
+
+    public static nc8 b(xi7 xi7Var, boolean z) {
+        if (xi7Var == null) {
+            return new nc8(0, 0, 0);
+        }
+        return new nc8(xi7Var.f(), (!z || xi7Var.o(aje.I.o())) ? xi7Var.g() : xi7Var.f(), z ? xi7Var.f() : xi7Var.i());
+    }
+
+    public static nc8 c(int i, int i2) {
+        l01 l01Var = gj7.w1(i).L3;
+        return b(l01Var == null ? null : l01Var.g(i2), true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
+        }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = nm.P;
+            rectF.set(this.a - nm.M(3.66f), this.a - nm.M(3.66f), this.a + nm.M(3.66f), this.a + nm.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, nm.M(2.33f), nm.M(2.33f), this.f);
+        }
+        canvas.restore();
+        an anVar = this.i;
+        if (anVar != null) {
+            int M = nm.M(14.0f) / 2;
+            anVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            anVar.draw(canvas);
+        }
+    }
+
+    public final void e(View view) {
+        an anVar = this.i;
+        if (view != null) {
+            if (anVar != null) {
+                anVar.l(view);
+            }
+            view.addOnAttachStateChangeListener(new ge(this, (byte) 13));
+        } else if (anVar != null) {
+            anVar.b();
+            anVar.l(null);
+        }
+    }
+
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
+        }
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public nc8(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

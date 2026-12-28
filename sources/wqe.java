@@ -1,41 +1,49 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wqe implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ wqe(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum wqe extends vre {
+    public wqe() {
+        super("CommentEnd", 48);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
-                break;
-            case 1:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
-                break;
-            case 2:
-                an.h3(new zqe((c1f) obj2, tLObject, (b1f) obj, tL_error, (byte) 9));
-                break;
-            default:
-                an.h3(new pse((p1f) obj2, (int[]) obj, (byte) 23));
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        voe voeVar = fpeVar.n;
+        char d = xl1Var.d();
+        uqe uqeVar = vre.n0;
+        if (d == 0) {
+            fpeVar.m(this);
+            StringBuilder sb = voeVar.e;
+            sb.append("--");
+            sb.append((char) 65533);
+            fpeVar.c = uqeVar;
+            return;
+        }
+        if (d == '!') {
+            fpeVar.m(this);
+            fpeVar.c = vre.q0;
+            return;
+        }
+        if (d == '-') {
+            fpeVar.m(this);
+            voeVar.e.append('-');
+            return;
+        }
+        qpe qpeVar = vre.a;
+        if (d == '>') {
+            fpeVar.i();
+            fpeVar.c = qpeVar;
+        } else if (d == 65535) {
+            fpeVar.l(this);
+            fpeVar.i();
+            fpeVar.c = qpeVar;
+        } else {
+            fpeVar.m(this);
+            StringBuilder sb2 = voeVar.e;
+            sb2.append("--");
+            sb2.append(d);
+            fpeVar.c = uqeVar;
         }
     }
 }

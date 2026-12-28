@@ -1,83 +1,171 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class in3 implements View.OnLongClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yp3 b;
+public final class in3 extends la {
+    public final yxb c;
+    public final flc d;
+    public final rxb e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final w6d i;
+    public final int j;
+    public final int k;
+    public final String l;
+    public final tub m;
+    public final qzc n;
 
-    public /* synthetic */ in3(yp3 yp3Var, byte b) {
-        this.a = b;
-        this.b = yp3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public in3(kn3 kn3Var, int i, yxb yxbVar) {
+        super(i, true);
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        this.c = yxbVar;
+        if (yxbVar != null) {
+            int i2 = longSparseIntArray.get(yxbVar.id, -1);
+            if (i2 >= 0) {
+                this.k = i2;
+            } else {
+                int i3 = kn3Var.a0;
+                kn3Var.a0 = i3 + 1;
+                this.k = i3;
+                longSparseIntArray.put(yxbVar.id, i3);
+            }
+        } else if (i == 19) {
+            this.k = 5;
+        } else {
+            int i4 = kn3Var.a0;
+            kn3Var.a0 = i4 + 1;
+            this.k = i4;
+        }
+        if (yxbVar != null) {
+            int i5 = kn3Var.h;
+            int i6 = kn3Var.J;
+            if (i5 == 7 || i5 == 8) {
+                ni7 ni7Var = gj7.w1(i6).Q[kn3Var.h == 8 ? (char) 1 : (char) 0];
+                this.g = ni7Var != null && ni7Var.j.indexOfKey(yxbVar.id) >= 0;
+            } else {
+                this.g = yxbVar.pinned;
+            }
+            this.h = yxbVar.isFolder;
+            this.f = gj7.w1(i6).z2(yxbVar.id);
+        }
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        byte b = this.a;
-        yp3 yp3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = yp3Var.N2;
-                if (yp3Var.getParentActivity() == null) {
-                    break;
-                } else {
-                    boolean z = !arrayList.isEmpty();
-                    boolean z2 = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        long longValue = ((Long) arrayList.get(i)).longValue();
-                        if (z && longValue != yp3Var.getUserConfig().e()) {
-                            z = false;
-                        }
-                        if (cm3.B(longValue)) {
-                            z2 = false;
-                        }
-                        TLRPC.Chat O0 = yp3Var.getMessagesController().O0(Long.valueOf(-longValue));
-                        if (O0 != null && !xg2.B(O0)) {
-                            z2 = false;
-                        }
-                    }
-                    boolean z3 = yp3Var.G3() && yp3Var.N2();
-                    if (z3) {
-                        ArrayList arrayList2 = yp3Var.I2;
-                        int size = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                Object obj = arrayList2.get(i2);
-                                i2++;
-                                if (((f17) obj).b()) {
-                                    z3 = false;
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList3 = yp3Var.I2;
-                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
-                    w66 K = w66.K(yp3Var, view);
-                    K.l(R.drawable.msg_sendfile, oo6.M0(z4 ? 2131745191 : 2131745192, null), new ym3(yp3Var, (byte) 22), z3);
-                    K.b(R.drawable.input_notify_off, oo6.M0(2131745139, null), new ym3(yp3Var, (byte) 23), false);
-                    K.l(R.drawable.msg_calendar2, oo6.M0(z ? 2131745070 : 2131745421, null), new zde((byte) 15, yp3Var, z), z2);
-                    K.c0();
-                    break;
-                }
-                break;
-            case 1:
-                yp3 yp3Var2 = this.b;
-                yp3Var2.S4(yp3Var2.N2, q28.o1, true, true, null);
-                break;
-            case 2:
-                yp3Var.M4(view);
-                break;
-            default:
-                yp3Var.getContactsController().B();
-                yp3Var.n5();
-                break;
+    public final int hashCode() {
+        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
+    }
+
+    public in3(kn3 kn3Var, String str) {
+        super(22, false);
+        HashMap hashMap = kn3Var.c0;
+        Integer num = (Integer) hashMap.get(str);
+        if (num != null) {
+            this.k = num.intValue();
+        } else {
+            int i = kn3Var.a0;
+            kn3Var.a0 = i + 1;
+            this.k = i;
+            hashMap.put(str, Integer.valueOf(i));
         }
-        return true;
+        this.l = str;
+    }
+
+    public in3(kn3 kn3Var, qzc qzcVar) {
+        super(23, false);
+        this.n = qzcVar;
+        long j = qzcVar.id;
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        int i = longSparseIntArray.get(j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = kn3Var.a0;
+        kn3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(qzcVar.id, i2);
+    }
+
+    public in3(kn3 kn3Var, tub tubVar) {
+        super(23, false);
+        this.m = tubVar;
+        long j = tubVar.id;
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        int i = longSparseIntArray.get(-j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = kn3Var.a0;
+        kn3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(-tubVar.id, i2);
+    }
+
+    public in3(kn3 kn3Var, w6d w6dVar) {
+        super(17, true);
+        this.i = w6dVar;
+        int i = kn3Var.a0;
+        kn3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public in3(kn3 kn3Var, flc flcVar) {
+        super(4, true);
+        this.d = flcVar;
+        int i = kn3Var.a0;
+        kn3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public in3(kn3 kn3Var, int i) {
+        super(i, true);
+        this.j = i;
+        if (i == 10) {
+            this.k = 1;
+        } else {
+            if (i == 19) {
+                this.k = 5;
+                return;
+            }
+            int i2 = kn3Var.a0;
+            kn3Var.a0 = i2 + 1;
+            this.k = i2;
+        }
+    }
+
+    public in3(kn3 kn3Var, int i, int i2) {
+        super(5, true);
+        this.j = i;
+        int i3 = kn3Var.a0;
+        kn3Var.a0 = i3 + 1;
+        this.k = i3;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public in3(kn3 kn3Var, rxb rxbVar) {
+        super(6, true);
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        this.e = rxbVar;
+        if (rxbVar != null) {
+            int i = longSparseIntArray.get(rxbVar.user_id, -1);
+            if (i > 0) {
+                this.k = i;
+                return;
+            }
+            int i2 = kn3Var.a0;
+            kn3Var.a0 = i2 + 1;
+            this.k = i2;
+            longSparseIntArray.put(rxbVar.user_id, i2);
+            return;
+        }
+        int i3 = kn3Var.a0;
+        kn3Var.a0 = i3 + 1;
+        this.k = i3;
     }
 }

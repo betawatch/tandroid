@@ -1,31 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class d6a {
-    public int e;
-    public final float[] a = new float[4];
-    public final c6a[] b = {new c6a(), new c6a()};
-    public final int[] c = new int[3];
-    public final float[] d = new float[3];
-    public final float[] f = new float[4];
-    public final float[] g = new float[4];
-    public final float[] h = new float[1];
-    public final float[] i = new float[2];
-    public final float[] j = new float[3];
-    public final float[] k = new float[3];
-    public final float[] l = new float[3];
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
 
-    public final void a(float f, int i) {
-        int i2;
-        if (f > 0.0f) {
-            c6a c6aVar = this.b[i];
-            if (c6aVar.g <= 0.0f || c6aVar.c <= c6aVar.a || c6aVar.d <= c6aVar.b || (i2 = this.e) >= 3) {
-                return;
-            }
-            this.c[i2] = i;
-            this.d[i2] = Math.min(1.0f, f);
-            this.e++;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class d6a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vk8 b;
+
+    public /* synthetic */ d6a(vk8 vk8Var, byte b) {
+        this.a = b;
+        this.b = vk8Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vk8 vk8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) vk8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                sk8 sk8Var = secretMediaViewer.c0;
+                sk8Var.o0 = false;
+                if (sk8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) sk8Var.r0.getLayoutParams()).topMargin = sk8Var.p0;
+                    sk8Var.p0 = -1;
+                    sk8Var.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                ((SecretMediaViewer) vk8Var.b).b0.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                sk8 sk8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = sk8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(sk8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        tg4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

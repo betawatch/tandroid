@@ -1,38 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yac extends p8c {
-    public ArrayList<byte[]> blocks;
-    public TLRPC.InputGroupCall call;
-    public int next_offset;
-    public int sub_chain_id;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yac extends uac {
+    public h2c channel;
+    public int msg_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateGroupCallChainBlocks";
+        return "inputMediaAreaChannelPost";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = TLRPC.InputGroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.sub_chain_id = inputSerializedData.readInt32(z);
-        this.blocks = Vector.deserializeByteArray(inputSerializedData, z);
-        this.next_offset = inputSerializedData.readInt32(z);
+        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.channel = h2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1535694705);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.sub_chain_id);
-        Vector.serializeByteArray(outputSerializedData, this.blocks);
-        outputSerializedData.writeInt32(this.next_offset);
+        outputSerializedData.writeInt32(577893055);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

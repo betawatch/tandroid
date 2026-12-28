@@ -1,55 +1,45 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ab extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ab extends ji2 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ ViewGroup e;
 
-    static {
-        yae.h(new ab());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ab(yy4 yy4Var, Context context, x73 x73Var) {
+        super(24, x73Var, context);
+        this.d = (byte) 2;
+        this.e = yy4Var;
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        bb bbVar = (bb) view;
-        if (zaeVar.H == null) {
-            bbVar.setAsShowMore((ib) zaeVar.I);
-            return;
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.d;
+        ViewGroup viewGroup = this.e;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((db) viewGroup).invalidate();
+                break;
+            case 1:
+                super.invalidate();
+                ((xi3) viewGroup).invalidate();
+                break;
+            default:
+                super.invalidate();
+                ((yy4) viewGroup).invalidate();
+                break;
         }
-        int i = zaeVar.A;
-        String charSequence = zaeVar.m.toString();
-        View.OnClickListener onClickListener = zaeVar.E;
-        ib ibVar = (ib) zaeVar.I;
-        ImageView imageView = bbVar.a;
-        imageView.setVisibility(0);
-        int i2 = ibVar.J;
-        int i3 = ibVar.L;
-        TextView textView = bbVar.b;
-        textView.setTextColor(i3);
-        int q1 = fqd.q1(0.6f, i3);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(q1, mode));
-        ImageView imageView2 = bbVar.c;
-        imageView2.setColorFilter(new PorterDuffColorFilter(fqd.q1(0.6f, i3), mode));
-        imageView2.setBackground(fqd.X(0, fqd.q1(0.15f, i3), an.M(4.0f), an.M(4.0f)));
-        imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
-        textView.setText(charSequence);
-        imageView2.setOnClickListener(onClickListener);
-        bbVar.d.setColor(fqd.q1(0.1f, ibVar.L));
-        bbVar.e = z;
-        bbVar.setWillNotDraw(!z);
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new bb(context);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ab(ViewGroup viewGroup, Context context, wie wieVar, byte b) {
+        super(21, wieVar, context);
+        this.d = b;
+        this.e = viewGroup;
     }
 }

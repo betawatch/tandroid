@@ -1,688 +1,358 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.res.Resources;
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.os.Build;
+import android.os.SystemClock;
+import j$.util.DesugarCollections;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class nz4 {
-    public final ts4 a;
-    public final jqa b;
-    public final xx4 c;
-    public boolean d = false;
-    public int e = -1;
+    public static final nz4 l = b(new oy4[0], new oy4[0], Collections.EMPTY_MAP, null, new mz4("", "", "", "", null), null);
+    public final oy4[] a;
+    public final oy4[] b;
+    public final Map c;
+    public final mz4 d;
+    public final ly4 e;
+    public final ly4 f;
+    public final ly4 g;
+    public final List h;
+    public final List i;
+    public final long[] j;
+    public final oy4[] k;
 
-    public nz4(ts4 ts4Var, jqa jqaVar, ClassLoader classLoader, uy4 uy4Var, Bundle bundle) {
-        this.a = ts4Var;
-        this.b = jqaVar;
-        mz4 mz4Var = (mz4) bundle.getParcelable("state");
-        xx4 a = uy4Var.a(mz4Var.a);
-        a.e = mz4Var.b;
-        a.H = mz4Var.c;
-        a.J = mz4Var.d;
-        a.K = true;
-        a.R = mz4Var.e;
-        a.S = mz4Var.f;
-        a.T = mz4Var.h;
-        a.W = mz4Var.n;
-        a.x = mz4Var.r;
-        a.V = mz4Var.s;
-        a.U = mz4Var.w;
-        a.g0 = uf6.values()[mz4Var.x];
-        a.n = mz4Var.y;
-        a.r = mz4Var.H;
-        a.b0 = mz4Var.I;
-        this.c = a;
-        a.b = bundle;
-        Bundle bundle2 = bundle.getBundle("arguments");
-        if (bundle2 != null) {
-            bundle2.setClassLoader(classLoader);
-        }
-        a.N(bundle2);
-        if (az4.K(2)) {
-            Log.v("FragmentManager", "Instantiated fragment " + a);
-        }
-    }
-
-    public final void a() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto ACTIVITY_CREATED: " + xx4Var);
-        }
-        Bundle bundle = xx4Var.b;
-        if (bundle != null) {
-            bundle.getBundle("savedInstanceState");
-        }
-        xx4Var.P.R();
-        xx4Var.a = 3;
-        xx4Var.Y = false;
-        xx4Var.w();
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onActivityCreated()");
-            return;
-        }
-        if (az4.K(3)) {
-            Log.d("FragmentManager", "moveto RESTORE_VIEW_STATE: " + xx4Var);
-        }
-        xx4Var.b = null;
-        bz4 bz4Var = xx4Var.P;
-        bz4Var.H = false;
-        bz4Var.I = false;
-        bz4Var.O.g = false;
-        bz4Var.u(4);
-        this.a.q(xx4Var, false);
-    }
-
-    public final void b() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto ATTACHED: " + xx4Var);
-        }
-        xx4 xx4Var2 = xx4Var.h;
-        nz4 nz4Var = null;
-        jqa jqaVar = this.b;
-        if (xx4Var2 != null) {
-            nz4 nz4Var2 = (nz4) ((HashMap) jqaVar.c).get(xx4Var2.e);
-            if (nz4Var2 == null) {
-                StringBuilder sb = new StringBuilder("Fragment ");
-                sb.append(xx4Var);
-                xx4 xx4Var3 = xx4Var.h;
-                sb.append(" declared target fragment ");
-                sb.append(xx4Var3);
-                sb.append(" that does not belong to this FragmentManager!");
-                throw new IllegalStateException(sb.toString());
-            }
-            xx4Var.n = xx4Var.h.e;
-            xx4Var.h = null;
-            nz4Var = nz4Var2;
-        } else {
-            String str = xx4Var.n;
-            if (str != null && (nz4Var = (nz4) ((HashMap) jqaVar.c).get(str)) == null) {
-                StringBuilder sb2 = new StringBuilder("Fragment ");
-                sb2.append(xx4Var);
-                sb2.append(" declared target fragment ");
-                ujd.b(w50.k(sb2, xx4Var.n, " that does not belong to this FragmentManager!"));
-                return;
-            }
-        }
-        if (nz4Var != null) {
-            nz4Var.j();
-        }
-        az4 az4Var = xx4Var.N;
-        xx4Var.O = az4Var.w;
-        xx4Var.Q = az4Var.y;
-        ts4 ts4Var = this.a;
-        ts4Var.E(xx4Var, false);
-        ArrayList arrayList = xx4Var.l0;
-        int size = arrayList.size();
+    public nz4(oy4[] oy4VarArr, oy4[] oy4VarArr2, Map map, mz4 mz4Var, ly4 ly4Var, ly4 ly4Var2, ly4 ly4Var3, List list, List list2) {
+        this.a = oy4VarArr;
+        this.b = oy4VarArr2;
+        this.c = map;
+        this.d = mz4Var;
+        this.e = ly4Var;
+        this.f = ly4Var2;
+        this.g = ly4Var3;
+        this.h = list;
+        this.i = list2;
+        int length = oy4VarArr.length + oy4VarArr2.length;
+        long[] jArr = new long[length];
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
+        while (i < length) {
+            jArr[i] = ((i < oy4VarArr.length ? oy4VarArr[i] : oy4VarArr2[i - oy4VarArr.length]).b() << 30) | i;
             i++;
-            ((ux4) obj).a();
         }
-        arrayList.clear();
-        xx4Var.P.b(xx4Var.O, xx4Var.h(), xx4Var);
-        xx4Var.a = 0;
-        xx4Var.Y = false;
-        xx4Var.y(xx4Var.O.b);
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onAttach()");
-            return;
+        Arrays.sort(jArr);
+        long[] jArr2 = new long[length];
+        oy4[] oy4VarArr3 = new oy4[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            long j = jArr[i2];
+            int i3 = (int) (1073741823 & j);
+            jArr2[i2] = j >>> 30;
+            oy4VarArr3[i2] = i3 < oy4VarArr.length ? oy4VarArr[i3] : oy4VarArr2[i3 - oy4VarArr.length];
         }
-        Iterator it = xx4Var.N.p.iterator();
-        while (it.hasNext()) {
-            ((ez4) it.next()).a();
-        }
-        bz4 bz4Var = xx4Var.P;
-        bz4Var.H = false;
-        bz4Var.I = false;
-        bz4Var.O.g = false;
-        bz4Var.u(0);
-        ts4Var.r(xx4Var, false);
+        this.j = jArr2;
+        this.k = oy4VarArr3;
     }
 
-    public final int c() {
-        hi3 hi3Var;
-        xx4 xx4Var = this.c;
-        if (xx4Var.N == null) {
-            return xx4Var.a;
-        }
-        int i = this.e;
-        int ordinal = xx4Var.g0.ordinal();
-        if (ordinal == 1) {
-            i = Math.min(i, 0);
-        } else if (ordinal == 2) {
-            i = Math.min(i, 1);
-        } else if (ordinal == 3) {
-            i = Math.min(i, 5);
-        } else if (ordinal != 4) {
-            i = Math.min(i, -1);
-        }
-        if (xx4Var.H) {
-            boolean z = xx4Var.I;
-            int i2 = this.e;
-            i = z ? Math.max(i2, 2) : i2 < 4 ? Math.min(i, xx4Var.a) : Math.min(i, 1);
-        }
-        if (xx4Var.J && xx4Var.Z == null) {
-            i = Math.min(i, 4);
-        }
-        if (!xx4Var.w) {
-            i = Math.min(i, 1);
-        }
-        ViewGroup viewGroup = xx4Var.Z;
-        if (viewGroup != null) {
-            xx4Var.p().I().getClass();
-            Object tag = viewGroup.getTag(R.id.special_effects_controller_view_tag);
-            if (tag instanceof hi3) {
-                hi3Var = (hi3) tag;
-            } else {
-                hi3Var = new hi3(viewGroup);
-                viewGroup.setTag(R.id.special_effects_controller_view_tag, hi3Var);
-            }
-            Iterator it = hi3Var.b.iterator();
-            if (it.hasNext()) {
-                throw null;
-            }
-            Iterator it2 = hi3Var.c.iterator();
-            if (it2.hasNext()) {
-                throw null;
-            }
-        }
-        if (xx4Var.x) {
-            i = xx4Var.v() ? Math.min(i, 1) : Math.min(i, -1);
-        }
-        if (xx4Var.a0 && xx4Var.a < 5) {
-            i = Math.min(i, 4);
-        }
-        if (xx4Var.y) {
-            i = Math.max(i, 3);
-        }
-        if (az4.K(2)) {
-            Log.v("FragmentManager", "computeExpectedState() of " + i + " for " + xx4Var);
-        }
-        return i;
-    }
-
-    public final void d() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto CREATED: " + xx4Var);
-        }
-        Bundle bundle = xx4Var.b;
-        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
-        if (xx4Var.e0) {
-            xx4Var.a = 1;
-            xx4Var.L();
-            return;
-        }
-        ts4 ts4Var = this.a;
-        ts4Var.J(xx4Var, false);
-        xx4Var.P.R();
-        xx4Var.a = 1;
-        xx4Var.Y = false;
-        xx4Var.h0.a(new vx4());
-        xx4Var.z(bundle2);
-        xx4Var.e0 = true;
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onCreate()");
-        } else {
-            xx4Var.h0.e(tf6.ON_CREATE);
-            ts4Var.w(xx4Var, false);
-        }
-    }
-
-    public final void e() {
-        String str;
-        xx4 xx4Var = this.c;
-        if (xx4Var.H) {
-            return;
-        }
-        if (az4.K(3)) {
-            Log.d("FragmentManager", "moveto CREATE_VIEW: " + xx4Var);
-        }
-        Bundle bundle = xx4Var.b;
-        ViewGroup viewGroup = null;
-        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
-        LayoutInflater D = xx4Var.D(bundle2);
-        ViewGroup viewGroup2 = xx4Var.Z;
-        if (viewGroup2 != null) {
-            viewGroup = viewGroup2;
-        } else {
-            int i = xx4Var.S;
-            if (i != 0) {
-                if (i == -1) {
-                    throw new IllegalArgumentException("Cannot create fragment " + xx4Var + " for a container view with no id");
-                }
-                viewGroup = (ViewGroup) xx4Var.N.x.b(i);
-                if (viewGroup == null) {
-                    if (!xx4Var.K && !xx4Var.J) {
-                        try {
-                            str = xx4Var.K().getResources().getResourceName(xx4Var.S);
-                        } catch (Resources.NotFoundException unused) {
-                            str = "unknown";
-                        }
-                        throw new IllegalArgumentException("No view found for id 0x" + Integer.toHexString(xx4Var.S) + " (" + str + ") for fragment " + xx4Var);
-                    }
-                } else if (!(viewGroup instanceof by4)) {
-                    oz4 oz4Var = pz4.a;
-                    pz4.b(new fz4(xx4Var, "Attempting to add fragment " + xx4Var + " to container " + viewGroup + " which is not a FragmentContainerView"));
-                    pz4.a(xx4Var).getClass();
-                }
-            }
-        }
-        xx4Var.Z = viewGroup;
-        xx4Var.J(D, viewGroup, bundle2);
-        xx4Var.a = 2;
-    }
-
-    public final void f() {
-        xx4 p;
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom CREATED: " + xx4Var);
-        }
-        boolean z = true;
+    public static String a(String str, oy4 oy4Var, mz4 mz4Var) {
+        String str2 = oy4Var.e;
+        int lastIndexOf = str2 != null ? str2.lastIndexOf(47) : -1;
         int i = 0;
-        boolean z2 = xx4Var.x && !xx4Var.v();
-        jqa jqaVar = this.b;
-        if (z2) {
-            jqaVar.G(xx4Var.e, null);
-        } else {
-            dz4 dz4Var = (dz4) jqaVar.e;
-            if (!((dz4Var.b.containsKey(xx4Var.e) && dz4Var.e) ? dz4Var.f : true)) {
-                String str = xx4Var.n;
-                if (str != null && (p = jqaVar.p(str)) != null && p.W) {
-                    xx4Var.h = p;
-                }
-                xx4Var.a = 0;
-                return;
-            }
-        }
-        zx4 zx4Var = xx4Var.O;
-        if (zx4Var != null) {
-            z = ((dz4) jqaVar.e).f;
-        } else {
-            Context context = zx4Var.b;
-            if (context instanceof Activity) {
-                z = true ^ ((Activity) context).isChangingConfigurations();
-            }
-        }
-        if (z2 || z) {
-            ((dz4) jqaVar.e).c(xx4Var, false);
-        }
-        xx4Var.P.l();
-        xx4Var.h0.e(tf6.ON_DESTROY);
-        xx4Var.a = 0;
-        xx4Var.Y = false;
-        xx4Var.e0 = false;
-        xx4Var.A();
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onDestroy()");
-            return;
-        }
-        this.a.x(xx4Var, false);
-        ArrayList r = jqaVar.r();
-        int size = r.size();
-        while (i < size) {
-            Object obj = r.get(i);
-            i++;
-            nz4 nz4Var = (nz4) obj;
-            if (nz4Var != null) {
-                xx4 xx4Var2 = nz4Var.c;
-                if (xx4Var.e.equals(xx4Var2.n)) {
-                    xx4Var2.h = xx4Var;
-                    xx4Var2.n = null;
-                }
-            }
-        }
-        String str2 = xx4Var.n;
-        if (str2 != null) {
-            xx4Var.h = jqaVar.p(str2);
-        }
-        jqaVar.z(this);
-    }
-
-    public final void g() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom CREATE_VIEW: " + xx4Var);
-        }
-        xx4Var.P.u(1);
-        xx4Var.a = 1;
-        xx4Var.Y = false;
-        xx4Var.B();
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onDestroyView()");
-            return;
-        }
-        p6b p6bVar = ((sn6) new qr8(xx4Var.f(), sn6.d).U0(sn6.class)).b;
-        int i = p6bVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            ((rn6) p6bVar.b[i2]).j();
-        }
-        xx4Var.L = false;
-        this.a.Q(xx4Var, false);
-        xx4Var.Z = null;
-        xx4Var.i0.i(null);
-        xx4Var.I = false;
-    }
-
-    public final void h() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom ATTACHED: " + xx4Var);
-        }
-        xx4Var.a = -1;
-        xx4Var.Y = false;
-        xx4Var.C();
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onDetach()");
-            return;
-        }
-        bz4 bz4Var = xx4Var.P;
-        if (!bz4Var.J) {
-            bz4Var.l();
-            xx4Var.P = new bz4();
-        }
-        this.a.B(xx4Var, false);
-        xx4Var.a = -1;
-        xx4Var.O = null;
-        xx4Var.Q = null;
-        xx4Var.N = null;
-        if (!xx4Var.x || xx4Var.v()) {
-            dz4 dz4Var = (dz4) this.b.e;
-            if (!((dz4Var.b.containsKey(xx4Var.e) && dz4Var.e) ? dz4Var.f : true)) {
-                return;
-            }
-        }
-        if (az4.K(3)) {
-            Log.d("FragmentManager", "initState called for fragment: " + xx4Var);
-        }
-        xx4Var.s();
-    }
-
-    public final void i() {
-        xx4 xx4Var = this.c;
-        if (xx4Var.H && xx4Var.I && !xx4Var.L) {
-            if (az4.K(3)) {
-                Log.d("FragmentManager", "moveto CREATE_VIEW: " + xx4Var);
-            }
-            Bundle bundle = xx4Var.b;
-            Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
-            xx4Var.J(xx4Var.D(bundle2), null, bundle2);
-        }
-    }
-
-    public final void j() {
-        jqa jqaVar = this.b;
-        boolean z = this.d;
-        xx4 xx4Var = this.c;
-        if (z) {
-            if (az4.K(2)) {
-                Log.v("FragmentManager", "Ignoring re-entrant call to moveToExpectedState() for " + xx4Var);
-                return;
-            }
-            return;
-        }
-        try {
-            this.d = true;
-            boolean z2 = false;
-            while (true) {
-                int c = c();
-                int i = xx4Var.a;
-                if (c == i) {
-                    if (!z2 && i == -1 && xx4Var.x && !xx4Var.v()) {
-                        if (az4.K(3)) {
-                            Log.d("FragmentManager", "Cleaning up state of never attached fragment: " + xx4Var);
+        String str3 = null;
+        String substring = lastIndexOf > 0 ? str2.substring(0, lastIndexOf) : null;
+        if (substring != null) {
+            ti2 ti2Var = mz4Var.e;
+            if (ti2Var != null) {
+                synchronized (ti2Var) {
+                    if (!"/sdcard".equals(substring)) {
+                        long elapsedRealtime = SystemClock.elapsedRealtime();
+                        if (((ArrayList) ti2Var.c) == null || elapsedRealtime - ti2Var.b > 10000) {
+                            ti2Var.c = nm.g1();
+                            ti2Var.b = elapsedRealtime;
                         }
-                        ((dz4) jqaVar.e).c(xx4Var, true);
-                        jqaVar.z(this);
-                        if (az4.K(3)) {
-                            Log.d("FragmentManager", "initState called for fragment: " + xx4Var);
-                        }
-                        xx4Var.s();
-                    }
-                    if (xx4Var.d0) {
-                        az4 az4Var = xx4Var.N;
-                        if (az4Var != null && xx4Var.w && az4.L(xx4Var)) {
-                            az4Var.G = true;
-                        }
-                        xx4Var.d0 = false;
-                        xx4Var.P.o();
-                    }
-                    return;
-                }
-                if (c <= i) {
-                    switch (i - 1) {
-                        case -1:
-                            h();
-                            break;
-                        case 0:
-                            f();
-                            break;
-                        case 1:
-                            g();
-                            xx4Var.a = 1;
-                            break;
-                        case 2:
-                            xx4Var.I = false;
-                            xx4Var.a = 2;
-                            break;
-                        case 3:
-                            if (az4.K(3)) {
-                                Log.d("FragmentManager", "movefrom ACTIVITY_CREATED: " + xx4Var);
+                        while (true) {
+                            if (i >= ((ArrayList) ti2Var.c).size()) {
+                                break;
                             }
-                            xx4Var.a = 3;
-                            break;
-                        case 4:
-                            o();
-                            break;
-                        case 5:
-                            xx4Var.a = 5;
-                            break;
-                        case 6:
-                            k();
-                            break;
+                            File file = (File) ((ArrayList) ti2Var.c).get(i);
+                            if (!substring.equals(file.getAbsolutePath())) {
+                                i++;
+                            } else if (i == 0) {
+                                str3 = ki6.M0(2131748830, null);
+                            } else {
+                                String f = Build.VERSION.SDK_INT >= 24 ? kj0.f(file) : null;
+                                if (f == null || f.isEmpty()) {
+                                    f = ki6.M0(2131745402, null);
+                                }
+                                str3 = f;
+                            }
+                        }
+                    } else {
+                        str3 = ki6.M0(2131748830, null);
                     }
+                }
+            } else if (substring.matches("/storage/emulated/\\d+") || substring.equals("/sdcard")) {
+                str3 = mz4Var.d;
+            }
+            if (str3 != null) {
+                return str3;
+            }
+        }
+        if (str != null && !str.isEmpty()) {
+            return str;
+        }
+        if (substring != null) {
+            String substring2 = substring.substring(substring.lastIndexOf(47) + 1);
+            if (!substring2.isEmpty()) {
+                return substring2;
+            }
+        }
+        return mz4Var.d;
+    }
+
+    public static nz4 b(oy4[] oy4VarArr, oy4[] oy4VarArr2, Map map, String str, mz4 mz4Var, nz4 nz4Var) {
+        int i;
+        lz4 lz4Var;
+        oy4 oy4Var;
+        String str2;
+        int i2;
+        int i3;
+        lz4 lz4Var2;
+        oy4 oy4Var2;
+        oy4[] oy4VarArr3 = oy4VarArr;
+        String str3 = mz4Var.a;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        int length = oy4VarArr3.length;
+        ly4 ly4Var = null;
+        lz4 lz4Var3 = null;
+        lz4 lz4Var4 = null;
+        Integer num = null;
+        Integer num2 = null;
+        int i4 = 0;
+        while (i4 < length) {
+            oy4 oy4Var3 = oy4VarArr3[i4];
+            if (lz4Var3 == null) {
+                lz4Var3 = new lz4(1, 0, mz4Var.b, oy4Var3, oy4VarArr3.length);
+                arrayList2.add(0, lz4Var3);
+            }
+            if (lz4Var4 == null) {
+                lz4Var2 = lz4Var3;
+                i2 = length;
+                i3 = i4;
+                oy4Var2 = oy4Var3;
+                lz4 lz4Var5 = new lz4(0, 0, str3, oy4Var2, oy4VarArr3.length + oy4VarArr2.length);
+                arrayList.add(0, lz4Var5);
+                lz4Var4 = lz4Var5;
+            } else {
+                i2 = length;
+                i3 = i4;
+                lz4Var2 = lz4Var3;
+                oy4Var2 = oy4Var3;
+            }
+            lz4Var2.a(oy4Var2);
+            String str4 = oy4Var2.e;
+            int i5 = oy4Var2.b;
+            lz4Var4.a(oy4Var2);
+            lz4 lz4Var6 = (lz4) hashMap.get(Integer.valueOf(i5));
+            if (lz4Var6 == null) {
+                int i6 = oy4Var2.b;
+                lz4Var6 = new lz4(3, i6, a((String) map.get(Integer.valueOf(i6)), oy4Var2, mz4Var), oy4Var2, 16);
+                hashMap.put(Integer.valueOf(i5), lz4Var6);
+                if (num != null || str == null || str4 == null || !str4.startsWith(str)) {
+                    arrayList.add(lz4Var6);
                 } else {
-                    switch (i + 1) {
-                        case 0:
-                            b();
-                            break;
-                        case 1:
-                            d();
-                            break;
-                        case 2:
-                            i();
-                            e();
-                            break;
-                        case 3:
-                            a();
-                            break;
-                        case 4:
-                            xx4Var.a = 4;
-                            break;
-                        case 5:
-                            n();
-                            break;
-                        case 6:
-                            xx4Var.a = 6;
-                            break;
-                        case 7:
-                            m();
-                            break;
+                    arrayList.add(0, lz4Var6);
+                    num = Integer.valueOf(i5);
+                }
+            }
+            lz4Var6.a(oy4Var2);
+            lz4 lz4Var7 = (lz4) hashMap2.get(Integer.valueOf(i5));
+            if (lz4Var7 == null) {
+                int i7 = oy4Var2.b;
+                lz4Var7 = new lz4(4, i7, a((String) map.get(Integer.valueOf(i7)), oy4Var2, mz4Var), oy4Var2, 16);
+                hashMap2.put(Integer.valueOf(i5), lz4Var7);
+                if (num2 != null || str == null || str4 == null || !str4.startsWith(str)) {
+                    arrayList2.add(lz4Var7);
+                } else {
+                    arrayList2.add(0, lz4Var7);
+                    num2 = Integer.valueOf(i5);
+                }
+            }
+            lz4Var7.a(oy4Var2);
+            i4 = i3 + 1;
+            oy4VarArr3 = oy4VarArr;
+            lz4Var3 = lz4Var2;
+            length = i2;
+        }
+        int length2 = oy4VarArr2.length;
+        lz4 lz4Var8 = null;
+        int i8 = 0;
+        while (true) {
+            if (i8 >= length2) {
+                break;
+            }
+            oy4 oy4Var4 = oy4VarArr2[i8];
+            if (lz4Var8 == null) {
+                lz4Var8 = new lz4(2, 0, mz4Var.c, oy4Var4, oy4VarArr2.length);
+                int i9 = lz4Var4 == null ? 0 : 1;
+                if (lz4Var3 != null) {
+                    i9++;
+                }
+                arrayList.add(Math.min(i9, arrayList.size()), lz4Var8);
+            }
+            lz4 lz4Var9 = lz4Var8;
+            if (lz4Var4 == null) {
+                i = length2;
+                lz4Var = lz4Var3;
+                oy4Var = oy4Var4;
+                lz4 lz4Var10 = new lz4(0, 0, str3, oy4Var, oy4VarArr2.length);
+                arrayList.add(0, lz4Var10);
+                lz4Var4 = lz4Var10;
+            } else {
+                i = length2;
+                lz4Var = lz4Var3;
+                oy4Var = oy4Var4;
+            }
+            lz4Var9.a(oy4Var);
+            int i10 = oy4Var.b;
+            lz4Var4.a(oy4Var);
+            lz4 lz4Var11 = (lz4) hashMap.get(Integer.valueOf(i10));
+            if (lz4Var11 == null) {
+                int i11 = oy4Var.b;
+                lz4Var11 = new lz4(3, i11, a((String) map.get(Integer.valueOf(i11)), oy4Var, mz4Var), oy4Var, 16);
+                hashMap.put(Integer.valueOf(i10), lz4Var11);
+                if (num != null || str == null || (str2 = oy4Var.e) == null || !str2.startsWith(str)) {
+                    arrayList.add(lz4Var11);
+                } else {
+                    arrayList.add(0, lz4Var11);
+                    num = Integer.valueOf(i10);
+                }
+            }
+            lz4Var11.a(oy4Var);
+            i8++;
+            lz4Var3 = lz4Var;
+            lz4Var8 = lz4Var9;
+            length2 = i;
+        }
+        lz4 lz4Var12 = lz4Var3;
+        ArrayList arrayList3 = new ArrayList(arrayList.size());
+        ly4 ly4Var2 = null;
+        ly4 ly4Var3 = null;
+        for (int i12 = 0; i12 < arrayList.size(); i12++) {
+            lz4 lz4Var13 = (lz4) arrayList.get(i12);
+            byte b = lz4Var13.a;
+            ly4 f = f(nz4Var, lz4Var13.b(b == 0 || b == 3));
+            arrayList3.add(f);
+            if (lz4Var13 == lz4Var4) {
+                ly4Var3 = f;
+            } else if (lz4Var13 == lz4Var8) {
+                ly4Var2 = f;
+            }
+        }
+        ArrayList arrayList4 = new ArrayList(arrayList2.size());
+        for (int i13 = 0; i13 < arrayList2.size(); i13++) {
+            lz4 lz4Var14 = (lz4) arrayList2.get(i13);
+            ly4 f2 = f(nz4Var, lz4Var14.b(false));
+            arrayList4.add(f2);
+            if (lz4Var14 == lz4Var12) {
+                ly4Var = f2;
+            }
+        }
+        return new nz4(oy4VarArr, oy4VarArr2, map, mz4Var, ly4Var3, ly4Var, ly4Var2, DesugarCollections.unmodifiableList(arrayList3), DesugarCollections.unmodifiableList(arrayList4));
+    }
+
+    public static oy4[] e(oy4[] oy4VarArr, int i, oy4[] oy4VarArr2, int i2, int i3) {
+        oy4 oy4Var;
+        int i4;
+        oy4[] oy4VarArr3 = new oy4[(i3 - i2) + i];
+        int i5 = 0;
+        int i6 = 0;
+        while (i5 < i && i2 < i3) {
+            int i7 = i6 + 1;
+            if (oy4.a(oy4VarArr[i5], oy4VarArr2[i2]) <= 0) {
+                i4 = i5 + 1;
+                oy4Var = oy4VarArr[i5];
+            } else {
+                int i8 = i5;
+                oy4Var = oy4VarArr2[i2];
+                i2++;
+                i4 = i8;
+            }
+            oy4VarArr3[i6] = oy4Var;
+            i6 = i7;
+            i5 = i4;
+        }
+        while (i5 < i) {
+            oy4VarArr3[i6] = oy4VarArr[i5];
+            i6++;
+            i5++;
+        }
+        while (i2 < i3) {
+            oy4VarArr3[i6] = oy4VarArr2[i2];
+            i6++;
+            i2++;
+        }
+        return oy4VarArr3;
+    }
+
+    public static ly4 f(nz4 nz4Var, ly4 ly4Var) {
+        ly4 d = nz4Var != null ? nz4Var.d(ly4Var) : null;
+        if (d != null) {
+            oy4[] oy4VarArr = d.e;
+            oy4 oy4Var = d.d;
+            oy4 oy4Var2 = ly4Var.d;
+            oy4[] oy4VarArr2 = ly4Var.e;
+            if (oy4Var == oy4Var2 && oy4VarArr.length == oy4VarArr2.length) {
+                String str = d.c;
+                String str2 = ly4Var.c;
+                if (str != null ? str.equals(str2) : str2 == null) {
+                    for (int i = 0; i < oy4VarArr.length; i++) {
+                        if (oy4VarArr[i] == oy4VarArr2[i]) {
+                        }
                     }
+                    return d;
                 }
-                z2 = true;
-            }
-        } finally {
-            this.d = false;
-        }
-    }
-
-    public final void k() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom RESUMED: " + xx4Var);
-        }
-        xx4Var.P.u(5);
-        xx4Var.h0.e(tf6.ON_PAUSE);
-        xx4Var.a = 6;
-        xx4Var.Y = false;
-        xx4Var.E();
-        if (xx4Var.Y) {
-            this.a.D(xx4Var, false);
-        } else {
-            zq4.d(xx4Var, " did not call through to super.onPause()");
-        }
-    }
-
-    public final void l(ClassLoader classLoader) {
-        xx4 xx4Var = this.c;
-        Bundle bundle = xx4Var.b;
-        if (bundle != null) {
-            bundle.setClassLoader(classLoader);
-            if (xx4Var.b.getBundle("savedInstanceState") == null) {
-                xx4Var.b.putBundle("savedInstanceState", new Bundle());
-            }
-            try {
-                xx4Var.c = xx4Var.b.getSparseParcelableArray("viewState");
-                xx4Var.d = xx4Var.b.getBundle("viewRegistryState");
-                mz4 mz4Var = (mz4) xx4Var.b.getParcelable("state");
-                if (mz4Var != null) {
-                    xx4Var.n = mz4Var.y;
-                    xx4Var.r = mz4Var.H;
-                    xx4Var.b0 = mz4Var.I;
-                }
-                if (xx4Var.b0) {
-                    return;
-                }
-                xx4Var.a0 = true;
-            } catch (BadParcelableException e) {
-                throw new IllegalStateException("Failed to restore view hierarchy state for fragment " + xx4Var, e);
             }
         }
+        return ly4Var;
     }
 
-    public final void m() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto RESUMED: " + xx4Var);
+    public final oy4 c(int i, boolean z) {
+        int binarySearch = Arrays.binarySearch(this.j, (z ? 4294967296L : 0L) | (i & 4294967295L));
+        if (binarySearch >= 0) {
+            return this.k[binarySearch];
         }
-        wx4 wx4Var = xx4Var.c0;
-        View view = wx4Var == null ? null : wx4Var.i;
-        if (view != null) {
-            for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+        return null;
+    }
+
+    public final ly4 d(ly4 ly4Var) {
+        if (ly4Var == null) {
+            return null;
+        }
+        byte b = ly4Var.a;
+        if (b == 0) {
+            return this.e;
+        }
+        if (b == 1) {
+            return this.f;
+        }
+        if (b == 2) {
+            return this.g;
+        }
+        List list = b == 4 ? this.i : this.h;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            ly4 ly4Var2 = (ly4) list.get(i);
+            if (ly4Var2.a == b && ly4Var2.b == ly4Var.b) {
+                return ly4Var2;
             }
         }
-        xx4Var.j().i = null;
-        xx4Var.P.R();
-        xx4Var.P.A(true);
-        xx4Var.a = 7;
-        xx4Var.Y = false;
-        xx4Var.F();
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onResume()");
-            return;
-        }
-        xx4Var.h0.e(tf6.ON_RESUME);
-        bz4 bz4Var = xx4Var.P;
-        bz4Var.H = false;
-        bz4Var.I = false;
-        bz4Var.O.g = false;
-        bz4Var.u(7);
-        this.a.K(xx4Var, false);
-        this.b.G(xx4Var.e, null);
-        xx4Var.b = null;
-        xx4Var.c = null;
-        xx4Var.d = null;
-    }
-
-    public final void n() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "moveto STARTED: " + xx4Var);
-        }
-        xx4Var.P.R();
-        xx4Var.P.A(true);
-        xx4Var.a = 5;
-        xx4Var.Y = false;
-        xx4Var.H();
-        if (!xx4Var.Y) {
-            zq4.d(xx4Var, " did not call through to super.onStart()");
-            return;
-        }
-        xx4Var.h0.e(tf6.ON_START);
-        bz4 bz4Var = xx4Var.P;
-        bz4Var.H = false;
-        bz4Var.I = false;
-        bz4Var.O.g = false;
-        bz4Var.u(5);
-        this.a.O(xx4Var, false);
-    }
-
-    public final void o() {
-        boolean K = az4.K(3);
-        xx4 xx4Var = this.c;
-        if (K) {
-            Log.d("FragmentManager", "movefrom STARTED: " + xx4Var);
-        }
-        bz4 bz4Var = xx4Var.P;
-        bz4Var.I = true;
-        bz4Var.O.g = true;
-        bz4Var.u(4);
-        xx4Var.h0.e(tf6.ON_STOP);
-        xx4Var.a = 4;
-        xx4Var.Y = false;
-        xx4Var.I();
-        if (xx4Var.Y) {
-            this.a.P(xx4Var, false);
-        } else {
-            zq4.d(xx4Var, " did not call through to super.onStop()");
-        }
-    }
-
-    public nz4(ts4 ts4Var, jqa jqaVar, xx4 xx4Var) {
-        this.a = ts4Var;
-        this.b = jqaVar;
-        this.c = xx4Var;
-    }
-
-    public nz4(ts4 ts4Var, jqa jqaVar, xx4 xx4Var, Bundle bundle) {
-        this.a = ts4Var;
-        this.b = jqaVar;
-        this.c = xx4Var;
-        xx4Var.c = null;
-        xx4Var.d = null;
-        xx4Var.M = 0;
-        xx4Var.I = false;
-        xx4Var.w = false;
-        xx4 xx4Var2 = xx4Var.h;
-        xx4Var.n = xx4Var2 != null ? xx4Var2.e : null;
-        xx4Var.h = null;
-        xx4Var.b = bundle;
-        xx4Var.f = bundle.getBundle("arguments");
+        return null;
     }
 }

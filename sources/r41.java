@@ -1,112 +1,202 @@
 // default package
 
-import java.util.LinkedList;
+import android.app.Activity;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r41 implements ez3 {
+public final class r41 extends ClickableSpan {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ r41(Object obj, Object obj2, byte b) {
+    public /* synthetic */ r41(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
     }
 
-    @Override // ez3
-    public final void a(a8b a8bVar, boolean z, float f, float f2) {
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        xa7 xa7Var;
+        GroupCallMessage groupCallMessage;
+        int i;
+        int i2;
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                lu0 lu0Var = (lu0) obj;
-                ((t41) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    lu0Var.run();
-                    break;
-                }
+                ((u41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 break;
             case 1:
-                s42 s42Var = (s42) obj2;
-                pt0 pt0Var = (pt0) obj;
-                if (s42Var.C2 == a8bVar) {
-                    s42Var.K1.D(1.0f);
-                    s42Var.L1.D(1.0f);
-                    s42Var.K1.u();
-                    s42Var.L1.u();
-                    s42Var.d.invalidate();
-                    pt0Var.run();
-                    break;
-                }
+                kg1 kg1Var = (kg1) obj;
+                e21.u(kg1Var.getContext(), "https://fragment.com/username/" + ((lg1) kg1Var.Q).e.r);
                 break;
             case 2:
-                l52 l52Var = (l52) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (a8bVar == l52Var.K) {
-                    l52Var.K = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = l52Var.I;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = l52Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = l52Var.s;
-                        l52Var.s = true;
-                        l52Var.setOffsetY(f3);
-                        l52Var.h = -1.0f;
-                        l52Var.s = z2;
-                    }
-                    l52Var.n = -2.1474836E9f;
-                    break;
-                }
+                ((jh1) obj).finishFragment();
                 break;
             case 3:
-                ((s65) obj2).b(0.0f);
-                ((ap4) obj).run();
+                ((fx0) obj).run();
                 break;
             case 4:
-                ve8 ve8Var = (ve8) obj2;
-                lu7 lu7Var = (lu7) obj;
-                LinkedList linkedList = ve8Var.b0;
-                ve8Var.a0 = null;
-                lu7Var.A = null;
-                lu7Var.A();
-                if (!z) {
-                    lu7Var.f = 1.0f;
-                    lu7Var.A();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        ve8Var.c0.poll();
+                m52 m52Var = (m52) obj;
+                cof.Y0(m52Var.M, m52Var.c, m52Var.getContext());
+                break;
+            case 5:
+                xd4 xd4Var = (xd4) obj;
+                td4 td4Var = xd4Var.T;
+                if (td4Var != null && (xa7Var = xd4Var.U) != null) {
+                    nt7 nt7Var = (nt7) td4Var;
+                    if (nt7Var.q3 == 0) {
+                        zu7 zu7Var = nt7Var.F3.u0;
+                        TLRPC.Message message = xa7Var.k;
+                        zu7Var.getClass();
+                        String g = zu7.g(message);
+                        HashSet hashSet = zu7Var.h;
+                        if (!hashSet.remove(g)) {
+                            hashSet.add(g);
+                        }
+                        zu7Var.b.a(message);
                         break;
                     }
                 }
                 break;
-            case 5:
-                hpa hpaVar = (hpa) obj2;
-                a8b a8bVar2 = (a8b) obj;
-                if (!z) {
-                    hpaVar.A.remove(a8bVar2);
-                    a8bVar.d();
+            case 6:
+                xg5 xg5Var = (xg5) obj;
+                ug5 ug5Var = xg5Var.M;
+                if (ug5Var != null && (groupCallMessage = xg5Var.L) != null) {
+                    ((yd3) ug5Var).y0(groupCallMessage);
                     break;
                 }
                 break;
+            case 7:
+                ((ActionBarLayout) ((LaunchActivity) obj).O()).S(new PremiumPreviewFragment(0, "gift"));
+                break;
+            case 8:
+                gb6 gb6Var = (gb6) ((vc) obj).d;
+                bp0.z0(gb6Var.q1, gb6Var.K0, gb6Var.U1, null);
+                break;
+            case 9:
+                ((bn6) obj).q(false);
+                break;
+            case 10:
+                u98 u98Var = (u98) obj;
+                e21.u(u98Var.getParentActivity(), u98Var.H.privacy_policy_url);
+                break;
+            case 11:
+                m mVar = (m) obj;
+                mVar.presentFragment(new q2f(6, mVar.e0));
+                break;
+            case 12:
+                break;
+            case 13:
+                ((njb) obj).V1.T();
+                break;
+            case 14:
+                nrf nrfVar = (nrf) obj;
+                Activity parentActivity = nrfVar.getParentActivity();
+                i = ((e) nrfVar).currentAccount;
+                cof.Y0(i, nrfVar.getResourceProvider(), parentActivity);
+                break;
             default:
-                e02 e02Var = (e02) obj2;
-                a8b a8bVar3 = (a8b) obj;
-                if (!z) {
-                    e02Var.A.remove(a8bVar3);
-                    a8bVar.d();
-                    break;
-                } else {
-                    e02Var.getClass();
+                dsf dsfVar = (dsf) obj;
+                Activity parentActivity2 = dsfVar.getParentActivity();
+                i2 = ((e) dsfVar).currentAccount;
+                cof.Y0(i2, dsfVar.getResourceProvider(), parentActivity2);
+                break;
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 3:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 4:
+                textPaint.setColor(aje.u0(aje.xi, ((m52) obj).c));
+                textPaint.setUnderlineText(false);
+                break;
+            case 5:
+                textPaint.setColor(aje.u0(aje.D6, ((xd4) obj).b));
+                textPaint.setUnderlineText(false);
+                break;
+            case 6:
+                break;
+            case 7:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 8:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                int i = aje.Rc;
+                gb6 gb6Var = (gb6) ((vc) obj).d;
+                int i2 = gb6.Q2;
+                textPaint.setColor(aje.u0(i, gb6Var.K0));
+                break;
+            case 9:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 10:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(true);
+                textPaint.setTypeface(nm.o());
+                break;
+            case 11:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 12:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                Integer num = ((xt8) obj).o2;
+                if (num != null) {
+                    textPaint.setColor(num.intValue());
                     break;
                 }
+                break;
+            case 13:
+                textPaint.setUnderlineText(false);
+                break;
+            case 14:
+                textPaint.setColor(((nrf) obj).getThemedColor(aje.xi));
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setColor(((dsf) obj).getThemedColor(aje.xi));
+                textPaint.setUnderlineText(false);
+                break;
         }
+    }
+
+    private final void a(View view) {
+    }
+
+    private final void b(TextPaint textPaint) {
     }
 }

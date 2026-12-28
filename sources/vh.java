@@ -1,148 +1,81 @@
 // default package
 
-import android.util.Log;
-import android.window.OnBackInvokedDispatcher;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.Calendar;
-import java.util.ConcurrentModificationException;
-import org.telegram.messenger.SmsReceiver;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vh implements k58, ve, m58, vj3, f45, OnSuccessListener, OnFailureListener {
+public final /* synthetic */ class vh implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ d8f e;
+    public final /* synthetic */ long f;
 
-    public static /* bridge */ /* synthetic */ OnBackInvokedDispatcher a(Object obj) {
-        return (OnBackInvokedDispatcher) obj;
+    public /* synthetic */ vh(int i, long j, long j2, d8f d8fVar, long j3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = d8fVar;
+        this.f = j3;
     }
 
-    public static /* synthetic */ void b() {
-        throw new ConcurrentModificationException();
-    }
-
-    @Override // k58
-    public final String c(int i) {
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0047  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        wie x73Var;
         switch (this.a) {
-            case 2:
-                if (i != 0) {
-                    Calendar calendar = Calendar.getInstance();
-                    int i2 = calendar.get(1);
-                    calendar.add(6, i);
-                    long timeInMillis = calendar.getTimeInMillis();
-                    if (calendar.get(1) != i2) {
-                        break;
-                    } else {
-                        break;
-                    }
+            case 0:
+                int i = this.b;
+                vh vhVar = new vh(i, this.c, this.d, this.e, this.f, (byte) 1);
+                if (!o5b.v(i, false).e) {
+                    o5b v = o5b.v(i, false);
+                    v.e = false;
+                    v.n(vhVar, false, true);
+                    v.e = true;
+                    break;
                 } else {
+                    vhVar.run();
                     break;
                 }
-            case 5:
-                if (i != 0) {
-                    Calendar calendar2 = Calendar.getInstance();
-                    int i3 = calendar2.get(1);
-                    calendar2.add(6, i);
-                    long timeInMillis2 = calendar2.getTimeInMillis();
-                    if (calendar2.get(1) != i3) {
-                        break;
-                    } else if (i >= 7) {
-                        break;
-                    } else {
-                        break;
-                    }
-                } else {
+            default:
+                int i2 = this.b;
+                long j = o5b.v(i2, false).m().amount;
+                long j2 = this.c;
+                d8f d8fVar = this.e;
+                long j3 = this.f;
+                if (j >= j2) {
+                    d8fVar.a(Long.valueOf(j3));
                     break;
-                }
-            case 9:
-                if (i != 0) {
-                    if (i >= 1 && i < 16) {
-                        break;
-                    } else if (i != 16) {
-                        if (i != 17) {
-                            if (i != 18) {
-                                if (i != 19) {
-                                    if (i == 20) {
-                                        break;
-                                    }
-                                } else {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else {
+                } else {
+                    Activity v0 = nm.v0();
+                    e T = LaunchActivity.T();
+                    if (!PhotoViewer.s0().W0()) {
+                        if (T == null) {
+                            x73Var = null;
+                        } else if (!T.hasShownSheet()) {
+                            x73Var = T.getResourceProvider();
+                        }
+                        wie wieVar = x73Var;
+                        if (v0 == null) {
+                            long j4 = this.d;
+                            new h7b(v0, wieVar, j2, 13, fj3.r(i2, j4), new lg(d8fVar, j3, (byte) 0), j4).show();
                             break;
                         }
-                    } else {
-                        break;
                     }
-                } else {
-                    break;
+                    x73Var = new x73();
+                    wie wieVar2 = x73Var;
+                    if (v0 == null) {
+                    }
                 }
                 break;
-            case 10:
-                boolean z = oo6.c0;
-                String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
-                if (i >= 24) {
-                    break;
-                }
-                break;
-            case 13:
-                switch (i) {
-                }
         }
-        return String.format("%02d", Integer.valueOf(i));
-    }
-
-    @Override // vj3
-    public final void g(kd9 kd9Var) {
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
-        }
-        kd9Var.get().getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // f45
-    public final Object k(Object obj) {
-        Integer num = (Integer) obj;
-        switch (this.a) {
-            case 23:
-                return "%s";
-            default:
-                return "%" + (num.intValue() + 1) + "$s";
-        }
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        switch (this.a) {
-            case 8:
-                dfVar.dismiss();
-                break;
-            default:
-                dfVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        SmsReceiver.a(exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z = z31.a;
-        lk4.b("sms listener registered");
-    }
-
-    public /* synthetic */ vh(byte b) {
-        this.a = b;
-    }
-
-    @Override // m58
-    public final void f(o58 o58Var, int i) {
     }
 }

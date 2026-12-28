@@ -1,23 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t16 extends c4 {
-    public static final Parcelable.Creator<t16> CREATOR = new y8g((byte) 0);
+public final class t16 extends b5f {
+    public final Object b;
+    public boolean c;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof t16);
+    public t16(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.c;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        s4h.s(parcel, s4h.r(parcel, 20293));
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.c) {
+            ua5.n();
+            return null;
+        }
+        this.c = true;
+        return this.b;
     }
 }

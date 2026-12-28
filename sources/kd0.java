@@ -1,61 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kd0 {
-    public final String a;
-    public final long b;
-    public final int c;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
 
-    public kd0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kd0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ qd0 d;
+
+    public kd0(qd0 qd0Var, float f, float f2, boolean z) {
+        this.d = qd0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        mta mtaVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        qd0 qd0Var = this.d;
+        qd0Var.Q = floatValue;
+        float V1 = nm.V1(this.a, this.b, floatValue);
+        mtaVar = ((e) qd0Var).simpleActionBar;
+        mtaVar.setTitlesAlpha(qd0Var.Q);
+        if (qd0Var.J && !this.c) {
+            qd0Var.x0(false, 1.0f - qd0Var.Q);
         }
-        if (!(obj instanceof kd0)) {
-            return false;
-        }
-        kd0 kd0Var = (kd0) obj;
-        String str = kd0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (this.b != kd0Var.b) {
-            return false;
-        }
-        int i = kd0Var.c;
-        int i2 = this.c;
-        return i2 == 0 ? i == 0 : g09.c(i2, i);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str == null ? 0 : str.hashCode();
-        long j = this.b;
-        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i2 = this.c;
-        return i ^ (i2 != 0 ? g09.F(i2) : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
-        sb.append("}");
-        return sb.toString();
+        qd0Var.r.setTranslationY(V1);
+        qd0Var.y.setTranslationY(V1);
+        qd0Var.fragmentView.invalidate();
     }
 }

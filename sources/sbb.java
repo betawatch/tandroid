@@ -1,83 +1,33 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sbb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gcb b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sbb extends LinearLayout {
+    public TextView a;
+    public boolean b;
 
-    public /* synthetic */ sbb(gcb gcbVar, byte b) {
-        this.a = b;
-        this.b = gcbVar;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int measuredHeight;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - nm.M(24.0f))) {
+            return;
+        }
+        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ecb ecbVar;
-        byte b = this.a;
-        gcb gcbVar = this.b;
-        switch (b) {
-            case 0:
-                if (gcbVar.T.getAlpha() >= 1.0f) {
-                    gcbVar.k0.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (gcbVar.T.getAlpha() >= 1.0f) {
-                    gcbVar.k0.run();
-                    break;
-                }
-                break;
-            case 2:
-                gcbVar.c((vbb) view);
-                break;
-            case 3:
-                gcbVar.c((vbb) view);
-                break;
-            default:
-                ecb ecbVar2 = (ecb) view;
-                if (!ecbVar2.n) {
-                    TL_stars.StarGift starGift = ecbVar2.r;
-                    if (starGift == null) {
-                        starGift = null;
-                    }
-                    boolean z = true;
-                    if (starGift != null && !ecbVar2.s) {
-                        ecbVar2.a(null, true);
-                        gcbVar.e(true);
-                        break;
-                    } else {
-                        int i = 0;
-                        while (true) {
-                            ecb[] ecbVarArr = gcbVar.n;
-                            if (i < ecbVarArr.length && (ecbVar = ecbVarArr[i]) != view) {
-                                if (ecbVar != null) {
-                                    TL_stars.StarGift starGift2 = ecbVar.r;
-                                    if (starGift2 == null) {
-                                        starGift2 = null;
-                                    }
-                                    if (starGift2 != null) {
-                                        z = false;
-                                    }
-                                }
-                                i++;
-                            }
-                        }
-                        gcbVar.j0.a(new qt9(gcbVar, ecbVar2, (byte) 18), Boolean.valueOf(z));
-                        break;
-                    }
-                } else {
-                    Runnable runnable = gcbVar.l0;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
+    }
+
+    public void setIsLast(boolean z) {
+        this.b = z;
+        requestLayout();
     }
 }

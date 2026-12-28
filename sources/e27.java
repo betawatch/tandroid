@@ -1,41 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c57 b;
-    public final /* synthetic */ TLRPC.Document c;
+public abstract class e27 extends f27 {
+    public final Object a = new Object();
+    public Executor b;
+    public yd3 c;
+    public j17 d;
+    public ArrayList e;
 
-    public /* synthetic */ e27(c57 c57Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = c57Var;
-        this.c = document;
+    public String j() {
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        c57 c57Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    c57Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                }
-            default:
-                try {
-                    c57Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                    return;
-                }
+    public String k() {
+        return null;
+    }
+
+    public final void l(j17 j17Var, ArrayList arrayList) {
+        if (j17Var == null) {
+            i1g.h("groupRoute must not be null");
+            return;
+        }
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new c27(this, this.c, j17Var, arrayList, (byte) 1));
+            } else {
+                this.d = j17Var;
+                this.e = new ArrayList(arrayList);
+            }
         }
     }
+
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

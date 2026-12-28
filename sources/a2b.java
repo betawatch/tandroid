@@ -1,15 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a2b {
-    public final String a;
-    public final String b;
-    public final u1b c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-    public a2b(u1b u1bVar, String str, String str2) {
-        this.c = u1bVar;
-        this.a = str;
-        this.b = str2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class a2b extends Drawable {
+    public Drawable g;
+    public int h;
+    public int i;
+    public final Paint b = new Paint(1);
+    public final Shader[] c = new Shader[2];
+    public final Matrix d = new Matrix();
+    public final sn e = new sn(1.0f, new zya((Object) this, (byte) 7), 0, 420, h63.h);
+    public final RectF f = new RectF();
+    public final boolean a = true;
+
+    public final void a(int i, int i2) {
+        if (this.h == i && this.i == i2) {
+            return;
+        }
+        Shader[] shaderArr = this.c;
+        shaderArr[0] = shaderArr[1];
+        if (this.a) {
+            float M = nm.M(340.0f);
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new RadialGradient(0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        } else {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        }
+        this.e.f(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        rectF.right = rectF.width() + rectF.left;
+        int i = 0;
+        float f = this.e.f(false, 1.0f);
+        while (true) {
+            Shader[] shaderArr = this.c;
+            if (i >= shaderArr.length) {
+                break;
+            }
+            if (shaderArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.d;
+                    matrix.reset();
+                    if (this.a) {
+                        matrix.postTranslate(rectF.centerX(), nm.M(145.0f));
+                    } else {
+                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                    }
+                    shaderArr[i].setLocalMatrix(matrix);
+                    Shader shader = shaderArr[i];
+                    Paint paint = this.b;
+                    paint.setShader(shader);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+                }
+            }
+            i++;
+        }
+        if (this.g != null) {
+            canvas.save();
+            canvas.translate(rectF.centerX(), nm.M(145.0f));
+            xya.a(canvas, 0, this.g, rectF.width(), nm.M(290.0f), 2.0f, 1.0f);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

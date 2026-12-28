@@ -1,115 +1,89 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.Dictation.DictationAsr;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ns3 extends ps3 implements rz2, uy2 {
+    public static final /* synthetic */ long n = ny.a.objectFieldOffset(ns3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
+    public final kz2 d;
+    public final vy2 e;
+    public Object f;
+    public final Object h;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ns3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ xs3 c;
-
-    public /* synthetic */ ns3(boolean z, xs3 xs3Var, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = xs3Var;
+    public ns3(kz2 kz2Var, vy2 vy2Var) {
+        super(-1);
+        this.d = kz2Var;
+        this.e = vy2Var;
+        this.f = l1g.a;
+        this.h = wfg.b(vy2Var.getContext());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        CountDownLatch e;
-        int i2 = 0;
-        boolean z = false;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                boolean z3 = this.b;
-                xs3 xs3Var = this.c;
-                xs3[] xs3VarArr = DictationAsr.a;
-                if (z3 == (xs3Var.f != 0)) {
-                    ArrayList arrayList = new ArrayList(xs3Var.o);
-                    xs3Var.o.clear();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((ys3) obj).a(z3);
-                    }
-                    return;
-                }
-                return;
-            default:
-                final boolean z4 = this.b;
-                xs3 xs3Var2 = this.c;
-                DictationAsr.D().mkdirs();
-                if (cu3.d() && (e = cu3.e()) != null) {
-                    try {
-                        e.await(20000L, TimeUnit.MILLISECONDS);
-                    } catch (InterruptedException unused) {
-                    }
-                }
-                final ArrayList a = cu3.a();
-                Future submit = DictationAsr.g.submit(new Callable() { // from class: rs3
-                    @Override // java.util.concurrent.Callable
-                    public final Object call() {
-                        ArrayList arrayList2 = a;
-                        boolean z5 = z4;
-                        xs3[] xs3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.G("silero_vad.onnx", cu3.f(arrayList2, "silero-vad"), null, z5));
-                    }
-                });
-                int G = DictationAsr.G(xs3Var2.b(), cu3.f(a, xs3Var2.c), xs3Var2, z4);
-                try {
-                    i = ((Integer) submit.get()).intValue();
-                } catch (Exception unused2) {
-                    i = -1;
-                }
-                int[] iArr = {i, G};
-                boolean z5 = true;
-                int i3 = 0;
-                boolean z6 = false;
-                while (i3 < 2) {
-                    int i4 = iArr[i3];
-                    boolean z7 = z5;
-                    if (i4 < 0) {
-                        z7 = false;
-                    }
-                    if (i4 > 0) {
-                        z6 = true;
-                    }
-                    i3++;
-                    z5 = z7;
-                    z6 = z6;
-                }
-                xs3Var2.m = false;
-                if (z5) {
-                    wp7.g1().edit().putLong("tinyasr_checked_" + xs3Var2.a, System.currentTimeMillis()).apply();
-                }
-                boolean N = DictationAsr.N(xs3Var2);
-                synchronized (xs3Var2.p) {
-                    if (N) {
-                        Iterator it = xs3Var2.p.iterator();
-                        while (it.hasNext()) {
-                            DictationAsr.f0((String) it.next());
-                        }
-                    }
-                    xs3Var2.p.clear();
-                }
-                if (!N) {
-                    an.h3(new ns3(z2 ? 1 : 0, xs3Var2, z ? 1 : 0));
-                } else if (z6 || xs3Var2.f == 0) {
-                    xs3Var2.l = true;
-                    DictationAsr.e.execute(new ss3(xs3Var2, (byte) 0));
-                }
-                DictationAsr.v();
-                return;
+    @Override // rz2
+    public final rz2 getCallerFrame() {
+        return this.e;
+    }
+
+    @Override // uy2
+    public final hz2 getContext() {
+        return this.e.getContext();
+    }
+
+    @Override // ps3
+    public final Object i() {
+        Object obj = this.f;
+        this.f = l1g.a;
+        return obj;
+    }
+
+    @Override // uy2
+    public final void resumeWith(Object obj) {
+        Throwable a = jm9.a(obj);
+        Object ur2Var = a == null ? obj : new ur2(a, false);
+        vy2 vy2Var = this.e;
+        hz2 context = vy2Var.getContext();
+        kz2 kz2Var = this.d;
+        if (kz2Var.e(context)) {
+            this.f = ur2Var;
+            this.c = 0;
+            kz2Var.d(vy2Var.getContext(), this);
+            return;
         }
+        f84 a2 = eme.a();
+        if (a2.c >= 4294967296L) {
+            this.f = ur2Var;
+            this.c = 0;
+            vt vtVar = a2.e;
+            if (vtVar == null) {
+                vtVar = new vt();
+                a2.e = vtVar;
+            }
+            vtVar.addLast(this);
+            return;
+        }
+        a2.j(true);
+        try {
+            hz2 context2 = vy2Var.getContext();
+            Object c = wfg.c(context2, this.h);
+            try {
+                vy2Var.resumeWith(obj);
+                while (a2.m()) {
+                }
+            } finally {
+                wfg.a(context2, c);
+            }
+        } finally {
+            try {
+            } finally {
+            }
+        }
+    }
+
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + lb3.b(this.e) + ']';
+    }
+
+    @Override // ps3
+    public final uy2 d() {
+        return this;
     }
 }

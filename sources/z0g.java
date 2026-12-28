@@ -1,67 +1,121 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import android.os.WorkSource;
+import android.util.Log;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class z0g {
-    public static xj3 a(j23 j23Var, j15 j15Var) {
-        xj3 xj3Var = new xj3(hlg.b(j23Var, o94.a), true);
-        xj3Var.R(m23.a, xj3Var, j15Var);
-        return xj3Var;
-    }
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final Method d;
+    public static Boolean e;
 
-    public static x8b b(j23 j23Var, j15 j15Var) {
-        x8b x8bVar = new x8b(hlg.b(j23Var, o94.a), true);
-        x8bVar.R(m23.a, x8bVar, j15Var);
-        return x8bVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static final Object c(b23 b23Var, j15 j15Var, o13 o13Var) {
-        Unsafe unsafe;
-        long j;
-        b23 context = o13Var.getContext();
-        b23 plus = !((Boolean) b23Var.fold(Boolean.FALSE, new hr2((byte) 2))).booleanValue() ? context.plus(b23Var) : hlg.a(context, b23Var, false);
-        pxg.a(plus);
-        if (plus == context) {
-            gba gbaVar = new gba(o13Var, plus);
-            return v8h.a(gbaVar, gbaVar, j15Var);
+    static {
+        Method method;
+        Method method2;
+        Method method3;
+        Method method4;
+        Class<?> cls = Integer.TYPE;
+        Process.myUid();
+        try {
+            method = WorkSource.class.getMethod("add", cls);
+        } catch (Exception unused) {
+            method = null;
         }
-        qr5 qr5Var = qr5.a;
-        if (g46.a(plus.get(qr5Var), context.get(qr5Var))) {
-            wbe wbeVar = new wbe(o13Var, plus);
-            b23 b23Var2 = wbeVar.d;
-            Object c = bof.c(b23Var2, null);
+        a = method;
+        try {
+            method2 = WorkSource.class.getMethod("add", cls, String.class);
+        } catch (Exception unused2) {
+            method2 = null;
+        }
+        b = method2;
+        try {
+            method3 = WorkSource.class.getMethod("size", null);
+        } catch (Exception unused3) {
+            method3 = null;
+        }
+        c = method3;
+        try {
+            WorkSource.class.getMethod("get", cls);
+        } catch (Exception unused4) {
+        }
+        try {
+            WorkSource.class.getMethod("getName", cls);
+        } catch (Exception unused5) {
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
             try {
-                return v8h.a(wbeVar, wbeVar, j15Var);
-            } finally {
-                bof.a(b23Var2, c);
+                WorkSource.class.getMethod("createWorkChain", null);
+            } catch (Exception e2) {
+                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
             }
         }
-        ov3 ov3Var = new ov3(o13Var, plus);
-        try {
-            m9f.a(hwg.a(((hi0) j15Var).create(ov3Var, ov3Var)), fce.a);
-            do {
-                unsafe = cz.a;
-                j = ov3.f;
-                int intVolatile = unsafe.getIntVolatile(ov3Var, j);
-                if (intVolatile != 0) {
-                    if (intVolatile != 2) {
-                        ujd.b("Already suspended");
-                        return null;
-                    }
-                    Object a = blf.a(ov3Var.v());
-                    if (a instanceof iu2) {
-                        throw ((iu2) a).a;
-                    }
-                    return a;
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
+            } catch (Exception e3) {
+                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                method4 = WorkSource.class.getMethod("isEmpty", null);
+                try {
+                    method4.setAccessible(true);
+                } catch (Exception unused6) {
                 }
-            } while (!unsafe.compareAndSwapInt(ov3Var, j, 0, 1));
-            return k23.a;
-        } catch (Throwable th) {
-            ov3Var.resumeWith(new pu9(th));
-            throw th;
+            } catch (Exception unused7) {
+            }
+            d = method4;
+            e = null;
+        }
+        method4 = null;
+        d = method4;
+        e = null;
+    }
+
+    public static void a(WorkSource workSource, int i, String str) {
+        Method method = b;
+        if (method != null) {
+            if (str == null) {
+                str = "";
+            }
+            try {
+                method.invoke(workSource, Integer.valueOf(i), str);
+                return;
+            } catch (Exception e2) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
+                return;
+            }
+        }
+        Method method2 = a;
+        if (method2 != null) {
+            try {
+                method2.invoke(workSource, Integer.valueOf(i));
+            } catch (Exception e3) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
+            }
+        }
+    }
+
+    public static synchronized boolean b(Context context) {
+        synchronized (z0g.class) {
+            Boolean bool = e;
+            if (bool != null) {
+                return bool.booleanValue();
+            }
+            if (context == null) {
+                return false;
+            }
+            boolean z = pe.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0;
+            e = Boolean.valueOf(z);
+            return z;
         }
     }
 }

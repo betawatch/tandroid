@@ -1,38 +1,138 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class df9 {
-    public static final df9 a;
-    public static final /* synthetic */ df9[] b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class df9 extends l05 {
+    public View a;
+    public final /* synthetic */ h16 b;
 
-    static {
-        df9 df9Var = new df9("DEFAULT", 0);
-        a = df9Var;
-        df9 df9Var2 = new df9("UNMETERED_ONLY", 1);
-        df9 df9Var3 = new df9("UNMETERED_OR_DAILY", 2);
-        df9 df9Var4 = new df9("FAST_IF_RADIO_AWAKE", 3);
-        df9 df9Var5 = new df9("NEVER", 4);
-        df9 df9Var6 = new df9("UNRECOGNIZED", 5);
-        b = new df9[]{df9Var, df9Var2, df9Var3, df9Var4, df9Var5, df9Var6};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, df9Var);
-        sparseArray.put(1, df9Var2);
-        sparseArray.put(2, df9Var3);
-        sparseArray.put(3, df9Var4);
-        sparseArray.put(4, df9Var5);
-        sparseArray.put(-1, df9Var6);
+    public df9(h16 h16Var) {
+        this.b = h16Var;
     }
 
-    public static df9 valueOf(String str) {
-        return (df9) Enum.valueOf(df9.class, str);
+    @Override // l05
+    public final boolean a() {
+        return ((kf9) this.b.b).a1 != null;
     }
 
-    public static df9[] values() {
-        return (df9[]) b.clone();
+    public final void b(View view, MotionEvent motionEvent) {
+        kf9 kf9Var = (kf9) this.b.b;
+        if (view != null) {
+            if (kf9Var.X0 == null && kf9Var.Y0 == null) {
+                return;
+            }
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            kf9Var.s1(view, x, y, true);
+            int i = kf9Var.Q1;
+            if (kf9Var.T1 && i != -1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                ye9 ye9Var = kf9Var.X0;
+                if (ye9Var != null) {
+                    ye9Var.f(i, view);
+                } else {
+                    ze9 ze9Var = kf9Var.Y0;
+                    if (ze9Var != null) {
+                        ze9Var.e(x - view.getX(), y - view.getY(), i, view);
+                    }
+                }
+            }
+            cf9 cf9Var = new cf9(this, view, i, x, y);
+            kf9Var.U1 = cf9Var;
+            nm.i3(cf9Var, ViewConfiguration.getPressedStateDuration());
+            ey4 ey4Var = kf9Var.g1;
+            if (ey4Var != null) {
+                nm.r(ey4Var);
+                kf9Var.g1 = null;
+                kf9Var.P1 = null;
+                kf9Var.R1 = false;
+                kf9Var.v1(view, motionEvent);
+            }
+        }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        ze9 ze9Var;
+        kf9 kf9Var = (kf9) this.b.b;
+        View view = this.a;
+        if (view == null || (ze9Var = kf9Var.Y0) == null || !ze9Var.z(view)) {
+            return false;
+        }
+        kf9Var.Y0.r(this.a, motionEvent.getX(), motionEvent.getY());
+        this.a = null;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        int i;
+        kf9 kf9Var = (kf9) this.b.b;
+        View view = kf9Var.P1;
+        if (view == null || (i = kf9Var.Q1) == -1) {
+            return;
+        }
+        af9 af9Var = kf9Var.Z0;
+        if (af9Var != null) {
+            if (af9Var.f(i, view)) {
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(2);
+                return;
+            }
+            return;
+        }
+        bf9 bf9Var = kf9Var.a1;
+        if (bf9Var == null || !bf9Var.e(motionEvent.getX() - kf9Var.P1.getX(), motionEvent.getY() - kf9Var.P1.getY(), i, view)) {
+            return;
+        }
+        try {
+            view.performHapticFeedback(0);
+        } catch (Exception unused2) {
+        }
+        view.sendAccessibilityEvent(2);
+        kf9Var.b1 = true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        ze9 ze9Var;
+        View view = this.a;
+        if (view == null || (ze9Var = ((kf9) this.b.b).Y0) == null || !ze9Var.z(view)) {
+            return false;
+        }
+        b(this.a, motionEvent);
+        this.a = null;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        kf9 kf9Var = (kf9) this.b.b;
+        View view = kf9Var.P1;
+        if (view != null) {
+            ze9 ze9Var = kf9Var.Y0;
+            if (ze9Var != null && ze9Var.z(view)) {
+                this.a = kf9Var.P1;
+                return false;
+            }
+            b(kf9Var.P1, motionEvent);
+        }
+        return false;
     }
 }

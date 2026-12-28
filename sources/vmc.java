@@ -1,25 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class vmc extends TLObject {
-    public long bot_id;
-    public String credentials_title;
-    public String currency;
-    public int date;
-    public String description;
-    public TLRPC.TL_paymentRequestedInfo info;
-    public TLRPC.TL_invoice invoice;
-    public TLRPC.WebDocument photo;
-    public long provider_id;
-    public m7c shipping;
-    public long tip_amount;
-    public String title;
-    public long total_amount;
-    public String transaction_id;
-    public ArrayList<TLRPC.User> users = new ArrayList<>();
+public final class vmc extends umc {
+    public byte[] salt;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "securePasswordKdfAlgoPBKDF2HMACSHA512iter100000";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.salt = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1141711456);
+        outputSerializedData.writeByteArray(this.salt);
+    }
 }

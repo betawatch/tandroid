@@ -1,29 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class o9e {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public o9e(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class o9e extends TLMethod {
+    public boolean dark;
+    private int flags;
+    public int id;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ihd) TLObject.TLdeserialize("stats.storyStats", 1355613820 != i ? null : new ihd(), inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stats.getStoryStats";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(927985472);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

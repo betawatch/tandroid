@@ -1,94 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ic9 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+public final /* synthetic */ class ic9 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vc9 b;
 
-    public ic9(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(an.o());
-        setOutlineProvider(null);
-        i9h.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = an.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(2.0f));
+    public /* synthetic */ ic9(vc9 vc9Var, byte b) {
+        this.a = b;
+        this.b = vc9Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c || this.d != 0.0f) {
-            int measuredWidth = getMeasuredWidth() - an.M(11.0f);
-            float f = measuredWidth;
-            float M = an.M(3.0f);
-            float M2 = an.M(8.0f) + measuredWidth;
-            float M3 = an.M(11.0f);
-            RectF rectF = this.a;
-            rectF.set(f, M, M2, M3);
-            int min = Math.min(q28.d4, (int) (this.d * 255.0f));
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-                long j = currentTimeMillis - this.e;
-                int i = (int) (this.f + ((360 * j) / 2000.0f));
-                this.f = i - ((i / 360) * 360);
-                boolean z = this.c;
-                float f2 = this.d;
-                if (z) {
-                    if (f2 < 1.0f) {
-                        float f3 = (j / 200.0f) + f2;
-                        this.d = f3;
-                        if (f3 > 1.0f) {
-                            this.d = 1.0f;
-                        }
-                    }
-                } else if (f2 > 0.0f) {
-                    float f4 = f2 - (j / 200.0f);
-                    this.d = f4;
-                    if (f4 < 0.0f) {
-                        this.d = 0.0f;
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        vc9 vc9Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = vc9Var.d;
+                vc9Var.b.getClass();
+                int U = RecyclerView.U(view);
+                if (U >= 0 && U < arrayList.size() && (view instanceof tc9)) {
+                    ((tc9) view).f(((mc9) arrayList.get(U)).c, true);
+                    break;
+                }
+                break;
+            default:
+                if (view instanceof tc9) {
+                    tc9 tc9Var = (tc9) view;
+                    sc9 sc9Var = tc9Var.b;
+                    tc9Var.R = false;
+                    sc9Var.setAlpha(1.0f);
+                    if (!vc9Var.R0) {
+                        tc9Var.c();
+                        break;
+                    } else {
+                        sc9Var.setScaleX(tc9Var.M * (tc9Var.x ? 0.76f : 1.0f));
+                        sc9Var.setScaleY(tc9Var.M * (tc9Var.x ? 0.76f : 1.0f));
+                        break;
                     }
                 }
-            }
-            this.e = currentTimeMillis;
-            postInvalidateOnAnimation();
+                break;
         }
-    }
-
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
     }
 }

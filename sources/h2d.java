@@ -2,27 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h2d extends TLMethod {
-    public String import_head;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (alc) TLObject.TLdeserialize("messages.historyImportParsed", 1578088377 != i ? null : new alc(), inputSerializedData, i, z);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h2d extends f2d {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "webDocumentNoProxy";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.checkHistoryImport";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.attributes = Vector.deserialize(inputSerializedData, new wbe((byte) 8), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1140726259);
-        outputSerializedData.writeString(this.import_head);
+        outputSerializedData.writeInt32(-104284986);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.size);
+        outputSerializedData.writeString(this.mime_type);
+        Vector.serialize(outputSerializedData, this.attributes);
     }
 }

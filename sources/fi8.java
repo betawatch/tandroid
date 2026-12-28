@@ -1,120 +1,106 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fi8 implements TextWatcher {
+public final /* synthetic */ class fi8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+    public final /* synthetic */ PhotoViewer b;
 
-    public /* synthetic */ fi8(p pVar, byte b) {
+    public /* synthetic */ fi8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.b = pVar;
+        this.b = photoViewer;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        String str2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        p pVar = this.b;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                if (pVar.g0 != 0 && editable.length() == pVar.g0) {
-                    pVar.O0(false);
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.l3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                CropAreaView cropAreaView = photoViewer.G1.b.a;
+                float V1 = nm.V1(photoViewer.c6, photoViewer.g6, photoViewer.n6);
+                float V12 = nm.V1(photoViewer.Z5, photoViewer.e6, photoViewer.n6);
+                float V13 = nm.V1(photoViewer.a6, photoViewer.f6, photoViewer.n6);
+                cropAreaView.r0 = 0.0f;
+                cropAreaView.s0 = V1;
+                cropAreaView.t0 = V12;
+                cropAreaView.u0 = V13;
+                cropAreaView.invalidate();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.E2();
+                break;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 6:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                rk8 rk8Var = photoViewer.P1;
+                if (rk8Var != null) {
+                    rk8Var.H0.invalidate();
                     break;
                 }
+                break;
+            case 7:
+                Drawable[] drawableArr8 = PhotoViewer.i9;
+                photoViewer.P1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 8:
+                Drawable[] drawableArr9 = PhotoViewer.i9;
+                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 9:
+                Drawable[] drawableArr10 = PhotoViewer.i9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.b6 = floatValue;
+                rk8 rk8Var2 = photoViewer.P1;
+                if (rk8Var2 != null && Math.abs(floatValue - rk8Var2.C1) > 0.1f) {
+                    rk8Var2.C1 = floatValue;
+                    rk8Var2.r0(rk8Var2.m0, rk8Var2.n0, rk8Var2.o0, rk8Var2.r0, rk8Var2.s0);
+                }
+                photoViewer.i0.invalidate();
+                break;
+            case 10:
+                Drawable[] drawableArr11 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.I0();
+                break;
+            case 11:
+                Drawable[] drawableArr12 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 12:
+                Drawable[] drawableArr13 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 13:
+                Drawable[] drawableArr14 = PhotoViewer.i9;
+                photoViewer.a1[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
                 break;
             default:
-                HashMap hashMap = pVar.c;
-                if (!pVar.q0) {
-                    pVar.q0 = true;
-                    String i = wm8.i(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(i);
-                    gs5 gs5Var = (gs5) pVar.f[9];
-                    if (i.length() == 0) {
-                        gs5Var.setHintText((String) null);
-                        gs5Var.setHint(oo6.M0(2131746937, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        String str3 = i.substring(i2) + pVar.f[9].getText().toString();
-                                        pVar.f[8].setText(substring);
-                                        str = str3;
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + pVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str4 = (String) hashMap.get(i);
-                        if (str4 == null || pVar.a.indexOf(str4) == -1 || (str2 = (String) pVar.d.get(i)) == null) {
-                            gs5Var.setHintText((String) null);
-                            gs5Var.setHint(oo6.M0(2131746937, null));
-                        } else {
-                            gs5Var.setHintText(str2.replace('X', (char) 8211));
-                            gs5Var.setHint((CharSequence) null);
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            gs5Var.requestFocus();
-                            gs5Var.setText(str);
-                            gs5Var.setSelection(gs5Var.length());
-                        }
-                    }
-                    pVar.q0 = false;
-                    break;
-                }
+                Drawable[] drawableArr15 = PhotoViewer.i9;
+                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

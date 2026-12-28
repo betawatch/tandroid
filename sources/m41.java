@@ -1,10 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class m41 extends p51 {
-    @Override // p51
-    public final p51 j() {
-        return this;
+public final class m41 extends j31 {
+    public final ie0 a;
+    public final kd6 b;
+    public final kd6 c;
+    public final LinearLayout d;
+
+    public m41(wie wieVar, Context context, boolean z) {
+        super(context, wieVar);
+        ik ikVar;
+        ie0 ie0Var = new ie0(context, false);
+        this.a = ie0Var;
+        ie0Var.setStyle(11);
+        ie0Var.setAvatarsTextSize(nm.M(18.0f));
+        addView(ie0Var, nqh.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        if (z) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.d = linearLayout;
+            linearLayout.setOrientation(1);
+            addView(linearLayout, nqh.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            ik ikVar2 = new ik(context, null, (byte) 4);
+            this.b = ikVar2;
+            yv7.i(ikVar2);
+            Typeface typeface = Typeface.SANS_SERIF;
+            ikVar2.setTypeface(typeface);
+            ikVar2.setTextSize(1, 14.0f);
+            ikVar2.setTypeface(nm.o());
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            ikVar2.setEllipsize(truncateAt);
+            ikVar2.setMaxLines(1);
+            linearLayout.addView(ikVar2);
+            kd6 kd6Var = new kd6(context, null);
+            this.c = kd6Var;
+            kd6Var.setTypeface(typeface);
+            kd6Var.setTextSize(1, 12.0f);
+            kd6Var.setEllipsize(truncateAt);
+            kd6Var.setSingleLine(false);
+            kd6Var.setMaxLines(3);
+            cke.G(kd6Var, aje.pj, wieVar);
+            linearLayout.addView(kd6Var, nqh.t(-2, -2, 0, 0, 0, 0, 0));
+            ikVar = ikVar2;
+        } else {
+            ikVar = new ik(context, null, (byte) 3);
+            this.b = ikVar;
+            yv7.i(ikVar);
+            ikVar.setTypeface(Typeface.SANS_SERIF);
+            ikVar.setTextSize(1, 15.0f);
+            ikVar.setEllipsize(TextUtils.TruncateAt.END);
+            ikVar.setPadding(0, nm.M(8.0f), 0, nm.M(8.0f));
+            ikVar.setGravity(ki6.a0 ? 5 : 3);
+            addView(ikVar, nqh.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
+        }
+        cke.G(ikVar, aje.pj, wieVar);
+        setTextColor(getThemedColor(aje.qj));
+        setBackground(getThemedColor(aje.oj));
+    }
+
+    @Override // s31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
+        kd6 kd6Var = this.c;
+        if (kd6Var != null) {
+            kd6Var.setTextColor(i);
+        }
     }
 }

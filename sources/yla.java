@@ -1,85 +1,42 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class yla implements vn1 {
-    @Override // vn1
-    public final boolean X0(yn1 yn1Var, float f, float f2) {
-        return false;
+public final class yla implements vo3 {
+    public final /* synthetic */ rma a;
+
+    public yla(rma rmaVar) {
+        this.a = rmaVar;
     }
 
-    @Override // vn1
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // vn1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // vn1
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // vn1
-    public final e y() {
-        return null;
-    }
-
-    @Override // vn1
-    public final void b0(long j) {
-    }
-
-    @Override // vn1
-    public final void g0(yn1 yn1Var) {
-    }
-
-    @Override // vn1
-    public final void k(yn1 yn1Var) {
-    }
-
-    @Override // vn1
-    public final void p(yn1 yn1Var) {
-    }
-
-    @Override // vn1
-    public final void v0(yn1 yn1Var) {
-    }
-
-    @Override // vn1
-    public final void w0(yn1 yn1Var) {
-    }
-
-    @Override // vn1
-    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // vn1
-    public final void G(yn1 yn1Var, int i) {
-    }
-
-    @Override // vn1
-    public final void m(yn1 yn1Var, String str) {
-    }
-
-    @Override // vn1
-    public final void W0(yn1 yn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // vn1
-    public final void o(yn1 yn1Var, int i, int i2) {
-    }
-
-    @Override // vn1
-    public final void z0(qd2 qd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // vn1
-    public final void D(yn1 yn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // vo3
+    public final void a(xo6 xo6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((wo3) arrayList.get(i)).a;
+            if ((tLObject instanceof tub) && !pe2.B((tub) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        rma rmaVar = this.a;
+        rmaVar.y2 = arrayList;
+        for (int i2 = 0; i2 < rmaVar.y2.size(); i2++) {
+            wo3 wo3Var = (wo3) rmaVar.y2.get(i2);
+            TLObject tLObject2 = wo3Var.a;
+            if (tLObject2 instanceof qzc) {
+                gj7.w1(rmaVar.a).p4((qzc) wo3Var.a, true, false);
+            } else if (tLObject2 instanceof tub) {
+                gj7.w1(rmaVar.a).h4((tub) wo3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                gj7.w1(rmaVar.a).m4((TLRPC.EncryptedChat) wo3Var.a, true);
+            }
+        }
+        rmaVar.G1.f();
     }
 }

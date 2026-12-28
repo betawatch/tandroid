@@ -1,36 +1,15 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class b46 {
-    public static final Charset a;
-    public static final byte[] b;
+public interface b46 extends z36, lx4 {
+    boolean isExternal();
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new bp2(bArr, 0, 0, false).e(0);
-        } catch (p46 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
+    boolean isInfix();
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        j9f.i(str);
-    }
+    boolean isInline();
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
+    boolean isOperator();
+
+    boolean isSuspend();
 }

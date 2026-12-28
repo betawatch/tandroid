@@ -1,31 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class pi5 extends xq {
-    public final /* synthetic */ nl5 c;
+import android.content.Context;
 
-    public pi5(nl5 nl5Var) {
-        this.c = nl5Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pi5 extends hua {
+    public float R0;
+    public final /* synthetic */ int S0;
+    public final /* synthetic */ si5 T0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pi5(si5 si5Var, Context context, int i) {
+        super(context);
+        this.T0 = si5Var;
+        this.S0 = i;
     }
 
-    @Override // xq
-    public final int i(int i) {
-        il5 il5Var;
-        int i2;
-        int i3;
-        int i4 = nl5.t5 ? 6 : 2;
-        if (nl5.u5 || i < (i2 = (il5Var = this.c.H1).K) || i >= (i3 = il5Var.L)) {
-            return i4;
+    @Override // android.view.View
+    public final float getAlpha() {
+        return this.R0;
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        this.R0 = f;
+        si5 si5Var = this.T0;
+        hua[] huaVarArr = si5Var.d;
+        if (this.S0 != 4) {
+            super.setAlpha((1.0f - huaVarArr[4].getFullAlpha()) * f);
+            return;
         }
-        int i5 = i3 - i2;
-        int i6 = (i != i3 - 1 || (!nl5.t5 && i5 % 2 == 0)) ? 1 : 2;
-        if (!nl5.t5) {
-            return i6;
+        float fullAlpha = huaVarArr[4].getFullAlpha();
+        if (si5Var.c()) {
+            float f2 = si5Var.i0;
+            if (f2 > 0.0f) {
+                super.setAlpha(1.0f - f2);
+                return;
+            }
         }
-        if (i5 == 1) {
-            return 6;
+        if (fullAlpha > 0.0f) {
+            super.setAlpha(Math.max(f, fullAlpha));
+        } else {
+            super.setAlpha(f);
         }
-        return i5 == 2 ? 3 : 2;
+    }
+
+    @Override // hua
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            hua[] huaVarArr = this.T0.d;
+            if (i >= huaVarArr.length) {
+                return;
+            }
+            hua huaVar = huaVarArr[i];
+            huaVar.setAlpha(huaVar.getAlpha());
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (this.S0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

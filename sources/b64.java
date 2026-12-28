@@ -1,40 +1,55 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class b64 implements TransformationMethod {
-    public final TransformationMethod a;
+public final class b64 implements ListIterator {
+    public static final b64 a = new b64();
 
-    public b64(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // android.text.method.TransformationMethod
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
-        }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence == null || e44.a().b() != 1) {
-            return charSequence;
-        }
-        e44 a = e44.a();
-        a.getClass();
-        return a.e(0, charSequence.length(), charSequence);
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final boolean hasNext() {
+        return false;
     }
 
-    @Override // android.text.method.TransformationMethod
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return 0;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return -1;
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

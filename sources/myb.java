@@ -1,44 +1,58 @@
 // default package
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class myb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class myb extends TLObject {
+    public q1c ai_style;
+    public int date;
+    public long effect;
+    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+    public int flags;
+    public String message;
+    public boolean no_webpage;
+    public t6c reply_to;
+    public ylc rich_message;
+    public gsc suggested_post;
 
-    public myb(bf7 bf7Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = bf7Var;
-        this.b = onMenuItemClickListener;
-    }
-
-    @Override // android.view.MenuItem.OnMenuItemClickListener
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    mvd.j(e);
-                }
-                return z;
+    public static myb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject sybVar;
+        switch (i) {
+            case -1763006997:
+                sybVar = new syb();
+                break;
+            case nyb.constructor /* -1666067206 */:
+                sybVar = new nyb();
+                break;
+            case -1169445179:
+                sybVar = new pyb((byte) 1);
+                break;
+            case TLRPC.TL_draftMessage_layer165.constructor /* -40996577 */:
+                sybVar = new TLRPC.TL_draftMessage_layer165();
+                break;
+            case 453805082:
+                sybVar = new pyb((byte) 0);
+                break;
+            case 583289800:
+                sybVar = new oyb();
+                break;
+            case 761606687:
+                sybVar = new ryb();
+                break;
+            case 1070397423:
+                sybVar = new qyb();
+                break;
+            case 1627271828:
+                sybVar = new tyb();
+                break;
             default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((bf7) this.c).f(menuItem));
+                sybVar = null;
+                break;
         }
-    }
-
-    public /* synthetic */ myb() {
+        return (myb) TLObject.TLdeserialize("DraftMessage", sybVar, inputSerializedData, i, z);
     }
 }

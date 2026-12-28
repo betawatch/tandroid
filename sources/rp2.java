@@ -1,153 +1,66 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.TextureView;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class rp2 {
-    public int a;
-    public final go b;
-    public final ImageReceiver c;
-    public qp2 d;
-    public TextureView e;
-    public boolean f;
-    public hp2 h;
-    public boolean m;
-    public vqb n;
-    public ValueAnimator o;
-    public final /* synthetic */ sp2 p;
-    public volatile long g = -1;
-    public boolean i = false;
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public float l = 1.0f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rp2 extends hl8 {
+    public final /* synthetic */ tp2 a;
 
-    public rp2(sp2 sp2Var) {
-        this.p = sp2Var;
-        this.b = new go(sp2Var, 0L, 1200L, c93.g);
-        this.c = new ImageReceiver(sp2Var);
+    public rp2(tp2 tp2Var) {
+        this.a = tp2Var;
     }
 
-    public final void a(vqb vqbVar) {
-        float f;
-        qp2 qp2Var = this.d;
-        if (qp2Var != null) {
-            qp2Var.pause();
-            this.d.release(null);
-            this.d = null;
-        }
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            an.F2(textureView);
-            this.e = null;
-        }
-        byte b = 0;
-        this.f = false;
-        this.n = vqbVar;
-        StringBuilder sb = new StringBuilder();
-        Point point = an.q;
-        sb.append((int) Math.ceil(point.x / an.p));
-        sb.append("_");
-        sb.append((int) Math.ceil(point.y / an.p));
-        String k = w50.k(sb, (vqbVar == null || !vqbVar.K) ? "" : "_g", "_exif");
-        vqb vqbVar2 = this.n;
-        sp2 sp2Var = this.p;
-        ImageReceiver imageReceiver = this.c;
-        if (vqbVar2 == null) {
-            imageReceiver.f();
-        } else if (vqbVar2.K) {
-            Bitmap bitmap = vqbVar2.M0;
-            if (bitmap != null) {
-                imageReceiver.e0(bitmap);
-            } else {
-                Bitmap bitmap2 = vqbVar2.b1;
-                if (bitmap2 != null) {
-                    imageReceiver.e0(bitmap2);
-                } else {
-                    String str = vqbVar2.N;
-                    if (str != null) {
-                        imageReceiver.d0(str, k, null, null, 0L);
-                    } else {
-                        imageReceiver.f();
-                    }
-                }
-            }
-            TextureView textureView2 = new TextureView(sp2Var.getContext());
-            this.e = textureView2;
-            sp2Var.addView(textureView2);
-            qp2 qp2Var2 = new qp2(this, b);
-            this.d = qp2Var2;
-            qp2Var2.allowMultipleInstances(true);
-            this.d.with(this.e);
-            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
-            qp2 qp2Var3 = this.d;
-            if (!sp2Var.z0) {
-                vqb vqbVar3 = this.n;
-                if (!vqbVar3.Y && sp2Var.r0) {
-                    f = vqbVar3.P;
-                    qp2Var3.setVolume(f);
-                    if (sp2Var.r0 || sp2Var.u0) {
-                        this.d.play();
-                    } else {
-                        this.d.pause();
-                    }
-                }
-            }
-            f = 0.0f;
-            qp2Var3.setVolume(f);
-            if (sp2Var.r0) {
-            }
-            this.d.play();
-        } else {
-            imageReceiver.d0(vqbVar2.L.getAbsolutePath(), k, null, null, 0L);
-        }
-        sp2Var.invalidate();
+    @Override // hl8, nl8
+    public final void F() {
+        this.a.x.getImageReceiver().t0(true, true);
     }
 
-    public final void b(hp2 hp2Var, boolean z) {
-        hp2 hp2Var2 = this.h;
-        if (hp2Var != null) {
-            this.h = hp2Var;
-        }
-        ValueAnimator valueAnimator = this.o;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o = null;
-        }
-        RectF rectF = this.k;
-        sp2 sp2Var = this.p;
-        if (z) {
-            boolean z2 = this.i;
-            RectF rectF2 = this.j;
-            if (z2) {
-                an.Z1(this.l, rectF2, rectF, rectF2);
-            } else {
-                sp2Var.k(rectF2, hp2Var);
+    @Override // hl8, nl8
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        if (fileLocation != null) {
+            tp2 tp2Var = this.a;
+            tub O0 = tp2Var.getMessagesController().O0(Long.valueOf(tp2Var.c));
+            if (O0 == null || (chatPhoto = O0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
             }
-            if (hp2Var == null) {
-                sp2Var.k(rectF, hp2Var2);
-            } else {
-                sp2Var.j(rectF, hp2Var);
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                tp2Var.x.getLocationInWindow(iArr);
+                ol8 ol8Var = new ol8();
+                ol8Var.b = iArr[0];
+                ol8Var.c = iArr[1];
+                cg0 cg0Var = tp2Var.x;
+                ol8Var.d = cg0Var;
+                ImageReceiver imageReceiver = cg0Var.getImageReceiver();
+                ol8Var.a = imageReceiver;
+                ol8Var.f = -tp2Var.c;
+                ol8Var.e = imageReceiver.o();
+                ol8Var.g = -1L;
+                ol8Var.h = tp2Var.x.getImageReceiver().y();
+                ol8Var.k = 1.0f;
+                ol8Var.p = true;
+                return ol8Var;
             }
-            this.l = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.o = ofFloat;
-            ofFloat.addUpdateListener(new ug0(this, (byte) 2));
-            this.o.addListener(new pi2((Object) this, (byte) 4));
-            this.o.setInterpolator(c93.h);
-            this.o.setDuration(360L);
-            this.o.start();
-        } else {
-            sp2Var.j(rectF, hp2Var);
-            this.l = 1.0f;
         }
-        sp2Var.invalidate();
-        this.i = true;
+        return null;
+    }
+
+    @Override // hl8, nl8
+    public final void g(String str, String str2, boolean z) {
+        this.a.J.p(str, str2, z);
+    }
+
+    @Override // hl8, nl8
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // hl8, nl8
+    public final int x() {
+        return 1;
     }
 }

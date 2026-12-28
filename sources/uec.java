@@ -4,48 +4,28 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uec extends TLObject {
-    public boolean active;
-    public boolean deletable;
-    public boolean editable;
-    public boolean expired;
-    private int flags;
-    public String username;
-
-    public static uec a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (uec) TLObject.TLdeserialize("username", -1274595769 != i ? null : new uec(), inputSerializedData, i, z);
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uec extends ibc {
+    public boolean payer_initiated;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "username";
+        return "messageActionSuggestedPostRefund";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.editable = TLObject.hasFlag(readInt32, 1);
-        this.active = TLObject.hasFlag(this.flags, 2);
-        this.deletable = TLObject.hasFlag(this.flags, 4);
-        this.expired = TLObject.hasFlag(this.flags, 8);
-        this.username = inputSerializedData.readString(z);
+        this.payer_initiated = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1274595769);
-        int flag = TLObject.setFlag(this.flags, 1, this.editable);
+        outputSerializedData.writeInt32(1777932024);
+        int flag = TLObject.setFlag(this.flags, 1, this.payer_initiated);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.active);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.deletable);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.expired);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(flag);
     }
 }

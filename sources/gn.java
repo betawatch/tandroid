@@ -1,100 +1,115 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.PhotoViewer;
+import android.view.WindowManager;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class gn extends ImageReceiver {
-    public final /* synthetic */ byte Q1;
-    public final /* synthetic */ Object R1;
+public final /* synthetic */ class gn implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gn(Object obj, byte b) {
-        super(null);
-        this.Q1 = b;
-        this.R1 = obj;
+    public /* synthetic */ gn(Object obj, float f, float f2, float f3, float f4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        Runnable runnable;
-        byte b = this.Q1;
-        Object obj = this.R1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float max;
+        byte b = this.a;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                pn pnVar = (pn) obj;
-                pnVar.j();
-                boolean g0 = super.g0(drawable, str, i, z, i2);
-                if (pnVar.m && B()) {
-                    pnVar.m = false;
-                    an.h3(new b1(pnVar, (byte) 17));
-                }
-                return g0;
+                nn nnVar = (nn) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nnVar.lastDrawnCy = nm.V1(f4, f3, floatValue);
+                nnVar.lastDrawnCx = nm.V1(f2, f, floatValue);
+                break;
             case 1:
-                boolean g02 = super.g0(drawable, str, i, z, i2);
-                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-                duration.addUpdateListener(new f0(this, (byte) 21));
-                duration.start();
-                return g02;
-            case 2:
-            default:
-                return super.g0(drawable, str, i, z, i2);
-            case 3:
-                if (drawable != null && i != 1) {
-                    g09.u(((up6) ((ee0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), c93.k, 250L);
-                }
-                return super.g0(drawable, str, i, z, i2);
-            case 4:
-                fm8 fm8Var = (fm8) obj;
-                boolean g03 = super.g0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = fm8Var.M0) != null) {
-                    runnable.run();
-                    fm8Var.M0 = null;
-                }
-                return g03;
-            case 5:
-                boolean g04 = super.g0(drawable, str, i, z, i2);
-                ((PhotoViewer) obj).v1();
-                return g04;
-        }
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver, xn
-    public final void invalidate() {
-        byte b = this.Q1;
-        Object obj = this.R1;
-        switch (b) {
-            case 0:
-                ((pn) obj).j();
-                super.invalidate();
+                jm1 jm1Var = (jm1) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jm1Var.k = rh4.z(f3, f4, floatValue2, f4);
+                jm1Var.l = rh4.z(f, f2, floatValue2, f2);
+                jm1Var.a.a(f3, f, false);
                 break;
             case 2:
-                View view = ((wb2) obj).b;
-                if (view != null) {
-                    view.invalidate();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ay4 ay4Var = ((dp3) ((cp3) obj).b).a;
+                ay4Var.d = rh4.z(f3, f4, floatValue3, f4);
+                ay4Var.i = rh4.z(f, f2, floatValue3, f2);
+                break;
+            case 3:
+                s sVar = (s) obj;
+                oje ojeVar = sVar.K;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = sVar.O2;
+                view.setAlpha(((f3 - f4) * floatValue4) + f4);
+                sVar.y.setFlashK(view.getAlpha());
+                ChatActivityEnterView.s9 = view.getAlpha();
+                WeakReference weakReference = ChatActivityEnterView.t9;
+                ChatActivityEnterView chatActivityEnterView = weakReference != null ? (ChatActivityEnterView) weakReference.get() : null;
+                if (chatActivityEnterView != null) {
+                    chatActivityEnterView.U2();
+                }
+                for (int i = 0; i < ojeVar.getChildCount(); i++) {
+                    View childAt = ojeVar.getChildAt(i);
+                    if (childAt.getBackground() instanceof in0) {
+                        ((in0) childAt.getBackground()).updateColors();
+                    }
+                    childAt.invalidate();
+                }
+                in0 in0Var = sVar.P2;
+                if (in0Var != null) {
+                    in0Var.updateColors();
+                }
+                sVar.R1.invalidate();
+                Activity parentActivity = sVar.f.getParentActivity();
+                if (parentActivity != null) {
+                    WindowManager.LayoutParams attributes = parentActivity.getWindow().getAttributes();
+                    if (f2 >= 0.0f || floatValue4 < 1.0f) {
+                        if (f2 < 0.0f) {
+                            f2 = f;
+                        }
+                        max = Math.max(0.01f, ((f2 - f) * floatValue4) + f);
+                    } else {
+                        max = -1.0f;
+                    }
+                    attributes.screenBrightness = max;
+                    parentActivity.getWindow().setAttributes(attributes);
                     break;
                 }
                 break;
-            case 6:
-                super.invalidate();
-                gye gyeVar = ((fye) obj).d0;
-                int i = gye.M1;
-                gyeVar.h0();
-                break;
             default:
-                super.invalidate();
+                md1 md1Var = (md1) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uw9 uw9Var = md1Var.a;
+                uw9Var.setScaleX(nm.V1(f4, f3, floatValue5));
+                uw9Var.setScaleY(nm.V1(f4, f3, floatValue5));
+                uw9Var.setTranslationX(f2 * floatValue5);
+                uw9Var.setTranslationY(f * floatValue5);
+                float f5 = 1.0f - floatValue5;
+                uw9Var.setAlpha(f5);
+                md1Var.s = f5;
+                md1Var.invalidate();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gn(Object obj, View view, byte b) {
-        super(view);
-        this.Q1 = b;
-        this.R1 = obj;
     }
 }

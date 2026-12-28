@@ -1,7 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public interface tn8 {
-    void c(un8 un8Var);
+import android.media.MediaRouter;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tn8 {
+    public final MediaRouter.RouteInfo a;
+    public final String b;
+    public j17 c;
+
+    public tn8(MediaRouter.RouteInfo routeInfo, String str) {
+        this.a = routeInfo;
+        this.b = str;
+    }
 }

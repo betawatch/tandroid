@@ -1,63 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fnd extends FrameLayout {
-    public static Paint d;
-    public final TextView a;
-    public int b;
-    public float c;
+public final class fnd extends TLMethod {
+    public b9c bot;
+    public boolean deleted;
+    private int flags;
+    public c2c recipients;
+    public TL_account.TL_businessBotRights rights;
 
-    public fnd(Context context) {
-        super(context);
-        this.c = 1.0f;
-        if (d == null) {
-            d = new Paint(1);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.updateConnectedBot";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1721797758);
+        int flag = TLObject.setFlag(this.flags, 2, this.deleted);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.rights != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.rights.serializeToStream(outputSerializedData);
         }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-14606047);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity((oo6.a0 ? 5 : 3) | 16);
-        textView.setPadding(0, 0, 0, an.M(3.0f));
-        boolean z = oo6.a0;
-        addView(textView, hyg.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
-    }
-
-    @Override // android.view.View
-    public float getAlpha() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.b;
-        if (i != 0) {
-            d.setColor(i);
-            d.setAlpha((int) (this.c * 255.0f));
-            canvas.drawCircle(!oo6.a0 ? an.M(28.0f) : getMeasuredWidth() - an.M(28.0f), getMeasuredHeight() / 2, an.M(10.0f), d);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        this.c = f;
-        invalidate();
+        this.bot.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

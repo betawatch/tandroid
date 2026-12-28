@@ -1,90 +1,14 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class im0 implements Cloneable {
-    public static final int[] c = new int[0];
-    public int b = 0;
-    public int[] a = c;
-
-    public final void a(boolean z) {
-        c(this.b + 1);
-        if (z) {
-            int[] iArr = this.a;
-            int i = this.b;
-            int i2 = i >>> 5;
-            iArr[i2] = iArr[i2] | (1 << (i & 31));
+public abstract class im0 extends wp6 {
+    @Override // wp6
+    public final void e(wp6 wp6Var) {
+        if (wp6Var instanceof im0) {
+            this.b = wp6Var;
+        } else {
+            ji6.l("Parent of block must also be block (can not be inline)");
         }
-        this.b++;
-    }
-
-    public final void b(int i, int i2) {
-        if (i2 < 0 || i2 > 32) {
-            no6.j("Num bits must be between 0 and 32");
-            return;
-        }
-        int i3 = this.b;
-        c(i3 + i2);
-        for (int i4 = i2 - 1; i4 >= 0; i4--) {
-            if (((1 << i4) & i) != 0) {
-                int[] iArr = this.a;
-                int i5 = i3 >>> 5;
-                iArr[i5] = iArr[i5] | (1 << (i3 & 31));
-            }
-            i3++;
-        }
-        this.b = i3;
-    }
-
-    public final void c(int i) {
-        if (i > (this.a.length << 5)) {
-            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
-            int[] iArr2 = this.a;
-            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
-            this.a = iArr;
-        }
-    }
-
-    public final Object clone() {
-        int[] iArr = (int[]) this.a.clone();
-        int i = this.b;
-        im0 im0Var = new im0();
-        im0Var.a = iArr;
-        im0Var.b = i;
-        return im0Var;
-    }
-
-    public final boolean d(int i) {
-        return (this.a[i >>> 5] & (1 << (i & 31))) != 0;
-    }
-
-    public final int e() {
-        return (this.b + 7) / 8;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof im0)) {
-            return false;
-        }
-        im0 im0Var = (im0) obj;
-        return this.b == im0Var.b && Arrays.equals(this.a, im0Var.a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a) + (this.b * 31);
-    }
-
-    public final String toString() {
-        int i = this.b;
-        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if ((i2 & 7) == 0) {
-                sb.append(' ');
-            }
-            sb.append(d(i2) ? 'X' : '.');
-        }
-        return sb.toString();
     }
 }

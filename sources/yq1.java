@@ -1,36 +1,74 @@
 // default package
 
-import android.view.View;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yq1 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+public final class yq1 implements bff {
+    public final /* synthetic */ AtomicBoolean a;
+    public final /* synthetic */ LinearLayout b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ HorizontalScrollView d;
+    public final /* synthetic */ SparseIntArray e;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final /* synthetic */ int[] g;
 
-    public /* synthetic */ yq1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public yq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+    @Override // bff
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override // bff
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        if (this.a.get()) {
+            return;
+        }
+        float f2 = -1.0f;
+        float f3 = -1.0f;
+        int i3 = 0;
+        while (true) {
+            LinearLayout linearLayout = this.b;
+            int childCount = linearLayout.getChildCount();
+            horizontalScrollView = this.d;
+            if (i3 >= childCount) {
                 break;
-            case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
-            case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
-            default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                break;
+            }
+            fc9 fc9Var = (fc9) linearLayout.getChildAt(i3);
+            fc9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
+            if (i3 == i) {
+                f2 = fc9Var.getX() - ((horizontalScrollView.getWidth() - fc9Var.getWidth()) / 2.0f);
+            }
+            if (i3 == i + 1) {
+                f3 = fc9Var.getX() - ((horizontalScrollView.getWidth() - fc9Var.getWidth()) / 2.0f);
+            }
+            i3++;
+        }
+        if (f2 != -1.0f && f3 != -1.0f) {
+            horizontalScrollView.setScrollX((int) rh4.z(f3, f2, f, f2));
+        }
+        SparseIntArray sparseIntArray = this.e;
+        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
+    }
+
+    @Override // bff
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
     }
 }

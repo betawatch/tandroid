@@ -1,70 +1,205 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nh8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class nh8 extends zua {
+    public int a0;
+    public boolean b0;
+    public int c0;
+    public final /* synthetic */ sh8 d0;
 
-    public /* synthetic */ nh8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nh8(sh8 sh8Var, Context context) {
+        super(context, null);
+        this.d0 = sh8Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final p pVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new Runnable() { // from class: uh8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b3) {
-                            case 0:
-                                pVar2.y0(tLObject2);
-                                break;
-                            default:
-                                pVar2.A0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                an.h3(new th8(pVar, tL_error, tLObject, b2));
-                break;
-            case 2:
-                an.h3(new n18(pVar, tL_error, (byte) 25));
-                break;
-            default:
-                final byte b3 = 1;
-                an.h3(new Runnable() { // from class: uh8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b32) {
-                            case 0:
-                                pVar2.y0(tLObject2);
-                                break;
-                            default:
-                                pVar2.A0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:36:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00b8  */
+    @Override // zua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        zx3 zx3Var;
+        int measuredHeight;
+        int measuredHeight2;
+        int i11 = this.a0;
+        int i12 = i3 - i;
+        sh8 sh8Var = this.d0;
+        if (i11 != i12) {
+            this.a0 = i12;
+            m82 m82Var = sh8Var.P;
+            if (m82Var != null) {
+                m82Var.f();
+            }
+            m8 m8Var = sh8Var.q0;
+            if (m8Var != null && m8Var.isShowing()) {
+                sh8Var.q0.d(true);
+            }
         }
+        int childCount = getChildCount();
+        int emojiPadding = (sh8Var.h0 == null || sh8Var.d0.getParent() != this || nm.M(20.0f) < 0 || nm.E || nm.S1()) ? 0 : sh8Var.h0.getEmojiPadding();
+        setBottomClip(emojiPadding);
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
+                }
+                int i15 = i14 & yv7.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i15 == 16) {
+                        if (i15 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                        } else if (i15 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        zx3Var = sh8Var.h0;
+                        if (zx3Var != null && zx3Var.n(childAt)) {
+                            if (nm.S1()) {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                    } else {
+                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    zx3Var = sh8Var.h0;
+                    if (zx3Var != null) {
+                        if (nm.S1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                } else {
+                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
+                    i6 = getPaddingRight();
+                }
+                i7 = i5 - i6;
+                if (i15 == 16) {
+                }
+                i10 = i8 - i9;
+                zx3Var = sh8Var.h0;
+                if (zx3Var != null) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+            }
+        }
+        K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        zx3 zx3Var;
+        int size = View.MeasureSpec.getSize(i2);
+        int size2 = View.MeasureSpec.getSize(i);
+        boolean S1 = nm.S1();
+        sh8 sh8Var = this.d0;
+        if (S1) {
+            sh8Var.k0 = (byte) 4;
+        } else {
+            Point point = nm.q;
+            if (point.x > point.y) {
+                sh8Var.k0 = (byte) 4;
+            } else {
+                sh8Var.k0 = (byte) 3;
+            }
+        }
+        this.b0 = true;
+        int M = ((size2 - nm.M(4.0f)) - nm.M(4.0f)) / sh8Var.k0;
+        sh8Var.V = M;
+        if (this.c0 != M) {
+            this.c0 = M;
+            nm.h3(new hh8(this, (byte) 2));
+        }
+        boolean z = sh8Var.c0;
+        oh8 oh8Var = sh8Var.Q;
+        if (z) {
+            oh8Var.x1(1);
+        } else {
+            oh8Var.x1(Math.max(1, ((sh8Var.k0 - 1) * nm.M(2.0f)) + (sh8Var.V * sh8Var.k0)));
+        }
+        this.b0 = false;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        int size3 = View.MeasureSpec.getSize(i);
+        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
+        setMeasuredDimension(size3, size4);
+        int J = J();
+        if (nm.M(20.0f) >= 0 && !nm.E && sh8Var.h0 != null && sh8Var.d0.getParent() == this) {
+            size4 -= sh8Var.h0.getEmojiPadding();
+            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30);
+        }
+        int i3 = size4;
+        int i4 = makeMeasureSpec;
+        if (J > nm.M(20.0f) && (zx3Var = sh8Var.h0) != null) {
+            this.b0 = true;
+            zx3Var.k();
+            this.b0 = false;
+        }
+        zx3 zx3Var2 = sh8Var.h0;
+        if (zx3Var2 != null && zx3Var2.e) {
+            sh8Var.fragmentView.setTranslationY(0.0f);
+            sh8Var.O.setTranslationY(0.0f);
+            sh8Var.R.setTranslationY(0.0f);
+        }
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                zx3 zx3Var3 = sh8Var.h0;
+                if (zx3Var3 == null || !zx3Var3.n(childAt)) {
+                    measureChildWithMargins(childAt, i, 0, i4, 0);
+                } else if (!nm.E && !nm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (nm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(nm.S1() ? 200.0f : 320.0f), getPaddingTop() + (i3 - nm.m)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - nm.m), TLObject.FLAG_30));
+                }
+            }
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.b0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,64 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class ugb extends LinearLayout {
-    private final Path a;
-    public final /* synthetic */ Matrix b;
-    public final /* synthetic */ RadialGradient c;
-    public final /* synthetic */ Paint d;
-    public final /* synthetic */ nn e;
+public final /* synthetic */ class ugb implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zgb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ugb(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, nn nnVar) {
-        super(context);
-        this.b = matrix;
-        this.c = radialGradient;
-        this.d = paint;
-        this.e = nnVar;
-        this.a = new Path();
+    public /* synthetic */ ugb(zgb zgbVar, byte b) {
+        this.a = b;
+        this.b = zgbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = an.M(10.0f);
-        RectF rectF = an.P;
-        rectF.set(0.0f, an.M(2.0f) + 1, getWidth(), getHeight() + M);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.postTranslate(getWidth() / 2.0f, an.M(100.0f));
-        this.c.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, an.M(100.0f));
-        a9b.a(canvas, 0, this.e, getWidth(), an.M(180.0f), 1.0f, 1.0f);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e.b();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        zgb zgbVar = this.b;
+        switch (b) {
+            case 0:
+                zgbVar.V0();
+                break;
+            default:
+                zgbVar.Y0();
+                break;
+        }
     }
 }

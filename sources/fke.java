@@ -1,40 +1,37 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fke implements Runnable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fke extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ ThemeEditorView b;
 
-    public /* synthetic */ fke(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+    public /* synthetic */ fke(ThemeEditorView themeEditorView, byte b) {
         this.a = b;
-        this.b = videoPlayerHolderBase;
+        this.b = themeEditorView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        ThemeEditorView themeEditorView = this.b;
         switch (b) {
             case 0:
-                videoPlayerHolderBase.lambda$new$13();
-                break;
-            case 1:
-                videoPlayerHolderBase.lambda$start$1();
-                break;
-            case 2:
-                videoPlayerHolderBase.lambda$new$14();
-                break;
-            case 3:
-                videoPlayerHolderBase.lambda$play$6();
-                break;
-            case 4:
-                videoPlayerHolderBase.lambda$pause$4();
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    break;
+                }
                 break;
             default:
-                videoPlayerHolderBase.lambda$loopBack$9();
+                aje.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
                 break;
         }
     }

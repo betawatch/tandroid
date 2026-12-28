@@ -1,110 +1,159 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class w68 extends tb6 implements v05 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ d78 c;
+public final class w68 extends x1 {
+    public final v68 a = new v68();
+    public final ed6 b = new ed6();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ w68(d78 d78Var, byte b) {
-        super(1);
-        this.b = b;
-        this.c = d78Var;
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x00fe, code lost:
+    
+        if (r3 != r4) goto L55;
+     */
+    @Override // x1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(CharSequence charSequence) {
+        int b;
+        int i;
+        ed6 ed6Var = this.b;
+        StringBuilder sb = ed6Var.b;
+        if (sb.length() != 0) {
+            sb.append('\n');
+        }
+        sb.append(charSequence);
+        int i2 = 0;
+        while (i2 < charSequence.length()) {
+            int F = vs8.F(ed6Var.a);
+            if (F == 0) {
+                int c = juh.c(i2, charSequence.length(), charSequence);
+                if (c < charSequence.length() && charSequence.charAt(c) == '[') {
+                    ed6Var.a = 2;
+                    ed6Var.d = new StringBuilder();
+                    i2 = c + 1;
+                    if (i2 >= charSequence.length()) {
+                        ed6Var.d.append('\n');
+                    }
+                }
+                i2 = -1;
+            } else if (F == 1) {
+                b = yqh.b(i2, charSequence);
+                if (b != -1) {
+                    ed6Var.d.append(charSequence, i2, b);
+                    if (b >= charSequence.length()) {
+                        ed6Var.d.append('\n');
+                        i2 = b;
+                    } else if (charSequence.charAt(b) == ']' && (i = b + 1) < charSequence.length() && charSequence.charAt(i) == ':' && ed6Var.d.length() <= 999) {
+                        String sb2 = ed6Var.d.toString();
+                        Pattern pattern = a84.a;
+                        String replaceAll = a84.c.matcher(sb2.trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        if (!replaceAll.isEmpty()) {
+                            ed6Var.e = replaceAll;
+                            ed6Var.a = 3;
+                            i2 = juh.c(b + 2, charSequence.length(), charSequence);
+                        }
+                    }
+                }
+                i2 = -1;
+            } else if (F == 2) {
+                int c2 = juh.c(i2, charSequence.length(), charSequence);
+                int a = yqh.a(c2, charSequence);
+                if (a != -1) {
+                    ed6Var.f = charSequence.charAt(c2) == '<' ? charSequence.subSequence(c2 + 1, a - 1).toString() : charSequence.subSequence(c2, a).toString();
+                    i2 = juh.c(a, charSequence.length(), charSequence);
+                    if (i2 >= charSequence.length()) {
+                        ed6Var.i = true;
+                        sb.setLength(0);
+                    }
+                    ed6Var.a = 4;
+                }
+                i2 = -1;
+            } else if (F == 3) {
+                i2 = juh.c(i2, charSequence.length(), charSequence);
+                if (i2 >= charSequence.length()) {
+                    ed6Var.a = 1;
+                } else {
+                    ed6Var.g = (char) 0;
+                    char charAt = charSequence.charAt(i2);
+                    if (charAt == '\"' || charAt == '\'') {
+                        ed6Var.g = charAt;
+                    } else if (charAt == '(') {
+                        ed6Var.g = ')';
+                    }
+                    if (ed6Var.g != 0) {
+                        ed6Var.a = 5;
+                        ed6Var.h = new StringBuilder();
+                        i2++;
+                        if (i2 == charSequence.length()) {
+                            ed6Var.h.append('\n');
+                        }
+                    } else {
+                        ed6Var.a();
+                        ed6Var.a = 1;
+                    }
+                }
+            } else if (F == 4) {
+                b = yqh.d(charSequence, i2, ed6Var.g);
+                if (b != -1) {
+                    ed6Var.h.append(charSequence.subSequence(i2, b));
+                    if (b >= charSequence.length()) {
+                        ed6Var.h.append('\n');
+                        i2 = b;
+                    } else {
+                        i2 = juh.c(b + 1, charSequence.length(), charSequence);
+                        if (i2 == charSequence.length()) {
+                            ed6Var.i = true;
+                            ed6Var.a();
+                            sb.setLength(0);
+                            ed6Var.a = 1;
+                        }
+                    }
+                }
+                i2 = -1;
+            } else if (F == 5) {
+                return;
+            }
+            if (i2 == -1) {
+                ed6Var.a = 6;
+                return;
+            }
+        }
     }
 
-    @Override // v05
-    public final Object invoke(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        fce fceVar = fce.a;
-        d78 d78Var = this.c;
-        Object obj3 = null;
-        switch (b) {
-            case 0:
-                ((zf0) obj).getClass();
-                ju juVar = d78Var.b;
-                ListIterator listIterator = juVar.listIterator(juVar.c);
-                while (true) {
-                    if (listIterator.hasPrevious()) {
-                        Object previous = listIterator.previous();
-                        if (((sy4) previous).a) {
-                            obj3 = previous;
-                        }
-                    }
-                }
-                sy4 sy4Var = (sy4) obj3;
-                d78Var.c = sy4Var;
-                if (sy4Var != null) {
-                    az4 az4Var = sy4Var.d;
-                    if (az4.K(3)) {
-                        Log.d("FragmentManager", "handleOnBackStarted. PREDICTIVE_BACK = true fragment manager " + az4Var);
-                    }
-                    az4Var.x();
-                    az4Var.y(new zy4(az4Var), false);
-                }
-                return fceVar;
-            default:
-                zf0 zf0Var = (zf0) obj;
-                zf0Var.getClass();
-                sy4 sy4Var2 = d78Var.c;
-                if (sy4Var2 == null) {
-                    ju juVar2 = d78Var.b;
-                    ListIterator listIterator2 = juVar2.listIterator(juVar2.c);
-                    while (true) {
-                        if (listIterator2.hasPrevious()) {
-                            obj2 = listIterator2.previous();
-                            if (((sy4) obj2).a) {
-                            }
-                        } else {
-                            obj2 = null;
-                        }
-                    }
-                    sy4Var2 = (sy4) obj2;
-                }
-                if (sy4Var2 != null) {
-                    az4 az4Var2 = sy4Var2.d;
-                    if (az4.K(2)) {
-                        Log.v("FragmentManager", "handleOnBackProgressed. PREDICTIVE_BACK = true fragment manager " + az4Var2);
-                    }
-                    if (az4Var2.h != null) {
-                        Iterator it = az4Var2.f(0, 1, new ArrayList(Collections.singletonList(az4Var2.h))).iterator();
-                        while (it.hasNext()) {
-                            hi3 hi3Var = (hi3) it.next();
-                            hi3Var.getClass();
-                            if (az4.K(2)) {
-                                Log.v("FragmentManager", "SpecialEffectsController: Processing Progress " + zf0Var.c);
-                            }
-                            ArrayList arrayList = hi3Var.c;
-                            ArrayList arrayList2 = new ArrayList();
-                            int size = arrayList.size();
-                            int i = 0;
-                            while (i < size) {
-                                Object obj4 = arrayList.get(i);
-                                i++;
-                                ((u6b) obj4).getClass();
-                                gq2.e(null, arrayList2);
-                            }
-                            List l = aq2.l(aq2.n(arrayList2));
-                            int size2 = l.size();
-                            for (int i2 = 0; i2 < size2; i2++) {
-                                ((t6b) l.get(i2)).b(zf0Var, hi3Var.a);
-                            }
-                        }
-                        Iterator it2 = az4Var2.n.iterator();
-                        if (it2.hasNext()) {
-                            throw cz6.k(it2);
-                        }
-                    }
-                }
-                return fceVar;
+    @Override // x1
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // x1
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
+    }
+
+    @Override // x1
+    public final im0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final void g(jw5 jw5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            jw5Var.a(sb.toString(), this.a);
+        }
+    }
+
+    @Override // x1
+    public final km2 h(bt3 bt3Var) {
+        if (bt3Var.h) {
+            return null;
+        }
+        return km2.a(bt3Var.b);
     }
 }

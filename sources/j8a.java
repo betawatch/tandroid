@@ -1,25 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class j8a extends ai3 {
-    @Override // ai3
-    public final void c(Context context, int i, p60 p60Var, Handler handler, md4 md4Var, ArrayList arrayList) {
-        arrayList.add(new i8a(context, this.b, handler, md4Var, p60Var));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class j8a extends y8a {
+    public final /* synthetic */ v9a o3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j8a(v9a v9aVar, Context context) {
+        super(v9aVar, context);
+        this.o3 = v9aVar;
     }
 
-    @Override // ai3
-    public final void e(Context context, int i, Handler handler, md4 md4Var, ArrayList arrayList) {
-        e07 e07Var = new e07(context);
-        e07Var.c = this.b;
-        e07Var.d = (short) 5000;
-        e07Var.e = handler;
-        e07Var.f = md4Var;
-        e07Var.g = (byte) 50;
-        arrayList.add(new k8a(e07Var));
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        this.o3.f();
     }
 }

@@ -1,196 +1,371 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.SpannedString;
+import android.app.Dialog;
+import android.content.DialogInterface;
 import android.text.TextUtils;
-import j$.util.Objects;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e93 {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final String F;
-    public static final String G;
-    public static final String H;
-    public static final String I;
-    public static final String J;
-    public static final String K;
-    public static final String L;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public final CharSequence a;
-    public final Layout.Alignment b;
-    public final Layout.Alignment c;
-    public final Bitmap d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final float h;
-    public final int i;
-    public final float j;
-    public final float k;
-    public final boolean l;
-    public final int m;
-    public final int n;
-    public final float o;
-    public final int p;
-    public final float q;
-    public final int r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e93 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    static {
-        new e93("", null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-        String str = ufe.a;
-        s = "0";
-        t = "h";
-        u = "1";
-        v = "2";
-        w = "3";
-        x = "i";
-        y = "4";
-        z = "5";
-        A = "6";
-        B = "7";
-        C = "8";
-        D = "9";
-        E = "a";
-        F = "b";
-        G = "c";
-        H = "d";
-        I = "e";
-        J = "f";
-        K = "g";
-        L = "j";
+    public /* synthetic */ e93(g16 g16Var, boolean z, mu7 mu7Var, String str) {
+        this.a = (byte) 1;
+        this.d = g16Var;
+        this.b = z;
+        this.e = mu7Var;
+        this.c = str;
     }
 
-    public e93(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
-        if (charSequence == null) {
-            bitmap.getClass();
-        } else {
-            v2h.f(bitmap == null);
+    /* JADX WARN: Removed duplicated region for block: B:141:0x028e  */
+    /* JADX WARN: Removed duplicated region for block: B:144:0x02af  */
+    /* JADX WARN: Removed duplicated region for block: B:185:0x0298  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        cnc cncVar;
+        rnc rncVar;
+        rnc rncVar2;
+        rnc rncVar3;
+        int size;
+        int i;
+        int i2;
+        byte b = this.a;
+        byte b2 = 2;
+        byte b3 = 3;
+        final boolean z = this.b;
+        Object obj = this.e;
+        Object obj2 = this.c;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
+                String str = (String) obj2;
+                AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj;
+                dataSettingsActivity.getClass();
+                if (!TextUtils.equals(fna.c0, str)) {
+                    if (z) {
+                        fna.c0 = str;
+                        fna.z();
+                        fna.a = false;
+                        dataSettingsActivity.A0(dataSettingsActivity.n);
+                        xt5.z().e(new b93(dataSettingsActivity, b2));
+                        alertDialog$Builder.a.M0.run();
+                        break;
+                    } else {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(dataSettingsActivity.getParentActivity());
+                        String M0 = ki6.M0(2131751524, null);
+                        ze zeVar = alertDialog$Builder2.a;
+                        zeVar.V = M0;
+                        zeVar.X = ki6.M0(2131745401, null);
+                        alertDialog$Builder2.j(ki6.M0(2131746309, null), new ew2(dataSettingsActivity, str, alertDialog$Builder, b3));
+                        vs8.z(null, 2131753710, alertDialog$Builder2, null);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                mu7 mu7Var = (mu7) obj;
+                String str2 = (String) obj2;
+                ((g16) obj3).v();
+                if (!z && mu7Var != null) {
+                    mu7Var.a(str2);
+                    break;
+                }
+                break;
+            case 2:
+                final u98 u98Var = (u98) obj3;
+                final ArrayList arrayList = (ArrayList) obj2;
+                final cnc cncVar2 = (cnc) obj;
+                if (arrayList != null) {
+                    int size2 = arrayList.size();
+                    for (0; i2 < size2; i2 + 1) {
+                        cncVar = (cnc) arrayList.get(i2);
+                        i2 = (u98Var.t1(cncVar, false) == null && size2 != 1) ? i2 + 1 : 0;
+                        rncVar = cncVar2.type;
+                        rnc rncVar4 = rnc.a;
+                        rncVar2 = rnc.r;
+                        if (rncVar != rncVar2 || rncVar == rncVar4) {
+                            if (cncVar == null && arrayList != null && !arrayList.isEmpty()) {
+                                AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(u98Var.getParentActivity());
+                                alertDialog$Builder3.j(ki6.M0(2131752532, null), null);
+                                rncVar3 = cncVar2.type;
+                                ze zeVar2 = alertDialog$Builder3.a;
+                                if (rncVar3 != rncVar2) {
+                                    zeVar2.V = ki6.M0(2131747130, null);
+                                } else if (rncVar3 == rncVar4) {
+                                    zeVar2.V = ki6.M0(2131747167, null);
+                                }
+                                ArrayList arrayList2 = new ArrayList();
+                                size = arrayList.size();
+                                for (i = 0; i < size; i++) {
+                                    rnc rncVar5 = ((cnc) arrayList.get(i)).type;
+                                    if (rncVar5 == rnc.c) {
+                                        arrayList2.add(ki6.M0(2131747180, null));
+                                    } else if (rncVar5 == rnc.h) {
+                                        arrayList2.add(ki6.M0(2131747179, null));
+                                    } else if (rncVar5 == rnc.f) {
+                                        arrayList2.add(ki6.M0(2131747182, null));
+                                    } else if (rncVar5 == rnc.e) {
+                                        arrayList2.add(ki6.M0(2131747185, null));
+                                    } else if (rncVar5 == rnc.y) {
+                                        arrayList2.add(ki6.M0(2131747187, null));
+                                    } else if (rncVar5 == rnc.b) {
+                                        arrayList2.add(ki6.M0(2131747189, null));
+                                    } else if (rncVar5 == rnc.w) {
+                                        arrayList2.add(ki6.M0(2131747191, null));
+                                    } else if (rncVar5 == rnc.x) {
+                                        arrayList2.add(ki6.M0(2131747175, null));
+                                    } else if (rncVar5 == rnc.n) {
+                                        arrayList2.add(ki6.M0(2131747177, null));
+                                    }
+                                }
+                                alertDialog$Builder3.e((CharSequence[]) arrayList2.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: s88
+                                    @Override // android.content.DialogInterface.OnClickListener
+                                    public final void onClick(DialogInterface dialogInterface, int i3) {
+                                        ArrayList arrayList3 = arrayList;
+                                        u98.this.P1(cncVar2, (cnc) arrayList3.get(i3), arrayList3, z);
+                                    }
+                                });
+                                u98Var.showDialog(zeVar2);
+                                break;
+                            }
+                        } else {
+                            boolean z2 = rncVar == rnc.s;
+                            if ((z2 || rncVar == rnc.d) && u98Var.t1(cncVar2, false) != null) {
+                                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(u98Var.getParentActivity());
+                                alertDialog$Builder4.j(ki6.M0(2131747396, null), new ii((Object) u98Var, (Object) cncVar2, z, (byte) 11));
+                                alertDialog$Builder4.g(ki6.M0(2131752532, null), null);
+                                String M02 = ki6.M0(R.string.AppName, null);
+                                ze zeVar3 = alertDialog$Builder4.a;
+                                zeVar3.V = M02;
+                                zeVar3.X = ki6.M0(z2 ? 2131747150 : 2131747153, null);
+                                u98Var.showDialog(zeVar3);
+                                break;
+                            }
+                        }
+                        u98Var.P1(cncVar2, cncVar, arrayList, z);
+                        break;
+                    }
+                }
+                cncVar = null;
+                rncVar = cncVar2.type;
+                rnc rncVar42 = rnc.a;
+                rncVar2 = rnc.r;
+                if (rncVar != rncVar2) {
+                }
+                if (cncVar == null) {
+                    AlertDialog$Builder alertDialog$Builder32 = new AlertDialog$Builder(u98Var.getParentActivity());
+                    alertDialog$Builder32.j(ki6.M0(2131752532, null), null);
+                    rncVar3 = cncVar2.type;
+                    ze zeVar22 = alertDialog$Builder32.a;
+                    if (rncVar3 != rncVar2) {
+                    }
+                    ArrayList arrayList22 = new ArrayList();
+                    size = arrayList.size();
+                    while (i < size) {
+                    }
+                    alertDialog$Builder32.e((CharSequence[]) arrayList22.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: s88
+                        @Override // android.content.DialogInterface.OnClickListener
+                        public final void onClick(DialogInterface dialogInterface, int i3) {
+                            ArrayList arrayList3 = arrayList;
+                            u98.this.P1(cncVar2, (cnc) arrayList3.get(i3), arrayList3, z);
+                        }
+                    });
+                    u98Var.showDialog(zeVar22);
+                }
+                u98Var.P1(cncVar2, cncVar, arrayList, z);
+                break;
+            case 3:
+                ((m) obj3).B0((n41) obj2, z, (TLRPC.Message) obj);
+                break;
+            case 4:
+                ((m) obj3).z0((n41) obj2, z, (TLRPC.Message[]) obj);
+                break;
+            case 5:
+                we8 we8Var = (we8) obj3;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj2;
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(storyItem);
+                bf8 bf8Var = we8Var.x;
+                deb S1 = gj7.w1(bf8Var.g2).S1();
+                long j = bf8Var.f1;
+                boolean z3 = this.b;
+                S1.r0(j, arrayList3, z3, new xw1(we8Var, storyItem, z3, (x73) obj));
+                we8 we8Var2 = bf8Var.X0;
+                if (we8Var2 != null) {
+                    we8Var2.a();
+                    break;
+                }
+                break;
+            case 6:
+                lt8 lt8Var = (lt8) obj3;
+                e eVar = (e) obj2;
+                gu8 gu8Var = (gu8) obj;
+                if (eVar instanceof yv1) {
+                    yv1 yv1Var = (yv1) eVar;
+                    yv1Var.T5(true);
+                    w51 w51Var = yv1Var.c2;
+                    if (w51Var != null) {
+                        w51Var.V(true);
+                    }
+                }
+                e R = LaunchActivity.R();
+                int i3 = 0;
+                while (i3 < 2) {
+                    e eVar2 = i3 == 0 ? eVar : R;
+                    if (eVar2 != null && eVar2.getLastStoryViewer() != null) {
+                        qkb lastStoryViewer = eVar2.getLastStoryViewer();
+                        Dialog dialog = lastStoryViewer.y0;
+                        if (dialog != null) {
+                            dialog.dismiss();
+                        }
+                        zh0 zh0Var = lastStoryViewer.z0;
+                        if (zh0Var != null) {
+                            zh0Var.dismiss();
+                        }
+                        bf8 x = lastStoryViewer.x();
+                        if (x != null) {
+                            vc9 vc9Var = x.J1;
+                            if (vc9Var != null && vc9Var.getReactionsWindow() != null) {
+                                x.J1.getReactionsWindow().d();
+                            }
+                            be8 be8Var = x.D2;
+                            if (be8Var != null) {
+                                be8Var.dismiss();
+                            }
+                            x.A0();
+                        }
+                    }
+                    if (eVar2 != null && eVar2.getVisibleDialog() != null) {
+                        eVar2.getVisibleDialog().dismiss();
+                    }
+                    i3++;
+                }
+                if (z || lt8Var.y1) {
+                    PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(gu8Var.a));
+                    if (eVar instanceof ple) {
+                        ai0 ai0Var = new ai0();
+                        ai0Var.a = true;
+                        eVar.showAsSheet(premiumPreviewFragment, ai0Var);
+                    } else if (eVar != null) {
+                        eVar.presentFragment(premiumPreviewFragment);
+                    } else {
+                        e T = LaunchActivity.T();
+                        if (T != null) {
+                            T.presentFragment(premiumPreviewFragment);
+                        }
+                    }
+                } else {
+                    PremiumPreviewFragment.w0(eVar, lt8Var.C1, PremiumPreviewFragment.x0(gu8Var.a), null);
+                }
+                lt8Var.dismiss();
+                break;
+            default:
+                gab gabVar = (gab) obj3;
+                wie wieVar = (wie) obj;
+                if (((qzc) obj2).premium) {
+                    if (gabVar.l1) {
+                        gabVar.dismiss();
+                        pl3 pl3Var = gabVar.n1;
+                        if (pl3Var != null) {
+                            pl3Var.a(false);
+                            break;
+                        }
+                    } else {
+                        deb S12 = gj7.w1(gabVar.a).S1();
+                        wrc wrcVar = S12.B;
+                        if (wrcVar == null || ConnectionsManager.getInstance(gabVar.a).getCurrentTime() > wrcVar.cooldown_until_date) {
+                            z9e z9eVar = new z9e();
+                            z9eVar.future = true;
+                            z9eVar.past = true;
+                            wrc wrcVar2 = new wrc();
+                            wrcVar2.flags |= 3;
+                            int currentTime = ConnectionsManager.getInstance(gabVar.a).getCurrentTime();
+                            nu2 nu2Var = gj7.w1(gabVar.a).r4.u3;
+                            TimeUnit timeUnit = TimeUnit.SECONDS;
+                            wrcVar2.cooldown_until_date = currentTime + ((int) nu2Var.g(timeUnit));
+                            wrcVar2.active_until_date = ConnectionsManager.getInstance(gabVar.a).getCurrentTime() + ((int) gj7.w1(gabVar.a).r4.t3.g(timeUnit));
+                            S12.h0(wrcVar2);
+                            ConnectionsManager.getInstance(gabVar.a).sendRequest(z9eVar, new ag1((byte) 10));
+                            try {
+                                gabVar.b.performHapticFeedback(3);
+                            } catch (Exception unused) {
+                            }
+                            gabVar.dismiss();
+                            if (!z) {
+                                gab.z0();
+                            }
+                            pl3 pl3Var2 = gabVar.n1;
+                            if (pl3Var2 != null) {
+                                pl3Var2.a(true);
+                                break;
+                            }
+                        } else if (gabVar.l1) {
+                            gabVar.dismiss();
+                            pl3 pl3Var3 = gabVar.n1;
+                            if (pl3Var3 != null) {
+                                pl3Var3.a(false);
+                                break;
+                            }
+                        } else {
+                            new u41(gabVar.c, wieVar).t(nm.X2(ki6.M0(2131744337, null)), null).k(true);
+                            break;
+                        }
+                    }
+                } else {
+                    gabVar.dismiss();
+                    e R2 = LaunchActivity.R();
+                    if (R2 != null) {
+                        R2.showDialog(new lt8(R2, 14, false));
+                        break;
+                    }
+                }
+                break;
         }
-        if (charSequence instanceof Spanned) {
-            this.a = SpannedString.valueOf(charSequence);
-        } else if (charSequence != null) {
-            this.a = charSequence.toString();
-        } else {
-            this.a = null;
-        }
-        this.b = alignment;
-        this.c = alignment2;
-        this.d = bitmap;
-        this.e = f;
-        this.f = i;
-        this.g = i2;
-        this.h = f2;
-        this.i = i3;
-        this.j = f4;
-        this.k = f5;
-        this.l = z2;
-        this.m = i5;
-        this.n = i4;
-        this.o = f3;
-        this.p = i6;
-        this.q = f6;
-        this.r = i7;
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        CharSequence charSequence = this.a;
-        if (charSequence != null) {
-            bundle.putCharSequence(s, charSequence);
-            if (charSequence instanceof Spanned) {
-                Spanned spanned = (Spanned) charSequence;
-                String str = ga3.a;
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (q8a q8aVar : (q8a[]) spanned.getSpans(0, spanned.length(), q8a.class)) {
-                    q8aVar.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString(q8a.c, q8aVar.a);
-                    bundle2.putInt(q8a.d, q8aVar.b);
-                    arrayList.add(ga3.a(spanned, q8aVar, 1, bundle2));
-                }
-                for (mnd mndVar : (mnd[]) spanned.getSpans(0, spanned.length(), mnd.class)) {
-                    mndVar.getClass();
-                    Bundle bundle3 = new Bundle();
-                    bundle3.putInt(mnd.d, mndVar.a);
-                    bundle3.putInt(mnd.e, mndVar.b);
-                    bundle3.putInt(mnd.f, mndVar.c);
-                    arrayList.add(ga3.a(spanned, mndVar, 2, bundle3));
-                }
-                for (au5 au5Var : (au5[]) spanned.getSpans(0, spanned.length(), au5.class)) {
-                    arrayList.add(ga3.a(spanned, au5Var, 3, null));
-                }
-                for (fte fteVar : (fte[]) spanned.getSpans(0, spanned.length(), fte.class)) {
-                    fteVar.getClass();
-                    Bundle bundle4 = new Bundle();
-                    bundle4.putString(fte.b, fteVar.a);
-                    arrayList.add(ga3.a(spanned, fteVar, 4, bundle4));
-                }
-                if (!arrayList.isEmpty()) {
-                    bundle.putParcelableArrayList(t, arrayList);
-                }
-            }
-        }
-        bundle.putSerializable(u, this.b);
-        bundle.putSerializable(v, this.c);
-        bundle.putFloat(y, this.e);
-        bundle.putInt(z, this.f);
-        bundle.putInt(A, this.g);
-        bundle.putFloat(B, this.h);
-        bundle.putInt(C, this.i);
-        bundle.putInt(D, this.n);
-        bundle.putFloat(E, this.o);
-        bundle.putFloat(F, this.j);
-        bundle.putFloat(G, this.k);
-        bundle.putBoolean(I, this.l);
-        bundle.putInt(H, this.m);
-        bundle.putInt(J, this.p);
-        bundle.putFloat(K, this.q);
-        bundle.putInt(L, this.r);
-        return bundle;
+    public /* synthetic */ e93(u98 u98Var, cnc cncVar, ArrayList arrayList, boolean z) {
+        this.a = (byte) 2;
+        this.d = u98Var;
+        this.c = arrayList;
+        this.e = cncVar;
+        this.b = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || e93.class != obj.getClass()) {
-            return false;
-        }
-        e93 e93Var = (e93) obj;
-        if (!TextUtils.equals(this.a, e93Var.a) || this.b != e93Var.b || this.c != e93Var.c) {
-            return false;
-        }
-        Bitmap bitmap = e93Var.d;
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null) {
-            if (bitmap != null) {
-                return false;
-            }
-        } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
-            return false;
-        }
-        return this.e == e93Var.e && this.f == e93Var.f && this.g == e93Var.g && this.h == e93Var.h && this.i == e93Var.i && this.j == e93Var.j && this.k == e93Var.k && this.l == e93Var.l && this.m == e93Var.m && this.n == e93Var.n && this.o == e93Var.o && this.p == e93Var.p && this.q == e93Var.q && this.r == e93Var.r;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ e93(gab gabVar, qzc qzcVar, int i, wie wieVar) {
+        this.a = (byte) 7;
+        this.d = gabVar;
+        this.c = qzcVar;
+        this.b = i;
+        this.e = wieVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
+    public /* synthetic */ e93(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

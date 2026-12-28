@@ -1,59 +1,43 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yrh {
-    public final /* synthetic */ kg1 a;
-
-    public yrh(kg1 kg1Var) {
-        this.a = kg1Var;
-    }
-
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((yrh) it.next()).a();
+public abstract class yrh {
+    public static Integer a(String str) {
+        if (str == null) {
+            return null;
+        }
+        switch (str.hashCode()) {
+            case -1118317585:
+                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
+            case -962896020:
+                return str.equals("REPEAT_SINGLE") ? 2 : null;
+            case 1645938909:
+                return str.equals("REPEAT_ALL") ? 1 : null;
+            case 1645952171:
+                return str.equals("REPEAT_OFF") ? 0 : null;
+            default:
+                return null;
         }
     }
 
-    public final void b(int i) {
-        kg1 kg1Var = this.a;
-        kg1.g(kg1Var, i);
-        kg1Var.d(i);
-        Iterator it = new HashSet(kg1Var.d).iterator();
-        while (it.hasNext()) {
-            ((yrh) it.next()).b(i);
+    public static String b(Integer num) {
+        if (num == null) {
+            return null;
         }
-    }
-
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((yrh) it.next()).c();
+        int intValue = num.intValue();
+        if (intValue == 0) {
+            return "REPEAT_OFF";
         }
-    }
-
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((yrh) it.next()).d();
+        if (intValue == 1) {
+            return "REPEAT_ALL";
         }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((yrh) it.next()).e();
+        if (intValue == 2) {
+            return "REPEAT_SINGLE";
         }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((yrh) it.next()).f();
+        if (intValue != 3) {
+            return null;
         }
+        return "REPEAT_ALL_AND_SHUFFLE";
     }
 }

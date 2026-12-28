@@ -1,34 +1,23 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface ds {
-    boolean a();
+public final class ds extends pp6 {
+    public final /* synthetic */ es f;
 
-    int b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ds(es esVar) {
+        super(esVar, (byte) 4);
+        this.f = esVar;
+    }
 
-    void c(int i);
+    @Override // pp6, cs
+    public final void b(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
 
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable g();
-
-    void h(CharSequence charSequence);
-
-    void i(Drawable drawable);
-
-    void k(int i);
-
-    void l(int i);
-
-    void m(int i, int i2);
-
-    int n();
-
-    void o(ListAdapter listAdapter);
+    @Override // pp6, cs
+    public final void d(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    }
 }

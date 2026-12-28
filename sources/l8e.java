@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class l8e implements b5b {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ m8e c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public l8e(m8e m8eVar) {
-        this.c = m8eVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class l8e extends TLMethod {
+    public d6c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // b5b
-    public final void Q(int i, boolean z) {
-        if (this.a == i && this.b == z) {
-            return;
-        }
-        this.a = i;
-        this.b = z;
-        if (i > an.M(20.0f)) {
-            m8e m8eVar = this.c;
-            if (m8eVar.b0) {
-                return;
-            }
-            m8eVar.i0.s0 = false;
-            m8eVar.b0 = true;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.receivedCall";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(399855457);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

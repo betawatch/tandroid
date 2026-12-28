@@ -1,98 +1,58 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cyb extends Drawable {
-    public boolean a;
-    public final go b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = q28.d4;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class cyb extends zxb {
+    public static final int constructor = -1772913705;
+    public String emoticon;
 
-    public cyb(vf2 vf2Var) {
-        this.b = new go(420L, vf2Var, c93.h);
-        this.c = vf2Var.getContext().getResources().getDrawable(R.drawable.summary_arrow);
-        this.d = vf2Var.getContext().getResources().getDrawable(R.drawable.summary_stars);
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "dialogFilterChatlist";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float e = this.b.e(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (e < 0.5f) {
-            float abs = Math.abs(e - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.has_my_invites = TLObject.hasFlag(readInt32, 67108864);
+        this.title_noanimate = TLObject.hasFlag(this.flags, TLObject.FLAG_28);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.emoticon = inputSerializedData.readString(z);
         }
-        canvas.save();
-        if (e > 0.5f) {
-            float abs2 = Math.abs(e - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_27)) {
+            this.color = inputSerializedData.readInt32(z);
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (e > 0.5f) {
-            float f4 = -(Math.abs(e - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
+        byte b = 9;
+        this.pinned_peers = Vector.deserialize(inputSerializedData, new wbe(b), z);
+        this.include_peers = Vector.deserialize(inputSerializedData, new wbe(b), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 67108864, this.has_my_invites);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, TLObject.FLAG_28, this.title_noanimate);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.id);
+        this.title.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            outputSerializedData.writeString(this.emoticon);
         }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (e > 0.5f) {
-            float abs3 = 1.0f - (Math.abs(e - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_27)) {
+            outputSerializedData.writeInt32(this.color);
         }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+        Vector.serialize(outputSerializedData, this.pinned_peers);
+        Vector.serialize(outputSerializedData, this.include_peers);
     }
 }

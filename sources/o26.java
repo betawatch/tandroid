@@ -1,6 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class o26 {
+public final class o26 implements xv5 {
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ long c;
+    public static final /* synthetic */ long d;
+    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
+    private volatile /* synthetic */ int _isCompleting$volatile = 0;
+    private volatile /* synthetic */ Object _rootCause$volatile;
+    public final ev7 a;
+
+    static {
+        Unsafe unsafe = ny.a;
+        c = unsafe.objectFieldOffset(o26.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(o26.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(o26.class.getDeclaredField("_exceptionsHolder$volatile"));
+    }
+
+    public o26(ev7 ev7Var, Throwable th) {
+        this.a = ev7Var;
+        this._rootCause$volatile = th;
+    }
+
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            ny.a.putObjectVolatile(this, d, th);
+            return;
+        }
+        if (th != c2) {
+            Unsafe unsafe = ny.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+                return;
+            }
+            if (!(objectVolatile instanceof Throwable)) {
+                if (objectVolatile instanceof ArrayList) {
+                    ((ArrayList) objectVolatile).add(th);
+                    return;
+                } else {
+                    ua5.j(objectVolatile, "State is ");
+                    return;
+                }
+            }
+            if (th == objectVolatile) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(4);
+            arrayList.add(objectVolatile);
+            arrayList.add(th);
+            unsafe.putObjectVolatile(this, j, arrayList);
+        }
+    }
+
+    @Override // xv5
+    public final ev7 b() {
+        return this.a;
+    }
+
+    public final Throwable c() {
+        return (Throwable) ny.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        return c() != null;
+    }
+
+    public final boolean e() {
+        return ny.a.getIntVolatile(this, c) != 0;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = ny.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else {
+            if (!(objectVolatile instanceof ArrayList)) {
+                ua5.j(objectVolatile, "State is ");
+                return null;
+            }
+            arrayList = (ArrayList) objectVolatile;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, ycg.e);
+        return arrayList;
+    }
+
+    @Override // xv5
+    public final boolean isActive() {
+        return c() == null;
+    }
+
+    public final String toString() {
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ny.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    }
 }

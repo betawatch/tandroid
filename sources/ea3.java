@@ -1,157 +1,134 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.os.Build;
-import android.text.InputFilter;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.GestureDetector;
-import android.view.Menu;
-import android.view.MotionEvent;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ea3 extends dob implements kx4 {
+    public final /* synthetic */ byte a;
+    public byte b;
+    public final /* synthetic */ oa3 c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class ea3 extends n04 implements ypd {
-    public final bqd i2;
-    public final gk3 j2;
-    public Runnable k2;
-    public int l2;
-
-    public ea3(int i, bqd bqdVar, Context context) {
-        super(context, bqdVar);
-        this.i2 = bqdVar;
-        this.j2 = new gk3(getContext(), new da3());
-        setBackground(null);
-        setIncludeFontPadding(true);
-        setShowSoftInputOnFocus(false);
-        setSingleLine(false);
-        setMaxLines(50);
-        this.l2 = i;
-        setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
-        setTextSize(1, 22.0f);
-        setGravity(80);
-        setPadding(an.M(18.0f), an.M(4.0f), an.M(18.0f), an.M(12.0f));
-        hrd.X(this, fqd.Fe, bqdVar);
-        hrd.G(this, fqd.Sc, bqdVar);
-        hrd.C(this, fqd.fg, bqdVar);
-        int i2 = fqd.Ge;
-        hrd.l(this, 34, i2, bqdVar);
-        hrd.D(this, i2, bqdVar);
-        hrd.l(this, 30, fqd.He, bqdVar);
-        hrd.l(this, 36, fqd.gg, bqdVar);
-        if (Build.VERSION.SDK_INT >= 28) {
-            setFallbackLineSpacing(false);
-        }
-        setOnFocusChangeListener(new lv0((jc2) this, (byte) 4));
-        setTextIsSelectable(true);
-        setLongClickable(false);
-        setFocusableInTouchMode(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ea3(oa3 oa3Var, uy2 uy2Var, byte b) {
+        super(2, uy2Var);
+        this.a = b;
+        this.c = oa3Var;
     }
 
-    public final void K() {
-        setLongClickable(false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
-        if (((ta[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ta.class)).length == 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
-            ta taVar = new ta(this.i2);
-            ValueAnimator ofInt = ValueAnimator.ofInt(taVar.f, q28.d4);
-            ofInt.addUpdateListener(new sa(taVar, this, (byte) 0));
-            ofInt.setDuration(200L);
-            ofInt.start();
-            spannableStringBuilder2.setSpan(taVar, 0, spannableStringBuilder2.length(), 33);
-            setText(getText().append((CharSequence) spannableStringBuilder2));
+    @Override // oh0
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        byte b = this.a;
+        oa3 oa3Var = this.c;
+        switch (b) {
+            case 0:
+                return new ea3(oa3Var, uy2Var, (byte) 0);
+            default:
+                return new ea3(oa3Var, uy2Var, (byte) 1);
         }
     }
 
-    public final void L(boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
-        for (ta taVar : (ta[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ta.class)) {
-            rz2 rz2Var = new rz2(this, taVar, (byte) 23);
-            if (z) {
-                setCursorVisible(false);
-                ValueAnimator ofInt = ValueAnimator.ofInt(taVar.f, 0);
-                ofInt.addUpdateListener(new sa(taVar, this, (byte) 1));
-                ofInt.addListener(new g0(rz2Var, (byte) 4));
-                ofInt.setDuration(200L);
-                ofInt.start();
-            } else {
-                rz2Var.run();
-            }
+    @Override // kx4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        pz2 pz2Var = (pz2) obj;
+        uy2 uy2Var = (uy2) obj2;
+        switch (b) {
         }
+        return ((ea3) create(pz2Var, uy2Var)).invokeSuspend(j4fVar);
     }
 
-    @Override // r04, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!((GestureDetector) this.j2.b).onTouchEvent(motionEvent) || isLongClickable()) {
-            return super.dispatchTouchEvent(motionEvent);
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
+    
+        if (r15 == r3) goto L19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:?, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x003a, code lost:
+    
+        if (r4.f(r14) != r3) goto L17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00a9, code lost:
+    
+        if (r15.f(r0, r14) == r3) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00ac, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x007d, code lost:
+    
+        if (r15 != r3) goto L36;
+     */
+    @Override // oh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        qz2 qz2Var = qz2.a;
+        oa3 oa3Var = this.c;
+        switch (b) {
+            case 0:
+                byte b2 = this.b;
+                j4f j4fVar = j4f.a;
+                if (b2 == 0) {
+                    gwh.b(obj);
+                    ewf ewfVar = oa3Var.i;
+                    this.b = (byte) 1;
+                    Object h = ((rr2) ewfVar.c).h(this);
+                    if (h != qz2Var) {
+                        h = j4fVar;
+                        break;
+                    }
+                } else {
+                    if (b2 != 1) {
+                        if (b2 == 2) {
+                            gwh.b(obj);
+                            return j4fVar;
+                        }
+                        vce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    gwh.b(obj);
+                }
+                er4 d = oa3Var.c().d();
+                boolean z = d instanceof xx4;
+                q21 q21Var = q21.b;
+                er4 l = z ? ((xx4) d).l(0, q21Var) : new xj1(d, z54.a, 0, q21Var, (byte) 1);
+                z93 z93Var = new z93(oa3Var, (byte) 1);
+                this.b = (byte) 2;
+                break;
+            default:
+                pp6 pp6Var = oa3Var.h;
+                byte b3 = this.b;
+                try {
+                    if (b3 == 0) {
+                        gwh.b(obj);
+                        if (!(pp6Var.j() instanceof nm4)) {
+                            this.b = (byte) 1;
+                            break;
+                        } else {
+                            return pp6Var.j();
+                        }
+                    } else {
+                        if (b3 != 1) {
+                            if (b3 == 2) {
+                                gwh.b(obj);
+                                return (n8b) obj;
+                            }
+                            vce.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        gwh.b(obj);
+                    }
+                    this.b = (byte) 2;
+                    obj = oa3Var.g(false, this);
+                    break;
+                } catch (Throwable th) {
+                    return new md9(-1, th);
+                }
         }
-        return false;
-    }
-
-    public int getEditTextSelectionEnd() {
-        int selectionEnd = getSelectionEnd();
-        if (selectionEnd < 0) {
-            return 0;
-        }
-        return selectionEnd;
-    }
-
-    public int getEditTextSelectionStart() {
-        int selectionStart = getSelectionStart();
-        if (selectionStart < 0) {
-            return 0;
-        }
-        return selectionStart;
-    }
-
-    public Paint.FontMetricsInt getFontMetricsInt() {
-        return getPaint().getFontMetricsInt();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        menu.clear();
-        menu.add(R.id.menu_delete, R.id.menu_delete, 0, oo6.M0(2131751521, null));
-    }
-
-    @Override // r04, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (!hasSelection() || ((ta[]) getText().getSpans(i, i2, ta.class)).length == 0) {
-            return;
-        }
-        setSelection(i, i2 - 1);
-    }
-
-    public void setMaxLength(int i) {
-        if (this.l2 != i) {
-            this.l2 = i;
-            setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
-        }
-    }
-
-    public void setOnFocused(Runnable runnable) {
-        this.k2 = runnable;
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        bqd bqdVar = this.i2;
-        try {
-            setHintColor(fqd.u0(fqd.Ge, bqdVar));
-            setCursorColor(fqd.u0(fqd.He, bqdVar));
-            setHandlesColor(fqd.u0(fqd.gg, bqdVar));
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

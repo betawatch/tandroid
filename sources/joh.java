@@ -1,17 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class joh {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof joh);
-    }
+public abstract /* synthetic */ class joh {
+    public static final /* synthetic */ int[] a;
+    public static final /* synthetic */ int[] b;
 
-    public final int hashCode() {
-        return -535171828;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=subject-segmentation, enableFirelog=true, firelogEventType=1}";
+    static {
+        int[] iArr = new int[qrh.values().length];
+        b = iArr;
+        try {
+            iArr[qrh.r.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            b[qrh.w.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            qrh qrhVar = qrh.b;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[vs8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

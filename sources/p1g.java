@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class p1g implements f68 {
-    public static final p1g a = new p1g();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
 
-    static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class p1g extends c3g {
+    public final /* synthetic */ IBinder h;
+    public final /* synthetic */ cha n;
+
+    public p1g(cha chaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = chaVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // c3g
+    public final void b() {
+        r1g r1gVar = (r1g) this.n.b;
+        r1gVar.n = (IInterface) r1gVar.i.a(this.h);
+        a3g a3gVar = r1gVar.b;
+        int i = 0;
+        a3gVar.b("linkToDeath", new Object[0]);
+        try {
+            r1gVar.n.asBinder().linkToDeath(r1gVar.k, 0);
+        } catch (RemoteException e) {
+            a3gVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        throw null;
+        r1gVar.g = false;
+        ArrayList arrayList = r1gVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        r1gVar.d.clear();
     }
 }

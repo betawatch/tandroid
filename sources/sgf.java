@@ -1,49 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class sgf implements thf {
-    public final byte a;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sgf(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sgf implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ ugf c;
+
+    public sgf(ugf ugfVar, float f, float f2) {
+        this.c = ugfVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return thf.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof thf)) {
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        ugf ugfVar = this.c;
+        if (ugfVar.T) {
+            ugfVar.Q = false;
+            ugfVar.requestLayout();
             return false;
         }
-        thf thfVar = (thf) obj;
-        return this.a == thfVar.zza() && lhf.a.equals(thfVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (lhf.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + lhf.a + ')';
-    }
-
-    @Override // thf
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // thf
-    public final lhf zzb() {
-        return lhf.a;
+        ValueAnimator valueAnimator = ugfVar.h0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(ugfVar.N, 0.0f);
+        ugfVar.h0 = ofFloat;
+        ofFloat.addUpdateListener(ugfVar.i0);
+        ugfVar.h0.setDuration(300L);
+        ugfVar.h0.start();
+        float measuredWidth = this.a - ((ugfVar.getMeasuredWidth() - (ugfVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((ugfVar.getMeasuredHeight() - (ugfVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        ugfVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        ugfVar.setTranslationX(measuredWidth);
+        ugfVar.setTranslationY(measuredHeight);
+        ugfVar.setScaleX(0.23f);
+        ugfVar.setScaleY(0.23f);
+        ugfVar.animate().setListener(null).cancel();
+        ugfVar.animate().setListener(new igf(this, (byte) 1)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(h63.f).start();
+        return false;
     }
 }

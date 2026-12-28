@@ -1,23 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public final class di3 {
-    public static final Logger f = Logger.getLogger(g8e.class.getName());
-    public final s63 a;
-    public final Executor b;
-    public final zs7 c;
-    public final x8a d;
-    public final x8a e;
+public @interface di3 {
+    int objectTypeIndication() default -1;
 
-    public di3(Executor executor, zs7 zs7Var, s63 s63Var, x8a x8aVar, x8a x8aVar2) {
-        this.b = executor;
-        this.c = zs7Var;
-        this.a = s63Var;
-        this.d = x8aVar;
-        this.e = x8aVar2;
-    }
+    int[] tags();
 }

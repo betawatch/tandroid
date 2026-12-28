@@ -1,26 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class g4g extends c4 {
-    public static final Parcelable.Creator<g4g> CREATOR = new yzf((byte) 20);
-    public final int a;
-    public final String b;
+public final class g4g implements fi0 {
+    public final p75 a;
+    public final tp b;
+    public jp5 c;
+    public Set d;
+    public boolean e;
+    public final /* synthetic */ z75 f;
 
-    public g4g(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public g4g(z75 z75Var, p75 p75Var, tp tpVar) {
+        Objects.requireNonNull(z75Var);
+        this.f = z75Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = p75Var;
+        this.b = tpVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    @Override // fi0
+    public final void a(vu2 vu2Var) {
+        this.f.y.post(new zx4((Object) this, (Object) vu2Var, false, (byte) 15));
+    }
+
+    public final void b(vu2 vu2Var) {
+        e4g e4gVar = (e4g) this.f.s.get(this.b);
+        if (e4gVar != null) {
+            e4gVar.k(vu2Var);
+        }
     }
 }

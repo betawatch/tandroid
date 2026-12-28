@@ -1,23 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class px6 extends c4 {
-    public static final Parcelable.Creator<px6> CREATOR = new y8g(22);
-    public final String a;
+public final /* synthetic */ class px6 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy6 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
 
-    public px6(String str) {
-        t2h.i(str, "json must not be null");
-        this.a = str;
+    public /* synthetic */ px6(sy6 sy6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = sy6Var;
+        this.c = stickerSet;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.s(parcel, r);
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        sy6 sy6Var = this.b;
+        switch (b) {
+            case 0:
+                sy6Var.i1(stickerSet.id, false);
+                break;
+            default:
+                sy6Var.j1(stickerSet.id, false);
+                break;
+        }
     }
 }

@@ -1,84 +1,98 @@
 // default package
 
-import android.view.View;
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class lw2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+public final /* synthetic */ class lw2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hx2 b;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
+    public /* synthetic */ lw2(hx2 hx2Var, byte b) {
+        this.a = b;
+        this.b = hx2Var;
     }
 
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(zw2 zw2Var, ow2 ow2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            ow2Var.b = (String) this.c;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 1;
+        final hx2 hx2Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new Runnable() { // from class: ow2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        hx2 hx2Var2 = hx2Var;
+                        switch (b3) {
+                            case 0:
+                                if (tL_error2 == null) {
+                                    hx2Var2.L = ((kpb) tLObject2).days;
+                                    hx2Var2.K = (byte) 2;
+                                } else {
+                                    hx2Var2.K = (byte) 0;
+                                }
+                                hx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                            default:
+                                if (tL_error2 == null) {
+                                    hx2Var2.b0 = (x0c) tLObject2;
+                                    hx2Var2.J = (byte) 2;
+                                } else {
+                                    hx2Var2.J = (byte) 0;
+                                }
+                                hx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                if (tLObject != null) {
+                    y8d y8dVar = (y8d) tLObject;
+                    if (y8dVar.message.length() != 0) {
+                        nm.h3(new og2(hx2Var, y8dVar, b2));
+                        break;
+                    }
+                }
+                break;
+            default:
+                final byte b3 = 0;
+                nm.h3(new Runnable() { // from class: ow2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        hx2 hx2Var2 = hx2Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null) {
+                                    hx2Var2.L = ((kpb) tLObject2).days;
+                                    hx2Var2.K = (byte) 2;
+                                } else {
+                                    hx2Var2.K = (byte) 0;
+                                }
+                                hx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                            default:
+                                if (tL_error2 == null) {
+                                    hx2Var2.b0 = (x0c) tLObject2;
+                                    hx2Var2.J = (byte) 2;
+                                } else {
+                                    hx2Var2.J = (byte) 0;
+                                }
+                                hx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        HashMap hashMap = zw2Var.a;
-        String str2 = ow2Var.a;
-        if (hashMap.containsKey(str2)) {
-            ujd.b(w50.i("Config key registered twice: ", str2));
-        } else if (zw2Var.b.add(ow2Var.e())) {
-            hashMap.put(str2, ow2Var);
-        } else {
-            we5.p(ow2Var.e(), "Config storage key used twice: ");
-        }
-    }
-
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
-        }
-        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
-    }
-
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        ujd.b("Config key without a name");
-        return null;
-    }
-
-    public final void t(String str) {
-        this.c = str;
     }
 }

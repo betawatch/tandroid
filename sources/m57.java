@@ -1,63 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class m57 {
-    public static final m57 i = new m57(new l57());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
+public final /* synthetic */ class m57 implements u57 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u57 b;
 
-    public m57(l57 l57Var) {
-        this.a = ufe.n0(l57Var.a);
-        this.c = ufe.n0(l57Var.b);
-        this.b = l57Var.a;
-        this.d = l57Var.b;
-        this.e = l57Var.c;
-        this.f = l57Var.d;
-        this.g = l57Var.e;
-        this.h = l57Var.f;
+    public /* synthetic */ m57(u57 u57Var, byte b) {
+        this.a = b;
+        this.b = u57Var;
     }
 
-    public final l57 a() {
-        l57 l57Var = new l57();
-        l57Var.a = this.b;
-        l57Var.b = this.d;
-        l57Var.c = this.e;
-        l57Var.d = this.f;
-        l57Var.e = this.g;
-        l57Var.f = this.h;
-        return l57Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // u57
+    public final Object h(d47 d47Var, c37 c37Var, int i) {
+        byte b = this.a;
+        u57 u57Var = this.b;
+        switch (b) {
+            case 0:
+                if (d47Var != null) {
+                    throw new ClassCastException();
+                }
+                x57.e(null, c37Var, i, u57Var, new oi((Object) c37Var, i, (byte) 14));
+                throw null;
+            default:
+                return x57.e(d47Var, c37Var, i, u57Var, new tg(d47Var, c37Var, i, (byte) 9));
         }
-        if (!(obj instanceof m57)) {
-            return false;
-        }
-        m57 m57Var = (m57) obj;
-        return this.b == m57Var.b && this.d == m57Var.d && this.e == m57Var.e && this.f == m57Var.f && this.g == m57Var.g && this.h == m57Var.h;
-    }
-
-    public final int hashCode() {
-        long j2 = this.b;
-        int i2 = ((int) (j2 ^ (j2 >>> 32))) * 31;
-        long j3 = this.d;
-        return ((((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
     }
 }

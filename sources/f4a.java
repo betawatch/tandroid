@@ -1,52 +1,50 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class f4a implements Runnable {
-    public final /* synthetic */ q5e[] a;
-    public final /* synthetic */ CountDownLatch b;
-    public final /* synthetic */ AtomicBoolean c;
-    public final /* synthetic */ ege d;
-    public final /* synthetic */ x50 e;
-    public final /* synthetic */ Handler f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class f4a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public f4a(q5e[] q5eVarArr, CountDownLatch countDownLatch, AtomicBoolean atomicBoolean, ege egeVar, x50 x50Var, Handler handler) {
-        this.a = q5eVarArr;
-        this.b = countDownLatch;
-        this.c = atomicBoolean;
-        this.d = egeVar;
-        this.e = x50Var;
-        this.f = handler;
+    public f4a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        q5e[] q5eVarArr = this.a;
-        if (q5eVarArr[0] != null) {
-            CountDownLatch countDownLatch = this.b;
-            if (countDownLatch.getCount() != 0) {
-                if (this.c.get()) {
-                    q5eVarArr[0].b();
-                    countDownLatch.countDown();
-                    return;
+    public static f4a a() {
+        ArrayList b = b();
+        return b.isEmpty() ? new f4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (f4a) b.get(Utilities.j(fna.k0, b.size() - 1, 0));
+    }
+
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(ki6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
                 }
-                q5e q5eVar = q5eVarArr[0];
-                q5eVar.getClass();
-                if (Looper.myLooper() != q5eVar.k) {
-                    ujd.b("Transformer is accessed on the wrong thread.");
-                    return;
-                }
-                ng3 ng3Var = q5eVar.o;
-                if ((ng3Var != null ? ng3Var.b(this.e) : 0) == 2) {
-                    this.d.a(Float.valueOf(r2.a / 100.0f));
-                }
-                this.f.postDelayed(this, 250L);
+                String c2 = c(ki6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(ki6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(ki6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new f4a(c, c2, c3));
+                i++;
             }
         }
+        return d;
+    }
+
+    public static String c(String str) {
+        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
+            return null;
+        }
+        return str;
     }
 }

@@ -1,24 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yk0 {
-    public int a;
-    public int b;
-    public String c;
+import java.lang.ref.WeakReference;
 
-    public static g1 a() {
-        g1 g1Var = new g1();
-        g1Var.b = 0;
-        g1Var.c = "";
-        return g1Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class yk0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final WeakReference b;
+
+    public yk0(kl0 kl0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new WeakReference(kl0Var);
+                break;
+            default:
+                this.b = new WeakReference(kl0Var);
+                break;
+        }
     }
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = grf.a;
-        atf atfVar = rlf.c;
-        Integer valueOf = Integer.valueOf(i);
-        return cz6.o("Response Code: ", (!atfVar.containsKey(valueOf) ? rlf.b : (rlf) atfVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        WeakReference weakReference = this.b;
+        switch (b) {
+            case 0:
+                if (weakReference.get() != null) {
+                    ((zk0) weakReference.get()).Y();
+                    break;
+                }
+                break;
+            case 1:
+                if (weakReference.get() != null) {
+                    ((kl0) weakReference.get()).n = false;
+                    break;
+                }
+                break;
+            default:
+                if (weakReference.get() != null) {
+                    ((kl0) weakReference.get()).o = false;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public yk0(zk0 zk0Var) {
+        this.a = (byte) 0;
+        this.b = new WeakReference(zk0Var);
     }
 }

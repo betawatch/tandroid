@@ -1,94 +1,100 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* loaded from: classes.dex */
-public abstract class pkf extends AbstractList implements wuf {
-    public boolean a = true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pkf implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ykf b;
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        c();
-        return super.add(obj);
+    public /* synthetic */ pkf(ykf ykfVar, byte b) {
+        this.a = b;
+        this.b = ykfVar;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // d8f
+    public final void a(Object obj) {
+        blf blfVar;
+        int M0;
+        byte b = this.a;
+        byte b2 = 0;
+        ykf ykfVar = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (ykfVar.c == 3 && (blfVar = ykfVar.h) != null) {
+                    blfVar.setBusy(false);
+                    if (str != null && !str.trim().isEmpty()) {
+                        ykfVar.n = str;
+                        ykfVar.h.r(str);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!ykfVar.n.trim().isEmpty()) {
+                    c cVar = ykfVar.b;
+                    String trim = ykfVar.n.trim();
+                    if (!trim.isEmpty() && ykfVar.h != null) {
+                        nm.r(ykfVar.s0);
+                        nm.r(ykfVar.r0);
+                        Drawable drawable = null;
+                        if (i2i.a == ykfVar) {
+                            i2i.a = null;
+                        }
+                        qr3 qr3Var = ykfVar.f;
+                        if (qr3Var != null) {
+                            qr3Var.c();
+                            ykfVar.f = null;
+                        }
+                        dq3 dq3Var = ykfVar.d;
+                        if (dq3Var != null) {
+                            dq3Var.d();
+                            ykfVar.d = null;
+                        }
+                        ykfVar.e = null;
+                        ykfVar.c = (byte) 3;
+                        tg4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        ykfVar.h.setListening(false);
+                        cVar.e();
+                        if (ykfVar.N == null) {
+                            ykfVar.N = trim;
+                        }
+                        boolean z = obj instanceof gp3;
+                        ykfVar.h.setStyleLabel(z ? ((gp3) obj).a() : null);
+                        blf blfVar2 = ykfVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            gp3 gp3Var = (gp3) obj;
+                            long j = gp3Var.b;
+                            if (j != 0) {
+                                drawable = cn.m(chatActivityEnterView.U, j, null, 2);
+                            } else if (gp3Var.d) {
+                                drawable = new qd(chatActivityEnterView.getContext());
+                                if (aje.I.o()) {
+                                    M0 = -1;
+                                } else {
+                                    int i = aje.A6;
+                                    float f = ChatActivityEnterView.s9;
+                                    M0 = chatActivityEnterView.M0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        blfVar2.setStyleIcon(drawable);
+                        ykfVar.h.setReview(true);
+                        ykfVar.h.setBusy(true);
+                        cVar.f(obj, ykfVar.N, new pkf(ykfVar, b2));
+                        nm.i3(ykfVar.O, 400L);
+                        break;
+                    }
+                }
+                break;
         }
-        j9f.a();
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        c();
-        return super.remove(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
     }
 }

@@ -1,45 +1,40 @@
 // default package
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class lu5 extends gc3 {
-    public final byte b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lu5 extends hl8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ou5 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public lu5(IOException iOException, int i, int i2) {
-        super(iOException, i);
-        if (i == 2000 && i2 == 1) {
-            i = 2001;
+    public lu5(ou5 ou5Var, ArrayList arrayList) {
+        this.b = ou5Var;
+        this.a = arrayList;
+    }
+
+    @Override // hl8, nl8
+    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((uu6) this.a.get(0));
+    }
+
+    @Override // hl8, nl8
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        nu5 nu5Var = this.b.b;
+        if (nu5Var == null) {
+            return null;
         }
-        this.b = i2;
+        return nu5Var.getCloseIntoObject();
     }
 
-    public static lu5 a(IOException iOException, int i) {
-        String message = iOException.getMessage();
-        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !jyf.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
-        return i2 == 2007 ? new ku5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new lu5(iOException, i2, i);
+    @Override // hl8, nl8
+    public final boolean T() {
+        return false;
     }
 
-    public lu5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
-    }
-
-    public lu5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public lu5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override // hl8, nl8
+    public final boolean y() {
+        return false;
     }
 }

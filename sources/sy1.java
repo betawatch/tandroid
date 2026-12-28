@@ -1,62 +1,49 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sy1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
+public final class sy1 extends wq0 {
+    public boolean s;
+    public final /* synthetic */ ChatActivityEnterView w;
 
-    public /* synthetic */ sy1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                float f = ChatActivityEnterView.s9;
-                ((ChatActivityEnterView) obj).L1(this.c, this.b, this.e, this.d, false);
-                break;
-            default:
-                final String str = (String) obj;
-                hdd hddVar = new hdd();
-                hddVar.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(hddVar, new RequestDelegate() { // from class: t88
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        an.h3(new ty1(tLObject, i, z, j, i2, str));
-                    }
-                });
-                break;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sy1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new b99((byte) 3);
+        ov ovVar = new ov((byte) 1, context, (Object) this);
+        this.c = ovVar;
+        ovVar.setOverScrollMode(2);
+        ovVar.setClipToPadding(false);
+        ovVar.setClipToOutline(true);
+        ovVar.l(new x(this, (byte) 8));
+        addView(ovVar);
+        paint.setColor(aje.v0(null, aje.rj, false));
+        in0 in0Var = this.r;
+        if (in0Var != null) {
+            in0Var.updateColors();
         }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
-    public /* synthetic */ sy1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.s) {
+            return;
+        }
+        this.s = true;
+        float f = ChatActivityEnterView.s9;
+        this.w.B2();
     }
 }

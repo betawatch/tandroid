@@ -1,44 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface vn1 {
-    void D(yn1 yn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+public final /* synthetic */ class vn1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ ArrayList c;
 
-    void G(yn1 yn1Var, int i);
+    public /* synthetic */ vn1(yv1 yv1Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = arrayList;
+    }
 
-    void W0(yn1 yn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean X0(yn1 yn1Var, float f, float f2);
-
-    long a();
-
-    void b0(long j);
-
-    long c();
-
-    void g0(yn1 yn1Var);
-
-    boolean i();
-
-    void k(yn1 yn1Var);
-
-    void m(yn1 yn1Var, String str);
-
-    void o(yn1 yn1Var, int i, int i2);
-
-    void p(yn1 yn1Var);
-
-    void v0(yn1 yn1Var);
-
-    void w0(yn1 yn1Var);
-
-    e y();
-
-    void z(TLRPC.TL_chatInviteExported tL_chatInviteExported);
-
-    void z0(qd2 qd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                yv1 yv1Var = this.b;
+                if (yv1Var.getParentActivity() != null && yv1Var.getParentActivity() != null) {
+                    new e24(yv1Var, yv1Var.getParentActivity(), yv1Var.Na, this.c).show();
+                    yv1Var.T5(true);
+                    break;
+                }
+                break;
+            default:
+                yv1 yv1Var2 = this.b;
+                zq1 zq1Var = new zq1(yv1Var2, yv1Var2, yv1Var2.getParentActivity(), yv1Var2.Na, this.c, (byte) 1);
+                boolean g8 = yv1Var2.g8();
+                zq1Var.j0 = g8;
+                zq1Var.h = g8;
+                zq1Var.q0 = false;
+                yv1Var2.T5(false);
+                yv1Var2.showDialog(zq1Var);
+                break;
+        }
+    }
 }

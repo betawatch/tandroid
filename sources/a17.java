@@ -1,244 +1,108 @@
 // default package
 
-import android.os.Build;
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.TranslateAnimation;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b17 b;
+public final class a17 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ HashMap a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ g17 c;
 
-    public /* synthetic */ a17(b17 b17Var, byte b) {
-        this.a = b;
-        this.b = b17Var;
+    public a17(g17 g17Var, HashMap hashMap, HashMap hashMap2) {
+        this.c = g17Var;
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b;
-        boolean z;
-        File file;
-        File file2;
-        File file3;
-        byte b2 = this.a;
-        b17 b17Var = this.b;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                df dfVar = b17Var.b;
-                k5 k5Var = b17Var.a;
-                try {
-                    if (dfVar.isShowing()) {
-                        dfVar.dismiss();
-                        b = 1;
-                    } else {
-                        b = 1;
-                        b17Var.h = true;
-                    }
-                    if (b17Var.s != null) {
-                        an.h3(new a17(b17Var, b));
-                    }
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                }
-                int i = k5Var.a;
-                q28.f(i).n(b17Var, q28.a2);
-                q28.f(i).n(b17Var, q28.Z1);
-                q28.f(i).n(b17Var, q28.b2);
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        HashMap hashMap;
+        HashMap hashMap2;
+        h38 h38Var;
+        o27 o27Var;
+        g17 g17Var = this.c;
+        g17Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        HashSet hashSet = g17Var.b0;
+        if (hashSet == null || g17Var.c0 == null) {
+            return;
+        }
+        int size = hashSet.size() - g17Var.c0.size();
+        boolean z = true;
+        x07 x07Var = new x07(g17Var, 1 == true ? 1 : 0);
+        int firstVisiblePosition = g17Var.Y.getFirstVisiblePosition();
+        int i = 0;
+        boolean z2 = false;
+        while (true) {
+            int childCount = g17Var.Y.getChildCount();
+            hashMap = this.a;
+            hashMap2 = this.b;
+            if (i >= childCount) {
                 break;
-            case 1:
-                b17Var.s.a(b17Var.n);
-                break;
-            case 2:
-                if (!b17Var.h) {
-                    b17Var.b.show();
-                    break;
-                }
-                break;
-            case 3:
-                AtomicBoolean atomicBoolean = b17Var.x;
-                boolean z2 = b17Var.w;
-                k5 k5Var2 = b17Var.a;
-                ArrayList arrayList = b17Var.c;
-                try {
-                    byte b4 = 18;
-                    byte b5 = 0;
-                    try {
-                        if (Build.VERSION.SDK_INT >= 29) {
-                            int size = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size) {
-                                hh7 hh7Var = (hh7) arrayList.get(i2);
-                                if (!b17Var.b(hh7Var)) {
-                                    String str = hh7Var.k.attachPath;
-                                    TLRPC.Document I0 = hh7Var.I0();
-                                    TLRPC.Document document = hh7Var.n3;
-                                    if (document != null) {
-                                        str = null;
-                                        I0 = document;
-                                    }
-                                    String D = gk4.D(I0);
-                                    if (str != null && str.length() > 0 && !new File(str).exists()) {
-                                        str = null;
-                                    }
-                                    if (TextUtils.isEmpty(str)) {
-                                        gk4.I(k5Var2.a);
-                                        TLRPC.MessageMedia q1 = hh7.q1(hh7Var);
-                                        TLRPC.Document document2 = hh7Var.n3;
-                                        if (document2 != null) {
-                                            file3 = gk4.M(document2, null, false, true);
-                                        } else {
-                                            File P = gk4.P(hh7Var.k, false, true);
-                                            if (q1 instanceof TLRPC.TL_messageMediaDocument) {
-                                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) q1;
-                                                if (!tL_messageMediaDocument.alt_documents.isEmpty()) {
-                                                    file3 = gk4.M(tL_messageMediaDocument.alt_documents.get(0), null, false, true);
-                                                }
-                                            }
-                                            file3 = P;
-                                        }
-                                        str = file3.toString();
-                                    }
-                                    File file4 = new File(str);
-                                    if (!file4.exists()) {
-                                        b17Var.r = new CountDownLatch(1);
-                                        an.h3(new bt6(b17Var, hh7Var, b4));
-                                        b17Var.r.await();
-                                    }
-                                    if (!b17Var.f) {
-                                        if (!file4.exists()) {
-                                            gk4.I(k5Var2.a);
-                                            file4 = gk4.M(hh7Var.k, null, true, true);
-                                            StringBuilder sb = new StringBuilder();
-                                            sb.append("saving file: correcting path from ");
-                                            sb.append(str);
-                                            sb.append(" to ");
-                                            sb.append(file4 == null ? null : file4.getAbsolutePath());
-                                            lk4.b(sb.toString());
-                                        }
-                                        if (file4 != null && file4.exists()) {
-                                            File a = (!hh7Var.s4() || hh7Var.n2() == null) ? null : h4a.a(hh7Var, file4, atomicBoolean, new ey4(b17Var, b17Var.e, b3));
-                                            if (!b17Var.f) {
-                                                int i3 = z2 ? 3 : 2;
-                                                File file5 = a != null ? a : file4;
-                                                if (D == null) {
-                                                    D = file4.getName();
-                                                }
-                                                MediaController.c0(i3, file5, D);
-                                                if (a != null) {
-                                                    a.delete();
-                                                }
-                                                b17Var.n++;
-                                            }
-                                        }
-                                    }
-                                }
-                                i2++;
-                                b4 = 18;
-                            }
-                        } else {
-                            File externalStoragePublicDirectory = z2 ? Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) : Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-                            externalStoragePublicDirectory.mkdir();
-                            int size2 = arrayList.size();
-                            int i4 = 0;
-                            while (true) {
-                                if (i4 < size2) {
-                                    hh7 hh7Var2 = (hh7) arrayList.get(i4);
-                                    if (!b17Var.b(hh7Var2)) {
-                                        TLRPC.Document I02 = hh7Var2.I0();
-                                        TLRPC.Document document3 = hh7Var2.n3;
-                                        if (document3 != null) {
-                                            I02 = document3;
-                                        }
-                                        String D2 = gk4.D(I02);
-                                        File file6 = new File(externalStoragePublicDirectory, D2);
-                                        if (file6.exists()) {
-                                            int lastIndexOf = D2.lastIndexOf(46);
-                                            for (int i5 = 0; i5 < 10; i5++) {
-                                                file6 = new File(externalStoragePublicDirectory, lastIndexOf != -1 ? D2.substring(0, lastIndexOf) + "(" + (i5 + 1) + ")" + D2.substring(lastIndexOf) : D2 + "(" + (i5 + 1) + ")");
-                                                if (file6.exists()) {
-                                                }
-                                            }
-                                        }
-                                        if (!file6.exists()) {
-                                            file6.createNewFile();
-                                        }
-                                        String str2 = hh7Var2.k.attachPath;
-                                        if (hh7Var2.n3 != null) {
-                                            str2 = null;
-                                        }
-                                        if (str2 != null && str2.length() > 0 && !new File(str2).exists()) {
-                                            str2 = null;
-                                        }
-                                        if (hh7Var2.n3 != null) {
-                                            gk4.I(k5Var2.a);
-                                            file = null;
-                                            file2 = gk4.M(hh7Var2.n3, null, false, true);
-                                        } else {
-                                            file = null;
-                                            if (str2 == null || str2.length() == 0) {
-                                                gk4.I(k5Var2.a);
-                                                str2 = gk4.P(hh7Var2.k, false, true).toString();
-                                            }
-                                            file2 = new File(str2);
-                                        }
-                                        if (!file2.exists()) {
-                                            b17Var.r = new CountDownLatch(1);
-                                            an.h3(new bt6((Object) b17Var, (Object) hh7Var2, (byte) 18));
-                                            b17Var.r.await();
-                                        }
-                                        if (file2.exists()) {
-                                            File a2 = (!hh7Var2.s4() || hh7Var2.n2() == null) ? file : h4a.a(hh7Var2, file2, atomicBoolean, new ey4(b17Var, b17Var.e, (byte) 1));
-                                            if (b17Var.f) {
-                                                file6.delete();
-                                            } else {
-                                                if (a2 != null) {
-                                                    file2 = a2;
-                                                }
-                                                b17Var.a(file2, file6, hh7Var2.x1());
-                                                if (a2 != null) {
-                                                    a2.delete();
-                                                }
-                                                b17Var.n++;
-                                            }
-                                        } else {
-                                            continue;
-                                        }
-                                    }
-                                    i4++;
-                                }
-                            }
-                        }
-                        if (b17Var.d.isEmpty()) {
-                            an.h3(new a17(b17Var, b5));
-                            break;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        z = true;
-                        lk4.g(e, z);
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    z = true;
-                }
-                break;
-            default:
-                try {
-                    b17Var.b.dismiss();
-                    break;
-                } catch (Exception e4) {
-                    lk4.g(e4, true);
-                    return;
-                }
+            }
+            View childAt = g17Var.Y.getChildAt(i);
+            o27 o27Var2 = (o27) g17Var.Z.getItem(firstVisiblePosition + i);
+            Rect rect = (Rect) hashMap.get(o27Var2);
+            int top = childAt.getTop();
+            int i2 = rect != null ? rect.top : (g17Var.i0 * size) + top;
+            AnimationSet animationSet = new AnimationSet(z);
+            HashSet hashSet2 = g17Var.b0;
+            if (hashSet2 == null || !hashSet2.contains(o27Var2)) {
+                o27Var = o27Var2;
+            } else {
+                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                o27Var = o27Var2;
+                alphaAnimation.setDuration(g17Var.C0);
+                animationSet.addAnimation(alphaAnimation);
+                i2 = top;
+            }
+            TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i2 - top, 0.0f);
+            translateAnimation.setDuration(g17Var.B0);
+            animationSet.addAnimation(translateAnimation);
+            z = true;
+            animationSet.setFillAfter(true);
+            animationSet.setFillEnabled(true);
+            animationSet.setInterpolator(g17Var.E0);
+            if (!z2) {
+                animationSet.setAnimationListener(x07Var);
+                z2 = true;
+            }
+            childAt.clearAnimation();
+            childAt.startAnimation(animationSet);
+            o27 o27Var3 = o27Var;
+            hashMap.remove(o27Var3);
+            hashMap2.remove(o27Var3);
+            i++;
+        }
+        for (Map.Entry entry : hashMap2.entrySet()) {
+            o27 o27Var4 = (o27) entry.getKey();
+            BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
+            Rect rect2 = (Rect) hashMap.get(o27Var4);
+            if (g17Var.c0.contains(o27Var4)) {
+                h38Var = new h38(bitmapDrawable, rect2);
+                h38Var.h = 0.0f;
+                h38Var.e = g17Var.D0;
+                h38Var.d = g17Var.E0;
+            } else {
+                int i3 = g17Var.i0 * size;
+                h38 h38Var2 = new h38(bitmapDrawable, rect2);
+                h38Var2.g = i3;
+                h38Var2.e = g17Var.B0;
+                h38Var2.d = g17Var.E0;
+                h38Var2.l = new jf4(g17Var, o27Var4, false, (byte) 14);
+                g17Var.d0.add(o27Var4);
+                h38Var = h38Var2;
+            }
+            g17Var.Y.a.add(h38Var);
         }
     }
 }

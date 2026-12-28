@@ -1,9 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* loaded from: classes.dex */
 public abstract class hsg {
-    public static float a(float f) {
-        return 1.0f - lzg.a(f, 0.0f, 1.0f);
+    public static final bsg a;
+    public static final bsg b;
+
+    static {
+        bsg bsgVar = null;
+        try {
+            bsgVar = (bsg) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = bsgVar;
+        b = new bsg();
     }
 }

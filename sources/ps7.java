@@ -1,24 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum ps7 implements zc9 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
+import android.view.View;
 
-    public final byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ps7 implements oe9, c08 {
+    public final /* synthetic */ st7 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    ps7(int i) {
-        this.a = i;
+    public /* synthetic */ ps7(st7 st7Var) {
+        this.a = st7Var;
     }
 
-    @Override // zc9
-    public final int a() {
-        return this.a;
+    @Override // oe9
+    public final void c() {
+        this.a.m2();
+    }
+
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        dx5 J0 = nm.J0(g0gVar, false);
+        int i = J0.d;
+        st7 st7Var = this.a;
+        st7Var.K = i;
+        st7Var.T = g0gVar.a.f(8).d;
+        view.setPadding(J0.a, view.getPaddingTop(), J0.c, 0);
+        st7Var.h2(false);
+        view.post(new ss7(st7Var, (byte) 2));
+        return g0g.b;
     }
 }

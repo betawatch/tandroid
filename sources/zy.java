@@ -1,63 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.o;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zy extends FrameLayout {
-    public final wfa a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final TextPaint e;
-    public final /* synthetic */ o f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class zy implements Runnable {
+    public static Handler f;
+    public final /* synthetic */ h6g e;
+    public volatile int b = 1;
+    public final AtomicBoolean c = new AtomicBoolean();
+    public final AtomicBoolean d = new AtomicBoolean();
+    public final in7 a = new in7(this, new hn7(this, 0));
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zy(o oVar, Context context) {
-        super(context);
-        this.f = oVar;
-        this.b = (byte) 12;
-        this.c = (byte) 30;
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setTextSize(an.M(16.0f));
-        wfa wfaVar = new wfa(null, context, false);
-        this.a = wfaVar;
-        wfaVar.setReportChanges(true);
-        wfaVar.setSeparatorsCount(19);
-        wfaVar.setDelegate(new jb5(this));
-        addView(wfaVar, hyg.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+    public zy(h6g h6gVar) {
+        this.e = h6gVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = fqd.v0(null, fqd.C6, false);
-        TextPaint textPaint = this.e;
-        textPaint.setColor(v0);
-        canvas.drawText(String.valueOf(pwa.V0), getMeasuredWidth() - an.M(39.0f), an.M(28.0f), textPaint);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.d != size) {
-            int i3 = pwa.V0;
-            byte b = this.b;
-            this.a.setProgress((i3 - b) / (this.c - b));
-            this.d = size;
+    public final void a() {
+        h6g h6gVar = this.e;
+        Iterator it = h6gVar.j.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (((y75) it.next()).a(h6gVar)) {
+                i++;
+            }
         }
+        try {
+            h6gVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final void b(Object obj) {
+        Handler handler;
+        synchronized (zy.class) {
+            handler = f;
+            if (handler == null) {
+                handler = new Handler(Looper.getMainLooper());
+                f = handler;
+            }
+        }
+        handler.post(new zng(this, obj, false, (byte) 7));
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.e.a();
     }
 }

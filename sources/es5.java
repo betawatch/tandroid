@@ -1,20 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class es5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, q28.C4, 10, -2013375, -1482439, -7666429, 500, 900, q28.d3, 7, -1214690, -1214690, -6606592, q28.Y3, 600, q28.f2, 4, -1926647, -1926647, -6668800, 100, q28.W4, q28.u1, 3, -12539616, -12539616, -15244800, 50, q28.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = wp7.w1(i).Z3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class es5 extends pxh {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+
+    @Override // pxh
+    public final jm7 b(lm7 lm7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
+            }
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
+        }
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new jm7(new gs5(bArr, null, null));
+        }
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = iqg.c(group);
+                c2.getClass();
+                if (c2.equals("streamurl")) {
+                    str3 = group2;
+                } else if (c2.equals("streamtitle")) {
+                    str2 = group2;
+                }
             }
         }
-        return 0;
+        return new jm7(new gs5(bArr, str2, str3));
     }
 }

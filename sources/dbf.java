@@ -1,39 +1,15 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface dbf {
+    void a(long j);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class dbf implements Runnable {
-    private final TaskCompletionSource a;
+    void d(laf lafVar);
 
-    public dbf() {
-        this.a = null;
-    }
+    void f(int i, int i2);
 
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
+    void h(long j, boolean z);
 
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public dbf(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
+    void k(float f);
 }

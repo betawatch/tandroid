@@ -1,94 +1,47 @@
 // default package
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class w35 extends x20 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class w35 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public w35(String str) {
-        this.b = new AudioDecoder(str);
+    static {
+        c3f.h(new w35());
     }
 
-    @Override // x20
-    public final short a() {
-        if (!this.j) {
-            zq4.h("Audio input has no remaining value.");
-            return (short) 0;
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        hba hbaVar = (hba) view;
+        vo2 vo2Var = d3fVar.l;
+        CharSequence charSequence = d3fVar.m;
+        CharSequence charSequence2 = d3fVar.n;
+        hbaVar.x.setVisibility(8);
+        hbaVar.L = null;
+        hbaVar.M = null;
+        cg0 cg0Var = hbaVar.c;
+        cg0Var.setRoundRadius(nm.M(20.0f));
+        cg0Var.setImageDrawable(vo2Var);
+        eh0 eh0Var = hbaVar.d;
+        eh0Var.k(charSequence);
+        boolean[] zArr = hbaVar.s;
+        zArr[0] = false;
+        hbaVar.setSubtitle(charSequence2);
+        cke.W(hbaVar.e, zArr[0] ? aje.h5 : aje.l5, hbaVar.a);
+        ji2 ji2Var = hbaVar.w;
+        if (ji2Var != null) {
+            ji2Var.setAlpha(1.0f);
         }
-        int i = this.f;
-        if (i < this.e) {
-            this.f = i + 1;
-            return (short) 0;
-        }
-        f();
-        ShortBuffer shortBuffer = this.i;
-        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
-        f();
-        ShortBuffer shortBuffer2 = this.i;
-        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-            return s;
-        }
-        this.j = false;
-        return s;
+        eh0Var.i(null);
+        hbaVar.setDivider(z);
     }
 
-    @Override // x20
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override // x20
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override // x20
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override // x20
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
-            AudioDecoder audioDecoder = this.b;
-            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-            if (decode.index < 0) {
-                this.i = null;
-                return;
-            }
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
-        }
-    }
-
-    public w35(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        hba hbaVar = new hba(context, false, false, wieVar, false);
+        hbaVar.setCellBackgroundVisible(false);
+        return hbaVar;
     }
 }

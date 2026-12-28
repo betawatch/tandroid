@@ -1,71 +1,44 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zy4 implements xy4 {
-    public final /* synthetic */ az4 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class zy4 extends View {
+    public int a;
+    public final /* synthetic */ cz4 b;
 
-    public zy4(az4 az4Var) {
-        this.a = az4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zy4(cz4 cz4Var, Context context) {
+        super(context);
+        this.b = cz4Var;
     }
 
-    @Override // xy4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        boolean U;
-        az4 az4Var = this.a;
-        ArrayList arrayList3 = az4Var.n;
-        if (az4.K(2)) {
-            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + az4Var.a);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        cz4 cz4Var = this.b;
+        r32 r32Var = cz4Var.e;
+        ArrayList arrayList = cz4Var.f0;
+        int size = View.MeasureSpec.getSize(i);
+        int i4 = this.a;
+        if (i4 != -1) {
+            setMeasuredDimension(size, i4);
+            return;
         }
-        if (az4Var.d.isEmpty()) {
-            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
-            U = false;
+        if (cz4Var.i0 == cz4.p0) {
+            i3 = arrayList.size();
         } else {
-            cg0 cg0Var = (cg0) w50.g(1, az4Var.d);
-            az4Var.h = cg0Var;
-            ArrayList arrayList4 = cg0Var.a;
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                xx4 xx4Var = ((qz4) obj).b;
-                if (xx4Var != null) {
-                    xx4Var.y = true;
-                }
-            }
-            U = az4Var.U(arrayList, arrayList2, -1, 0);
-        }
-        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
-            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                linkedHashSet.addAll(az4.F((cg0) obj2));
-            }
-            int size3 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList3.get(i3);
-                i3++;
-                if (obj3 != null) {
-                    mvd.f();
-                    return false;
-                }
-                Iterator it = linkedHashSet.iterator();
-                if (it.hasNext()) {
-                    throw null;
-                }
+            List list = cz4Var.j0;
+            if (list != null) {
+                i3 = (cz4Var.h0 ? arrayList.size() : 0) + list.size() + (cz4Var.g0 ? 1 : 0);
+            } else {
+                i3 = 0;
             }
         }
-        return U;
+        setMeasuredDimension(size, Math.max(0, (nm.q.y - nm.M(62.0f)) - (((int) (((int) (size / r32Var.J)) * cz4Var.S)) * ((int) Math.ceil(i3 / r32Var.J)))));
     }
 }

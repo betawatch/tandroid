@@ -1,51 +1,17 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class srh implements qnf {
-    public transient bah a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        zrh zrhVar = (zrh) this;
-        e3 e3Var2 = new e3(zrhVar, zrhVar.c, (byte) 1);
-        this.b = e3Var2;
-        return e3Var2;
+public abstract class srh {
+    public static float a(float f, float f2, float f3, float f4) {
+        double d = f - f3;
+        double d2 = f2 - f4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 
-    public final Set b() {
-        bah bahVar = this.a;
-        if (bahVar != null) {
-            return bahVar;
-        }
-        zrh zrhVar = (zrh) this;
-        bah bahVar2 = new bah(zrhVar, zrhVar.c);
-        this.a = bahVar2;
-        return bahVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof qnf) {
-            return a().equals(((srh) ((qnf) obj)).a());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((vt2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((vt2) ((e3) a()).d).toString();
+    public static float b(int i, int i2, int i3, int i4) {
+        double d = i - i3;
+        double d2 = i2 - i4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 }

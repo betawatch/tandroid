@@ -1,81 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class nwb extends Drawable {
-    public xn0 a;
-    public int b;
-    public int c;
-    public int f;
-    public qa5 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final ta5 h = new ta5();
-    public final float[] i = new float[8];
-    public int k = hrd.b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class nwb extends lwb {
+    public static final int constructor = -2023500831;
+    public int flags;
 
-    public final void a() {
-        this.k = hrd.b;
-        xn0 xn0Var = this.a;
-        if (xn0Var == null) {
-            return;
-        }
-        this.b = fqd.q1(this.d, xn0Var.l0());
-        this.c = fqd.q1(this.d, this.a.F0());
-        this.j = new qa5(an.O(1.0f), this.b, an.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "chatParticipantsForbidden";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != hrd.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-        }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.chat_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.self_participant = TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.chat_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.self_participant.serializeToStream(outputSerializedData);
+        }
     }
 }

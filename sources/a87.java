@@ -1,130 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a87 extends cr {
-    public x87 H;
-    public final long I;
-    public long J;
-    public final c1 K;
-    public final z87 f;
-    public final b77 h;
-    public final Context n;
-    public r87 r;
-    public ArrayList s;
-    public z77 w;
-    public RecyclerView x;
-    public boolean y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class a87 extends hb4 {
+    public final uua X;
+    public final /* synthetic */ f87 Y;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public a87(Context context) {
-        super(r3, r0 == 0 ? wzg.e(r3) : r0);
-        ContextThemeWrapper a = wzg.a(context, false);
-        int g = wzg.g(a, R.attr.mediaRouteTheme);
-        this.r = r87.c;
-        this.K = new c1(this, (byte) 8);
-        Context context2 = getContext();
-        this.f = z87.d(context2);
-        this.h = new b77(this, (byte) 2);
-        this.n = context2;
-        this.I = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a87(f87 f87Var) {
+        super(100, false);
+        this.Y = f87Var;
+        this.X = new uua();
     }
 
-    public final void e() {
-        if (this.H == null && this.y) {
-            this.f.getClass();
-            z87.b();
-            ArrayList arrayList = new ArrayList(z87.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
+    @Override // hb4
+    public final uua B1(int i) {
+        TLRPC.PhotoSize y;
+        x77 x77Var = this.Y.f;
+        uua uuaVar = this.X;
+        int i2 = 0;
+        uuaVar.c = false;
+        if (i == 0) {
+            uuaVar.a = this.m;
+            uuaVar.b = r0.e.h;
+            uuaVar.c = true;
+            return uuaVar;
+        }
+        int i3 = i - 1;
+        if (x77Var.I() == null && x77Var.Y == null) {
+            i = i3;
+        }
+        uuaVar.a = 0.0f;
+        uuaVar.b = 0.0f;
+        Object J = x77Var.J(i);
+        if (J instanceof frb) {
+            frb frbVar = (frb) J;
+            TLRPC.Document document = frbVar.document;
+            if (document != null) {
+                TLRPC.PhotoSize y2 = og4.y(document.thumbs, 90, false, null, false);
+                uuaVar.a = y2 != null ? y2.w : 100.0f;
+                uuaVar.b = y2 != null ? y2.h : 100.0f;
+                while (i2 < frbVar.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = frbVar.document.attributes.get(i2);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        uuaVar.a = documentAttribute.w;
+                        uuaVar.b = documentAttribute.h;
+                        return uuaVar;
+                    }
+                    i2++;
                 }
-                x87 x87Var = (x87) arrayList.get(i);
-                if (x87Var.d() || !x87Var.g || !x87Var.h(this.r)) {
-                    arrayList.remove(i);
+            } else if (frbVar.content != null) {
+                while (i2 < frbVar.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = frbVar.content.attributes.get(i2);
+                    if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        uuaVar.a = documentAttribute2.w;
+                        uuaVar.b = documentAttribute2.h;
+                        return uuaVar;
+                    }
+                    i2++;
                 }
-                size = i;
-            }
-            Collections.sort(arrayList, d77.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
-            long j = this.I;
-            if (uptimeMillis < j) {
-                c1 c1Var = this.K;
-                c1Var.removeMessages(1);
-                c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
+            } else if (frbVar.thumb != null) {
+                while (i2 < frbVar.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = frbVar.thumb.attributes.get(i2);
+                    if ((documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        uuaVar.a = documentAttribute3.w;
+                        uuaVar.b = documentAttribute3.h;
+                        return uuaVar;
+                    }
+                    i2++;
+                }
             } else {
-                this.J = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
+                TLRPC.Photo photo = frbVar.photo;
+                if (photo != null && (y = og4.y(photo.sizes, nm.b1(false), false, null, false)) != null) {
+                    uuaVar.a = y.w;
+                    uuaVar.b = y.h;
+                }
             }
         }
+        return uuaVar;
     }
 
-    public final void f(r87 r87Var) {
-        if (r87Var == null) {
-            no6.j("selector must not be null");
-            return;
-        }
-        if (this.r.equals(r87Var)) {
-            return;
-        }
-        this.r = r87Var;
-        if (this.y) {
-            z87 z87Var = this.f;
-            b77 b77Var = this.h;
-            z87Var.h(b77Var);
-            z87Var.a(r87Var, b77Var, 1);
-        }
-        e();
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
-    }
-
-    @Override // cr, bv2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_picker_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(wzg.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
-        this.w = new z77(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new vh6());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : vzg.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.K.removeMessages(1);
+    @Override // vf9
+    public final int z() {
+        x77 x77Var = this.Y.f;
+        return (x77Var.I() == null && x77Var.Y == null) ? A() : A() - 1;
     }
 }

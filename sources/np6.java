@@ -1,58 +1,163 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.io.BufferedInputStream;
+import java.io.FilterInputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class np6 implements jza {
-    public final /* synthetic */ vp6 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class np6 extends FilterInputStream {
+    public final /* synthetic */ byte a;
 
-    public np6(vp6 vp6Var) {
-        this.a = vp6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ np6(BufferedInputStream bufferedInputStream, byte b) {
+        super(bufferedInputStream);
+        this.a = b;
     }
 
-    @Override // jza
-    public final void c0() {
-        vp6 vp6Var = this.a;
-        op6 op6Var = vp6Var.U0;
-        int X = op6Var == null ? 0 : op6Var.X(8);
-        vp6Var.V0.setText(oo6.G(X, "LocationStories", new Object[0]));
-        lp6 lp6Var = vp6Var.T;
-        boolean z = X > 0;
-        if (lp6Var.d0 != z) {
-            lp6Var.d0 = z;
-            lp6Var.f();
-            vp6Var.U.C0(0, an.M(200.0f), null);
+    public static int a(int i) {
+        if (i >= 48 && i <= 57) {
+            return i - 48;
+        }
+        if (i >= 65 && i <= 70) {
+            return i - 55;
+        }
+        if (i < 97 || i > 102) {
+            return 0;
+        }
+        return i - 87;
+    }
+
+    public final void b(int i, byte[] bArr) {
+        int i2 = 0;
+        while (i2 < i) {
+            int read = read(bArr, i2, i - i2);
+            if (read <= 0) {
+                throw new ey5(i2);
+            }
+            i2 += read;
         }
     }
 
-    @Override // jza
-    public final pn9 d() {
-        return this.a.U;
+    public final nwf d() {
+        byte[] bArr;
+        byte[] bArr2 = new byte[8];
+        try {
+            b(2, bArr2);
+            byte b = bArr2[0];
+            boolean z = (b & 128) != 0;
+            boolean z2 = (b & 64) != 0;
+            boolean z3 = (b & 32) != 0;
+            boolean z4 = (b & 16) != 0;
+            int i = b & 15;
+            byte b2 = bArr2[1];
+            boolean z5 = (b2 & 128) != 0;
+            long j = b2 & Byte.MAX_VALUE;
+            if (j == 126) {
+                b(2, bArr2);
+                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
+            } else if (j == 127) {
+                b(8, bArr2);
+                byte b3 = bArr2[0];
+                if ((b3 & 128) != 0) {
+                    throw new kwf(21, "The payload length of a frame is invalid.");
+                }
+                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
+            }
+            byte[] bArr3 = null;
+            if (z5) {
+                bArr = new byte[4];
+                b(4, bArr);
+            } else {
+                bArr = null;
+            }
+            if (2147483647L < j) {
+                try {
+                    skip(j);
+                } catch (IOException unused) {
+                }
+                throw new kwf(22, "The payload length of a frame exceeds the maximum array size in Java.");
+            }
+            if (j != 0) {
+                int i2 = (int) j;
+                try {
+                    byte[] bArr4 = new byte[i2];
+                    b(i2, bArr4);
+                    if (z5 && bArr != null && bArr.length >= 4) {
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
+                        }
+                    }
+                    bArr3 = bArr4;
+                } catch (OutOfMemoryError e) {
+                    try {
+                        skip(j);
+                    } catch (IOException unused2) {
+                    }
+                    throw new kwf(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
+                }
+            }
+            nwf nwfVar = new nwf();
+            nwfVar.a = z;
+            nwfVar.b = z2;
+            nwfVar.c = z3;
+            nwfVar.d = z4;
+            nwfVar.e = i;
+            nwfVar.f = z5;
+            nwfVar.c(bArr3);
+            return nwfVar;
+        } catch (ey5 e2) {
+            if (e2.b == 0) {
+                throw new dv7(48, "No more WebSocket frame from the server.");
+            }
+            throw e2;
+        }
     }
 
-    @Override // jza
-    public final TLRPC.Chat e() {
-        return null;
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        switch (this.a) {
+            case 0:
+                int read = ((FilterInputStream) this).in.read();
+                if (read != 61) {
+                    return read;
+                }
+                int read2 = ((FilterInputStream) this).in.read();
+                int read3 = ((FilterInputStream) this).in.read();
+                if (read2 == -1 || read3 == -1) {
+                    return -1;
+                }
+                if (read2 == 13 && read3 == 10) {
+                    return read();
+                }
+                if (read2 == 10 || read3 == 10) {
+                    return read3;
+                }
+                return a(read3) | (a(read2) << 4);
+            default:
+                return super.read();
+        }
     }
 
-    @Override // jza
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override // jza
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // jza
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // jza
-    public final void M() {
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int i3 = 0;
+                for (int i4 = 0; i4 < i2; i4++) {
+                    int read = read();
+                    if (read == -1) {
+                        if (i3 == 0) {
+                            return -1;
+                        }
+                        return i3;
+                    }
+                    bArr[i + i4] = (byte) read;
+                    i3++;
+                }
+                return i3;
+            default:
+                return super.read(bArr, i, i2);
+        }
     }
 }

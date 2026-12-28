@@ -1,41 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum qyd extends izd {
-    public qyd() {
-        super("AfterDoctypePublicKeyword", 54);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qyd extends TLMethod {
+    public long hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return xbd.a(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char d = hn1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            swdVar.c = izd.w0;
-            return;
-        }
-        if (d == '\"') {
-            swdVar.m(this);
-            swdVar.c = izd.x0;
-            return;
-        }
-        if (d == '\'') {
-            swdVar.m(this);
-            swdVar.c = izd.y0;
-            return;
-        }
-        dxd dxdVar = izd.a;
-        if (d == '>') {
-            swdVar.m(this);
-            swdVar.j();
-            swdVar.c = dxdVar;
-        } else if (d != 65535) {
-            swdVar.m(this);
-            swdVar.c = izd.G0;
-        } else {
-            swdVar.l(this);
-            swdVar.j();
-            swdVar.c = dxdVar;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getFeaturedStickers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1685588756);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

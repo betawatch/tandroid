@@ -1,33 +1,31 @@
 // default package
 
-import android.content.res.Resources;
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fu9 {
-    public final Resources a;
-    public final Resources.Theme b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class fu9 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public fu9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    static {
+        c3f.h(new fu9());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fu9.class == obj.getClass()) {
-            fu9 fu9Var = (fu9) obj;
-            if (this.a.equals(fu9Var.a) && Objects.equals(this.b, fu9Var.b)) {
-                return true;
-            }
-        }
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        ((hu9) view).d((nm0) d3fVar.H, (eu9) d3fVar.I, d3fVar.s);
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        hu9 hu9Var = new hu9(context, wieVar);
+        hu9Var.setBackground(new uo9(aje.u0(aje.X5, wieVar)));
+        return hu9Var;
+    }
+
+    @Override // c3f
+    public final boolean f() {
         return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
     }
 }

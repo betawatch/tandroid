@@ -1,19 +1,30 @@
 // default package
 
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class nl4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final cqa a;
-    public final v05 b;
-    public final t05 c;
+    public long a;
+    public int b;
 
-    public nl4(cqa cqaVar, v05 v05Var, t05 t05Var) {
-        this.a = cqaVar;
-        this.b = v05Var;
-        this.c = t05Var;
+    public nl4(int i, long j) {
+        this.a = j;
+        this.b = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && nl4.class == obj.getClass()) {
+            nl4 nl4Var = (nl4) obj;
+            if (this.a == nl4Var.a && this.b == nl4Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

@@ -1,31 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class oi6 extends t1 {
-    public final /* synthetic */ byte b = 1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public interface oi6 {
+    String a();
 
-    public /* synthetic */ oi6(Context context) {
-        super(context, (byte) 9);
-    }
+    Object b();
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                break;
-        }
-    }
+    Locale get(int i);
 
-    public oi6(ui6 ui6Var, Context context) {
-        super(context, (byte) 9);
-    }
+    int size();
 }

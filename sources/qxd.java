@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum qxd extends izd {
-    public qxd() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+public final class qxd extends TLMethod {
+    public byte[] data;
+    private int flags;
+    public boolean game;
+    public int msg_id;
+    public w2c password;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return jad.a(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char d = hn1Var.d();
-        nxd nxdVar = izd.V;
-        if (d == 0) {
-            swdVar.m(this);
-            swdVar.f((char) 65533);
-            swdVar.c = nxdVar;
-            return;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getBotCallbackAnswer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1824339449);
+        int flag = TLObject.setFlag(this.flags, 2, this.game);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.data != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.password != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data);
         }
-        if (d == '-') {
-            swdVar.f(d);
-            return;
-        }
-        if (d == '<') {
-            swdVar.f(d);
-            swdVar.c = izd.Y;
-        } else if (d == '>') {
-            swdVar.f(d);
-            swdVar.c = izd.f;
-        } else if (d != 65535) {
-            swdVar.f(d);
-            swdVar.c = nxdVar;
-        } else {
-            swdVar.l(this);
-            swdVar.c = izd.a;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.password.serializeToStream(outputSerializedData);
         }
     }
 }

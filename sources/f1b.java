@@ -1,17 +1,35 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.LinkedHashSet;
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f1b {
-    public final SharedPreferences a;
-    public final LinkedHashSet b;
+public final class f1b extends TextView {
+    public final /* synthetic */ float a;
 
-    public f1b(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
-        sharedPreferences.getClass();
-        this.a = sharedPreferences;
-        this.b = linkedHashSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f1b(Context context, float f) {
+        super(context);
+        this.a = f;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
+        }
+        super.onMeasure(i, i2);
     }
 }

@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uhg implements f68 {
-    public static final uhg a = new uhg();
+import java.io.Serializable;
+import java.util.Comparator;
 
-    static {
-        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class uhg extends qng implements Serializable {
+    public final Comparator a;
+
+    public uhg(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (obj instanceof uhg) {
+            return this.a.equals(((uhg) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

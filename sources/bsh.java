@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bsh {
-    public final Integer a;
-    public final long b = System.currentTimeMillis();
-    public final Boolean c;
-    public long d;
-    public final byte e;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import org.telegram.messenger.beta.R;
 
-    public bsh(ku8 ku8Var) {
-        this.e = ku8Var.a;
-        this.a = (Integer) ku8Var.b;
-        this.c = (Boolean) ku8Var.c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class bsh {
+    public static int a(Context context) {
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
+        TypedValue typedValue = new TypedValue();
+        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
+        int i = typedValue.type;
+        if (i == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else {
+            if (i != 6) {
+                return -2;
+            }
+            int i2 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i2, i2);
+        }
+        return (int) fraction;
     }
 }

@@ -1,71 +1,52 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class yvd implements View.OnClickListener {
-    public final /* synthetic */ ri7 a;
-    public final /* synthetic */ qx1 b;
-    public final /* synthetic */ pn9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ w66 e;
-    public final /* synthetic */ w66 f;
-    public final /* synthetic */ bwd h;
+public final class yvd extends TLMethod {
+    public boolean emojify;
+    private int flags;
+    public boolean proofread;
+    public d7c text;
+    public r1c tone;
+    public String translate_to_lang;
 
-    public yvd(bwd bwdVar, ri7 ri7Var, qx1 qx1Var, pn9 pn9Var, LinearLayout linearLayout, w66 w66Var, w66 w66Var2) {
-        this.h = bwdVar;
-        this.a = ri7Var;
-        this.b = qx1Var;
-        this.c = pn9Var;
-        this.d = linearLayout;
-        this.e = w66Var;
-        this.f = w66Var2;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zad) TLObject.TLdeserialize("messages.composedRichMessageWithAI", 1279604680 != i ? null : new zad(), inputSerializedData, i, z);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ri7 ri7Var = this.a;
-        ArrayList arrayList = ri7Var.b;
-        ArrayList arrayList2 = ri7Var.c;
-        if (arrayList2.isEmpty()) {
-            return;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.composeRichMessageWithAI";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1921325393);
+        int flag = TLObject.setFlag(this.flags, 1, this.proofread);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.emojify);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.text != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.translate_to_lang != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 4, this.tone != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.text.serializeToStream(outputSerializedData);
         }
-        int size = arrayList2.size();
-        bwd bwdVar = this.h;
-        qx1 qx1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            qx1Var.presentFragment(new ProfileActivity(bundle, null));
-            bwdVar.b(false);
-            return;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.translate_to_lang);
         }
-        if (pwa.Y0 > 0 && qx1Var.q1.getKeyboardHeight() < an.M(20.0f)) {
-            p51 t = new w51(i41.a(bwdVar.getContext()), bwdVar.a).t(an.X2(oo6.M0(2131748127, null)), null);
-            qx1Var.G1 = t;
-            t.j = 4000;
-            t.j();
-            pwa.Q(pwa.Y0 - 1);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.tone.serializeToStream(outputSerializedData);
         }
-        pn9 pn9Var = this.c;
-        pn9Var.requestLayout();
-        this.d.requestLayout();
-        pn9Var.getAdapter().f();
-        this.e.N(this.f);
     }
 }

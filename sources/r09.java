@@ -1,21 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.widget.Scroller;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class r09 extends Scroller {
-    public final /* synthetic */ s09 a;
+public final class r09 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r09(s09 s09Var, Context context) {
-        super(context);
-        this.a = s09Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public r09(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    @Override // android.widget.Scroller
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        super.startScroll(i, i2, i3, i4, i5 * (this.a.B0 ? 3 : 1));
+    public final boolean equals(Object obj) {
+        return (obj instanceof r09) && this.f == ((r09) obj).f;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public r09(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public r09(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public r09(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

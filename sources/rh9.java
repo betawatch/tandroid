@@ -1,67 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class rh9 extends pv5 {
+    public final transient hv5 d;
+    public final transient sh9 e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class rh9 extends TextView {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rh9(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public rh9(hv5 hv5Var, sh9 sh9Var) {
+        this.d = hv5Var;
+        this.e = sh9Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - an.M(2.5f)) / 2.0f, an.M(10.0f), an.M(2.5f), getPaint());
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+    @Override // pv5, yu5
+    public final dv5 c() {
+        return this.e;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(an.M(26.0f)), TLObject.FLAG_30));
-                break;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-        }
+    @Override // yu5, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.d.get(obj) != null;
     }
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 2:
-                super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 3:
-            default:
-                super.setText(charSequence, bufferType);
-                break;
-            case 4:
-                super.setText(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-        }
+    @Override // yu5
+    public final int g(int i, Object[] objArr) {
+        return this.e.g(i, objArr);
+    }
+
+    @Override // yu5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final b5f iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.d.size();
     }
 }

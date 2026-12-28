@@ -1,47 +1,65 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nqe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-
-    public /* synthetic */ nqe(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
-        this.b = voIPService;
-        this.d = tLObject;
-        this.c = tL_error;
+public enum nqe extends vre {
+    public nqe() {
+        super("AttributeValue_unquoted", 39);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
-                break;
-            case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
-                break;
-            default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        String h = xl1Var.h(vre.L0);
+        if (h.length() > 0) {
+            fpeVar.i.w(h);
         }
-    }
-
-    public /* synthetic */ nqe(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
+        char d = xl1Var.d();
+        if (d == 0) {
+            fpeVar.m(this);
+            fpeVar.i.v((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '`') {
+                qpe qpeVar = vre.a;
+                if (d == 65535) {
+                    fpeVar.l(this);
+                    fpeVar.c = qpeVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    if (d == '&') {
+                        int[] c = fpeVar.c('>', true);
+                        ape apeVar = fpeVar.i;
+                        if (c != null) {
+                            apeVar.x(c);
+                            return;
+                        } else {
+                            apeVar.v('&');
+                            return;
+                        }
+                    }
+                    if (d != '\'') {
+                        switch (d) {
+                            case yv7.w0 /* 60 */:
+                            case yv7.x0 /* 61 */:
+                                break;
+                            case yv7.y0 /* 62 */:
+                                fpeVar.k();
+                                fpeVar.c = qpeVar;
+                                break;
+                            default:
+                                fpeVar.i.v(d);
+                                break;
+                        }
+                        return;
+                    }
+                }
+            }
+            fpeVar.m(this);
+            fpeVar.i.v(d);
+            return;
+        }
+        fpeVar.c = vre.a0;
     }
 }

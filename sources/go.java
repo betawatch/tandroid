@@ -1,198 +1,39 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import android.view.animation.Interpolator;
+import android.graphics.drawable.Animatable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class go {
-    public View a;
-    public final Runnable b;
-    public float c;
-    public float d;
-    public boolean e;
-    public short f;
-    public long g;
-    public final Interpolator h;
-    public boolean i;
-    public long j;
-    public float k;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class go extends rog {
+    public final /* synthetic */ byte a;
+    public final Animatable b;
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public go(float f, View view, long j, long j2, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var = c93.f;
-        this.a = view;
-        this.d = f;
-        this.c = f;
-        this.f = (int) j;
-        this.g = j2;
-        this.h = interpolator;
-        this.e = false;
+    public /* synthetic */ go(Animatable animatable, byte b) {
+        this.a = b;
+        this.b = animatable;
     }
 
-    public final void a(boolean z) {
-        f(true, z ? 1.0f : 0.0f);
-    }
-
-    public final float b() {
-        if (this.i) {
-            return lzg.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+    @Override // rog
+    public final void c() {
+        switch (this.a) {
+            case 0:
+                this.b.start();
+                break;
+            default:
+                ((zo) this.b).start();
+                break;
         }
-        return 0.0f;
     }
 
-    public final float c() {
-        if (this.i) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = lzg.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
-            if (elapsedRealtime - this.j >= this.f) {
-                float f = this.k;
-                float f2 = this.d;
-                Interpolator interpolator = this.h;
-                if (interpolator == null) {
-                    this.c = an.V1(f, f2, a);
-                } else {
-                    this.c = an.V1(f, f2, interpolator.getInterpolation(a));
-                }
-            }
-            if (a >= 1.0f) {
-                this.i = false;
-            } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
-                }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-            }
+    @Override // rog
+    public final void d() {
+        switch (this.a) {
+            case 0:
+                this.b.stop();
+                break;
+            default:
+                ((zo) this.b).stop();
+                break;
         }
-        return this.c;
-    }
-
-    public final float d(float f) {
-        return f(false, f);
-    }
-
-    public final float e(boolean z) {
-        return f(false, z ? 1.0f : 0.0f);
-    }
-
-    public final float f(boolean z, float f) {
-        if (z || this.g <= 0 || this.e) {
-            this.d = f;
-            this.c = f;
-            this.i = false;
-            this.e = false;
-        } else if (Math.abs(this.d - f) > 1.0E-4f) {
-            this.i = true;
-            this.d = f;
-            this.k = this.c;
-            this.j = SystemClock.elapsedRealtime();
-        }
-        return c();
-    }
-
-    public final float g(boolean z, boolean z2) {
-        return f(z2, z ? 1.0f : 0.0f);
-    }
-
-    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public go(long j, long j2, c93 c93Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var2 = c93.f;
-        this.a = null;
-        this.f = (int) j;
-        this.g = j2;
-        this.h = c93Var;
-        this.e = true;
-    }
-
-    public go(View view) {
-        this.f = (short) 0;
-        this.g = 200L;
-        this.h = c93.f;
-        this.a = view;
-        this.e = true;
-    }
-
-    public go(long j, View view, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var = c93.f;
-        this.a = view;
-        this.g = j;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public go(View view, long j, long j2, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var = c93.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = j2;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    public go(Runnable runnable) {
-        this.f = (short) 0;
-        this.g = 200L;
-        this.h = c93.f;
-        this.b = runnable;
-        this.e = true;
-    }
-
-    public go(Runnable runnable, long j, c93 c93Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var2 = c93.f;
-        this.b = runnable;
-        this.g = j;
-        this.h = c93Var;
-        this.e = true;
-    }
-
-    public go(Runnable runnable, long j, c93 c93Var, int i) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var2 = c93.f;
-        this.b = runnable;
-        this.f = (short) 0;
-        this.g = j;
-        this.h = c93Var;
-        this.e = true;
-    }
-
-    public go(long j, Interpolator interpolator) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var = c93.f;
-        this.a = null;
-        this.g = j;
-        this.h = interpolator;
-        this.e = true;
-    }
-
-    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public go(float f, Runnable runnable, long j, long j2, c93 c93Var) {
-        this.f = (short) 0;
-        this.g = 200L;
-        c93 c93Var2 = c93.f;
-        this.b = runnable;
-        this.d = f;
-        this.c = f;
-        this.f = (int) j;
-        this.g = j2;
-        this.h = c93Var;
-        this.e = false;
     }
 }

@@ -1,51 +1,33 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
+import android.window.BackEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class lp extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final class lp {
+    public static final lp a = new lp();
 
-    public lp(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public final BackEvent a(float f, float f2, float f3, int i) {
+        return new BackEvent(f, f2, f3, i);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public final float b(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getProgress();
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public final int c(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getSwipeEdge();
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        mp mpVar = new mp(null);
-        Drawable newDrawable = this.a.newDrawable();
-        mpVar.b = newDrawable;
-        newDrawable.setCallback(mpVar.e);
-        return mpVar;
+    public final float d(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchX();
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        mp mpVar = new mp(null);
-        Drawable newDrawable = this.a.newDrawable(resources);
-        mpVar.b = newDrawable;
-        newDrawable.setCallback(mpVar.e);
-        return mpVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        mp mpVar = new mp(null);
-        Drawable newDrawable = this.a.newDrawable(resources, theme);
-        mpVar.b = newDrawable;
-        newDrawable.setCallback(mpVar.e);
-        return mpVar;
+    public final float e(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchY();
     }
 }

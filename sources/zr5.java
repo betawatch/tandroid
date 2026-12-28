@@ -1,49 +1,33 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zr5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public interface zr5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public zr5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / an.r;
-        textPaint.setTypeface(an.o());
-        textPaint.setColor(-1);
-        int o = pwa.o();
-        if (o == 0) {
-            f = 0.25f;
-            this.b = 0.25f;
-        } else if (o != 1) {
-            f = 0.75f;
-            this.b = 0.75f;
-        } else {
-            f = 0.5f;
-            this.b = 0.5f;
-        }
-        textPaint.setTextSize(an.M(f * 24.0f));
-        paint.setColor(-1);
-    }
+    void E(int i, int i2, byte[] bArr);
+
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

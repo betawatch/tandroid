@@ -3,37 +3,33 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class a3d extends TLMethod {
-    private int flags;
-    public boolean revoke;
+public final class a3d extends TLObject {
+    public ArrayList<tub> chats;
+    public ArrayList<wrb> links;
+    public ArrayList<qzc> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ljc ljcVar;
-        if (-275956116 != i) {
-            ljcVar = null;
-        } else {
-            ljcVar = new ljc();
-            ljcVar.messages = new ArrayList<>();
-        }
-        return (ljc) TLObject.TLdeserialize("messages.affectedFoundMessages", ljcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.businessChatLinks";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.deletePhoneCallHistory";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.links = Vector.deserialize(inputSerializedData, new vsc((byte) 12), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-104078327);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-331111727);
+        Vector.serialize(outputSerializedData, this.links);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

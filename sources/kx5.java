@@ -1,36 +1,58 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public interface kx5 extends IInterface {
-    void A(long j, boolean z);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kx5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
 
-    void D(long j, float f);
+    public /* synthetic */ kx5(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
+    }
 
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, mx5 mx5Var);
-
-    void H(long j);
-
-    void K(long j, int i, float f, float f2, int i2);
-
-    void L();
-
-    void M(long j, byte[] bArr);
-
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
-
-    void l(long j, long j2, int i, byte[] bArr);
-
-    void r(long j);
-
-    void s(long j, byte[] bArr);
-
-    void u(long j, byte[] bArr);
-
-    void v(IBinder iBinder);
-
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                ux5 ux5Var = sVar.x;
+                if (sVar.o0 && sVar.getVisibility() == 0 && !sVar.R(true)) {
+                    ux5Var.setAlpha(1.0f);
+                    ux5Var.setScaleX(1.0f);
+                    ux5Var.setScaleY(1.0f);
+                    sVar.K.setAlpha(1.0f);
+                    break;
+                }
+                break;
+            case 1:
+                nx9 nx9Var = sVar.a0;
+                if (nx9Var != null && nx9Var.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = sVar.K0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        sVar.d0();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                OvershootInterpolator overshootInterpolator = s.S2;
+                sVar.b0();
+                break;
+            case 3:
+                OvershootInterpolator overshootInterpolator2 = s.S2;
+                sVar.r();
+                break;
+            default:
+                OvershootInterpolator overshootInterpolator3 = s.S2;
+                sVar.E();
+                break;
+        }
+    }
 }

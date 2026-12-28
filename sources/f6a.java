@@ -1,171 +1,86 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import android.os.Trace;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.utils.twidget.z;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class f6a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class f6a extends FrameLayout {
+    public static final /* synthetic */ int H = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final zne d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final pa9 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final /* synthetic */ SecretMediaViewer y;
 
-    public /* synthetic */ f6a(long j, long[] jArr) {
-        this.a = (byte) 1;
-        this.b = j;
-        this.c = jArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f6a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new zne();
+        this.r = new TextPaint(1);
+        setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(nm.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(nm.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        pa9 pa9Var = new pa9(R.raw.fire_on, nm.M(16.0f), nm.M(16.0f));
+        this.n = pa9Var;
+        pa9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        pa9Var.N(this);
+        pa9Var.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                an.h3(new f6a(j, l0h.d((File) obj)));
-                return;
-            case 1:
-                long[] jArr = (long[]) obj;
-                g6a.b.remove(Long.valueOf(j));
-                if (jArr != null) {
-                    g6a.a.put(Long.valueOf(j), jArr);
-                    ArrayList arrayList = (ArrayList) g6a.c.remove(Long.valueOf(j));
-                    if (arrayList != null) {
-                        int size = arrayList.size();
-                        while (i < size) {
-                            Object obj2 = arrayList.get(i);
-                            i++;
-                            ((Runnable) obj2).run();
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                yja yjaVar = (yja) obj;
-                HashSet hashSet = yjaVar.Y1;
-                hashSet.remove(Long.valueOf(j));
-                yjaVar.S1.b(true, hashSet, new sja(yjaVar, (byte) 4), null);
-                yjaVar.e1(true, false);
-                return;
-            case 3:
-                ((x0) obj).a(Long.valueOf(j));
-                return;
-            case 4:
-                w51.b0((xhb) obj).I(R.raw.stars_topup, oo6.M0(2131750099, null), oo6.H(',', "Gift2Converted", (int) j)).k(true);
-                return;
-            case 5:
-                w51.b0((fkb) obj).I(R.raw.stars_topup, oo6.M0(2131750099, null), oo6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
-                return;
-            case 6:
-                e m0 = fkb.m0(wp7.w1(((nob) obj).a).O0(Long.valueOf(-j)), true);
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    nub nubVar = nub.K2;
-                    if (nubVar == null || !nubVar.d) {
-                        R.presentFragment(m0);
-                        return;
-                    }
-                    ti0 ti0Var = new ti0();
-                    ti0Var.a = true;
-                    R.showAsSheet(m0, ti0Var);
-                    return;
-                }
-                return;
-            case 7:
-                ms7 ms7Var = ((zob) obj).b;
-                SQLiteDatabase sQLiteDatabase = ms7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    ms7Var.p(th, true);
-                    return;
-                }
-            case 8:
-                lsb lsbVar = (lsb) obj;
-                Context context = lsbVar.getContext();
-                qsb qsbVar = lsbVar.d0;
-                e eVar = qsbVar.i1;
-                int i2 = qsb.W1;
-                dl.P(context, eVar, qsbVar.K0, new d32((Object) lsbVar, j, (byte) 13));
-                return;
-            case 9:
-                nub nubVar2 = (nub) obj;
-                iub iubVar = nubVar2.J;
-                if (iubVar != null) {
-                    iubVar.f(true);
-                    nubVar2.J = null;
-                }
-                eub eubVar = nubVar2.y;
-                iub b2 = eubVar != null ? eubVar.b(j) : null;
-                nubVar2.J = b2;
-                if (b2 != null) {
-                    nubVar2.N = b2.a;
-                    nubVar2.r.c();
-                    aub aubVar = nubVar2.l0;
-                    boolean z = nubVar2.N;
-                    if (!z && z) {
-                        i = -14737633;
-                    }
-                    aubVar.setBackgroundColor(i);
-                    nubVar2.L.set(nubVar2.J.c);
-                    iub iubVar2 = nubVar2.J;
-                    nubVar2.K = iubVar2.b;
-                    iubVar2.e();
-                    if (pwa.o() > 1) {
-                        gl6.e(360928);
-                    }
-                }
-                nubVar2.y = null;
-                Activity activity = nubVar2.b;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).B0.post(new vsb(nubVar2, (byte) 6));
-                    return;
-                } else {
-                    nubVar2.p(true);
-                    return;
-                }
-            case 10:
-                uud uudVar = ((bvd) obj).a;
-                if (uudVar != null) {
-                    uudVar.C(j, false);
-                    return;
-                }
-                return;
-            case 11:
-                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
-                return;
-            default:
-                z zVar = (z) obj;
-                Trace.beginSection("WidgetSandbox:Destroy");
-                try {
-                    zVar.c.d(j);
-                    return;
-                } finally {
-                    Trace.endSection();
-                }
-        }
+    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
+        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.SSAVar.use(jadx.core.dex.instructions.args.RegisterArg)" because "ssaVar" is null
+        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:493)
+        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:496)
+        */
+    @Override // android.view.View
+    public final void onDraw(android.graphics.Canvas r15) {
+        /*
+            Method dump skipped, instructions count: 213
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: f6a.onDraw(android.graphics.Canvas):void");
     }
 
-    public /* synthetic */ f6a(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float measuredWidth = getMeasuredWidth() - nm.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = nm.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

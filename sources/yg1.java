@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yg1 extends jxb implements Comparable {
-    public long s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yg1 extends m8 {
+    public final /* synthetic */ jh1 p;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        yg1 yg1Var = (yg1) obj;
-        if (isEndOfStream() != yg1Var.isEndOfStream()) {
-            return isEndOfStream() ? 1 : -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yg1(jh1 jh1Var, xg1 xg1Var) {
+        super(xg1Var, -2, -2);
+        this.p = jh1Var;
+    }
+
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        jh1 jh1Var = this.p;
+        if (jh1Var.K0 != this) {
+            return;
         }
-        long j = this.e - yg1Var.e;
-        if (j == 0) {
-            j = this.s - yg1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        return j > 0 ? 1 : -1;
+        n41.e();
+        jh1Var.K0 = null;
     }
 }

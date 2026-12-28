@@ -1,30 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.view.textclassifier.TextClassificationManager;
+import android.view.textclassifier.TextClassifier;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class sr extends lx4 {
-    public final /* synthetic */ bs s;
-    public final /* synthetic */ es w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sr(es esVar, es esVar2, bs bsVar) {
-        super(esVar2);
-        this.w = esVar;
-        this.s = bsVar;
-    }
-
-    @Override // lx4
-    public final b2b b() {
-        return this.s;
-    }
-
-    @Override // lx4
-    public final boolean c() {
-        es esVar = this.w;
-        if (esVar.getInternalPopup().a()) {
-            return true;
-        }
-        esVar.f.m(vr.b(esVar), vr.a(esVar));
-        return true;
+public abstract class sr {
+    public static TextClassifier a(TextView textView) {
+        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
+        return textClassificationManager != null ? textClassificationManager.getTextClassifier() : TextClassifier.NO_OP;
     }
 }

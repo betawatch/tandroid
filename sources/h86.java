@@ -1,93 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class h86 extends ou9 implements j15 {
-    public v18 b;
-    public el2 c;
-    public byte d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ l86 f;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h86(o13 o13Var, l86 l86Var) {
-        super(2, o13Var);
-        this.f = l86Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h86 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+
+    public /* synthetic */ h86(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // hi0
-    public final o13 create(Object obj, o13 o13Var) {
-        h86 h86Var = new h86(o13Var, this.f);
-        h86Var.e = obj;
-        return h86Var;
-    }
-
-    @Override // j15
-    public final Object invoke(Object obj, Object obj2) {
-        return ((h86) create((qpa) obj, (o13) obj2)).invokeSuspend(fce.a);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:9:0x005d  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x005f -> B:6:0x0071). Please report as a decompilation issue!!! */
-    @Override // hi0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        v18 b;
-        v18 v18Var;
-        wq6 wq6Var;
-        qpa qpaVar;
-        byte b2 = this.d;
-        k23 k23Var = k23.a;
-        if (b2 == 0) {
-            c4h.b(obj);
-            qpa qpaVar2 = (qpa) this.e;
-            Object v = this.f.v();
-            if (v instanceof el2) {
-                gl2 gl2Var = ((el2) v).e;
-                this.d = (byte) 1;
-                qpaVar2.c(gl2Var, this);
-                return k23Var;
-            }
-            if ((v instanceof l16) && (b = ((l16) v).b()) != null) {
-                Object f = b.f();
-                f.getClass();
-                wq6 wq6Var2 = (wq6) f;
-                v18Var = b;
-                wq6Var = wq6Var2;
-                qpaVar = qpaVar2;
-                if (!wq6Var.equals(v18Var)) {
+    @Override // d8f
+    public final void a(Object obj) {
+        e lastFragment;
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                qzc qzcVar = (qzc) obj;
+                String str = LaunchActivity.I1;
+                gj7.w1(launchActivity.S).N3(null, qzcVar, null, 0, null, false, false);
+                break;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.I1;
+                if (launchActivity.s0 != null && booleanValue && crh.c() < 100 && (lastFragment = launchActivity.s0.getLastFragment()) != null && !(lastFragment instanceof kf6)) {
+                    int b2 = crh.b();
+                    u41 b0 = u41.b0(lastFragment);
+                    cj0 cj0Var = new cj0(b2 / 100.0f, lastFragment.getThemedColor(aje.S5));
+                    String M0 = ki6.M0(2131748354, null);
+                    String a0 = ki6.a0("LowPowerEnabledSubtitle", null, 2131748355, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = ki6.M0(2131751358, null);
+                    q66 q66Var = new q66(launchActivity, (byte) 10);
+                    b0.getClass();
+                    Context X = b0.X();
+                    wie wieVar = b0.c;
+                    k41 k41Var = new k41(X, wieVar);
+                    k41Var.a.setImageDrawable(cj0Var);
+                    k41Var.b.setText(M0);
+                    k41Var.c.setText(a0);
+                    l41 l41Var = new l41(wieVar, b0.X(), true);
+                    l41Var.e(M02);
+                    l41Var.b = q66Var;
+                    k41Var.setButton(l41Var);
+                    n41 b3 = b0.b(k41Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
+                    break;
                 }
-            }
-        } else if (b2 == 1) {
-            c4h.b(obj);
-        } else {
-            if (b2 != 2) {
-                ujd.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            wq6Var = this.c;
-            v18Var = this.b;
-            qpaVar = (qpa) this.e;
-            c4h.b(obj);
-            wq6Var = wq6Var.g();
-            if (!wq6Var.equals(v18Var)) {
-                if (wq6Var instanceof el2) {
-                    el2 el2Var = (el2) wq6Var;
-                    gl2 gl2Var2 = el2Var.e;
-                    this.e = qpaVar;
-                    this.b = v18Var;
-                    this.c = el2Var;
-                    this.d = (byte) 2;
-                    qpaVar.c(gl2Var2, this);
-                    return k23Var;
-                }
-                wq6Var = wq6Var.g();
-                if (!wq6Var.equals(v18Var)) {
-                }
-            }
+                break;
         }
-        return fce.a;
     }
 }

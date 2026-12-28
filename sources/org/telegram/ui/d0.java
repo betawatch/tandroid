@@ -1,77 +1,80 @@
 package org.telegram.ui;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class d0 extends View {
-    public ImageReceiver a;
-    public ImageReceiver b;
-    public View c;
-    public bo8 d;
-    Path e;
-    public Drawable f;
+public final class d0 extends jf9 {
+    public final Context c;
+    public zie d;
+    public ArrayList e;
+    public final /* synthetic */ ThemeActivity f;
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() >> 1;
-        int measuredHeight = getMeasuredHeight() - an.M(30.0f);
-        int M = measuredWidth - an.M(46.0f);
-        int M2 = an.M(46.0f) + measuredWidth;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(M - an.M(30.0f), measuredHeight - an.M(30.0f), an.M(60.0f), an.M(60.0f));
-        this.b.h0(M2 - an.M(30.0f), measuredHeight - an.M(30.0f), an.M(60.0f), an.M(60.0f));
-        Drawable drawable = this.f;
-        drawable.setBounds(wr1.z(2, measuredWidth, drawable), wr1.y(2, measuredHeight, drawable), wr1.w(2, measuredWidth, drawable), wr1.j(2, measuredHeight, drawable));
-        drawable.draw(canvas);
-        this.e.reset();
-        this.e.addCircle(M2, measuredHeight, an.M(30.0f), Path.Direction.CW);
-        imageReceiver.g(canvas);
-        if (this.c != null) {
-            float M3 = an.M(60.0f);
-            CropAreaView cropAreaView = this.d.b.a;
-            float f = M3 / cropAreaView.a;
-            float top = (0.0f - this.d.getTop()) - cropAreaView.c;
-            float left = (0.0f - this.d.getLeft()) - cropAreaView.b;
-            canvas.save();
-            canvas.clipPath(this.e);
-            canvas.scale(f, f, 0.0f, 0.0f);
-            canvas.translate(left, top);
-            canvas.translate((M2 - an.M(30.0f)) / f, (measuredHeight - an.M(30.0f)) / f);
-            PhotoViewer.s0().j4 = true;
-            this.c.draw(canvas);
-            PhotoViewer.s0().j4 = false;
-            canvas.restore();
+    public d0(ThemeActivity themeActivity, Context context) {
+        this.f = themeActivity;
+        this.c = context;
+        f();
+    }
+
+    @Override // jf9
+    public final boolean D(kg9 kg9Var) {
+        return false;
+    }
+
+    @Override // of9
+    public final int b() {
+        if (this.e.isEmpty()) {
+            return 0;
         }
-        super.draw(canvas);
-        this.c.invalidate();
-        invalidate();
+        return this.e.size() + 1;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-        this.b.H();
+    @Override // of9
+    public final int d(int i) {
+        return i == b() - 1 ? 1 : 0;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-        this.b.J();
+    @Override // of9
+    public final void f() {
+        this.d = this.f.f == 1 ? aje.J : aje.B0();
+        this.e = new ArrayList(this.d.f0);
+        super.f();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a.p0(an.M(30.0f));
-        this.b.p0(an.M(30.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(86.0f), TLObject.FLAG_30));
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        View view = kg9Var.a;
+        int d = d(i);
+        if (d == 0) {
+            ThemeActivity.InnerAccentView innerAccentView = (ThemeActivity.InnerAccentView) view;
+            zie zieVar = this.d;
+            yie yieVar = (yie) this.e.get(i);
+            innerAccentView.d = zieVar;
+            innerAccentView.e = yieVar;
+            innerAccentView.a(false);
+            return;
+        }
+        if (d != 1) {
+            return;
+        }
+        mje mjeVar = (mje) view;
+        zie zieVar2 = this.d;
+        int i2 = mje.c;
+        mjeVar.getClass();
+        if (zieVar2.a0 >= 8) {
+            mjeVar.b = new int[]{zieVar2.j(6), zieVar2.j(4), zieVar2.j(7), zieVar2.j(2), zieVar2.j(0), zieVar2.j(5), zieVar2.j(3)};
+        } else {
+            mjeVar.b = new int[7];
+        }
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        Context context = this.c;
+        return i != 0 ? new ue9(new mje(context)) : new ue9(new ThemeActivity.InnerAccentView(context));
     }
 }

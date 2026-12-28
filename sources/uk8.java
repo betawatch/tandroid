@@ -1,42 +1,64 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class uk8 extends jr2 {
-    public final /* synthetic */ byte H;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uk8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vk8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uk8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.H = (byte) 3;
+    public /* synthetic */ uk8(vk8 vk8Var, byte b) {
+        this.a = b;
+        this.b = vk8Var;
     }
 
-    @Override // jr2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.H;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vk8 vk8Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) vk8Var.b;
+                photoViewer.U1.getNextView().setText((CharSequence) null);
+                sk8 sk8Var = photoViewer.X1;
+                sk8Var.o0 = false;
+                if (sk8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) sk8Var.r0.getLayoutParams()).topMargin = sk8Var.p0;
+                    sk8Var.p0 = -1;
+                    sk8Var.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                ((PhotoViewer) vk8Var.b).U1.setTranslationY(0.0f);
+                break;
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uk8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.H = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                sk8 sk8Var = ((PhotoViewer) this.b.b).X1;
+                Method method = sk8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(sk8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        tg4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

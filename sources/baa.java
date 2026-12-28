@@ -1,46 +1,16 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class baa extends na {
-    public final daa c;
-    public final String d;
-
-    public baa(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
-    }
-
-    public final boolean equals(Object obj) {
-        daa daaVar;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || baa.class != obj.getClass()) {
-            return false;
-        }
-        baa baaVar = (baa) obj;
-        if (this.a != baaVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, baaVar.d);
-        }
-        daa daaVar2 = this.c;
-        return daaVar2 == null || (daaVar = baaVar.c) == null || daaVar2.d == daaVar.d;
-    }
+public final class baa extends qe3 {
+    public final /* synthetic */ daa F;
 
     public baa(daa daaVar) {
-        super(2, false);
-        this.c = daaVar;
+        this.F = daaVar;
     }
 
-    public baa(int i) {
-        super(i, false);
-        this.c = null;
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        this.F.W0();
     }
 }

@@ -1,49 +1,88 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.function.Predicate;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cw0 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ HashSet b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cw0 implements bp7, tm3 {
+    public final /* synthetic */ hx0 a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer d;
+    public final /* synthetic */ ex0 e;
 
-    public /* synthetic */ cw0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
+    public /* synthetic */ cw0(hx0 hx0Var, boolean[] zArr, String str, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, ex0 ex0Var) {
+        this.a = hx0Var;
+        this.b = zArr;
+        this.c = str;
+        this.d = tL_buttonTypeRequestPeer;
+        this.e = ex0Var;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
+    @Override // tm3
+    public final boolean K() {
+        return false;
     }
 
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        ew0 ew0Var = (ew0) obj;
-        switch (b) {
-            case 0:
-                contains = hashSet.contains(Long.valueOf(ew0Var.b));
-                break;
-            default:
-                contains = hashSet.contains(Long.valueOf(ew0Var.b));
-                break;
+    @Override // bp7
+    public final void a(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
         }
-        return !contains;
+        this.b[0] = true;
+        t2e t2eVar = new t2e();
+        hx0 hx0Var = this.a;
+        gj7.w1(hx0Var.Q);
+        t2eVar.peer = gj7.q1(hx0Var.b0);
+        String str = this.c;
+        t2eVar.webapp_req_id = str;
+        t2eVar.button_id = this.d.button_id;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            t2eVar.requested_peers.add(gj7.w1(hx0Var.Q).n1(((Long) obj).longValue()));
+        }
+        ConnectionsManager.getInstance(hx0Var.Q).sendRequestTyped(t2eVar, new lc((byte) 0), new uv0(hx0Var, this.e, str, (byte) 2));
+    }
+
+    @Override // tm3
+    public final boolean t(zm3 zm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, uue uueVar) {
+        byte b = 1;
+        if (!arrayList.isEmpty()) {
+            this.b[0] = true;
+            t2e t2eVar = new t2e();
+            hx0 hx0Var = this.a;
+            gj7.w1(hx0Var.Q);
+            t2eVar.peer = gj7.q1(hx0Var.b0);
+            String str = this.c;
+            t2eVar.webapp_req_id = str;
+            t2eVar.button_id = this.d.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                hashSet.add(Long.valueOf(((wl7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                t2eVar.requested_peers.add(gj7.w1(hx0Var.Q).n1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(hx0Var.Q).sendRequestTyped(t2eVar, new lc((byte) 0), new uv0(hx0Var, this.e, str, b));
+        }
+        zm3Var.finishFragment();
+        return true;
+    }
+
+    @Override // tm3
+    public final boolean w(zm3 zm3Var) {
+        return false;
     }
 }

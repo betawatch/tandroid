@@ -1,135 +1,180 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n7f implements View.OnApplyWindowInsetsListener {
-    public final f7f a;
-    public h8f b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class n7f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o7f b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public n7f(FrameLayout frameLayout, f7f f7fVar) {
-        h8f h8fVar;
-        this.a = f7fVar;
-        WeakHashMap weakHashMap = dme.a;
-        h8f a = wle.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            h8fVar = (i >= 34 ? new w7f(a) : i >= 30 ? new v7f(a) : i >= 29 ? new u7f(a) : new t7f(a)).b();
-        } else {
-            h8fVar = null;
-        }
-        this.b = h8fVar;
+    public /* synthetic */ n7f(o7f o7fVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = o7fVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        int[] iArr;
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c3, code lost:
+    
+        if (r3 == false) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d3, code lost:
+    
+        if (r0 == false) goto L37;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0177 A[LOOP:1: B:29:0x00f8->B:47:0x0177, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0137 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r8v20 */
+    /* JADX WARN: Type inference failed for: r8v21 */
+    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
         boolean z;
-        if (!view.isLaidOut()) {
-            this.b = h8f.h(view, windowInsets);
-            return view.getTag(R.id.tag_on_apply_window_listener) != null ? windowInsets : view.onApplyWindowInsets(windowInsets);
-        }
-        h8f h = h8f.h(view, windowInsets);
-        e8f e8fVar = h.a;
-        h8f h8fVar = this.b;
-        if (h8fVar == null) {
-            WeakHashMap weakHashMap = dme.a;
-            h8fVar = wle.a(view);
-            this.b = h8fVar;
-        }
-        if (h8fVar == null) {
-            this.b = h;
-            if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
-        } else {
-            f7f i = o7f.i(view);
-            if (i == null || !Objects.equals(i.a, h)) {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                h8f h8fVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    r26 f = e8fVar.f(i2);
-                    r26 f2 = h8fVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 > i7 || i6 > i10 || i5 > i9 || i4 > i8) {
-                        iArr = iArr2;
-                        z = true;
-                    } else {
-                        iArr = iArr2;
-                        z = false;
-                    }
-                    if (z != (i3 < i7 || i6 < i10 || i5 < i9 || i4 < i8)) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
-                        } else {
-                            iArr3[0] = iArr3[0] | i2;
-                        }
-                    }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                o7f o7fVar = this.b;
+                String str2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                o7fVar.getClass();
+                nm.h3(new n7f(o7fVar, str2, z3, z4, (byte) 1));
+                break;
+            case 1:
+                o7f o7fVar2 = this.b;
+                String str3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                o7fVar2.f.g(str3, true, z5, z6, o7fVar2.w.K, 0L, false, 0, 0);
+                is3 is3Var = Utilities.g;
+                n7f n7fVar = new n7f(o7fVar2, str3, z6, z5, (byte) 2);
+                o7fVar2.h = n7fVar;
+                is3Var.b(n7fVar);
+                break;
+            default:
+                o7f o7fVar3 = this.b;
+                String str4 = this.c;
+                boolean z7 = this.d;
+                boolean z8 = this.e;
+                ArrayList arrayList = o7fVar3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    nm.h3(new pdb(o7fVar3, new ArrayList(), new ArrayList(), (byte) 22));
+                    break;
                 } else {
-                    h8f h8fVar3 = this.b;
-                    s7f s7fVar = new s7f(i13, (i11 & 8) != 0 ? o7f.e : (i12 & 8) != 0 ? o7f.f : (i11 & 519) != 0 ? o7f.g : (i12 & 519) != 0 ? o7f.h : null, (i13 & 8) != 0 ? 160L : 250L);
-                    s7fVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(s7fVar.a.a());
-                    r26 f3 = e8fVar.f(i13);
-                    r26 f4 = h8fVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    y4b y4bVar = new y4b(r26.b(min, min2, min3, Math.min(i18, i19)), r26.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), (byte) 9);
-                    o7f.f(view, s7fVar, h, false);
-                    duration.addUpdateListener(new m7f(s7fVar, h, h8fVar3, i13, view));
-                    duration.addListener(new ag8((Object) s7fVar, view, (byte) 27));
-                    bg1 bg1Var = new bg1(view, s7fVar, y4bVar, duration, (byte) 1);
-                    if (view != null) {
-                        d98 d98Var = new d98(view, bg1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(d98Var);
-                        view.addOnAttachStateChangeListener(d98Var);
-                    } else {
-                        j9f.i("view == null");
+                    boolean z9 = false;
+                    String S0 = ki6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
                     }
-                    this.b = h;
-                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
                     }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        String[] strArr2 = new String[3];
+                        boolean z10 = tLObject instanceof qzc;
+                        if (!z10) {
+                            tub tubVar = (tub) tLObject;
+                            strArr2[z9 ? 1 : 0] = tubVar.title.toLowerCase();
+                            str = tubVar.username;
+                            break;
+                        } else {
+                            qzc qzcVar = (qzc) tLObject;
+                            strArr2[z9 ? 1 : 0] = hx2.m(z9 ? 1 : 0, qzcVar.first_name, qzcVar.last_name).toLowerCase();
+                            str = n6f.p(qzcVar);
+                            if (n6f.B(qzcVar)) {
+                                strArr2[2] = ki6.M0(2131745828, null).toLowerCase();
+                            } else if (n6f.D(qzcVar)) {
+                                if (o7fVar3.w.K) {
+                                    strArr2[2] = ki6.M0(2131745463, null).toLowerCase();
+                                }
+                                z = z8;
+                                z2 = z7;
+                            } else if (qzcVar.bot) {
+                            }
+                            z = z8;
+                            String S02 = ki6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
+                            strArr2[1] = S02;
+                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
+                                strArr2[1] = null;
+                            }
+                            int i3 = z9 ? 1 : 0;
+                            int i4 = i3;
+                            boolean z11 = z9;
+                            while (i4 < i) {
+                                String str5 = strArr[i4];
+                                int i5 = i3;
+                                for (?? r8 = z11; r8 < 3; r8++) {
+                                    String str6 = strArr2[r8];
+                                    if (str6 != null) {
+                                        if (str6.startsWith(str5)) {
+                                            z2 = z7;
+                                        } else {
+                                            z2 = z7;
+                                            if (g59.s(" ", str5, str6)) {
+                                            }
+                                        }
+                                        i3 = 1;
+                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
+                                            i3 = 2;
+                                        }
+                                        if (i3 == 0) {
+                                            if (i3 != 1) {
+                                                arrayList3.add(nm.s0(h50.i("@", str), null, "@" + str5));
+                                            } else if (z10) {
+                                                qzc qzcVar2 = (qzc) tLObject;
+                                                arrayList3.add(nm.s0(qzcVar2.first_name, qzcVar2.last_name, str5));
+                                            } else {
+                                                arrayList3.add(nm.s0(((tub) tLObject).title, null, str5));
+                                            }
+                                            arrayList2.add(tLObject);
+                                        } else {
+                                            i4++;
+                                            z7 = z2;
+                                            z11 = false;
+                                        }
+                                    } else {
+                                        z2 = z7;
+                                    }
+                                    z7 = z2;
+                                }
+                                z2 = z7;
+                                i3 = i5;
+                                if (i3 == 0) {
+                                    i3 = 2;
+                                }
+                                if (i3 == 0) {
+                                }
+                            }
+                            z2 = z7;
+                        }
+                        i2++;
+                        z8 = z;
+                        z7 = z2;
+                        z9 = false;
+                    }
+                    nm.h3(new pdb(o7fVar3, arrayList2, arrayList3, (byte) 22));
+                    break;
                 }
-            } else if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
         }
-        return windowInsets;
     }
 }

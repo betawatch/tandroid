@@ -1,28 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class h56 extends hi6 {
-    public final /* synthetic */ l56 Q;
+public final class h56 implements a68 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tge b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h56(l56 l56Var, Context context, e eVar, d01 d01Var, boolean z) {
-        super(context, eVar, d01Var, false, z);
-        this.Q = l56Var;
+    public /* synthetic */ h56(tge tgeVar, float f, byte b) {
+        this.a = b;
+        this.b = tgeVar;
+        this.c = f;
     }
 
-    @Override // hi6
-    public final void f(SpannableStringBuilder spannableStringBuilder) {
-        q56 q56Var = this.Q.c;
-        uz0 uz0Var = q56Var.c;
-        int i = q56.g2;
-        p51 Q = new w51(uz0Var, q56Var.K0).Q(R.raw.forward, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    @Override // a68
+    public final void K0(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        tge tgeVar = this.b;
+        switch (b) {
+            case 0:
+                tgeVar.E0 = true;
+                tgeVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                tgeVar.E0 = true;
+                tgeVar.setBaseFontSize((int) (f2 * f));
+                break;
+        }
+    }
+
+    @Override // a68
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

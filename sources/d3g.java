@@ -1,17 +1,7 @@
 // default package
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class d3g {
-    public static final w2g a;
-    public static final w2g b;
-
-    static {
-        w2g w2gVar = null;
-        try {
-            w2gVar = (w2g) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = w2gVar;
-        b = new w2g();
-    }
+public abstract class d3g extends n1g implements f3g {
+    public static final /* synthetic */ int b = 0;
 }

@@ -1,23 +1,32 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ti8 extends c4 {
-    public static final Parcelable.Creator<ti8> CREATOR = new kff((byte) 15);
-    public int a;
-    public Bundle b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ti8 implements y9f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu6 b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        int i2 = this.a;
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        s4h.b(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    public /* synthetic */ ti8(wu6 wu6Var, byte b) {
+        this.a = b;
+        this.b = wu6Var;
+    }
+
+    @Override // y9f
+    public final void a(lk4 lk4Var) {
+        byte b = this.a;
+        wu6 wu6Var = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                lk4Var.c(new mk4(wu6Var));
+                break;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                lk4Var.c(new mk4(wu6Var));
+                break;
+        }
     }
 }

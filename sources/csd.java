@@ -1,36 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class csd extends FrameLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Rect b;
-    public final /* synthetic */ atd c;
+public final class csd extends TLMethod {
+    public h2c channel;
+    public TLRPC.EmojiStatus emoji_status;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public csd(atd atdVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = atdVar;
-        this.a = i;
-        this.b = rect;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        atd atdVar = this.c;
-        Drawable drawable = atdVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(atdVar.a0.getLeft() - rect.left, 0, atdVar.a0.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
-        }
-        atdVar.r.draw(canvas);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.updateEmojiStatus";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-254548312);
+        this.channel.serializeToStream(outputSerializedData);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

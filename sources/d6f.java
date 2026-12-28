@@ -1,33 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class d6f {
-    public final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d6f implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
+    public /* synthetic */ d6f(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.N = (gqb) obj;
+                xa xaVar = userInfoActivity.y;
+                if (xaVar != null) {
+                    xaVar.j3.O(true);
                 }
-                this.a.remove(i3);
-            }
+                userInfoActivity.n0(true);
+                break;
+            default:
+                tub tubVar = (tub) obj;
+                if (userInfoActivity.O != tubVar) {
+                    userInfoActivity.O = tubVar;
+                    if (tubVar != null) {
+                        du2.v(null, 2131751156, u41.b0(userInfoActivity), R.raw.contact_check, 36);
+                    }
+                    userInfoActivity.n0(true);
+                    xa xaVar2 = userInfoActivity.y;
+                    if (xaVar2 != null) {
+                        xaVar2.j3.O(true);
+                        break;
+                    }
+                }
+                break;
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
     }
 }

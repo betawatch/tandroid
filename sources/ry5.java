@@ -1,104 +1,127 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.ArrayList;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ry5 extends hs {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ lz5 f;
+public final class ry5 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ry5(lz5 lz5Var) {
-        super(10485760);
-        this.e = (byte) 2;
-        this.f = lz5Var;
+    public /* synthetic */ ry5(byte b) {
+        this.a = b;
     }
 
-    @Override // hs
-    public final void i(Object obj, Object obj2, String str) {
-        byte b = this.e;
-        lz5 lz5Var = this.f;
+    public final p75 a(Context context, Looper looper, ai4 ai4Var, Object obj, w75 w75Var, x75 x75Var) {
+        byte b = this.a;
         switch (b) {
-            case 0:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                String str2 = lz5Var.F;
-                if (str2 == null || !str2.equals(str)) {
-                    Integer num = (Integer) lz5Var.a.get(str);
-                    if (num == null || num.intValue() == 0) {
-                        Bitmap bitmap = bitmapDrawable.getBitmap();
-                        if (!bitmap.isRecycled()) {
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(bitmap);
-                            an.B2(arrayList);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
-                String str3 = lz5Var.F;
-                if (str3 == null || !str3.equals(str)) {
-                    Integer num2 = (Integer) lz5Var.a.get(str);
-                    if (num2 == null || num2.intValue() == 0) {
-                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
-                        if (!bitmap2.isRecycled()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            arrayList2.add(bitmap2);
-                            an.B2(arrayList2);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
-                Integer num3 = (Integer) lz5Var.a.get(str);
-                boolean z = bitmapDrawable3 instanceof fo;
-                if (z) {
-                    lz5Var.f.remove((fo) bitmapDrawable3);
-                }
-                if (num3 == null || num3.intValue() == 0) {
-                    if (z) {
-                        ((fo) bitmapDrawable3).u();
-                    }
-                    if (bitmapDrawable3 instanceof qi9) {
-                        ((qi9) bitmapDrawable3).y(false);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // hs
-    public final Object p(String str, Object obj) {
-        switch (this.e) {
             case 2:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                if (bitmapDrawable instanceof fo) {
-                    this.f.f.add((fo) bitmapDrawable);
+                Object obj2 = ai4Var.f;
+                Integer num = (Integer) ai4Var.h;
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("com.google.android.gms.signin.internal.clientRequestedAccount", null);
+                if (num != null) {
+                    bundle.putInt("com.google.android.gms.common.internal.ClientSettings.sessionId", num.intValue());
                 }
-                return (BitmapDrawable) super.p(str, bitmapDrawable);
+                bundle.putBoolean("com.google.android.gms.signin.internal.offlineAccessRequested", false);
+                bundle.putBoolean("com.google.android.gms.signin.internal.idTokenRequested", false);
+                bundle.putString("com.google.android.gms.signin.internal.serverClientId", null);
+                bundle.putBoolean("com.google.android.gms.signin.internal.usePromptModeForAuthCode", true);
+                bundle.putBoolean("com.google.android.gms.signin.internal.forceCodeForRefreshToken", false);
+                bundle.putString("com.google.android.gms.signin.internal.hostedDomain", null);
+                bundle.putString("com.google.android.gms.signin.internal.logSessionId", null);
+                bundle.putBoolean("com.google.android.gms.signin.internal.waitForAccessTokenRefresh", false);
+                return new nsa(context, looper, ai4Var, bundle, w75Var, x75Var);
+            case 3:
+                obj.getClass();
+                throw new ClassCastException();
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 11:
+            case 14:
+            case 15:
+            case 17:
+            case 19:
             default:
-                return super.p(str, obj);
+                switch (b) {
+                    case 0:
+                        context.getClass();
+                        looper.getClass();
+                        ai4Var.getClass();
+                        ((ip) obj).getClass();
+                        return new ps5(yv7.W5, ai4Var, w75Var, x75Var, context, looper);
+                    case 1:
+                        context.getClass();
+                        looper.getClass();
+                        ai4Var.getClass();
+                        ((ip) obj).getClass();
+                        return new u2g(429, ai4Var, w75Var, x75Var, context, looper);
+                    case 2:
+                    case 3:
+                    case 7:
+                    case 9:
+                    case 10:
+                    case 12:
+                    case 13:
+                    case 16:
+                    case 18:
+                    default:
+                        throw new UnsupportedOperationException("buildClient must be implemented");
+                    case 4:
+                        return new z5g(yv7.e5, ai4Var, w75Var, x75Var, context, looper);
+                    case 5:
+                        return new y3g(449, ai4Var, w75Var, x75Var, context, looper);
+                    case 6:
+                        return new t5g(context, looper, ai4Var, (ife) obj, w75Var, x75Var);
+                    case 8:
+                        return new d6g(ai4Var, w75Var, x75Var, context, looper);
+                    case 11:
+                        return new aji(yv7.J1, ai4Var, w75Var, x75Var, context, looper);
+                    case 14:
+                        return new vpg(ai4Var, w75Var, x75Var, context, looper);
+                    case 15:
+                        return new r8g(19, ai4Var, w75Var, x75Var, context, looper);
+                    case 17:
+                        return new fpg(457, ai4Var, w75Var, x75Var, context, looper);
+                    case 19:
+                        context.getClass();
+                        looper.getClass();
+                        ai4Var.getClass();
+                        ((ip) obj).getClass();
+                        return new a2i(380, ai4Var, w75Var, x75Var, context, looper);
+                }
+            case 7:
+                return new k6g(context, looper, ai4Var, (j6g) obj, w75Var, x75Var);
+            case 9:
+                return new l6g(context, looper, ai4Var, (GoogleSignInOptions) obj, w75Var, x75Var);
+            case 10:
+                return new aph(40, ai4Var, w75Var, x75Var, context, looper);
+            case 12:
+                ylf ylfVar = (ylf) obj;
+                if (ylfVar == null) {
+                    ylfVar = new ylf(new z10());
+                }
+                return new g8g(ylfVar.a, ai4Var, w75Var, x75Var, context, looper);
+            case 13:
+                we1 we1Var = (we1) obj;
+                dvh.i(we1Var, "Setting the API options is required.");
+                return new lji(context, looper, ai4Var, we1Var.a, we1Var.c, we1Var.d, w75Var, x75Var);
+            case 16:
+                we1 we1Var2 = (we1) obj;
+                dvh.i(we1Var2, "Setting the API options is required.");
+                return new yii(context, looper, ai4Var, we1Var2.a, we1Var2.b, we1Var2.c, w75Var, x75Var);
+            case 18:
+                return new kmh(ai4Var, w75Var, x75Var, context, looper);
+            case 20:
+                return new g7i(yv7.q2, ai4Var, w75Var, x75Var, context, looper);
+            case 21:
+                return new w8g(ai4Var, w75Var, x75Var, context, looper);
+            case 22:
+                return new q9i(yv7.d2, ai4Var, w75Var, x75Var, context, looper);
         }
-    }
-
-    @Override // hs
-    public final int v(Object obj) {
-        switch (this.e) {
-        }
-        return lz5.a0((BitmapDrawable) obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ry5(lz5 lz5Var, int i, byte b) {
-        super(i);
-        this.e = b;
-        this.f = lz5Var;
     }
 }

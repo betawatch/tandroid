@@ -1,43 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class sxb extends pn9 {
-    public boolean i3;
-    public boolean j3;
-    public final /* synthetic */ vxb k3;
+public final class sxb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public gqb birthday;
+    public long contact_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sxb(vxb vxbVar, Context context) {
-        super(context, null);
-        this.k3 = vxbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contactBirthday";
     }
 
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        e13 previewDelegate;
-        g13 e = g13.e();
-        vxb vxbVar = this.k3;
-        sxb sxbVar = vxbVar.e;
-        previewDelegate = vxbVar.getPreviewDelegate();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, sxbVar, previewDelegate, this.r2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.contact_id = inputSerializedData.readInt64(z);
+        this.birthday = gqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.i3 == canScrollHorizontally && this.j3 == canScrollHorizontally2) {
-            return;
-        }
-        brb brbVar = this.k3.d;
-        if (brbVar != null) {
-            brbVar.invalidate();
-        }
-        this.i3 = canScrollHorizontally;
-        this.j3 = canScrollHorizontally2;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(496600883);
+        outputSerializedData.writeInt64(this.contact_id);
+        this.birthday.serializeToStream(outputSerializedData);
     }
 }

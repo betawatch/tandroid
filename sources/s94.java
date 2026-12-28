@@ -1,145 +1,45 @@
 // default package
 
-import j$.util.Map;
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.media.metrics.LogSessionId;
+import android.os.Handler;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class s94 implements Map, Serializable, j$.util.Map {
-    public static final s94 a = new s94();
+public final class s94 implements xi9 {
+    public final ti2 a = new ti2((byte) 11);
+    public final jy3 b;
+    public final w37 c;
+    public final int d;
+    public final vy e;
+    public final LogSessionId f;
 
-    @Override // java.util.Map
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public s94(jy3 jy3Var, w37 w37Var, int i, vy vyVar, LogSessionId logSessionId) {
+        this.b = jy3Var;
+        this.c = w37Var;
+        this.d = i;
+        this.e = vyVar;
+        this.f = logSessionId;
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
+    @Override // xi9
+    public final ui0[] b(Handler handler, y94 y94Var, y94 y94Var2, y94 y94Var3, y94 y94Var4) {
+        ArrayList arrayList = new ArrayList();
+        jy3 jy3Var = this.b;
+        boolean z = jy3Var.b;
+        vy vyVar = this.e;
+        ti2 ti2Var = this.a;
+        w37 w37Var = this.c;
+        if (!z) {
+            arrayList.add(new h94(w37Var, ti2Var, vyVar, this.f));
+        }
+        if (!jy3Var.c) {
+            arrayList.add(new j94(w37Var, this.d, ti2Var, vyVar, this.f, jy3Var.e));
+        }
+        return (ui0[]) arrayList.toArray(new ui0[0]);
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ boolean containsValue(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ Set entrySet() {
-        return u94.a;
-    }
-
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    @Override // java.util.Map
-    public final Object get(Object obj) {
-        return null;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
-        return Map.-CC.$default$getOrDefault(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ Set keySet() {
-        return u94.a;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.-CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "{}";
-    }
-
-    @Override // java.util.Map
-    public final /* bridge */ Collection values() {
-        return r94.a;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.-CC.$default$replace(this, obj, obj2, obj3);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final boolean remove(Object obj, Object obj2) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // xi9
+    public final void a(ui0 ui0Var) {
     }
 }

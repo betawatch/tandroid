@@ -1,48 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class pa3 implements nz6 {
-    public Context a;
+public final class pa3 {
+    public static final z13 b = new z13();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final jp2 e = new jp2((byte) 19);
+    public final yj9 a;
 
-    public final qa3 a() {
-        Context context = this.a;
-        if (context == null) {
-            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
-        }
-        qa3 qa3Var = new qa3();
-        qa3Var.a = gw3.a(ckf.a);
-        v9 v9Var = new v9(context);
-        qa3Var.b = v9Var;
-        qa3Var.c = gw3.a(new si4(v9Var, new t63(v9Var, (byte) 0), (byte) 14));
-        v9 v9Var2 = qa3Var.b;
-        qa3Var.d = new t63(v9Var2, (byte) 2);
-        byte b = 26;
-        jd9 a = gw3.a(new si4(qa3Var.d, gw3.a(new t63(v9Var2, (byte) 1)), b));
-        qa3Var.e = a;
-        m9h m9hVar = new m9h(b);
-        v9 v9Var3 = qa3Var.b;
-        sg8 sg8Var = new sg8(v9Var3, a, m9hVar, false, (byte) 9);
-        jd9 jd9Var = qa3Var.a;
-        jd9 jd9Var2 = qa3Var.c;
-        qa3Var.f = gw3.a(new sg8(new iq2(jd9Var, jd9Var2, sg8Var, a, a, (byte) 4), new hv2(v9Var3, jd9Var2, a, sg8Var, jd9Var, a, a), new e4f(jd9Var, a, sg8Var, a, (byte) 21), false, (byte) 17));
-        return qa3Var;
+    public pa3(yj9 yj9Var) {
+        this.a = yj9Var;
     }
 
-    @Override // nz6
-    public final oz6 b(dr drVar) {
-        Context context;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31 && ((context = this.a) == null || i < 28 || !context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
-            return new qr5().b(drVar);
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            ji6.l("Invalid input received");
+            return null;
         }
-        int h = ht7.h(((bx4) drVar.c).t);
-        flf.f("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(ufe.M(h)));
-        rz rzVar = new rz(new qz(h, (byte) 0), new qz(h, (byte) 1));
-        rzVar.b = true;
-        return rzVar.b(drVar);
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
+            }
+        }
+        return sb.toString();
     }
 }

@@ -1,40 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b55 implements xfe {
+public final /* synthetic */ class b55 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ege b;
+    public final /* synthetic */ c55 b;
+    public final /* synthetic */ xa7 c;
+    public final /* synthetic */ TLRPC.TL_messageMediaGiveawayResults d;
 
-    public /* synthetic */ b55(ege egeVar, byte b) {
+    public /* synthetic */ b55(c55 c55Var, xa7 xa7Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
         this.a = b;
-        this.b = egeVar;
+        this.b = c55Var;
+        this.c = xa7Var;
+        this.d = tL_messageMediaGiveawayResults;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ege egeVar = this.b;
+        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
+        xa7 xa7Var = this.c;
+        c55 c55Var = this.b;
         switch (b) {
             case 0:
-                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
-                if (stargiftupgradeattributes == null) {
-                    egeVar.a(null);
-                    break;
-                } else {
-                    egeVar.a(stargiftupgradeattributes.attributes);
-                    break;
-                }
+                nm.h3(new b55(c55Var, xa7Var, tL_messageMediaGiveawayResults, (byte) 1));
+                break;
             default:
-                tkc tkcVar = (tkc) obj;
-                if (!(tkcVar instanceof ukc)) {
-                    egeVar.a(new ArrayList());
+                od2 od2Var = c55Var.c;
+                if (xa7.E0(xa7Var.k) != (-tL_messageMediaGiveawayResults.channel_id)) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
+                    bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
+                    LaunchActivity.R().presentFragment(new yv1(bundle));
                     break;
                 } else {
-                    egeVar.a(((ukc) tkcVar).sets);
+                    od2Var.getDelegate().H(od2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
                     break;
                 }
         }

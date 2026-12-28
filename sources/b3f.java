@@ -1,74 +1,154 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class b3f extends TLObject {
-    public static final /* synthetic */ int i = 0;
-    public String a;
-    public TLRPC.InputWebFileLocation b;
-    public ArrayList c;
-    public int d;
-    public String e;
-    public boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class b3f extends eab {
+    public final int a = b6f.w0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public static b3f a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
-        b3f b3fVar = new b3f();
-        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
-        b3fVar.b = tL_inputWebFileGeoPointLocation;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
-        tL_inputWebFileGeoPointLocation.access_hash = j;
-        tL_inputGeoPoint.lat = d;
-        tL_inputGeoPoint._long = d2;
-        tL_inputWebFileGeoPointLocation.w = i2;
-        tL_inputWebFileGeoPointLocation.h = i3;
-        tL_inputWebFileGeoPointLocation.zoom = i4;
-        tL_inputWebFileGeoPointLocation.scale = i5;
-        b3fVar.e = "image/png";
-        b3fVar.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
-        b3fVar.c = new ArrayList();
-        return b3fVar;
+    public b3f(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
+        }
     }
 
-    public static b3f b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
-        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
+    @Override // eab
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
+        }
     }
 
-    public static b3f c(TLRPC.WebDocument webDocument) {
-        if (webDocument instanceof TLRPC.TL_webDocument) {
-            b3f b3fVar = new b3f();
-            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
-            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
-            b3fVar.b = tL_inputWebFileLocation;
-            String str = webDocument.url;
-            b3fVar.a = str;
-            tL_inputWebFileLocation.url = str;
-            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
-            b3fVar.d = tL_webDocument.size;
-            b3fVar.e = tL_webDocument.mime_type;
-            b3fVar.c = tL_webDocument.attributes;
-            return b3fVar;
+    @Override // eab
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override // eab
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = nm.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = nm.M(9.3f);
+            i = getBounds().top;
         }
-        if (!(webDocument instanceof TLRPC.TL_webDocumentNoProxy)) {
-            return null;
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = aje.a2;
+            paint.setAlpha(yv7.d4);
         }
-        b3f b3fVar2 = new b3f();
-        TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
-        TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
-        b3fVar2.b = tL_inputWebFileLocation2;
-        String str2 = webDocument.url;
-        b3fVar2.a = str2;
-        tL_inputWebFileLocation2.url = str2;
-        tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
-        b3fVar2.d = tL_webDocumentNoProxy.size;
-        b3fVar2.e = tL_webDocumentNoProxy.mime_type;
-        b3fVar2.c = tL_webDocumentNoProxy.attributes;
-        b3fVar2.f = true;
-        return b3fVar2;
+        float M2 = nm.M(3.0f) + i2;
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(M2, f, fArr[0] * nm.p, paint);
+        canvas.drawCircle(nm.M(9.0f) + i2, f, fArr[1] * nm.p, paint);
+        canvas.drawCircle(nm.M(15.0f) + i2, f, fArr[2] * nm.p, paint);
+        f();
+    }
+
+    @Override // eab
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (yv7.f(this.a).g() && !this.i) {
+                nm.i3(new dwe(this, (byte) 7), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + j;
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                float[] fArr3 = this.c;
+                if (f2 > 0.0f) {
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (f2 <= 320.0f) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

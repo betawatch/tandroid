@@ -1,42 +1,31 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class z71 extends s98 implements Serializable {
-    public final f15 a;
-    public final s98 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z71 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s81 b;
+    public final /* synthetic */ p c;
+    public final /* synthetic */ h81 d;
 
-    public z71(f15 f15Var, s98 s98Var) {
-        this.a = f15Var;
-        this.b = s98Var;
+    public /* synthetic */ z71(s81 s81Var, p pVar, h81 h81Var, byte b) {
+        this.a = b;
+        this.b = s81Var;
+        this.c = pVar;
+        this.d = h81Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        f15 f15Var = this.a;
-        return this.b.compare(f15Var.apply(obj), f15Var.apply(obj2));
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.e.b(new z71(this.b, this.c, this.d, (byte) 1));
+                break;
+            default:
+                this.b.o0(this.c, this.d);
+                break;
         }
-        if (!(obj instanceof z71)) {
-            return false;
-        }
-        z71 z71Var = (z71) obj;
-        return this.a.equals(z71Var.a) && this.b.equals(z71Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

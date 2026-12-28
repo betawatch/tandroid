@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.DatePicker;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ci implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
@@ -22,24 +22,24 @@ public final /* synthetic */ class ci implements DialogInterface.OnShowListener 
         View view = this.b;
         switch (b) {
             case 0:
-                hk hkVar = (hk) view;
-                hkVar.requestFocus();
-                an.J3(hkVar);
+                xj xjVar = (xj) view;
+                xjVar.requestFocus();
+                nm.J3(xjVar);
                 break;
             case 1:
-                e10 e10Var = (e10) view;
-                e10Var.requestFocus();
-                an.J3(e10Var);
+                p00 p00Var = (p00) view;
+                p00Var.requestFocus();
+                nm.J3(p00Var);
                 break;
             case 2:
-                d71 d71Var = (d71) view;
-                d71Var.requestFocus();
-                an.J3(d71Var);
+                b61 b61Var = (b61) view;
+                b61Var.requestFocus();
+                nm.J3(b61Var);
                 break;
             case 3:
-                j72 j72Var = (j72) view;
-                j72Var.requestFocus();
-                an.J3(j72Var);
+                k52 k52Var = (k52) view;
+                k52Var.requestFocus();
+                nm.J3(k52Var);
                 break;
             case 4:
                 DatePicker datePicker = (DatePicker) view;
@@ -52,9 +52,9 @@ public final /* synthetic */ class ci implements DialogInterface.OnShowListener 
                 }
                 break;
             default:
-                j72 j72Var2 = (j72) view;
-                j72Var2.requestFocus();
-                an.J3(j72Var2);
+                k52 k52Var2 = (k52) view;
+                k52Var2.requestFocus();
+                nm.J3(k52Var2);
                 break;
         }
     }

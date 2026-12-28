@@ -1,35 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum dzd extends izd {
-    public dzd() {
-        super("CdataSection", 66);
+public final class dzd extends TLMethod {
+    public ArrayList<Integer> id;
+    public boolean increment;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        ocd ocdVar;
+        if (-1228606141 != i) {
+            ocdVar = null;
+        } else {
+            ocdVar = new ocd();
+            ocdVar.views = new ArrayList<>();
+            ocdVar.chats = new ArrayList<>();
+            ocdVar.users = new ArrayList<>();
+        }
+        return (ocd) TLObject.TLdeserialize("messages.messageViews", ocdVar, inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        String c;
-        StringBuilder sb = swdVar.h;
-        String[] strArr = hn1Var.h;
-        char[] cArr = hn1Var.a;
-        int p = hn1Var.p("]]>");
-        if (p != -1) {
-            c = hn1.c(cArr, strArr, hn1Var.e, p);
-            hn1Var.e += p;
-        } else {
-            hn1Var.b();
-            int i = hn1Var.e;
-            c = hn1.c(cArr, strArr, i, hn1Var.c - i);
-            hn1Var.e = hn1Var.c;
-        }
-        sb.append(c);
-        if (hn1Var.k("]]>") || hn1Var.j()) {
-            String sb2 = sb.toString();
-            gwd gwdVar = new gwd(5, (byte) 2);
-            gwdVar.e = sb2;
-            swdVar.g(gwdVar);
-            swdVar.c = izd.a;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getMessagesViews";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1468322785);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeBool(this.increment);
     }
 }

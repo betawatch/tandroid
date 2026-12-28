@@ -1,80 +1,41 @@
 // default package
 
-import java.util.ListIterator;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class mqf extends xce implements ListIterator {
-    public final int b;
-    public int c;
-    public final gsf d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mqf implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sqf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mqf(gsf gsfVar, int i) {
-        super((byte) 10);
-        int size = gsfVar.size();
-        if (i < 0 || i > size) {
-            av3.f(sbh.c(i, size, "index"));
-            throw null;
+    public /* synthetic */ mqf(sqf sqfVar, byte b) {
+        this.a = b;
+        this.b = sqfVar;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        sqf sqfVar = this.b;
+        switch (b) {
+            case 0:
+                sqfVar.p0((d8f) obj);
+                break;
+            case 1:
+                String str = (String) obj;
+                if (str == null) {
+                    n41 I = u41.b0(sqfVar).I(R.raw.contact_check, ki6.M0(2131742632, null), ki6.M0(2131742630, null));
+                    I.j = 5000;
+                    I.j();
+                    sqfVar.a.j3.O(true);
+                    break;
+                } else {
+                    u41.b0(sqfVar).f0(str, false);
+                    break;
+                }
+            default:
+                sqfVar.m0((Boolean) obj);
+                break;
         }
-        this.b = size;
-        this.c = i;
-        this.d = gsfVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            we5.n();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            we5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

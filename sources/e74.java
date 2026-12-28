@@ -1,69 +1,67 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.InputFilter;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class e74 extends y8e {
-    public final /* synthetic */ i94 b;
+public final class e74 extends LinearLayout {
+    public final nx3 a;
+    public final TextView b;
+    public d74 c;
 
-    public e74(i94 i94Var) {
-        this.b = i94Var;
-    }
-
-    @Override // y8e
-    public final boolean a() {
-        return this.b.x1.b();
-    }
-
-    @Override // y8e
-    public final String[] b() {
-        return this.b.a1;
-    }
-
-    @Override // y8e
-    public final boolean c() {
-        return this.b.x1.d();
-    }
-
-    @Override // y8e
-    public final boolean d(r8e r8eVar, MotionEvent motionEvent) {
-        g13 e = g13.e();
-        i94 i94Var = this.b;
-        i94Var.getMeasuredHeight();
-        return e.h(motionEvent, r8eVar, i94Var.j2, i94Var.d2);
-    }
-
-    @Override // y8e
-    public final boolean e(r8e r8eVar, if9 if9Var, MotionEvent motionEvent) {
-        g13 e = g13.e();
-        i94 i94Var = this.b;
-        i94Var.getMeasuredHeight();
-        return e.i(motionEvent, r8eVar, if9Var, i94Var.j2, i94Var.d2);
-    }
-
-    @Override // y8e
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.x1.x(null, document, null, obj, null, z, i);
-    }
-
-    @Override // y8e
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        i94 i94Var = this.b;
-        i94Var.x1.q(stickerSetCovered);
-        if (z) {
-            i94Var.X(true);
+    public e74(Context context, wie wieVar) {
+        super(context);
+        setOrientation(0);
+        nx3 nx3Var = new nx3(context, wieVar);
+        this.a = nx3Var;
+        nx3Var.setLines(1);
+        nx3Var.setSingleLine(true);
+        InputFilter[] inputFilterArr = {new c74(this)};
+        nx3Var.setInputType(TLObject.FLAG_14);
+        nx3Var.setFilters(inputFilterArr);
+        nx3Var.setTextSize(1, 16.0f);
+        cke.X(nx3Var, aje.Fe, wieVar);
+        cke.G(nx3Var, aje.Sc, wieVar);
+        cke.C(nx3Var, aje.fg, wieVar);
+        int i = aje.Ge;
+        cke.l(nx3Var, 34, i, wieVar);
+        cke.D(nx3Var, i, wieVar);
+        cke.l(nx3Var, 30, aje.He, wieVar);
+        cke.l(nx3Var, 36, aje.gg, wieVar);
+        nx3Var.setBackground(null);
+        nx3Var.setHint(ki6.M0(2131753432, null));
+        nx3Var.addTextChangedListener(new u(this, (byte) 26));
+        nx3Var.setImeOptions(6);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        cke.X(textView, aje.d5, wieVar);
+        if (!ki6.a0) {
+            addView(textView, nqh.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(nx3Var, nqh.t(-1, -2, 16, 36, 0, 20, 0));
+        } else {
+            LinearLayout.LayoutParams t = nqh.t(-1, -2, 16, 20, 0, 36, 0);
+            t.weight = 1.0f;
+            addView(nx3Var, t);
+            addView(textView, nqh.t(-2, -2, 16, 0, 0, 20, 0));
         }
     }
 
-    @Override // y8e
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        this.b.x1.i(stickerSetCovered);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
     }
 
-    @Override // y8e
-    public final void i(String[] strArr) {
-        this.b.a1 = strArr;
+    public void setAfterTextChangedListener(d74 d74Var) {
+        this.c = d74Var;
+    }
+
+    public void setCount(int i) {
+        this.b.setText(String.valueOf(i));
     }
 }

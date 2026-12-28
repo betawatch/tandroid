@@ -1,78 +1,108 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.LongSupplier;
-import org.telegram.tgnet.TLRPC;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class ev6 extends ow2 {
-    public final LongSupplier d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public volatile boolean h;
-    public volatile long i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ev6 extends MediaController.Callback {
+    public final WeakReference a;
 
-    public ev6(String str, LongSupplier longSupplier, long j, long j2, int i) {
-        super(str);
-        this.d = longSupplier;
-        this.e = j;
-        this.f = j2;
-        this.g = i;
+    public ev6(d17 d17Var) {
+        this.a = new WeakReference(d17Var);
     }
 
-    @Override // ow2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
-        }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
-            return false;
-        }
-        long max = Math.max(this.e, Math.min(this.f, (long) d));
-        if (max == f()) {
-            return false;
-        }
-        this.i = max;
-        this.h = true;
-        editor.putLong(e(), max);
-        return true;
-    }
-
-    @Override // ow2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.g == 2 && this.h) {
-            long j = this.i;
-            this.h = false;
-            editor.remove(e());
-            if (j != f()) {
-                return true;
+    @Override // android.media.session.MediaController.Callback
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((d17) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
             }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
-        return false;
     }
 
-    @Override // ow2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.h = false;
-                return;
+    @Override // android.media.session.MediaController.Callback
+    public final void onExtrasChanged(Bundle bundle) {
+        w37.D(bundle);
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            bu buVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
             }
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
-            this.h = true;
-        } catch (ClassCastException e) {
-            lk4.g(e, true);
-            this.h = false;
+            d17Var.a(mediaMetadataCompat);
         }
     }
 
-    public final long f() {
-        if (this.h) {
-            return this.i;
+    @Override // android.media.session.MediaController.Callback
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var == null || d17Var.c != null) {
+            return;
         }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
+        d17Var.b(PlaybackStateCompat.a(playbackState));
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((d17) this.a.get()) == null || list == null) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList(list.size());
+        for (Object obj : list) {
+            if (obj != null) {
+                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(s37.b(queueItem)), s37.c(queueItem));
+            } else {
+                mediaSessionCompat$QueueItem = null;
+            }
+            arrayList.add(mediaSessionCompat$QueueItem);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionDestroyed() {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.d();
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionEvent(String str, Bundle bundle) {
+        w37.D(bundle);
     }
 }

@@ -2,46 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class w2d extends TLMethod {
-    public int flags;
-    public boolean just_clear;
-    public int max_date;
-    public int max_id;
-    public int min_date;
-    public TLRPC.InputPeer peer;
-    public boolean revoke;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class w2d extends t2d {
+    public vxb sign_data;
+    public x0d wallet;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "widgetQueryTypeSignData";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.deleteHistory";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.wallet = (x0d) TLObject.TLdeserialize("userWallet", 1162684215 != readInt32 ? null : new x0d(), inputSerializedData, readInt32, z);
+        this.sign_data = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1332768214);
-        int flag = TLObject.setFlag(this.flags, 1, this.just_clear);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.revoke);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.min_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.max_date);
-        }
+        outputSerializedData.writeInt32(421545948);
+        this.wallet.serializeToStream(outputSerializedData);
+        this.sign_data.serializeToStream(outputSerializedData);
     }
 }

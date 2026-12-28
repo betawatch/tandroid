@@ -1,66 +1,47 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wq9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ po0 a;
-    public final /* synthetic */ ar9 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wq9 implements mx3, yq9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lq9 b;
 
-    public wq9(ar9 ar9Var, po0 po0Var) {
-        this.b = ar9Var;
-        this.a = po0Var;
+    public /* synthetic */ wq9(lq9 lq9Var, byte b) {
+        this.a = b;
+        this.b = lq9Var;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            ar9 ar9Var = this.b;
-            if (ar9Var.d == null) {
-                yq9 yq9Var = new yq9(ar9Var, surfaceTexture, this.a);
-                ar9Var.d = yq9Var;
-                yq9Var.n = i;
-                yq9Var.r = i2;
-                ar9Var.i();
-                ar9Var.post(new vq9(this, (byte) 1));
-                cd8 cd8Var = ar9Var.c;
-                if (cd8Var.v) {
-                    cd8Var.f.f(new ad8(cd8Var, cd8Var.w, (byte) 0));
-                    cd8Var.w = null;
-                    cd8Var.v = false;
+    @Override // mx3
+    public final void a(String str) {
+        byte b = this.a;
+        lq9 lq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!TextUtils.isEmpty(str)) {
+                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
+                    tL_inlineButtonTypeUrl.url = str;
+                    lq9Var.a(tL_inlineButtonTypeUrl);
+                    break;
                 }
-            }
+                break;
+            default:
+                if (!TextUtils.isEmpty(str)) {
+                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
+                    tL_inlineButtonTypeCopy.copy_text = str;
+                    lq9Var.a(tL_inlineButtonTypeCopy);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ar9 ar9Var = this.b;
-        if (ar9Var.d != null && !ar9Var.H) {
-            cd8 cd8Var = ar9Var.c;
-            cd8Var.f.f(new n18(cd8Var, new vq9(this, (byte) 2), (byte) 15));
-        }
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ar9 ar9Var = this.b;
-        yq9 yq9Var = ar9Var.d;
-        if (yq9Var == null) {
-            return;
-        }
-        yq9Var.n = i;
-        yq9Var.r = i2;
-        ar9Var.i();
-        yq9 yq9Var2 = ar9Var.d;
-        yq9Var2.postRunnable(yq9Var2.x);
-        ar9Var.d.postRunnable(new vq9(this, (byte) 0));
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // yq9
+    public final void run(long j) {
+        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
+        tL_inlineButtonTypeUserProfile.user_id = j;
+        this.b.a(tL_inlineButtonTypeUserProfile);
     }
 }

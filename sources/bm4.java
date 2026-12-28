@@ -1,86 +1,53 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bm4 extends wk4 {
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(Object obj, p13 p13Var) {
-        am4 am4Var;
-        int i;
-        FileOutputStream fileOutputStream;
-        FileOutputStream fileOutputStream2;
-        if (p13Var instanceof am4) {
-            am4Var = (am4) p13Var;
-            int i2 = am4Var.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                am4Var.e = i2 - TLObject.FLAG_31;
-                Object obj2 = am4Var.c;
-                i = am4Var.e;
-                fce fceVar = fce.a;
-                if (i != 0) {
-                    c4h.b(obj2);
-                    if (this.c.get()) {
-                        ujd.b("This scope has already been closed.");
-                        return null;
-                    }
-                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
-                    try {
-                        cqa cqaVar = this.b;
-                        mbe mbeVar = new mbe(fileOutputStream3);
-                        am4Var.a = fileOutputStream3;
-                        am4Var.b = fileOutputStream3;
-                        am4Var.e = 1;
-                        cqaVar.f(obj, mbeVar);
-                        k23 k23Var = k23.a;
-                        if (fceVar == k23Var) {
-                            return k23Var;
-                        }
-                        fileOutputStream2 = fileOutputStream3;
-                        fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream3;
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        ujd.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    fileOutputStream2 = am4Var.b;
-                    fileOutputStream = am4Var.a;
-                    try {
-                        c4h.b(obj2);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            throw th;
-                        } catch (Throwable th3) {
-                            z3g.a(fileOutputStream, th);
-                            throw th3;
-                        }
-                    }
-                }
-                fileOutputStream2.getFD().sync();
-                z3g.a(fileOutputStream, null);
-                return fceVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bm4 extends la {
+    public CharSequence c;
+    public ni7 d;
+    public ayb e;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bm4)) {
+            return false;
+        }
+        bm4 bm4Var = (bm4) obj;
+        int i = bm4Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, bm4Var.c)) {
+            return false;
+        }
+        int i3 = this.a;
+        if (i3 == 2) {
+            ni7 ni7Var = this.d;
+            boolean z = ni7Var == null;
+            ni7 ni7Var2 = bm4Var.d;
+            if (z != (ni7Var2 == null)) {
+                return false;
+            }
+            if (ni7Var != null && ni7Var.a != ni7Var2.a) {
+                return false;
             }
         }
-        am4Var = new am4(this, p13Var);
-        Object obj22 = am4Var.c;
-        i = am4Var.e;
-        fce fceVar2 = fce.a;
-        if (i != 0) {
+        if (i3 == 5) {
+            ayb aybVar = this.e;
+            boolean z2 = aybVar == null;
+            ayb aybVar2 = bm4Var.e;
+            if (z2 != (aybVar2 == null)) {
+                return false;
+            }
+            if (aybVar != null && aybVar.filter.id != aybVar2.filter.id) {
+                return false;
+            }
         }
-        fileOutputStream2.getFD().sync();
-        z3g.a(fileOutputStream, null);
-        return fceVar2;
+        return true;
     }
 }

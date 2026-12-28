@@ -1,64 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class e23 extends c2 implements z13 {
-    public static final d23 b = new d23(qr5.a, new c23((byte) 0));
+public final /* synthetic */ class e23 extends wx4 implements uw4 {
+    public final /* synthetic */ byte a;
 
-    public e23() {
-        super(qr5.a);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
-    public void d(b23 b23Var, Runnable runnable) {
-        bh3.d.d(b23Var, runnable);
-    }
-
-    public boolean e(b23 b23Var) {
-        return !(this instanceof nbe);
-    }
-
-    public e23 f(int i) {
-        tyg.a(i);
-        return new jh6(this, i);
-    }
-
-    @Override // c2, b23
-    public final z13 get(a23 a23Var) {
-        z13 z13Var;
-        a23Var.getClass();
-        if (!(a23Var instanceof d23)) {
-            if (qr5.a == a23Var) {
-                return this;
-            }
-            return null;
+    @Override // uw4
+    public final Object invoke() {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        switch (b) {
+            case 0:
+                ((f23) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                break;
+            case 1:
+                ((f23) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                break;
+            case 2:
+                ((f23) this.receiver).getClass();
+                break;
+            case 3:
+                ((k08) this.receiver).c();
+                break;
+            default:
+                ((k08) this.receiver).c();
+                break;
         }
-        d23 d23Var = (d23) a23Var;
-        a23 a23Var2 = this.a;
-        if ((a23Var2 == d23Var || d23Var.b == a23Var2) && (z13Var = (z13) d23Var.a.invoke(this)) != null) {
-            return z13Var;
-        }
-        return null;
-    }
-
-    @Override // c2, b23
-    public final b23 minusKey(a23 a23Var) {
-        a23Var.getClass();
-        if (a23Var instanceof d23) {
-            d23 d23Var = (d23) a23Var;
-            a23 a23Var2 = this.a;
-            if (a23Var2 != d23Var && d23Var.b != a23Var2) {
-                return this;
-            }
-            if (((z13) d23Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (qr5.a != a23Var) {
-            return this;
-        }
-        return o94.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + he3.a(this);
+        return j4fVar;
     }
 }

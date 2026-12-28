@@ -1,112 +1,117 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import android.view.animation.DecelerateInterpolator;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class iz1 extends AnimatorListenerAdapter {
+public final /* synthetic */ class iz1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ChatActivityEnterView c;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ iz1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    public /* synthetic */ iz1(Object obj, float f, float f2, byte b) {
         this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                break;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.k3 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        xz1 xz1Var;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        float f = this.c;
+        float f2 = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                chatActivityEnterView.A0 = this.b ? 1.0f : 0.0f;
-                i12 i12Var = chatActivityEnterView.Y0;
-                if (i12Var != null) {
-                    i12Var.Y();
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = ((jz1) obj).d;
+                chatActivityEnterView.K = f2 * floatValue;
+                chatActivityEnterView.I2();
+                chatActivityEnterView.U0.setTranslationX(f * floatValue);
                 break;
             case 1:
-                if (chatActivityEnterView.o9) {
-                    chatActivityEnterView.o2.setVisibility(this.b ? 0 : 8);
-                    break;
-                }
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ay4 ay4Var = ((dp3) obj).a;
+                ay4Var.d = f2 * floatValue2;
+                ay4Var.i = f * floatValue2;
                 break;
             case 2:
-                if (!this.b) {
-                    float f = ChatActivityEnterView.s9;
-                    chatActivityEnterView.u(1.0f);
-                }
-                chatActivityEnterView.U0.setRotation(0.0f);
-                chatActivityEnterView.a6 = false;
-                b22 b22Var = chatActivityEnterView.c1;
-                if (b22Var != null) {
-                    b22Var.setScaleX(1.0f);
-                    chatActivityEnterView.c1.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.S = false;
-                    recordCircle.invalidate();
-                }
-                wdb wdbVar = chatActivityEnterView.O5;
-                if (wdbVar != null) {
-                    wdbVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.R5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.R5 = null;
-                    break;
-                }
+                q24 q24Var = (q24) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q24Var.O = floatValue3;
+                q24Var.N = nm.V1(f2, f, floatValue3);
+                q24Var.b.invalidate();
                 break;
             case 3:
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.h2.setVisibility(8);
-                    if (this.b && (xz1Var = chatActivityEnterView.B2) != null) {
-                        xz1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.k3 = null;
+                lc4 lc4Var = (lc4) obj;
+                if (lc4Var.h) {
+                    DecelerateInterpolator decelerateInterpolator = hp.a;
+                    float animatedFraction = valueAnimator.getAnimatedFraction();
+                    lc4Var.d((f * animatedFraction) + f2, animatedFraction);
                     break;
                 }
+                break;
+            case 4:
+                ((m25) obj).w.a(nm.V1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                break;
+            case 5:
+                td5 td5Var = (td5) obj;
+                if (td5Var.e == 2) {
+                    td5Var.o(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
+                    break;
+                }
+                break;
+            case 6:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                CropAreaView cropAreaView = photoViewer.G1.b.a;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
+                float f3 = photoViewer.c6;
+                float f4 = ((photoViewer.g6 - f3) * photoViewer.n6) + f3;
+                cropAreaView.r0 = floatValue4;
+                cropAreaView.s0 = f4;
+                cropAreaView.t0 = 0.0f;
+                cropAreaView.u0 = 0.0f;
+                cropAreaView.invalidate();
+                photoViewer.G1.c.b(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                break;
+            case 7:
+                hhf hhfVar = (hhf) obj;
+                hhfVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = f2 + nm.M(28.0f);
+                float M2 = f + nm.M(52.0f);
+                float f5 = hhfVar.H;
+                hhfVar.K = M - (M * f5);
+                hhfVar.L = M2 - (f5 * M2);
+                hhfVar.invalidate();
+                break;
+            case 8:
+                xjb xjbVar = (xjb) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xjbVar.r.setTranslationY(f2 * floatValue5);
+                xjbVar.r.b(f * floatValue5);
+                break;
+            case 9:
+                gmf gmfVar = (gmf) obj;
+                float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gmfVar.A = (f2 * floatValue6) + gmfVar.p();
+                gmfVar.B = (f * floatValue6) + (gmfVar.k.I * 0.14f);
+                gmfVar.D = floatValue6 > 0.0f;
+                gmfVar.a.invalidate();
                 break;
             default:
-                chatActivityEnterView.E2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.B2.setVisibility(8);
-                    break;
-                }
+                iof iofVar = (iof) obj;
+                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iofVar.R = f2 * floatValue7;
+                iofVar.S = f * floatValue7;
                 break;
         }
-    }
-
-    public iz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
     }
 }

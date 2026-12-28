@@ -1,43 +1,23 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cdh {
-    public final String a;
-    public final String b;
-    public final boolean c;
+public interface cdh {
+    void a(Object obj, vrf vrfVar);
 
-    public cdh(String str, String str2, boolean z) {
-        t2h.f(str);
-        this.a = str;
-        t2h.f(str2);
-        this.b = str2;
-        this.c = z;
-    }
+    void b(Object obj, byte[] bArr, int i, int i2, js6 js6Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cdh)) {
-            return false;
-        }
-        cdh cdhVar = (cdh) obj;
-        return m1h.a(this.a, cdhVar.a) && m1h.a(this.b, cdhVar.b) && m1h.a(null, null) && this.c == cdhVar.c;
-    }
+    boolean c(g4h g4hVar, g4h g4hVar2);
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
+    int d(g4h g4hVar);
 
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
-        }
-        t2h.h(null);
-        throw null;
-    }
+    boolean e(Object obj);
+
+    int f(g4h g4hVar);
+
+    g4h zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

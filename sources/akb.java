@@ -1,103 +1,171 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class akb extends LinearLayout implements ypd {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class akb implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ qkb a;
 
-    public akb(Context context, int i) {
-        super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(an.M(16.0f), 0, an.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout j = dd9.j(context, 0);
-            for (int i4 = 0; i4 < 2; i4++) {
-                LinearLayout j2 = dd9.j(context, 1);
-                LinearLayout j3 = dd9.j(context, 0);
-                int i5 = (i3 << 1) + i4;
-                this.a[i5] = new TextView(context);
-                this.b[i5] = new TextView(context);
-                this.c[i5] = new TextView(context);
-                this.a[i5].setTypeface(an.o());
-                this.a[i5].setTextSize(1, 17.0f);
-                this.c[i5].setTextSize(1, 13.0f);
-                this.c[i5].setGravity(3);
-                this.b[i5].setTextSize(1, 13.0f);
-                this.b[i5].setPadding(an.M(4.0f), 0, 0, 0);
-                j3.addView(this.a[i5]);
-                j3.addView(this.b[i5]);
-                j2.addView(j3);
-                j2.addView(this.c[i5]);
-                j.addView(j2, hyg.l(1.0f, -1, -2));
+    public akb(qkb qkbVar) {
+        this.a = qkbVar;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        qkb qkbVar = this.a;
+        qkbVar.j1 = false;
+        return !qkbVar.v(qkbVar.s, motionEvent.getX(), motionEvent.getY(), false);
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        qkb qkbVar = this.a;
+        if (qkbVar.d0 != 0.0f && qkbVar.x1 == null && f2 < -1000.0f && !qkbVar.e0) {
+            qkbVar.e0 = true;
+            try {
+                qkbVar.s.performHapticFeedback(3);
+            } catch (Exception unused) {
             }
-            addView(j, hyg.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+            qkbVar.R();
         }
-    }
-
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
-    }
-
-    public void setData(ckb ckbVar) {
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(ckbVar.b);
-        textViewArr[1].setText(ckbVar.f);
-        textViewArr[2].setText(ckbVar.j);
-        textViewArr[3].setText(ckbVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(ckbVar.c);
-        textViewArr2[0].setTag(Integer.valueOf(ckbVar.d ? fqd.r6 : fqd.j7));
-        textViewArr2[1].setText(ckbVar.g);
-        textViewArr2[1].setTag(Integer.valueOf(ckbVar.h ? fqd.r6 : fqd.j7));
-        textViewArr2[2].setText(ckbVar.k);
-        textViewArr2[2].setTag(Integer.valueOf(ckbVar.l ? fqd.r6 : fqd.j7));
-        textViewArr2[3].setText(ckbVar.o);
-        textViewArr2[3].setTag(Integer.valueOf(ckbVar.p ? fqd.r6 : fqd.j7));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(ckbVar.a);
-        textViewArr3[1].setText(ckbVar.e);
-        textViewArr3[2].setText(ckbVar.i);
-        textViewArr3[3].setText(ckbVar.m);
-        updateColors();
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
-            return;
-        }
-        for (int i = 0; i < textViewArr3.length; i++) {
-            TextView textView = textViewArr3[i];
-            int i2 = fqd.A6;
-            textView.setTextColor(fqd.v0(null, i2, false));
-            textViewArr2[i].setTextColor(fqd.v0(null, fqd.t6, false));
-            Integer num = (Integer) textViewArr[i].getTag();
-            if (num != null) {
-                textViewArr[i].setTextColor(fqd.v0(null, num.intValue(), false));
+        if (qkbVar.i0 != 0.0f) {
+            if (f2 < -1000.0f) {
+                qkbVar.k(true);
+            } else if (f2 > 1000.0f) {
+                qkbVar.k(false);
             } else {
-                textViewArr[i].setTextColor(fqd.v0(null, i2, false));
+                qkbVar.k(qkbVar.x.f > 0.5f);
             }
         }
+        qkbVar.j1 = true;
+        return false;
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float f3;
+        n41 n41Var;
+        qkb qkbVar = this.a;
+        if (!qkbVar.n0) {
+            return false;
+        }
+        if (qkbVar.p0) {
+            qkbVar.d0 += f2;
+            float M = nm.M(200.0f);
+            if (qkbVar.d0 > M && !qkbVar.e0) {
+                qkbVar.e0 = true;
+                qkbVar.R();
+                try {
+                    qkbVar.s.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            qkbVar.h0 = Utilities.i(qkbVar.d0 / M, 1.0f, 0.0f);
+            if (qkbVar.r0.getCurrentPeerView() != null) {
+                qkbVar.r0.getCurrentPeerView().invalidate();
+            }
+            if (qkbVar.d0 < 0.0f) {
+                qkbVar.d0 = 0.0f;
+                qkbVar.p0 = false;
+            }
+            return true;
+        }
+        if (qkbVar.g0) {
+            float f4 = qkbVar.i0;
+            if (f4 <= qkbVar.x.c || f2 <= 0.0f) {
+                qkbVar.i0 = f4 + f2;
+            } else {
+                qkbVar.i0 = (0.05f * f2) + f4;
+            }
+            ekb ekbVar = qkbVar.s;
+            n41 n41Var2 = n41.x;
+            if (n41Var2 != null && n41Var2.h == ekbVar) {
+                n41Var2.b();
+            }
+            if (qkbVar.r0.getCurrentPeerView() != null) {
+                qkbVar.r0.getCurrentPeerView().invalidate();
+            }
+            qkbVar.w.invalidate();
+            if (qkbVar.i0 < 0.0f) {
+                qkbVar.i0 = 0.0f;
+                qkbVar.g0 = false;
+            }
+            return true;
+        }
+        if (qkbVar.Z > 0.8f) {
+            float f5 = -f2;
+            if ((f5 > 0.0f && qkbVar.a0 > 0.0f) || (f5 < 0.0f && qkbVar.a0 < 0.0f)) {
+                f3 = 0.3f;
+                qkbVar.a0 -= f2 * f3;
+                ekb ekbVar2 = qkbVar.s;
+                n41Var = n41.x;
+                if (n41Var != null && n41Var.h == ekbVar2) {
+                    n41Var.b();
+                }
+                qkbVar.V();
+                return true;
+            }
+        }
+        f3 = 0.6f;
+        qkbVar.a0 -= f2 * f3;
+        ekb ekbVar22 = qkbVar.s;
+        n41Var = n41.x;
+        if (n41Var != null) {
+            n41Var.b();
+        }
+        qkbVar.V();
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        bf8 currentPeerView;
+        qkb qkbVar = this.a;
+        if (qkbVar.i0 == 0.0f && qkbVar.j0) {
+            if (qkbVar.y || qkbVar.O0 || qkbVar.p1 || qkbVar.l1 || qkbVar.m1) {
+                gkb gkbVar = qkbVar.r0;
+                if (gkbVar != null && (currentPeerView = gkbVar.getCurrentPeerView()) != null) {
+                    currentPeerView.c0();
+                }
+            } else {
+                bf8 x = qkbVar.x();
+                if (x == null || !x.s1.f) {
+                    boolean z = motionEvent.getX() > ((float) qkbVar.w.getMeasuredWidth()) * 0.33f;
+                    bf8 currentPeerView2 = qkbVar.r0.getCurrentPeerView();
+                    if (currentPeerView2 != null && !currentPeerView2.T0(z)) {
+                        if (qkbVar.r0.E(z)) {
+                            gkb gkbVar2 = qkbVar.r0;
+                            gkbVar2.P0 = true;
+                            gkbVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                            uaa uaaVar = gkbVar2.Q0;
+                            nm.r(uaaVar);
+                            nm.i3(uaaVar, 150L);
+                            return false;
+                        }
+                        if (z) {
+                            qkbVar.o(true);
+                            return false;
+                        }
+                        pkb pkbVar = qkbVar.D0;
+                        if (pkbVar != null) {
+                            pkbVar.loopBack();
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

@@ -1,46 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum pwd implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("present"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("supported"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("not-supported");
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pwd extends TLMethod {
+    private int flags;
+    public int max_date;
+    public int max_id;
+    public int min_date;
+    public p5c parent_peer;
+    public p5c peer;
 
-    public static final Parcelable.Creator<pwd> CREATOR = new vjf((byte) 8);
-    public final String a;
-
-    pwd(String str) {
-        this.a = str;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return w9d.a(inputSerializedData, i, z);
     }
 
-    public static pwd a(String str) {
-        for (pwd pwdVar : values()) {
-            if (str.equals(pwdVar.a)) {
-                return pwdVar;
-            }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteSavedHistory";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1304758367);
+        int flag = TLObject.setFlag(this.flags, 1, this.parent_peer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        throw new qwd(cz6.n("TokenBindingStatus ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.min_date);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.max_date);
+        }
     }
 }

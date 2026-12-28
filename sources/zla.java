@@ -1,71 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zla extends c5b {
-    public int a0;
-    public final /* synthetic */ fma b0;
+public final class zla implements uv7 {
+    public final /* synthetic */ yxb a;
+    public final /* synthetic */ AtomicReference b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ rma d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zla(fma fmaVar, Context context) {
-        super(context, null);
-        this.b0 = fmaVar;
-        this.a0 = -1;
+    public zla(rma rmaVar, yxb yxbVar, AtomicReference atomicReference, View view) {
+        this.d = rmaVar;
+        this.a = yxbVar;
+        this.b = atomicReference;
+        this.c = view;
     }
 
-    @Override // c5b
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // c5b
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // c5b
-    public final void L() {
-        this.b0.m1.invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.P) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // c5b, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        fma fmaVar = this.b0;
-        LinearLayout linearLayout = fmaVar.c2;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        qd2 qd2Var = fmaVar.e2;
-        qd2Var.g0(qd2Var.getY() + linearLayout.getY(), getBackgroundSizeY());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.a0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.a0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        rma rmaVar = this.d;
+        kf9 kf9Var = rmaVar.y1;
+        pma pmaVar = rmaVar.F1;
+        a aVar = rmaVar.t2;
+        long longValue = ((Long) objArr[0]).longValue();
+        yxb yxbVar = this.a;
+        if (longValue == (-yxbVar.id)) {
+            ArrayList arrayList = pmaVar.f;
+            AtomicReference atomicReference = this.b;
+            boolean z = (arrayList == null && gj7.w1(rmaVar.a).m4.m(-yxbVar.id) != null) || atomicReference.get() == null;
+            pmaVar.f = gj7.w1(rmaVar.a).m4.m(-yxbVar.id);
+            pmaVar.d = n6f.w(gj7.w1(rmaVar.a).b2(Long.valueOf(yxbVar.id)));
+            pmaVar.e = n6f.x(gj7.w1(rmaVar.a).b2(Long.valueOf(yxbVar.id)));
+            if (z) {
+                pmaVar.f();
             }
-        }
-        super.onMeasure(i, i2);
-        int i4 = this.a0;
-        if (i4 == -1) {
-            this.a0 = Math.max(i4, getMeasuredHeight());
+            if (pmaVar.f != null) {
+                yv7.f(rmaVar.a).n(this, yv7.z5);
+            }
+            if (z) {
+                kf9Var.setVisibility(0);
+                kf9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (n6f.w(gj7.w1(rmaVar.a).b2(Long.valueOf(yxbVar.id)))) {
+                    aVar.setTitle(fj3.t(gj7.w1(rmaVar.a).b2(Long.valueOf(yxbVar.id))));
+                    aVar.setSubtitle(ki6.M0(2131745225, null));
+                } else if (pe2.o0(rmaVar.a, yxbVar.id)) {
+                    int i3 = rmaVar.a;
+                    aVar.setTitle(kt4.i(i3, gj7.w1(i3).O0(Long.valueOf(-yxbVar.id)), false));
+                    aVar.setSubtitle(ki6.M0(2131745225, null));
+                } else {
+                    aVar.setTitle(gj7.w1(rmaVar.a).O0(Long.valueOf(-yxbVar.id)).title);
+                    aVar.setSubtitle(ki6.M0(2131745205, null));
+                }
+                rmaVar.G2 = rmaVar.F2;
+                xxa xxaVar = rmaVar.v2;
+                if (xxaVar != null) {
+                    xxaVar.d();
+                }
+                int[] iArr = new int[2];
+                xxa xxaVar2 = new xxa(new op4(0.0f));
+                yxa yxaVar = new yxa(1000.0f);
+                yv1 yv1Var = rmaVar.Z1;
+                yxaVar.b((yv1Var == null || !yv1Var.b) ? 800.0f : 10.0f);
+                yxaVar.a(1.0f);
+                xxaVar2.m = yxaVar;
+                rmaVar.v2 = xxaVar2;
+                xxaVar2.b(new kla(this, this.c, iArr, (byte) 1));
+                rmaVar.v2.a(new yx0(this, (byte) 12));
+                rmaVar.v2.h();
+                if (atomicReference.get() != null) {
+                    nm.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
+                }
+            }
         }
     }
 }

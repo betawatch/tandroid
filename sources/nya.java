@@ -1,23 +1,32 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class nya {
+    public static final /* synthetic */ int a = 0;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class nya extends FragmentContextView {
-    public final /* synthetic */ t0b a1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nya(t0b t0bVar, Context context, e eVar, t0b t0bVar2, bqd bqdVar) {
-        super(context, eVar, t0bVar2, false, bqdVar);
-        this.a1 = t0bVar;
-    }
-
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        t0b t0bVar = this.a1;
-        t0bVar.G0.j(t0bVar.H0, i == 0, true);
+    static {
+        Object im9Var;
+        Object im9Var2;
+        Exception exc = new Exception();
+        String simpleName = l1g.class.getSimpleName();
+        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
+        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
+        try {
+            im9Var = oh0.class.getCanonicalName();
+        } catch (Throwable th) {
+            im9Var = new im9(th);
+        }
+        if (jm9.a(im9Var) != null) {
+            im9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
+        }
+        try {
+            im9Var2 = nya.class.getCanonicalName();
+        } catch (Throwable th2) {
+            im9Var2 = new im9(th2);
+        }
+        if (jm9.a(im9Var2) != null) {
+            im9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+        }
     }
 }

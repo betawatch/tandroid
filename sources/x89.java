@@ -1,178 +1,68 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class x89 implements va5, fo0, ea5 {
-    public final w89 a;
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint();
-    public RadialGradient d;
-    public int e;
-    public float f;
-    public final /* synthetic */ y89 h;
+public final class x89 extends Drawable {
+    private static Path c;
+    public final Paint a = new Paint(3);
+    public Bitmap b;
 
-    public x89(y89 y89Var, w89 w89Var) {
-        this.h = y89Var;
-        this.a = w89Var;
-    }
-
-    @Override // ea5
-    public final int a() {
-        return k().a();
-    }
-
-    @Override // fo0
-    public final eo0 b() {
-        return new eo0(this, this, this);
-    }
-
-    @Override // ea5
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        y89 y89Var = this.h;
-        w89 w89Var = this.a;
-        float f4 = w89Var != null ? y89Var.m : 0.0f;
-        if (f4 < 1.0f) {
-            r95 r95Var = y89Var.b;
-            if (r95Var == null) {
-                r95Var = null;
-            }
-            r95Var.d(f, f2, i, canvas, rectF);
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            float f5 = 1.0f - y89Var.l;
-            if (f5 > 0.0f) {
-                canvas2.save();
-                float f6 = 1.0f / i2;
-                canvas2.scale(f6, f6);
-                f3 = f;
-                canvas2.translate(-f3, -f2);
-                j(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
-                canvas2.restore();
-            } else {
-                f3 = f;
-            }
-        } else {
-            f3 = f;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        if (f4 > 0.0f) {
-            if (f4 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f4 * 255.0f));
-            }
-            (g09.B(w89Var) ? w89Var : null).d(f3, f2, i2, canvas2, rectF2);
-            if (f4 < 1.0f) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // ea5
-    public final int f() {
-        return k().f();
-    }
-
-    @Override // ea5
-    public final int g() {
-        return k().g();
-    }
-
-    @Override // va5
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        w89 w89Var = this.a;
-        y89 y89Var = this.h;
-        float f5 = w89Var != null ? y89Var.m : 0.0f;
-        if (f5 < 1.0f) {
-            if (y89Var.b == null || !canvas.isHardwareAccelerated()) {
-                float f6 = y89Var.l;
-                if (f6 > 0.0f) {
-                    int q1 = fqd.q1(f6 * 0.5f, -16777216);
-                    Paint paint = this.c;
-                    paint.setColor(q1);
-                    canvas.drawRect(f, f2, f3, f4, paint);
-                }
-            } else {
-                y89Var.b.h(f, f2, f3, f4, canvas);
-            }
-            float f7 = 1.0f - y89Var.l;
-            if (f7 > 0.0f) {
-                j(canvas, f, f2, f3, f4, f7, 0.0f);
-            }
-        }
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-            }
-            this.a.h(f, f2, f3, f4, canvas);
-            if (f5 < 1.0f) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // ea5
-    public final boolean i() {
-        r95 r95Var = this.h.b;
-        if (r95Var == null) {
-            r95Var = null;
-        }
-        w89 w89Var = this.a;
-        w89 w89Var2 = g09.B(w89Var) ? w89Var : null;
-        if (r95Var == null || r95Var.f() <= 1) {
-            return false;
-        }
-        return w89Var == null || (w89Var2 != null && w89Var2.i());
-    }
-
-    public final void j(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
-        y89 y89Var = this.h;
-        boolean z = y89Var.k;
-        Paint paint = this.b;
-        if (!z) {
-            paint.setShader(null);
-            paint.setColor(fqd.q1(f5, y89Var.j));
-            canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
             return;
         }
-        float f7 = f3 - f;
-        float max = Math.max(1.0f, 0.65f * f7);
-        if (this.d == null || this.e != y89Var.j || this.f != max) {
-            this.e = y89Var.j;
-            this.f = max;
-            this.d = new RadialGradient(0.0f, 0.0f, max, fqd.q1(0.8f, y89Var.j), y89Var.j, Shader.TileMode.CLAMP);
+        Bitmap bitmap = this.b;
+        if (bitmap == null || bitmap.getWidth() != bounds.width() || this.b.getHeight() != bounds.height()) {
+            this.b = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
+            Path path = new Path();
+            Matrix matrix = new Matrix();
+            matrix.setScale(bounds.width() / 52.0f, bounds.height() / 52.0f);
+            Path path2 = c;
+            if (path2 == null) {
+                path2 = luh.d("M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z");
+                c = path2;
+            }
+            path2.transform(matrix, path);
+            Paint paint = new Paint(1);
+            paint.setColor(-1);
+            new Canvas(this.b).drawPath(path, paint);
         }
-        canvas.save();
-        canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
-        paint.setShader(this.d);
-        paint.setColor(-16777216);
-        paint.setAlpha((int) (255.0f * f5));
-        canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f7 / 2.0f) + f6, wr1.x(f4, f2, 2.0f, f6), paint);
-        canvas.restore();
+        canvas.drawBitmap(this.b, bounds.left, bounds.top, this.a);
     }
 
-    public final ea5 k() {
-        r95 r95Var = this.h.b;
-        if (r95Var == null) {
-            r95Var = null;
-        }
-        w89 w89Var = this.a;
-        w89 w89Var2 = g09.B(w89Var) ? w89Var : null;
-        return (w89Var2 == null || r95Var.f() < w89Var2.f()) ? r95Var : w89Var2;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
     }
 
-    @Override // fo0
-    public final void c(eo0 eo0Var) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

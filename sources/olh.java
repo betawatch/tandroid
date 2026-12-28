@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class olh extends zoh {
-    private static final olh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+public enum olh implements f9g {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    static {
-        olh olhVar = new olh();
-        zzb = olhVar;
-        zoh.e(olh.class, olhVar);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    olh(int i) {
+        this.a = i;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", gph.H, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new olh();
-        }
-        if (i2 == 4) {
-            return new zih(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // f9g
+    public final int zza() {
+        return this.a;
     }
 }

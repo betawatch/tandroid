@@ -1,53 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class nh3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    public nh3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class nh3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
+
+    public nh3(mh3 mh3Var) {
+        this.n = mh3Var.a(new ae3((Object) this, (byte) 1));
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
-                }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
-                }
-            }
-        } else {
-            j = -9223372036854775807L;
-        }
-        if (this.e == j) {
-            return;
-        }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
+    }
+
+    @Override // b4
+    public final void d() {
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        scheduledFuture.cancel((obj instanceof u3) && ((u3) obj).a);
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
     }
 }

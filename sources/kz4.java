@@ -1,161 +1,84 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Point;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kz4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public ap5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ lz4 r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class kz4 extends dz0 {
+    public final jz4 k1;
+    public ValueAnimator l1;
+    public xxa m1;
+    public Boolean n1;
+    public d8f o1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kz4(lz4 lz4Var, Context context) {
-        super(context);
-        this.r = lz4Var;
-        this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+    public kz4(Context context, wie wieVar, String str, float f) {
+        super(1, wieVar, context, false);
+        E(-14737633);
+        jz4 jz4Var = new jz4(b6f.w0, context, new x73(), f, str);
+        this.k1 = jz4Var;
+        jz4Var.K.setVisibility(8);
+        jz4Var.setMultipleOnClick(false);
+        jz4Var.setOnBackClickListener(new hz4(this, (byte) 0));
+        jz4Var.setOnSelectListener(new iz4((Object) this, (byte) 0));
+        zua zuaVar = new zua(context, null);
+        this.b = zuaVar;
+        int i = this.v0;
+        zuaVar.setPadding(i, 0, i, 0);
+        this.b.addView(jz4Var);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
+    public final /* synthetic */ void A0() {
+        super.dismiss();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int E;
-        byte b;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - an.M(26.0f);
-        int M2 = an.M(10.0f);
-        int M3 = an.M(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        z0(false, new hz4(this, (byte) 1));
+        super.dismiss();
+    }
+
+    @Override // dz0, android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.k1.h()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i3 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i3);
-            if (childAt instanceof ap5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), TLObject.FLAG_30));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (contains) {
-                    b2 = b3;
-                } else {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i4 > M) {
-                        M2 = dd9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                        i4 = b2;
-                    }
-                }
-                if (childAt.getMeasuredWidth() + i5 > M) {
-                    M3 = dd9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i5 = b2;
-                }
-                int M4 = an.M(13.0f) + i4;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(an.M(13.0f) + i5);
-                        childAt.setTranslationY(M3);
-                    } else if (arrayList2.isEmpty()) {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                        this.n = Math.max(this.n, M2);
-                    } else {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
-                        }
-                        this.n = Math.max(this.n, M2);
-                    }
-                }
-                if (!contains) {
-                    i4 = dd9.v(9.0f, childAt.getMeasuredWidth(), i4);
-                }
-                i5 = dd9.v(9.0f, childAt.getMeasuredWidth(), i5);
-            } else {
-                b2 = b3;
-            }
-            i3++;
-            b3 = b2;
-        }
-        byte b4 = b3;
-        if (an.S1()) {
-            E = an.M(372.0f) / 3;
-        } else {
-            Point point = an.q;
-            E = g09.E(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i4 < E) {
-            M2 += an.M(40.0f);
-        }
-        if (M - i5 < E) {
-            M3 += an.M(40.0f);
-        }
-        boolean z = this.b;
-        lz4 lz4Var = this.r;
+        dismiss();
+        return true;
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        super.show();
+        z0(true, null);
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        return !this.k1.x;
+    }
+
+    public final void z0(boolean z, hz4 hz4Var) {
+        jz4 jz4Var = this.k1;
+        float translationY = jz4Var.getTranslationY();
+        float height = z ? 0.0f : (this.b.getHeight() - jz4Var.h()) + (nm.n * 2.5f);
+        this.n1 = Boolean.valueOf(z);
         if (z) {
-            b = b4;
-        } else {
-            int M5 = an.M(42.0f) + M3;
-            lz4Var.n = M2;
-            if (this.a != null) {
-                this.h = an.M(42.0f) + M2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new jz4(this, b));
-                this.f = q28.f(lz4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = M5;
-            }
+            xxa xxaVar = new xxa(jz4Var, xxa.p, height);
+            this.m1 = xxaVar;
+            xxaVar.m.a(0.75f);
+            this.m1.m.b(350.0f);
+            this.m1.a(new ql(this, height, hz4Var));
+            this.m1.h();
+            return;
         }
-        int i6 = this.n;
-        lz4Var.e = i6 > 0 ? an.M(40.0f) + i6 : b;
-        setMeasuredDimension(size, this.h);
-        iz4 iz4Var = lz4Var.f;
-        if (iz4Var != null) {
-            iz4Var.c(lz4Var.e);
-        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.l1 = ofFloat;
+        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 12));
+        this.l1.addListener(new u5((Object) this, (Object) hz4Var, (byte) 27));
+        this.l1.setDuration(450L);
+        this.l1.setInterpolator(h63.h);
+        this.l1.start();
     }
 }

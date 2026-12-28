@@ -1,31 +1,44 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class are implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AudioManager b;
-
-    public /* synthetic */ are(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+public enum are extends vre {
+    public are() {
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                break;
-            default:
-                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        woe woeVar = fpeVar.m;
+        boolean o = xl1Var.o();
+        bre breVar = vre.t0;
+        if (o) {
+            woeVar.s();
+            fpeVar.c = breVar;
+            return;
+        }
+        char d = xl1Var.d();
+        if (d == 0) {
+            fpeVar.m(this);
+            woeVar.s();
+            woeVar.e.append((char) 65533);
+            fpeVar.c = breVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == 65535) {
+                fpeVar.l(this);
+                woeVar.s();
+                fpeVar.j();
+                fpeVar.c = vre.a;
+                return;
+            }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            woeVar.s();
+            woeVar.e.append(d);
+            fpeVar.c = breVar;
         }
     }
 }

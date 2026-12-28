@@ -1,36 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zs1 extends FrameLayout {
-    public final /* synthetic */ qx1 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zs1(qx1 qx1Var, Activity activity) {
-        super(activity);
-        this.a = qx1Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.T5(true);
+public final class zs1 extends om8 {
+    @Override // om8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f > 0.0f) {
+            ViewGroup viewGroup = this.e;
+            if (viewGroup instanceof od2) {
+                od2 od2Var = (od2) viewGroup;
+                int max = (int) Math.max(f4, f3);
+                int min = (int) Math.min(f5, od2Var.getMeasuredHeight() + f3);
+                RectF rectF = nm.P;
+                rectF.set(f2, max, od2Var.getMeasuredWidth() + f2, min);
+                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+                canvas.translate(f2, f3 + od2Var.getPaddingTop());
+                od2Var.lc = true;
+                od2Var.l1(canvas);
+                if (od2Var.Z3() && od2Var.getCurrentMessagesGroup() == null) {
+                    od2Var.C1(1.0f, canvas, false);
+                }
+                od2Var.lc = false;
+                canvas.restore();
+            }
         }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), an.M(300.0f));
-        if (min == 0) {
-            min = an.M(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

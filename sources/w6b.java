@@ -1,49 +1,97 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w6b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a7b b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class w6b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ f38 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ v61 h;
+    public final /* synthetic */ TextView n;
 
-    public /* synthetic */ w6b(a7b a7bVar, byte b) {
-        this.a = b;
-        this.b = a7bVar;
+    public w6b(EditTextBoldCursor editTextBoldCursor, f38 f38Var, long j, boolean z, v61 v61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = f38Var;
+        this.e = j;
+        this.f = z;
+        this.h = v61Var;
+        this.n = textView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        za zaVar;
-        kce kceVar;
-        byte b = this.a;
-        a7b a7bVar = this.b;
-        switch (b) {
-            case 0:
-                if (!Arrays.equals(a7bVar.f, DictationAsr.c0()) && a7bVar.getParentActivity() != null && a7bVar.a != null) {
-                    a7bVar.n0(a7bVar.getParentActivity());
-                    a7bVar.a.j3.O(true);
-                    a7bVar.o0();
-                    a7bVar.p0();
-                    break;
-                } else if (a7bVar.y != DictationAsr.s() && (zaVar = a7bVar.a) != null && (kceVar = zaVar.j3) != null) {
-                    kceVar.O(true);
-                    a7bVar.p0();
-                    break;
-                } else {
-                    a7bVar.r0();
-                    break;
-                }
-                break;
-            case 1:
-                a7bVar.showDialog(new w09((e) a7bVar, 8, true));
-                break;
-            default:
-                a7bVar.r0();
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
+            return;
         }
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > gj7.w1(b6f.w0).r4.H2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = gj7.w1(b6f.w0).r4.H2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    f38 f38Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    nm.F3(i, f38Var, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
+            }
+        } catch (Exception unused2) {
+            j = 0;
+        }
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
+        }
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + ck0.h().e((long) ((j / 1000.0d) * gj7.w1(b6f.w0).r4.I3.i), "USD"));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

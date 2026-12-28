@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class nx6 {
-    public static final mx6 a;
-    public static final mx6 b;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-    static {
-        cd9 cd9Var = cd9.c;
-        mx6 mx6Var = null;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nx6 implements Runnable {
+    public final /* synthetic */ sy6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nx6(sy6 sy6Var, long j, int i) {
+        this.a = sy6Var;
+        this.b = j;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        sy6 sy6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
         try {
-            mx6Var = (mx6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+            SQLiteDatabase sQLiteDatabase = sy6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        a = mx6Var;
-        b = new mx6();
     }
 }

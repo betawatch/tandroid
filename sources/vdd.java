@@ -1,54 +1,48 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class vdd extends TLMethod {
-    public int collection_id;
-    public int flags;
-    public TLRPC.InputPeer peer;
-    public String title;
-    public ArrayList<m3c> delete_stargift = new ArrayList<>();
-    public ArrayList<m3c> add_stargift = new ArrayList<>();
-    public ArrayList<m3c> order = new ArrayList<>();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vdd extends udd {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "messages.sentEncryptedFile";
+            default:
+                return "messages.sentEncryptedMessage";
+        }
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.updateStarGiftCollection";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.date = inputSerializedData.readInt32(z);
+                this.file = mzb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                break;
+            default:
+                this.date = inputSerializedData.readInt32(z);
+                break;
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1339932391);
-        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.collection_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.delete_stargift);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serialize(outputSerializedData, this.add_stargift);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.order);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1802240206);
+                outputSerializedData.writeInt32(this.date);
+                this.file.serializeToStream(outputSerializedData);
+                break;
+            default:
+                outputSerializedData.writeInt32(1443858741);
+                outputSerializedData.writeInt32(this.date);
+                break;
         }
     }
 }

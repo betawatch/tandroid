@@ -1,47 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class g25 extends AnimatorListenerAdapter {
+public final /* synthetic */ class g25 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j25 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    public /* synthetic */ g25(j25 j25Var, byte b) {
+    public /* synthetic */ g25(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = j25Var;
+        this.b = obj;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
         byte b = this.a;
-        j25 j25Var = this.b;
+        byte b2 = 1;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                j25Var.b.d = 0.0f;
-                j25Var.h0 = null;
-                j25Var.j(j25Var.P);
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                j25Var.b.d = 0.0f;
-                j25Var.h0 = null;
-                j25Var.j(j25Var.P);
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                j25Var.b.d = 0.0f;
-                j25Var.h0 = null;
-                j25Var.j(j25Var.P);
+                m25 m25Var = (m25) obj;
+                if (!z) {
+                    m25Var.i(editTextBoldCursor.getText().toString());
+                }
+                m25Var.m();
+                if (m25Var.B != z) {
+                    m25Var.B = z;
+                    m25Var.m.setPadding(0, 0, z ? nm.M(28.0f) : 0, 0);
+                    m25Var.o.animate().cancel();
+                    ImageView imageView = m25Var.o;
+                    if (z) {
+                        imageView.setVisibility(0);
+                        m25Var.o.setAlpha(0.0f);
+                        m25Var.o.setScaleX(0.6f);
+                        m25Var.o.setScaleY(0.6f);
+                        m25Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(h63.h).withEndAction(null).start();
+                    } else {
+                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(h63.h).withEndAction(new c25(m25Var, b2)).start();
+                    }
+                }
+                m25Var.l();
                 break;
             default:
-                super.onAnimationEnd(animator);
-                j25Var.b.d = 0.0f;
-                j25Var.h0 = null;
-                j25Var.j(j25Var.P);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                passcodeActivity.w.setEditText((hm2) editTextBoldCursor);
+                passcodeActivity.w.setDispatchBackWhenEmpty(true);
                 break;
         }
     }

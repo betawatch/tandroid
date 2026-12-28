@@ -1,31 +1,58 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class q1c extends o1c {
-    public ArrayList<String> emoticons;
-    public String keyword;
+public final class q1c extends TLObject {
+    public boolean emojify;
+    private int flags;
+    public boolean proofread;
+    public String to_lang;
+    public r1c tone;
+
+    public static q1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (q1c) TLObject.TLdeserialize("inputAiComposeStyle", -1474231824 != i ? null : new q1c(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "emojiKeywordDeleted";
+        return "inputAiComposeStyle";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.keyword = inputSerializedData.readString(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.emojify = TLObject.hasFlag(readInt32, 4);
+        this.proofread = TLObject.hasFlag(this.flags, 8);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.tone = r1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.to_lang = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(594408994);
-        outputSerializedData.writeString(this.keyword);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+        outputSerializedData.writeInt32(-1474231824);
+        int flag = TLObject.setFlag(this.flags, 4, this.emojify);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.proofread);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.tone != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.to_lang != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.tone.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.to_lang);
+        }
     }
 }

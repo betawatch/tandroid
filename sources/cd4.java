@@ -1,118 +1,131 @@
 // default package
 
 import android.content.Context;
-import android.os.Looper;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cd4 {
-    public static final short E;
-    public static final boolean F;
-    public boolean A;
-    public final String B;
-    public boolean C;
-    public final boolean D;
-    public final Context a;
-    public final rzb b;
-    public hyb c;
-    public hyb d;
-    public hyb e;
-    public hyb f;
-    public final m20 g;
-    public final i61 h;
-    public Looper i;
-    public final int j;
-    public final c20 k;
-    public final boolean l;
-    public final boolean m;
-    public final cga n;
-    public final cca o;
-    public final short p;
-    public final short q;
-    public final short r;
-    public final nh3 s;
-    public final short t;
-    public final short u;
-    public int v;
-    public int w;
-    public int x;
-    public final int y;
-    public boolean z;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cd4 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        E = ufe.S() ? (short) 30000 : (short) 10000;
-        F = true;
+        c3f.h(new cd4());
     }
 
-    public cd4(Context context, hyb hybVar, hyb hybVar2) {
-        m20 m20Var = new m20(context, (byte) 4);
-        d70 d70Var = new d70((byte) 3);
-        m20 m20Var2 = new m20(context, (byte) 5);
-        i61 i61Var = new i61((byte) 6);
-        context.getClass();
-        this.a = context;
-        this.c = hybVar;
-        this.d = hybVar2;
-        this.e = m20Var;
-        this.f = d70Var;
-        this.g = m20Var2;
-        this.h = i61Var;
-        this.i = ufe.B();
-        this.k = c20.i;
-        this.l = true;
-        this.m = true;
-        this.n = cga.f;
-        this.p = (short) 5000;
-        this.q = (short) 15000;
-        this.r = (short) 3000;
-        this.o = cca.b;
-        this.s = new nh3(ufe.X(20L), ufe.X(500L));
-        this.b = rzb.a;
-        this.t = (short) 500;
-        this.u = (short) 2000;
-        this.v = 600000;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        boolean z = F;
-        this.w = z ? E : (short) 2147483647;
-        this.x = z ? 60000 : i;
-        this.y = 600000;
-        this.z = true;
-        this.B = "";
-        this.j = -1000;
-        new hoh();
-        this.C = true;
-        this.D = true;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        boolean z2;
+        TLRPC.Document document;
+        TLRPC.Photo photo;
+        boolean z3;
+        yt5 yt5Var;
+        int i;
+        gd4 gd4Var = (gd4) view;
+        gd4Var.Q = z;
+        Bitmap bitmap = null;
+        gd4Var.setHost(t4fVar instanceof ed4 ? (ed4) t4fVar : null);
+        gd4Var.setScrimHidden(false);
+        gd4Var.setAlpha(1.0f);
+        gd4Var.setCollapse(0.0f);
+        tt7 tt7Var = (tt7) d3fVar.H;
+        fd4 fd4Var = (fd4) d3fVar.I;
+        ImageReceiver imageReceiver = gd4Var.b;
+        boolean z4 = gd4Var.M == tt7Var;
+        gd4Var.M = tt7Var;
+        gd4Var.N = fd4Var;
+        if (!z4) {
+            bpc bpcVar = tt7Var.b;
+            sd0 sd0Var = new sd0((wie) null);
+            sd0Var.j(tt7Var.a, tt7Var.c, null, null);
+            TLRPC.Photo photo2 = bpcVar.photo;
+            TLRPC.PhotoSize y = photo2 != null ? og4.y(photo2.sizes, nm.M(48.0f), true, null, true) : null;
+            if (y != null) {
+                TLRPC.PhotoSize y2 = og4.y(bpcVar.photo.sizes, 40, false, null, false);
+                z2 = true;
+                imageReceiver.X(yt5.i(y, bpcVar.photo), "48_48", (y2 == null || y2 == y) ? null : yt5.i(y2, bpcVar.photo), "48_48_b", sd0Var, 0L, null, bpcVar, 0);
+            } else {
+                z2 = true;
+                imageReceiver.e0(sd0Var);
+            }
+            TLRPC.MessageMedia messageMedia = bpcVar.media;
+            ImageReceiver imageReceiver2 = gd4Var.c;
+            if (messageMedia != null) {
+                photo = messageMedia.photo;
+                document = messageMedia.document;
+            } else {
+                document = null;
+                photo = null;
+            }
+            ArrayList<TLRPC.PhotoSize> arrayList = photo != null ? photo.sizes : document != null ? document.thumbs : null;
+            TLRPC.PhotoSize y3 = arrayList != null ? og4.y(arrayList, nm.b1(false), false, null, false) : null;
+            if (y3 == null || (y3 instanceof TLRPC.TL_photoStrippedSize)) {
+                imageReceiver2.e0(null);
+                z3 = false;
+            } else {
+                int i2 = y3.w;
+                int i3 = y3.h;
+                if (document != null) {
+                    ArrayList<TLRPC.DocumentAttribute> arrayList2 = document.attributes;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.DocumentAttribute documentAttribute = arrayList2.get(i4);
+                        i4++;
+                        TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                        if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize)) {
+                            int i5 = documentAttribute2.w;
+                            if (i5 > 0 && (i = documentAttribute2.h) > 0) {
+                                i3 = i;
+                                i2 = i5;
+                            }
+                        }
+                    }
+                }
+                gd4Var.O = (i2 <= 0 || i3 <= 0) ? 1.5f : i2 / i3;
+                BitmapDrawable i6 = xt5.i(arrayList);
+                TLRPC.PhotoSize y4 = og4.y(arrayList, 40, false, null, false);
+                yt5 i7 = photo != null ? yt5.i(y3, photo) : yt5.c(y3, document);
+                if (y4 == null || y4 == y3) {
+                    yt5Var = null;
+                } else {
+                    yt5Var = photo != null ? yt5.i(y4, photo) : yt5.c(y4, document);
+                }
+                imageReceiver2.X(i7, null, yt5Var, "b", i6, 0L, null, bpcVar, 0);
+                z3 = z2;
+                bitmap = null;
+            }
+            gd4Var.P = z3;
+            gd4Var.U = bitmap;
+        }
+        gd4Var.e.setTypeface(fd4Var.d ? nm.o() : Typeface.DEFAULT);
+        tt7Var.getClass();
+        gd4Var.d0 = new CharSequence[0];
+        gd4Var.setContentDescription(fd4Var.c + ", " + tt7Var.c + ", " + tt7Var.d);
+        gd4Var.p();
+        gd4Var.requestLayout();
+        gd4Var.invalidate();
     }
 
-    public final sd4 a() {
-        v2h.q(!this.A);
-        this.A = true;
-        return new sd4(this);
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.H == d3fVar2.H && Objects.equals(d3fVar.I, d3fVar2.I) && d3fVar.j == d3fVar2.j;
     }
 
-    public final void b() {
-        v2h.q(!this.A);
-        this.C = false;
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new gd4(context, wieVar);
     }
 
-    public final void c(ph3 ph3Var) {
-        v2h.q(!this.A);
-        ph3Var.getClass();
-        this.f = new sh3(ph3Var, (byte) 1);
-    }
-
-    public final void d(aj3 aj3Var) {
-        v2h.q(!this.A);
-        aj3Var.getClass();
-        this.e = new sh3(aj3Var, (byte) 3);
-    }
-
-    public cd4(Context context, dr9 dr9Var) {
-        this(context, new sh3(dr9Var, (byte) 5), new m20(context, (byte) 1));
-    }
-
-    public cd4(Context context) {
-        this(context, new m20(context, (byte) 2), new m20(context, (byte) 3));
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d;
     }
 }

@@ -1,49 +1,34 @@
 // default package
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f8b {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+public final class f8b extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ g8b e;
 
-    static {
-        String str = ufe.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public f8b(g8b g8bVar, int i, int i2, int i3, int i4) {
+        this.e = g8bVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                flf.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else {
-            if (!find2) {
-                return null;
-            }
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = ro2.f(1.0f, this.a, this.b);
+        g8b g8bVar = this.e;
+        g8bVar.r = f;
+        g8bVar.s = ro2.f(1.0f, this.c, this.d);
+        g8bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{g8bVar.r, g8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        g8bVar.invalidate();
     }
 }

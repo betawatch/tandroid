@@ -1,26 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kh0 extends c4 {
-    public static final Parcelable.Creator<kh0> CREATOR = new y8g((byte) 9);
-    public int a;
-    public String b;
-    public String c;
-    public String d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kh0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nh0 b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        int i2 = this.a;
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        s4h.l(parcel, 3, this.b);
-        s4h.l(parcel, 4, this.c);
-        s4h.l(parcel, 5, this.d);
-        s4h.s(parcel, r);
+    public /* synthetic */ kh0(nh0 nh0Var, byte b) {
+        this.a = b;
+        this.b = nh0Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nh0 nh0Var = this.b;
+        switch (b) {
+            case 0:
+                nh0Var.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nh0Var.L = true;
+                nh0Var.invalidate();
+                break;
+            case 1:
+                nh0Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nh0Var.L = true;
+                nh0Var.invalidate();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nh0Var.z0 = floatValue;
+                nh0Var.x0.setAlpha(floatValue);
+                nh0Var.invalidate();
+                break;
+        }
     }
 }

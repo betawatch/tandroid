@@ -1,177 +1,192 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class tl6 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+public final /* synthetic */ class tl6 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ bm6 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ String e;
 
-    public tl6(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = q28.d4;
-        this.e = z;
-        this.d = z ? 1.0f : 0.0f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ tl6(bm6 bm6Var, TLRPC.TL_error tL_error, String str, TLObject tLObject) {
+        this.b = bm6Var;
+        this.c = tL_error;
+        this.e = str;
+        this.d = tLObject;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            if (this.f != null) {
-                return;
-            }
-            if (this.d == (z ? 1.0f : 0.0f)) {
-                return;
-            }
-        }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            invalidateSelf();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.setDuration(z ? 420L : 340L);
-        this.f.setInterpolator(c93.h);
-        this.f.addUpdateListener(new jg6(this, (byte) 1));
-        this.f.start();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00c6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        Paint paint;
-        Rect bounds = getBounds();
-        float min = Math.min(bounds.width(), bounds.height()) / 24.0f;
-        float M = an.M(1.33f);
-        Paint paint2 = this.a;
-        paint2.setStrokeWidth(M);
-        paint2.setAlpha(this.g);
-        Paint paint3 = this.b;
-        paint3.setStrokeWidth(1.5f * M);
-        Canvas canvas3 = canvas;
-        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, q28.d4);
-        float f2 = 12.0f * min;
-        canvas3.translate(bounds.centerX() - f2, bounds.centerY() - f2);
-        boolean z = this.e;
-        float f3 = this.d;
-        if (!z) {
-            f3 = 1.0f - f3;
-        }
-        float sin = 1.0f - ((((float) Math.sin(f3 * 3.141592653589793d)) * 0.1f) * ((f3 >= 1.0f || f3 <= 0.0f) ? 0.0f : 1.0f));
-        canvas3.save();
-        canvas3.scale(sin, sin, f2, f2);
-        float f4 = 3.5f * min;
-        RectF rectF = this.c;
-        rectF.set(f4, 5.5f * min, 20.5f * min, 18.5f * min);
-        canvas3.drawRoundRect(rectF, f4, f4, paint2);
-        int i = 0;
-        while (i < 4) {
-            float[] fArr = h[i];
-            if (this.e) {
-                float f5 = this.d;
-                if (f5 < 1.0f) {
-                    f = Math.max(0.0f, Math.min(1.0f, (f5 - (i * 0.12f)) / 0.5f));
-                    if (f > 0.0f) {
-                        paint = paint2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        String str = this.e;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        final bm6 bm6Var = this.b;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        switch (b) {
+            case 0:
+                zl6 zl6Var = bm6Var.a;
+                po6 po6Var = bm6Var.d0;
+                po6Var.O1(false, true);
+                if (tL_error == null) {
+                    bm6Var.I = false;
+                    po6Var.b2(false, true);
+                    final Bundle bundle = new Bundle();
+                    bundle.putString("phone", bm6Var.M);
+                    bundle.putString("ephone", bm6Var.N);
+                    bundle.putString("phoneFormated", bm6Var.P);
+                    bundle.putString("phoneHash", bm6Var.Q);
+                    bundle.putString("code", str);
+                    if (tLObject instanceof k5d) {
+                        k5d k5dVar = (k5d) tLObject;
+                        po6Var.v0 = k5dVar.sim_check_required;
+                        o9d o9dVar = k5dVar.terms_of_service;
+                        if (o9dVar != null) {
+                            po6Var.y0 = o9dVar;
+                        }
+                        bm6Var.n(new Runnable() { // from class: xl6
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b4 = b2;
+                                Bundle bundle2 = bundle;
+                                bm6 bm6Var2 = bm6Var;
+                                switch (b4) {
+                                    case 0:
+                                        bm6Var2.d0.a2(5, true, bundle2, false);
+                                        break;
+                                    default:
+                                        bm6Var2.d0.a2(6, true, bundle2, false);
+                                        break;
+                                }
+                            }
+                        });
                     } else {
-                        float f6 = fArr[0];
-                        float z2 = jl4.z(fArr[1], f6, f, f6);
-                        float f7 = fArr[2] * min;
-                        paint = paint2;
-                        canvas3.drawLine(f6 * min, f7, z2 * min, f7, paint);
+                        bm6Var.n(new oz5(bm6Var, tLObject, bundle, (byte) 28));
                     }
-                    i++;
-                    canvas3 = canvas;
-                    paint2 = paint;
+                } else if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
+                    wkd wkdVar = new wkd();
+                    i = ((e) po6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(wkdVar, new rl6(bm6Var, str, b3), 10);
+                } else {
+                    bm6Var.I = false;
+                    po6Var.b2(false, true);
+                    if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131751127, null));
+                    } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131748821, "InvalidPhoneNumber"));
+                    } else if (tL_error.text.contains("CODE_EMPTY") || tL_error.text.contains("CODE_INVALID") || tL_error.text.contains("EMAIL_CODE_INVALID") || tL_error.text.contains("PHONE_CODE_INVALID")) {
+                        ul6 ul6Var = bm6Var.W;
+                        am6 am6Var = bm6Var.U;
+                        byte b4 = 3;
+                        try {
+                            zl6Var.performHapticFeedback(3, 2);
+                        } catch (Exception unused) {
+                        }
+                        int i2 = 0;
+                        while (true) {
+                            hm2[] hm2VarArr = zl6Var.f;
+                            if (i2 < hm2VarArr.length) {
+                                hm2VarArr[i2].setText("");
+                                zl6Var.f[i2].B(1.0f);
+                                i2++;
+                            } else {
+                                if (am6Var.getCurrentView() == bm6Var.e) {
+                                    am6Var.showNext();
+                                    nm.Y3(bm6Var.h, false, 1.0f, true, true);
+                                }
+                                zl6Var.f[0].requestFocus();
+                                nm.F3(10.0f, zl6Var, new ul6(bm6Var, b4));
+                                bm6Var.removeCallbacks(ul6Var);
+                                bm6Var.postDelayed(ul6Var, 5000L);
+                                bm6Var.V = true;
+                            }
+                        }
+                    } else if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131751123, null));
+                    } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131751120, null));
+                    } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
+                        po6Var.a2(0, true, null, true);
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131751944, "CodeExpired"));
+                    } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131750605, "FloodWait"));
+                    } else {
+                        po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error.text);
+                    }
+                    if (zl6Var.f != null) {
+                        int i3 = 0;
+                        while (true) {
+                            hm2[] hm2VarArr2 = zl6Var.f;
+                            if (i3 < hm2VarArr2.length) {
+                                hm2VarArr2[i3].setText("");
+                                i3++;
+                            } else {
+                                hm2VarArr2[0].requestFocus();
+                            }
+                        }
+                    }
+                    zl6Var.e = false;
                 }
-            }
-            f = 1.0f;
-            if (f > 0.0f) {
-            }
-            i++;
-            canvas3 = canvas;
-            paint2 = paint;
+                bm6Var.J = null;
+                break;
+            default:
+                bm6Var.I = false;
+                po6 po6Var2 = bm6Var.d0;
+                po6Var2.b2(false, true);
+                if (tL_error != null) {
+                    po6Var2.P1(ki6.M0(2131745632, null), tL_error.text);
+                    break;
+                } else {
+                    p3d p3dVar = (p3d) tLObject;
+                    if (!TwoStepVerificationActivity.j0(p3dVar, true)) {
+                        qk.u0(po6Var2.getParentActivity(), ki6.M0(2131743269, "UpdateAppAlert"), true);
+                        break;
+                    } else {
+                        final Bundle bundle2 = new Bundle();
+                        SerializedData serializedData = new SerializedData(p3dVar.getObjectSize());
+                        p3dVar.serializeToStream(serializedData);
+                        bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                        bundle2.putString("phoneFormated", bm6Var.P);
+                        bundle2.putString("phoneHash", bm6Var.Q);
+                        bundle2.putString("code", str);
+                        bm6Var.n(new Runnable() { // from class: xl6
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b42 = b3;
+                                Bundle bundle22 = bundle2;
+                                bm6 bm6Var2 = bm6Var;
+                                switch (b42) {
+                                    case 0:
+                                        bm6Var2.d0.a2(5, true, bundle22, false);
+                                        break;
+                                    default:
+                                        bm6Var2.d0.a2(6, true, bundle22, false);
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    }
+                }
         }
-        Paint paint4 = paint2;
-        canvas.restore();
-        float f8 = 1.0f - this.d;
-        if (f8 > 0.0f) {
-            float f9 = min * 3.75f;
-            float y = w50.y(min, 16.5f, f8, f9);
-            float f10 = M * 0.8f;
-            canvas.drawLine(f9 + f10, f9 - f10, y + f10, y - f10, paint3);
-            canvas.drawLine(f9, f9, y, y, paint4);
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-        }
-        canvas2.restoreToCount(saveLayerAlpha);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public /* synthetic */ tl6(bm6 bm6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        this.b = bm6Var;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = str;
     }
 }

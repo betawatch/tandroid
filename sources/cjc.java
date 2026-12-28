@@ -2,27 +2,20 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cjc extends ajc {
-    public ArrayList<Integer> colors;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class cjc extends TLObject {
+    public int flags;
+    public ArrayList<String> library_versions = new ArrayList<>();
+    public int max_layer;
+    public int min_layer;
+    public boolean udp_p2p;
+    public boolean udp_reflector;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "help.peerColorSet";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.colors = Vector.deserializeInt(inputSerializedData, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(639736408);
-        Vector.serializeInt(outputSerializedData, this.colors);
+    public static cjc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (cjc) TLObject.TLdeserialize("PhoneCallProtocol", i != -1564789301 ? i != -58224696 ? null : new djc() : new TL_phone.TL_phoneCallProtocol_layer110(), inputSerializedData, i, z);
     }
 }

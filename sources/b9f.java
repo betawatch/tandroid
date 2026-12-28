@@ -1,32 +1,48 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class b9f {
-    public static final b9f b;
-    public wl0 a;
+public abstract class b9f extends a9f {
+    public ja8[] a;
+    public String b;
+    public int c;
 
-    static {
-        b9f b9fVar = new b9f();
-        b9fVar.a = null;
-        b = b9fVar;
+    public b9f(b9f b9fVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = b9fVar.b;
+        this.a = luh.e(b9fVar.a);
     }
 
-    public static wl0 a(Context context) {
-        wl0 wl0Var;
-        b9f b9fVar = b;
-        synchronized (b9fVar) {
-            wl0Var = b9fVar.a;
-            if (wl0Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
+    public ja8[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(ja8[] ja8VarArr) {
+        if (!luh.a(this.a, ja8VarArr)) {
+            this.a = luh.e(ja8VarArr);
+            return;
+        }
+        ja8[] ja8VarArr2 = this.a;
+        for (int i = 0; i < ja8VarArr.length; i++) {
+            ja8VarArr2[i].a = ja8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = ja8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    ja8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
                 }
-                wl0Var = new wl0(context, (byte) 2);
-                b9fVar.a = wl0Var;
             }
         }
-        return wl0Var;
+    }
+
+    public b9f() {
+        this.a = null;
+        this.c = 0;
     }
 }

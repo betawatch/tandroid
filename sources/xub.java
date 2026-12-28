@@ -1,281 +1,78 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.SurfaceView;
-import android.view.WindowManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class xub implements bm8 {
-    public final /* synthetic */ gob a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ gvb d;
-
-    public xub(gvb gvbVar, gob gobVar, ArrayList arrayList, Context context) {
-        this.d = gvbVar;
-        this.a = gobVar;
-        this.b = arrayList;
-        this.c = context;
-    }
-
-    public final void a(int i, long j) {
-        gvb gvbVar = this.d;
-        if (gvbVar.N == i && gvbVar.M == j) {
-            return;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class xub extends wub {
+    @Override // wub, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-2132803585)) | TLObject.FLAG_23;
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.can_view_stats = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
+        this.blocked = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-        gvbVar.M = j;
-        gvbVar.N = i;
-    }
-
-    public final void b(boolean z) {
-        gvb gvbVar = this.d;
-        e eVar = gvbVar.f;
-        if (gvbVar.b) {
-            if (gvbVar.c) {
-                return;
-            }
-            if (z) {
-                an.Z2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
-            } else {
-                an.a3(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
         }
-        WindowManager.LayoutParams layoutParams = gvbVar.r;
-        layoutParams.softInputMode = z ? 48 : 16;
-        try {
-            gvbVar.n.updateViewLayout(gvbVar.s, layoutParams);
-        } catch (Exception e) {
-            lk4.g(e, true);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    public final void c(TLRPC.Document document, Uri uri, long j, s50 s50Var) {
-        long j2;
-        fvb fvbVar;
-        gvb gvbVar = this.d;
-        ArrayList arrayList = gvbVar.P0;
-        if (gvbVar.K0 || gvbVar.Y < 0.9f) {
-            xm6 xm6Var = gvbVar.H0;
-            if (xm6Var != null) {
-                xm6Var.e(0L, null);
-            }
-            wm6 wm6Var = gvbVar.E0;
-            if (wm6Var != null) {
-                if (wm6Var.n) {
-                    wm6Var.d();
-                } else {
-                    wm6Var.h();
-                }
-                gvbVar.E0 = null;
-            }
-            lk4.b("StoryViewer requestPlayer ignored, because closed: " + gvbVar.K0 + ", " + gvbVar.Y);
-            s50Var.a = false;
-            s50Var.c = null;
-            s50Var.b = null;
-            return;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.online_count = inputSerializedData.readInt32(z);
         }
-        Uri uri2 = gvbVar.I0;
-        boolean equals = TextUtils.equals(uri2 == null ? null : uri2.toString(), uri == null ? null : uri.toString());
-        if (!equals || (fvbVar = gvbVar.D0) == null) {
-            gvbVar.I0 = uri;
-            xm6 xm6Var2 = gvbVar.H0;
-            if (xm6Var2 != null) {
-                xm6Var2.e(0L, null);
-            }
-            wm6 wm6Var2 = gvbVar.E0;
-            if (wm6Var2 != null) {
-                if (wm6Var2.n) {
-                    wm6Var2.d();
-                } else {
-                    wm6Var2.h();
-                }
-                gvbVar.E0 = null;
-            }
-            fvb fvbVar2 = gvbVar.D0;
-            if (fvbVar2 != null) {
-                fvbVar2.release(null);
-                gvbVar.D0 = null;
-            }
-            s50 s50Var2 = gvbVar.J0;
-            if (s50Var2 != null) {
-                s50Var2.c = null;
-                s50Var2.b = null;
-                s50Var2.a = false;
-                s50Var2.e = null;
-                s50Var2.f = null;
-                s50Var2.d = null;
-                s50Var2.m();
-                gvbVar.J0 = null;
-            }
-            if (uri != null) {
-                gvbVar.J0 = s50Var;
-                int i = 0;
-                while (true) {
-                    if (i >= arrayList.size()) {
-                        break;
-                    }
-                    if (((fvb) arrayList.get(i)).uri.equals(uri)) {
-                        gvbVar.D0 = (fvb) arrayList.remove(i);
-                        break;
-                    }
-                    i++;
-                }
-                fvb fvbVar3 = gvbVar.D0;
-                if (fvbVar3 == null) {
-                    fvbVar3 = new fvb(gvbVar, gvbVar.G0, gvbVar.F0);
-                    gvbVar.D0 = fvbVar3;
-                    fvbVar3.document = document;
-                }
-                fvbVar3.uri = uri;
-                fvbVar3.setSpeed(gvb.E1);
-                s50 s50Var3 = gvbVar.J0;
-                fvb fvbVar4 = gvbVar.D0;
-                s50Var3.c = fvbVar4;
-                s50Var3.a = false;
-                s50Var3.e = gvbVar.C0;
-                s50Var3.f = gvbVar.F0;
-                s50Var3.d = gvbVar.G0;
-                s50Var3.b = null;
-                TLRPC.Document document2 = fvbVar4.document;
-                if (document2 != null) {
-                    tl4.M.put(Long.valueOf(document2.id), 3);
-                } else {
-                    ConcurrentHashMap concurrentHashMap = tl4.L;
-                }
-                gk4.I(gvbVar.h).i(3, gvbVar.D0.document, null, null, null, null);
-                if (j == 0) {
-                    long j3 = gvbVar.w1;
-                    if (j3 != 0) {
-                        gvbVar.J0.a = true;
-                        j2 = j3;
-                        lk4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                        ((fvb) gvbVar.J0.c).start(false, gvbVar.A(), uri, j2, gvb.G1, gvb.E1);
-                        gvbVar.J0.m();
-                    }
-                }
-                j2 = j;
-                lk4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                ((fvb) gvbVar.J0.c).start(false, gvbVar.A(), uri, j2, gvb.G1, gvb.E1);
-                gvbVar.J0.m();
-            } else {
-                lk4.b("StoryViewer requestPlayer: url is null (1)");
-            }
-        } else if (equals) {
-            gvbVar.J0 = s50Var;
-            s50Var.c = fvbVar;
-            s50Var.b = null;
-            fvbVar.setSpeed(gvb.E1);
-            s50 s50Var4 = gvbVar.J0;
-            s50Var4.a = gvbVar.D0.firstFrameRendered;
-            s50Var4.e = gvbVar.C0;
-            s50Var4.f = gvbVar.F0;
-            s50Var4.d = gvbVar.G0;
-            lk4.b("StoryViewer requestPlayer: same url");
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.exported_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.bot_info = Vector.deserialize(inputSerializedData, new wbe((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
         }
-        i(false, uri != null);
-        gvbVar.w1 = 0L;
-        gvbVar.U();
-    }
-
-    public final void d(float f) {
-        gvb gvbVar = this.d;
-        if (gvbVar.v0 != f) {
-            gvbVar.v0 = f;
-            gvbVar.w.invalidate();
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
         }
-    }
-
-    public final void e() {
-        this.d.p1 = false;
-    }
-
-    public final void f(boolean z) {
-        fvb fvbVar;
-        gvb gvbVar = this.d;
-        if (!gvbVar.i1 && z && gvbVar.o0) {
-            gvbVar.o0 = false;
-            s50 s50Var = gvbVar.J0;
-            if (s50Var != null && (fvbVar = (fvb) s50Var.c) != null) {
-                fvbVar.setSeeking(false);
-            }
-            fm8 x = gvbVar.x();
-            if (x != null) {
-                x.invalidate();
-            }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        gvbVar.i1 = z;
-        gvbVar.U();
-    }
-
-    public final void g(boolean z) {
-        gvb gvbVar = this.d;
-        gvbVar.a1 = z;
-        gvbVar.U();
-    }
-
-    public final void h(Dialog dialog) {
-        this.d.t(dialog);
-    }
-
-    public final void i(boolean z, boolean z2) {
-        gvb gvbVar = this.d;
-        xm6 xm6Var = gvbVar.H0;
-        if (xm6Var != null) {
-            xm6Var.setVisibility(z ? 0 : 8);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
         }
-        SurfaceView surfaceView = gvbVar.G0;
-        if (surfaceView != null) {
-            surfaceView.setVisibility(z ? 8 : z2 ? 0 : 4);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
         }
-        yub yubVar = gvbVar.F0;
-        if (yubVar != null) {
-            yubVar.setVisibility(z ? 8 : 0);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.linked_chat_id = inputSerializedData.readInt32(z);
         }
-    }
-
-    public final void j() {
-        gvb gvbVar = this.d;
-        gob gobVar = this.a;
-        if (gobVar == null) {
-            ArrayList arrayList = new ArrayList(this.b);
-            int indexOf = arrayList.indexOf(Long.valueOf(gvbVar.r0.getCurrentPeerView().getCurrentPeer()));
-            if (indexOf < 0) {
-                gvbVar.o(false);
-                return;
-            }
-            arrayList.remove(indexOf);
-            if (gvbVar.r0.E(true)) {
-                gvbVar.r0.K0 = new q79((Object) this, (Object) arrayList, indexOf, (byte) 26);
-                return;
-            } else {
-                gvbVar.o(false);
-                return;
-            }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = iub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (gvbVar.r0.B0 == null) {
-            return;
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
         }
-        ArrayList arrayList2 = new ArrayList(gvbVar.r0.B0);
-        int indexOf2 = gvbVar.r0.getCurrentPeerView() == null ? -1 : arrayList2.indexOf(gvbVar.r0.getCurrentPeerView().getCurrentDay());
-        if (indexOf2 < 0) {
-            gvbVar.o(false);
-            return;
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
         }
-        arrayList2.remove(indexOf2);
-        if (gvbVar.r0.E(true)) {
-            gvbVar.r0.K0 = new znb(this, gobVar, arrayList2, (byte) 7);
-        } else {
-            gvbVar.o(false);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
         }
+        this.pts = inputSerializedData.readInt32(z);
     }
 }

@@ -1,17 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class use {
-    public final ArrayList a = new ArrayList();
-    public long b;
-    public float c;
-    public float d;
-    public String e;
-    public String f;
-    public int g;
-    public boolean h;
-    public String i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class use implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zse b;
+
+    public /* synthetic */ use(zse zseVar, byte b) {
+        this.a = b;
+        this.b = zseVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zse zseVar = this.b;
+        switch (b) {
+            case 0:
+                new lt8((e) zseVar, 11, false).show();
+                break;
+            default:
+                zseVar.e.requestFocus();
+                nm.J3(zseVar.e);
+                break;
+        }
+    }
 }

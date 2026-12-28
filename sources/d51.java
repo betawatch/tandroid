@@ -1,12 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d51 implements fz3 {
-    @Override // fz3
-    public final void a(a8b a8bVar, float f, float f2) {
-        if (f <= 0.0f) {
-            a8bVar.d();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class d51 implements axe {
+    public final int a;
+    public final dt4 b;
+    public final es3 c = new es3();
+    public dt4 d;
+    public axe e;
+    public long f;
+
+    public d51(int i, int i2, dt4 dt4Var) {
+        this.a = i2;
+        this.b = dt4Var;
+    }
+
+    @Override // axe
+    public final void a(long j, int i, int i2, int i3, zwe zweVar) {
+        long j2 = this.f;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            this.e = this.c;
         }
+        axe axeVar = this.e;
+        String str = t7f.a;
+        axeVar.a(j, i, i2, i3, zweVar);
+    }
+
+    @Override // axe
+    public final void b(z68 z68Var, int i, int i2) {
+        axe axeVar = this.e;
+        String str = t7f.a;
+        axeVar.e(i, z68Var);
+    }
+
+    @Override // axe
+    public final int c(z83 z83Var, int i, boolean z) {
+        axe axeVar = this.e;
+        String str = t7f.a;
+        return axeVar.f(z83Var, i, z);
+    }
+
+    @Override // axe
+    public final /* synthetic */ void e(int i, z68 z68Var) {
+        emb.f(this, z68Var, i);
+    }
+
+    @Override // axe
+    public final int f(z83 z83Var, int i, boolean z) {
+        return c(z83Var, i, z);
+    }
+
+    @Override // axe
+    public final void g(dt4 dt4Var) {
+        dt4 dt4Var2 = this.b;
+        if (dt4Var2 != null) {
+            dt4Var = dt4Var.e(dt4Var2);
+        }
+        this.d = dt4Var;
+        axe axeVar = this.e;
+        String str = t7f.a;
+        axeVar.g(dt4Var);
+    }
+
+    @Override // axe
+    public final void d(long j) {
     }
 }

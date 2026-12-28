@@ -1,152 +1,107 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import java.io.ByteArrayOutputStream;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nf6 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final bqd j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+public final class nf6 {
+    public final int a;
+    public int c;
+    public cq3 d;
+    public long e;
+    public long f;
+    public int g;
+    public int h;
+    public boolean i;
+    public String k;
+    public int l;
+    public String m;
+    public int n;
+    public int o;
+    public int r;
+    public int s;
+    public int t;
+    public boolean u;
+    public boolean v;
+    public int w;
+    public final /* synthetic */ of6 x;
+    public final byte[] b = new byte[ee1.AUDIO_CONTENT_SAMPLING_RATE];
+    public String j = "";
+    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
+    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nf6(int i, bqd bqdVar) {
-        this.g = i;
-        this.j = bqdVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
-            }
-            textPaint.setTextSize(an.M(28.0f));
-            k.setColor(fqd.u0(fqd.si, bqdVar));
-            l.setColor(fqd.u0(fqd.ti, bqdVar));
-            this.h = l;
+    public nf6(of6 of6Var, int i) {
+        this.x = of6Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        ByteArrayOutputStream byteArrayOutputStream = this.p;
+        if (this.s < 0 || this.u || this.d == null || DictationLid.c == 0) {
             return;
         }
-        if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
-            }
-            textPaint2.setColor(-1);
-            m.setTextSize(an.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
+        int size = byteArrayOutputStream.size();
+        if (size - this.t >= 16000) {
+            this.t = size;
+            this.u = true;
+            int i = this.r;
+            DictationLid.j(DictationLid.m[this.s], new oi((Object) this, i, (byte) 12), null, byteArrayOutputStream.toByteArray());
+        }
+    }
+
+    public final void b() {
+        nf6 nf6Var;
+        if (this.j.isEmpty()) {
+            nf6Var = this;
+        } else {
+            nf6Var = this;
+            nm.h3(new b81((Object) nf6Var, this.f, (Object) this.j, true, (byte) 2));
+            nf6Var.j = "";
+        }
+        of6 of6Var = nf6Var.x;
+        long j = of6Var.f;
+        of6Var.f = 1 + j;
+        nf6Var.f = j;
+        nf6Var.q.reset();
+    }
+
+    public final void c(int i, int i2, byte[] bArr) {
+        ByteArrayOutputStream byteArrayOutputStream = this.q;
+        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
+        if (this.s < 0 || DictationLid.c == 0) {
             return;
         }
-        TextPaint textPaint3 = n;
-        if (textPaint3 == null) {
-            textPaint3 = new TextPaint(1);
-            n = textPaint3;
-        }
-        textPaint3.setColor(-1);
-        n.setTextSize(fqd.X2.getTextSize() * 0.75f);
-        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-        this.h = n;
-    }
-
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
-        }
-        if (sb.length() <= 0) {
-            this.b = null;
-            return;
-        }
-        try {
-            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, an.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.b = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.e = this.b.getLineLeft(0);
-                this.c = this.b.getLineWidth(0);
-                this.d = this.b.getLineBottom(0);
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
+        if (byteArrayOutputStream2.size() <= 1920000) {
+            byteArrayOutputStream2.write(bArr, i, i2);
+            byteArrayOutputStream.write(bArr, i, i2);
+        } else {
+            this.s = -1;
+            byteArrayOutputStream2.reset();
+            byteArrayOutputStream.reset();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
+    public final void d(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = this.b;
+        if (i2 >= 16000) {
+            System.arraycopy(bArr, (i + i2) - ee1.AUDIO_CONTENT_SAMPLING_RATE, bArr2, 0, ee1.AUDIO_CONTENT_SAMPLING_RATE);
+            this.c = ee1.AUDIO_CONTENT_SAMPLING_RATE;
+        } else {
+            int min = Math.min(this.c, 16000 - i2);
+            System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
+            System.arraycopy(bArr, i, bArr2, min, i2);
+            this.c = min + i2;
         }
-        if (!this.g) {
-            int i = fqd.si;
-            bqd bqdVar = this.j;
-            int u0 = fqd.u0(i, bqdVar);
-            Paint paint = k;
-            paint.setColor(u0);
-            this.h.setColor(fqd.u0(fqd.ti, bqdVar));
-            float f = bounds.left;
-            float f2 = bounds.top;
-            float f3 = bounds.right;
-            float f4 = bounds.bottom;
-            RectF rectF = this.a;
-            rectF.set(f, f2, f3, f4);
-            canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), paint);
-        }
-        canvas.save();
-        float f5 = this.i;
-        if (f5 != 1.0f) {
-            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
-        }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(wr1.x(width, this.c, 2.0f, bounds.left) - this.e, wr1.x(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void e() {
+        this.r++;
+        this.p.reset();
+        this.q.reset();
+        this.s = this.x.c ? 0 : -1;
+        this.t = 0;
+        this.o = 0;
+        this.v = false;
     }
 }

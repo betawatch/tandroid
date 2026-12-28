@@ -1,35 +1,31 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w9e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TwoStepVerificationActivity b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class w9e extends TLMethod {
+    public x7c stickerset;
+    public String title;
 
-    public /* synthetic */ w9e(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.L0();
-                break;
-            default:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
-                    editTextBoldCursor.requestFocus();
-                    an.J3(twoStepVerificationActivity.r);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickers.renameStickerSet";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(306912256);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
     }
 }

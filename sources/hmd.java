@@ -1,273 +1,30 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.media.MediaDescription;
-import android.media.browse.MediaBrowser;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.service.media.MediaBrowserService;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicBrowserService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hmd {
-    public static volatile hmd p;
-    public final Context a;
-    public final fa7 b;
-    public int c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public Paint m;
-    public RectF n;
-    public final ArrayList g = new ArrayList();
-    public final dv6 h = new dv6();
-    public final dv6 i = new dv6();
-    public final dv6 j = new dv6();
-    public final dv6 k = new dv6();
-    public final dv6 l = new dv6();
-    public final ArrayList o = new ArrayList();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hmd extends TLMethod {
+    public String hash;
+    public lxb settings;
 
-    public hmd(Context context) {
-        this.a = context;
-        int i = aee.w0;
-        this.c = i;
-        this.d = an.e1(wp7.w1(i).c4, "auto_lastSelectedDialog", 0L);
-        fa7 fa7Var = new fa7(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
-        this.b = fa7Var;
-        s97 s97Var = (s97) fa7Var.b;
-        s97Var.a.setFlags(3);
-        fa7Var.q0(new gmd(this), null);
-        s97Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, (Class<?>) LaunchActivity.class), 167772160));
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-        s97Var.a.setExtras(bundle);
-        fa7Var.o0(true);
-        ArrayList arrayList = new ArrayList();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        hh7 hh7Var = MediaController.x().y0;
-        if (hh7Var != null) {
-            r3 = MediaController.x().G() ? 2477828L : 2477830L;
-            if (hh7Var.U3()) {
-                r3 |= 48;
-            }
-        }
-        fa7Var.u0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
-        f();
-        fa7Var.A0(pwa.J0 ? 1 : 0);
-        q28.e().a(new c03(this, (byte) 5), q28.l4);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return r5d.a(inputSerializedData, i, z);
     }
 
-    public static hmd a(MusicBrowserService musicBrowserService) {
-        if (p == null) {
-            synchronized (hmd.class) {
-                if (p == null) {
-                    p = new hmd(musicBrowserService.getApplicationContext());
-                }
-            }
-        }
-        return p;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.sendConfirmPhoneCode";
     }
 
-    public static boolean b() {
-        int i;
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        if (pwa.q.length() <= 0) {
-            return false;
-        }
-        if (pwa.v) {
-            return true;
-        }
-        return !(pwa.w == 0 || (i = pwa.z) == 0 || i + pwa.w > elapsedRealtime) || elapsedRealtime + 5 < pwa.z;
-    }
-
-    public final void c(String str, as6 as6Var) {
-        long j;
-        if (!this.e) {
-            this.o.add(new fmd(str, as6Var));
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            int i = this.c;
-            ms7 b0 = ms7.b0(i);
-            b0.a.b(new q79(this, b0, i, (byte) 28));
-            return;
-        }
-        if (str != null && str.startsWith("__CHAT_")) {
-            try {
-                j = Long.parseLong(str.substring(7));
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-            if (j == 0 && this.j.f(j) == null) {
-                e(new znb(this, as6Var, str, (byte) 8), j);
-                return;
-            } else {
-                ((MediaBrowserService.Result) as6Var.b).sendResult(d(str));
-            }
-        }
-        j = 0;
-        if (j == 0) {
-        }
-        ((MediaBrowserService.Result) as6Var.b).sendResult(d(str));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0062, code lost:
-    
-        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0084, code lost:
-    
-        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0090  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ArrayList d(String str) {
-        long j;
-        TLRPC.FileLocation fileLocation;
-        TLRPC.FileLocation fileLocation2;
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        if ("__ROOT__".equals(str)) {
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList2 = this.g;
-                if (i2 >= arrayList2.size()) {
-                    break;
-                }
-                long longValue = ((Long) arrayList2.get(i2)).longValue();
-                MediaDescription.Builder mediaId = new MediaDescription.Builder().setMediaId("__CHAT_" + longValue);
-                Bitmap bitmap = null;
-                if (cm3.D(longValue)) {
-                    TLRPC.User user = (TLRPC.User) this.h.f(longValue);
-                    if (user != null) {
-                        mediaId.setTitle(a03.m(i, user.first_name, user.last_name));
-                        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-                        if (userProfilePhoto != null) {
-                            fileLocation2 = userProfilePhoto.photo_small;
-                        }
-                    } else {
-                        mediaId.setTitle("DELETED USER");
-                    }
-                    fileLocation2 = null;
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) this.i.f(-longValue);
-                    if (chat != null) {
-                        mediaId.setTitle(chat.title);
-                        TLRPC.ChatPhoto chatPhoto = chat.photo;
-                        if (chatPhoto != null) {
-                            fileLocation2 = chatPhoto.photo_small;
-                        }
-                    } else {
-                        mediaId.setTitle("DELETED CHAT");
-                    }
-                    fileLocation = null;
-                    if (fileLocation != null) {
-                        gk4.I(this.c);
-                        File M = gk4.M(fileLocation, null, true, true);
-                        try {
-                            BitmapFactory.Options options = new BitmapFactory.Options();
-                            options.inSampleSize = 2;
-                            Bitmap decodeFile = BitmapFactory.decodeFile(M.toString(), options);
-                            if (decodeFile != null) {
-                                Bitmap createBitmap = Bitmap.createBitmap(decodeFile.getWidth(), decodeFile.getHeight(), Bitmap.Config.ARGB_8888);
-                                createBitmap.eraseColor(i);
-                                Canvas canvas = new Canvas(createBitmap);
-                                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
-                                if (this.m == null) {
-                                    this.m = new Paint(1);
-                                    this.n = new RectF();
-                                }
-                                this.m.setShader(bitmapShader);
-                                this.n.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
-                                canvas.drawRoundRect(this.n, decodeFile.getWidth(), decodeFile.getHeight(), this.m);
-                                bitmap = createBitmap;
-                            }
-                        } catch (Throwable th) {
-                            lk4.g(th, true);
-                        }
-                        if (bitmap != null) {
-                            mediaId.setIconBitmap(bitmap);
-                        }
-                    }
-                    if (fileLocation != null || bitmap == null) {
-                        mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
-                    }
-                    arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
-                    i2++;
-                    i = 0;
-                }
-                fileLocation = fileLocation2;
-                if (fileLocation != null) {
-                }
-                if (fileLocation != null) {
-                }
-                mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
-                arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
-                i2++;
-                i = 0;
-            }
-        } else if (str != null && str.startsWith("__CHAT_")) {
-            try {
-                j = Long.parseLong(str.replace("__CHAT_", ""));
-            } catch (Exception e) {
-                lk4.g(e, true);
-                j = 0;
-            }
-            ArrayList arrayList3 = (ArrayList) this.j.f(j);
-            if (arrayList3 != null) {
-                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    hh7 hh7Var = (hh7) arrayList3.get(i3);
-                    MediaDescription.Builder mediaId2 = new MediaDescription.Builder().setMediaId(j + "_" + i3);
-                    mediaId2.setTitle(hh7Var.C1(true));
-                    mediaId2.setSubtitle(hh7Var.A1(true));
-                    arrayList.add(new MediaBrowser.MediaItem(mediaId2.build(), 2));
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public final void e(Runnable runnable, long j) {
-        dv6 dv6Var = this.l;
-        ArrayList arrayList = (ArrayList) dv6Var.f(j);
-        if (arrayList != null) {
-            arrayList.add(runnable);
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(runnable);
-        dv6Var.k(j, arrayList2);
-        int i = this.c;
-        ms7 b0 = ms7.b0(i);
-        b0.a.b(new kk7((Object) this, (Object) b0, j, i, (byte) 19));
-    }
-
-    public final void f() {
-        int i = pwa.O0;
-        this.b.x0(i != 1 ? i != 2 ? 0 : 1 : 2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(457157256);
+        outputSerializedData.writeString(this.hash);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

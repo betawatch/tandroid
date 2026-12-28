@@ -1,84 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class w41 extends k41 {
-    public final ti9 a;
-    public TextView b;
-    public int c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class w41 extends Binder {
+    public final dv5 a;
 
-    public w41(Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        ti9 ti9Var = new ti9(context);
-        this.a = ti9Var;
-        ti9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(ti9Var, hyg.h(56.0f, 48.0f, 8388627));
-        v41 v41Var = new v41(context, null, (byte) 0);
-        v41Var.setDisablePaddingsOffset(true);
-        this.b = v41Var;
-        q28.i(v41Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, an.M(8.0f), 0, an.M(8.0f));
-        addView(this.b, hyg.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        hrd.G(this.b, fqd.pj, bqdVar);
-        setTextColor(getThemedColor(fqd.qj));
-        setBackground(getThemedColor(fqd.oj));
+    public w41(List list) {
+        this.a = dv5.q(list);
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        ti9 ti9Var = this.a;
-        ti9Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            ti9Var.h(this.c, str);
+    public static dv5 a(IBinder iBinder) {
+        int readInt;
+        if (iBinder instanceof w41) {
+            return ((w41) iBinder).a;
         }
-    }
-
-    @Override // t41
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        ti9 ti9Var = this.a;
-        ti9Var.setAutoRepeat(true);
-        ti9Var.g(36, 36, document);
-        for (String str : strArr) {
-            ti9Var.h(this.c, str);
+        bv5 p = dv5.p();
+        int i = 0;
+        int i2 = 1;
+        while (i2 != 0) {
+            Parcel obtain = Parcel.obtain();
+            Parcel obtain2 = Parcel.obtain();
+            try {
+                obtain.writeInt(i);
+                try {
+                    iBinder.transact(1, obtain, obtain2, 0);
+                    while (true) {
+                        readInt = obtain2.readInt();
+                        if (readInt == 1) {
+                            Bundle readBundle = obtain2.readBundle();
+                            readBundle.getClass();
+                            p.c(readBundle);
+                            i++;
+                        }
+                    }
+                    obtain2.recycle();
+                    obtain.recycle();
+                    i2 = readInt;
+                } catch (RemoteException e) {
+                    throw new RuntimeException(e);
+                }
+            } catch (Throwable th) {
+                obtain2.recycle();
+                obtain.recycle();
+                throw th;
+            }
         }
+        return p.g();
     }
 
-    @Override // t41
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
-    }
-
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(hyg.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
-    }
-
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public w41(int i, int i2, bqd bqdVar, Context context) {
-        this(context, bqdVar);
-        setBackground(i);
-        setTextColor(i2);
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        int i3 = 0;
+        if (parcel2 == null) {
+            return false;
+        }
+        dv5 dv5Var = this.a;
+        int size = dv5Var.size();
+        int readInt = parcel.readInt();
+        while (true) {
+            if (readInt < size) {
+                if (parcel2.dataSize() >= h71.a) {
+                    i3 = 2;
+                    break;
+                }
+                parcel2.writeInt(1);
+                parcel2.writeBundle((Bundle) dv5Var.get(readInt));
+                readInt++;
+            } else {
+                break;
+            }
+        }
+        parcel2.writeInt(i3);
+        return true;
     }
 }

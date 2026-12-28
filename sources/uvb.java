@@ -1,40 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class uvb {
-    public static final String[] a;
-    public static final byte[] b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    static {
-        String[] strArr = new String[93];
-        for (int i = 0; i < 32; i++) {
-            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uvb extends qvb {
+    @Override // qvb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-4161537);
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = lwb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        strArr[34] = "\\\"";
-        strArr[92] = "\\\\";
-        strArr[9] = "\\t";
-        strArr[8] = "\\b";
-        strArr[10] = "\\n";
-        strArr[13] = "\\r";
-        strArr[12] = "\\f";
-        a = strArr;
-        byte[] bArr = new byte[93];
-        for (int i2 = 0; i2 < 32; i2++) {
-            bArr[i2] = 1;
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.exported_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        bArr[34] = 34;
-        bArr[92] = 92;
-        bArr[9] = 116;
-        bArr[8] = 98;
-        bArr[10] = 110;
-        bArr[13] = 114;
-        bArr[12] = 102;
-        b = bArr;
-    }
-
-    public static final char a(int i) {
-        int i2 = i & 15;
-        return (char) (i2 < 10 ? i2 + 48 : i2 + 87);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new wbe((byte) 3), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
     }
 }

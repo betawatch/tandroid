@@ -1,42 +1,36 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kl4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final hh7 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+public final class kl4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ y42 b;
 
-    public kl4(int i, hh7 hh7Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = hh7Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? gk4.t(null, document) : str;
-        a();
+    public kl4(y42 y42Var) {
+        this.b = y42Var;
     }
 
-    public final void a() {
-        boolean z = false;
-        String str = this.c;
-        boolean t = str != null ? wr1.t(str) : false;
-        int i = this.a;
-        if (!t) {
-            gk4.I(i);
-            t = gk4.L(this.b).exists();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        y42 y42Var = this.b;
+        switch (b) {
+            case 0:
+                ((ul4) y42Var.d).p0.e();
+                break;
+            default:
+                kp4 kp4Var = y42Var.b;
+                kp4Var.setAlpha(1.0f);
+                vf9.w0(kp4Var);
+                ((ul4) y42Var.d).b.removeView(kp4Var);
+                break;
         }
-        this.f = t;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && gk4.I(i).V(str2)) {
-            z = true;
-        }
-        this.g = z;
+    }
+
+    public kl4(y42 y42Var, vf9 vf9Var) {
+        this.b = y42Var;
     }
 }

@@ -1,76 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class f34 extends ve4 {
-    public final w4b X;
-    public final /* synthetic */ g34 Y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f34 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f34(g34 g34Var) {
-        super(100, true);
-        this.Y = g34Var;
-        this.X = new w4b();
-        this.O = new rt0(this, (byte) 4);
+    public /* synthetic */ f34(Object obj, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // ve4
-    public final w4b B1(int i) {
-        TLRPC.Document document;
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.PhotoSize y;
-        int i2;
-        int i3;
-        w4b w4bVar = this.X;
-        w4bVar.c = false;
-        Object E = this.Y.c.E(i);
-        if (E instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
-                }
-            }
-        } else {
-            if (!(E instanceof TLRPC.Document)) {
-                w4bVar.c = true;
-                return w4bVar;
-            }
-            document = (TLRPC.Document) E;
-            arrayList = document.attributes;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((t54) obj).O(false, z2, z);
+                break;
+            case 1:
+                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
+                break;
+            case 2:
+                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                break;
+            case 3:
+                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                break;
+            case 4:
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((w7f) obj, z2, z);
+                break;
+            default:
+                ((ck9) ((wlf) obj).c).r(z2, z);
+                break;
         }
-        w4bVar.b = 100.0f;
-        w4bVar.a = 100.0f;
-        w4bVar.c = false;
-        if (document != null && (y = gk4.y(document.thumbs, 90, false, null, false)) != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
-            w4bVar.a = i2;
-            w4bVar.b = i3;
-        }
-        if (arrayList != null) {
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    w4bVar.a = documentAttribute.w;
-                    w4bVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return w4bVar;
-    }
-
-    @Override // bo9
-    public final int z() {
-        return A();
     }
 }

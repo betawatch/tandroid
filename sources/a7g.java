@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Process;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class a7g implements f68 {
-    public static final a7g a = new a7g();
-
-    static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public final class a7g extends Thread {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(19);
+        synchronized (this) {
+            while (true) {
+                try {
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            }
         }
-        throw null;
     }
 }

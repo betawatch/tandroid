@@ -1,147 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ex9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p77 b;
+    public final /* synthetic */ Exception c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ex9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
-
-    public ex9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(fqd.I.o());
+    public /* synthetic */ ex9(p77 p77Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = p77Var;
+        this.c = exc;
     }
 
-    public final void a(boolean z) {
-        this.n = z;
-        this.b.setShadowLayer(an.M(12.0f), 0.0f, an.M(4.0f), fqd.q1(z ? 0.3f : 0.1f, -16777216));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0042  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float radius;
-        if (this.h && this.n != fqd.I.o()) {
-            a(!this.n);
-        }
-        boolean z = this.f;
-        Drawable drawable = this.a;
-        if (z) {
-            Outline outline = this.e;
-            this.c.reset();
-            Rect bounds = getBounds();
-            RectF rectF = this.d;
-            rectF.set(bounds);
-            if (Build.VERSION.SDK_INT >= 24) {
-                try {
-                    drawable.getOutline(outline);
-                    radius = outline.getRadius();
-                } catch (Throwable unused) {
-                }
-                Path path = this.c;
-                if (radius <= 0.0f) {
-                    path.addRoundRect(rectF, radius, radius, Path.Direction.CW);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        p77 p77Var = this.b;
+        switch (b) {
+            case 0:
+                ox9 ox9Var = (ox9) p77Var.b;
+                rv9 rv9Var = ox9Var.o;
+                int i = ox9Var.l0;
+                if (i != 3) {
+                    if (i == 2 && ox9Var.N > 0) {
+                        rv9Var.a("resumed segment failed to start", exc);
+                        ox9Var.i0 = true;
+                        ox9Var.I = false;
+                        ox9Var.F(4);
+                        boolean b0 = ox9Var.l.b0();
+                        ox9Var.J = b0;
+                        if (!b0) {
+                            ox9Var.f();
+                            break;
+                        }
+                    } else if (i != 4 || !ox9Var.i0) {
+                        ox9Var.l(exc);
+                        break;
+                    } else {
+                        rv9Var.a("error while the failed segment stops", exc);
+                        break;
+                    }
                 } else {
-                    path.addRect(rectF, Path.Direction.CW);
+                    rv9Var.a("recording segment failed", exc);
+                    ox9Var.i0 = true;
+                    ox9Var.x();
+                    break;
                 }
-                this.f = false;
-            }
-            radius = -1.0f;
-            Path path2 = this.c;
-            if (radius <= 0.0f) {
-            }
-            this.f = false;
+                break;
+            default:
+                ox9 ox9Var2 = (ox9) p77Var.b;
+                ox9Var2.o.a("recording segment interrupted in state=".concat(g59.B(ox9Var2.l0)), exc);
+                int i2 = ox9Var2.l0;
+                if (i2 != 3) {
+                    if (i2 == 2) {
+                        ox9Var2.I = true;
+                        break;
+                    }
+                } else {
+                    ox9Var2.x();
+                    break;
+                }
+                break;
         }
-        canvas.drawPath(this.c, this.b);
-        drawable.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
     }
 }

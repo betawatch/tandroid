@@ -1,62 +1,69 @@
 // default package
 
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oy1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ boolean c;
+public final class oy1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a = 1;
+    public final Rect b = new Rect();
+    public final /* synthetic */ uv7 c;
 
-    public /* synthetic */ oy1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = z;
+    public oy1(eg8 eg8Var) {
+        this.c = eg8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        hj7 hj7Var;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        py1 py1Var;
+        m8 m8Var;
+        m8 m8Var2;
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        boolean z = this.c;
+        uv7 uv7Var = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.k2(z);
-                break;
-            case 1:
-                float f2 = ChatActivityEnterView.s9;
-                if (!z) {
-                    chatActivityEnterView.l2.setVisibility(8);
-                    break;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) uv7Var;
+                if (motionEvent.getActionMasked() == 0 && (py1Var = chatActivityEnterView.R0) != null && py1Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        chatActivityEnterView.R0.dismiss();
+                        break;
+                    }
                 }
                 break;
-            case 2:
-                float f3 = ChatActivityEnterView.s9;
-                if (!z) {
-                    chatActivityEnterView.m2.setVisibility(8);
-                    break;
+            case 1:
+                eg8 eg8Var = (eg8) uv7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var = eg8Var.O) != null && m8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        eg8Var.O.d(true);
+                        break;
+                    }
                 }
                 break;
             default:
-                float f4 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                ey1 ey1Var = chatActivityEnterView2.r6;
-                chatActivityEnterView2.Q0 = System.currentTimeMillis();
-                boolean L1 = chatActivityEnterView2.L1(false, 0, 0, 0L, true);
-                if (!z && (hj7Var = chatActivityEnterView2.P0) != null) {
-                    hj7Var.f(!L1);
-                    chatActivityEnterView2.P0 = null;
-                    break;
-                } else {
-                    chatActivityEnterView2.q6 = !L1;
-                    an.r(ey1Var);
-                    an.i3(ey1Var, 500L);
-                    break;
+                sh8 sh8Var = (sh8) uv7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = sh8Var.q0) != null && m8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        sh8Var.q0.d(true);
+                        break;
+                    }
                 }
                 break;
         }
+        return false;
+    }
+
+    public oy1(sh8 sh8Var) {
+        this.c = sh8Var;
+    }
+
+    public oy1(ChatActivityEnterView chatActivityEnterView) {
+        this.c = chatActivityEnterView;
     }
 }

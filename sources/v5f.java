@@ -1,56 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class v5f extends w5f {
-    public final Picture e;
-    public boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class v5f extends c4 {
+    public static final Parcelable.Creator<v5f> CREATOR = new sjh((byte) 29);
+    public String a;
+    public String b;
 
-    public v5f(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
-    }
-
-    @Override // w5f
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
-    }
-
-    @Override // w5f
-    public final void b() {
-        if (this.f) {
-            d();
-        }
-    }
-
-    @Override // w5f
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
-            return;
-        }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
-        } else {
-            canvas2 = canvas;
-            save = canvas2.save();
-        }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
-    }
-
-    @Override // w5f
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

@@ -1,38 +1,19 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qc1 {
-    public Serializable a;
-    public sc1 b;
-    public au9 c;
-    public boolean d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qc1 implements TimeInterpolator {
+    public final /* synthetic */ byte a;
 
-    public final void a() {
-        this.d = true;
-        sc1 sc1Var = this.b;
-        if (sc1Var == null || !sc1Var.b.k(null)) {
-            return;
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+            default:
+                return f;
         }
-        this.a = null;
-        this.b = null;
-        this.c = null;
-    }
-
-    public final void finalize() {
-        au9 au9Var;
-        sc1 sc1Var = this.b;
-        if (sc1Var != null) {
-            rc1 rc1Var = sc1Var.b;
-            if (!rc1Var.isDone()) {
-                rc1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
-            }
-        }
-        if (this.d || (au9Var = this.c) == null) {
-            return;
-        }
-        au9Var.k(null);
     }
 }

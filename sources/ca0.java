@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ca0 implements f68 {
-    public static final ca0 a = new ca0();
+public final class ca0 extends xr2 {
+    public final xb0 a;
 
-    static {
-        bj4.c("clientMetrics");
+    public ca0(xb0 xb0Var) {
+        wr2 wr2Var = wr2.a;
+        this.a = xb0Var;
     }
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof xr2)) {
+            return false;
+        }
+        if (!this.a.equals(((ca0) ((xr2) obj)).a)) {
+            return false;
+        }
+        Object obj2 = wr2.a;
+        return obj2.equals(obj2);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ wr2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + wr2.a + "}";
     }
 }

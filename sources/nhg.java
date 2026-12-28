@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class nhg implements f68 {
-    public static final nhg a = new nhg();
+public final class nhg extends teg {
+    public static final nhg r = new nhg(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)));
+    public nhg(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // teg, gbg
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // gbg
+    public final int g() {
+        return this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        u9i.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // gbg
+    public final int h() {
+        return 0;
+    }
+
+    @Override // gbg
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

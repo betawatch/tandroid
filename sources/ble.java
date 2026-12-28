@@ -1,56 +1,37 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface ble {
-    Surface a();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ble extends crg {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uv7 b;
 
-    void b();
+    public /* synthetic */ ble(uv7 uv7Var, byte b) {
+        this.a = b;
+        this.b = uv7Var;
+    }
 
-    boolean c();
+    @Override // crg
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((lhf) this.b).w.invalidate();
+                break;
+        }
+    }
 
-    void d();
-
-    void e(float f);
-
-    void f(Surface surface, x4b x4bVar);
-
-    boolean g(long j, zke zkeVar);
-
-    void h();
-
-    void i();
-
-    void j(al3 al3Var);
-
-    void k(long j);
-
-    void l(int i);
-
-    void m();
-
-    boolean n(bx4 bx4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(kie kieVar);
-
-    boolean u();
-
-    void v(int i, long j, bx4 bx4Var, List list);
-
-    void w();
+    @Override // crg
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                Point point = nm.q;
+                if ((point.x <= point.y) == (i <= i2)) {
+                    ((ple) this.b).C0.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
 }

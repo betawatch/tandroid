@@ -1,36 +1,41 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xcd extends TLMethod {
-    private int flags;
-    public TLRPC.InputUser user_id;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xcd extends TLObject {
+    public int cache_time;
+    public ArrayList<p1c> peer_types;
+    public long query_id;
+    public frb result;
+    public ArrayList<qzc> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new foc((byte) 25));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.preparedInlineMessage";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.getStarsGiftOptions";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.query_id = inputSerializedData.readInt64(z);
+        this.result = frb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer_types = Vector.deserializeEnum(inputSerializedData, new vce((byte) 9), z);
+        this.cache_time = inputSerializedData.readInt32(z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-741774392);
-        int flag = TLObject.setFlag(this.flags, 1, this.user_id != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.user_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-11046771);
+        outputSerializedData.writeInt64(this.query_id);
+        this.result.serializeToStream(outputSerializedData);
+        Vector.serializeEnum(outputSerializedData, this.peer_types);
+        outputSerializedData.writeInt32(this.cache_time);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

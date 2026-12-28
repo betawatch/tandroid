@@ -1,69 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class msb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ fka c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class msb extends esb {
+    public long new_value;
+    public long prev_value;
 
-    public /* synthetic */ msb(fka fkaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = fkaVar;
-        this.b = arrayList;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeLinkedChat";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fka fkaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    fkaVar.removeView((View) arrayList.get(i));
-                }
-                fkaVar.getClass();
-                nsb nsbVar = (nsb) fkaVar.n;
-                fkaVar.h.clear();
-                fkaVar.b = null;
-                fkaVar.c = false;
-                nsbVar.b.setAllowDrawCursor(true);
-                csb csbVar = nsbVar.h;
-                if (csbVar != null) {
-                    csbVar.run();
-                }
-                if (nsbVar.P) {
-                    nsbVar.fullScroll(q28.N1);
-                    nsbVar.P = false;
-                    break;
-                }
-                break;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    fkaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = fkaVar.h;
-                nsb nsbVar2 = (nsb) fkaVar.n;
-                arrayList2.clear();
-                fkaVar.b = null;
-                fkaVar.c = false;
-                nsbVar2.b.setAllowDrawCursor(true);
-                csb csbVar2 = nsbVar2.h;
-                if (csbVar2 != null) {
-                    csbVar2.run();
-                }
-                if (nsbVar2.P) {
-                    nsbVar2.fullScroll(q28.N1);
-                    nsbVar2.P = false;
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt64(z);
+        this.new_value = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(84703944);
+        outputSerializedData.writeInt64(this.prev_value);
+        outputSerializedData.writeInt64(this.new_value);
     }
 }

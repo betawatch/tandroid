@@ -1,31 +1,18 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class ime {
-    public final jme a = new jme();
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public final void a() {
-        jme jmeVar = this.a;
-        if (!jmeVar.d) {
-            jmeVar.d = true;
-            synchronized (jmeVar.a) {
-                Iterator it = jmeVar.b.values().iterator();
-                while (it.hasNext()) {
-                    jme.a((AutoCloseable) it.next());
-                }
-                Iterator it2 = jmeVar.c.iterator();
-                while (it2.hasNext()) {
-                    jme.a((AutoCloseable) it2.next());
-                }
-                jmeVar.c.clear();
-            }
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        b();
-    }
-
-    public void b() {
     }
 }

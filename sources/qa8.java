@@ -1,36 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qa8 extends View {
-    public final Paint a;
-    public float b;
+public final /* synthetic */ class qa8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m b;
 
-    public qa8(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(2.0f));
+    public /* synthetic */ qa8(m mVar, byte b) {
+        this.a = b;
+        this.b = mVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-5.33f, 0.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m mVar = this.b;
+        switch (b) {
+            case 0:
+                mVar.f[0].requestFocus();
+                nm.J3(mVar.f[0]);
+                break;
+            case 1:
+                if (mVar.h0 != null) {
+                    mVar.I0();
+                    mVar.h0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                mVar.q0();
+                break;
+            default:
+                mVar.getMessagesController().h4 = null;
+                if (mVar.j1 == 3 && !mVar.isFinishing()) {
+                    mVar.j1 = 4;
+                    mb8 mb8Var = mVar.d1;
+                    if (mb8Var != null) {
+                        mb8Var.d(4);
+                    }
+                    mVar.finishFragment();
+                    break;
+                } else if (mVar.j1 == 1 && !mVar.isFinishing()) {
+                    mVar.finishFragment();
+                    break;
+                }
+                break;
+        }
     }
 }

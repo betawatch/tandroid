@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class z2g implements f68 {
-    public static final z2g a = new z2g();
-
-    static {
-        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class z2g extends d2g {
+    @Override // d2g
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
         }
-        throw null;
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) i2g.a(parcel);
+        i2g.b(parcel);
+        b(bundle);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
 }

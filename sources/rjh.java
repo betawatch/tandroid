@@ -1,22 +1,22 @@
 // default package
 
-import java.util.HashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class rjh {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class rjh extends c4 {
+    public static final Parcelable.Creator<rjh> CREATOR = new sjh((byte) 6);
+    public final byte[] a;
 
-    static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 10) {
-                return;
-            }
-            b.put(strArr[i], Integer.valueOf(i));
-            i++;
-        }
+    public rjh(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.c(parcel, 2, this.a);
+        wwh.s(parcel, r);
     }
 }

@@ -1,18 +1,55 @@
 // default package
 
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface d5g {
-    Object a();
+public final class d5g implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    void b(Object obj);
+    public /* synthetic */ d5g(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, elf elfVar);
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+            default:
+                if (intent != null) {
+                    ((ba6) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+        }
+    }
 
-    void d(ftf ftfVar, ftf ftfVar2);
-
-    int e(ftf ftfVar);
-
-    boolean f(ftf ftfVar, ftf ftfVar2);
-
-    boolean g(Object obj);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
+        }
+    }
 }

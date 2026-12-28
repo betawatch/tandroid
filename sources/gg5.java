@@ -1,62 +1,65 @@
 // default package
 
-import android.graphics.Point;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import android.content.Context;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gg5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class gg5 extends sg5 {
+    public final /* synthetic */ byte h = 0;
+    public final /* synthetic */ jf9 n;
 
-    public /* synthetic */ gg5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gg5(li5 li5Var, Context context) {
+        super(context, true);
+        this.n = li5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        byte b = this.a;
-        Object obj = this.b;
+    @Override // sg5, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        jf9 jf9Var = this.n;
         switch (b) {
             case 0:
-                ((in4) obj).run();
-                break;
-            case 1:
-                ((ia6) obj).d();
-                break;
-            case 2:
-                String str = LaunchActivity.I1;
-                int measuredHeight = ((View) obj).getMeasuredHeight();
-                StringBuilder l = uwb.l(measuredHeight, "height = ", " displayHeight = ");
-                Point point = an.q;
-                w50.q(point.y, l);
-                int i = (measuredHeight - an.n) - an.m;
-                if (i > an.M(100.0f) && i < point.y && an.M(100.0f) + i > point.y) {
-                    point.y = i;
-                    if (z31.a) {
-                        w50.q(point.y, new StringBuilder("fix display size y to "));
-                        break;
-                    }
+                super.onAttachedToWindow();
+                mg5 mg5Var = ((hg5) jf9Var).Q;
+                if (mg5Var.I1.getVisibility() == 0 && mg5Var.E4) {
+                    mg5Var.A0(this, true);
+                    break;
                 }
                 break;
-            case 3:
-                atd atdVar = (atd) obj;
-                atdVar.U = SystemClock.elapsedRealtime() + 1500;
-                atdVar.p0.invalidate();
-                break;
             default:
-                p0f p0fVar = (p0f) obj;
-                PopupWindow popupWindow = p0fVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    p0fVar.c();
+                super.onAttachedToWindow();
+                li5 li5Var = (li5) jf9Var;
+                if (li5Var.r && getParticipant() != null) {
+                    li5Var.E(this, true);
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // sg5, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        jf9 jf9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                mg5 mg5Var = ((hg5) jf9Var).Q;
+                mg5 mg5Var2 = mg5.r5;
+                mg5Var.A0(this, false);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                ((li5) jf9Var).E(this, false);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gg5(hg5 hg5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = hg5Var;
     }
 }

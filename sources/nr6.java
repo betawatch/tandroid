@@ -1,45 +1,68 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nr6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ vu6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class nr6 extends AbstractMap {
+    public final Map a;
+    public final mr6 b;
 
-    public /* synthetic */ nr6(vu6 vu6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = vu6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public nr6(Map map, mr6 mr6Var) {
+        map.getClass();
+        this.a = map;
+        this.b = mr6Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                break;
-            default:
-                this.b.K1(this.c, this.d, this.e, this.f, (m9a) obj);
-                break;
+    @Override // java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean containsKey(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return new c3(this, (byte) 1);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        Map map = this.a;
+        Object obj2 = map.get(obj);
+        if (obj2 != null || map.containsKey(obj)) {
+            return this.b.e(obj, obj2);
         }
+        return null;
     }
 
-    public /* synthetic */ nr6(vu6 vu6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = vu6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set keySet() {
+        return this.a.keySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        Map map = this.a;
+        if (map.containsKey(obj)) {
+            return this.b.e(obj, map.remove(obj));
+        }
+        return null;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Collection values() {
+        return new q3((AbstractMap) this, (byte) 3);
     }
 }

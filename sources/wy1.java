@@ -1,32 +1,57 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wy1 implements DialogInterface.OnDismissListener {
+public final class wy1 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ wy1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public /* synthetic */ wy1(Object obj, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.b = obj;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.P0 = null;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.K1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.R2 == null) {
+                        chatActivityEnterView.K1();
+                    }
+                }
+                break;
+            case 1:
+                if (i == 6) {
+                    ((ed3) obj).run();
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
                 break;
             default:
-                float f2 = ChatActivityEnterView.s9;
-                chatActivityEnterView.P0 = null;
+                ((SearchView) obj).p();
                 break;
         }
+        return true;
     }
 }

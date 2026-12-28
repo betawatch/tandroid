@@ -1,86 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l62 extends ilb {
-    public final /* synthetic */ byte O = 1;
-    public final /* synthetic */ Object P;
+public final /* synthetic */ class l62 implements d8f {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ a72 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l62(h2e h2eVar, Context context, ht4 ht4Var) {
-        super(context, ht4Var, 0, null);
-        this.P = h2eVar;
+    public /* synthetic */ l62(r62 r62Var, boolean z, boolean z2, int i) {
+        this.e = r62Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
-    @Override // ilb
-    public final void e(boolean z, boolean z2) {
-        switch (this.O) {
-            case 2:
-                super.e(z, z2);
-                h2e h2eVar = (h2e) this.P;
-                l0e l0eVar = h2eVar.n;
-                if (!z2) {
-                    ((TextView) l0eVar.d).animate().cancel();
-                    ((TextView) h2eVar.n.d).setAlpha(z ? 0.0f : 1.0f);
-                    break;
-                } else {
-                    ((TextView) l0eVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
-                    break;
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        a72 a72Var = this.e;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                v22 v22Var = ((t62) a72Var).b.d;
+                if (v22Var != null) {
+                    v22Var.P2 = true;
                 }
+                v22Var.g3.r1(7, true, this.b, this.d, 0, 0L, v22Var.w0(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.U1.clear();
+                ChatAttachAlertPhotoLayout.W1.clear();
+                hashMap.clear();
+                PhotoViewer.s0();
+                PhotoViewer.s0().A(PhotoViewer.s0().T, false);
+                PhotoViewer.s0().y2 = true;
+                break;
             default:
-                super.e(z, z2);
+                Long l2 = (Long) obj;
+                PhotoViewer.s0();
+                PhotoViewer.s0().S = false;
+                PhotoViewer.s0().y2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((r62) a72Var).c;
+                v22 v22Var2 = chatAttachAlertPhotoLayout.d;
+                v22Var2.x4 = true;
+                v22Var2.P2 = true;
+                chatAttachAlertPhotoLayout.r0(false);
+                p22 p22Var = v22Var2.g3;
+                boolean z = this.b;
+                p22Var.r1(z ? 4 : 8, true, this.c, this.d, 0, 0L, v22Var2.w0(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.U1.clear();
+                ChatAttachAlertPhotoLayout.W1.clear();
+                ChatAttachAlertPhotoLayout.V1.clear();
+                chatAttachAlertPhotoLayout.V.f();
+                chatAttachAlertPhotoLayout.P.f();
+                v22Var2.V(true);
+                PhotoViewer.s0();
+                PhotoViewer.s0().A(PhotoViewer.s0().T, false);
+                PhotoViewer.s0().y2 = true;
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final float getTranslationY() {
-        switch (this.O) {
-            case 0:
-                return super.getTranslationY() - ((y62) this.P).e0;
-            default:
-                return super.getTranslationY();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.O) {
-            case 1:
-                ela elaVar = ((ala) this.P).d;
-                super.onMeasure(i, g09.g(elaVar.e, elaVar.n - elaVar.r.getPaddingTop(), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.O) {
-            case 0:
-                super.setTranslationY(f + ((y62) this.P).e0);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l62(int i, ta3 ta3Var, ala alaVar, Context context) {
-        super(context, null, i, ta3Var);
-        this.P = alaVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l62(y62 y62Var, Context context, ht4 ht4Var, bqd bqdVar) {
-        super(context, ht4Var, 1, bqdVar);
-        this.P = y62Var;
+    public /* synthetic */ l62(t62 t62Var, boolean z, int i, boolean z2) {
+        this.e = t62Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

@@ -1,284 +1,330 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.PollVotesAlert$UserCell;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class dr8 {
-    public final View i;
-    public boolean p;
-    public final jr2 q;
-    public final hv8 r;
-    public final /* synthetic */ PhotoViewer s;
-    public final /* synthetic */ PhotoViewer t;
-    public long a = 0;
-    public float b = 0.0f;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public long e = 0;
-    public float f = 0.0f;
-    public final RectF g = new RectF();
-    public int h = -1;
-    public final int j = an.M(64.0f);
-    public int k = -2;
-    public float l = 1.0f;
-    public final float[] m = new float[3];
-    public final float[] n = new float[3];
-    public float o = 1.0f;
+public final class dr8 extends ff9 {
+    public final Context r;
+    public final /* synthetic */ ir8 s;
 
-    public dr8(PhotoViewer photoViewer, View view) {
-        this.t = photoViewer;
-        this.s = photoViewer;
-        if (PhotoViewer.l9 == null) {
-            PhotoViewer.l9 = new DecelerateInterpolator(1.5f);
-            Paint paint = new Paint(1);
-            PhotoViewer.m9 = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            PhotoViewer.m9.setStrokeCap(Paint.Cap.ROUND);
-            PhotoViewer.m9.setStrokeWidth(an.M(3.0f));
-            PhotoViewer.m9.setColor(-1);
+    public dr8(ir8 ir8Var, Context context) {
+        this.s = ir8Var;
+        this.r = context;
+    }
+
+    @Override // se9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // se9
+    public final void G(kf9 kf9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override // ff9
+    public final int M(int i) {
+        int i2 = 1;
+        if (i == 0) {
+            return 1;
         }
-        this.i = view;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                a();
-                hv8 hv8Var = new hv8(28);
-                this.r = hv8Var;
-                hv8Var.h = 200.0f;
-                this.q = new jr2(photoViewer.H.getDrawable(R.drawable.circle_big).mutate(), hv8Var);
+        hr8 hr8Var = (hr8) this.s.v1.get(i - 1);
+        int b = hr8Var.b() + 1;
+        if (TextUtils.isEmpty(hr8Var.c) && !hr8Var.e) {
+            i2 = 0;
+        }
+        return b + i2;
+    }
+
+    @Override // ff9
+    public final Object O(int i, int i2) {
+        int i3;
+        ArrayList arrayList = this.s.v1;
+        if (i == 0) {
+            return 293145;
+        }
+        int i4 = i - 1;
+        if (i2 == 0) {
+            return -928312;
+        }
+        if (i4 < 0 || i4 >= arrayList.size() || (i3 = i2 - 1) >= ((hr8) arrayList.get(i4)).b()) {
+            return -182734;
+        }
+        return Integer.valueOf(Objects.hash(Long.valueOf(fj3.n(((mfc) ((hr8) arrayList.get(i4)).b.get(i3)).peer))));
+    }
+
+    @Override // ff9
+    public final int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i2 == 0) {
+            return 2;
+        }
+        return i2 + (-1) < ((hr8) this.s.v1.get(i + (-1))).b() ? 0 : 3;
+    }
+
+    @Override // ff9
+    public final int R() {
+        return this.s.v1.size() + 1;
+    }
+
+    @Override // ff9
+    public final View T(int i, View view) {
+        ArrayList<TLRPC.MessageEntity> arrayList;
+        String str;
+        TLRPC.Message message;
+        ir8 ir8Var = this.s;
+        ojc ojcVar = ir8Var.r1;
+        xa7 xa7Var = ir8Var.q1;
+        if (view == null) {
+            view = new cr8(this, this.r);
+        }
+        gr8 gr8Var = (gr8) view;
+        if (i == 0) {
+            gr8Var.setAlpha(0.0f);
+            return view;
+        }
+        view.setAlpha(1.0f);
+        hr8 hr8Var = (hr8) ir8Var.v1.get(i - 1);
+        int size = ojcVar.answers.size();
+        int i2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            TLRPC.PollAnswer pollAnswer = ojcVar.answers.get(i3);
+            if (Arrays.equals(pollAnswer.option, hr8Var.d) && ((er8) ir8Var.u1.get(hr8Var)) != null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities = pollAnswer.text;
+                if (xa7Var != null && xa7Var.M2 && (message = xa7Var.k) != null && message.translatedPoll != null) {
+                    while (true) {
+                        if (i2 >= xa7Var.k.translatedPoll.b.size()) {
+                            break;
+                        }
+                        TLRPC.PollAnswer pollAnswer2 = (TLRPC.PollAnswer) xa7Var.k.translatedPoll.b.get(i2);
+                        if (Arrays.equals(pollAnswer2.option, pollAnswer.option)) {
+                            tL_textWithEntities = pollAnswer2.text;
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+                if (tL_textWithEntities == null) {
+                    str = "";
+                    arrayList = null;
+                } else {
+                    String str2 = tL_textWithEntities.text;
+                    arrayList = tL_textWithEntities.entities;
+                    str = str2;
+                }
+                gr8Var.a(str, arrayList, ir8Var.A0(hr8Var.d), hr8Var.a, hr8Var.a(), false);
+                gr8Var.setTag(R.id.object_tag, hr8Var);
+                return view;
+            }
+        }
+        return view;
+    }
+
+    @Override // ff9
+    public final boolean V(int i, int i2, kg9 kg9Var) {
+        if (i == 0 || i2 == 0) {
+            return false;
+        }
+        ArrayList arrayList = this.s.y1;
+        return arrayList == null || arrayList.isEmpty();
+    }
+
+    @Override // ff9
+    public final void W(int i, int i2, kg9 kg9Var) {
+        ArrayList<TLRPC.MessageEntity> arrayList;
+        String str;
+        TLRPC.Message message;
+        ir8 ir8Var = this.s;
+        ojc ojcVar = ir8Var.r1;
+        ArrayList arrayList2 = ir8Var.v1;
+        xa7 xa7Var = ir8Var.q1;
+        int i3 = kg9Var.f;
+        View view = kg9Var.a;
+        int i4 = 0;
+        if (i3 != 2) {
+            if (i3 == 3) {
+                hr8 hr8Var = (hr8) arrayList2.get(i - 1);
+                ((tfe) view).o(R.drawable.arrow_more, ki6.G(hr8Var.a - hr8Var.b(), "ShowVotes", new Object[0]), false);
                 return;
             }
-            this.m[i] = 1.0f;
-            fArr[i] = 1.0f;
-            i++;
-        }
-    }
-
-    public final void a() {
-        boolean z;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                z = true;
-                break;
-            } else {
-                if (fArr[i] != 1.0f) {
-                    z = false;
-                    break;
-                }
-                i++;
-            }
-        }
-        if (z != this.p) {
-            this.p = z;
-            PhotoViewer photoViewer = this.t;
-            if (this == photoViewer.a1[0]) {
-                photoViewer.D2();
-            }
-        }
-    }
-
-    public final int b() {
-        int i = an.q.y;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.s;
-        int i2 = (int) ((((i + (!photoViewer.s ? an.m : 0)) - ((int) (this.j * this.o))) / 2) + 0.0f);
-        return photoViewer.g2 == 1 ? i2 - an.M(38.0f) : i2;
-    }
-
-    public final void c(Canvas canvas) {
-        int i;
-        float f = this.j;
-        int i2 = (int) (this.o * f);
-        int width = (this.s.i0.getWidth() - ((int) (f * this.o))) / 2;
-        int b = b();
-        float f2 = 1.0f;
-        int i3 = 0;
-        while (true) {
-            float[] fArr = this.m;
-            if (i3 >= fArr.length) {
-                break;
-            }
-            f2 = i3 == 2 ? an.G.getInterpolation(fArr[i3]) * f2 : f2 * fArr[i3];
-            i3++;
-        }
-        int i4 = this.k;
-        Drawable drawable = this.q;
-        if (i4 >= 0) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            if (i4 < drawableArr.length + 2) {
-                Drawable drawable2 = i4 < drawableArr.length ? drawableArr[i4] : drawable;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (this.l * 255.0f * f2));
-                    drawable2.setBounds(width, b, width + i2, b + i2);
-                    drawable2.draw(canvas);
-                }
-            }
-        }
-        int i5 = this.h;
-        if (i5 >= 0) {
-            Drawable[] drawableArr2 = PhotoViewer.i9;
-            if (i5 < drawableArr2.length + 2) {
-                if (i5 < drawableArr2.length) {
-                    drawable = drawableArr2[i5];
-                }
-                if (drawable != null) {
-                    if (this.k != -2) {
-                        drawable.setAlpha((int) jl4.h(1.0f, this.l, 255.0f, f2));
-                    } else {
-                        drawable.setAlpha((int) (f2 * 255.0f));
-                    }
-                    drawable.setBounds(width, b, width + i2, b + i2);
-                    drawable.draw(canvas);
-                }
-            }
-        }
-        int i6 = this.h;
-        if (i6 != 0 && i6 != 1 && (i = this.k) != 0 && i != 1) {
-            g(false);
             return;
         }
-        int M = an.M(4.0f);
-        if (this.k != -2) {
-            PhotoViewer.m9.setAlpha((int) (this.l * 255.0f * f2));
-        } else {
-            PhotoViewer.m9.setAlpha((int) (f2 * 255.0f));
-        }
-        RectF rectF = this.g;
-        rectF.set(width + M, b + M, (width + i2) - M, (b + i2) - M);
-        canvas.drawArc(rectF, this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), false, PhotoViewer.m9);
-        g(true);
-    }
-
-    public final void d(int i, boolean z, boolean z2) {
-        int i2;
-        int i3 = this.h;
-        if (i3 == i) {
-            return;
-        }
-        View view = this.i;
-        hv8 hv8Var = this.r;
-        if (hv8Var != null) {
-            boolean z3 = z2 && (i3 == 3 || i3 == 4);
-            if (i == 3) {
-                hv8Var.a(false, z3);
-            } else if (i == 4) {
-                hv8Var.a(true, z3);
-            }
-            hv8Var.f = view;
-            hv8Var.invalidateSelf();
-        }
-        this.a = System.currentTimeMillis();
-        if (!z || (i2 = this.h) == i) {
-            this.k = -2;
-        } else {
-            this.k = i2;
-            this.l = 1.0f;
-        }
-        this.h = i;
-        PhotoViewer photoViewer = this.t;
-        if (this == photoViewer.a1[0]) {
-            photoViewer.D2();
-        }
-        view.invalidate();
-    }
-
-    public final void e(int i, float f, boolean z) {
-        float[] fArr = this.n;
-        if (fArr[i] != f) {
-            fArr[i] = f;
-            if (!z) {
-                this.m[i] = f;
-            }
-            a();
-            this.i.invalidate();
-        }
-    }
-
-    public final void f(boolean z, float f) {
-        if (z) {
-            this.d = this.f;
-        } else {
-            this.f = f;
-            this.d = f;
-        }
-        this.c = f;
-        this.e = 0L;
-        this.i.invalidate();
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        if (j > 18) {
-            j = 18;
-        }
-        this.a = currentTimeMillis;
-        int i = 0;
-        if (z) {
-            if (this.f == 1.0f && this.c == 1.0f) {
-                z2 = false;
-            } else {
-                this.b = ((360 * j) / 3000.0f) + this.b;
-                float f = this.c - this.d;
-                if (Math.abs(f) > 0.0f) {
-                    long j2 = this.e + j;
-                    this.e = j2;
-                    if (j2 >= 300) {
-                        float f2 = this.c;
-                        this.f = f2;
-                        this.d = f2;
-                        this.e = 0L;
-                    } else {
-                        this.f = (PhotoViewer.l9.getInterpolation(j2 / 300.0f) * f) + this.d;
+        gr8 gr8Var = (gr8) view;
+        hr8 hr8Var2 = (hr8) arrayList2.get(i - 1);
+        ArrayList arrayList3 = hr8Var2.b;
+        byte[] bArr = hr8Var2.d;
+        int size = ojcVar.answers.size();
+        for (int i5 = 0; i5 < size; i5++) {
+            TLRPC.PollAnswer pollAnswer = ojcVar.answers.get(i5);
+            if (Arrays.equals(pollAnswer.option, bArr) && ((er8) ir8Var.u1.get(hr8Var2)) != null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities = pollAnswer.text;
+                if (xa7Var != null && xa7Var.M2 && (message = xa7Var.k) != null && message.translatedPoll != null) {
+                    while (true) {
+                        if (i4 >= xa7Var.k.translatedPoll.b.size()) {
+                            break;
+                        }
+                        TLRPC.PollAnswer pollAnswer2 = (TLRPC.PollAnswer) xa7Var.k.translatedPoll.b.get(i4);
+                        if (Arrays.equals(pollAnswer2.option, pollAnswer.option)) {
+                            tL_textWithEntities = pollAnswer2.text;
+                            break;
+                        }
+                        i4++;
                     }
                 }
-                z2 = true;
-            }
-            float f3 = this.l;
-            if (f3 > 0.0f && this.k != -2) {
-                float f4 = f3 - (j / 200.0f);
-                this.l = f4;
-                if (f4 <= 0.0f) {
-                    this.l = 0.0f;
-                    this.k = -2;
+                if (tL_textWithEntities == null) {
+                    str = "";
+                    arrayList = null;
+                } else {
+                    String str2 = tL_textWithEntities.text;
+                    arrayList = tL_textWithEntities.entities;
+                    str = str2;
                 }
-                z2 = true;
+                gr8Var.a(str, arrayList, ir8Var.A0(bArr), hr8Var2.a, hr8Var2.a(), false);
+                gr8Var.setTag(R.id.object_tag, hr8Var2);
+                return;
             }
+        }
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View view;
+        ir8 ir8Var = this.s;
+        View view2 = ir8Var.w1;
+        Context context = this.r;
+        if (i == 0) {
+            view = new PollVotesAlert$UserCell(ir8Var, context);
+        } else if (i == 1) {
+            ViewParent parent = view2.getParent();
+            view = view2;
+            if (parent != null) {
+                ((ViewGroup) view2.getParent()).removeView(view2);
+                view = view2;
+            }
+        } else if (i != 2) {
+            tfe tfeVar = new tfe(23, context, true);
+            tfeVar.setOffsetFromImage(65);
+            cke.h(aje.b5, ir8Var.K0, tfeVar);
+            tfeVar.g(aje.H6, aje.k6);
+            view = tfeVar;
         } else {
-            z2 = false;
+            View cr8Var = new cr8(this, context);
+            cr8Var.setTag(-33024);
+            view = cr8Var;
         }
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                break;
-            }
-            float f5 = fArr[i];
-            float[] fArr2 = this.m;
-            float f6 = fArr2[i];
-            if (f5 > f6) {
-                fArr2[i] = cz6.A(j, 200.0f, f6, 1.0f);
-            } else if (f5 < f6) {
-                fArr2[i] = wr1.v(j, 200.0f, f6, 0.0f);
+        return new ue9(view);
+    }
+
+    @Override // of9
+    public final void y(kg9 kg9Var) {
+        if (kg9Var.f == 0) {
+            int b = kg9Var.b();
+            int S = S(b);
+            int Q = Q(b) - 1;
+            PollVotesAlert$UserCell pollVotesAlert$UserCell = (PollVotesAlert$UserCell) kg9Var.a;
+            ir8 ir8Var = this.s;
+            hr8 hr8Var = (hr8) ir8Var.v1.get(S - 1);
+            mfc mfcVar = (mfc) hr8Var.b.get(Q);
+            TLObject f2 = gj7.w1(ir8Var.a).f2(fj3.n(mfcVar.peer));
+            int i = mfcVar.date;
+            boolean z = (Q == hr8Var.b() - 1 && TextUtils.isEmpty(hr8Var.c) && !hr8Var.e) ? false : true;
+            cg0 cg0Var = pollVotesAlert$UserCell.a;
+            hua huaVar = pollVotesAlert$UserCell.b;
+            if (f2 instanceof qzc) {
+                pollVotesAlert$UserCell.h = (qzc) f2;
+                pollVotesAlert$UserCell.n = null;
+            } else if (f2 instanceof tub) {
+                pollVotesAlert$UserCell.n = (tub) f2;
+                pollVotesAlert$UserCell.h = null;
             } else {
-                i++;
+                pollVotesAlert$UserCell.h = null;
+                pollVotesAlert$UserCell.n = null;
             }
-            z2 = true;
-            i++;
-        }
-        if (z2) {
-            this.i.postInvalidateOnAnimation();
+            long j = i;
+            pollVotesAlert$UserCell.d.setText(ki6.D0().o0().format(1000 * j));
+            pollVotesAlert$UserCell.c.setText(ki6.r(j, true));
+            pollVotesAlert$UserCell.s = z;
+            pollVotesAlert$UserCell.x = f2 == null;
+            pollVotesAlert$UserCell.w = Q;
+            if (f2 == null) {
+                huaVar.l("", false);
+                cg0Var.setImageDrawable(null);
+            } else {
+                sd0 sd0Var = pollVotesAlert$UserCell.e;
+                qzc qzcVar = pollVotesAlert$UserCell.h;
+                if (qzcVar != null) {
+                    sd0Var.p(qzcVar);
+                    n0d n0dVar = pollVotesAlert$UserCell.h.status;
+                } else {
+                    tub tubVar = pollVotesAlert$UserCell.n;
+                    if (tubVar != null) {
+                        sd0Var.o(tubVar);
+                    }
+                }
+                qzc qzcVar2 = pollVotesAlert$UserCell.h;
+                if (qzcVar2 != null) {
+                    String r = n6f.r(qzcVar2);
+                    pollVotesAlert$UserCell.r = r;
+                    pollVotesAlert$UserCell.r = h50.f(huaVar, r, false, null, 0);
+                } else {
+                    tub tubVar2 = pollVotesAlert$UserCell.n;
+                    if (tubVar2 != null) {
+                        String str = tubVar2.title;
+                        pollVotesAlert$UserCell.r = str;
+                        pollVotesAlert$UserCell.r = h50.f(huaVar, str, false, null, 0);
+                    } else {
+                        pollVotesAlert$UserCell.r = "";
+                    }
+                }
+                huaVar.l(pollVotesAlert$UserCell.r, false);
+                dab dabVar = pollVotesAlert$UserCell.f;
+                qzc qzcVar3 = pollVotesAlert$UserCell.h;
+                tub tubVar3 = pollVotesAlert$UserCell.n;
+                int i2 = aje.t9;
+                ir8 ir8Var2 = pollVotesAlert$UserCell.I;
+                bo boVar = ir8.K1;
+                huaVar.i(dabVar.a(qzcVar3, tubVar3, aje.u0(i2, ir8Var2.K0), false));
+                tub tubVar4 = pollVotesAlert$UserCell.n;
+                if (tubVar4 != null) {
+                    cg0Var.g(tubVar4, sd0Var);
+                } else {
+                    qzc qzcVar4 = pollVotesAlert$UserCell.h;
+                    if (qzcVar4 != null) {
+                        cg0Var.g(qzcVar4, sd0Var);
+                    } else {
+                        cg0Var.setImageDrawable(sd0Var);
+                    }
+                }
+            }
+            ArrayList arrayList = pollVotesAlert$UserCell.H;
+            if (arrayList == null) {
+                if (pollVotesAlert$UserCell.x) {
+                    return;
+                }
+                pollVotesAlert$UserCell.y = 0.0f;
+            } else {
+                Property property = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(cg0Var, (Property<cg0, Float>) property, 0.0f, 1.0f));
+                pollVotesAlert$UserCell.H.add(ObjectAnimator.ofFloat(huaVar, (Property<hua, Float>) property, 0.0f, 1.0f));
+                pollVotesAlert$UserCell.H.add(ObjectAnimator.ofFloat(pollVotesAlert$UserCell, ir8.K1, 1.0f, 0.0f));
+            }
         }
     }
 }

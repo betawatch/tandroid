@@ -1,38 +1,20 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ima implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xoa b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ima extends uma {
+    public final /* synthetic */ kma R;
 
-    public /* synthetic */ ima(xoa xoaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = xoaVar;
-        this.c = j;
-        this.d = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ima(kma kmaVar, Context context, wie wieVar) {
+        super(0, wieVar, context);
+        this.R = kmaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        xoa xoaVar = this.b;
-        switch (b) {
-            case 0:
-                xoaVar.getMessagesController().y3(arrayList, j);
-                break;
-            case 1:
-                xoaVar.getMessagesController().y3(arrayList, j);
-                break;
-            default:
-                xoaVar.getMessagesController().y3(arrayList, j);
-                break;
-        }
+    @Override // uma
+    public final String a() {
+        return this.R.f.U1 ? ki6.M0(2131745746, null) : ki6.M0(2131750368, null);
     }
 }

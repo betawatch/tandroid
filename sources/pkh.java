@@ -1,36 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class pkh extends zoh {
-    private static final pkh zzb;
-    private int zzd;
-    private String zze = "";
-
-    static {
-        pkh pkhVar = new pkh();
-        zzb = pkhVar;
-        zoh.e(pkh.class, pkhVar);
+public abstract class pkh {
+    public static void a(String str, boolean z) {
+        if (!z) {
+            throw c78.a(str, null);
+        }
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static int b(int i) {
+        if (i == 20) {
+            return 63750;
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        if (i == 30) {
+            return 2250000;
         }
-        if (i2 == 3) {
-            return new pkh();
+        switch (i) {
+            case 5:
+                return 80000;
+            case 6:
+                return 768000;
+            case 7:
+                return 192000;
+            case 8:
+                return 2250000;
+            case 9:
+                return 40000;
+            case 10:
+                return 100000;
+            case 11:
+                return ee1.AUDIO_CONTENT_SAMPLING_RATE;
+            case 12:
+                return 7000;
+            default:
+                switch (i) {
+                    case 14:
+                        return 3062500;
+                    case 15:
+                        return 8000;
+                    case 16:
+                        return 256000;
+                    case 17:
+                        return 336000;
+                    case 18:
+                        return 768000;
+                    default:
+                        return -2147483647;
+                }
         }
-        if (i2 == 4) {
-            return new zih(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

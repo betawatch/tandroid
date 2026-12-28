@@ -1,64 +1,293 @@
 // default package
 
-import android.text.style.CharacterStyle;
-import android.view.View;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class pv1 extends e31 {
-    public final /* synthetic */ byte d = 1;
-    public final /* synthetic */ View e;
-    public final /* synthetic */ Object f;
+public final class pv1 {
+    public xa7 a;
+    public int b;
+    public int c;
+    public byte[] e;
+    public boolean f;
+    public boolean h;
+    public String i;
+    public ArrayList j;
+    public nsc k;
+    public TLRPC.PollAnswer l;
+    public boolean m;
+    public ArrayList n;
+    public int o;
+    public boolean g = false;
+    public int d = -1;
 
-    public pv1(sv1 sv1Var, yn1 yn1Var) {
-        this.f = sv1Var;
-        this.e = yn1Var;
+    public pv1(int i, int i2, xa7 xa7Var) {
+        TLRPC.Message message;
+        this.a = xa7Var;
+        this.b = i;
+        this.c = i2;
+        boolean z = false;
+        if (xa7Var != null && (message = xa7Var.k) != null && message.rich_message != null) {
+            z = true;
+        }
+        this.m = z;
+        f();
     }
 
-    @Override // e31
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    an.i3(new wk1(this, (yn1) view, (byte) 22), 250L);
-                    break;
+    public static pv1 b(int i, int i2, xa7 xa7Var) {
+        if (xa7Var == null) {
+            return null;
+        }
+        xa7.E0(xa7Var.k);
+        return new pv1(i, i2, xa7Var);
+    }
+
+    public static pv1 c(xa7 xa7Var) {
+        TLRPC.Message message = xa7Var.k;
+        if (message == null) {
+            return null;
+        }
+        if (message.message == null && (message == null || message.rich_message == null)) {
+            return null;
+        }
+        return b(0, Math.min(gj7.w1(xa7Var.K1).r4.d2.f(), d(xa7Var)), xa7Var);
+    }
+
+    public static int d(xa7 xa7Var) {
+        CharSequence charSequence;
+        TLRPC.Message message = xa7Var.k;
+        if (message == null) {
+            return 0;
+        }
+        if (message == null || message.rich_message == null) {
+            String str = message.message;
+            if (str == null) {
+                return 0;
+            }
+            return str.length();
+        }
+        ft9 ft9Var = xa7Var.z2;
+        if (ft9Var == null || (charSequence = ft9Var.q) == null) {
+            return 0;
+        }
+        return charSequence.length();
+    }
+
+    public final void a(xa7 xa7Var) {
+        String str;
+        int i;
+        int i2;
+        ylc ylcVar;
+        boolean z = this.m;
+        TLRPC.Message message = xa7Var.k;
+        if (z) {
+            if (message == null || (ylcVar = message.rich_message) == null) {
+                tg4.d("ReplyQuote.checkEdit: rich message is null");
+                this.f = false;
+                return;
+            }
+            this.a = xa7Var;
+            String str2 = this.i;
+            if (str2 != null && !TextUtils.isEmpty(str2)) {
+                ArrayList e = jt9.e(ylcVar);
+                StringBuilder sb = new StringBuilder();
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= e.size()) {
+                        break;
+                    }
+                    if (i3 > 0) {
+                        sb.append('\n');
+                    }
+                    jt9.b((TL_iv.RichText) e.get(i3), sb, null);
+                    i3++;
                 }
-                break;
-            default:
-                if (!z) {
-                    an.i3(new o47((nj6) view, (byte) 27), 240L);
-                    break;
+                if (sb.indexOf(str2) >= 0) {
+                    int[] f = jt9.c(xa7Var) ? jt9.f(xa7Var, this.i, this.o) : null;
+                    jt9 k = f != null ? jt9.k(f[0], f[1], xa7Var) : null;
+                    if (k != null) {
+                        this.b = f[0];
+                        this.c = f[1];
+                        e(k.b, k.a);
+                    } else {
+                        this.b = -1;
+                        this.c = -1;
+                    }
+                    this.f = false;
+                    return;
                 }
-                break;
+            }
+            this.b = 0;
+            this.c = Math.min(gj7.w1(xa7Var.K1).r4.d2.f(), d(xa7Var));
+            this.f = true;
+            return;
+        }
+        if (message == null || (str = message.message) == null) {
+            tg4.d("ReplyQuote.checkEdit: message is null");
+            this.f = false;
+            return;
+        }
+        int i4 = this.c;
+        if (i4 < this.b || i4 > str.length() || this.b > xa7Var.k.message.length() || (i = this.b) < 0 || (i2 = this.c) < 0) {
+            tg4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + xa7Var.k.message.length() + ")");
+            this.f = false;
+            return;
+        }
+        if (TextUtils.equals(this.i, xa7Var.k.message.substring(i, i2))) {
+            this.a = xa7Var;
+            f();
+            this.f = false;
+            return;
+        }
+        int indexOf = xa7Var.k.message.indexOf(this.i);
+        if (indexOf >= 0) {
+            this.a = xa7Var;
+            this.c = (this.c - this.b) + indexOf;
+            this.b = indexOf;
+            f();
+            this.f = false;
+            return;
+        }
+        this.a = xa7Var;
+        this.b = 0;
+        this.c = xa7Var.k.message.length();
+        f();
+        this.f = true;
+    }
+
+    public final void e(int i, ArrayList arrayList) {
+        this.n = arrayList;
+        this.o = i;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.n = null;
+            this.i = null;
+            this.j = null;
+        } else {
+            ArrayList arrayList2 = new ArrayList();
+            this.j = arrayList2;
+            this.i = jt9.h(arrayList, arrayList2);
         }
     }
 
-    @Override // e31
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                yv1 yv1Var = ((sv1) obj).a;
-                yn1 yn1Var = (yn1) view;
-                yv1Var.U.Gc = yn1Var.getMessageObject().i1();
-                qx1 qx1Var = yv1Var.U;
-                qx1Var.Hc = 4;
-                qx1Var.Ic = null;
-                yn1Var.getMessageObject().r = true;
-                yn1Var.invalidate();
-                break;
-            default:
-                ((nj6) view).setLoading((CharacterStyle) obj);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v12, types: [org.telegram.tgnet.TLRPC$TL_messageEntitySpoiler] */
+    /* JADX WARN: Type inference failed for: r5v13, types: [org.telegram.tgnet.TLRPC$TL_messageEntityStrike] */
+    /* JADX WARN: Type inference failed for: r5v14, types: [org.telegram.tgnet.TLRPC$TL_messageEntityUnderline] */
+    /* JADX WARN: Type inference failed for: r5v15, types: [org.telegram.tgnet.TLRPC$TL_messageEntityItalic] */
+    /* JADX WARN: Type inference failed for: r5v17, types: [org.telegram.tgnet.TLRPC$TL_messageEntityBold] */
+    public final void f() {
+        TLRPC.Message message;
+        String str;
+        int i;
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji;
+        int i2;
+        if (this.m) {
+            int i3 = this.b;
+            if (i3 < 0 || (i2 = this.c) < 0) {
+                return;
+            }
+            jt9 k = jt9.k(i3, i2, this.a);
+            if (k != null) {
+                e(k.b, k.a);
+                return;
+            }
+            tg4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
+            e(0, null);
+            return;
         }
-    }
-
-    public pv1(nj6 nj6Var, CharacterStyle characterStyle) {
-        this.e = nj6Var;
-        this.f = characterStyle;
+        xa7 xa7Var = this.a;
+        if (xa7Var == null || (message = xa7Var.k) == null || (str = message.message) == null) {
+            tg4.d("ReplyQuote: message is null");
+            return;
+        }
+        if (this.g) {
+            nsc a0 = xa7.a0(this.d, xa7Var);
+            if (a0 == null) {
+                tg4.d("ReplyQuote: todo task is not found");
+                return;
+            } else {
+                this.k = a0;
+                return;
+            }
+        }
+        if (this.h) {
+            TLRPC.PollAnswer Y = xa7.Y(xa7Var, this.e);
+            if (Y == null) {
+                tg4.d("ReplyQuote: poll item is not found");
+                return;
+            } else {
+                this.l = Y;
+                return;
+            }
+        }
+        int i4 = this.c;
+        if (i4 < this.b || i4 > str.length() || this.b > this.a.k.message.length() || (i = this.b) < 0 || this.c < 0) {
+            tg4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
+            return;
+        }
+        String str2 = this.a.k.message;
+        int max = Math.max(0, i);
+        while (max < this.c && Character.isWhitespace(str2.charAt(max))) {
+            max++;
+        }
+        int min = Math.min(this.c, str2.length());
+        while (min > max && Character.isWhitespace(str2.charAt(min - 1))) {
+            min--;
+        }
+        if (max == min) {
+            tg4.d("ReplyQuote: message is full of whitespace");
+            return;
+        }
+        this.i = this.a.k.message.substring(max, min);
+        ArrayList arrayList = this.j;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        ArrayList<TLRPC.MessageEntity> arrayList2 = this.a.k.entities;
+        if (arrayList2 == null || arrayList2.isEmpty()) {
+            return;
+        }
+        for (int i5 = 0; i5 < this.a.k.entities.size(); i5++) {
+            TLRPC.MessageEntity messageEntity = this.a.k.entities.get(i5);
+            int i6 = messageEntity.offset;
+            int i7 = messageEntity.length + i6;
+            Typeface typeface = nm.a;
+            if (Math.max(max, min) >= Math.min(i6, i7) && Math.max(i6, i7) >= Math.min(max, min)) {
+                if (messageEntity instanceof TLRPC.TL_messageEntityBold) {
+                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityBold();
+                } else if (messageEntity instanceof TLRPC.TL_messageEntityItalic) {
+                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityItalic();
+                } else if (messageEntity instanceof TLRPC.TL_messageEntityUnderline) {
+                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityUnderline();
+                } else if (messageEntity instanceof TLRPC.TL_messageEntityStrike) {
+                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityStrike();
+                } else if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
+                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntitySpoiler();
+                } else if (messageEntity instanceof TLRPC.TL_messageEntityCustomEmoji) {
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = new TLRPC.TL_messageEntityCustomEmoji();
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji3 = (TLRPC.TL_messageEntityCustomEmoji) messageEntity;
+                    tL_messageEntityCustomEmoji2.document_id = tL_messageEntityCustomEmoji3.document_id;
+                    tL_messageEntityCustomEmoji2.document = tL_messageEntityCustomEmoji3.document;
+                    tL_messageEntityCustomEmoji = tL_messageEntityCustomEmoji2;
+                }
+                int i8 = messageEntity.offset;
+                int i9 = i8 - max;
+                int i10 = (i8 + messageEntity.length) - max;
+                if ((i9 >= 0 || i10 >= 0) && (i9 <= min || i10 <= min)) {
+                    tL_messageEntityCustomEmoji.offset = Math.max(0, i9);
+                    tL_messageEntityCustomEmoji.length = Math.min(i10, min - max) - tL_messageEntityCustomEmoji.offset;
+                    ArrayList arrayList3 = this.j;
+                    if (arrayList3 == null) {
+                        arrayList3 = new ArrayList();
+                        this.j = arrayList3;
+                    }
+                    arrayList3.add(tL_messageEntityCustomEmoji);
+                }
+            }
+        }
     }
 }

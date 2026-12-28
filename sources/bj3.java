@@ -1,47 +1,45 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.app.Dialog;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class bj3 {
-    public final String a;
-    public final jb5 b;
+public final class bj3 extends amh {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ zt4 b;
 
-    public bj3(Set set, jb5 jb5Var) {
-        this.a = b(set);
-        this.b = jb5Var;
+    public bj3(cj3 cj3Var, bj3 bj3Var) {
+        this.b = cj3Var;
     }
 
-    public static String b(Set set) {
-        StringBuilder sb = new StringBuilder();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            sc0 sc0Var = (sc0) it.next();
-            sb.append(sc0Var.a);
-            sb.append('/');
-            sb.append(sc0Var.b);
-            if (it.hasNext()) {
-                sb.append(' ');
-            }
+    @Override // amh
+    public final View b(int i) {
+        byte b = this.a;
+        zt4 zt4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((cj3) zt4Var).z0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + zt4Var + " does not have a view");
         }
-        return sb.toString();
     }
 
-    public final String a() {
-        Set unmodifiableSet;
-        jb5 jb5Var = this.b;
-        synchronized (((HashSet) jb5Var.a)) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) jb5Var.a);
+    @Override // amh
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((cj3) this.b).D0;
+            default:
+                return false;
         }
-        boolean isEmpty = unmodifiableSet.isEmpty();
-        String str = this.a;
-        if (isEmpty) {
-            return str;
-        }
-        return str + ' ' + b(jb5Var.R0());
+    }
+
+    public bj3(zt4 zt4Var) {
+        this.b = zt4Var;
     }
 }

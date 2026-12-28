@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class w6g implements f68 {
-    public static final w6g a = new w6g();
+import java.util.Arrays;
 
-    static {
-        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class w6g implements jp {
+    public final boolean equals(Object obj) {
+        return obj instanceof w6g;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{w6g.class});
     }
 }

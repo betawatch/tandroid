@@ -1,213 +1,112 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class dh0 extends gi0 {
-    @Override // gi0
-    public float getMinDistance() {
-        return 0.1f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class dh0 implements q40 {
+    public m40 b;
+    public m40 c;
+    public m40 d;
+    public m40 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
+
+    public dh0() {
+        ByteBuffer byteBuffer = q40.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        m40 m40Var = m40.e;
+        this.d = m40Var;
+        this.e = m40Var;
+        this.b = m40Var;
+        this.c = m40Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01ae A[SYNTHETIC] */
-    @Override // gi0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
-        ArrayList arrayList;
-        float f3;
-        int i2;
-        float f4;
-        float f5;
-        float f6;
-        int i3;
-        Canvas canvas2 = canvas;
-        nn1 nn1Var = this.l0;
-        if (nn1Var == null) {
-            return;
+    public m40 a(m40 m40Var) {
+        if (m40Var.c == 2) {
+            return m40Var.a == -1 ? m40.e : m40Var;
         }
-        float f7 = this.J0;
-        tn1 tn1Var = this.k0;
-        float f8 = tn1Var.l;
-        float f9 = tn1Var.k;
-        float f10 = f7 / (f8 - f9);
-        float f11 = (f9 * f10) - gi0.o1;
-        int i4 = 1;
-        int i5 = this.J - 1;
-        int i6 = 0;
-        int i7 = i5 < 0 ? 0 : i5;
-        int i8 = this.K + 1;
-        if (i8 > ((mn1) nn1Var.d.get(0)).a.length - 1) {
-            i8 = ((mn1) this.l0.d.get(0)).a.length - 1;
-        }
-        int i9 = i8;
-        canvas2.save();
-        float f12 = 0.0f;
-        canvas2.clipRect(this.H0, 0.0f, this.I0, getMeasuredHeight() - this.s);
-        canvas2.save();
-        byte b = this.C0;
-        float f13 = 2.0f;
-        int i10 = 2;
-        float f14 = 1.0f;
-        if (b == 2) {
-            this.j0 = true;
-            this.z0 = 0.0f;
-            v5e v5eVar = this.D0;
-            float f15 = v5eVar.f;
-            f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, v5eVar.d, v5eVar.e);
-        } else if (b == 1) {
-            v5e v5eVar2 = this.D0;
-            f2 = v5eVar2.f;
-            canvas2.scale(f2, 1.0f, v5eVar2.d, v5eVar2.e);
+        throw new p40(m40Var);
+    }
+
+    @Override // q40
+    public boolean c() {
+        return this.h && this.g == q40.a;
+    }
+
+    @Override // q40
+    public ByteBuffer d() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = q40.a;
+        return byteBuffer;
+    }
+
+    @Override // q40
+    public final void e(o40 o40Var) {
+        this.g = q40.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        b();
+    }
+
+    @Override // q40
+    public final m40 g(m40 m40Var) {
+        this.d = m40Var;
+        this.e = a(m40Var);
+        return isActive() ? this.e : m40.e;
+    }
+
+    @Override // q40
+    public final void h() {
+        this.h = true;
+        j();
+    }
+
+    @Override // q40
+    public boolean isActive() {
+        return this.e != m40.e;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
         } else {
-            f = 1.0f;
-            i = 0;
-            while (true) {
-                arrayList = this.d;
-                if (i < arrayList.size()) {
-                    canvas.restore();
-                    canvas.restore();
-                    return;
-                }
-                eh0 eh0Var = (eh0) arrayList.get(i);
-                boolean z = eh0Var.n;
-                float[] fArr = eh0Var.k;
-                float f16 = f14;
-                Paint paint = eh0Var.r;
-                int i11 = i4;
-                Paint paint2 = eh0Var.c;
-                if (z || eh0Var.o != f12) {
-                    float[] fArr2 = this.l0.b;
-                    f3 = f13;
-                    float f17 = fArr2.length < i10 ? f16 : fArr2[i11] * f10;
-                    long[] jArr = eh0Var.a.a;
-                    float f18 = eh0Var.o;
-                    i2 = i;
-                    int i12 = i6;
-                    float f19 = f12;
-                    float f20 = f19;
-                    int i13 = i12;
-                    int i14 = i7;
-                    while (i14 <= i9) {
-                        float f21 = f19;
-                        float f22 = ((this.l0.b[i14] * f10) + (f17 / f3)) - f11;
-                        float f23 = f10;
-                        float f24 = f11;
-                        float measuredHeight = (getMeasuredHeight() - this.s) - (((jArr[i14] / this.w) * f18) * ((getMeasuredHeight() - this.s) - gi0.r1));
-                        if (i14 == this.w0 && this.y0) {
-                            f20 = measuredHeight;
-                            i12 = i11;
-                            f19 = f22;
-                        } else {
-                            fArr[i13] = f22;
-                            fArr[i13 + 1] = measuredHeight;
-                            int i15 = i13 + 3;
-                            fArr[i13 + 2] = f22;
-                            i13 += 4;
-                            fArr[i15] = getMeasuredHeight() - this.s;
-                            f19 = f21;
-                        }
-                        i14++;
-                        f10 = f23;
-                        f11 = f24;
-                    }
-                    float f25 = f19;
-                    f4 = f10;
-                    f5 = f11;
-                    Paint paint3 = (i12 != 0 || this.j0) ? paint : paint2;
-                    paint3.setStrokeWidth(f17);
-                    if (i12 != 0) {
-                        paint.setColor(fr2.f(f16 - this.z0, eh0Var.m, eh0Var.s));
-                    }
-                    if (this.j0) {
-                        f6 = 0.0f;
-                        paint.setColor(fr2.f(0.0f, eh0Var.m, eh0Var.s));
-                    } else {
-                        f6 = 0.0f;
-                    }
-                    int i16 = (int) (255.0f * f);
-                    paint3.setAlpha(i16);
-                    i3 = 0;
-                    canvas2.drawLines(fArr, 0, i13, paint3);
-                    if (i12 != 0) {
-                        paint2.setStrokeWidth(f17);
-                        paint2.setAlpha(i16);
-                        canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(q28.d4);
-                    }
-                } else {
-                    i2 = i;
-                    f4 = f10;
-                    f5 = f11;
-                    i3 = i6;
-                    f6 = f12;
-                    f3 = f13;
-                }
-                i = i2 + 1;
-                canvas2 = canvas;
-                i6 = i3;
-                f12 = f6;
-                f14 = f16;
-                i4 = i11;
-                f13 = f3;
-                f10 = f4;
-                f11 = f5;
-                i10 = 2;
-            }
+            this.f.clear();
         }
-        f = f2;
-        i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i < arrayList.size()) {
-            }
-            i = i2 + 1;
-            canvas2 = canvas;
-            i6 = i3;
-            f12 = f6;
-            f14 = f16;
-            i4 = i11;
-            f13 = f3;
-            f10 = f4;
-            f11 = f5;
-            i10 = 2;
-        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
     }
 
-    @Override // gi0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.q0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.r0 = i;
-            int i2 = this.r0;
-            if (i2 >= this.q0) {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
-            } else {
-                l(canvas, (qn1) arrayList.get(i2));
-                p(canvas, (qn1) arrayList.get(this.r0));
-                i = this.r0 + 1;
-            }
-        }
+    @Override // q40
+    public final void reset() {
+        ByteBuffer byteBuffer = q40.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        m40 m40Var = m40.e;
+        this.d = m40Var;
+        this.e = m40Var;
+        this.b = m40Var;
+        this.c = m40Var;
+        k();
     }
 
-    @Override // gi0
-    public final void o(Canvas canvas) {
+    public void b() {
+    }
+
+    public void j() {
+    }
+
+    public void k() {
+    }
+
+    @Override // q40
+    public long i(long j) {
+        return j;
     }
 }

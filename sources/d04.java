@@ -1,159 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class d04 extends FrameLayout implements ypd {
-    public boolean H;
-    public boolean a;
-    public final a04 b;
-    public final bqd c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final en w;
-    public int x;
-    public final hp y;
+public final class d04 extends hb4 {
+    public final uua X;
+    public final /* synthetic */ e04 Y;
 
-    public d04(Context context, c5b c5bVar, String str, boolean z, int i, bqd bqdVar) {
-        super(context);
-        this.f = -1;
-        this.r = true;
-        byte b = 0;
-        hp hpVar = new hp(false, true, true);
-        this.y = hpVar;
-        hpVar.n(0.2f, 160L, c93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.b = 5;
-        this.d = i;
-        a04 a04Var = new a04(this, context, c5bVar, bqdVar, z);
-        this.b = a04Var;
-        n04 editText = a04Var.getEditText();
-        editText.setDelegate(new rl2(this, editText, (byte) 24));
-        a04Var.setWillNotDraw(false);
-        this.w = new en(a04Var);
-        hpVar.setCallback(a04Var);
-        editText.setTextSize(1, 17.0f);
-        hrd.D(editText, fqd.B6, bqdVar);
-        int i2 = fqd.A6;
-        hrd.X(editText, i2, bqdVar);
-        editText.setBackground(null);
-        if (z) {
-            editText.setMaxLines(5);
-            editText.setSingleLine(false);
-        } else {
-            editText.setMaxLines(1);
-            editText.setSingleLine(true);
-        }
-        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), an.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((oo6.a0 ? 5 : 3) | 48);
-        editText.setInputType((z ? 131072 : 0) | 573441);
-        editText.setRawInputType(573441);
-        editText.setHint(str);
-        hrd.l(editText, 30, i2, bqdVar);
-        this.c = bqdVar;
-        editText.setCursorSize(an.M(19.0f));
-        editText.setCursorWidth(1.5f);
-        editText.addTextChangedListener(new b04(this, i, editText, z));
-        editText.setOnFocusChangeListener(new c04(this, b));
-        addView(a04Var, hyg.e(-1, -1, 48));
-        c();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d04(e04 e04Var) {
+        super(100, true);
+        this.Y = e04Var;
+        this.X = new uua();
+        this.O = new ts0(this, (byte) 4);
     }
 
-    public int a() {
-        return pn.f();
-    }
-
-    public final void c() {
-        int i;
-        a04 a04Var = this.b;
-        if (a04Var == null || a04Var.getEditText() == null) {
-            return;
-        }
-        this.x = this.d - getText().length();
-        this.y.t(((!TextUtils.isEmpty(getText()) || this.e) && (!this.h || this.n) && ((i = this.f) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
-    }
-
-    public CharSequence getText() {
-        return this.b.getText();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.H) {
-            canvas.drawLine(oo6.a0 ? 0.0f : an.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(22.0f) : 0), getMeasuredHeight() - 1, fqd.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setDivider(boolean z) {
-        this.H = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setEmojiViewCacheType(int i) {
-        this.b.setEmojiViewCacheType(i);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.h = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.e = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.f = i;
-        c();
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a = true;
-        a04 a04Var = this.b;
-        a04Var.setText(charSequence);
-        a04Var.setSelection(a04Var.getText().length());
-        this.a = false;
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        a04 a04Var = this.b;
-        if (a04Var != null) {
-            try {
-                if (a04Var.getEditText() != null) {
-                    a04Var.getEditText().setCursorColor(fqd.u0(fqd.A6, this.c));
+    @Override // hb4
+    public final uua B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize y;
+        int i2;
+        int i3;
+        uua uuaVar = this.X;
+        uuaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof frb) {
+            frb frbVar = (frb) E;
+            document = frbVar.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                f2d f2dVar = frbVar.content;
+                if (f2dVar != null) {
+                    arrayList = f2dVar.attributes;
+                } else {
+                    f2d f2dVar2 = frbVar.thumb;
+                    arrayList = f2dVar2 != null ? f2dVar2.attributes : null;
                 }
-            } catch (Exception e) {
-                lk4.g(e, true);
+            }
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                uuaVar.c = true;
+                return uuaVar;
+            }
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
+        }
+        uuaVar.b = 100.0f;
+        uuaVar.a = 100.0f;
+        uuaVar.c = false;
+        if (document != null && (y = og4.y(document.thumbs, 90, false, null, false)) != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
+            uuaVar.a = i2;
+            uuaVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    uuaVar.a = documentAttribute.w;
+                    uuaVar.b = documentAttribute.h;
+                    break;
+                }
             }
         }
+        return uuaVar;
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b(Editable editable) {
+    @Override // vf9
+    public final int z() {
+        return A();
     }
 }

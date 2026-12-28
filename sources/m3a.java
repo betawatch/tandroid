@@ -1,73 +1,238 @@
 // default package
 
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.view.Surface;
+import android.app.IntentService;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.os.ResultReceiver;
+import android.util.Log;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x3a b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class m3a extends IntentService {
+    public final boolean a;
+    public final short b;
+    public final Intent c;
+    public final Intent d;
+    public l3a e;
+    public l3a f;
 
-    public /* synthetic */ m3a(x3a x3aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = x3aVar;
-        this.c = z;
+    public m3a() {
+        super("SearchActionVerificationClientService");
+        this.c = new Intent("com.google.android.googlequicksearchbox.SEARCH_ACTION_VERIFICATION_SERVICE").setPackage("com.google.android.googlequicksearchbox");
+        this.d = new Intent("com.google.android.apps.assistant.go.verification.VERIFICATION_SERVICE").setPackage("com.google.android.apps.assistant");
+        this.a = !"user".equals(Build.TYPE);
+        this.b = (short) 1000;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CameraDevice cameraDevice;
-        v3a v3aVar;
-        Surface surface;
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                x3a x3aVar = this.b;
-                boolean z2 = this.c;
-                if (x3aVar.P != z2) {
-                    x3aVar.P = z2;
-                    CameraCaptureSession cameraCaptureSession = x3aVar.A;
-                    a4a a4aVar = x3aVar.j;
-                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
-                    sb.append(z2);
-                    sb.append(", available=");
-                    v3a v3aVar2 = x3aVar.t0;
-                    if (v3aVar2 != null && v3aVar2.b == r5a.b && x3a.D(v3aVar2.c)) {
-                        z = true;
-                    }
-                    sb.append(z);
-                    sb.append(", standbyId=");
-                    CameraDevice cameraDevice2 = x3aVar.s0;
-                    sb.append(cameraDevice2 != null ? cameraDevice2.getId() : null);
-                    a4aVar.b(sb.toString());
-                    if (x3aVar.n0 && cameraCaptureSession != null && (cameraDevice = x3aVar.s0) != null && (v3aVar = x3aVar.t0) != null && (surface = x3aVar.u) != null) {
-                        try {
-                            CaptureRequest.Builder v = x3aVar.v(cameraDevice, surface, v3aVar, false, false);
-                            x3aVar.C = v;
-                            cameraCaptureSession.setRepeatingRequest(v.build(), x3aVar.B1, x3aVar.n);
-                            break;
-                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
-                            x3aVar.j.b("standby torch request failed: " + e.getMessage());
-                            return;
+    public final boolean a(String str) {
+        ApplicationInfo applicationInfo;
+        try {
+            PackageInfo packageInfo = getPackageManager().getPackageInfo(str, 0);
+            if (packageInfo != null && (applicationInfo = packageInfo.applicationInfo) != null) {
+                if (applicationInfo.enabled) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("SAVerificationClientS", "Couldn't find package name ".concat(str), e);
+            return false;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0190  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(String str, Intent intent, l3a l3aVar) {
+        String message;
+        boolean b;
+        boolean equals = str.equals("com.google.android.googlequicksearchbox");
+        boolean z = this.a;
+        if (equals || str.equals("com.google.android.apps.assistant")) {
+            if (!"user".equals(Build.TYPE) || dxh.a(this, str)) {
+                if (intent.hasExtra("SearchActionVerificationClientExtraIntent")) {
+                    Intent intent2 = (Intent) intent.getParcelableExtra("SearchActionVerificationClientExtraIntent");
+                    if (z) {
+                        Log.d("SAVerificationClientU", "Intent:");
+                        String valueOf = String.valueOf(intent2);
+                        StringBuilder sb = new StringBuilder(valueOf.length() + 1);
+                        sb.append("\t");
+                        sb.append(valueOf);
+                        Log.d("SAVerificationClientU", sb.toString());
+                        Bundle extras = intent2.getExtras();
+                        if (extras != null) {
+                            Log.d("SAVerificationClientU", "Extras:");
+                            for (String str2 : extras.keySet()) {
+                                Log.d("SAVerificationClientU", String.format("\t%s: %s", str2, extras.get(str2)));
+                            }
                         }
                     }
+                    if (l3aVar.a()) {
+                        try {
+                            qr5 qr5Var = (qr5) l3aVar.a;
+                            qr5Var.getClass();
+                            Parcel obtain = Parcel.obtain();
+                            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+                            Parcel a = qr5Var.a(obtain, 2);
+                            int readInt = a.readInt();
+                            a.recycle();
+                            Log.i("SAVerificationClientS", str + " Service API version: " + readInt);
+                            b = l3aVar.b(intent2, new Bundle());
+                            Typeface typeface = nm.a;
+                            if (b) {
+                                nm.h3(new nl(intent2, r2));
+                            }
+                            message = "";
+                        } catch (RemoteException e) {
+                            String valueOf2 = String.valueOf(e.getMessage());
+                            Log.e("SAVerificationClientS", valueOf2.length() != 0 ? "Remote exception: ".concat(valueOf2) : new String("Remote exception: "));
+                            message = e.getMessage();
+                        } catch (Exception e2) {
+                            String valueOf3 = String.valueOf(e2.getMessage());
+                            Log.e("SAVerificationClientS", valueOf3.length() != 0 ? "Exception: ".concat(valueOf3) : new String("Exception: "));
+                            message = e2.getMessage();
+                        }
+                        if (intent2.hasExtra("com.google.android.voicesearch.extra.SEND_MESSAGE_RESULT_RECEIVER")) {
+                            ResultReceiver resultReceiver = (ResultReceiver) intent2.getExtras().getParcelable("com.google.android.voicesearch.extra.SEND_MESSAGE_RESULT_RECEIVER");
+                            Bundle bundle = new Bundle();
+                            bundle.putString("com.google.android.voicesearch.extra.ERROR_MESSAGE", message);
+                            resultReceiver.send(b ? (byte) 0 : (byte) -1, bundle);
+                        }
+                        return b;
+                    }
+                    Object[] objArr = {str, intent};
+                    message = "VerificationService is not connected to %s, unable to check intent: %s";
+                    Log.e("SAVerificationClientS", String.format("VerificationService is not connected to %s, unable to check intent: %s", objArr));
+                    b = false;
+                    if (intent2.hasExtra("com.google.android.voicesearch.extra.SEND_MESSAGE_RESULT_RECEIVER")) {
+                    }
+                    return b;
                 }
-                break;
-            default:
-                x3a x3aVar2 = this.b;
-                boolean z3 = this.c;
-                x3aVar2.O = z3;
-                x3aVar2.Q = x3aVar2.I();
-                x3aVar2.R = 0;
-                x3aVar2.S = 0;
-                x3aVar2.j.b("torch requested: enabled=" + z3 + ", available=" + x3aVar2.I() + ", cameraId=" + x3aVar2.o + ", facing=" + x3aVar2.F);
-                x3aVar2.a();
-                break;
+                if (z) {
+                    String valueOf4 = String.valueOf(intent);
+                    StringBuilder sb2 = new StringBuilder(valueOf4.length() + 28);
+                    sb2.append("No extra, nothing to check: ");
+                    sb2.append(valueOf4);
+                    Log.d("SAVerificationClientS", sb2.toString());
+                }
+            } else if (z) {
+                Log.d("SAVerificationClientS", "Cannot verify the intent with package " + str + " in unsafe mode.");
+                return false;
+            }
+        } else if (z) {
+            Log.d("SAVerificationClientS", "Unsupported package " + str + " for verification.");
+            return false;
+        }
+        return false;
+    }
+
+    @Override // android.app.IntentService, android.app.Service
+    public final void onCreate() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onCreate");
+        }
+        super.onCreate();
+        this.e = new l3a(this);
+        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || dxh.a(this, "com.google.android.googlequicksearchbox"))) {
+            bindService(this.c, this.e, 1);
+        }
+        this.f = new l3a(this);
+        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || dxh.a(this, "com.google.android.apps.assistant"))) {
+            bindService(this.d, this.f, 1);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            ml.g();
+            NotificationChannel notificationChannel = new NotificationChannel("Assistant_verifier", getApplicationContext().getResources().getString(R.drawable.$avd_flip__0), 2);
+            notificationChannel.enableVibration(false);
+            notificationChannel.enableLights(false);
+            notificationChannel.setShowBadge(false);
+            ((NotificationManager) getApplicationContext().getSystemService(NotificationManager.class)).createNotificationChannel(notificationChannel);
+            lw7 lw7Var = new lw7(getApplicationContext(), "Assistant_verifier");
+            lw7Var.q = "Assistant_verifier";
+            lw7Var.e = lw7.c(getApplicationContext().getResources().getString(R.drawable.$avd_flip__1));
+            lw7Var.F.icon = android.R.drawable.ic_dialog_email;
+            lw7Var.j = -2;
+            lw7Var.x = 1;
+            startForeground(10000, lw7Var.b());
+        }
+    }
+
+    @Override // android.app.IntentService, android.app.Service
+    public final void onDestroy() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onDestroy");
+        }
+        super.onDestroy();
+        if (this.e.a()) {
+            unbindService(this.e);
+        }
+        if (this.f.a()) {
+            unbindService(this.f);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            stopForeground(true);
+        }
+    }
+
+    @Override // android.app.IntentService
+    public final void onHandleIntent(Intent intent) {
+        boolean z = this.a;
+        if (intent == null) {
+            if (z) {
+                Log.d("SAVerificationClientS", "Unable to verify null intent");
+                return;
+            }
+            return;
+        }
+        long nanoTime = System.nanoTime();
+        while (true) {
+            boolean a = a("com.google.android.googlequicksearchbox");
+            boolean z2 = true;
+            boolean z3 = !a || this.e.a();
+            if (z) {
+                Log.d("SAVerificationClientS", "GSA app com.google.android.googlequicksearchbox installed: " + a + " connected " + this.e.a());
+            }
+            boolean a2 = a("com.google.android.apps.assistant");
+            if (a2 && !this.f.a()) {
+                z2 = false;
+            }
+            if (z) {
+                Log.d("SAVerificationClientS", "AssistantGo app com.google.android.apps.assistant installed: " + a2 + " connected " + this.f.a());
+            }
+            if ((!z3 || !z2) && System.nanoTime() - nanoTime < this.b * 1000000) {
+                try {
+                    Thread.sleep(50L);
+                } catch (InterruptedException e) {
+                    if (z) {
+                        String valueOf = String.valueOf(e);
+                        StringBuilder sb = new StringBuilder(valueOf.length() + 33);
+                        sb.append("Unexpected InterruptedException: ");
+                        sb.append(valueOf);
+                        Log.d("SAVerificationClientS", sb.toString());
+                    }
+                }
+            }
+        }
+        if (b("com.google.android.googlequicksearchbox", intent, this.e)) {
+            Log.i("SAVerificationClientS", "Verified the intent with GSA.");
+            return;
+        }
+        Log.i("SAVerificationClientS", "Unable to verify the intent with GSA.");
+        if (b("com.google.android.apps.assistant", intent, this.f)) {
+            Log.i("SAVerificationClientS", "Verified the intent with Assistant Go.");
+        } else {
+            Log.i("SAVerificationClientS", "Unable to verify the intent with Assistant Go.");
         }
     }
 }

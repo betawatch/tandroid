@@ -1,34 +1,32 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class n5e implements Iterator {
-    public final Iterator a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class n5e extends TLMethod {
+    public long gift_id;
+    public int limit;
+    public String offset;
 
-    public n5e(Iterator it) {
-        it.getClass();
-        this.a = it;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ifd.a(inputSerializedData, i, z);
     }
 
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getCraftStarGifts";
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        this.a.remove();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-49947392);
+        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

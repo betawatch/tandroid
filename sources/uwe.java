@@ -1,35 +1,73 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class uwe {
+    public final boolean a;
+    public final String b;
+    public final zwe c;
+    public final short d;
+    public final byte[] e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class uwe extends AnimatorListenerAdapter {
-    public final /* synthetic */ s42 a;
-    public final /* synthetic */ gxe b;
-    public final /* synthetic */ vwe c;
-
-    public uwe(vwe vweVar, s42 s42Var, gxe gxeVar) {
-        this.c = vweVar;
-        this.a = s42Var;
-        this.b = gxeVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            an.x1(this.b);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
+    
+        if (r6.equals("cbc1") == false) goto L25;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public uwe(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
+        char c = 0;
+        int i4 = 1;
+        evh.f((i == 0) ^ (bArr2 == null));
+        this.a = z;
+        this.b = str;
+        this.d = i;
+        this.e = bArr2;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case 3046605:
+                    break;
+                case 3046671:
+                    if (str.equals("cbcs")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049879:
+                    if (str.equals("cenc")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049895:
+                    if (str.equals("cens")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                case 1:
+                    i4 = 2;
+                    break;
+                case 2:
+                case 3:
+                    break;
+                default:
+                    cdg.g("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
+                    break;
+            }
         }
+        this.c = new zwe(i4, i2, i3, bArr);
     }
 }

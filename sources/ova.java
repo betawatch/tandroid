@@ -1,51 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ova extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final /* synthetic */ bwa c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ova {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public ova(bwa bwaVar) {
-        this.c = bwaVar;
+    public ova(long j, int i, long j2) {
+        evh.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = an.M(25.0f);
-        float f = bounds.top;
-        bwa bwaVar = this.c;
-        float min = Math.min(f, bwaVar.q1 - bwaVar.k1.getY());
-        int u0 = fqd.u0(fqd.b5, bwaVar.K0);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ova.class == obj.getClass()) {
+            ova ovaVar = (ova) obj;
+            if (this.a == ovaVar.a && this.b == ovaVar.b && this.c == ovaVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final String toString() {
+        String str = t7f.a;
+        Locale locale = Locale.US;
+        StringBuilder o = vs8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

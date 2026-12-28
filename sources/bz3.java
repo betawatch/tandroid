@@ -1,22 +1,22 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bz3 {
-    public final int a;
-    public final int b;
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public wy3 h;
-    public km0 i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bz3 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ gz3 a;
 
-    public bz3(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public bz3(gz3 gz3Var) {
+        this.a = gz3Var;
+    }
+
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        gz3 gz3Var = this.a;
+        awf awfVar = gz3Var.l1;
+        if (gz3Var.D0() && awfVar.f()) {
+            awfVar.getViewTreeObserver().addOnPreDrawListener(new hb(this, (byte) 2));
+        }
     }
 }

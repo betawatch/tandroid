@@ -1,222 +1,156 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.UndoView;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xbb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public class xbb extends n74 {
+    public final uua A0;
+    public final j1b B0;
+    public final ImageReceiver C0;
+    public final TLRPC.Document v0;
+    public final Object w0;
+    public final int x0;
+    public boolean y0;
+    public final sn z0;
 
-    public /* synthetic */ xbb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                acb acbVar = (acb) obj;
-                acbVar.I = 1.0f;
-                acbVar.J = -1;
-                zbb zbbVar = acbVar.L;
-                if (zbbVar != null && (z = zbbVar.l) && z) {
-                    zbbVar.l = false;
-                    zbbVar.b();
+    public xbb(Context context, PointF pointF, float f, float f2, uua uuaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF);
+        this.x0 = -1;
+        this.y0 = false;
+        this.C0 = new ImageReceiver(null);
+        setRotation(f);
+        setScale(f2);
+        this.v0 = document;
+        this.A0 = uuaVar;
+        this.w0 = obj;
+        int i = 0;
+        while (true) {
+            if (i >= document.attributes.size()) {
+                break;
+            }
+            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                tac tacVar = documentAttribute.mask_coords;
+                if (tacVar != null) {
+                    this.x0 = tacVar.n;
                 }
-                acbVar.K = null;
-                break;
-            case 1:
-                xk2 xk2Var = ((lhb) obj).c;
-                xk2Var.setScaleX(1.0f);
-                xk2Var.setScaleY(1.0f);
-                break;
-            case 2:
-                ((fkb) obj).e0.setVisibility(8);
-                break;
-            case 3:
-                clb clbVar = (clb) obj;
-                clbVar.setCategoriesShownT(((Float) clbVar.A3.getAnimatedValue()).floatValue());
-                clbVar.A3 = null;
-                break;
-            case 4:
-                cnb cnbVar = (cnb) obj;
-                cnbVar.v1.setVisibility(8);
-                cnbVar.y1.setImageDrawable(null);
-                break;
-            case 5:
-                int i = 0;
-                while (true) {
-                    ef5[] ef5VarArr = (ef5[]) obj;
-                    if (i >= ef5VarArr.length) {
-                        break;
-                    } else {
-                        ef5 ef5Var = ef5VarArr[i];
-                        if (ef5Var != null) {
-                            ef5Var.c = false;
-                        }
-                        i++;
-                    }
-                }
-            case 6:
-                super.onAnimationEnd(animator);
-                ((mnb) obj).L = null;
-                break;
-            case 7:
-            default:
-                super.onAnimationEnd(animator);
-                break;
-            case 8:
-                qpb qpbVar = (qpb) obj;
-                qpbVar.M = false;
-                qpbVar.L = 0.0f;
-                qpbVar.invalidate();
-                qpbVar.requestLayout();
-                qpbVar.O.requestLayout();
-                break;
-            case 9:
-                ((lsb) obj).R = false;
-                break;
-            case 10:
-                jsb jsbVar = (jsb) obj;
-                jsbVar.setTranslationY(0.0f);
-                jsbVar.d = null;
-                break;
-            case 11:
-                ((cxb) obj).e = false;
-                break;
-            case 12:
-                ((vod) obj).setVisibility(4);
-                break;
-            case 13:
-                wqd wqdVar = (wqd) obj;
-                if (wqdVar.J == animator) {
-                    wqdVar.J = null;
-                    wqdVar.x = null;
-                    wqdVar.H = -1;
-                    wqdVar.I = 1.0f;
-                    wqdVar.getTextView().setAlpha(1.0f);
-                    wqdVar.requestLayout();
-                    wqdVar.invalidate();
-                    break;
-                }
-                break;
-            case 14:
-                atd atdVar = ((psd) obj).a;
-                if (!atdVar.u1.a()) {
-                    atdVar.W1.setVisibility(8);
-                    break;
-                }
-                break;
-            case 15:
-                super.onAnimationEnd(animator);
-                cs3 cs3Var = (cs3) ((jb) obj).b;
-                ((ctd) cs3Var.b).getTransitionParams().e();
-                ((ctd) cs3Var.b).getTransitionParams().h = false;
-                ((ctd) cs3Var.b).getTransitionParams().N1 = 1.0f;
-                break;
-            case 16:
-                ((b0e) obj).setVisibility(8);
-                break;
-            case 17:
-                super.onAnimationEnd(animator);
-                ((l0e) obj).d = null;
-                break;
-            case 18:
-                super.onAnimationEnd(animator);
-                ((f2e) obj).setScrollEnabled(true);
-                break;
-            case 19:
-                dd ddVar = ((u3e) obj).f;
-                ddVar.setScaleX(1.0f);
-                ddVar.setScaleY(1.0f);
-                ddVar.invalidate();
-                break;
-            case 20:
-                y3e y3eVar = (y3e) obj;
-                y3eVar.P = 1.0f;
-                y3eVar.h.invalidate();
-                break;
-            case 21:
-                ((a5e) obj).S = null;
-                break;
-            case 22:
-                ((b9e) obj).P = null;
-                break;
-            case 23:
-                UndoView undoView = (UndoView) obj;
-                undoView.setVisibility(4);
-                undoView.setScaleX(1.0f);
-                undoView.setScaleY(1.0f);
-                undoView.setAlpha(1.0f);
-                break;
-            case 24:
-                nde ndeVar = (nde) obj;
-                if (ndeVar.a.getTag() == null) {
-                    ndeVar.a.setVisibility(4);
-                    break;
-                }
-                break;
-            case 25:
-                super.onAnimationEnd(animator);
-                jfe jfeVar = (jfe) obj;
-                jfeVar.b = 0.0f;
-                jfeVar.setTranslationY(0.0f);
-                jfeVar.a = null;
-                break;
-            case 26:
-                qfe qfeVar = (qfe) obj;
-                qfeVar.d = null;
-                qfeVar.a = null;
-                qfeVar.b = false;
-                qfeVar.f.c.setAllowDrawCursor(true);
-                break;
-            case 27:
-                tke tkeVar = (tke) ((qp2) obj).b;
-                tkeVar.N = true;
-                tkeVar.invalidate();
-                break;
-            case 28:
-                pne pneVar = (pne) obj;
-                pneVar.N = false;
-                pneVar.setEnabled(true);
-                one oneVar = pneVar.H;
-                if (oneVar != null) {
-                    oneVar.a(1.0f);
-                }
-                pneVar.invalidate();
-                break;
-            case 29:
-                foe foeVar = (foe) obj;
-                foeVar.i = false;
-                foeVar.l.setAlpha(35);
-                foeVar.k.setAlpha(q28.m1);
-                foeVar.j.setAlpha(35);
-                foeVar.c();
-                break;
+            } else {
+                i++;
+            }
         }
+        j1b j1bVar = new j1b(this, context);
+        this.B0 = j1bVar;
+        addView(j1bVar, nqh.c(-1.0f, -1));
+        this.z0 = new sn(j1bVar, 0L, 500L, h63.h);
+        ImageReceiver imageReceiver = this.C0;
+        imageReceiver.V0 = true;
+        imageReceiver.N0 = true;
+        imageReceiver.n0(j1bVar);
+        this.C0.Z(yt5.b(document), null, yt5.c(og4.y(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
+        this.C0.k1 = new saa(this, (byte) 20);
+        k();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 7:
-                super.onAnimationStart(animator);
-                av9 av9Var = (av9) this.b;
-                qi9 qi9Var = ((qob) ((ArrayList) av9Var.d).get(av9Var.c)).c;
-                qi9Var.P = 2;
-                qi9Var.start();
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    @Override // n74
+    public final m74 a() {
+        gc9 gc9Var = new gc9(this, getContext(), (byte) 2);
+        gc9Var.r = new RectF();
+        return gc9Var;
+    }
+
+    public int getAnchor() {
+        return this.x0;
+    }
+
+    public uua getBaseSize() {
+        return this.A0;
+    }
+
+    public long getDuration() {
+        ImageReceiver imageReceiver = this.C0;
+        pa9 x = imageReceiver.x();
+        if (x != null) {
+            return x.n();
+        }
+        if (imageReceiver.l() != null) {
+            return r2.d[4];
+        }
+        return 0L;
+    }
+
+    public Object getParentObject() {
+        return this.w0;
+    }
+
+    @Override // n74
+    public ie9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ie9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.5f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new ie9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.v0;
+    }
+
+    @Override // n74
+    public final void k() {
+        uua uuaVar = this.A0;
+        float f = uuaVar.a / 2.0f;
+        float f2 = uuaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.C0.H();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.C0.J();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        uua uuaVar = this.A0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) uuaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) uuaVar.b, TLObject.FLAG_30));
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.y0;
+        this.y0 = z2;
+        if (!z) {
+            this.z0.g(z2, true);
+        }
+        this.B0.invalidate();
+    }
+
+    public void q(pa9 pa9Var) {
+    }
+
+    public xbb(Context context, xbb xbbVar, PointF pointF) {
+        this(context, pointF, xbbVar.getRotation(), xbbVar.getScale(), xbbVar.A0, xbbVar.v0, xbbVar.w0);
+        if (xbbVar.y0) {
+            r(false);
         }
     }
 }

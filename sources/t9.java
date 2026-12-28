@@ -1,48 +1,21 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t9 implements Parcelable {
-    public static final Parcelable.Creator<t9> CREATOR = new z51(2);
-    public final int a;
-    public final Intent b;
+public final class t9 implements m59 {
+    public final Object a;
 
-    public t9(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt() == 0 ? null : (Intent) Intent.CREATOR.createFromParcel(parcel);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ActivityResult{resultCode=");
-        int i = this.a;
-        sb.append(i != -1 ? i != 0 ? String.valueOf(i) : "RESULT_CANCELED" : "RESULT_OK");
-        sb.append(", data=");
-        sb.append(this.b);
-        sb.append('}');
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        Intent intent = this.b;
-        parcel.writeInt(intent == null ? 0 : 1);
-        if (intent != null) {
-            intent.writeToParcel(parcel, i);
+    public final Object a() {
+        if (vgg.b == null) {
+            vgg.b = new y50();
         }
+        synchronized (vgg.a) {
+        }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
     }
 
-    public t9(Intent intent, int i) {
-        this.a = i;
-        this.b = intent;
+    @Override // m59
+    public final Object get() {
+        return this.a;
     }
 }

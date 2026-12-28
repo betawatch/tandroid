@@ -1,21 +1,15 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mya extends ilb {
-    public final /* synthetic */ t0b O;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mya(t0b t0bVar, Context context, kya kyaVar, bqd bqdVar) {
-        super(context, kyaVar, 1, bqdVar);
-        this.O = t0bVar;
-    }
-
-    @Override // ilb
-    public final void a() {
-        invalidate();
-        this.O.Q0();
+public class mya extends jb6 {
+    public mya(cm1 cm1Var) {
+        super(cm1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (nh0.E1) {
+            this.c.setAntiAlias(false);
+        }
     }
 }

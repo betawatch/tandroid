@@ -1,30 +1,55 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zn8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bo8 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class zn8 {
+    public static final zn8 d = new zn8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public /* synthetic */ zn8(bo8 bo8Var, byte b) {
-        this.a = b;
-        this.b = bo8Var;
+    static {
+        String str = t7f.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bo8 bo8Var = this.b;
-        switch (b) {
-            case 0:
-                bo8Var.s = null;
-                break;
-            default:
-                bo8Var.w = null;
-                break;
+    public zn8(float f2, float f3) {
+        evh.f(f2 > 0.0f);
+        evh.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && zn8.class == obj.getClass()) {
+            zn8 zn8Var = (zn8) obj;
+            if (this.a == zn8Var.a && this.b == zn8Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = t7f.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public zn8(float f2) {
+        this(f2, 1.0f);
     }
 }

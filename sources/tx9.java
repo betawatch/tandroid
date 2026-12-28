@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uy9 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public final class tx9 {
+    public int e;
+    public final float[] a = new float[4];
+    public final sx9[] b = {new sx9(), new sx9()};
+    public final int[] c = new int[3];
+    public final float[] d = new float[3];
+    public final float[] f = new float[4];
+    public final float[] g = new float[4];
+    public final float[] h = new float[1];
+    public final float[] i = new float[2];
+    public final float[] j = new float[3];
+    public final float[] k = new float[3];
+    public final float[] l = new float[3];
 
-    public /* synthetic */ tx9(uy9 uy9Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = uy9Var;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.d2(this.c, this.d);
-                break;
-            default:
-                this.b.p4(this.c, this.d);
-                break;
+    public final void a(float f, int i) {
+        int i2;
+        if (f > 0.0f) {
+            sx9 sx9Var = this.b[i];
+            if (sx9Var.g <= 0.0f || sx9Var.c <= sx9Var.a || sx9Var.d <= sx9Var.b || (i2 = this.e) >= 3) {
+                return;
+            }
+            this.c[i2] = i;
+            this.d[i2] = Math.min(1.0f, f);
+            this.e++;
         }
     }
 }

@@ -1,44 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ctb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nub b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ctb extends esb {
+    public TLRPC.ForumTopic new_topic;
+    public TLRPC.ForumTopic prev_topic;
 
-    public /* synthetic */ ctb(nub nubVar, byte b) {
-        this.a = b;
-        this.b = nubVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionEditTopic";
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nub nubVar = this.b;
-        switch (b) {
-            case 0:
-                nubVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                nubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                nubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                nubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                nubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                nubVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nubVar.m();
-                nubVar.r.invalidate();
-                nubVar.n.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_topic = TLRPC.ForumTopic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_topic = TLRPC.ForumTopic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-261103096);
+        this.prev_topic.serializeToStream(outputSerializedData);
+        this.new_topic.serializeToStream(outputSerializedData);
     }
 }

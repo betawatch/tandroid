@@ -1,63 +1,45 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.UUID;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class eg1 implements wp {
-    public final CastDevice a;
-    public final yrh b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class eg1 implements ye9 {
+    public final /* synthetic */ mg1 a;
 
-    public /* synthetic */ eg1(fa7 fa7Var) {
-        this.a = (CastDevice) fa7Var.b;
-        this.b = (yrh) fa7Var.c;
-        this.c = (Bundle) fa7Var.d;
+    public eg1(mg1 mg1Var) {
+        this.a = mg1Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
-    
-        if (r3 == r1) goto L24;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof eg1)) {
-            return false;
-        }
-        eg1 eg1Var = (eg1) obj;
-        if (m1h.a(this.a, eg1Var.a)) {
-            Bundle bundle = eg1Var.c;
-            Bundle bundle2 = this.c;
-            if (bundle2 != null && bundle != null) {
-                if (bundle2.size() == bundle.size()) {
-                    Set<String> keySet = bundle2.keySet();
-                    if (keySet.containsAll(bundle.keySet())) {
-                        for (String str : keySet) {
-                            if (!m1h.a(bundle2.get(str), bundle.get(str))) {
-                                break;
-                            }
-                        }
-                        if (m1h.a(this.d, eg1Var.d)) {
-                            return true;
-                        }
-                    }
-                }
+    @Override // ye9
+    public final void f(int i, View view) {
+        boolean z = view instanceof ig1;
+        mg1 mg1Var = this.a;
+        if (!z) {
+            if (view instanceof gg1) {
+                mg1Var.l0(true);
+                return;
             }
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+        ig1 ig1Var = (ig1) view;
+        g1d g1dVar = ig1Var.w;
+        if (g1dVar == null || ig1Var.r) {
+            return;
+        }
+        if (g1dVar.editable && mg1Var.y == 0) {
+            mg1Var.b.E0(0);
+            mg1Var.l0(true);
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mg1Var.getResourceProvider(), mg1Var.getParentActivity());
+        String M0 = ki6.M0(g1dVar.active ? 2131743113 : 2131743120, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = ki6.M0(g1dVar.active ? 2131743111 : 2131743118, null);
+        alertDialog$Builder.j(ki6.M0(g1dVar.active ? 2131748967 : 2131744909, null), new no((Object) this, (Object) g1dVar, i, (Object) view, (byte) 2));
+        alertDialog$Builder.g(ki6.M0(2131752532, null), new pn0((byte) 22));
+        alertDialog$Builder.o();
     }
 }

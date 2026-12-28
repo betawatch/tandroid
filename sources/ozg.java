@@ -1,37 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ozg extends jcg {
-    private static final ozg zzb;
-    private int zzd;
-    private int zzf;
-    private hdg zze = ukg.e;
-    private String zzg = "";
+public final class ozg implements mz7 {
+    public static final ozg a = new ozg();
 
     static {
-        ozg ozgVar = new ozg();
-        zzb = ozgVar;
-        jcg.k(ozg.class, ozgVar);
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
     }
 
-    @Override // jcg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new alg(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new ozg();
-        }
-        if (i2 == 4) {
-            return new lzf(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

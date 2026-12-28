@@ -1,59 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rqd extends View {
-    public static final /* synthetic */ int c = 0;
-    public final Paint a;
-    public int[] b;
+public final class rqd extends TLMethod {
+    public ArrayList<b9c> admins = new ArrayList<>();
+    public h2c channel;
+    public hub events_filter;
+    public int flags;
+    public int limit;
+    public long max_id;
+    public long min_id;
+    public String q;
 
-    public rqd(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = an.M(5.0f);
-        float M2 = an.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
-            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle(sin, cos, M, paint);
-            d += 1.0471975511965976d;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        j6d j6dVar;
+        if (-309659827 != i) {
+            j6dVar = null;
+        } else {
+            j6dVar = new j6d();
+            j6dVar.events = new ArrayList<>();
+            j6dVar.chats = new ArrayList<>();
+            j6dVar.users = new ArrayList<>();
         }
+        return (j6d) TLObject.TLdeserialize("channels.adminLogResults", j6dVar, inputSerializedData, i, z);
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(oo6.M0(2131751938, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.getAdminLog";
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(62.0f), TLObject.FLAG_30));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(870184064);
+        int flag = TLObject.setFlag(this.flags, 1, this.events_filter != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.q);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.events_filter.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.admins);
+        }
+        outputSerializedData.writeInt64(this.max_id);
+        outputSerializedData.writeInt64(this.min_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

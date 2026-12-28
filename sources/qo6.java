@@ -1,49 +1,69 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qo6 {
-    public static final qo6 b = a(new Locale[0]);
-    public final so6 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qo6 extends View implements tie {
+    public final TextPaint a;
+    public final Paint b;
+    public final String c;
+    public final Rect d;
+    public View e;
 
-    public qo6(so6 so6Var) {
-        this.a = so6Var;
+    public qo6(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        this.d = new Rect();
+        this.c = ki6.M0(2131748366, null);
+        textPaint.setTextSize(nm.M(14.0f));
+        updateColors();
     }
 
-    public static qo6 a(Locale... localeArr) {
-        return Build.VERSION.SDK_INT >= 24 ? new qo6(new to6(dk0.e(localeArr))) : new qo6(new ro6(localeArr));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        View view = this.e;
+        Rect rect = this.d;
+        float width = view != null ? ((((getWidth() - rect.width()) - nm.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f : nm.M(64.0f);
+        Paint paint = this.b;
+        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - nm.M(8.0f)) - width, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - nm.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + nm.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + nm.M(8.0f) + width, getHeight() / 2.0f, paint);
+        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + getHeight()) / 2.0f, this.a);
     }
 
-    public static qo6 b(String str) {
-        if (str == null || str.isEmpty()) {
-            return b;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.e;
+        if (view != null) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), TLObject.FLAG_30);
         }
-        String[] split = str.split(",", -1);
-        int length = split.length;
-        Locale[] localeArr = new Locale[length];
-        for (int i = 0; i < length; i++) {
-            String str2 = split[i];
-            int i2 = po6.a;
-            localeArr[i] = Locale.forLanguageTag(str2);
-        }
-        return a(localeArr);
+        super.onMeasure(i, i2);
+        String str = this.c;
+        this.a.getTextBounds(str, 0, str.length(), this.d);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qo6) {
-            return this.a.equals(((qo6) obj).a);
-        }
-        return false;
+    public void setMeasureAfter(View view) {
+        this.e = view;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // tie
+    public final void updateColors() {
+        this.a.setColor(aje.v0(null, aje.s6, false));
+        this.b.setColor(aje.v0(null, aje.rj, false));
+        invalidate();
     }
 
-    public final String toString() {
-        return this.a.toString();
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

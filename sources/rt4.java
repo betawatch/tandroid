@@ -1,28 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class rt4 {
-    public final String a;
-    public final int b = 2;
-    public final Runnable c;
-    public final float d;
-    public final float e;
-    public final rp f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class rt4 implements axe {
+    public final axe a;
 
-    public rt4(String str, float f, float f2, rp rpVar) {
-        this.a = str;
-        this.d = f;
-        this.e = f2;
-        this.f = rpVar;
+    public rt4(axe axeVar) {
+        this.a = axeVar;
     }
 
-    public rt4(String str) {
-        this.a = str;
+    @Override // axe
+    public void a(long j, int i, int i2, int i3, zwe zweVar) {
+        this.a.a(j, i, i2, i3, zweVar);
     }
 
-    public rt4(String str, Runnable runnable) {
-        this.a = str;
-        this.c = runnable;
+    @Override // axe
+    public void b(z68 z68Var, int i, int i2) {
+        this.a.b(z68Var, i, i2);
+    }
+
+    @Override // axe
+    public int c(z83 z83Var, int i, boolean z) {
+        return this.a.c(z83Var, i, z);
+    }
+
+    @Override // axe
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override // axe
+    public void e(int i, z68 z68Var) {
+        this.a.e(i, z68Var);
+    }
+
+    @Override // axe
+    public int f(z83 z83Var, int i, boolean z) {
+        return this.a.f(z83Var, i, z);
+    }
+
+    @Override // axe
+    public void g(dt4 dt4Var) {
+        this.a.g(dt4Var);
     }
 }

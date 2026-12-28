@@ -1,90 +1,206 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class m1b extends View {
+    public final TextPaint a;
+    public final ad6 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
-    public /* synthetic */ m1b(FrameLayout frameLayout, double d, double d2, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+    public m1b(Context context) {
+        super(context);
+        this.h = nm.M(6.0f);
+        this.n = nm.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(nm.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(nm.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(nm.M(9.66f)));
+        this.b = new ad6(true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                n1b n1bVar = (n1b) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, oo6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = jq6.c(d2, d);
-                        n1bVar.O = c;
-                        if (c == null) {
-                            n1bVar.O = "";
-                        } else {
-                            n1bVar.O = "🌊 " + ((Object) n1bVar.O);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        n1bVar.O = sb.toString();
-                        String b = jq6.b(address.getCountryCode());
-                        if (b != null && o24.g(b) != null) {
-                            n1bVar.O = b + " " + ((Object) n1bVar.O);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                an.h3(new m1b(n1bVar, d, d2, (byte) 1));
-                break;
-            case 1:
-                n1b n1bVar2 = (n1b) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                n1bVar2.L = d3;
-                n1bVar2.M = d4;
-                n1bVar2.K = false;
-                CharSequence charSequence = n1bVar2.O;
-                j4b j4bVar = n1bVar2.d;
-                CharSequence m = o24.m(charSequence, j4bVar.getPaint().getFontMetricsInt(), false, null, 0);
-                n1bVar2.O = m;
-                j4bVar.l(m, false);
-                break;
-            default:
-                ((z72) this.b).w0(this.c, this.d);
-                break;
+    public final void a(int i, dmc dmcVar) {
+        if (dmcVar == null || dmcVar.from_id == null || !(dmcVar.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(8);
+            return;
         }
+        setVisibility(0);
+        long e = b6f.h(i).e();
+        long n = fj3.n(dmcVar.from_id);
+        long n2 = fj3.n(dmcVar.gift.owner_id);
+        if (e == n) {
+            set(nm.X2(ki6.a0(null, null, dmcVar.gift.crafted ? 2131749297 : 2131749298, ki6.r(dmcVar.date, false))));
+        } else if (e == n2) {
+            set(nm.X2(ki6.a0(null, null, 2131749264, fj3.r(i, n), ki6.r(dmcVar.date, false))));
+        } else {
+            set(nm.X2(ki6.a0(null, null, 2131749263, fj3.r(i, n), fj3.r(i, n2), ki6.r(dmcVar.date, false))));
+        }
+    }
+
+    public final void b(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
+            return;
+        }
+        this.e = new StaticLayout(charSequence, this.a, i - nm.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        ad6 ad6Var = this.b;
+        ad6Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        ad6Var.e = i2;
+        ad6Var.f = i3;
+        if (this.f) {
+            ad6Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            ad6Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), ad6Var);
+            ad6Var.a();
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, nm.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
+                        break;
+                    }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
+                }
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -nm.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            ad6 ad6Var = this.b;
+            canvas.drawPath(ad6Var, paint);
+            int q1 = aje.q1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(q1);
+            canvas.drawPath(ad6Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            b(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + nm.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(xa7 xa7Var) {
+        TLRPC.Message message;
+        if (xa7Var == null || (message = xa7Var.k) == null || message.action == null) {
+            setVisibility(8);
+            return;
+        }
+        int i = xa7Var.K1;
+        long e = b6f.h(i).e();
+        ibc ibcVar = xa7Var.k.action;
+        if (ibcVar instanceof cec) {
+            setVisibility(8);
+            return;
+        }
+        if (!(ibcVar instanceof gec)) {
+            setVisibility(8);
+            return;
+        }
+        gec gecVar = (gec) ibcVar;
+        cic cicVar = gecVar.from_id;
+        if (cicVar == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = fj3.n(cicVar);
+        long n2 = fj3.n(gecVar.peer);
+        if (e == n) {
+            set(nm.X2(ki6.a0(null, null, (gecVar.craft || gecVar.gift.crafted) ? 2131749297 : 2131749298, ki6.r(xa7Var.k.date, false))));
+        } else if (e == n2) {
+            set(nm.X2(ki6.a0(null, null, 2131749264, fj3.r(i, n), ki6.r(xa7Var.k.date, false))));
+        } else {
+            set(nm.X2(ki6.a0(null, null, 2131749263, fj3.r(i, n), fj3.r(i, n2), ki6.r(xa7Var.k.date, false))));
+        }
+        setVisibility(0);
+    }
+
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        b(getMeasuredWidth(), charSequence);
     }
 }

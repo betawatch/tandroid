@@ -1,37 +1,10 @@
 // default package
 
-import android.content.Context;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w78 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ bqd d;
-    public final /* synthetic */ v78 e;
-
-    public /* synthetic */ w78(Context context, int i, bqd bqdVar, v78 v78Var, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = bqdVar;
-        this.e = v78Var;
-    }
-
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        v78 v78Var = this.e;
-        switch (b) {
-            case 0:
-                w51 j = v78Var.j();
-                w88.v(this.b, this.c, this.d, j, (String) obj, null);
-                break;
-            default:
-                w51 j2 = v78Var.j();
-                w88.v(this.b, this.c, this.d, j2, (String) obj, null);
-                break;
-        }
-    }
+public final class w78 {
+    public AnimatorSet a;
+    public float b;
 }

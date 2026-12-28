@@ -1,101 +1,40 @@
 // default package
 
-import android.media.AudioAttributes;
-import android.os.Build;
-import android.os.Bundle;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class c20 {
-    public static final c20 i = new c20(0, 0, 1, 1, false, 0, true);
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public final boolean g;
-    public AudioAttributes h;
+public final /* synthetic */ class c20 implements cs8 {
+    public final /* synthetic */ byte a;
 
-    static {
-        String str = ufe.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
+    public /* synthetic */ c20(byte b) {
+        this.a = b;
     }
 
-    public c20(int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.e = i6;
-        this.f = z;
-        this.g = z2;
-    }
-
-    public static c20 a(Bundle bundle) {
-        String str = j;
-        int i2 = bundle.containsKey(str) ? bundle.getInt(str) : 0;
-        String str2 = k;
-        int i3 = bundle.containsKey(str2) ? bundle.getInt(str2) : 0;
-        String str3 = l;
-        int i4 = bundle.containsKey(str3) ? bundle.getInt(str3) : 1;
-        String str4 = m;
-        int i5 = bundle.containsKey(str4) ? bundle.getInt(str4) : 1;
-        String str5 = n;
-        int i6 = bundle.containsKey(str5) ? bundle.getInt(str5) : 0;
-        String str6 = o;
-        boolean z = bundle.containsKey(str6) ? bundle.getBoolean(str6) : false;
-        String str7 = p;
-        return new c20(i2, i3, i4, i5, z, i6, bundle.containsKey(str7) ? bundle.getBoolean(str7) : true);
-    }
-
-    public final AudioAttributes b() {
-        AudioAttributes audioAttributes = this.h;
-        if (audioAttributes != null) {
-            return audioAttributes;
+    @Override // cs8
+    public final boolean apply(Object obj) {
+        switch (this.a) {
+            case 0:
+                return !((d20) obj).a.m;
+            case 1:
+                return ((Map.Entry) obj).getKey() != null;
+            case 2:
+                return ((String) obj) != null;
+            case 3:
+                return ((db4) obj).b != null;
+            case 4:
+                return ((db4) obj).c != null;
+            case 5:
+                qy5 qy5Var = (qy5) obj;
+                return qy5Var.b.equals("com.apple.iTunes") && qy5Var.c.equals("iTunSMPB");
+            case 6:
+                return pph.a(((ky3) obj).a, new c20((byte) 9));
+            case 7:
+                return pph.a(((ky3) obj).a, new c20((byte) 8));
+            case 8:
+                return !((jy3) obj).f.b.isEmpty();
+            default:
+                return !((jy3) obj).f.a.isEmpty();
         }
-        AudioAttributes.Builder usage = new AudioAttributes.Builder().setContentType(this.a).setFlags(this.b).setUsage(this.c);
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            te.y(usage, this.d);
-            te.D(usage, this.g);
-        }
-        if (i2 >= 32) {
-            b20.b(usage, this.e);
-            b20.a(usage, this.f);
-        }
-        AudioAttributes build = usage.build();
-        this.h = build;
-        return build;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c20.class == obj.getClass()) {
-            c20 c20Var = (c20) obj;
-            if (this.a == c20Var.a && this.b == c20Var.b && this.c == c20Var.c && this.d == c20Var.d && this.e == c20Var.e && this.f == c20Var.f && this.g == c20Var.g) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0);
     }
 }

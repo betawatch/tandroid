@@ -1,46 +1,101 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ys1 extends AnimatorListenerAdapter {
-    public int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ qx1 d;
+public final class ys1 extends d0i {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ys1(qx1 qx1Var, boolean z, Runnable runnable) {
-        this.d = qx1Var;
-        this.b = z;
-        this.c = runnable;
+    public /* synthetic */ ys1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        qx1 qx1Var = this.d;
-        qx1Var.l6 = true;
-        ((e) qx1Var).fragmentBeginToShow = true;
-        qx1Var.Ea = null;
-        if (this.b) {
-            qx1Var.Ta = false;
+    @Override // d0i
+    public final void a(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yv1 yv1Var = (yv1) obj;
+                yv1Var.T9 = !z;
+                if (z) {
+                    if (yv1Var.E9 != null) {
+                        yv1Var.Qc(0.0f);
+                        yv1Var.E9 = null;
+                    }
+                    yv1Var.F9 = false;
+                    yv1Var.L9 = false;
+                    tt1 tt1Var = yv1Var.N9;
+                    if (tt1Var != null) {
+                        nm.r(tt1Var.L);
+                        tt1Var.a();
+                    }
+                }
+                yv1Var.wd();
+                break;
+            case 1:
+                qb7 qb7Var = (qb7) obj;
+                lb7 lb7Var = qb7Var.e;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = qb7Var.s;
+                wb7 wb7Var = qb7Var.g0;
+                if (wb7Var.s) {
+                    if (!z) {
+                        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                            break;
+                        }
+                    } else if (lb7Var.v - lb7Var.u <= gj7.w1(wb7Var.x).r4.d2.f()) {
+                        jhe jheVar = lb7Var.W;
+                        xa7 a = qb7Var.a(jheVar != null ? ((od2) jheVar).getMessageObject() : null);
+                        bb7 bb7Var = wb7Var.d;
+                        if (bb7Var.d == null) {
+                            int i = lb7Var.u;
+                            bb7Var.e = i;
+                            int i2 = lb7Var.v;
+                            bb7Var.f = i2;
+                            bb7Var.d = pv1.b(i, i2, a);
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(qb7Var.M);
+                            break;
+                        }
+                    } else {
+                        qb7Var.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                bf8 bf8Var = (bf8) obj;
+                xe8 xe8Var = bf8Var.u1;
+                boolean w = bf8Var.o0.c0.w();
+                qkb qkbVar = ((hkb) xe8Var).d;
+                qkbVar.m1 = w;
+                qkbVar.U();
+                break;
         }
-        aVar = ((e) qx1Var).actionBar;
-        aVar.invalidate();
-        qx1Var.q1.invalidate();
-        an.i3(new sq1(this, (byte) 6), 32L);
-        this.c.run();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = q28.f(i).p(null, this.a, true);
+    @Override // d0i
+    public final void b() {
+        a aVar;
+        a aVar2;
+        switch (this.a) {
+            case 0:
+                yv1 yv1Var = (yv1) this.b;
+                aVar = ((e) yv1Var).actionBar;
+                if (aVar != null) {
+                    aVar2 = ((e) yv1Var).actionBar;
+                    if (aVar2.D()) {
+                        yv1Var.S5(false);
+                    }
+                }
+                yv1Var.o6();
+                yv1Var.R3.j(58, 0L, null);
+                break;
+        }
     }
 }

@@ -1,33 +1,19 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class spe implements ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ Intent c;
-
-    public /* synthetic */ spe(Activity activity, Intent intent, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = intent;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum spe extends vre {
+    public spe() {
+        super("ScriptDataEscapeStartDash", 20);
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        Intent intent = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                activity.startActivity(intent);
-                break;
-            default:
-                activity.startActivity(intent);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        if (!xl1Var.m('-')) {
+            fpeVar.c = vre.f;
+        } else {
+            fpeVar.f('-');
+            fpeVar.a(vre.Q);
         }
     }
 }

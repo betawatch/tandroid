@@ -1,36 +1,30 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ht3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mt3 b;
-    public final /* synthetic */ String c;
+public final class ht3 extends dm1 {
+    public float[] l;
 
-    public /* synthetic */ ht3(mt3 mt3Var, String str, byte b) {
-        this.a = b;
-        this.b = mt3Var;
-        this.c = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        mt3 mt3Var = this.b;
-        switch (b) {
-            case 0:
-                mt3Var.D(str);
-                break;
-            default:
-                mt3Var.O = str;
-                gs3 gs3Var = new gs3(o6e.B0(o6e.G0(str, null, null)), 0L, null, false);
-                gs3Var.e = str;
-                gs3Var.f = R.drawable.outline_ai_translate2;
-                mt3Var.b(gs3Var);
-                break;
+    @Override // dm1
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((cm1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
+        }
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((cm1) this.d.get(i2)).e;
+            float[] fArr = this.l;
+            if (j == j3) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = j / j3;
+            }
         }
     }
 }

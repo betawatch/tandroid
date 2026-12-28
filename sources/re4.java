@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class re4 {
-    public final long a;
-    public final bx4 b;
-    public final bx4 c;
-    public final String d;
-    public final String e;
+import java.util.ArrayList;
 
-    public re4(long j, bx4 bx4Var, bx4 bx4Var2, String str, String str2) {
-        this.a = j;
-        this.b = bx4Var;
-        this.c = bx4Var2;
-        this.d = str;
-        this.e = str2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class re4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg b;
+
+    public /* synthetic */ re4(tg tgVar, byte b) {
+        this.a = b;
+        this.b = tgVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tg tgVar = this.b;
+        switch (b) {
+            case 0:
+                ((af4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
+                break;
+            case 1:
+                ((af4) tgVar.c).a(tgVar.b, -3, (ArrayList) tgVar.d);
+                break;
+            default:
+                ((af4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
+                break;
+        }
     }
 }

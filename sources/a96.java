@@ -1,50 +1,78 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class a96 extends qx1 {
-    public boolean je;
-    public final /* synthetic */ boolean ke;
-    public final /* synthetic */ long le;
-    public final /* synthetic */ b96 me;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class a96 extends c4 {
+    public static final Parcelable.Creator<a96> CREATOR = new sbg((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final c53 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a96(b96 b96Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.me = b96Var;
-        this.ke = z;
-        this.le = j;
-        this.je = false;
-    }
-
-    public final void ae(long j, TLRPC.Chat chat) {
-        if (an.G1(getParentActivity())) {
-            xld.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.me.K0);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public a96() {
+        this(false, r1.toString(), false, null);
+        Locale locale = Locale.getDefault();
+        Pattern pattern = gf1.a;
+        StringBuilder sb = new StringBuilder(20);
+        sb.append(locale.getLanguage());
+        String country = locale.getCountry();
+        if (!TextUtils.isEmpty(country)) {
+            sb.append('-');
+            sb.append(country);
+        }
+        String variant = locale.getVariant();
+        if (!TextUtils.isEmpty(variant)) {
+            sb.append('-');
+            sb.append(variant);
         }
     }
 
-    @Override // qx1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.je || !this.ke) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.je = true;
-        wp7 messagesController = getMessagesController();
-        long j = this.le;
-        TLRPC.Chat O0 = messagesController.O0(Long.valueOf(j));
-        if (xg2.h(O0)) {
-            p51 K = w51.b0(this).K(R.raw.contact_check, oo6.M0(2131748713, null), oo6.M0(2131748712, null), new yi2(this, j, O0, (byte) 27));
-            K.s = false;
-            K.k(true);
-        } else {
-            p51 Q = w51.b0(this).Q(R.raw.contact_check, 36, oo6.M0(2131748713, null));
-            Q.s = false;
-            Q.k(true);
+        if (!(obj instanceof a96)) {
+            return false;
         }
+        a96 a96Var = (a96) obj;
+        return this.a == a96Var.a && gf1.d(this.b, a96Var.b) && this.c == a96Var.c && gf1.d(this.d, a96Var.d);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.l(parcel, 3, this.b);
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        wwh.k(parcel, 5, this.d, i);
+        wwh.s(parcel, r);
+    }
+
+    public a96(boolean z, String str, boolean z2, c53 c53Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = c53Var;
     }
 }

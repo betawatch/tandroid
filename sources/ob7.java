@@ -1,55 +1,37 @@
 // default package
 
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ob7 implements ac7, bc7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gc7 b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ob7 implements ye9 {
+    public final /* synthetic */ qb7 a;
 
-    public /* synthetic */ ob7(gc7 gc7Var, int i, byte b) {
-        this.a = b;
-        this.b = gc7Var;
-        this.c = i;
+    public ob7(qb7 qb7Var) {
+        this.a = qb7Var;
     }
 
-    @Override // bc7
-    public final void a(kw8 kw8Var, l97 l97Var, List list) {
-        byte b = this.a;
-        int i = this.c;
-        gc7 gc7Var = this.b;
-        switch (b) {
-            case 1:
-                kw8Var.Z(gc7Var.f(l97Var, kw8Var, i), list);
-                break;
-            case 2:
-                if (list.size() != 1) {
-                    kw8Var.r0(list, gc7Var.f(l97Var, kw8Var, i), gc7Var.f(l97Var, kw8Var, i + 1));
-                    break;
-                } else {
-                    kw8Var.A0(gc7Var.f(l97Var, kw8Var, i), (x57) list.get(0));
-                    break;
-                }
-            default:
-                kw8Var.Z(gc7Var.f(l97Var, kw8Var, i), list);
-                break;
+    @Override // ye9
+    public final void f(int i, View view) {
+        qb7 qb7Var = this.a;
+        if (qb7Var.a != 1 || qb7Var.r.f.size() <= 1) {
+            return;
         }
-    }
-
-    @Override // ac7
-    public final void f(kw8 kw8Var, l97 l97Var) {
-        byte b = this.a;
-        int i = this.c;
-        gc7 gc7Var = this.b;
-        switch (b) {
-            case 0:
-                kw8Var.W(gc7Var.f(l97Var, kw8Var, i));
-                break;
-            default:
-                kw8Var.O(gc7Var.f(l97Var, kw8Var, i));
-                break;
+        int j1 = ((xa7) qb7Var.r.f.get(i)).j1();
+        boolean z = qb7Var.r.g.get(j1, false);
+        boolean z2 = !z;
+        if (qb7Var.r.g.size() == 1 && z) {
+            return;
         }
+        za7 za7Var = qb7Var.r;
+        if (z) {
+            za7Var.g.delete(j1);
+        } else {
+            za7Var.g.put(j1, z2);
+        }
+        if (view instanceof od2) {
+            ((od2) view).B3(z2, z2, true);
+        }
+        qb7Var.l(true);
     }
 }

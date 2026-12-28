@@ -1,69 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rp4 extends ImageView {
+public final class rp4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ tp4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rp4(Object obj, Context context, int i, byte b) {
-        super(context);
+    public /* synthetic */ rp4(tp4 tp4Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = tp4Var;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tp4 tp4Var = this.b;
+        switch (b) {
             case 0:
-                super.onDraw(canvas);
-                sp4 sp4Var = (sp4) this.c;
-                un6 un6Var = sp4Var.s;
-                if (sp4Var.r) {
-                    int i = this.b / 2;
-                    un6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    un6Var.draw(canvas);
+                View view = tp4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    sp4 sp4Var = tp4Var.s;
+                    sp4Var.getClass();
+                    System.currentTimeMillis();
+                    sp4Var.c = false;
+                    tp4Var.s.a();
                     break;
                 }
                 break;
             default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                if (accessibilityEvent.getEventType() == 32768) {
-                    ((kk5) ((in5) this.c).d).k1.x(this.b, true);
+                View view2 = tp4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    sp4 sp4Var2 = tp4Var.s;
+                    sp4Var2.b = false;
+                    sp4Var2.a();
                     break;
                 }
                 break;
-            default:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return drawable == ((sp4) this.c).s || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
         }
     }
 }

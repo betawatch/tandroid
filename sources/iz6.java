@@ -1,129 +1,85 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class iz6 extends t0b {
-    public final /* synthetic */ jz6 n2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class iz6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Uri a;
+    public final String b;
+    public final fz6 c;
+    public final zy6 d;
+    public final List e;
+    public final String f;
+    public final dv5 g;
+    public final long h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iz6(jz6 jz6Var, Context context, long j, l0b l0bVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, jz6 jz6Var2, hz6 hz6Var, bqd bqdVar, go0 go0Var) {
-        super(context, j, l0bVar, 0, null, chatFull, userFull, i, 0, jz6Var2, hz6Var, 0, bqdVar, go0Var);
-        this.n2 = jz6Var;
+    static {
+        String str = t7f.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    @Override // t0b
-    public final boolean I() {
-        jz6 jz6Var = this.n2;
-        return jz6Var.l0() || jz6Var.a == 3;
-    }
-
-    @Override // t0b
-    public final void P0(SparseArray sparseArray) {
-        int size = sparseArray.size();
-        jz6 jz6Var = this.n2;
-        jz6Var.w = sparseArray;
-        y71 y71Var = jz6Var.R;
-        if (y71Var != null) {
-            y71Var.setEnabled(size > 0);
-            jz6Var.R.c(size, true);
-            if (jz6Var.V.getClosestTab() == 8) {
-                jz6Var.R.i(oo6.G(size, "ArchiveStories", new Object[0]), true, true);
-            }
+    public iz6(Uri uri, String str, fz6 fz6Var, zy6 zy6Var, List list, String str2, dv5 dv5Var, long j2) {
+        this.a = uri;
+        this.b = sm7.n(str);
+        this.c = fz6Var;
+        this.d = zy6Var;
+        this.e = list;
+        this.f = str2;
+        this.g = dv5Var;
+        bv5 p2 = dv5.p();
+        for (int i2 = 0; i2 < dv5Var.size(); i2++) {
+            mz6 mz6Var = (mz6) dv5Var.get(i2);
+            lz6 lz6Var = new lz6();
+            lz6Var.a = mz6Var.a;
+            lz6Var.b = mz6Var.b;
+            lz6Var.c = mz6Var.c;
+            lz6Var.d = mz6Var.d;
+            lz6Var.e = mz6Var.e;
+            lz6Var.f = mz6Var.f;
+            lz6Var.g = mz6Var.g;
+            p2.c(new kz6(lz6Var));
         }
+        p2.g();
+        this.h = j2;
     }
 
-    @Override // t0b
-    public final void X0(boolean z) {
-        int i;
-        jz6 jz6Var = this.n2;
-        Activity parentActivity = jz6Var.getParentActivity();
-        i = ((e) jz6Var).classGuid;
-        an.C2(parentActivity, i);
-    }
-
-    @Override // t0b
-    public final void Y0() {
-        super.Y0();
-        this.n2.n0();
-    }
-
-    @Override // t0b
-    public final void Z0(float f) {
-        jz6 jz6Var = this.n2;
-        if (jz6Var.a != 1) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i = Math.round(f - 8.0f) > 0 ? 1 : 0;
-        lw6 lw6Var = jz6Var.N;
-        if (lw6Var != null && jz6Var.P != i) {
-            jz6Var.P = i;
-            lw6Var.r(jz6Var.O[i], true);
+        if (!(obj instanceof iz6)) {
+            return false;
         }
-        jz6Var.o0(true);
+        iz6 iz6Var = (iz6) obj;
+        return this.a.equals(iz6Var.a) && Objects.equals(this.b, iz6Var.b) && Objects.equals(this.c, iz6Var.c) && Objects.equals(this.d, iz6Var.d) && this.e.equals(iz6Var.e) && Objects.equals(this.f, iz6Var.f) && this.g.equals(iz6Var.g) && this.h == iz6Var.h;
     }
 
-    @Override // t0b
-    public final int getInitialTab() {
-        return this.n2.W;
-    }
-
-    @Override // t0b
-    public final String getStoriesHashtag() {
-        return this.n2.h;
-    }
-
-    @Override // t0b
-    public final String getStoriesHashtagUsername() {
-        return this.n2.n;
-    }
-
-    @Override // t0b
-    public final boolean k0() {
-        jz6 jz6Var = this.n2;
-        return jz6Var.a == 0 && jz6Var.e == jz6Var.getUserConfig().e() && jz6Var.f == 0;
-    }
-
-    @Override // t0b
-    public final boolean l0() {
-        return this.n2.l0();
-    }
-
-    @Override // t0b
-    public final boolean n0() {
-        return this.n2.a == 2;
-    }
-
-    @Override // t0b
-    public final boolean q() {
-        return !this.n2.l0();
-    }
-
-    @Override // t0b
-    public final void r1(boolean z) {
-        if (this.r1 != z) {
-            super.r1(z);
-            jz6 jz6Var = this.n2;
-            if (jz6Var.l0()) {
-                if (z) {
-                    x1(null);
-                }
-                this.C1 = z;
-            }
-            bp0 bp0Var = jz6Var.S;
-            if (bp0Var != null) {
-                bp0Var.a(z, true);
-            }
-        }
-    }
-
-    @Override // t0b
-    public final boolean y0() {
-        return this.n2.l0();
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        fz6 fz6Var = this.c;
+        int hashCode3 = (hashCode2 + (fz6Var == null ? 0 : fz6Var.hashCode())) * 31;
+        zy6 zy6Var = this.d;
+        int hashCode4 = (this.e.hashCode() + ((hashCode3 + (zy6Var == null ? 0 : zy6Var.hashCode())) * 31)) * 31;
+        return (int) (((this.g.hashCode() + ((hashCode4 + (this.f != null ? r0.hashCode() : 0)) * 31)) * 31 * 31) + this.h);
     }
 }

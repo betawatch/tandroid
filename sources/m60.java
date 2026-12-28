@@ -1,29 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Handler;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface m60 {
-    void D();
+public final class m60 {
+    public final Handler a;
+    public final l60 b;
+    public final /* synthetic */ n60 c;
 
-    void K();
+    public m60(n60 n60Var) {
+        this.c = n60Var;
+        Handler r = t7f.r(null);
+        this.a = r;
+        l60 l60Var = new l60(this);
+        this.b = l60Var;
+        n60Var.a.registerStreamEventCallback(new k60(r, (byte) 0), l60Var);
+    }
 
-    void K0();
-
-    void N0(long j, int i, long j2);
-
-    void Z(jgg jggVar);
-
-    void h(int i);
-
-    void k(boolean z);
-
-    void k0();
-
-    void n(long j);
-
-    void n0(Exception exc);
-
-    void o0();
-
-    void s0(jgg jggVar);
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
+    }
 }

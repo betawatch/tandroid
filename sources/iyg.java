@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class iyg {
-    public static cf6 a(t05 t05Var) {
-        jgg jggVar = jgg.c;
-        k9a k9aVar = new k9a();
-        k9aVar.a = t05Var;
-        k9aVar.b = jggVar;
-        return k9aVar;
+public final class iyg implements mz7 {
+    public static final iyg a = new iyg();
+
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
     }
 
-    public static pzb b(t05 t05Var) {
-        t05Var.getClass();
-        return new pzb(t05Var);
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

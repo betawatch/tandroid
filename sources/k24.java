@@ -1,15 +1,32 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class k24 extends Drawable {
-    public boolean a = false;
-    public int b = TLObject.FLAG_28;
+public final class k24 extends cg0 {
+    public final /* synthetic */ n24 K;
 
-    public abstract boolean a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k24(n24 n24Var, Context context) {
+        super(context);
+        this.K = n24Var;
+    }
 
-    public abstract void b();
+    @Override // android.view.View
+    public final void invalidate() {
+        if (ep5.b(this)) {
+            return;
+        }
+        super.invalidate();
+        this.K.f();
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (ep5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
+    }
 }

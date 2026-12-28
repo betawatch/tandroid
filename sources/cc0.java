@@ -1,31 +1,40 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cc0 extends m43 {
-    public final List a;
+public final class cc0 {
+    public final String a;
+    public final String b;
 
-    public cc0(List list) {
-        this.a = list;
+    public cc0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            i1g.h("Null version");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof m43)) {
+        if (!(obj instanceof cc0)) {
             return false;
         }
-        return this.a.equals(((cc0) ((m43) obj)).a);
+        cc0 cc0Var = (cc0) obj;
+        return this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return h50.k(sb, this.b, "}");
     }
 }

@@ -1,42 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class s87 {
-    public abstract void e(x87 x87Var);
+import android.graphics.RectF;
+import android.view.View;
 
-    public void h(z87 z87Var, x87 x87Var, int i) {
-        g(x87Var);
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface s87 {
+    boolean a();
 
-    public void j(z87 z87Var, x87 x87Var, int i) {
-        i();
-    }
+    void b(vta vtaVar, r7 r7Var);
 
-    public void a() {
-    }
+    boolean c(r7 r7Var, RectF rectF);
 
-    public void b() {
-    }
+    boolean d();
 
-    public void c() {
-    }
+    boolean f();
 
-    public void i() {
-    }
+    boolean g(r7 r7Var);
 
-    public void d(x87 x87Var) {
-    }
+    int getButtonsGlassBackgroundColor();
 
-    public void f(x87 x87Var) {
-    }
+    an0 getButtonsGlassColorProvider();
 
-    public void g(x87 x87Var) {
-    }
+    int getMenuAnchorTint();
 
-    public void k(x87 x87Var) {
-    }
+    int getMenuDimAlpha();
 
-    public void l(b97 b97Var) {
-    }
+    int getMenuExtraBelow();
+
+    an0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuLiftedClipTop();
+
+    View getMenuLiftedView();
+
+    int getMenuMaxHeight();
+
+    wie getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    vta getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    float j(RectF rectF);
+
+    boolean k();
+
+    boolean l(r7 r7Var);
+
+    in0 m(vta vtaVar);
+
+    boolean n();
+
+    void setMenuGlassFrostedProgress(float f);
 }

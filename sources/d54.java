@@ -2,342 +2,213 @@
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.os.SystemClock;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.regex.Pattern;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class d54 extends FrameLayout {
-    public final nj6 a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final n09 e;
-    public final t7 f;
-    public final boolean h;
-    public final hx0 n;
-    public TLRPC.TL_messages_stickerSet r;
-    public boolean s;
-    public float w;
-    public ValueAnimator x;
-    public final /* synthetic */ h54 y;
+public final class d54 extends ImageView {
+    public int a;
+    public boolean b;
+    public nn c;
+    public cn d;
+    public i44 e;
+    public float f;
+    public ValueAnimator h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d54(h54 h54Var, Context context, boolean z) {
+    public d54(Context context) {
         super(context);
-        float f;
-        float f2;
-        float f3;
-        this.y = h54Var;
-        this.n = new hx0(this, (byte) 4);
-        final byte b = 0;
-        this.s = false;
-        this.w = 0.0f;
-        this.h = z;
-        final byte b2 = 1;
-        if (z) {
-            f = 32.0f;
-        } else {
-            Pattern pattern = h54.O1;
-            float f4 = 8.0f;
-            if (aee.h(h54Var.a).p()) {
-                f2 = 28.0f;
-                f3 = 16.0f;
+        setScaleType(ImageView.ScaleType.CENTER);
+        int i = aje.c6;
+        wu9 W = aje.W(aje.v0(null, i, false), nm.M(2.0f), nm.M(2.0f));
+        yje M = cke.M(i);
+        setBackground(W);
+        cke.j(this, W, null, M, null);
+    }
+
+    public final void a(jz3 jz3Var, boolean z) {
+        setImageDrawable(jz3Var);
+        this.b = z;
+    }
+
+    public final void b(nn nnVar, int i) {
+        this.c = nnVar;
+        cn cnVar = null;
+        if (nnVar != null) {
+            if (nnVar.standard) {
+                i = 8;
             } else {
-                f3 = 16.0f;
-                f2 = 28.0f;
-                n09 n09Var = new n09(an.M(4.0f), h54Var.K0, context, false);
-                this.e = n09Var;
-                n09Var.b(oo6.M0(2131743325, null), new View.OnClickListener(this) { // from class: b54
-                    public final /* synthetic */ d54 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        d54 d54Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                h54 h54Var2 = d54Var.y;
-                                h54Var2.J1 = SystemClock.elapsedRealtime();
-                                h54Var2.D0();
-                                break;
-                            case 1:
-                                h54.A0(d54Var.n, d54Var.r, true, null, null);
-                                d54Var.a(true, true);
-                                break;
-                            case 2:
-                                hx0 hx0Var = d54Var.n;
-                                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = d54Var.r;
-                                f24 f24Var = new f24(d54Var, (byte) 7);
-                                Pattern pattern2 = h54.O1;
-                                if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
-                                    c57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, f24Var, true);
-                                }
-                                d54Var.a(false, true);
-                                break;
-                            default:
-                                d54Var.f.U(null, null);
-                                break;
-                        }
-                    }
-                }, false);
-                n09Var.setIcon(R.raw.unlock_icon);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) n09Var.getIconView().getLayoutParams();
-                marginLayoutParams.leftMargin = an.M(1.0f);
-                marginLayoutParams.topMargin = an.M(1.0f);
-                int M = an.M(20.0f);
-                marginLayoutParams.height = M;
-                marginLayoutParams.width = M;
-                ((ViewGroup.MarginLayoutParams) n09Var.getTextView().getLayoutParams()).leftMargin = an.M(3.0f);
-                n09Var.getChildAt(0).setPadding(an.M(8.0f), 0, an.M(8.0f), 0);
-                addView(n09Var, hyg.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-                n09Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(an.M(28.0f), TLObject.FLAG_30));
-                f4 = (an.M(16.0f) + n09Var.getMeasuredWidth()) / an.p;
+                int i2 = nnVar.cacheType;
+                if (i2 >= 0) {
+                    i = i2;
+                }
             }
-            float f5 = f4;
-            TextView textView = new TextView(context);
-            this.c = textView;
-            textView.setTypeface(an.o());
-            hrd.X(textView, fqd.Bi, h54Var.K0);
-            int i = fqd.xi;
-            f3a e = xpd.e(fqd.u0(i, h54Var.K0), 14.0f);
-            drd M2 = hrd.M(i);
-            drd e2 = hrd.e(i);
-            bqd bqdVar = h54Var.K0;
-            textView.setBackground(e);
-            hrd.j(textView, e, M2, e2, bqdVar);
-            textView.setText(oo6.M0(2131754479, null));
-            textView.setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
-            textView.setGravity(17);
-            textView.setOnClickListener(new View.OnClickListener(this) { // from class: b54
-                public final /* synthetic */ d54 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b3 = b2;
-                    d54 d54Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            h54 h54Var2 = d54Var.y;
-                            h54Var2.J1 = SystemClock.elapsedRealtime();
-                            h54Var2.D0();
-                            break;
-                        case 1:
-                            h54.A0(d54Var.n, d54Var.r, true, null, null);
-                            d54Var.a(true, true);
-                            break;
-                        case 2:
-                            hx0 hx0Var = d54Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = d54Var.r;
-                            f24 f24Var = new f24(d54Var, (byte) 7);
-                            Pattern pattern2 = h54.O1;
-                            if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
-                                c57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, f24Var, true);
-                            }
-                            d54Var.a(false, true);
-                            break;
-                        default:
-                            d54Var.f.U(null, null);
-                            break;
-                    }
-                }
-            });
-            addView(textView, hyg.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-            textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(an.M(f2), TLObject.FLAG_30));
-            float max = Math.max(f5, (an.M(f3) + textView.getMeasuredWidth()) / an.p);
-            TextView textView2 = new TextView(context);
-            this.d = textView2;
-            textView2.setTypeface(an.o());
-            hrd.X(textView2, i, h54Var.K0);
-            f3a W = fqd.W(fqd.u0(i, h54Var.K0) & 268435455, 4, 4);
-            drd g = hrd.g(i, 15);
-            bqd bqdVar2 = h54Var.K0;
-            textView2.setBackground(W);
-            hrd.j(textView2, W, null, g, bqdVar2);
-            textView2.setText(oo6.M0(2131744308, null));
-            textView2.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
-            textView2.setGravity(17);
-            final byte b3 = 2;
-            textView2.setOnClickListener(new View.OnClickListener(this) { // from class: b54
-                public final /* synthetic */ d54 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b32 = b3;
-                    d54 d54Var = this.b;
-                    switch (b32) {
-                        case 0:
-                            h54 h54Var2 = d54Var.y;
-                            h54Var2.J1 = SystemClock.elapsedRealtime();
-                            h54Var2.D0();
-                            break;
-                        case 1:
-                            h54.A0(d54Var.n, d54Var.r, true, null, null);
-                            d54Var.a(true, true);
-                            break;
-                        case 2:
-                            hx0 hx0Var = d54Var.n;
-                            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = d54Var.r;
-                            f24 f24Var = new f24(d54Var, (byte) 7);
-                            Pattern pattern2 = h54.O1;
-                            if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
-                                c57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, f24Var, true);
-                            }
-                            d54Var.a(false, true);
-                            break;
-                        default:
-                            d54Var.f.U(null, null);
-                            break;
-                    }
-                }
-            });
-            textView2.setClickable(false);
-            addView(textView2, hyg.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-            textView2.setScaleX(0.0f);
-            textView2.setScaleY(0.0f);
-            textView2.setAlpha(0.0f);
-            textView2.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(an.M(f2), TLObject.FLAG_30));
-            f = Math.max(max, (an.M(f3) + textView2.getMeasuredWidth()) / an.p);
+            TLRPC.Document document = nnVar.document;
+            int i3 = b6f.w0;
+            cnVar = document != null ? cn.l(i3, i, document) : cn.m(i3, nnVar.documentId, null, i);
         }
-        float f6 = f;
-        Pattern pattern2 = h54.O1;
-        nj6 nj6Var = new nj6(context, h54Var.K0);
-        this.a = nj6Var;
-        nj6Var.setPadding(an.M(2.0f), 0, an.M(2.0f), 0);
-        nj6Var.setTypeface(an.o());
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        nj6Var.setEllipsize(truncateAt);
-        nj6Var.setSingleLine(true);
-        nj6Var.setLines(1);
-        hrd.G(nj6Var, fqd.D6, h54Var.K0);
-        hrd.X(nj6Var, fqd.d5, h54Var.K0);
-        if (!z) {
-            nj6Var.setTextSize(1, 17.0f);
-            addView(nj6Var, hyg.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
-            TextView textView3 = new TextView(context);
-            this.b = textView3;
-            textView3.setTextSize(1, 13.0f);
-            hrd.X(textView3, fqd.k5, h54Var.K0);
-            textView3.setEllipsize(truncateAt);
-            textView3.setSingleLine(true);
-            textView3.setLines(1);
-            addView(textView3, hyg.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+        cn cnVar2 = this.d;
+        if (cnVar2 == cnVar) {
             return;
         }
-        nj6Var.setTextSize(1, 20.0f);
-        addView(nj6Var, hyg.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
-        t7 t7Var = new t7(context, null, 0, fqd.u0(fqd.sj, h54Var.K0), false, h54Var.K0);
-        this.f = t7Var;
-        t7Var.setLongClickEnabled(false);
-        t7Var.setSubMenuOpenSide(2);
-        t7Var.setIcon(R.drawable.ic_ab_other);
-        int i2 = fqd.wj;
-        f3a d0 = fqd.d0(fqd.u0(i2, h54Var.K0), 1, -1);
-        drd M3 = hrd.M(i2);
-        bqd bqdVar3 = h54Var.K0;
-        t7Var.setBackground(d0);
-        hrd.j(t7Var, d0, null, M3, bqdVar3);
-        addView(t7Var, hyg.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (h54Var.v0 / an.p), 0.0f));
-        t7Var.e(1, R.drawable.msg_share, oo6.M0(2131744299, null));
-        t7Var.e(2, R.drawable.msg_link, oo6.M0(2131751685, null));
-        final byte b4 = 3;
-        t7Var.setOnClickListener(new View.OnClickListener(this) { // from class: b54
-            public final /* synthetic */ d54 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b4;
-                d54 d54Var = this.b;
-                switch (b32) {
-                    case 0:
-                        h54 h54Var2 = d54Var.y;
-                        h54Var2.J1 = SystemClock.elapsedRealtime();
-                        h54Var2.D0();
-                        break;
-                    case 1:
-                        h54.A0(d54Var.n, d54Var.r, true, null, null);
-                        d54Var.a(true, true);
-                        break;
-                    case 2:
-                        hx0 hx0Var = d54Var.n;
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = d54Var.r;
-                        f24 f24Var = new f24(d54Var, (byte) 7);
-                        Pattern pattern22 = h54.O1;
-                        if (hx0Var != null && tL_messages_stickerSet != null && hx0Var.getFragmentView() != null) {
-                            c57.e0(hx0Var.getCurrentAccount()).k2(hx0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, hx0Var, null, true, true, f24Var, true);
-                        }
-                        d54Var.a(false, true);
-                        break;
-                    default:
-                        d54Var.f.U(null, null);
-                        break;
-                }
-            }
-        });
-        t7Var.setDelegate(new tx3(h54Var, (byte) 5));
-        t7Var.setContentDescription(oo6.M0(2131754834, null));
+        if (cnVar2 != null && isAttachedToWindow()) {
+            this.d.o(this);
+        }
+        this.d = cnVar;
+        if (cnVar != null && isAttachedToWindow()) {
+            this.d.b(this);
+        }
+        invalidate();
     }
 
-    public final void a(boolean z, boolean z2) {
-        TextView textView;
-        if (this.s != z) {
-            this.s = z;
-            ValueAnimator valueAnimator = this.x;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.x = null;
-            }
-            TextView textView2 = this.c;
-            if (textView2 == null || (textView = this.d) == null) {
-                return;
-            }
-            textView2.setClickable(!z);
-            textView.setClickable(z);
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new uu1(this, (byte) 25));
-                this.x.setInterpolator(c93.h);
-                this.x.setDuration(250L);
-                this.x.start();
-                return;
-            }
-            this.w = z ? 1.0f : 0.0f;
-            textView2.setScaleX(z ? 0.0f : 1.0f);
-            textView2.setScaleY(z ? 0.0f : 1.0f);
-            textView2.setAlpha(z ? 0.0f : 1.0f);
-            textView.setScaleX(z ? 1.0f : 0.0f);
-            textView.setScaleY(z ? 1.0f : 0.0f);
-            textView.setAlpha(z ? 1.0f : 0.0f);
+    public nn getSpan() {
+        return this.c;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.b(this);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.o(this);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0143  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x015a  */
+    @Override // android.widget.ImageView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        long j;
+        if (isPressed()) {
+            float f3 = this.f;
+            if (f3 != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / nm.r) / 100.0f) + f3;
+                this.f = min;
+                this.f = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        float f4 = ((1.0f - this.f) * 0.2f) + 0.8f;
+        canvas.save();
+        canvas.scale(f4, f4, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.d == null || !(getParent() instanceof h44)) {
+            return;
+        }
+        h44 h44Var = (h44) getParent();
+        cn cnVar = this.d;
+        t54 t54Var = h44Var.m3;
+        int paddingTop = getPaddingTop() + ((int) (getHeight() * 0.03f));
+        Rect rect = nm.Q;
+        rect.set(getPaddingLeft(), paddingTop, getWidth() - getPaddingRight(), ((getMeasuredHeight() + paddingTop) - getPaddingBottom()) - getPaddingTop());
+        float f5 = this.f;
+        float f6 = f5 != 0.0f ? (((1.0f - f5) * 0.2f) + 0.8f) * 1.0f : 1.0f;
+        if (t54Var.x2 > 0 && SystemClock.elapsedRealtime() - t54Var.x2 < h44Var.I1() && t54Var.v2 >= 0 && t54Var.w2 >= 0) {
+            int U = RecyclerView.U(this);
+            int i = t54Var.v2;
+            int i2 = U - i;
+            int i3 = t54Var.w2 - i;
+            if (i2 >= 0 && i2 < i3) {
+                h63 h63Var = h63.g;
+                long elapsedRealtime = SystemClock.elapsedRealtime() - t54Var.x2;
+                t54 t54Var2 = h44Var.m3;
+                long min2 = Math.min(55, t54Var2.w2 - t54Var2.v2) * 40;
+                f = 1.0f;
+                long max = elapsedRealtime / Math.max(600L, min2);
+                if (max < 0) {
+                    j = 0;
+                } else {
+                    j = 1;
+                    if (max <= 1) {
+                        j = max;
+                    }
+                }
+                float interpolation = h63Var.getInterpolation(j);
+                float f7 = i3;
+                float f8 = f7 / 4.0f;
+                float s = nm.s(interpolation, i2, f7, f8);
+                int i4 = i3 / 4;
+                f6 *= (h44Var.k3.getInterpolation(nm.s(interpolation, i2 + i4, i3 + i4, f8)) * 0.5f) + 0.5f;
+                f2 = s * 1.0f;
+                cnVar.setAlpha((int) (f2 * 255.0f));
+                cnVar.setBounds(rect);
+                cnVar.setColorFilter(t54Var.h2);
+                if (f6 != f) {
+                    cnVar.draw(canvas);
+                    return;
+                }
+                canvas.save();
+                canvas.scale(f6, f6, rect.centerX(), rect.centerY());
+                cnVar.draw(canvas);
+                canvas.restore();
+                return;
+            }
+        }
+        f = 1.0f;
+        f2 = 1.0f;
+        cnVar.setAlpha((int) (f2 * 255.0f));
+        cnVar.setBounds(rect);
+        cnVar.setColorFilter(t54Var.h2);
+        if (f6 != f) {
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.view.View");
+    }
+
+    @Override // android.widget.ImageView, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.h ? 42.0f : 56.0f), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.h) != null) {
+                valueAnimator.removeAllListeners();
+                this.h.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.f;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.h = ofFloat;
+                ofFloat.addUpdateListener(new ht1(this, (byte) 28));
+                this.h.addListener(new ch2((Object) this, (byte) 22));
+                h50.p(5.0f, this.h);
+                this.h.setDuration(350L);
+                this.h.start();
+            }
+        }
     }
 }

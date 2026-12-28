@@ -1,53 +1,40 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class z54 implements hx5 {
-    public eqd a;
-    public TLRPC.TL_theme b;
-    public TLRPC.TL_chatThemeUniqueGift c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class z54 implements hz2, Serializable {
+    public static final z54 a = new z54();
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-        if (tL_chatThemeUniqueGift != null) {
-            return tL_chatThemeUniqueGift.gift.gift_id;
-        }
-        return 0L;
+    @Override // hz2
+    public final fz2 get(gz2 gz2Var) {
+        gz2Var.getClass();
+        return null;
     }
 
-    public final TLRPC.ThemeSettings b(int i) {
-        ArrayList<TLRPC.ThemeSettings> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme == null) {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-            if (tL_chatThemeUniqueGift != null) {
-                arrayList = tL_chatThemeUniqueGift.theme_settings;
-            }
-            return null;
-        }
-        arrayList = tL_theme.settings;
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
-        }
-        return null;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // hz2
+    public final hz2 minusKey(gz2 gz2Var) {
+        gz2Var.getClass();
+        return this;
+    }
+
+    @Override // hz2
+    public final hz2 plus(hz2 hz2Var) {
+        hz2Var.getClass();
+        return hz2Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // hz2
+    public final Object fold(Object obj, kx4 kx4Var) {
+        return obj;
     }
 }

@@ -1,25 +1,26 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum zgc implements TLEnum {
-    a(1948046307),
-    b(577556219),
-    c(116234636),
-    d(-702884114),
-    e(1923290508);
+public final class zgc extends ugc {
+    public cic peer;
 
-    private final int constructor;
-
-    zgc(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "notifyPeer";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-1613493288);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

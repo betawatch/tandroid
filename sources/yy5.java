@@ -1,236 +1,476 @@
 // default package
 
-import android.net.Uri;
-import android.os.AsyncTask;
-import java.io.ByteArrayOutputStream;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.UnknownHostException;
-import org.json.JSONArray;
-import org.telegram.messenger.a;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.os.Handler;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.Surface;
+import android.view.TextureView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Intro;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglRenderer;
+import org.webrtc.ThreadUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yy5 extends AsyncTask {
-    public final zy5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final /* synthetic */ lz5 e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yy5 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public yy5(lz5 lz5Var, zy5 zy5Var) {
-        this.e = lz5Var;
-        this.a = zy5Var;
-        this.d = Uri.parse(zy5Var.i.g).getQueryParameter("s") != null;
+    public /* synthetic */ yy5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00b9, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x00c3, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x00ee A[Catch: all -> 0x012e, TryCatch #5 {all -> 0x012e, blocks: (B:79:0x00e1, B:81:0x00e5, B:83:0x00eb, B:84:0x0114, B:101:0x00ee, B:103:0x00f2, B:104:0x00f5, B:106:0x00f9, B:108:0x00ff, B:110:0x010b, B:111:0x010e, B:113:0x0112), top: B:78:0x00e1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00e5 A[Catch: all -> 0x012e, TryCatch #5 {all -> 0x012e, blocks: (B:79:0x00e1, B:81:0x00e5, B:83:0x00eb, B:84:0x0114, B:101:0x00ee, B:103:0x00f2, B:104:0x00f5, B:106:0x00f9, B:108:0x00ff, B:110:0x010b, B:111:0x010e, B:113:0x0112), top: B:78:0x00e1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x011b A[Catch: all -> 0x011e, TRY_LEAVE, TryCatch #15 {all -> 0x011e, blocks: (B:87:0x0117, B:89:0x011b), top: B:86:0x0117 }] */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x012a A[Catch: Exception -> 0x012d, TRY_ENTER, TRY_LEAVE, TryCatch #2 {Exception -> 0x012d, blocks: (B:39:0x00cd, B:93:0x012a), top: B:2:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0120 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        ByteArrayOutputStream byteArrayOutputStream;
-        HttpURLConnection httpURLConnection;
-        int read;
-        int responseCode;
-        String str = null;
-        try {
-            try {
-                HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(this.a.i.g.replace("athumb://", "https://")).openConnection();
-                this.c = httpURLConnection2;
-                httpURLConnection2.setConnectTimeout(5000);
-                this.c.setReadTimeout(5000);
-                this.c.connect();
-                try {
-                    HttpURLConnection httpURLConnection3 = this.c;
-                    if (httpURLConnection3 != null && (responseCode = httpURLConnection3.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
-                        this.b = false;
-                    }
-                } catch (Exception e) {
-                    lk4.g(e, false);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v0, types: [eie] */
+    /* JADX WARN: Type inference failed for: r7v0, types: [eie] */
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        final byte b = 1;
+        switch (this.a) {
+            case 0:
+                az5 az5Var = (az5) this.b;
+                if (az5Var.M == null && surfaceTexture != null) {
+                    az5Var.M = new zy5(az5Var, surfaceTexture);
+                    Intro.onSurfaceChanged(i, i2, Math.min(i / 150.0f, i2 / 150.0f), 0);
+                    az5Var.M.postRunnable(new xy5(this, objArr == true ? 1 : 0));
+                    zy5 zy5Var = az5Var.M;
+                    zy5Var.postRunnable(zy5Var.x);
+                    break;
                 }
-                InputStream inputStream2 = this.c.getInputStream();
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-                    try {
-                        byte[] bArr = new byte[32768];
-                        while (!isCancelled() && (read = inputStream2.read(bArr)) > 0) {
-                            byteArrayOutputStream2.write(bArr, 0, read);
+                break;
+            case 1:
+                vm8 vm8Var = (vm8) this.b;
+                EglRenderer eglRenderer = vm8Var.a;
+                if (!vm8Var.c && vm8Var.b != surfaceTexture) {
+                    vm8Var.b = surfaceTexture;
+                    if (i > 0 && i2 > 0) {
+                        eglRenderer.setLayoutAspectRatio(i / i2);
+                    }
+                    eglRenderer.createEglSurface(surfaceTexture);
+                    break;
+                }
+                break;
+            case 2:
+                ov9 ov9Var = (ov9) this.b;
+                ov9Var.j.b("preview surface available: view=" + i + "x" + i2);
+                Handler handler = ov9Var.n;
+                if (ov9Var.V && handler != null && ov9Var.c.isAvailable()) {
+                    handler.post(new cv9(ov9Var, b));
+                    break;
+                }
+                break;
+            case 3:
+                kz9 kz9Var = (kz9) this.b;
+                kz9Var.u0 = new Surface(surfaceTexture);
+                kz9Var.v();
+                break;
+            case 4:
+                oxa oxaVar = (oxa) this.b;
+                if (oxaVar.f == null) {
+                    nxa nxaVar = new nxa(oxaVar, surfaceTexture, i, i2, new mxa(oxaVar, (byte) 1));
+                    oxaVar.f = nxaVar;
+                    nxaVar.start();
+                    break;
+                }
+                break;
+            case 5:
+                ((die) this.b).c.a(surfaceTexture, true);
+                break;
+            case 6:
+                final jie jieVar = (jie) this.b;
+                ArrayList arrayList = jieVar.c;
+                hie hieVar = jieVar.a;
+                if (hieVar != null) {
+                    hieVar.g();
+                    jieVar.a = null;
+                }
+                final Object[] objArr3 = objArr2 == true ? 1 : 0;
+                hie hieVar2 = new hie(surfaceTexture, new Runnable() { // from class: eie
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = objArr3;
+                        jie jieVar2 = jieVar;
+                        switch (b2) {
+                            case 0:
+                                jieVar2.invalidate();
+                                break;
+                            default:
+                                Boolean bool = jie.f;
+                                Runnable runnable = jieVar2.d;
+                                if (runnable != null) {
+                                    jieVar2.e = true;
+                                    jieVar2.d = null;
+                                    jie.b(runnable);
+                                    break;
+                                }
+                                break;
                         }
-                        this.b = false;
-                        JSONArray jSONArray = p4h.c(new String(byteArrayOutputStream2.toByteArray())).getJSONArray("results");
-                        if (jSONArray.length() > 0) {
-                            String string = jSONArray.getJSONObject(0).getString("artworkUrl100");
-                            if (this.d) {
-                                try {
-                                    HttpURLConnection httpURLConnection4 = this.c;
-                                    if (httpURLConnection4 != null) {
-                                        httpURLConnection4.disconnect();
-                                    }
-                                } catch (Throwable unused) {
+                    }
+                }, new Runnable() { // from class: eie
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        jie jieVar2 = jieVar;
+                        switch (b2) {
+                            case 0:
+                                jieVar2.invalidate();
+                                break;
+                            default:
+                                Boolean bool = jie.f;
+                                Runnable runnable = jieVar2.d;
+                                if (runnable != null) {
+                                    jieVar2.e = true;
+                                    jieVar2.d = null;
+                                    jie.b(runnable);
+                                    break;
                                 }
-                                if (inputStream2 != null) {
-                                    try {
-                                        inputStream2.close();
-                                    } catch (Throwable th) {
-                                        lk4.g(th, true);
-                                    }
-                                }
-                                try {
-                                    byteArrayOutputStream2.close();
-                                } catch (Exception unused2) {
-                                }
-                                return string;
-                            }
-                            str = string.replace("100x100", "600x600");
-                            try {
-                                HttpURLConnection httpURLConnection5 = this.c;
-                                if (httpURLConnection5 != null) {
-                                    httpURLConnection5.disconnect();
-                                }
-                            } catch (Throwable unused3) {
-                            }
+                                break;
+                        }
+                    }
+                }, i, i2);
+                jieVar.a = hieVar2;
+                hieVar2.a = h64.m(jieVar.getContext()).i();
+                if (!arrayList.isEmpty()) {
+                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                        iie iieVar = (iie) arrayList.get(i3);
+                        Bitmap bitmap = iieVar.e;
+                        if (bitmap != null) {
+                            jieVar.a.c(iieVar.f, bitmap, iieVar.c, iieVar.d);
                         } else {
-                            try {
-                                HttpURLConnection httpURLConnection6 = this.c;
-                                if (httpURLConnection6 != null) {
-                                    httpURLConnection6.disconnect();
-                                }
-                            } catch (Throwable unused4) {
-                            }
-                        }
-                        try {
-                            inputStream2.close();
-                        } catch (Throwable th2) {
-                            lk4.g(th2, true);
-                        }
-                        byteArrayOutputStream2.close();
-                    } catch (Throwable th3) {
-                        inputStream = inputStream2;
-                        th = th3;
-                        byteArrayOutputStream = byteArrayOutputStream2;
-                        try {
-                            if (th instanceof SocketTimeoutException) {
-                                if (th instanceof UnknownHostException) {
-                                    this.b = false;
-                                } else if (th instanceof SocketException) {
-                                    if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
-                                        this.b = false;
-                                    }
-                                } else if (th instanceof FileNotFoundException) {
-                                    this.b = false;
-                                }
-                            } else if (a.r()) {
-                                this.b = false;
-                            }
-                            lk4.g(th, false);
-                            try {
-                                httpURLConnection = this.c;
-                                if (httpURLConnection != null) {
-                                    httpURLConnection.disconnect();
-                                }
-                            } catch (Throwable unused5) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th4) {
-                                    lk4.g(th4, true);
-                                }
-                            }
-                            if (byteArrayOutputStream != null) {
-                                return null;
-                            }
-                            byteArrayOutputStream.close();
-                            return str;
-                        } catch (Throwable th5) {
-                            try {
-                                HttpURLConnection httpURLConnection7 = this.c;
-                                if (httpURLConnection7 != null) {
-                                    httpURLConnection7.disconnect();
-                                }
-                            } catch (Throwable unused6) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th6) {
-                                    lk4.g(th6, true);
-                                }
-                            }
-                            if (byteArrayOutputStream == null) {
-                                throw th5;
-                            }
-                            try {
-                                byteArrayOutputStream.close();
-                                throw th5;
-                            } catch (Exception unused7) {
-                                throw th5;
+                            ArrayList arrayList2 = iieVar.b;
+                            hie hieVar3 = jieVar.a;
+                            if (arrayList2 != null) {
+                                hieVar3.d(arrayList2, iieVar.d);
+                            } else {
+                                hieVar3.b(iieVar.g, iieVar.a, iieVar.d);
                             }
                         }
                     }
-                } catch (Throwable th7) {
-                    inputStream = inputStream2;
-                    th = th7;
-                    byteArrayOutputStream = null;
+                    arrayList.clear();
+                    Choreographer.getInstance().postFrameCallback(jieVar.b);
+                    break;
                 }
-            } catch (Exception unused8) {
-                return str;
-            }
-        } catch (Throwable th8) {
-            th = th8;
-            inputStream = null;
-            byteArrayOutputStream = null;
-            if (th instanceof SocketTimeoutException) {
-            }
-            lk4.g(th, false);
-            httpURLConnection = this.c;
-            if (httpURLConnection != null) {
-            }
-            if (inputStream != null) {
-            }
-            if (byteArrayOutputStream != null) {
-            }
+                break;
         }
-        return str;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onCancelled() {
-        this.e.s.b(new xy5(this, (byte) 0));
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                az5 az5Var = (az5) this.b;
+                zy5 zy5Var = az5Var.M;
+                if (zy5Var != null) {
+                    zy5Var.postRunnable(new xy5(zy5Var, b));
+                    az5Var.M = null;
+                }
+                return true;
+            case 2:
+                ((ov9) this.b).j.b("preview surface destroyed: active=" + ((ov9) this.b).V + ", stopping=" + ((ov9) this.b).Z);
+                if (((ov9) this.b).V && !((ov9) this.b).Z) {
+                    ((ov9) this.b).R(new IllegalStateException("Preview SurfaceTexture was destroyed"));
+                }
+                break;
+            case 1:
+                return true;
+            case 3:
+                kz9 kz9Var = (kz9) this.b;
+                Surface surface = kz9Var.u0;
+                kz9Var.u0 = null;
+                xg6 xg6Var = new xg6(surface, surfaceTexture, (byte) 3);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (!kz9Var.v0 || sharedInstance == null) {
+                    kz9Var.v0 = false;
+                    xg6Var.run();
+                } else {
+                    kz9Var.v0 = false;
+                    sharedInstance.setRtmpStreamVideoOutput(null, xg6Var);
+                }
+                return false;
+            case 4:
+                nxa nxaVar = ((oxa) this.b).f;
+                if (nxaVar != null) {
+                    nxaVar.a = false;
+                    ((oxa) this.b).f = null;
+                }
+                return true;
+            case 5:
+                ThreadUtils.checkIsOnMainThread();
+                ((die) this.b).c.f(null, true);
+                return false;
+            case 6:
+                jie jieVar = (jie) this.b;
+                hie hieVar = jieVar.a;
+                if (hieVar != null) {
+                    hieVar.g();
+                    jieVar.a = null;
+                }
+                Runnable runnable = jieVar.d;
+                if (runnable != null) {
+                    jieVar.d = null;
+                    jie.b(runnable);
+                }
+                return false;
+            default:
+                awf awfVar = (awf) this.b;
+                TextureView textureView = awfVar.d;
+                if (!awfVar.W) {
+                    return true;
+                }
+                if (awfVar.d0) {
+                    awfVar.r = (byte) 2;
+                }
+                textureView.setSurfaceTexture(surfaceTexture);
+                textureView.setVisibility(0);
+                awfVar.W = false;
+                return false;
+        }
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        lz5 lz5Var = this.e;
-        iv3 iv3Var = lz5Var.s;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        Handler handler;
+        switch (this.a) {
+            case 0:
+                if (((az5) this.b).M != null) {
+                    Intro.onSurfaceChanged(i, i2, Math.min(i / 150.0f, i2 / 150.0f), 0);
+                    return;
+                }
+                return;
+            case 1:
+                vm8 vm8Var = (vm8) this.b;
+                if (i <= 0 || i2 <= 0) {
+                    return;
+                }
+                vm8Var.a.setLayoutAspectRatio(i / i2);
+                return;
+            case 2:
+                ov9 ov9Var = (ov9) this.b;
+                ov9Var.j.b("preview surface size changed: view=" + i + "x" + i2);
+                ov9Var.f0();
+                return;
+            case 3:
+                return;
+            case 4:
+                nxa nxaVar = ((oxa) this.b).f;
+                if (nxaVar != null) {
+                    synchronized (nxaVar.e) {
+                        nxaVar.f = true;
+                        nxaVar.h = i;
+                        nxaVar.n = i2;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                return;
+            case 6:
+                hie hieVar = ((jie) this.b).a;
+                if (hieVar == null || (handler = hieVar.getHandler()) == null || !hieVar.b.get()) {
+                    return;
+                }
+                handler.sendMessage(handler.obtainMessage(1, i, i2));
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        long j;
+        long j2;
+        float f;
         byte b = 1;
-        if (str != null) {
-            iv3Var.b(new xe5(this, str, (byte) 19));
-        } else if (this.b) {
-            iv3Var.b(new py5(lz5Var, this.a.e, b));
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                ew9 ew9Var = ((ov9) this.b).v;
+                if (ew9Var != null) {
+                    long timestamp = surfaceTexture.getTimestamp();
+                    long j3 = ew9Var.I1;
+                    if (j3 != 0 && timestamp >= j3) {
+                        ew9Var.J1 = true;
+                    }
+                    if (ew9Var.D1) {
+                        ew9Var.Q1++;
+                        if (timestamp != ew9Var.S1) {
+                            ew9Var.R1++;
+                        }
+                        ew9Var.S1 = timestamp;
+                    }
+                }
+                if (((ov9) this.b).Y) {
+                    byte b2 = 0;
+                    ((ov9) this.b).Y = false;
+                    rv9 rv9Var = ((ov9) this.b).j;
+                    StringBuilder sb = new StringBuilder("camera switch first preview frame: path=");
+                    sb.append(((ov9) this.b).n0 ? "DUAL_ACTIVE" : "SEQUENTIAL");
+                    sb.append(", totalElapsedMs=");
+                    sb.append(ov9.y(((ov9) this.b).J0));
+                    rv9Var.b(sb.toString());
+                    ox9 ox9Var = (ox9) ((ov9) this.b).k.b;
+                    Handler handler = ox9Var.i;
+                    mk4 mk4Var = ox9Var.d;
+                    Objects.requireNonNull(mk4Var);
+                    handler.post(new fx9(mk4Var, b2));
+                }
+                long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                long timestamp2 = surfaceTexture.getTimestamp();
+                ov9 ov9Var = (ov9) this.b;
+                if (!ov9Var.C1 && ov9Var.e0) {
+                    ov9 ov9Var2 = (ov9) this.b;
+                    ov9Var2.C1 = true;
+                    ox9 ox9Var2 = (ox9) ov9Var2.k.b;
+                    Handler handler2 = ox9Var2.i;
+                    mk4 mk4Var2 = ox9Var2.d;
+                    Objects.requireNonNull(mk4Var2);
+                    handler2.post(new fx9(mk4Var2, b));
+                }
+                ov9 ov9Var3 = (ov9) this.b;
+                if (ov9Var3.K0 == 0) {
+                    ov9Var3.K0 = elapsedRealtimeNanos;
+                    rv9 rv9Var2 = ov9Var3.j;
+                    StringBuilder sb2 = new StringBuilder("preview frame delivery started: thread=");
+                    sb2.append(Thread.currentThread().getName());
+                    sb2.append(", view=");
+                    sb2.append(((ov9) this.b).c.getWidth());
+                    sb2.append("x");
+                    sb2.append(((ov9) this.b).c.getHeight());
+                    sb2.append(", buffer=");
+                    rx5 rx5Var = ((ov9) this.b).c;
+                    sb2.append(Math.max(1, Math.min(1080, Math.min(rx5Var.getWidth(), rx5Var.getHeight()))));
+                    sb2.append(", attached=");
+                    sb2.append(((ov9) this.b).c.isAttachedToWindow());
+                    sb2.append(", shown=");
+                    sb2.append(((ov9) this.b).c.isShown());
+                    sb2.append(", alpha=");
+                    sb2.append(((ov9) this.b).c.getAlpha());
+                    sb2.append(", hardwareAccelerated=");
+                    sb2.append(((ov9) this.b).c.isHardwareAccelerated());
+                    sb2.append(", displayRefreshRate=");
+                    sb2.append(((ov9) this.b).c.getDisplay() == null ? "unknown" : Float.valueOf(((ov9) this.b).c.getDisplay().getRefreshRate()));
+                    rv9Var2.b(sb2.toString());
+                }
+                ov9 ov9Var4 = (ov9) this.b;
+                long j4 = ov9Var4.M0;
+                if (j4 != 0) {
+                    long j5 = elapsedRealtimeNanos - j4;
+                    j = 0;
+                    ov9Var4.O0++;
+                    ov9Var4.P0 += j5;
+                    j2 = 1;
+                    double d = j5;
+                    ov9Var4.Q0 = (d * d) + ov9Var4.Q0;
+                    long j6 = ov9Var4.R0;
+                    if (j6 == 0 || j5 < j6) {
+                        ov9Var4.R0 = j5;
+                    }
+                    ov9Var4.S0 = Math.max(ov9Var4.S0, j5);
+                    if (j5 > 50000000) {
+                        ov9Var4.T0++;
+                    }
+                    if (j5 > 100000000) {
+                        ov9Var4.U0++;
+                    }
+                } else {
+                    j = 0;
+                    j2 = 1;
+                }
+                ov9 ov9Var5 = (ov9) this.b;
+                ov9Var5.M0 = elapsedRealtimeNanos;
+                long j7 = ov9Var5.N0;
+                if (timestamp2 > j7) {
+                    if (ov9Var5.W0 == j) {
+                        ov9Var5.W0 = timestamp2;
+                    }
+                    ov9Var5.X0 = timestamp2;
+                    ov9Var5.V0 += j2;
+                } else if (j7 != j) {
+                    ov9Var5.Y0 += j2;
+                }
+                ov9Var5.N0 = timestamp2;
+                ov9Var5.L0 += j2;
+                long j8 = elapsedRealtimeNanos - ov9Var5.K0;
+                if (j8 >= 5000000000L) {
+                    rx5 rx5Var2 = ov9Var5.c;
+                    long j9 = ov9Var5.X0 - ov9Var5.W0;
+                    if (j9 > j) {
+                        if (ov9Var5.V0 > j2) {
+                            f = ((r11 - j2) * 1.0E9f) / j9;
+                            ov9Var5.j.b("preview frame delivery: callbackFps=" + ((ov9Var5.L0 * 1.0E9f) / j8) + ", timestampFps=" + f + ", callbackIntervalMs={avg=" + ov9.d(ov9Var5.P0, ov9Var5.O0) + ", min=" + (ov9Var5.R0 / 1000000.0f) + ", max=" + (ov9Var5.S0 / 1000000.0f) + ", jitter=" + ov9.Y(ov9Var5.Q0, ov9Var5.P0, ov9Var5.O0) + "}, gaps={over50ms=" + ov9Var5.T0 + ", over100ms=" + ov9Var5.U0 + "}, nonMonotonicTimestamps=" + ov9Var5.Y0 + ", viewState={shown=" + rx5Var2.isShown() + ", alpha=" + rx5Var2.getAlpha() + ", windowVisibility=" + rx5Var2.getWindowVisibility() + "}");
+                            ov9Var5.T();
+                            ov9Var5.K0 = elapsedRealtimeNanos;
+                            break;
+                        }
+                    }
+                    f = 0.0f;
+                    ov9Var5.j.b("preview frame delivery: callbackFps=" + ((ov9Var5.L0 * 1.0E9f) / j8) + ", timestampFps=" + f + ", callbackIntervalMs={avg=" + ov9.d(ov9Var5.P0, ov9Var5.O0) + ", min=" + (ov9Var5.R0 / 1000000.0f) + ", max=" + (ov9Var5.S0 / 1000000.0f) + ", jitter=" + ov9.Y(ov9Var5.Q0, ov9Var5.P0, ov9Var5.O0) + "}, gaps={over50ms=" + ov9Var5.T0 + ", over100ms=" + ov9Var5.U0 + "}, nonMonotonicTimestamps=" + ov9Var5.Y0 + ", viewState={shown=" + rx5Var2.isShown() + ", alpha=" + rx5Var2.getAlpha() + ", windowVisibility=" + rx5Var2.getWindowVisibility() + "}");
+                    ov9Var5.T();
+                    ov9Var5.K0 = elapsedRealtimeNanos;
+                }
+                break;
+            case 3:
+                kz9 kz9Var = (kz9) this.b;
+                if (!kz9Var.x0) {
+                    kz9Var.x0 = true;
+                    nm.r(kz9Var.P0);
+                    kz9Var.w.setVisibility(8);
+                    kz9Var.x.setVisibility(8);
+                    kz9Var.p();
+                    kz9Var.j();
+                    break;
+                }
+                break;
+            case 4:
+            case 5:
+            case 6:
+                break;
+            default:
+                awf awfVar = (awf) this.b;
+                if (awfVar.r == 1) {
+                    awfVar.n.getViewTreeObserver().addOnPreDrawListener(new hb(this, (byte) 12));
+                    awfVar.n.invalidate();
+                    break;
+                }
+                break;
         }
-        iv3Var.b(new xy5(this, b));
+    }
+
+    private final void e(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void f(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void g(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void h(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void i(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void a(SurfaceTexture surfaceTexture, int i, int i2) {
+    }
+
+    private final void b(SurfaceTexture surfaceTexture, int i, int i2) {
+    }
+
+    private final void c(SurfaceTexture surfaceTexture, int i, int i2) {
+    }
+
+    private final void d(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

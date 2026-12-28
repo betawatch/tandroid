@@ -1,30 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kj6 b;
-    public final /* synthetic */ oj6 c;
+import android.content.Context;
 
-    public /* synthetic */ jj6(kj6 kj6Var, oj6 oj6Var, byte b) {
-        this.a = b;
-        this.b = kj6Var;
-        this.c = oj6Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class jj6 extends uqa {
+    public final /* synthetic */ qj6 n2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jj6(qj6 qj6Var, Context context, nqa nqaVar, qj6 qj6Var2, ij6 ij6Var, wie wieVar) {
+        super(context, 0L, nqaVar, 0, null, null, null, 8, 0, qj6Var2, ij6Var, 0, wieVar, null);
+        this.n2 = qj6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oj6 oj6Var = this.c;
-        kj6 kj6Var = this.b;
-        switch (b) {
-            case 0:
-                kj6Var.l(oj6Var, false);
-                break;
-            default:
-                kj6Var.l(oj6Var, false);
-                break;
-        }
+    @Override // uqa
+    public final boolean I() {
+        return true;
+    }
+
+    @Override // uqa
+    public final int P0() {
+        return 32;
+    }
+
+    @Override // uqa
+    public final int g1() {
+        return 3;
+    }
+
+    @Override // uqa
+    public final uac getStoriesArea() {
+        return this.n2.W0;
     }
 }

@@ -1,36 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class elc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.User> users;
-    public ArrayList<TLRPC.TL_messageViews> views;
+    public static final /* synthetic */ int a = 0;
+    public int date;
+    public long user_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.messageViews";
+        return "readParticipantDate";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.views = Vector.deserialize(inputSerializedData, new xhc((byte) 14), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1228606141);
-        Vector.serialize(outputSerializedData, this.views);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1246753138);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.date);
     }
 }

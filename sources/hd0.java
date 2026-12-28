@@ -1,57 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hd0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte e;
-    public final ea7 f;
+import android.app.Activity;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hd0(String str, String str2, String str3, String str4, int i, ea7 ea7Var) {
-        if (str == null) {
-            j9f.i("Null appIdentifier");
-            throw null;
-        }
-        this.a = str;
-        if (str2 == null) {
-            j9f.i("Null versionCode");
-            throw null;
-        }
-        this.b = str2;
-        if (str3 == null) {
-            j9f.i("Null versionName");
-            throw null;
-        }
-        this.c = str3;
-        if (str4 == null) {
-            j9f.i("Null installUuid");
-            throw null;
-        }
-        this.d = str4;
-        this.e = i;
-        this.f = ea7Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hd0 extends pd0 {
+    public final /* synthetic */ gd0 T;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hd0(qd0 qd0Var, Activity activity, gd0 gd0Var) {
+        super(qd0Var, activity);
+        this.T = gd0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof hd0) {
-            hd0 hd0Var = (hd0) obj;
-            return this.a.equals(hd0Var.a) && this.b.equals(hd0Var.b) && this.c.equals(hd0Var.c) && this.d.equals(hd0Var.d) && this.e == hd0Var.e && this.f == hd0Var.f;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
-    }
-
-    public final String toString() {
-        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+    @Override // pd0, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.T.invalidate();
     }
 }

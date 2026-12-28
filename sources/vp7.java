@@ -1,8 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class vp7 extends TLRPC.Updates {
+public final class vp7 {
+    public final n55 a;
+    public final long b;
+
+    public vp7(n55 n55Var, long j) {
+        this.a = n55Var;
+        this.b = j;
+    }
 }

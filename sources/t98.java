@@ -1,42 +1,50 @@
 // default package
 
-import android.os.Build;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t98 {
-    public final LaunchActivity a;
-    public final ArrayList b = new ArrayList();
-    public int c = TLObject.FLAG_31;
+public final class t98 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    public t98(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
-    public final void a() {
-        boolean isEmpty = this.b.isEmpty();
-        LaunchActivity launchActivity = this.a;
-        try {
-            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
-                int i = this.c;
-                if (i != Integer.MIN_VALUE) {
-                    launchActivity.setRequestedOrientation(i);
-                    this.c = TLObject.FLAG_31;
-                    return;
-                }
-                return;
-            }
-            if (this.c == Integer.MIN_VALUE) {
-                this.c = launchActivity.getRequestedOrientation();
-            }
-            if (launchActivity.getRequestedOrientation() != 1) {
-                launchActivity.setRequestedOrientation(1);
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(20.0f) : 0), getMeasuredHeight() - 1, aje.h0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setChecked(boolean z) {
+        this.c.setVisibility(z ? 0 : 4);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

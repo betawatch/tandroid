@@ -1,38 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ln5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ on5 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ln5 {
+    public final String a;
+    public Uri c;
+    public Uri d;
+    public boolean j;
+    public Boolean o;
+    public String p;
+    public String q;
+    public String t;
+    public final HashMap b = new HashMap();
+    public long e = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public ArrayList i = new ArrayList();
+    public long k = -9223372036854775807L;
+    public long l = -9223372036854775807L;
+    public ArrayList m = new ArrayList();
+    public ArrayList n = new ArrayList();
+    public long r = -9223372036854775807L;
+    public long s = -9223372036854775807L;
 
-    public /* synthetic */ ln5(on5 on5Var, byte b) {
-        this.a = b;
-        this.b = on5Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        on5 on5Var = this.b;
-        switch (b) {
-            case 0:
-                on5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                on5Var.invalidate();
-                break;
-            default:
-                on5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                on5Var.c = floatValue;
-                nl5 nl5Var = on5Var.n0;
-                nl5Var.t3.setAlpha(1.0f - floatValue);
-                gk5 gk5Var = nl5Var.G1;
-                gk5Var.setAlpha((1.0f - nl5Var.S3.c) * (gk5Var.getTag() != null ? 1.0f : 0.0f));
-                nl5Var.u1(nl5Var.r2);
-                on5Var.j();
-                break;
-        }
+    public ln5(String str) {
+        this.a = str;
     }
 }

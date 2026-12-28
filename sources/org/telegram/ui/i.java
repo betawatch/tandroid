@@ -2,33 +2,41 @@ package org.telegram.ui;
 
 import android.app.Activity;
 import android.view.MotionEvent;
-import android.webkit.WebView;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class i extends WebView {
-    public final /* synthetic */ j a;
+public final class i extends dff {
+    public final /* synthetic */ yw A0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i(j jVar, Activity activity) {
+    public i(yw ywVar, Activity activity) {
         super(activity);
-        this.a = jVar;
-        setFocusable(false);
+        this.A0 = ywVar;
     }
 
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        j jVar = this.a;
-        jVar.s = true;
-        TL_iv.pageBlockEmbed pageblockembed = jVar.w;
-        if (pageblockembed != null) {
-            if (pageblockembed.allow_scrolling) {
-                requestDisallowInterceptTouchEvent(true);
-            } else {
-                jVar.y.j0.requestDisallowInterceptTouchEvent(true);
-            }
+    @Override // dff, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        l lVar = this.A0.H;
+        if (motionEvent.getActionMasked() == 0) {
+            lVar.j0.requestDisallowInterceptTouchEvent(true);
+        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            lVar.j0.requestDisallowInterceptTouchEvent(false);
         }
-        return super.onTouchEvent(motionEvent);
+        lVar.h();
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // dff, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        l lVar = this.A0.H;
+        if (motionEvent.getActionMasked() == 0) {
+            lVar.j0.requestDisallowInterceptTouchEvent(true);
+        }
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
+            return onTouchEvent;
+        }
+        lVar.j0.requestDisallowInterceptTouchEvent(false);
+        return onTouchEvent;
     }
 }

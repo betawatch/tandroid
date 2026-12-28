@@ -1,1228 +1,414 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class qh6 extends ViewGroup {
-    public int H;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class qh6 extends Drawable {
+    public Rect A;
+    public final float[] B;
+    public final RectF C;
+    public boolean D;
+    public int E;
+    public Paint F;
+    public LinearGradient G;
+    public Matrix H;
     public int I;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public float h;
+    public Paint J;
+    public LinearGradient K;
+    public Matrix L;
+    public final wie a;
+    public long b;
+    public long c;
+    public LinearGradient d;
+    public LinearGradient e;
+    public final Matrix f;
+    public final Matrix g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
     public boolean n;
-    public int[] r;
-    public int[] s;
-    public Drawable w;
-    public int x;
-    public int y;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Integer r;
+    public int s;
+    public float t;
+    public float u;
+    public long v;
+    public final Paint w;
+    public final Paint x;
+    private Path y;
+    private Path z;
 
-    public qh6(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.a = true;
-        this.b = -1;
-        this.c = 0;
-        this.e = 8388659;
-        int[] iArr = li9.n;
-        sg8 T = sg8.T(context, attributeSet, iArr, i);
-        dme.k(this, context, iArr, attributeSet, (TypedArray) T.c, i);
-        TypedArray typedArray = (TypedArray) T.c;
-        int i2 = typedArray.getInt(1, -1);
-        if (i2 >= 0) {
-            setOrientation(i2);
+    public qh6() {
+        this.b = -1L;
+        this.c = -1L;
+        this.f = new Matrix();
+        this.g = new Matrix();
+        this.l = aje.b5;
+        this.m = aje.c5;
+        this.t = 1.0f;
+        this.u = 1.0f;
+        this.w = new Paint(1);
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.z = new Path();
+        this.B = new float[8];
+        this.C = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.p > 2.0f ? 2.0f : 1.0f);
+    }
+
+    public final void a() {
+        if (c() || d()) {
+            return;
         }
-        int i3 = typedArray.getInt(0, -1);
-        if (i3 >= 0) {
-            setGravity(i3);
+        this.c = SystemClock.elapsedRealtime();
+    }
+
+    public void b(Canvas canvas, Path path) {
+        canvas.drawPath(path, this.w);
+        if (this.n) {
+            canvas.drawPath(path, this.x);
         }
-        boolean z = typedArray.getBoolean(2, true);
-        if (!z) {
-            setBaselineAligned(z);
+    }
+
+    public final boolean c() {
+        return this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f;
+    }
+
+    public final boolean d() {
+        return this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:52:0x022a  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x02eb  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x030f  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x035a  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x03a4  */
+    /* JADX WARN: Removed duplicated region for block: B:79:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        long j;
+        boolean z;
+        float f;
+        boolean z2;
+        Path path;
+        boolean z3;
+        if (c()) {
+            return;
         }
-        this.h = typedArray.getFloat(4, -1.0f);
-        this.b = typedArray.getInt(3, -1);
-        this.n = typedArray.getBoolean(7, false);
-        setDividerDrawable(T.J(5));
-        this.H = typedArray.getInt(8, 0);
-        this.I = typedArray.getDimensionPixelSize(6, 0);
-        T.X();
-    }
-
-    public final void c(Canvas canvas, int i) {
-        this.w.setBounds(getPaddingLeft() + this.I, i, (getWidth() - getPaddingRight()) - this.I, this.y + i);
-        this.w.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return layoutParams instanceof ph6;
-    }
-
-    public final void d(Canvas canvas, int i) {
-        this.w.setBounds(i, getPaddingTop() + this.I, this.x + i, (getHeight() - getPaddingBottom()) - this.I);
-        this.w.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public ph6 generateDefaultLayoutParams() {
-        int i = this.d;
-        if (i == 0) {
-            return new ph6(-2, -2);
+        Rect bounds = getBounds();
+        Paint paint = this.w;
+        if (paint.getAlpha() <= 0) {
+            return;
         }
-        if (i == 1) {
-            return new ph6(-1, -2);
+        int width = bounds.width();
+        if (width <= 0) {
+            width = nm.M(200.0f);
         }
-        return null;
-    }
-
-    @Override // android.view.ViewGroup
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public ph6 generateLayoutParams(AttributeSet attributeSet) {
-        return new ph6(getContext(), attributeSet);
-    }
-
-    @Override // android.view.ViewGroup
-    /* renamed from: g, reason: merged with bridge method [inline-methods] */
-    public ph6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return new ph6(layoutParams);
-    }
-
-    @Override // android.view.View
-    public int getBaseline() {
-        int i;
-        if (this.b < 0) {
-            return super.getBaseline();
+        int min = (int) (Math.min(nm.M(400.0f), width) * this.t);
+        Integer num = this.o;
+        wie wieVar = this.a;
+        int intValue = num != null ? num.intValue() : aje.u0(this.l, wieVar);
+        Integer num2 = this.p;
+        int intValue2 = num2 != null ? num2.intValue() : aje.u0(this.m, wieVar);
+        Integer num3 = this.q;
+        int intValue3 = num3 != null ? num3.intValue() : aje.u0(this.l, wieVar);
+        Integer num4 = this.r;
+        int intValue4 = num4 != null ? num4.intValue() : aje.u0(this.m, wieVar);
+        LinearGradient linearGradient = this.d;
+        Matrix matrix = this.g;
+        Matrix matrix2 = this.f;
+        Paint paint2 = this.x;
+        if (linearGradient == null || min != this.s || intValue != this.h || intValue2 != this.i || intValue3 != this.j || intValue4 != this.k) {
+            this.s = min;
+            this.h = intValue;
+            this.i = intValue2;
+            float f2 = this.s;
+            int i = this.h;
+            Shader.TileMode tileMode = Shader.TileMode.REPEAT;
+            LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, f2, 0.0f, new int[]{i, this.i, i}, new float[]{0.0f, 0.67f, 1.0f}, tileMode);
+            this.d = linearGradient2;
+            linearGradient2.setLocalMatrix(matrix2);
+            paint.setShader(this.d);
+            this.j = intValue3;
+            this.k = intValue4;
+            float f3 = this.s;
+            int i2 = this.j;
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, f3, 0.0f, new int[]{i2, i2, this.k, i2}, new float[]{0.0f, 0.4f, 0.67f, 1.0f}, tileMode);
+            this.e = linearGradient3;
+            linearGradient3.setLocalMatrix(matrix);
+            paint2.setShader(this.e);
         }
-        int childCount = getChildCount();
-        int i2 = this.b;
-        if (childCount <= i2) {
-            zq4.h("mBaselineAlignedChildIndex of LinearLayout set to an index that is out of bounds.");
-            return 0;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = this.b;
+        if (j2 < 0) {
+            this.b = elapsedRealtime;
+            j = elapsedRealtime;
+        } else {
+            j = j2;
         }
-        View childAt = getChildAt(i2);
-        int baseline = childAt.getBaseline();
-        if (baseline == -1) {
-            if (this.b == 0) {
-                return -1;
-            }
-            zq4.h("mBaselineAlignedChildIndex of LinearLayout points to a View that doesn't know how to get its baseline.");
-            return 0;
+        long j3 = this.v;
+        if (j3 > 0) {
+            f = Math.min(1.0f, (elapsedRealtime - j) / j3) * this.s;
+            z = 3;
+        } else {
+            z = 3;
+            float pow = ((float) Math.pow((((elapsedRealtime - j) / 2000.0f) * this.u) / 4.0f, 0.8500000238418579d)) * 4.0f * nm.p;
+            float f4 = this.s;
+            f = (pow * f4) % f4;
         }
-        int i3 = this.c;
-        if (this.d == 1 && (i = this.e & q28.w1) != 48) {
-            if (i == 16) {
-                i3 = g09.h(((getBottom() - getTop()) - getPaddingTop()) - getPaddingBottom(), this.f, 2, i3);
-            } else if (i == 80) {
-                i3 = ((getBottom() - getTop()) - getPaddingBottom()) - this.f;
-            }
-        }
-        return i3 + ((LinearLayout.LayoutParams) ((ph6) childAt.getLayoutParams())).topMargin + baseline;
-    }
-
-    public int getBaselineAlignedChildIndex() {
-        return this.b;
-    }
-
-    public Drawable getDividerDrawable() {
-        return this.w;
-    }
-
-    public int getDividerPadding() {
-        return this.I;
-    }
-
-    public int getDividerWidth() {
-        return this.x;
-    }
-
-    public int getGravity() {
-        return this.e;
-    }
-
-    public int getOrientation() {
-        return this.d;
-    }
-
-    public int getShowDividers() {
-        return this.H;
-    }
-
-    public int getVirtualChildCount() {
-        return getChildCount();
-    }
-
-    public float getWeightSum() {
-        return this.h;
-    }
-
-    public final boolean h(int i) {
-        if (i == 0) {
-            return (this.H & 1) != 0;
-        }
-        int childCount = getChildCount();
-        int i2 = this.H;
-        if (i == childCount) {
-            return (i2 & 4) != 0;
-        }
-        if ((i2 & 2) != 0) {
-            for (int i3 = i - 1; i3 >= 0; i3--) {
-                if (getChildAt(i3).getVisibility() != 8) {
-                    return true;
+        float f5 = (elapsedRealtime - this.b) / 550.0f;
+        float interpolation = this.c > 0 ? 1.0f - h63.g.getInterpolation(Math.min(1.0f, (elapsedRealtime - r10) / 320.0f)) : 0.0f;
+        boolean d = d();
+        boolean z4 = false;
+        RectF rectF = this.C;
+        if (d) {
+            int max = Math.max(nm.M(200.0f), bounds.width() / 3);
+            if (interpolation < 1.0f) {
+                if (this.J == null) {
+                    this.J = new Paint(1);
+                    this.I = max;
+                    this.K = new LinearGradient(0.0f, 0.0f, max, 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                    Matrix matrix3 = new Matrix();
+                    this.L = matrix3;
+                    this.K.setLocalMatrix(matrix3);
+                    this.J.setShader(this.K);
+                    this.J.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                } else if (this.I != max) {
+                    this.I = max;
+                    LinearGradient linearGradient4 = new LinearGradient(0.0f, 0.0f, max, 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                    this.K = linearGradient4;
+                    linearGradient4.setLocalMatrix(this.L);
+                    this.J.setShader(this.K);
                 }
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int right;
-        int left;
-        int i;
-        if (this.w != null) {
-            int i2 = 0;
-            if (this.d == 1) {
-                int virtualChildCount = getVirtualChildCount();
-                while (i2 < virtualChildCount) {
-                    View childAt = getChildAt(i2);
-                    if (childAt != null && childAt.getVisibility() != 8 && h(i2)) {
-                        c(canvas, (childAt.getTop() - ((LinearLayout.LayoutParams) ((ph6) childAt.getLayoutParams())).topMargin) - this.y);
+                rectF.set(bounds);
+                rectF.inset(-paint2.getStrokeWidth(), -paint2.getStrokeWidth());
+                canvas.saveLayerAlpha(rectF, yv7.d4, 31);
+                z2 = true;
+                if (this.D) {
+                    int max2 = Math.max(nm.M(200.0f), bounds.width() / 3);
+                    if (f5 < 1.0f) {
+                        if (this.F == null) {
+                            z3 = true;
+                            this.F = new Paint(1);
+                            this.E = max2;
+                            this.G = new LinearGradient(0.0f, 0.0f, max2, 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                            Matrix matrix4 = new Matrix();
+                            this.H = matrix4;
+                            this.G.setLocalMatrix(matrix4);
+                            this.F.setShader(this.G);
+                            this.F.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                        } else {
+                            z3 = true;
+                            if (this.E != max2) {
+                                this.E = max2;
+                                LinearGradient linearGradient5 = new LinearGradient(0.0f, 0.0f, max2, 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                                this.G = linearGradient5;
+                                linearGradient5.setLocalMatrix(this.H);
+                                this.F.setShader(this.G);
+                            }
+                        }
+                        rectF.set(bounds);
+                        rectF.inset(-paint2.getStrokeWidth(), -paint2.getStrokeWidth());
+                        canvas.saveLayerAlpha(rectF, yv7.d4, 31);
+                        z4 = z3;
                     }
-                    i2++;
                 }
-                if (h(virtualChildCount)) {
-                    View childAt2 = getChildAt(virtualChildCount - 1);
-                    c(canvas, childAt2 == null ? (getHeight() - getPaddingBottom()) - this.y : childAt2.getBottom() + ((LinearLayout.LayoutParams) ((ph6) childAt2.getLayoutParams())).bottomMargin);
+                matrix2.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix2);
+                matrix.setTranslate(f, 0.0f);
+                this.e.setLocalMatrix(matrix);
+                path = this.y;
+                if (path == null) {
+                    Rect rect = this.A;
+                    if (rect == null || !rect.equals(bounds)) {
+                        this.z.rewind();
+                        this.A = bounds;
+                        rectF.set(bounds);
+                        this.z.addRoundRect(rectF, this.B, Path.Direction.CW);
+                    }
+                    path = this.z;
+                }
+                b(canvas, path);
+                if (z4) {
+                    canvas.save();
+                    int width2 = bounds.width() + this.E;
+                    this.H.setTranslate(bounds.left + ((f5 * (width2 + r2)) - this.E), 0.0f);
+                    this.G.setLocalMatrix(this.H);
+                    int strokeWidth = (int) paint2.getStrokeWidth();
+                    canvas.drawRect(bounds.left - strokeWidth, bounds.top - strokeWidth, bounds.right + strokeWidth, bounds.bottom + strokeWidth, this.F);
+                    canvas.restore();
+                    canvas.restore();
+                }
+                if (z2) {
+                    canvas.save();
+                    int width3 = bounds.width() + this.I;
+                    this.L.setTranslate(bounds.right - ((interpolation * (width3 + r1)) - this.I), 0.0f);
+                    this.K.setLocalMatrix(this.L);
+                    int strokeWidth2 = (int) paint2.getStrokeWidth();
+                    canvas.drawRect(bounds.left - strokeWidth2, bounds.top - strokeWidth2, bounds.right + strokeWidth2, bounds.bottom + strokeWidth2, this.J);
+                    canvas.restore();
+                    canvas.restore();
+                }
+                if (c()) {
+                    invalidateSelf();
                     return;
                 }
                 return;
             }
-            int virtualChildCount2 = getVirtualChildCount();
-            boolean a = aoe.a(this);
-            while (i2 < virtualChildCount2) {
-                View childAt3 = getChildAt(i2);
-                if (childAt3 != null && childAt3.getVisibility() != 8 && h(i2)) {
-                    ph6 ph6Var = (ph6) childAt3.getLayoutParams();
-                    d(canvas, a ? childAt3.getRight() + ((LinearLayout.LayoutParams) ph6Var).rightMargin : (childAt3.getLeft() - ((LinearLayout.LayoutParams) ph6Var).leftMargin) - this.x);
-                }
-                i2++;
-            }
-            if (h(virtualChildCount2)) {
-                View childAt4 = getChildAt(virtualChildCount2 - 1);
-                if (childAt4 != null) {
-                    ph6 ph6Var2 = (ph6) childAt4.getLayoutParams();
-                    if (a) {
-                        left = childAt4.getLeft() - ((LinearLayout.LayoutParams) ph6Var2).leftMargin;
-                        i = this.x;
-                        right = left - i;
-                    } else {
-                        right = childAt4.getRight() + ((LinearLayout.LayoutParams) ph6Var2).rightMargin;
-                    }
-                } else if (a) {
-                    right = getPaddingLeft();
-                } else {
-                    left = getWidth() - getPaddingRight();
-                    i = this.x;
-                    right = left - i;
-                }
-                d(canvas, right);
-            }
+        }
+        z2 = false;
+        if (this.D) {
+        }
+        matrix2.setTranslate(f, 0.0f);
+        this.d.setLocalMatrix(matrix2);
+        matrix.setTranslate(f, 0.0f);
+        this.e.setLocalMatrix(matrix);
+        path = this.y;
+        if (path == null) {
+        }
+        b(canvas, path);
+        if (z4) {
+        }
+        if (z2) {
+        }
+        if (c()) {
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
+    public final void e() {
+        this.c = -1L;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
+    public final void f(RectF rectF) {
+        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        this.A = null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0158  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x01a0  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x01a5  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x018e  */
-    @Override // android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int h;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int h2;
-        int i14 = 8;
-        if (this.d == 1) {
-            int paddingLeft = getPaddingLeft();
-            int i15 = i3 - i;
-            int paddingRight = i15 - getPaddingRight();
-            int paddingRight2 = (i15 - paddingLeft) - getPaddingRight();
-            int virtualChildCount = getVirtualChildCount();
-            int i16 = this.e;
-            int i17 = i16 & q28.w1;
-            int i18 = i16 & 8388615;
-            int paddingTop = i17 != 16 ? i17 != 80 ? getPaddingTop() : ((getPaddingTop() + i4) - i2) - this.f : g09.h(i4 - i2, this.f, 2, getPaddingTop());
-            int i19 = 0;
-            while (i19 < virtualChildCount) {
-                View childAt = getChildAt(i19);
-                if (childAt != null && childAt.getVisibility() != i14) {
-                    int measuredWidth = childAt.getMeasuredWidth();
-                    int measuredHeight = childAt.getMeasuredHeight();
-                    ph6 ph6Var = (ph6) childAt.getLayoutParams();
-                    int i20 = ((LinearLayout.LayoutParams) ph6Var).gravity;
-                    if (i20 < 0) {
-                        i20 = i18;
-                    }
-                    WeakHashMap weakHashMap = dme.a;
-                    int absoluteGravity = Gravity.getAbsoluteGravity(i20, getLayoutDirection()) & 7;
-                    int h3 = absoluteGravity != 1 ? absoluteGravity != 5 ? ((LinearLayout.LayoutParams) ph6Var).leftMargin + paddingLeft : (paddingRight - measuredWidth) - ((LinearLayout.LayoutParams) ph6Var).rightMargin : (g09.h(paddingRight2, measuredWidth, 2, paddingLeft) + ((LinearLayout.LayoutParams) ph6Var).leftMargin) - ((LinearLayout.LayoutParams) ph6Var).rightMargin;
-                    if (h(i19)) {
-                        paddingTop += this.y;
-                    }
-                    int i21 = paddingTop + ((LinearLayout.LayoutParams) ph6Var).topMargin;
-                    childAt.layout(h3, i21, measuredWidth + h3, i21 + measuredHeight);
-                    paddingTop = measuredHeight + ((LinearLayout.LayoutParams) ph6Var).bottomMargin + i21;
-                }
-                i19++;
-                i14 = 8;
-            }
+    public final void g(int i, int i2) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h(int i, int i2, int i3, int i4) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = true;
+        this.q = Integer.valueOf(i3);
+        this.r = Integer.valueOf(i4);
+    }
+
+    public final void i(float f) {
+        if (this.y != null) {
+            this.w.setPathEffect(new CornerPathEffect(f));
+            this.x.setPathEffect(new CornerPathEffect(f));
             return;
         }
-        boolean a = aoe.a(this);
-        int paddingTop2 = getPaddingTop();
-        int i22 = i4 - i2;
-        int paddingBottom = i22 - getPaddingBottom();
-        int paddingBottom2 = (i22 - paddingTop2) - getPaddingBottom();
-        int virtualChildCount2 = getVirtualChildCount();
-        int i23 = this.e;
-        int i24 = 8388615 & i23;
-        int i25 = i23 & q28.w1;
-        boolean z2 = this.a;
-        int[] iArr = this.r;
-        int[] iArr2 = this.s;
-        WeakHashMap weakHashMap2 = dme.a;
-        int absoluteGravity2 = Gravity.getAbsoluteGravity(i24, getLayoutDirection());
-        if (absoluteGravity2 != 1) {
-            h = absoluteGravity2 != 5 ? getPaddingLeft() : ((getPaddingLeft() + i3) - i) - this.f;
-            i5 = 1;
-        } else {
-            i5 = 1;
-            h = g09.h(i3 - i, this.f, 2, getPaddingLeft());
-        }
-        if (a) {
-            i7 = virtualChildCount2 - 1;
-            i6 = -1;
-        } else {
-            i6 = i5;
-            i7 = 0;
-        }
-        int i26 = 0;
-        while (i26 < virtualChildCount2) {
-            int i27 = (i6 * i26) + i7;
-            View childAt2 = getChildAt(i27);
-            if (childAt2 == null) {
-                i8 = i7;
-            } else {
-                i8 = i7;
-                if (childAt2.getVisibility() != 8) {
-                    int measuredWidth2 = childAt2.getMeasuredWidth();
-                    int measuredHeight2 = childAt2.getMeasuredHeight();
-                    int i28 = h;
-                    ph6 ph6Var2 = (ph6) childAt2.getLayoutParams();
-                    if (z2) {
-                        i9 = i6;
-                        if (((LinearLayout.LayoutParams) ph6Var2).height != -1) {
-                            i10 = childAt2.getBaseline();
-                            i11 = ((LinearLayout.LayoutParams) ph6Var2).gravity;
-                            if (i11 < 0) {
-                                i11 = i25;
-                            }
-                            i12 = i11 & q28.w1;
-                            i13 = i26;
-                            if (i12 != 16) {
-                                h2 = (g09.h(paddingBottom2, measuredHeight2, 2, paddingTop2) + ((LinearLayout.LayoutParams) ph6Var2).topMargin) - ((LinearLayout.LayoutParams) ph6Var2).bottomMargin;
-                            } else if (i12 == 48) {
-                                h2 = ((LinearLayout.LayoutParams) ph6Var2).topMargin + paddingTop2;
-                                if (i10 != -1) {
-                                    h2 = (iArr[i5] - i10) + h2;
-                                }
-                            } else if (i12 != 80) {
-                                h2 = paddingTop2;
-                            } else {
-                                h2 = (paddingBottom - measuredHeight2) - ((LinearLayout.LayoutParams) ph6Var2).bottomMargin;
-                                if (i10 != -1) {
-                                    h2 -= iArr2[2] - (childAt2.getMeasuredHeight() - i10);
-                                }
-                            }
-                            int i29 = (!h(i27) ? i28 + this.x : i28) + ((LinearLayout.LayoutParams) ph6Var2).leftMargin;
-                            childAt2.layout(i29, h2, i29 + measuredWidth2, measuredHeight2 + h2);
-                            h = measuredWidth2 + ((LinearLayout.LayoutParams) ph6Var2).rightMargin + i29;
-                            i26 = i13 + 1;
-                            i6 = i9;
-                            i7 = i8;
-                        }
-                    } else {
-                        i9 = i6;
-                    }
-                    i10 = -1;
-                    i11 = ((LinearLayout.LayoutParams) ph6Var2).gravity;
-                    if (i11 < 0) {
-                    }
-                    i12 = i11 & q28.w1;
-                    i13 = i26;
-                    if (i12 != 16) {
-                    }
-                    int i292 = (!h(i27) ? i28 + this.x : i28) + ((LinearLayout.LayoutParams) ph6Var2).leftMargin;
-                    childAt2.layout(i292, h2, i292 + measuredWidth2, measuredHeight2 + h2);
-                    h = measuredWidth2 + ((LinearLayout.LayoutParams) ph6Var2).rightMargin + i292;
-                    i26 = i13 + 1;
-                    i6 = i9;
-                    i7 = i8;
-                }
-            }
-            i9 = i6;
-            i13 = i26;
-            i26 = i13 + 1;
-            i6 = i9;
-            i7 = i8;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:224:0x04d1  */
-    /* JADX WARN: Removed duplicated region for block: B:237:0x0516  */
-    /* JADX WARN: Removed duplicated region for block: B:242:0x051f  */
-    /* JADX WARN: Removed duplicated region for block: B:246:0x04ff  */
-    /* JADX WARN: Removed duplicated region for block: B:391:0x0740  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0133  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x013b  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void onMeasure(int i, int i2) {
-        int[] iArr;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        boolean z;
-        int baseline;
-        int i9;
-        int i10;
-        int i11;
-        int[] iArr2;
-        int i12;
-        int i13;
-        boolean z2;
-        boolean z3;
-        ph6 ph6Var;
-        int i14;
-        int[] iArr3;
-        int i15;
-        View view;
-        int i16;
-        boolean z4;
-        boolean z5;
-        int max;
-        int i17;
-        int i18;
-        int i19;
-        int i20;
-        int i21;
-        int i22;
-        int i23;
-        int i24;
-        boolean z6;
-        int i25;
-        int i26;
-        int i27;
-        View view2;
-        boolean z7;
-        boolean z8;
-        qh6 qh6Var = this;
-        int i28 = qh6Var.d;
-        int i29 = -2;
-        int i30 = 0;
-        int i31 = TLObject.FLAG_30;
-        int i32 = 8;
-        if (i28 == 1) {
-            qh6Var.f = 0;
-            int virtualChildCount = qh6Var.getVirtualChildCount();
-            int mode = View.MeasureSpec.getMode(i);
-            int mode2 = View.MeasureSpec.getMode(i2);
-            int i33 = qh6Var.b;
-            boolean z9 = qh6Var.n;
-            int i34 = 0;
-            int i35 = 0;
-            int i36 = 0;
-            boolean z10 = false;
-            int i37 = 0;
-            boolean z11 = false;
-            boolean z12 = true;
-            float f = 0.0f;
-            int i38 = 0;
-            while (i34 < virtualChildCount) {
-                int i39 = mode;
-                View childAt = qh6Var.getChildAt(i34);
-                if (childAt == null) {
-                    qh6Var.f = qh6Var.f;
-                } else if (childAt.getVisibility() != i32) {
-                    if (qh6Var.h(i34)) {
-                        qh6Var.f += qh6Var.y;
-                    }
-                    ph6 ph6Var2 = (ph6) childAt.getLayoutParams();
-                    float f2 = ((LinearLayout.LayoutParams) ph6Var2).weight;
-                    f += f2;
-                    if (mode2 == i31 && ((LinearLayout.LayoutParams) ph6Var2).height == 0 && f2 > 0.0f) {
-                        int i40 = qh6Var.f;
-                        qh6Var.f = Math.max(i40, ((LinearLayout.LayoutParams) ph6Var2).topMargin + i40 + ((LinearLayout.LayoutParams) ph6Var2).bottomMargin);
-                        view2 = childAt;
-                        i24 = mode2;
-                        i25 = i33;
-                        z6 = z9;
-                        i26 = i34;
-                        z10 = true;
-                        i27 = i39;
-                    } else {
-                        if (((LinearLayout.LayoutParams) ph6Var2).height != 0 || f2 <= 0.0f) {
-                            i21 = TLObject.FLAG_31;
-                        } else {
-                            ((LinearLayout.LayoutParams) ph6Var2).height = i29;
-                            i21 = 0;
-                        }
-                        if (f == 0.0f) {
-                            i22 = i34;
-                            i23 = qh6Var.f;
-                        } else {
-                            i22 = i34;
-                            i23 = 0;
-                        }
-                        i24 = mode2;
-                        z6 = z9;
-                        i25 = i33;
-                        i26 = i22;
-                        i27 = i39;
-                        qh6Var.measureChildWithMargins(childAt, i, 0, i2, i23);
-                        if (i21 != Integer.MIN_VALUE) {
-                            ((LinearLayout.LayoutParams) ph6Var2).height = i21;
-                        }
-                        int measuredHeight = childAt.getMeasuredHeight();
-                        int i41 = qh6Var.f;
-                        view2 = childAt;
-                        qh6Var.f = Math.max(i41, i41 + measuredHeight + ((LinearLayout.LayoutParams) ph6Var2).topMargin + ((LinearLayout.LayoutParams) ph6Var2).bottomMargin);
-                        if (z6) {
-                            i38 = Math.max(measuredHeight, i38);
-                        }
-                    }
-                    if (i25 >= 0 && i25 == i26 + 1) {
-                        qh6Var.c = qh6Var.f;
-                    }
-                    if (i26 < i25 && ((LinearLayout.LayoutParams) ph6Var2).weight > 0.0f) {
-                        zq4.h("A child of LinearLayout with index less than mBaselineAlignedChildIndex has weight > 0, which won't work.  Either remove the weight, or don't set mBaselineAlignedChildIndex.");
-                        return;
-                    }
-                    if (i27 == 1073741824 || ((LinearLayout.LayoutParams) ph6Var2).width != -1) {
-                        z7 = false;
-                    } else {
-                        z7 = true;
-                        z11 = true;
-                    }
-                    int i42 = ((LinearLayout.LayoutParams) ph6Var2).leftMargin + ((LinearLayout.LayoutParams) ph6Var2).rightMargin;
-                    int measuredWidth = view2.getMeasuredWidth() + i42;
-                    i30 = Math.max(i30, measuredWidth);
-                    int measuredState = view2.getMeasuredState();
-                    boolean z13 = z7;
-                    int combineMeasuredStates = View.combineMeasuredStates(i37, measuredState);
-                    if (z12) {
-                        i37 = combineMeasuredStates;
-                        if (((LinearLayout.LayoutParams) ph6Var2).width == -1) {
-                            z8 = true;
-                            if (((LinearLayout.LayoutParams) ph6Var2).weight <= 0.0f) {
-                                if (!z13) {
-                                    i42 = measuredWidth;
-                                }
-                                i36 = Math.max(i36, i42);
-                            } else {
-                                if (!z13) {
-                                    i42 = measuredWidth;
-                                }
-                                i35 = Math.max(i35, i42);
-                            }
-                            z12 = z8;
-                            i34 = i26 + 1;
-                            i33 = i25;
-                            mode = i27;
-                            z9 = z6;
-                            mode2 = i24;
-                            i29 = -2;
-                            i31 = TLObject.FLAG_30;
-                            i32 = 8;
-                        }
-                    } else {
-                        i37 = combineMeasuredStates;
-                    }
-                    z8 = false;
-                    if (((LinearLayout.LayoutParams) ph6Var2).weight <= 0.0f) {
-                    }
-                    z12 = z8;
-                    i34 = i26 + 1;
-                    i33 = i25;
-                    mode = i27;
-                    z9 = z6;
-                    mode2 = i24;
-                    i29 = -2;
-                    i31 = TLObject.FLAG_30;
-                    i32 = 8;
-                }
-                i24 = mode2;
-                i25 = i33;
-                z6 = z9;
-                i26 = i34;
-                i27 = i39;
-                i34 = i26 + 1;
-                i33 = i25;
-                mode = i27;
-                z9 = z6;
-                mode2 = i24;
-                i29 = -2;
-                i31 = TLObject.FLAG_30;
-                i32 = 8;
-            }
-            int i43 = mode;
-            int i44 = mode2;
-            boolean z14 = z9;
-            int i45 = i37;
-            int i46 = i2;
-            if (qh6Var.f > 0 && qh6Var.h(virtualChildCount)) {
-                qh6Var.f += qh6Var.y;
-            }
-            if (z14 && (i44 == Integer.MIN_VALUE || i44 == 0)) {
-                qh6Var.f = 0;
-                for (int i47 = 0; i47 < virtualChildCount; i47++) {
-                    View childAt2 = qh6Var.getChildAt(i47);
-                    if (childAt2 == null) {
-                        qh6Var.f = qh6Var.f;
-                    } else if (childAt2.getVisibility() != 8) {
-                        ph6 ph6Var3 = (ph6) childAt2.getLayoutParams();
-                        int i48 = qh6Var.f;
-                        qh6Var.f = Math.max(i48, i48 + i38 + ((LinearLayout.LayoutParams) ph6Var3).topMargin + ((LinearLayout.LayoutParams) ph6Var3).bottomMargin);
-                    }
-                }
-            }
-            int paddingBottom = qh6Var.getPaddingBottom() + qh6Var.getPaddingTop() + qh6Var.f;
-            qh6Var.f = paddingBottom;
-            int resolveSizeAndState = View.resolveSizeAndState(Math.max(paddingBottom, qh6Var.getSuggestedMinimumHeight()), i46, 0);
-            int i49 = (resolveSizeAndState & 16777215) - qh6Var.f;
-            if (z10 || (i49 != 0 && f > 0.0f)) {
-                float f3 = qh6Var.h;
-                if (f3 > 0.0f) {
-                    f = f3;
-                }
-                qh6Var.f = 0;
-                int i50 = i45;
-                int i51 = 0;
-                while (i51 < virtualChildCount) {
-                    View childAt3 = qh6Var.getChildAt(i51);
-                    if (childAt3.getVisibility() == 8) {
-                        i18 = i51;
-                    } else {
-                        ph6 ph6Var4 = (ph6) childAt3.getLayoutParams();
-                        float f4 = ((LinearLayout.LayoutParams) ph6Var4).weight;
-                        if (f4 > 0.0f) {
-                            int i52 = (int) ((i49 * f4) / f);
-                            f -= f4;
-                            i49 -= i52;
-                            i18 = i51;
-                            int childMeasureSpec = ViewGroup.getChildMeasureSpec(i, qh6Var.getPaddingRight() + qh6Var.getPaddingLeft() + ((LinearLayout.LayoutParams) ph6Var4).leftMargin + ((LinearLayout.LayoutParams) ph6Var4).rightMargin, ((LinearLayout.LayoutParams) ph6Var4).width);
-                            if (((LinearLayout.LayoutParams) ph6Var4).height == 0) {
-                                i20 = TLObject.FLAG_30;
-                                if (i44 == 1073741824) {
-                                    if (i52 <= 0) {
-                                        i52 = 0;
-                                    }
-                                    childAt3.measure(childMeasureSpec, View.MeasureSpec.makeMeasureSpec(i52, TLObject.FLAG_30));
-                                    i50 = View.combineMeasuredStates(i50, childAt3.getMeasuredState() & (-256));
-                                }
-                            } else {
-                                i20 = TLObject.FLAG_30;
-                            }
-                            int measuredHeight2 = childAt3.getMeasuredHeight() + i52;
-                            if (measuredHeight2 < 0) {
-                                measuredHeight2 = 0;
-                            }
-                            childAt3.measure(childMeasureSpec, View.MeasureSpec.makeMeasureSpec(measuredHeight2, i20));
-                            i50 = View.combineMeasuredStates(i50, childAt3.getMeasuredState() & (-256));
-                        } else {
-                            i18 = i51;
-                        }
-                        int i53 = ((LinearLayout.LayoutParams) ph6Var4).leftMargin + ((LinearLayout.LayoutParams) ph6Var4).rightMargin;
-                        int measuredWidth2 = childAt3.getMeasuredWidth() + i53;
-                        i30 = Math.max(i30, measuredWidth2);
-                        if (i43 != 1073741824) {
-                            i19 = -1;
-                            if (((LinearLayout.LayoutParams) ph6Var4).width == -1) {
-                                measuredWidth2 = i53;
-                            }
-                        } else {
-                            i19 = -1;
-                        }
-                        i35 = Math.max(i35, measuredWidth2);
-                        boolean z15 = z12 && ((LinearLayout.LayoutParams) ph6Var4).width == i19;
-                        int i54 = qh6Var.f;
-                        qh6Var.f = Math.max(i54, childAt3.getMeasuredHeight() + i54 + ((LinearLayout.LayoutParams) ph6Var4).topMargin + ((LinearLayout.LayoutParams) ph6Var4).bottomMargin);
-                        z12 = z15;
-                    }
-                    i51 = i18 + 1;
-                }
-                qh6Var.f = qh6Var.getPaddingBottom() + qh6Var.getPaddingTop() + qh6Var.f;
-                i45 = i50;
-            } else {
-                i35 = Math.max(i35, i36);
-                if (z14 && i44 != 1073741824) {
-                    for (int i55 = 0; i55 < virtualChildCount; i55++) {
-                        View childAt4 = qh6Var.getChildAt(i55);
-                        if (childAt4 != null && childAt4.getVisibility() != 8 && ((LinearLayout.LayoutParams) ((ph6) childAt4.getLayoutParams())).weight > 0.0f) {
-                            childAt4.measure(View.MeasureSpec.makeMeasureSpec(childAt4.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i38, TLObject.FLAG_30));
-                        }
-                    }
-                }
-            }
-            if (z12 || i43 == 1073741824) {
-                i35 = i30;
-            }
-            qh6Var.setMeasuredDimension(View.resolveSizeAndState(Math.max(qh6Var.getPaddingRight() + qh6Var.getPaddingLeft() + i35, qh6Var.getSuggestedMinimumWidth()), i, i45), resolveSizeAndState);
-            if (z11) {
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(qh6Var.getMeasuredWidth(), TLObject.FLAG_30);
-                int i56 = 0;
-                while (i56 < virtualChildCount) {
-                    View childAt5 = qh6Var.getChildAt(i56);
-                    if (childAt5.getVisibility() != 8) {
-                        ph6 ph6Var5 = (ph6) childAt5.getLayoutParams();
-                        if (((LinearLayout.LayoutParams) ph6Var5).width == -1) {
-                            int i57 = ((LinearLayout.LayoutParams) ph6Var5).height;
-                            ((LinearLayout.LayoutParams) ph6Var5).height = childAt5.getMeasuredHeight();
-                            qh6Var.measureChildWithMargins(childAt5, makeMeasureSpec, 0, i46, 0);
-                            ((LinearLayout.LayoutParams) ph6Var5).height = i57;
-                        }
-                    }
-                    i56++;
-                    i46 = i2;
-                }
-                return;
-            }
+        float[] fArr = this.B;
+        boolean z = (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) ? false : true;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f;
+        fArr[2] = f;
+        fArr[5] = f;
+        fArr[4] = f;
+        fArr[7] = f;
+        fArr[6] = f;
+        if (this.A == null || !z) {
             return;
         }
-        int i58 = i;
-        qh6Var.f = 0;
-        int virtualChildCount2 = qh6Var.getVirtualChildCount();
-        int mode3 = View.MeasureSpec.getMode(i58);
-        int mode4 = View.MeasureSpec.getMode(i2);
-        int[] iArr4 = qh6Var.r;
-        if (iArr4 == null || (iArr = qh6Var.s) == null) {
-            iArr4 = new int[4];
-            qh6Var.r = iArr4;
-            iArr = new int[4];
-            qh6Var.s = iArr;
-        }
-        int[] iArr5 = iArr4;
-        int[] iArr6 = iArr;
-        iArr5[3] = -1;
-        char c = 2;
-        iArr5[2] = -1;
-        iArr5[1] = -1;
-        iArr5[0] = -1;
-        iArr6[3] = -1;
-        iArr6[2] = -1;
-        iArr6[1] = -1;
-        iArr6[0] = -1;
-        boolean z16 = qh6Var.a;
-        boolean z17 = qh6Var.n;
-        boolean z18 = mode3 == 1073741824;
-        float f5 = 0.0f;
-        boolean z19 = true;
-        int i59 = 0;
-        int i60 = 0;
-        int i61 = 0;
-        int i62 = 0;
-        int i63 = 0;
-        int i64 = 0;
-        boolean z20 = false;
-        boolean z21 = false;
-        while (i59 < virtualChildCount2) {
-            char c2 = c;
-            View childAt6 = qh6Var.getChildAt(i59);
-            if (childAt6 == null) {
-                qh6Var.f = qh6Var.f;
-                i13 = i59;
-                i17 = i61;
-                iArr3 = iArr5;
-                iArr2 = iArr6;
-                z2 = z16;
-                z3 = z17;
-            } else {
-                int i65 = i60;
-                if (childAt6.getVisibility() == 8) {
-                    i58 = i;
-                    i13 = i59;
-                    i17 = i61;
-                    iArr2 = iArr6;
-                    z2 = z16;
-                    z3 = z17;
-                    i60 = i65;
-                    iArr3 = iArr5;
-                } else {
-                    if (qh6Var.h(i59)) {
-                        qh6Var.f += qh6Var.x;
-                    }
-                    ph6 ph6Var6 = (ph6) childAt6.getLayoutParams();
-                    float f6 = ((LinearLayout.LayoutParams) ph6Var6).weight;
-                    f5 += f6;
-                    int i66 = i59;
-                    if (mode3 == 1073741824 && ((LinearLayout.LayoutParams) ph6Var6).width == 0 && f6 > 0.0f) {
-                        int i67 = qh6Var.f;
-                        int i68 = ((LinearLayout.LayoutParams) ph6Var6).leftMargin;
-                        if (z18) {
-                            qh6Var.f = i68 + ((LinearLayout.LayoutParams) ph6Var6).rightMargin + i67;
-                        } else {
-                            qh6Var.f = Math.max(i67, i67 + i68 + ((LinearLayout.LayoutParams) ph6Var6).rightMargin);
-                        }
-                        if (z16) {
-                            childAt6.measure(0, 0);
-                            view = childAt6;
-                            z2 = z16;
-                            z3 = z17;
-                            i14 = i65;
-                            i13 = i66;
-                            ph6Var = ph6Var6;
-                            iArr3 = iArr5;
-                            iArr2 = iArr6;
-                            i58 = i;
-                            i15 = i61;
-                            i12 = i62;
-                        } else {
-                            view = childAt6;
-                            z2 = z16;
-                            z3 = z17;
-                            z21 = true;
-                            i14 = i65;
-                            i13 = i66;
-                            i16 = TLObject.FLAG_30;
-                            ph6Var = ph6Var6;
-                            iArr3 = iArr5;
-                            iArr2 = iArr6;
-                            i58 = i;
-                            i15 = i61;
-                            i12 = i62;
-                            if (mode4 == i16 && ((LinearLayout.LayoutParams) ph6Var).height == -1) {
-                                z4 = true;
-                                z20 = true;
-                            } else {
-                                z4 = false;
-                            }
-                            int i69 = ((LinearLayout.LayoutParams) ph6Var).topMargin + ((LinearLayout.LayoutParams) ph6Var).bottomMargin;
-                            int measuredHeight3 = view.getMeasuredHeight() + i69;
-                            i64 = View.combineMeasuredStates(i64, view.getMeasuredState());
-                            if (z2) {
-                                z5 = z4;
-                            } else {
-                                int baseline2 = view.getBaseline();
-                                z5 = z4;
-                                if (baseline2 != -1) {
-                                    int i70 = ((LinearLayout.LayoutParams) ph6Var).gravity;
-                                    if (i70 < 0) {
-                                        i70 = qh6Var.e;
-                                    }
-                                    int i71 = (((i70 & q28.w1) >> 4) & (-2)) >> 1;
-                                    iArr3[i71] = Math.max(iArr3[i71], baseline2);
-                                    iArr2[i71] = Math.max(iArr2[i71], measuredHeight3 - baseline2);
-                                }
-                            }
-                            int max2 = Math.max(i14, measuredHeight3);
-                            boolean z22 = !z19 && ((LinearLayout.LayoutParams) ph6Var).height == -1;
-                            if (((LinearLayout.LayoutParams) ph6Var).weight <= 0.0f) {
-                                if (!z5) {
-                                    i69 = measuredHeight3;
-                                }
-                                i62 = Math.max(i12, i69);
-                                max = i15;
-                            } else {
-                                if (!z5) {
-                                    i69 = measuredHeight3;
-                                }
-                                max = Math.max(i15, i69);
-                                i62 = i12;
-                            }
-                            int i72 = max;
-                            i60 = max2;
-                            i17 = i72;
-                            z19 = z22;
-                        }
-                    } else {
-                        if (((LinearLayout.LayoutParams) ph6Var6).width != 0 || f6 <= 0.0f) {
-                            i11 = TLObject.FLAG_31;
-                        } else {
-                            ((LinearLayout.LayoutParams) ph6Var6).width = -2;
-                            i11 = 0;
-                        }
-                        iArr2 = iArr6;
-                        i12 = i62;
-                        i13 = i66;
-                        z2 = z16;
-                        z3 = z17;
-                        int i73 = i11;
-                        ph6Var = ph6Var6;
-                        i14 = i65;
-                        i58 = i;
-                        iArr3 = iArr5;
-                        i15 = i61;
-                        qh6Var.measureChildWithMargins(childAt6, i58, f5 == 0.0f ? qh6Var.f : 0, i2, 0);
-                        if (i73 != Integer.MIN_VALUE) {
-                            ((LinearLayout.LayoutParams) ph6Var).width = i73;
-                        }
-                        int measuredWidth3 = childAt6.getMeasuredWidth();
-                        int i74 = qh6Var.f;
-                        int i75 = ((LinearLayout.LayoutParams) ph6Var).leftMargin;
-                        if (z18) {
-                            view = childAt6;
-                            qh6Var.f = i75 + measuredWidth3 + ((LinearLayout.LayoutParams) ph6Var).rightMargin + i74;
-                        } else {
-                            view = childAt6;
-                            qh6Var.f = Math.max(i74, i74 + measuredWidth3 + i75 + ((LinearLayout.LayoutParams) ph6Var).rightMargin);
-                        }
-                        if (z3) {
-                            i63 = Math.max(measuredWidth3, i63);
-                        }
-                    }
-                    i16 = TLObject.FLAG_30;
-                    if (mode4 == i16) {
-                    }
-                    z4 = false;
-                    int i692 = ((LinearLayout.LayoutParams) ph6Var).topMargin + ((LinearLayout.LayoutParams) ph6Var).bottomMargin;
-                    int measuredHeight32 = view.getMeasuredHeight() + i692;
-                    i64 = View.combineMeasuredStates(i64, view.getMeasuredState());
-                    if (z2) {
-                    }
-                    int max22 = Math.max(i14, measuredHeight32);
-                    if (z19) {
-                    }
-                    if (((LinearLayout.LayoutParams) ph6Var).weight <= 0.0f) {
-                    }
-                    int i722 = max;
-                    i60 = max22;
-                    i17 = i722;
-                    z19 = z22;
-                }
-            }
-            i61 = i17;
-            i59 = i13 + 1;
-            c = c2;
-            iArr5 = iArr3;
-            iArr6 = iArr2;
-            z16 = z2;
-            z17 = z3;
-        }
-        int[] iArr7 = iArr5;
-        int[] iArr8 = iArr6;
-        char c3 = c;
-        boolean z23 = z16;
-        boolean z24 = z17;
-        int i76 = i60;
-        int i77 = i61;
-        int i78 = i62;
-        if (qh6Var.f > 0 && qh6Var.h(virtualChildCount2)) {
-            qh6Var.f += qh6Var.x;
-        }
-        int i79 = iArr7[1];
-        int max3 = (i79 == -1 && iArr7[0] == -1 && iArr7[c3] == -1 && iArr7[3] == -1) ? i76 : Math.max(i76, Math.max(iArr8[3], Math.max(iArr8[0], Math.max(iArr8[1], iArr8[c3]))) + Math.max(iArr7[3], Math.max(iArr7[0], Math.max(i79, iArr7[c3]))));
-        if (z24 && (mode3 == Integer.MIN_VALUE || mode3 == 0)) {
-            qh6Var.f = 0;
-            for (int i80 = 0; i80 < virtualChildCount2; i80++) {
-                View childAt7 = qh6Var.getChildAt(i80);
-                if (childAt7 == null) {
-                    qh6Var.f = qh6Var.f;
-                } else if (childAt7.getVisibility() != 8) {
-                    ph6 ph6Var7 = (ph6) childAt7.getLayoutParams();
-                    int i81 = qh6Var.f;
-                    if (z18) {
-                        qh6Var.f = ((LinearLayout.LayoutParams) ph6Var7).leftMargin + i63 + ((LinearLayout.LayoutParams) ph6Var7).rightMargin + i81;
-                    } else {
-                        qh6Var.f = Math.max(i81, i81 + i63 + ((LinearLayout.LayoutParams) ph6Var7).leftMargin + ((LinearLayout.LayoutParams) ph6Var7).rightMargin);
-                    }
-                }
-            }
-        }
-        int paddingRight = qh6Var.getPaddingRight() + qh6Var.getPaddingLeft() + qh6Var.f;
-        qh6Var.f = paddingRight;
-        int resolveSizeAndState2 = View.resolveSizeAndState(Math.max(paddingRight, qh6Var.getSuggestedMinimumWidth()), i58, 0);
-        int i82 = (resolveSizeAndState2 & 16777215) - qh6Var.f;
-        if (z21 || (i82 != 0 && f5 > 0.0f)) {
-            float f7 = qh6Var.h;
-            if (f7 > 0.0f) {
-                f5 = f7;
-            }
-            iArr7[3] = -1;
-            iArr7[c3] = -1;
-            iArr7[1] = -1;
-            iArr7[0] = -1;
-            iArr8[3] = -1;
-            iArr8[c3] = -1;
-            iArr8[1] = -1;
-            iArr8[0] = -1;
-            qh6Var.f = 0;
-            max3 = -1;
-            int i83 = 0;
-            while (i83 < virtualChildCount2) {
-                View childAt8 = qh6Var.getChildAt(i83);
-                if (childAt8 == null || childAt8.getVisibility() == 8) {
-                    i7 = resolveSizeAndState2;
-                } else {
-                    ph6 ph6Var8 = (ph6) childAt8.getLayoutParams();
-                    float f8 = ((LinearLayout.LayoutParams) ph6Var8).weight;
-                    if (f8 > 0.0f) {
-                        int i84 = (int) ((i82 * f8) / f5);
-                        f5 -= f8;
-                        i82 -= i84;
-                        i7 = resolveSizeAndState2;
-                        int childMeasureSpec2 = ViewGroup.getChildMeasureSpec(i2, qh6Var.getPaddingBottom() + qh6Var.getPaddingTop() + ((LinearLayout.LayoutParams) ph6Var8).topMargin + ((LinearLayout.LayoutParams) ph6Var8).bottomMargin, ((LinearLayout.LayoutParams) ph6Var8).height);
-                        if (((LinearLayout.LayoutParams) ph6Var8).width == 0) {
-                            i10 = TLObject.FLAG_30;
-                            if (mode3 == 1073741824) {
-                                if (i84 <= 0) {
-                                    i84 = 0;
-                                }
-                                childAt8.measure(View.MeasureSpec.makeMeasureSpec(i84, TLObject.FLAG_30), childMeasureSpec2);
-                                i64 = View.combineMeasuredStates(i64, childAt8.getMeasuredState() & (-16777216));
-                            }
-                        } else {
-                            i10 = TLObject.FLAG_30;
-                        }
-                        int measuredWidth4 = childAt8.getMeasuredWidth() + i84;
-                        if (measuredWidth4 < 0) {
-                            measuredWidth4 = 0;
-                        }
-                        childAt8.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth4, i10), childMeasureSpec2);
-                        i64 = View.combineMeasuredStates(i64, childAt8.getMeasuredState() & (-16777216));
-                    } else {
-                        i7 = resolveSizeAndState2;
-                    }
-                    int i85 = qh6Var.f;
-                    if (z18) {
-                        qh6Var.f = childAt8.getMeasuredWidth() + ((LinearLayout.LayoutParams) ph6Var8).leftMargin + ((LinearLayout.LayoutParams) ph6Var8).rightMargin + i85;
-                    } else {
-                        qh6Var.f = Math.max(i85, childAt8.getMeasuredWidth() + i85 + ((LinearLayout.LayoutParams) ph6Var8).leftMargin + ((LinearLayout.LayoutParams) ph6Var8).rightMargin);
-                    }
-                    boolean z25 = mode4 != 1073741824 && ((LinearLayout.LayoutParams) ph6Var8).height == -1;
-                    int i86 = ((LinearLayout.LayoutParams) ph6Var8).topMargin + ((LinearLayout.LayoutParams) ph6Var8).bottomMargin;
-                    int measuredHeight4 = childAt8.getMeasuredHeight() + i86;
-                    max3 = Math.max(max3, measuredHeight4);
-                    if (!z25) {
-                        i86 = measuredHeight4;
-                    }
-                    int max4 = Math.max(i77, i86);
-                    if (z19) {
-                        i8 = -1;
-                        if (((LinearLayout.LayoutParams) ph6Var8).height == -1) {
-                            z = true;
-                            if (z23 && (baseline = childAt8.getBaseline()) != i8) {
-                                i9 = ((LinearLayout.LayoutParams) ph6Var8).gravity;
-                                if (i9 < 0) {
-                                    i9 = qh6Var.e;
-                                }
-                                int i87 = (((i9 & q28.w1) >> 4) & (-2)) >> 1;
-                                iArr7[i87] = Math.max(iArr7[i87], baseline);
-                                iArr8[i87] = Math.max(iArr8[i87], measuredHeight4 - baseline);
-                            }
-                            z19 = z;
-                            i77 = max4;
-                        }
-                    } else {
-                        i8 = -1;
-                    }
-                    z = false;
-                    if (z23) {
-                        i9 = ((LinearLayout.LayoutParams) ph6Var8).gravity;
-                        if (i9 < 0) {
-                        }
-                        int i872 = (((i9 & q28.w1) >> 4) & (-2)) >> 1;
-                        iArr7[i872] = Math.max(iArr7[i872], baseline);
-                        iArr8[i872] = Math.max(iArr8[i872], measuredHeight4 - baseline);
-                    }
-                    z19 = z;
-                    i77 = max4;
-                }
-                i83++;
-                resolveSizeAndState2 = i7;
-            }
-            i3 = resolveSizeAndState2;
-            i4 = -16777216;
-            qh6Var.f = qh6Var.getPaddingRight() + qh6Var.getPaddingLeft() + qh6Var.f;
-            int i88 = iArr7[1];
-            if (i88 == -1 && iArr7[0] == -1 && iArr7[c3] == -1 && iArr7[3] == -1) {
-                i5 = 0;
-            } else {
-                i5 = 0;
-                max3 = Math.max(max3, Math.max(iArr8[3], Math.max(iArr8[0], Math.max(iArr8[1], iArr8[c3]))) + Math.max(iArr7[3], Math.max(iArr7[0], Math.max(i88, iArr7[c3]))));
-            }
-            i6 = i77;
-        } else {
-            i6 = Math.max(i77, i78);
-            if (z24 && mode3 != 1073741824) {
-                for (int i89 = 0; i89 < virtualChildCount2; i89++) {
-                    View childAt9 = qh6Var.getChildAt(i89);
-                    if (childAt9 != null && childAt9.getVisibility() != 8 && ((LinearLayout.LayoutParams) ((ph6) childAt9.getLayoutParams())).weight > 0.0f) {
-                        childAt9.measure(View.MeasureSpec.makeMeasureSpec(i63, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt9.getMeasuredHeight(), TLObject.FLAG_30));
-                    }
-                }
-            }
-            i3 = resolveSizeAndState2;
-            i4 = -16777216;
-            i5 = 0;
-        }
-        if (!z19 && mode4 != 1073741824) {
-            max3 = i6;
-        }
-        qh6Var.setMeasuredDimension(i3 | (i64 & i4), View.resolveSizeAndState(Math.max(qh6Var.getPaddingBottom() + qh6Var.getPaddingTop() + max3, qh6Var.getSuggestedMinimumHeight()), i2, i64 << 16));
-        if (z20) {
-            int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(qh6Var.getMeasuredHeight(), TLObject.FLAG_30);
-            int i90 = i5;
-            while (i90 < virtualChildCount2) {
-                View childAt10 = qh6Var.getChildAt(i90);
-                if (childAt10.getVisibility() != 8) {
-                    ph6 ph6Var9 = (ph6) childAt10.getLayoutParams();
-                    if (((LinearLayout.LayoutParams) ph6Var9).height == -1) {
-                        int i91 = ((LinearLayout.LayoutParams) ph6Var9).width;
-                        ((LinearLayout.LayoutParams) ph6Var9).width = childAt10.getMeasuredWidth();
-                        qh6Var.measureChildWithMargins(childAt10, i58, 0, makeMeasureSpec2, 0);
-                        ((LinearLayout.LayoutParams) ph6Var9).width = i91;
-                    }
-                }
-                i90++;
-                qh6Var = this;
-                i58 = i;
-            }
-        }
+        this.z.rewind();
+        Rect rect = this.A;
+        RectF rectF = this.C;
+        rectF.set(rect);
+        this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
     }
 
-    public void setBaselineAligned(boolean z) {
-        this.a = z;
-    }
-
-    public void setBaselineAlignedChildIndex(int i) {
-        if (i >= 0 && i < getChildCount()) {
-            this.b = i;
+    public final void j(float[] fArr) {
+        if (fArr == null || fArr.length != 8) {
             return;
         }
-        throw new IllegalArgumentException("base aligned child index out of range (0, " + getChildCount() + ")");
-    }
-
-    public void setDividerDrawable(Drawable drawable) {
-        if (drawable == this.w) {
-            return;
-        }
-        this.w = drawable;
         boolean z = false;
-        if (drawable != null) {
-            this.x = drawable.getIntrinsicWidth();
-            this.y = drawable.getIntrinsicHeight();
-        } else {
-            this.x = 0;
-            this.y = 0;
-            z = true;
-        }
-        setWillNotDraw(z);
-        requestLayout();
-    }
-
-    public void setDividerPadding(int i) {
-        this.I = i;
-    }
-
-    public void setGravity(int i) {
-        if (this.e != i) {
-            if ((8388615 & i) == 0) {
-                i |= 8388611;
+        for (int i = 0; i < 8; i++) {
+            float[] fArr2 = this.B;
+            float f = fArr2[i];
+            float f2 = fArr[i];
+            if (f != f2) {
+                fArr2[i] = f2;
+                z = true;
             }
-            if ((i & q28.w1) == 0) {
-                i |= 48;
-            }
-            this.e = i;
-            requestLayout();
+        }
+        if (this.A == null || !z) {
+            return;
+        }
+        this.z.rewind();
+        Rect rect = this.A;
+        RectF rectF = this.C;
+        rectF.set(rect);
+        this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+    }
+
+    public final void k(float f) {
+        i(nm.M(f));
+    }
+
+    public final void l() {
+        Path path = this.y;
+        if (path != null) {
+            RectF rectF = nm.P;
+            path.computeBounds(rectF, false);
+            f(rectF);
         }
     }
 
-    public void setHorizontalGravity(int i) {
-        int i2 = i & 8388615;
-        int i3 = this.e;
-        if ((8388615 & i3) != i2) {
-            this.e = (i3 & (-8388616)) | i2;
-            requestLayout();
+    public final void m(Path path) {
+        this.y = path;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.w.setAlpha(i);
+        this.x.setAlpha(i);
+        if (i > 0) {
+            invalidateSelf();
         }
     }
 
-    public void setMeasureWithLargestChildEnabled(boolean z) {
-        this.n = z;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.w.setColorFilter(colorFilter);
     }
 
-    public void setOrientation(int i) {
-        if (this.d != i) {
-            this.d = i;
-            requestLayout();
-        }
-    }
-
-    public void setShowDividers(int i) {
-        if (i != this.H) {
-            requestLayout();
-        }
-        this.H = i;
-    }
-
-    public void setVerticalGravity(int i) {
-        int i2 = i & q28.w1;
-        int i3 = this.e;
-        if ((i3 & q28.w1) != i2) {
-            this.e = (i3 & (-113)) | i2;
-            requestLayout();
-        }
-    }
-
-    public void setWeightSum(float f) {
-        this.h = Math.max(0.0f, f);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean shouldDelayChildPressedState() {
-        return false;
+    public qh6(wie wieVar) {
+        this();
+        this.a = wieVar;
     }
 }

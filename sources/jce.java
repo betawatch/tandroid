@@ -1,26 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class jce extends ColorDrawable {
-    public final int a;
-    public final bqd b;
+public final class jce extends TLMethod {
+    public byte[] body;
+    private int flags;
+    public long session_id;
 
-    public jce(int i, bqd bqdVar) {
-        super(fqd.u0(i, bqdVar));
-        this.a = i;
-        this.b = bqdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int u0 = fqd.u0(this.a, this.b);
-        if (getColor() != u0) {
-            setColor(u0);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectCloseSession";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-700489266);
+        int flag = TLObject.setFlag(this.flags, 1, this.body != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.session_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.body);
         }
-        super.draw(canvas);
     }
 }

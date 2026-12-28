@@ -1,733 +1,301 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
+import android.graphics.Bitmap;
 import android.view.View;
-import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
+import org.telegram.messenger.AnimatedFileDrawableStream;
+import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class pn extends Drawable {
-    public static SparseArray r;
-    public static HashMap s;
-    public static boolean t;
-    public static boolean u;
-    public static boolean v;
-    public static final wd w = new wd(2);
-    public static HashMap x;
-    public boolean a;
-    public ArrayList b;
-    public ArrayList c;
-    public int d;
-    public TLRPC.Document e;
-    public long f;
-    public int g;
-    public int h;
-    public String i;
-    public boolean j;
-    public gn k;
-    public boolean m;
-    public ColorFilter p;
-    public ColorFilter q;
-    public float l = 1.0f;
-    public Boolean n = null;
-    public Boolean o = null;
+public final /* synthetic */ class pn implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rn b;
 
-    public pn(int i, int i2, long j) {
-        this.h = i2;
-        this.g = i;
-        w();
-        this.f = j;
-        g(i2).b(j, new fn(this, (byte) 0));
+    public /* synthetic */ pn(rn rnVar, byte b) {
+        this.a = b;
+        this.b = rnVar;
     }
 
-    public static TLRPC.Document e(int i, long j) {
-        HashMap hashMap = g(i).a;
-        if (hashMap == null) {
-            return null;
-        }
-        return (TLRPC.Document) hashMap.get(Long.valueOf(j));
-    }
-
-    public static int f() {
-        return pwa.o() == 0 ? 0 : 2;
-    }
-
-    public static ln g(int i) {
-        HashMap hashMap = s;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            s = hashMap;
-        }
-        ln lnVar = (ln) hashMap.get(Integer.valueOf(i));
-        if (lnVar != null) {
-            return lnVar;
-        }
-        HashMap hashMap2 = s;
-        Integer valueOf = Integer.valueOf(i);
-        ln lnVar2 = new ln(i);
-        hashMap2.put(valueOf, lnVar2);
-        return lnVar2;
-    }
-
-    public static pn l(int i, int i2, TLRPC.Document document) {
-        if (r == null) {
-            r = new SparseArray();
-        }
-        int hash = Objects.hash(Integer.valueOf(i), Integer.valueOf(i2));
-        LongSparseArray longSparseArray = (LongSparseArray) r.get(hash);
-        if (longSparseArray == null) {
-            SparseArray sparseArray = r;
-            LongSparseArray longSparseArray2 = new LongSparseArray();
-            sparseArray.put(hash, longSparseArray2);
-            longSparseArray = longSparseArray2;
-        }
-        pn pnVar = (pn) longSparseArray.get(document.id);
-        if (pnVar != null) {
-            return pnVar;
-        }
-        long j = document.id;
-        pn pnVar2 = new pn(i2, i, document);
-        longSparseArray.put(j, pnVar2);
-        return pnVar2;
-    }
-
-    public static pn m(int i, long j, String str, int i2) {
-        if (r == null) {
-            r = new SparseArray();
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object[] objArr;
+        boolean z;
+        Object[] objArr2 = 0;
         byte b = 1;
-        int hash = Objects.hash(Integer.valueOf(i), Integer.valueOf(i2));
-        LongSparseArray longSparseArray = (LongSparseArray) r.get(hash);
-        if (longSparseArray == null) {
-            SparseArray sparseArray = r;
-            LongSparseArray longSparseArray2 = new LongSparseArray();
-            sparseArray.put(hash, longSparseArray2);
-            longSparseArray = longSparseArray2;
-        }
-        pn pnVar = (pn) longSparseArray.get(j);
-        if (pnVar != null) {
-            return pnVar;
-        }
-        pn pnVar2 = new pn();
-        pnVar2.l = 1.0f;
-        pnVar2.n = null;
-        pnVar2.o = null;
-        pnVar2.h = i;
-        pnVar2.g = i2;
-        pnVar2.w();
-        pnVar2.f = j;
-        pnVar2.i = str;
-        g(i).b(j, new fn(pnVar2, b));
-        longSparseArray.put(j, pnVar2);
-        return pnVar2;
-    }
-
-    public static void r(int i, boolean z) {
-        LongSparseArray longSparseArray;
-        gn gnVar;
-        boolean z2 = !z;
-        if (v != z2) {
-            v = z2;
-            if (r == null || (longSparseArray = (LongSparseArray) r.get(Objects.hash(Integer.valueOf(i), 25))) == null) {
+        switch (this.a) {
+            case 0:
+                this.b.i();
                 return;
-            }
-            for (int i2 = 0; i2 < longSparseArray.size(); i2++) {
-                pn pnVar = (pn) longSparseArray.valueAt(i2);
-                if (pnVar != null && (gnVar = pnVar.k) != null) {
-                    if (z) {
-                        gnVar.y0 = true;
-                        gnVar.x0 = true;
-                        gnVar.L(1);
-                        fo l = gnVar.l();
-                        if (l != null) {
-                            boolean z3 = gnVar.z0;
-                            if (!l.r0) {
-                                l.x0 = z3;
-                            }
-                            l.start();
-                        } else {
-                            qi9 x2 = gnVar.x();
-                            if (x2 != null) {
-                                x2.start();
-                            }
-                        }
-                    } else {
-                        gnVar.x0 = false;
-                        gnVar.y0 = false;
-                        gnVar.L(0);
-                        gnVar.w0();
-                    }
+            case 1:
+                rn rnVar = this.b;
+                if (rnVar.F0 != null) {
+                    fm0.d();
+                    rnVar.F0 = null;
                 }
-            }
-        }
-    }
-
-    public static void s() {
-        if (r != null) {
-            v();
-            for (int i = 0; i < r.size(); i++) {
-                LongSparseArray longSparseArray = (LongSparseArray) r.valueAt(i);
-                for (int i2 = 0; i2 < longSparseArray.size(); i2++) {
-                    long keyAt = longSparseArray.keyAt(i2);
-                    pn pnVar = (pn) longSparseArray.get(keyAt);
-                    if (pnVar == null || !pnVar.a) {
-                        longSparseArray.remove(keyAt);
-                    } else {
-                        pnVar.i(true);
-                    }
+                rnVar.E0 = false;
+                rnVar.k();
+                rnVar.x(false);
+                return;
+            case 2:
+                this.b.t();
+                return;
+            case 3:
+                return;
+            case 4:
+                rn rnVar2 = this.b;
+                rnVar2.k();
+                rnVar2.e = null;
+                if (rnVar2.Q >= 0 && rnVar2.P == -1) {
+                    rnVar2.Q = -1L;
                 }
-            }
-        }
-    }
-
-    public static void v() {
-        t = gl6.e(16388);
-        u = gl6.e(8200);
-    }
-
-    public final void a(xn xnVar) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            arrayList = new ArrayList(10);
-            this.c = arrayList;
-        }
-        this.m = false;
-        if (!arrayList.contains(xnVar)) {
-            this.c.add(xnVar);
-        }
-        t();
-    }
-
-    public final void b(View view) {
-        if (view instanceof sha) {
-            throw new RuntimeException();
-        }
-        this.m = false;
-        ArrayList arrayList = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(10);
-            this.b = arrayList;
-        }
-        if (!arrayList.contains(view)) {
-            this.b.add(view);
-        }
-        t();
-    }
-
-    public final boolean c() {
-        boolean z = true;
-        if (this.g == 19) {
-            return true;
-        }
-        Boolean bool = this.n;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        if (this.e == null) {
-            return false;
-        }
-        if (!k() && !hh7.N4(this.e)) {
-            z = false;
-        }
-        this.n = Boolean.valueOf(z);
-        return z;
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.c;
-        if (arrayList != null) {
-            arrayList.clear();
-        }
-        ArrayList arrayList2 = this.b;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-        }
-        this.m = false;
-        t();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        gn gnVar = this.k;
-        if (gnVar == null) {
-            return;
-        }
-        gnVar.i0(getBounds());
-        this.k.setAlpha(this.l);
-        this.k.g(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return (int) (this.l * 255.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.q;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getIntrinsicHeight() {
-        return an.M(this.d);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getIntrinsicWidth() {
-        return an.M(this.d);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final long h() {
-        TLRPC.Document document = this.e;
-        return document != null ? document.id : this.f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:113:0x03a0 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x020a  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x01d0  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x01d7  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x033c  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0357  */
-    /* JADX WARN: Removed duplicated region for block: B:97:0x036f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void i(boolean z) {
-        czb d;
-        String str;
-        mz5 mz5Var;
-        mz5 b;
-        ry5 ry5Var;
-        mz5 mz5Var2;
-        Drawable g;
-        Drawable drawable;
-        gn gnVar;
-        int i;
-        String str2 = this.i;
-        int i2 = this.g;
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            gn gnVar2 = this.k;
-            if (gnVar2 == null || this.j || z) {
-                if ((i2 == 20 || i2 == 21) && (document instanceof TLRPC.TL_documentEmpty)) {
+                rnVar2.x(false);
+                rnVar2.t();
+                return;
+            case 5:
+                rn rnVar3 = this.b;
+                if (rnVar3.g0 || rnVar3.x || rnVar3.E0 || rnVar3.F0 != null) {
                     return;
                 }
-                byte b2 = 0;
-                this.j = false;
-                if (gnVar2 == null) {
-                    gn gnVar3 = new gn(this, b2);
-                    this.k = gnVar3;
-                    gnVar3.d = this.h;
-                    gnVar3.C1 = true;
-                    if (i2 == 12) {
-                        gnVar3.y = true;
-                    }
+                rnVar3.k0 = System.currentTimeMillis();
+                if (pa9.V0 == null) {
+                    pa9.k();
                 }
-                if (this.p != null && c()) {
-                    this.k.r1 = this.p;
+                rnVar3.E0 = true;
+                rnVar3.e = null;
+                fm0.A++;
+                js3 js3Var = pa9.V0;
+                pn pnVar = new pn(rnVar3, (byte) 9);
+                rnVar3.F0 = pnVar;
+                js3Var.postRunnable(pnVar);
+                return;
+            case 6:
+                rn rnVar4 = this.b;
+                rnVar4.k();
+                if (rnVar4.w0 != null && rnVar4.R) {
+                    og4.I(rnVar4.N).c0(rnVar4.w0.c, false, false);
                 }
-                if (i2 != 0) {
-                    this.k.y1 = wr1.o(i2 == 12 ? 2 : i2, "_");
-                }
-                this.k.B1 = true;
-                boolean z2 = (pwa.o() == 0 && i2 == 5) || ((i2 == 2 || i2 == 25) && !t) || (i2 == 3 && !u);
-                if (i2 == 13 || i2 == 16) {
-                    z2 = true;
-                }
-                if (i2 == 24 || i2 == 27) {
-                    z2 = false;
-                }
-                String str3 = this.d + "_" + this.d;
-                if (i2 == 12) {
-                    str3 = str3.concat("_d_nostream");
-                }
-                if (i2 != 17 && i2 != 15 && i2 != 14 && i2 != 8 && ((i2 != 1 || pwa.o() < 2) && i2 != 12)) {
-                    str3 = str3.concat("_pcache");
-                }
-                if (i2 != 17 && i2 != 0 && i2 != 26 && i2 != 1 && i2 != 14 && i2 != 15 && i2 != 19 && i2 != 20 && i2 != 21) {
-                    str3 = str3.concat("_compress");
-                }
-                if (i2 == 8) {
-                    str3 = str3.concat("firstframe");
-                }
-                TLRPC.PhotoSize y = gk4.y(this.e.thumbs, 90, false, null, false);
-                boolean equals = "video/webm".equals(this.e.mime_type);
-                TLRPC.Document document2 = this.e;
-                if (equals) {
-                    b = mz5.b(document2);
-                    str3 = str3.concat("_g");
-                    d = aw3.d(this.e.thumbs, fqd.g6, 0.2f, true);
+                int i = rnVar4.S;
+                if (i <= 0) {
+                    rnVar4.R = true;
                 } else {
-                    if (!"application/x-tgsticker".equals(document2.mime_type)) {
-                        d = aw3.d(this.e.thumbs, fqd.g6, 0.2f, true);
-                        if (d != null && hh7.U2(this.e, true)) {
-                            d.d = 512;
-                            d.e = 512;
-                        }
-                        str = str3;
-                        mz5Var = null;
-                        if (i2 != 20 || i2 == 21) {
-                            mz5Var2 = null;
-                            g = o24.g(hh7.W(this.e, null, null));
-                            if (g != null) {
-                                drawable = g;
-                                if (str2 != null) {
-                                    this.k.f0(new fo(new File(str2), true, 0L, 0, null, null, null, 0L, this.h, true, 512, 512, null, 0, true));
-                                } else if (i2 == 8) {
-                                    gn gnVar4 = this.k;
-                                    TLRPC.Document document3 = this.e;
-                                    gnVar4.X(null, null, mz5Var, str, null, null, drawable, document3.size, null, document3, 1);
-                                } else {
-                                    String str4 = str;
-                                    if (z2 || !(t || i2 == 14)) {
-                                        mz5 c = i2 == 16 ? mz5.c(y, this.e) : mz5Var2;
-                                        if ("video/webm".equals(this.e.mime_type)) {
-                                            gn gnVar5 = this.k;
-                                            mz5 c2 = mz5.c(y, this.e);
-                                            String str5 = this.d + "_" + this.d;
-                                            TLRPC.Document document4 = this.e;
-                                            gnVar5.X(null, null, c2, str5, c, null, drawable, document4.size, null, document4, 1);
-                                        } else {
-                                            boolean U2 = hh7.U2(this.e, true);
-                                            gn gnVar6 = this.k;
-                                            if (U2) {
-                                                String concat = str4.concat("_firstframe");
-                                                TLRPC.Document document5 = this.e;
-                                                gnVar6.Y(mz5Var, concat, c, null, drawable, document5.size, null, document5, 1);
-                                            } else {
-                                                mz5 c3 = mz5.c(y, this.e);
-                                                String str6 = this.d + "_" + this.d;
-                                                TLRPC.Document document6 = this.e;
-                                                gnVar6.Y(c3, str6, c, null, drawable, document6.size, null, document6, 1);
-                                            }
-                                        }
-                                    } else {
-                                        mz5 c4 = i2 == 17 ? mz5.c(y, this.e) : mz5Var2;
-                                        gn gnVar7 = this.k;
-                                        mz5 c5 = mz5.c(y, this.e);
-                                        String str7 = this.d + "_" + this.d;
-                                        TLRPC.Document document7 = this.e;
-                                        gnVar7.X(mz5Var, str4, c5, str7, c4, null, drawable, document7.size, null, document7, 1);
-                                    }
-                                }
-                                u(this.k);
-                                if (i2 != 13 || i2 == 16 || i2 == 3 || i2 == 5 || i2 == 4 || i2 == 24) {
-                                    this.k.l0(7);
-                                }
-                                if (i2 != 9 || i2 == 21 || i2 == 27) {
-                                    this.k.l0(6656);
-                                }
-                                gnVar = this.k;
-                                gnVar.V0 = true;
-                                if (i2 != 12 || i2 == 26 || i2 == 18 || i2 == 8 || i2 == 6 || i2 == 5 || (i2 == 25 && v)) {
-                                    i = 0;
-                                    gnVar.x0 = false;
-                                    gnVar.y0 = false;
-                                    gnVar.L(0);
-                                } else {
-                                    gnVar.y0 = true;
-                                    gnVar.x0 = true;
-                                    gnVar.L(1);
-                                    i = 0;
-                                }
-                                this.k.A0 = true;
-                                this.k.p0((i2 != 5 || i2 == 6 || i2 == 27) ? an.M(6.0f) : i2 == 24 ? an.M(14.0f) : i);
-                                t();
-                                j();
-                            }
-                        } else {
-                            mz5Var2 = null;
-                        }
-                        drawable = d;
-                        if (str2 != null) {
-                        }
-                        u(this.k);
-                        if (i2 != 13) {
-                        }
-                        this.k.l0(7);
-                        if (i2 != 9) {
-                        }
-                        this.k.l0(6656);
-                        gnVar = this.k;
-                        gnVar.V0 = true;
-                        if (i2 != 12) {
-                        }
-                        i = 0;
-                        gnVar.x0 = false;
-                        gnVar.y0 = false;
-                        gnVar.L(0);
-                        this.k.A0 = true;
-                        this.k.p0((i2 != 5 || i2 == 6 || i2 == 27) ? an.M(6.0f) : i2 == 24 ? an.M(14.0f) : i);
-                        t();
-                        j();
-                    }
-                    String str8 = (i2 != 0 ? wr1.o(i2, "_") : "") + this.f + "@" + str3;
-                    if (pwa.o() != 0 || i2 == 2 || i2 == 25 || i2 == 22 || (ry5Var = lz5.z().e) == null || !((LinkedHashMap) ry5Var.c).containsKey(str8)) {
-                        czb d2 = aw3.d(this.e.thumbs, fqd.g6, i2 == 22 ? 0.8f : 0.2f, false);
-                        if (d2 != null && hh7.U2(this.e, true)) {
-                            d2.d = 512;
-                            d2.e = 512;
-                        }
-                        d = d2;
+                    rnVar4.S = i - 1;
+                }
+                if (rnVar4.J) {
+                    rnVar4.J = false;
+                } else {
+                    rnVar4.I = true;
+                }
+                rnVar4.e = null;
+                if (rnVar4.Q >= 0) {
+                    rnVar4.r = rnVar4.w;
+                    rnVar4.s = null;
+                } else if (!rnVar4.b) {
+                    rnVar4.r = rnVar4.w;
+                } else if (rnVar4.r == null) {
+                    on onVar = rnVar4.s;
+                    if (onVar == null) {
+                        rnVar4.r = rnVar4.w;
                     } else {
-                        d = null;
+                        rnVar4.r = onVar;
+                        rnVar4.s = rnVar4.w;
                     }
-                    b = mz5.b(this.e);
+                } else {
+                    rnVar4.s = rnVar4.w;
                 }
-                mz5Var = b;
-                str = str3;
-                if (i2 != 20) {
+                rnVar4.w = null;
+                if (rnVar4.T) {
+                    rnVar4.T = false;
+                    rnVar4.A0++;
+                    rnVar4.j();
                 }
-                mz5Var2 = null;
-                g = o24.g(hh7.W(this.e, null, null));
-                if (g != null) {
+                if (rnVar4.d[3] < rnVar4.c) {
+                    float f = rnVar4.k0;
+                    rnVar4.c = f > 0.0f ? (int) (f * 1000.0f) : 0;
                 }
-                drawable = d;
-                if (str2 != null) {
+                if (rnVar4.Q >= 0 && rnVar4.P == -1) {
+                    rnVar4.Q = -1L;
                 }
-                u(this.k);
-                if (i2 != 13) {
+                rnVar4.c = rnVar4.d[3];
+                Iterator it = rnVar4.u0.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
                 }
-                this.k.l0(7);
-                if (i2 != 9) {
+                if ((!rnVar4.f0 && rnVar4.H) || (rnVar4.n == null && rnVar4.r != null)) {
+                    rnVar4.t();
                 }
-                this.k.l0(6656);
-                gnVar = this.k;
-                gnVar.V0 = true;
-                if (i2 != 12) {
+                rnVar4.x(false);
+                return;
+            case 7:
+                rn rnVar5 = this.b;
+                if (rnVar5.g0) {
+                    nm.h3(rnVar5.H0);
+                    return;
                 }
-                i = 0;
-                gnVar.x0 = false;
-                gnVar.y0 = false;
-                gnVar.L(0);
-                this.k.A0 = true;
-                this.k.p0((i2 != 5 || i2 == 6 || i2 == 27) ? an.M(6.0f) : i2 == 24 ? an.M(14.0f) : i);
-                t();
-                j();
-            }
-        }
-    }
-
-    public final void j() {
-        if (this.b != null) {
-            for (int i = 0; i < this.b.size(); i++) {
-                View view = (View) this.b.get(i);
-                if (view != null) {
+                if (!rnVar5.y && rnVar5.h0 == null) {
+                    rnVar5.h0 = AnimatedFileNative.a(rnVar5.K.getAbsolutePath(), rnVar5.d, rnVar5.N, rnVar5.L, rnVar5.w0, false);
+                    rnVar5.i0 = rnVar5.h0 == null && (!rnVar5.r0 || rnVar5.I0 > 15);
+                    if (rnVar5.h0 != null) {
+                        int[] iArr = rnVar5.d;
+                        if (iArr[0] > 3840 || iArr[1] > 3840) {
+                            rnVar5.h0.f();
+                            rnVar5.h0 = null;
+                        }
+                    }
+                    rnVar5.d();
+                    rnVar5.E();
+                    if (rnVar5.r0 && rnVar5.h0 == null) {
+                        int i2 = rnVar5.I0;
+                        rnVar5.I0 = i2 + 1;
+                        if (i2 <= 15) {
+                            z = false;
+                            rnVar5.y = z;
+                            nm.h3(new pn(rnVar5, objArr2 == true ? 1 : 0));
+                        }
+                    }
+                    z = true;
+                    rnVar5.y = z;
+                    nm.h3(new pn(rnVar5, objArr2 == true ? 1 : 0));
+                }
+                try {
+                } catch (Throwable th) {
+                    tg4.g(th, true);
+                }
+                if (rnVar5.B0 != null) {
+                    if (rnVar5.w == null) {
+                        if (rnVar5.h.isEmpty()) {
+                            rnVar5.w = new on(Bitmap.createBitmap(rnVar5.n0, rnVar5.m0, Bitmap.Config.ARGB_8888));
+                        } else {
+                            rnVar5.w = (on) rnVar5.h.remove(0);
+                        }
+                    }
+                    if (rnVar5.C0 == null) {
+                        rnVar5.C0 = new i50();
+                    }
+                    System.currentTimeMillis();
+                    i50 i50Var = rnVar5.C0;
+                    int i3 = i50Var.a;
+                    fm0 fm0Var = rnVar5.B0;
+                    int g = fm0Var.g(fm0Var.i, rnVar5.w.b);
+                    i50Var.a = fm0Var.i;
+                    if (fm0Var.q && !fm0Var.e.isEmpty()) {
+                        int i4 = fm0Var.i + 1;
+                        fm0Var.i = i4;
+                        if (i4 >= fm0Var.e.size()) {
+                            fm0Var.i = 0;
+                        }
+                    }
+                    if (g != -1 && rnVar5.C0.a < i3) {
+                        rnVar5.T = true;
+                    }
+                    int[] iArr2 = rnVar5.d;
+                    on onVar2 = rnVar5.w;
+                    int max = rnVar5.C0.a * Math.max(16, iArr2[4] / Math.max(1, rnVar5.B0.e.size()));
+                    onVar2.e = max;
+                    iArr2[3] = max;
+                    rnVar5.w.f = false;
+                    if (rnVar5.B0.h()) {
+                        nm.h3(rnVar5.G0);
+                    }
+                    if (g == -1) {
+                        nm.h3(rnVar5.D0);
+                        return;
+                    } else {
+                        nm.h3(rnVar5.H0);
+                        return;
+                    }
+                }
+                if (rnVar5.h0 == null) {
+                    int[] iArr3 = rnVar5.d;
+                    if (iArr3[0] != 0 && iArr3[1] != 0) {
+                        nm.h3(rnVar5.D0);
+                        return;
+                    }
+                }
+                if (rnVar5.w == null) {
+                    int[] iArr4 = rnVar5.d;
+                    if (iArr4[0] > 0 && iArr4[1] > 0) {
+                        try {
+                            if (rnVar5.h.isEmpty()) {
+                                float f2 = rnVar5.d[0];
+                                float f3 = rnVar5.q0;
+                                rnVar5.w = new on(Bitmap.createBitmap((int) (f2 * f3), (int) (r0[1] * f3), Bitmap.Config.ARGB_8888));
+                            } else {
+                                rnVar5.w = (on) rnVar5.h.remove(0);
+                            }
+                        } catch (Throwable th2) {
+                            tg4.g(th2, true);
+                        }
+                    }
+                }
+                if (rnVar5.P >= 0) {
+                    rnVar5.d[3] = (int) rnVar5.P;
+                    long j = rnVar5.P;
+                    synchronized (rnVar5.U) {
+                        try {
+                            rnVar5.P = -1L;
+                        } finally {
+                        }
+                    }
+                    AnimatedFileDrawableStream animatedFileDrawableStream = rnVar5.w0;
+                    if (animatedFileDrawableStream != null) {
+                        animatedFileDrawableStream.d();
+                    }
+                    rnVar5.h0.g(j, true);
+                    objArr = true;
+                } else {
+                    objArr = false;
+                }
+                if (rnVar5.w != null) {
+                    System.currentTimeMillis();
+                    if (rnVar5.h0.c(rnVar5.w.b, false, rnVar5.k0, rnVar5.l0, rnVar5.o0) == 0) {
+                        nm.h3(rnVar5.D0);
+                        return;
+                    }
+                    if (!rnVar5.f) {
+                        rnVar5.f = rnVar5.h0.a[7] == 1;
+                    }
+                    int i5 = rnVar5.d[3];
+                    if (i5 < rnVar5.c) {
+                        rnVar5.T = true;
+                    }
+                    if (objArr != false) {
+                        rnVar5.c = i5;
+                    }
+                    on onVar3 = rnVar5.w;
+                    onVar3.e = i5;
+                    onVar3.f = rnVar5.h0.a[6] == 1;
+                }
+                nm.h3(rnVar5.H0);
+                return;
+            case 8:
+                rn rnVar6 = this.b;
+                wg9 wg9Var = rnVar6.u0;
+                Iterator it2 = wg9Var.iterator();
+                while (it2.hasNext()) {
+                    ((View) it2.next()).invalidate();
+                }
+                WeakReference weakReference = rnVar6.t0;
+                View view = weakReference != null ? (View) weakReference.get() : null;
+                if ((wg9Var.isEmpty() || rnVar6.V) && view != null) {
                     view.invalidate();
-                }
-            }
-        }
-        if (this.c != null) {
-            for (int i2 = 0; i2 < this.c.size(); i2++) {
-                xn xnVar = (xn) this.c.get(i2);
-                if (xnVar != null) {
-                    xnVar.invalidate();
-                }
-            }
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x002c, code lost:
-    
-        if (r2 != 2964141614563343L) goto L17;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean k() {
-        Boolean bool = this.o;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        TLRPC.Document document = this.e;
-        boolean z = false;
-        if (document != null) {
-            TLRPC.InputStickerSet m1 = hh7.m1(document);
-            if (!(m1 instanceof TLRPC.TL_inputStickerSetEmojiDefaultStatuses)) {
-                if (m1 instanceof TLRPC.TL_inputStickerSetID) {
-                    long j = m1.id;
-                    if (j != 773947703670341676L) {
-                    }
-                }
-                this.o = Boolean.valueOf(z);
-            }
-            z = true;
-            this.o = Boolean.valueOf(z);
-        }
-        return z;
-    }
-
-    public final void n(xn xnVar) {
-        ArrayList arrayList = this.c;
-        if (arrayList != null) {
-            arrayList.remove(xnVar);
-        }
-        this.m = false;
-        t();
-    }
-
-    public final void o(View view) {
-        ArrayList arrayList = this.b;
-        if (arrayList != null) {
-            arrayList.remove(view);
-        }
-        this.m = false;
-        t();
-    }
-
-    public final void p(long j) {
-        gn gnVar = this.k;
-        if (gnVar != null) {
-            if (this.g == 8) {
-                j = 0;
-            }
-            gnVar.s = j;
-        }
-    }
-
-    public final void q(String str) {
-        gn gnVar;
-        int i = this.g;
-        if ((i == 20 || i == 21) && !TextUtils.isEmpty(str) && (gnVar = this.k) == null) {
-            if (gnVar == null) {
-                gnVar = new gn(this, (byte) 0);
-                this.k = gnVar;
-                gnVar.d = this.h;
-                gnVar.C1 = true;
-                if (i == 12) {
-                    gnVar.y = true;
-                }
-            }
-            this.j = true;
-            gnVar.f0(o24.g(str));
-            this.k.E0 = true;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        float f = i / 255.0f;
-        this.l = f;
-        gn gnVar = this.k;
-        if (gnVar != null) {
-            gnVar.setAlpha(f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.q = colorFilter;
-        if (this.k == null || this.e == null) {
-            this.p = colorFilter;
-        } else if (c()) {
-            this.k.r1 = colorFilter;
-        }
-    }
-
-    public final void t() {
-        ArrayList arrayList;
-        if (this.k != null) {
-            ArrayList arrayList2 = this.b;
-            boolean z = (arrayList2 != null && arrayList2.size() > 0) || ((arrayList = this.c) != null && arrayList.size() > 0) || this.m;
-            if (z != this.a) {
-                this.a = z;
-                gn gnVar = this.k;
-                if (z) {
-                    gnVar.H();
-                } else {
-                    gnVar.J();
-                }
-                if (this.a) {
                     return;
                 }
-                wd wdVar = w;
-                an.r(wdVar);
-                an.i3(wdVar, 5000L);
-            }
+                return;
+            default:
+                rn rnVar7 = this.b;
+                try {
+                    rnVar7.B0.c();
+                } catch (Throwable th3) {
+                    tg4.g(th3, true);
+                }
+                nm.h3(new pn(rnVar7, b));
+                return;
         }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("AnimatedEmojiDrawable{");
-        TLRPC.Document document = this.e;
-        return w50.k(sb, document == null ? "null" : hh7.W(document, null, null), "}");
-    }
-
-    public final void u(gn gnVar) {
-        int i = this.g;
-        if (i == 7 || i == 9 || i == 10) {
-            gnVar.M(2);
-            return;
-        }
-        if (i == 11 || i == 18 || i == 14 || i == 6 || i == 5 || i == 22) {
-            gnVar.M(1);
-        } else if (i == 17) {
-            gnVar.M(0);
-        }
-    }
-
-    public final void w() {
-        int i = this.g;
-        if (i == 0 || i == 26) {
-            this.d = (int) (((Math.abs(fqd.i2.descent()) + Math.abs(fqd.i2.ascent())) * 1.15f) / an.p);
-            return;
-        }
-        TextPaint[] textPaintArr = fqd.s2;
-        if (textPaintArr != null && (i == 1 || i == 4 || i == 19 || i == 20)) {
-            this.d = (int) (((Math.abs(fqd.s2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / an.p);
-            return;
-        }
-        if (textPaintArr != null && i == 8) {
-            this.d = (int) (((Math.abs(fqd.s2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / an.p);
-            return;
-        }
-        if (i == 14 || i == 15 || i == 17) {
-            this.d = 100;
-            return;
-        }
-        if (i == 11 || i == 22) {
-            this.d = 56;
-            return;
-        }
-        if (i == 27) {
-            this.d = 50;
-            return;
-        }
-        if (i == 24) {
-            this.d = q28.V1;
-            return;
-        }
-        if (i == 23) {
-            this.d = 14;
-        } else if (i == 21) {
-            this.d = 90;
-        } else {
-            this.d = 34;
-        }
-    }
-
-    public pn(int i, int i2, TLRPC.Document document) {
-        this.g = i;
-        this.h = i2;
-        this.e = document;
-        w();
-        v();
-        i(false);
+    private final void a() {
     }
 }

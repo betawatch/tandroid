@@ -1,169 +1,180 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* loaded from: classes.dex */
-public final class he4 extends c4 {
-    public static final Parcelable.Creator<he4> CREATOR = new y8g((byte) 23);
-    public final String a;
-    public final byte[] b;
-    public final byte[][] c;
-    public final byte[][] d;
-    public final byte[][] e;
-    public final byte[][] f;
-    public final int[] h;
-    public final byte[][] n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class he4 extends TextView implements tie {
+    public an a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public ValueAnimator e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public int s;
+    public final /* synthetic */ me4 w;
 
-    public he4(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
-        this.a = str;
-        this.b = bArr;
-        this.c = bArr2;
-        this.d = bArr3;
-        this.e = bArr4;
-        this.f = bArr5;
-        this.h = iArr;
-        this.n = bArr6;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public he4(me4 me4Var, Context context) {
+        super(context);
+        this.w = me4Var;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new RectF();
+        this.h = -1.0f;
+        int M = nm.M(14.0f);
+        int q1 = aje.q1(0.25f, aje.u0(aje.h6, me4Var.a));
+        setForeground(aje.h0(M, M, M, M, 0, q1, q1));
     }
 
-    public static List b(int[] iArr) {
-        if (iArr == null) {
-            return Collections.EMPTY_LIST;
+    public final void a(boolean z, boolean z2) {
+        if (z2 && isSelected() == z) {
+            return;
         }
-        ArrayList arrayList = new ArrayList(iArr.length);
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = cz6.f(iArr[i], i, 1, arrayList);
+        setSelected(z);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static List d(byte[][] bArr) {
-        if (bArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            arrayList.add(Base64.encodeToString(bArr2, 3));
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static void e(StringBuilder sb, String str, byte[][] bArr) {
-        String str2;
-        sb.append(str);
-        sb.append("=");
-        if (bArr == null) {
-            str2 = "null";
+        if (!z2) {
+            this.f = z ? 1.0f : 0.0f;
+            b();
+            invalidate();
         } else {
-            sb.append("(");
-            int length = bArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                byte[] bArr2 = bArr[i];
-                if (!z) {
-                    sb.append(", ");
-                }
-                sb.append("'");
-                sb.append(Base64.encodeToString(bArr2, 3));
-                sb.append("'");
-                i++;
-                z = false;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
+            this.e = ofFloat;
+            ofFloat.setDuration(280L);
+            this.e.setInterpolator(h63.h);
+            this.e.addUpdateListener(new nd4((Object) this, (byte) 4));
+            this.e.start();
+        }
+    }
+
+    public final void b() {
+        this.r = true;
+        int i = aje.h6;
+        wie wieVar = this.w.a;
+        int f = ro2.f(this.f, aje.u0(i, wieVar), aje.u0(aje.Bi, wieVar));
+        if (getCurrentTextColor() != f) {
+            setTextColor(f);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        an anVar = this.a;
+        if (anVar != null) {
+            anVar.a();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.f = isSelected() ? 1.0f : 0.0f;
+        b();
+        an anVar = this.a;
+        if (anVar != null) {
+            anVar.b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = aje.h6;
+        wie wieVar = this.w.a;
+        int u0 = aje.u0(i, wieVar);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        this.c.rewind();
+        Path path = this.c;
+        float M = nm.M(14.0f);
+        float M2 = nm.M(14.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        canvas.save();
+        canvas.clipPath(this.c);
+        int q1 = aje.q1(0.1f, u0);
+        Paint paint = this.b;
+        paint.setColor(q1);
+        canvas.drawRect(rectF, paint);
+        if (this.f > 0.0f) {
+            float f = this.h;
+            if (f < 0.0f) {
+                f = getWidth() / 2.0f;
             }
-            str2 = ")";
+            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
+            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
+            this.c.rewind();
+            this.c.addCircle(f, height2, hypot * this.f, direction);
+            canvas.clipPath(this.c);
+            paint.setColor(aje.u0(aje.xi, wieVar));
+            canvas.drawRect(rectF, paint);
         }
-        sb.append(str2);
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof he4) {
-            he4 he4Var = (he4) obj;
-            if (pgh.a(this.a, he4Var.a) && Arrays.equals(this.b, he4Var.b) && pgh.a(d(this.c), d(he4Var.c)) && pgh.a(d(this.d), d(he4Var.d)) && pgh.a(d(this.e), d(he4Var.e)) && pgh.a(d(this.f), d(he4Var.f)) && pgh.a(b(this.h), b(he4Var.h)) && pgh.a(d(this.n), d(he4Var.n))) {
-                return true;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(isSelected());
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.h = motionEvent.getX();
+            this.n = motionEvent.getY();
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        try {
+            if (this.r) {
+                b();
             }
-        }
-        return false;
-    }
-
-    public final String toString() {
-        String sb;
-        StringBuilder l = w50.l("ExperimentTokens", "(");
-        String str = this.a;
-        if (str == null) {
-            sb = "null";
-        } else {
-            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
-            sb2.append("'");
-            sb2.append(str);
-            sb2.append("'");
-            sb = sb2.toString();
-        }
-        l.append(sb);
-        l.append(", direct=");
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            l.append("null");
-        } else {
-            l.append("'");
-            l.append(Base64.encodeToString(bArr, 3));
-            l.append("'");
-        }
-        l.append(", ");
-        e(l, "GAIA", this.c);
-        l.append(", ");
-        e(l, "PSEUDO", this.d);
-        l.append(", ");
-        e(l, "ALWAYS", this.e);
-        l.append(", ");
-        e(l, "OTHER", this.f);
-        l.append(", ");
-        l.append("weak");
-        l.append("=");
-        int[] iArr = this.h;
-        if (iArr == null) {
-            l.append("null");
-        } else {
-            l.append("(");
-            int length = iArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                int i2 = iArr[i];
-                if (!z) {
-                    l.append(", ");
-                }
-                l.append(i2);
-                i++;
-                z = false;
+            int q1 = aje.q1(0.25f, aje.u0(aje.h6, this.w.a));
+            if (q1 != this.s) {
+                this.s = q1;
+                aje.G1(getForeground(), q1, true);
             }
-            l.append(")");
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        l.append(", ");
-        e(l, "directs", this.n);
-        l.append(")");
-        return l.toString();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.c(parcel, 3, this.b);
-        s4h.d(parcel, 4, this.c);
-        s4h.d(parcel, 5, this.d);
-        s4h.d(parcel, 6, this.e);
-        s4h.d(parcel, 7, this.f);
-        s4h.g(parcel, 8, this.h);
-        s4h.d(parcel, 9, this.n);
-        s4h.s(parcel, r);
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

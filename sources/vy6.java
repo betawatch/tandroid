@@ -1,15 +1,68 @@
 // default package
 
-import android.graphics.Matrix;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface vy6 extends f95 {
-    Matrix a();
+public final class vy6 implements Parcelable {
+    public static final Parcelable.Creator<vy6> CREATOR = new x41((byte) 26);
+    public final String a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final Bitmap e;
+    public byte[] f;
+    public final Uri h;
+    public final Bundle n;
+    public final Uri r;
+    public MediaDescription s;
 
-    float[] b(long j);
+    public vy6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = charSequence2;
+        this.d = charSequence3;
+        this.e = bitmap;
+        this.h = uri;
+        this.n = bundle;
+        this.r = uri2;
+    }
 
-    int c();
+    public final MediaDescription a() {
+        MediaDescription mediaDescription = this.s;
+        if (mediaDescription != null) {
+            return mediaDescription;
+        }
+        MediaDescription.Builder builder = new MediaDescription.Builder();
+        builder.setMediaId(this.a);
+        builder.setTitle(this.b);
+        builder.setSubtitle(this.c);
+        builder.setDescription(this.d);
+        builder.setIconBitmap(this.e);
+        builder.setIconUri(this.h);
+        builder.setExtras(this.n);
+        builder.setMediaUri(this.r);
+        MediaDescription build = builder.build();
+        this.s = build;
+        return build;
+    }
 
-    x4b e(int i, int i2);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        a().writeToParcel(parcel, i);
+    }
 }

@@ -1,7 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface dv2 {
-    Object x(iq2 iq2Var);
+public final /* synthetic */ class dv2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ dv2(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
+                break;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                yv7.f(i2).k(yv7.o2, Integer.valueOf(i));
+                break;
+            default:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+        }
+    }
 }

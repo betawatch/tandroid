@@ -1,13 +1,172 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class z9 {
-    public final u9 a;
-    public final w9 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public z9(u9 u9Var, w9 w9Var) {
-        this.a = u9Var;
-        this.b = w9Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class z9 extends Drawable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public Object c;
+
+    public z9(byte b) {
+        this.a = b;
+        switch (b) {
+            case 3:
+                break;
+            default:
+                this.b = yv7.d4;
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                lg8 lg8Var = (lg8) this.c;
+                Drawable drawable = aje.L4;
+                Rect bounds = getBounds();
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                if (intrinsicWidth > 0 && !bounds.isEmpty()) {
+                    float f = intrinsicWidth;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * lg8Var.e0) / f) / lg8Var.e0;
+                    int i = intrinsicWidth / 2;
+                    int centerX = bounds.centerX() - i;
+                    int centerY = bounds.centerY() - i;
+                    drawable.setBounds(centerX, centerY, centerX + intrinsicWidth, intrinsicWidth + centerY);
+                    drawable.setAlpha(this.b);
+                    canvas.save();
+                    float f2 = f / 2.0f;
+                    canvas.scale(min, min, centerX + f2, centerY + f2);
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, (Paint) this.c);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            case 1:
+                return this.b;
+            default:
+                return super.getAlpha();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        switch (this.a) {
+            case 0:
+                return (ColorFilter) this.c;
+            default:
+                return super.getColorFilter();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 3:
+                return this.b;
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 3:
+                return this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            case 1:
+            case 2:
+                return -3;
+            default:
+                return -2;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                break;
+            case 1:
+                if (this.b != i) {
+                    this.b = i;
+                    ((nz) this.c).run();
+                    break;
+                }
+                break;
+            case 2:
+                this.b = i;
+                break;
+            default:
+                ((Paint) this.c).setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                this.c = colorFilter;
+                break;
+        }
+    }
+
+    public z9(lg8 lg8Var) {
+        this.a = (byte) 2;
+        this.c = lg8Var;
+        this.b = yv7.d4;
+    }
+
+    public z9(nz nzVar) {
+        this.a = (byte) 1;
+        this.b = yv7.d4;
+        this.c = nzVar;
+    }
+
+    private final void a(Canvas canvas) {
+    }
+
+    private final void b(Canvas canvas) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

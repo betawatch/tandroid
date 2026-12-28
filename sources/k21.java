@@ -1,22 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class k21 {
-    public final l21 a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public d21 e;
-    public d21 f;
-    public int g;
-    public long h;
-    public boolean i;
+import org.telegram.messenger.beta.R;
 
-    public k21(l21 l21Var, String str, int i, int i2) {
-        this.a = l21Var;
-        this.b = str;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class k21 extends n21 {
+    @Override // n21
+    public final float a() {
+        return 0.7f;
+    }
+
+    @Override // n21
+    public final int b() {
+        return -13318311;
+    }
+
+    @Override // n21
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // n21
+    public final int d() {
+        return R.raw.photo_neon;
+    }
+
+    @Override // n21
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override // n21
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override // n21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskLight";
+        }
+        if (i == 1) {
+            return "compositeWithMaskLight";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brushLight";
+    }
+
+    @Override // n21
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override // n21
+    public final int k() {
+        return R.drawable.paint_neon_brush;
     }
 }

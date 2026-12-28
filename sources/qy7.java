@@ -1,15 +1,47 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qy7 implements d46 {
+    public final d46 a;
+    public final vga b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public interface qy7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    public qy7(d46 d46Var) {
+        d46Var.getClass();
+        this.a = d46Var;
+        this.b = new vga(d46Var.d());
+    }
 
-    int getMeasuredHeight();
+    @Override // d46
+    public final void b(d50 d50Var, Object obj) {
+        if (obj != null) {
+            d50Var.j(this.a, obj);
+        } else {
+            d50Var.g();
+        }
+    }
 
-    int getTop();
+    @Override // d46
+    public final Object c(iii iiiVar) {
+        if (iiiVar.i()) {
+            return iiiVar.l(this.a);
+        }
+        return null;
+    }
 
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    @Override // d46
+    public final uga d() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && qy7.class == obj.getClass() && uy5.a(this.a, ((qy7) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

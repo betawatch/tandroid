@@ -1,105 +1,32 @@
 // default package
 
-import android.net.Uri;
-import android.util.Log;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URI;
-import org.json.JSONArray;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class d6e extends Thread {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ xfe d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class d6e extends TLMethod {
+    private int flags;
+    public f7c stargift;
+    public byte[] tmp_password;
 
-    public d6e(String str, String str2, String str3, xfe xfeVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = xfeVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zfd) TLObject.TLdeserialize("payments.starGiftWithdrawalUrl", -2069218660 != i ? null : new zfd(), inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        HttpURLConnection httpURLConnection;
-        String str;
-        xfe xfeVar = this.d;
-        String str2 = this.c;
-        boolean z = false;
-        try {
-            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
-        } catch (Exception e) {
-            e = e;
-            httpURLConnection = null;
-        }
-        try {
-            httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty("User-Agent", o6e.Q1[(int) Math.round(Math.random() * 5.0d)]);
-            httpURLConnection.setRequestProperty("Content-Type", "application/json");
-            StringBuilder sb = new StringBuilder();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), kn1.a));
-            while (true) {
-                try {
-                    int read = bufferedReader.read();
-                    if (read == -1) {
-                        break;
-                    } else {
-                        sb.append((char) read);
-                    }
-                } finally {
-                }
-            }
-            bufferedReader.close();
-            JSONArray b = p4h.b(sb.toString());
-            JSONArray jSONArray = b.getJSONArray(0);
-            try {
-                str = b.getString(2);
-            } catch (Exception unused) {
-                str = null;
-            }
-            if (str != null && str.contains("-")) {
-                str.substring(0, str.indexOf("-"));
-            }
-            String str3 = "";
-            for (int i = 0; i < jSONArray.length(); i++) {
-                String string = jSONArray.getJSONArray(i).getString(0);
-                if (string != null && !string.equals("null")) {
-                    str3 = str3 + string;
-                }
-            }
-            if (str2.length() > 0 && str2.charAt(0) == '\n') {
-                str3 = "\n" + str3;
-            }
-            an.h3(new c6e(xfeVar, str3, (byte) 0));
-        } catch (Exception e2) {
-            e = e2;
-            try {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append("failed to translate a text ");
-                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
-                sb2.append(" ");
-                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
-                Log.e("translate", sb2.toString());
-            } catch (IOException e3) {
-                e3.printStackTrace();
-            }
-            e.printStackTrace();
-            if (httpURLConnection != null) {
-                try {
-                    if (httpURLConnection.getResponseCode() == 429) {
-                        z = true;
-                    }
-                } catch (Exception unused2) {
-                    an.h3(new td5(xfeVar, (byte) 7));
-                    return;
-                }
-            }
-            an.h3(new hj8((byte) 19, (Object) xfeVar, z));
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGiftWithdrawalUrl";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-926252677);
+        outputSerializedData.writeInt32(this.flags);
+        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

@@ -1,28 +1,28 @@
 // default package
 
-import android.location.Location;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t72 implements fy2 {
+public final /* synthetic */ class t72 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z72 b;
+    public final /* synthetic */ o82 b;
 
-    public /* synthetic */ t72(z72 z72Var, byte b) {
+    public /* synthetic */ t72(o82 o82Var, byte b) {
         this.a = b;
-        this.b = z72Var;
+        this.b = o82Var;
     }
 
-    @Override // fy2
-    public final void accept(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        z72 z72Var = this.b;
+        o82 o82Var = this.b;
         switch (b) {
             case 0:
-                z72Var.i0((lc5) obj);
+                o82Var.T.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                z72Var.p0((Location) obj);
+                o82Var.T.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

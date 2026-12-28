@@ -1,40 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uu7 implements ws7 {
-    public final int a;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-    public uu7(int i) {
-        this.a = i;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uu7 {
+    public final ArrayList a;
+    public final String[] b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public boolean e;
 
-    @Override // ws7
-    public final bx4 a() {
-        return null;
-    }
-
-    @Override // ws7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public uu7(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++) {
+            HashSet hashSet = this.c;
+            String[] strArr = this.b;
+            String a = zu7.a((TLRPC.Message) arrayList.get(i), str);
+            strArr[i] = a;
+            hashSet.add(a);
         }
-        return (obj instanceof uu7) && this.a == ((uu7) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override // ws7
-    public final void b(d67 d67Var) {
     }
 }

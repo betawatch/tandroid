@@ -1,31 +1,50 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d91 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w91 b;
-    public final /* synthetic */ o c;
-    public final /* synthetic */ l91 d;
+public final class d91 extends hl8 {
+    public kf9 a;
+    public final /* synthetic */ p91 b;
 
-    public /* synthetic */ d91(w91 w91Var, o oVar, l91 l91Var, byte b) {
-        this.a = b;
-        this.b = w91Var;
-        this.c = oVar;
-        this.d = l91Var;
+    public d91(p91 p91Var) {
+        this.b = p91Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.b(new d91(this.b, this.c, this.d, (byte) 1));
+    @Override // hl8, nl8
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xqa xqaVar;
+        kf9 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= listView.getChildCount()) {
+                xqaVar = null;
                 break;
-            default:
-                this.b.o0(this.c, this.d);
+            }
+            View childAt = listView.getChildAt(i2);
+            if (RecyclerView.U(childAt) == i && (childAt instanceof xqa)) {
+                xqaVar = (xqa) childAt;
                 break;
+            }
+            i2++;
         }
+        if (xqaVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        xqaVar.getLocationInWindow(iArr);
+        ol8 ol8Var = new ol8();
+        ol8Var.b = iArr[0];
+        ol8Var.c = iArr[1];
+        ol8Var.d = this.a;
+        ImageReceiver imageReceiver = xqaVar.c;
+        ol8Var.a = imageReceiver;
+        ol8Var.e = imageReceiver.o();
+        ol8Var.k = xqaVar.getScaleX();
+        return ol8Var;
     }
 }

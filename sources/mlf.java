@@ -1,21 +1,27 @@
 // default package
 
-import android.os.SystemClock;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class mlf {
-    public static final ykf a;
+public final class mlf extends VolumeProvider {
+    public final /* synthetic */ h24 a;
 
-    static {
-        ykf ykfVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            ykfVar = new ykf((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            ykfVar = new ykf((byte) 1);
-        }
-        a = ykfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mlf(h24 h24Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = h24Var;
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        h24 h24Var = this.a;
+        ((m75) ((bl2) h24Var.f).d).a.post(new k75(h24Var, i, (byte) 1));
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        h24 h24Var = this.a;
+        ((m75) ((bl2) h24Var.f).d).a.post(new k75(h24Var, i, (byte) 0));
     }
 }

@@ -1,39 +1,49 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class p28 implements m28 {
-    public final q28 a;
-    public final WeakReference b;
-    public final int c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class p28 {
+    public int a;
+    public int b;
 
-    public p28(q28 q28Var, m28 m28Var) {
-        this.a = q28Var;
-        this.b = new WeakReference(m28Var);
-        this.c = System.identityHashCode(m28Var);
+    public p28(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        m28 m28Var = (m28) this.b.get();
-        if (m28Var != null) {
-            m28Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        ki6 D0 = ki6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = ki6.c0;
+                    D0.c = ki6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
+                }
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? ki6.a0(null, null, 2131752691, format) : format;
     }
 
-    public final boolean equals(Object obj) {
-        m28 m28Var;
-        if (this != obj) {
-            return (obj instanceof p28) && (m28Var = (m28) this.b.get()) != null && m28Var == ((p28) obj).b.get();
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c;
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

@@ -1,82 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.SurfaceTexture;
+import android.util.Size;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class cw9 extends yae {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class cw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ew9 b;
+    public final /* synthetic */ Size c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ RuntimeException[] f;
+    public final /* synthetic */ CountDownLatch h;
 
-    static {
-        yae.h(new cw9());
+    public /* synthetic */ cw9(ew9 ew9Var, Size size, int i, boolean z, RuntimeException[] runtimeExceptionArr, CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = ew9Var;
+        this.c = size;
+        this.d = i;
+        this.e = z;
+        this.f = runtimeExceptionArr;
+        this.h = countDownLatch;
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        hh7 hh7Var;
-        ed7 ed7Var;
-        dw9 dw9Var = (dw9) view;
-        jn0 jn0Var = (jn0) zaeVar.H;
-        py9 py9Var = (py9) zaeVar.I;
-        dw9Var.a = jn0Var;
-        dw9Var.W = py9Var;
-        dw9Var.Q = oo6.a0;
-        dw9Var.c(jn0Var);
-        dw9Var.J.b();
-        TLRPC.Document j = dw9Var.j();
-        if (dw9Var.b0 != j) {
-            dw9Var.b0 = j;
-            if (j == null) {
-                hh7Var = null;
-            } else {
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                tL_message.out = true;
-                tL_message.id = -Long.valueOf(j.id).hashCode();
-                tL_message.peer_id = new TLRPC.TL_peerUser();
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_message.from_id = tL_peerUser;
-                TLRPC.Peer peer = tL_message.peer_id;
-                int i = dw9Var.n;
-                long e = aee.h(i).e();
-                peer.user_id = e;
-                tL_peerUser.user_id = e;
-                tL_message.date = (int) (System.currentTimeMillis() / 1000);
-                tL_message.message = "";
-                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                tL_message.media = tL_messageMediaDocument;
-                tL_messageMediaDocument.flags |= 3;
-                tL_messageMediaDocument.document = j;
-                tL_message.flags |= 768;
-                jn0 jn0Var2 = dw9Var.a;
-                if (jn0Var2 != null && (ed7Var = jn0Var2.g) != null && !TextUtils.isEmpty(ed7Var.e)) {
-                    tL_message.attachPath = dw9Var.a.g.e;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CountDownLatch countDownLatch = this.h;
+        RuntimeException[] runtimeExceptionArr = this.f;
+        boolean z = this.e;
+        int i = this.d;
+        Size size = this.c;
+        ew9 ew9Var = this.b;
+        switch (b) {
+            case 0:
+                ew9Var.getClass();
+                try {
+                    try {
+                        ew9Var.m = size;
+                        ew9Var.v = i;
+                        ew9Var.y = z;
+                        SurfaceTexture surfaceTexture = ew9Var.H;
+                        if (surfaceTexture != null) {
+                            surfaceTexture.setDefaultBufferSize(size.getWidth(), size.getHeight());
+                        }
+                        int i2 = ew9Var.O;
+                        if (i2 != 0) {
+                            ew9Var.B(i2, i);
+                        }
+                        rv9 rv9Var = ew9Var.s;
+                        StringBuilder sb = new StringBuilder("GL secondary input configured: input=");
+                        sb.append(size);
+                        sb.append(", crop=");
+                        sb.append(i);
+                        sb.append(", filter=");
+                        sb.append(i == ew9Var.q ? "NEAREST" : "LINEAR");
+                        sb.append(", timestampRealtime=");
+                        sb.append(z);
+                        rv9Var.b(sb.toString());
+                    } catch (RuntimeException e) {
+                        runtimeExceptionArr[0] = e;
+                    }
+                    return;
+                } finally {
                 }
-                hh7Var = new hh7(i, tL_message, false, true);
-            }
-            dw9Var.a0 = hh7Var;
+            default:
+                try {
+                    try {
+                        ew9Var.k = size;
+                        ew9Var.l = size;
+                        ew9Var.m = size;
+                        ew9Var.t = i;
+                        ew9Var.u = i;
+                        ew9Var.v = i;
+                        ew9Var.w = z;
+                        ew9Var.x = z;
+                        ew9Var.y = z;
+                        SurfaceTexture surfaceTexture2 = ew9Var.F;
+                        if (surfaceTexture2 != null) {
+                            surfaceTexture2.setDefaultBufferSize(size.getWidth(), size.getHeight());
+                        }
+                        SurfaceTexture surfaceTexture3 = ew9Var.H;
+                        if (surfaceTexture3 != null) {
+                            surfaceTexture3.setDefaultBufferSize(size.getWidth(), size.getHeight());
+                        }
+                        ew9Var.B(ew9Var.N, ew9Var.u);
+                        int i3 = ew9Var.O;
+                        if (i3 != 0) {
+                            ew9Var.B(i3, ew9Var.v);
+                        }
+                        nw9 nw9Var = ew9Var.X;
+                        if (nw9Var != null) {
+                            nw9Var.D(size, i);
+                        }
+                        rv9 rv9Var2 = ew9Var.s;
+                        StringBuilder sb2 = new StringBuilder("GL input updated: input=");
+                        sb2.append(size);
+                        sb2.append(", crop=");
+                        sb2.append(i);
+                        sb2.append(", filter=");
+                        sb2.append(ew9Var.t == ew9Var.q ? "NEAREST" : "LINEAR");
+                        rv9Var2.b(sb2.toString());
+                    } catch (RuntimeException e2) {
+                        runtimeExceptionArr[0] = e2;
+                    }
+                    return;
+                } finally {
+                }
         }
-        dw9Var.h(j);
-        dw9Var.l();
-        if (dw9Var.R) {
-            dw9Var.m(false);
-        }
-        dw9Var.requestLayout();
-        dw9Var.invalidate();
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        dw9 dw9Var = new dw9(i, bqdVar, context);
-        dw9Var.setBackground(new cx9(fqd.u0(fqd.X5, bqdVar)));
-        dw9Var.d0 = true;
-        return dw9Var;
-    }
-
-    @Override // yae
-    public final boolean f() {
-        return false;
     }
 }

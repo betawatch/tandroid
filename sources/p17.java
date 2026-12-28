@@ -1,25 +1,122 @@
 // default package
 
 import android.content.Context;
-import android.media.session.MediaController;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class p17 {
-    public final MediaController a;
-    public final Object b = new Object();
+public final class p17 extends of9 {
     public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final da7 e;
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ q17 r;
 
-    public p17(Context context, da7 da7Var) {
-        this.e = da7Var;
-        MediaController mediaController = new MediaController(context, da7Var.b);
-        this.a = mediaController;
-        if (da7Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new h63(this));
+    public p17(q17 q17Var) {
+        this.r = q17Var;
+        Context context = q17Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = csh.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = csh.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = csh.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = csh.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
+    }
+
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        q17 q17Var = this.r;
+        arrayList.add(new n17(q17Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = q17Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new n17((o27) obj));
         }
+        f();
+    }
+
+    @Override // of9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // of9
+    public final int d(int i) {
+        return ((n17) this.c.get(i)).b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // of9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(kg9 kg9Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        n17 n17Var = (n17) this.c.get(i);
+        byte b = 1;
+        if (d == 1) {
+            ((m17) kg9Var).v.setText(n17Var.a.toString());
+            return;
+        }
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
+            return;
+        }
+        o17 o17Var = (o17) kg9Var;
+        o27 o27Var = (o27) n17Var.a;
+        View view = o17Var.v;
+        view.setVisibility(0);
+        o17Var.x.setVisibility(4);
+        view.setOnClickListener(new sf3(o17Var, o27Var, b));
+        o17Var.y.setText(o27Var.d);
+        ImageView imageView = o17Var.w;
+        p17 p17Var = o17Var.z;
+        Uri uri = o27Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(p17Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+            }
+        }
+        int i2 = o27Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? o27Var.e() ? p17Var.n : p17Var.e : p17Var.h : p17Var.f;
+        imageView.setImageDrawable(createFromStream);
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new o17(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            vce.a();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        m17 m17Var = new m17(inflate);
+        m17Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return m17Var;
     }
 }

@@ -1,49 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w0e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h1e b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class w0e extends TLMethod {
+    public p3c file;
+    public int media_count;
+    public p5c peer;
 
-    public /* synthetic */ w0e(h1e h1eVar, byte b) {
-        this.a = b;
-        this.b = h1eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (hcd) TLObject.TLdeserialize("messages.historyImport", 375566091 != i ? null : new hcd(), inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h1e h1eVar = this.b;
-        switch (b) {
-            case 0:
-                q28 f = q28.f(h1eVar.currentAccount);
-                int i = wp7.A5;
-                f.k(2, 512);
-                break;
-            default:
-                h1eVar.a.b();
-                h1eVar.b.b();
-                h1eVar.d.clear();
-                SharedPreferences.Editor edit = h1eVar.getUserConfig().j().edit();
-                for (String str : h1eVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.initHistoryImport";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(873008187);
+        this.peer.serializeToStream(outputSerializedData);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.media_count);
     }
 }

@@ -1,27 +1,32 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class i06 extends v06 {
-    public static i06 j(HashMap hashMap) {
-        Set entrySet = hashMap.entrySet();
-        h06 h06Var = new h06(entrySet != null ? entrySet.size() : 4);
-        h06Var.G(entrySet);
-        return h06Var.E();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class i06 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j06 b;
+
+    public /* synthetic */ i06(j06 j06Var, byte b) {
+        this.a = b;
+        this.b = j06Var;
     }
 
-    @Override // v06
-    /* renamed from: i */
-    public final m06 values() {
-        return ((tp9) this).n.keySet();
-    }
-
-    @Override // v06, java.util.Map
-    public final Collection values() {
-        return ((tp9) this).n.keySet();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j06 j06Var = this.b;
+        switch (b) {
+            case 0:
+                j06Var.e.W1 = null;
+                j06Var.requestLayout();
+                break;
+            default:
+                j06Var.e.W1 = null;
+                j06Var.a = false;
+                break;
+        }
     }
 }

@@ -1,132 +1,145 @@
 // default package
 
-import android.net.Uri;
-import java.io.File;
-import java.net.URLEncoder;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bke {
-    public int a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bke implements ov2 {
+    public final IdentityHashMap a = new IdentityHashMap();
     public boolean b;
-    public long c;
-    public Uri d;
-    public long e;
-    public Uri f;
-    public TLRPC.Document g;
-    public TLRPC.Document h;
-    public int i;
-    public int j;
-    public long k;
-    public double l;
-    public String m;
+    public boolean c;
+    public HashSet d;
+    public boolean e;
 
-    public static Uri a(int i, int i2, TLRPC.Document document) {
-        StringBuilder l = uwb.l(i, "?account=", "&id=");
-        l.append(document.id);
-        l.append("&hash=");
-        l.append(document.access_hash);
-        l.append("&dc=");
-        l.append(document.dc_id);
-        l.append("&size=");
-        l.append(document.size);
-        l.append("&mime=");
-        l.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-        l.append("&rid=");
-        l.append(i2);
-        l.append("&name=");
-        l.append(URLEncoder.encode(gk4.D(document), "UTF-8"));
-        l.append("&reference=");
-        byte[] bArr = document.file_reference;
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        l.append(Utilities.f(bArr));
-        return Uri.parse("tg://" + gk4.t(null, document) + l.toString());
+    public final void a() {
+        this.a.clear();
+        this.d = null;
+        this.e = false;
     }
 
-    public static bke d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
-        String str;
-        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
-        String str2;
-        bke bkeVar = new bke();
-        int i3 = 0;
-        while (true) {
-            str = null;
-            if (i3 >= document.attributes.size()) {
-                tL_documentAttributeVideo = null;
-                break;
+    @Override // ov2
+    public final void accept(Object obj) {
+        b((View) obj);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(View view) {
+        cg9 recycledViewPool;
+        if (view == 0 || this.a.put(view, Boolean.TRUE) != null) {
+            return;
+        }
+        int i = 0;
+        if (this.c) {
+            HashSet hashSet = this.d;
+            if (view instanceof tie) {
+                ((tie) view).addColorKeys(hashSet);
             }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
-                break;
-            }
-            i3++;
-        }
-        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
-            str = str2.toLowerCase();
-        }
-        bkeVar.a = i;
-        bkeVar.g = document;
-        bkeVar.c = document.id;
-        bkeVar.d = a(i, i2, document);
-        if (document2 != null) {
-            bkeVar.h = document2;
-            bkeVar.e = document2.id;
-            bkeVar.f = a(i, i2, document2);
-        }
-        bkeVar.m = str;
-        long j = document.size;
-        bkeVar.k = j;
-        if (tL_documentAttributeVideo != null) {
-            double d = tL_documentAttributeVideo.duration;
-            bkeVar.i = tL_documentAttributeVideo.w;
-            bkeVar.j = tL_documentAttributeVideo.h;
-            bkeVar.l = j / d;
-        }
-        return bkeVar;
-    }
-
-    public final boolean b() {
-        Uri uri = this.d;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final boolean c() {
-        Uri uri = this.f;
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
-    }
-
-    public final void e(boolean z) {
-        if (!b() && this.g != null) {
-            gk4.I(this.a);
-            File M = gk4.M(this.g, null, false, z);
-            if (tk4.e(M)) {
-                this.d = Uri.fromFile(M);
-            } else {
-                gk4.I(this.a);
-                File M2 = gk4.M(this.g, null, true, z);
-                if (tk4.e(M2)) {
-                    this.d = Uri.fromFile(M2);
+            xje o = cke.o(view, false);
+            if (o != null) {
+                for (int i2 = 0; i2 < 6; i2++) {
+                    wje wjeVar = o.a[i2];
+                    if (wjeVar != null) {
+                        cke.f(wjeVar, hashSet);
+                    }
+                }
+                if (o.b != null) {
+                    for (int i3 = 0; i3 < o.b.size(); i3++) {
+                        cke.f((wje) o.b.get(i3), hashSet);
+                    }
+                }
+                if (o.c != null) {
+                    for (int i4 = 0; i4 < o.c.size(); i4++) {
+                        cke.f((wje) o.c.get(i4), hashSet);
+                    }
+                }
+                wje wjeVar2 = o.e;
+                if (wjeVar2 != null) {
+                    cke.f(wjeVar2, hashSet);
+                }
+                wje wjeVar3 = o.f;
+                if (wjeVar3 != null) {
+                    cke.f(wjeVar3, hashSet);
                 }
             }
+        } else {
+            if (view instanceof tie) {
+                try {
+                    ((tie) view).updateColors();
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+            }
+            try {
+                cke.a0(view);
+            } catch (Exception e2) {
+                tg4.g(e2, true);
+            }
+            Drawable background = view.getBackground();
+            if (background instanceof tie) {
+                try {
+                    ((tie) background).updateColors();
+                } catch (Exception e3) {
+                    tg4.g(e3, true);
+                }
+                background.invalidateSelf();
+            }
+            Drawable foreground = view.getForeground();
+            if (foreground instanceof tie) {
+                try {
+                    ((tie) foreground).updateColors();
+                } catch (Exception e4) {
+                    tg4.g(e4, true);
+                }
+                foreground.invalidateSelf();
+            }
+            view.invalidate();
         }
-        if (c() || this.h == null) {
+        if (!(view instanceof RecyclerView)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                while (i < viewGroup.getChildCount()) {
+                    b(viewGroup.getChildAt(i));
+                    i++;
+                }
+                return;
+            }
             return;
         }
-        gk4.I(this.a);
-        File M3 = gk4.M(this.h, null, false, z);
-        if (tk4.e(M3)) {
-            this.f = Uri.fromFile(M3);
+        RecyclerView recyclerView = (RecyclerView) view;
+        boolean z = this.b;
+        for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+            b(recyclerView.getChildAt(i5));
+        }
+        for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
+            b(recyclerView.Z(i6));
+        }
+        for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
+            b(recyclerView.R(i7));
+        }
+        for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
+            b(recyclerView.S(i8));
+        }
+        if (!z || (recycledViewPool = recyclerView.getRecycledViewPool()) == null) {
             return;
         }
-        gk4.I(this.a);
-        File M4 = gk4.M(this.h, null, true, z);
-        if (tk4.e(M4)) {
-            this.f = Uri.fromFile(M4);
+        ArrayList arrayList = new ArrayList();
+        SparseArray sparseArray = recycledViewPool.a;
+        for (int i9 = 0; i9 < sparseArray.size(); i9++) {
+            ArrayList arrayList2 = ((bg9) sparseArray.valueAt(i9)).a;
+            for (int i10 = 0; i10 < arrayList2.size(); i10++) {
+                arrayList.add(((kg9) arrayList2.get(i10)).a);
+            }
+        }
+        while (i < arrayList.size()) {
+            b((View) arrayList.get(i));
+            i++;
         }
     }
 }

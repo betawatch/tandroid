@@ -1,17 +1,7 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class lmg {
-    public static final lmg d = new lmg(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public lmg c;
-
-    public lmg(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
-    }
+public abstract class lmg {
+    public static final sc4[] a = {new sc4("app_client", 4), new sc4("carrier_auth", 1), new sc4("wear3_oem_companion", 1), new sc4("wear_consent", 2), new sc4("wear_consent_recordoptin", 1), new sc4("wear_consent_supervised", 1), new sc4("wear_fast_pair_account_key_sync", 1), new sc4("wear_get_related_configs", 1), new sc4("wear_get_node_id", 1), new sc4("wear_retry_connection", 1), new sc4("wear_set_cloud_sync_setting_by_node", 1), new sc4("wear_update_config", 1), new sc4("wear_update_connection_retry_strategy", 1), new sc4("wearable_services", 1)};
 }

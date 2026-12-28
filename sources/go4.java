@@ -1,60 +1,112 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
+import j$.util.DesugarCollections;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class go4 implements en9, fn9 {
-    public final /* synthetic */ ro4 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class go4 {
+    public static final go4 a = new go4();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public /* synthetic */ go4(ro4 ro4Var) {
-        this.a = ro4Var;
+    public static eo4 a(oia oiaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(oiaVar);
+        if (obj != null) {
+            return (eo4) obj;
+        }
+        fn4.e(oiaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
     }
 
-    @Override // en9
-    public final void d(float f, float f2, int i, View view) {
-        mo4 mo4Var;
-        ro4 ro4Var = this.a;
-        if (ro4Var.N.b()) {
-            po4 po4Var = (po4) view;
-            if (!ro4Var.n) {
-                if (i != ro4Var.O || (mo4Var = ro4Var.N) == null) {
-                    ro4Var.i(po4Var.b, i);
-                    return;
+    /* JADX WARN: Removed duplicated region for block: B:12:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00ab A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00a3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0036  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0092 -> B:10:0x0093). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(uy2 uy2Var) {
+        fo4 fo4Var;
+        int i;
+        Iterator it;
+        LinkedHashMap linkedHashMap;
+        if (uy2Var instanceof fo4) {
+            fo4Var = (fo4) uy2Var;
+            int i2 = fo4Var.n;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                fo4Var.n = i2 - TLObject.FLAG_31;
+                Object obj = fo4Var.f;
+                i = fo4Var.n;
+                uy2 uy2Var2 = null;
+                byte b2 = 1;
+                if (i != 0) {
+                    gwh.b(obj);
+                    Map map = b;
+                    map.getClass();
+                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(pr6.b(map.size()));
+                    it = map.entrySet().iterator();
+                    linkedHashMap = linkedHashMap2;
+                    if (it.hasNext()) {
+                    }
                 } else {
-                    mo4Var.f();
-                    return;
+                    if (i != 1) {
+                        vce.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    Object key = fo4Var.e;
+                    linkedHashMap = fo4Var.d;
+                    oia oiaVar = fo4Var.c;
+                    it = fo4Var.b;
+                    LinkedHashMap linkedHashMap3 = fo4Var.a;
+                    gwh.b(obj);
+                    oiaVar.getClass();
+                    o03 o03Var = a(oiaVar).b;
+                    if (o03Var == null) {
+                        linkedHashMap.put(key, o03Var);
+                        linkedHashMap = linkedHashMap3;
+                        if (it.hasNext()) {
+                            return linkedHashMap;
+                        }
+                        Map.Entry entry = (Map.Entry) it.next();
+                        key = entry.getKey();
+                        oiaVar = (oia) entry.getKey();
+                        cs2 cs2Var = new cs2((eo4) entry.getValue(), (byte) 1);
+                        fo4Var.a = linkedHashMap;
+                        fo4Var.b = it;
+                        fo4Var.c = oiaVar;
+                        fo4Var.d = linkedHashMap;
+                        fo4Var.e = key;
+                        fo4Var.n = 1;
+                        Object c = atg.c(z54.a, new w93(cs2Var, uy2Var2, b2), fo4Var);
+                        qz2 qz2Var = qz2.a;
+                        if (c == qz2Var) {
+                            return qz2Var;
+                        }
+                        linkedHashMap3 = linkedHashMap;
+                        oiaVar.getClass();
+                        o03 o03Var2 = a(oiaVar).b;
+                        if (o03Var2 == null) {
+                            fn4.e(oiaVar, " has not been registered.", "Subscriber ");
+                            return null;
+                        }
+                    }
                 }
             }
-            if (i != 0) {
-                int M = an.M(6.0f);
-                RectF rectF = po4Var.f;
-                float f3 = M;
-                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
-                    return;
-                }
-                ro4Var.N.n(po4Var.b.a);
-            }
         }
-    }
-
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        ro4 ro4Var = this.a;
-        if (!ro4Var.N.b() || ro4Var.n || !ro4Var.N.i((po4) view)) {
-            return false;
+        fo4Var = new fo4(this, uy2Var);
+        Object obj2 = fo4Var.f;
+        i = fo4Var.n;
+        uy2 uy2Var22 = null;
+        byte b22 = 1;
+        if (i != 0) {
         }
-        ro4Var.J.j1(true);
-        return true;
-    }
-
-    @Override // en9
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // en9
-    public final void q(View view, float f, float f2) {
     }
 }

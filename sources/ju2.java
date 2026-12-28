@@ -1,28 +1,27 @@
 // default package
 
-import android.os.Parcel;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class ju2 extends RuntimeException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ju2(String str, Parcel parcel) {
-        super(r2.toString());
-        int dataPosition = parcel.dataPosition();
-        int dataSize = parcel.dataSize();
-        int length = str.length();
-        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
-        sb.append(str);
-        sb.append(" Parcel: pos=");
-        sb.append(dataPosition);
-        sb.append(" size=");
-        sb.append(dataSize);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ju2 extends xt2 {
+    public Object d;
+
+    public final ku2 u(bl2 bl2Var) {
+        ku2 ku2Var = new ku2(s(), (Set) this.d, this.a, (byte) 0);
+        q(bl2Var, ku2Var);
+        return ku2Var;
     }
 
-    public ju2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    public final ku2 v(bl2 bl2Var) {
+        ku2 ku2Var = new ku2(s(), (Set) this.d, this.a, (byte) 1);
+        q(bl2Var, ku2Var);
+        return ku2Var;
+    }
+
+    public final ku2 w(bl2 bl2Var) {
+        ku2 ku2Var = new ku2(this.a, s(), (String) this.d);
+        q(bl2Var, ku2Var);
+        return ku2Var;
     }
 }

@@ -1,32 +1,149 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class jzf {
-    public final d3h a;
-    public final Boolean b;
-    public final o7h c;
+public final class jzf extends g9 implements h87 {
+    public final Context c;
+    public final j87 d;
+    public v37 e;
+    public WeakReference f;
+    public final /* synthetic */ kzf h;
 
-    public /* synthetic */ jzf(ymf ymfVar) {
-        this.a = (d3h) ymfVar.b;
-        this.b = (Boolean) ymfVar.c;
-        this.c = (o7h) ymfVar.d;
+    public jzf(kzf kzfVar, Context context, v37 v37Var) {
+        this.h = kzfVar;
+        this.c = context;
+        this.e = v37Var;
+        j87 j87Var = new j87(context);
+        j87Var.l = true;
+        this.d = j87Var;
+        j87Var.e = this;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // g9
+    public final void b() {
+        kzf kzfVar = this.h;
+        if (kzfVar.i != this) {
+            return;
         }
-        if (!(obj instanceof jzf)) {
-            return false;
+        if (kzfVar.p) {
+            kzfVar.j = this;
+            kzfVar.k = this.e;
+        } else {
+            this.e.y(this);
         }
-        jzf jzfVar = (jzf) obj;
-        return m1h.a(this.a, jzfVar.a) && m1h.a(this.b, jzfVar.b) && m1h.a(null, null) && m1h.a(this.c, jzfVar.c);
+        this.e = null;
+        kzfVar.a(false);
+        ActionBarContextView actionBarContextView = kzfVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        kzfVar.c.setHideOnContentScrollEnabled(kzfVar.t);
+        kzfVar.i = null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+    @Override // g9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // g9
+    public final j87 d() {
+        return this.d;
+    }
+
+    @Override // g9
+    public final xnb e() {
+        return new xnb(this.c);
+    }
+
+    @Override // g9
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override // g9
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override // g9
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        j87 j87Var = this.d;
+        j87Var.w();
+        try {
+            this.e.E(this, j87Var);
+        } finally {
+            j87Var.v();
+        }
+    }
+
+    @Override // g9
+    public final boolean i() {
+        return this.h.f.M;
+    }
+
+    @Override // h87
+    public final boolean j(j87 j87Var, MenuItem menuItem) {
+        v37 v37Var = this.e;
+        if (v37Var != null) {
+            return ((ewf) v37Var.b).x(this, menuItem);
+        }
+        return false;
+    }
+
+    @Override // g9
+    public final void m(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override // h87
+    public final void n(j87 j87Var) {
+        if (this.e != null) {
+            h();
+            c9 c9Var = this.h.f.d;
+            if (c9Var != null) {
+                c9Var.l();
+            }
+        }
+    }
+
+    @Override // g9
+    public final void o(int i) {
+        p(this.h.a.getResources().getString(i));
+    }
+
+    @Override // g9
+    public final void p(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override // g9
+    public final void q(int i) {
+        r(this.h.a.getResources().getString(i));
+    }
+
+    @Override // g9
+    public final void r(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override // g9
+    public final void s(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

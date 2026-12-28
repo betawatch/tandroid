@@ -1,45 +1,60 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.util.LongSparseArray;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* loaded from: classes.dex */
-public abstract class otf {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class otf extends c6 {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new fvf("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw fvf.a();
-            }
-        } catch (fvf e) {
-            throw new IllegalArgumentException(e);
-        }
+    public otf(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    public static ftf a(Object obj, Object obj2) {
-        ftf ftfVar = (ftf) ((sjf) obj);
-        dtf dtfVar = (dtf) ftfVar.a(5);
-        dtfVar.a(ftfVar);
-        sjf sjfVar = (sjf) obj2;
-        if (dtfVar.a.getClass().isInstance(sjfVar)) {
-            dtfVar.a((ftf) sjfVar);
-            return dtfVar.c();
+    @Override // c6
+    public final void b(int i) {
+        mta mtaVar;
+        mta mtaVar2;
+        WallpapersListActivity wallpapersListActivity = this.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.i0;
+        if (i == -1) {
+            mtaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (!mtaVar.N()) {
+                wallpapersListActivity.finishFragment();
+                return;
+            }
+            longSparseArray.clear();
+            mtaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+            mtaVar2.M();
+            wallpapersListActivity.Q0();
+            return;
         }
-        no6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+        if (i != 4) {
+            if (i == 3) {
+                zm3 zm3Var = new zm3(rh4.k(3, "onlySelect", "dialogsType", true));
+                zm3Var.H2 = new ntf(this);
+                wallpapersListActivity.presentFragment(zm3Var);
+                return;
+            }
+            return;
+        }
+        if (wallpapersListActivity.getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
+            String G = ki6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = G;
+            zeVar.X = ki6.a0("DeleteChatBackgroundsAlert", null, 2131751477, new Object[0]);
+            alertDialog$Builder.j(ki6.M0(2131751521, null), new ntf(this));
+            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            wallpapersListActivity.showDialog(zeVar);
+            TextView textView = (TextView) zeVar.d(-1);
+            if (textView != null) {
+                cke.X(textView, aje.k7, null);
+            }
+        }
     }
 }

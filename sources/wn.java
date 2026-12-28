@@ -1,39 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wn {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wn implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Spanned b;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((vn) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public /* synthetic */ wn(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
-    public final void b(int i) {
-        vn vnVar = (vn) this.a.remove(i);
-        HashMap hashMap = this.b;
-        yn ynVar = (yn) hashMap.get(vnVar.c);
-        if (ynVar == null) {
-            zq4.h("!!!");
-            return;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
+            case 1:
+                spanStart = spanned.getSpanStart((cm2) obj2);
+                spanStart2 = spanned.getSpanStart((cm2) obj);
+                break;
+            case 2:
+                spanStart = spanned.getSpanStart((hhe) obj2);
+                spanStart2 = spanned.getSpanStart((hhe) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((es9) obj2);
+                spanStart2 = spanned.getSpanStart((es9) obj);
+                break;
         }
-        ArrayList arrayList = ynVar.b;
-        arrayList.remove(vnVar);
-        if (arrayList.isEmpty()) {
-            hashMap.remove(vnVar.c);
-            this.c.remove(ynVar);
-        }
-        pn pnVar = vnVar.f;
-        if (pnVar != null) {
-            pnVar.n(vnVar);
-        }
+        return spanStart - spanStart2;
     }
 }

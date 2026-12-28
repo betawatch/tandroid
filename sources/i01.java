@@ -1,109 +1,47 @@
 // default package
 
-import android.app.Dialog;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class i01 {
+    public final int a;
+    public int b;
+    public int c;
+    public long d;
+    public final boolean e;
+    public final z68 f;
+    public final z68 g;
+    public int h;
+    public int i;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class i01 extends Dialog {
-    public final u01 a;
-    public final h01 b;
-    public final g01 c;
-    public final Paint d;
-    public boolean e;
-
-    public i01(u01 u01Var) {
-        super(u01Var.d().getContext(), R.style.TransparentDialog);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = u01Var;
-        v01 d = u01Var.d();
-        g01 g01Var = new g01(this, getContext());
-        this.c = g01Var;
-        paint.setColor(fqd.v0(null, fqd.U6, false));
-        h01 h01Var = new h01(d);
-        this.b = h01Var;
-        setContentView(h01Var, new ViewGroup.LayoutParams(-1, -1));
-        h01Var.addView(g01Var, hyg.e(-1, -2, 80));
-        h01Var.setClipToPadding(false);
+    public i01(z68 z68Var, z68 z68Var2, boolean z) {
+        this.g = z68Var;
+        this.f = z68Var2;
+        this.e = z;
+        z68Var2.N(12);
+        this.a = z68Var2.E();
+        z68Var.N(12);
+        this.i = z68Var.E();
+        pkh.a("first_chunk must be 1", z68Var.m() == 1);
+        this.b = -1;
     }
 
-    public static void a(u01 u01Var) {
-        e T = LaunchActivity.T();
-        if (T != null) {
-            if (an.S1() || u01Var.i() || an.w1(T)) {
-                i01 i01Var = new i01(u01Var);
-                if (u01Var.k(i01Var)) {
-                    h01 h01Var = i01Var.b;
-                    View view = (View) h01Var.a;
-                    an.F2(view);
-                    h01Var.addView(view, hyg.e(-1, -1, q28.D1));
-                }
-            }
+    public final boolean a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == this.a) {
+            return false;
         }
-    }
-
-    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-        if (Build.VERSION.SDK_INT < 30) {
-            return windowInsets.consumeSystemWindowInsets();
+        boolean z = this.e;
+        z68 z68Var = this.f;
+        this.d = z ? z68Var.G() : z68Var.C();
+        if (this.b == this.h) {
+            z68 z68Var2 = this.g;
+            this.c = z68Var2.E();
+            z68Var2.O(4);
+            int i2 = this.i - 1;
+            this.i = i2;
+            this.h = i2 > 0 ? z68Var2.E() - 1 : -1;
         }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
-    }
-
-    public final void b() {
-        this.a.k(null);
-        if (this.e) {
-            this.e = false;
-            try {
-                super.dismiss();
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-        }
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        this.a.a(false);
-    }
-
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        an.m(attributes);
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        h01 h01Var = this.b;
-        h01Var.setFitsSystemWindows(true);
-        h01Var.setSystemUiVisibility(1792);
-        h01Var.setPadding(0, 0, 0, 0);
-        h01Var.setOnApplyWindowInsetsListener(new tu((byte) 1));
+        return true;
     }
 }

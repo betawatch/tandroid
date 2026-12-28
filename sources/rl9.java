@@ -1,42 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class rl9 implements l41 {
-    @Override // l41
-    public final boolean a() {
-        return true;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class rl9 {
+    private volatile AtomicReferenceArray<Object> array;
+
+    public rl9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override // l41
-    public final boolean d() {
-        return true;
+    public final int a() {
+        return this.array.length();
     }
 
-    @Override // l41
-    public final int e(int i) {
-        return 0;
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
+        }
+        return null;
     }
 
-    @Override // l41
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // l41
-    public final int h(int i) {
-        return an.m;
-    }
-
-    @Override // l41
-    public final void b(float f) {
-    }
-
-    @Override // l41
-    public final void c(p51 p51Var) {
-    }
-
-    @Override // l41
-    public final void g(p51 p51Var) {
+    public final void c(int i, mz2 mz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, mz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, mz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

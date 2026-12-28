@@ -1,27 +1,104 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class ezf implements w0g {
-    public w0g[] a;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-    @Override // w0g
-    public final boolean zza(Class cls) {
-        for (w0g w0gVar : this.a) {
-            if (w0gVar.zza(cls)) {
-                return true;
-            }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class ezf {
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public g0g a;
+    public final FrameLayout b;
+    public int c;
+    public final wg9 d = new wg9(0, false);
+
+    public ezf(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = fef.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            pzf.g(frameLayout, this);
+            return;
         }
-        return false;
+        PathInterpolator pathInterpolator = nzf.e;
+        View.OnApplyWindowInsetsListener mzfVar = new mzf(frameLayout, this);
+        frameLayout.setTag(R.id.tag_window_insets_animation_callback, mzfVar);
+        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(mzfVar);
+        }
     }
 
-    @Override // w0g
-    public final n4g zzb(Class cls) {
-        for (w0g w0gVar : this.a) {
-            if (w0gVar.zza(cls)) {
-                return w0gVar.zzb(cls);
+    public static g0g a(g0g g0gVar, View view, View view2) {
+        if (view == null || view2 == null || g0gVar == null) {
+            return null;
+        }
+        RectF rectF = e;
+        if (!wff.c(view, view2, rectF)) {
+            return null;
+        }
+        Rect rect = f;
+        rectF.round(rect);
+        int i = rect.left;
+        int i2 = rect.top;
+        int width = view2.getWidth() - rect.right;
+        int height = view2.getHeight() - rect.bottom;
+        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+            return g0gVar;
+        }
+        return g0gVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+    }
+
+    public void b(rzf rzfVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((dzf) it.next()).W();
+                }
             }
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    }
+
+    public final void d(g0g g0gVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((rzf) it.next()).a.c();
+        }
+        if (esg.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                dzf dzfVar = (dzf) it2.next();
+                g0g a = a(g0gVar, dzfVar.Y(), this.b);
+                if (a != null) {
+                    dzfVar.r(a);
+                }
+            }
+        }
+    }
+
+    public ck9 e(rzf rzfVar, ck9 ck9Var) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((dzf) it.next()).z();
+            }
+        }
+        this.c++;
+        return ck9Var;
+    }
+
+    public void c(rzf rzfVar) {
     }
 }

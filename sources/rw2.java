@@ -1,226 +1,165 @@
 // default package
 
 import android.os.Bundle;
-import android.widget.TextView;
+import android.util.SparseArray;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.ExecutorService;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class rw2 {
-    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+public final /* synthetic */ class rw2 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Serializable f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Serializable h;
+    public final /* synthetic */ Serializable i;
+    public final /* synthetic */ Object j;
+    public final /* synthetic */ Object k;
+    public final /* synthetic */ Object l;
+    public final /* synthetic */ Cloneable m;
+
+    public /* synthetic */ rw2(hx2 hx2Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, ltd ltdVar, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
+        this.d = hx2Var;
+        this.e = hashMap;
+        this.j = sparseArray;
+        this.k = zArr;
+        this.f = hashMap2;
+        this.l = ltdVar;
+        this.c = i;
+        this.g = hashMap3;
+        this.b = z;
+        this.h = hashMap4;
+        this.m = arrayList;
+        this.i = hashMap5;
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return f4 - ((f + f2) / f3);
-    }
-
-    public static float C(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
-    }
-
-    public static void D(yx3 yx3Var, yx3 yx3Var2) {
-        if (yx3Var != yx3Var2) {
-            if (yx3Var2 != null) {
-                yx3Var2.d(null);
-            }
-            if (yx3Var != null) {
-                yx3Var.c(null);
-            }
-        }
-    }
-
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
-            case 1:
-                if (((i2 + i3) & 1) != 0) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        boolean z;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                hx2 hx2Var = (hx2) this.d;
+                HashMap hashMap = (HashMap) this.e;
+                SparseArray sparseArray = (SparseArray) this.j;
+                boolean[] zArr = (boolean[]) this.k;
+                HashMap hashMap2 = (HashMap) this.f;
+                ltd ltdVar = (ltd) this.l;
+                int i = this.c;
+                HashMap hashMap3 = (HashMap) this.g;
+                boolean z3 = this.b;
+                HashMap hashMap4 = (HashMap) this.h;
+                ArrayList arrayList = (ArrayList) this.m;
+                HashMap hashMap5 = (HashMap) this.i;
+                boolean z4 = true;
+                hx2Var.q0++;
+                if (tL_error == null) {
+                    if (y21.a) {
+                        tg4.b("contacts imported");
+                    }
+                    k7d k7dVar = (k7d) tLObject;
+                    if (k7dVar.retry_contacts.isEmpty()) {
+                        z2 = true;
+                        z = false;
+                    } else {
+                        int i2 = 0;
+                        while (i2 < k7dVar.retry_contacts.size()) {
+                            hashMap.remove(sparseArray.get((int) k7dVar.retry_contacts.get(i2).longValue()));
+                            i2++;
+                            z4 = z4;
+                        }
+                        z2 = z4;
+                        z = false;
+                        z = false;
+                        zArr[0] = z2;
+                        if (y21.a) {
+                            tg4.b("result has retry contacts");
+                        }
+                    }
+                    for (int i3 = z ? 1 : 0; i3 < k7dVar.popular_invites.size(); i3++) {
+                        xjc xjcVar = k7dVar.popular_invites.get(i3);
+                        ex2 ex2Var = (ex2) hashMap2.get(sparseArray.get((int) xjcVar.client_id));
+                        if (ex2Var != null) {
+                            ex2Var.l = xjcVar.importers;
+                        }
+                    }
+                    boolean z5 = z2;
+                    hx2Var.getMessagesStorage().r1(k7dVar.users, null, z5, z5);
+                    ArrayList arrayList2 = new ArrayList();
+                    int i4 = z ? 1 : 0;
+                    while (i4 < k7dVar.imported.size()) {
+                        rxb rxbVar = new rxb();
+                        rxbVar.user_id = k7dVar.imported.get(i4).user_id;
+                        arrayList2.add(rxbVar);
+                        i4++;
+                        hx2Var = hx2Var;
+                    }
+                    nm.h3(new xw2(hx2Var, k7dVar.users, 2, arrayList2, (byte) 0));
+                } else {
+                    boolean z6 = false;
+                    int i5 = 0;
+                    while (i5 < ltdVar.contacts.size()) {
+                        hashMap.remove(sparseArray.get((int) ltdVar.contacts.get(i5).client_id));
+                        i5++;
+                        z6 = z6;
+                    }
+                    z = z6;
+                    zArr[z ? 1 : 0] = true;
+                    if (y21.a) {
+                        g59.r(tL_error.text, new StringBuilder("import contacts error "));
+                    }
                 }
-                break;
-            case 2:
-                if ((i2 & 1) != 0) {
-                }
-                break;
-            case 3:
-                if (i3 % 3 == 0) {
-                }
-                break;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                }
-                break;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) != 0) {
-                }
-                break;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                }
-                break;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
+                if (hx2Var.q0 == i) {
+                    if (!hashMap.isEmpty()) {
+                        boolean z7 = z;
+                        hx2Var.getMessagesStorage().e1(hashMap, z7, z7);
+                    }
+                    Utilities.d.b(new uw6(hx2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
+                    break;
                 }
                 break;
             default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) != 0) {
-                }
+                LaunchActivity launchActivity = (LaunchActivity) this.d;
+                j66 j66Var = (j66) this.e;
+                boolean z8 = this.b;
+                Long l = (Long) this.f;
+                d21 d21Var = (d21) this.g;
+                Long l2 = (Long) this.h;
+                Integer num = (Integer) this.i;
+                Integer num2 = (Integer) this.j;
+                byte[] bArr = (byte[]) this.k;
+                e eVar = (e) this.l;
+                int i6 = this.c;
+                Bundle bundle = (Bundle) this.m;
+                String str = LaunchActivity.I1;
+                nm.h3(new f76(launchActivity, j66Var, tLObject, z8, l, d21Var, l2, num, num2, bArr, eVar, i6, bundle));
                 break;
         }
-        return true;
     }
 
-    public static sw2 b() {
-        sw2 sw2Var = new sw2();
-        sw2Var.f = TLObject.FLAG_31;
-        sw2Var.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        return sw2Var;
-    }
-
-    public static vw2 c() {
-        vw2 vw2Var = new vw2();
-        vw2Var.e = Long.MIN_VALUE;
-        vw2Var.f = Long.MAX_VALUE;
-        return vw2Var;
-    }
-
-    public static xw2 d() {
-        xw2 xw2Var = new xw2();
-        xw2Var.d = Collections.EMPTY_SET;
-        return xw2Var;
-    }
-
-    public static dx2 e() {
-        return new dx2();
-    }
-
-    public static xw2 f() {
-        return new xw2();
-    }
-
-    public static xw2 g() {
-        xw2 xw2Var = new xw2();
-        xw2Var.d = Collections.EMPTY_SET;
-        return xw2Var;
-    }
-
-    public static /* synthetic */ byte h(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
-                    }
-                    throw null;
-                }
-            }
-        }
-        return b;
-    }
-
-    public static float i(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static float j(float f, float f2, float f3, float f4, float f5) {
-        return Math.max(f5, Math.min(f4, (f - f2) / f3));
-    }
-
-    public static int k(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int l(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle m(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static String n(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String o(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder p(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void q(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(oo6.M0(i2, str));
-    }
-
-    public static void r(jq3 jq3Var, int i, ArrayList arrayList) {
-        arrayList.add(new hq3(jq3Var, i));
-    }
-
-    public static /* synthetic */ void s(n14 n14Var) {
-        if (n14Var instanceof AutoCloseable) {
-            n14Var.close();
-        } else {
-            if (n14Var instanceof ExecutorService) {
-                throw null;
-            }
-            le8.d();
-        }
-    }
-
-    public static void t(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(an.o());
-    }
-
-    public static /* synthetic */ void u(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        mvd.f();
-    }
-
-    public static void v(String str, int i, w51 w51Var, int i2, int i3) {
-        w51Var.Q(i2, i3, oo6.M0(i, str)).j();
-    }
-
-    public static void w(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void x(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+    public /* synthetic */ rw2(LaunchActivity launchActivity, j66 j66Var, boolean z, Long l, d21 d21Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+        this.d = launchActivity;
+        this.e = j66Var;
+        this.b = z;
+        this.f = l;
+        this.g = d21Var;
+        this.h = l2;
+        this.i = num;
+        this.j = num2;
+        this.k = bArr;
+        this.l = eVar;
+        this.c = i;
+        this.m = bundle;
     }
 }

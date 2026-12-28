@@ -1,49 +1,44 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class e3a implements m28 {
-    public final int a;
-    public final String b;
-    public boolean c;
+public final class e3a extends mn {
+    public final sn d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ScrollSlidingTextTabStrip f;
 
-    public e3a(String str, int i) {
-        this.a = i;
-        this.b = str;
-        q28.f(i).a(this, q28.W1);
-        q28.f(i).a(this, q28.X1);
-        gk4.I(i).k0(false, ConnectionsManager.FileTypeAudio, str, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e3a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new sn(360L, this, h63.h);
     }
 
-    public final void a() {
-        int i = this.a;
-        q28.f(i).n(this, q28.W1);
-        q28.f(i).n(this, q28.X1);
-    }
-
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == q28.W1) {
-            String str = (String) objArr[0];
-            if (this.c || !str.equals(this.b)) {
-                return;
-            }
-            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-            cuc cucVar = new cuc();
-            cucVar.file = inputFile;
-            cucVar.file_name = inputFile.name;
-            String F = gk4.F(new File(inputFile.name));
-            cucVar.mime_type = F;
-            if ("ogg".equals(F)) {
-                cucVar.mime_type = "audio/ogg";
-            } else {
-                cucVar.mime_type = "audio/mpeg";
-            }
-            ConnectionsManager.getInstance(this.a).sendRequest(cucVar, new jk5(this, (byte) 28));
+    @Override // mn, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.d.e(this.f.s0);
+        if (e > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (nm.V1(1.0f, 0.5f, e) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
+        super.onDraw(canvas2);
+        if (e > 0.0f) {
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setSelected(this.f.r == this.e);
     }
 }

@@ -1,28 +1,25 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class u4d extends TLMethod {
-    public String lang_code;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (r1c) TLObject.TLdeserialize("emojiKeywordsDifference", 1556570557 != i ? null : new r1c(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.getEmojiKeywords";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(899735650);
-        outputSerializedData.writeString(this.lang_code);
+public abstract class u4d extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static u4d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        w4d w4dVar;
+        if (i == -1021538482) {
+            w4dVar = new w4d();
+        } else if (i != 2045480115) {
+            w4dVar = null;
+        } else {
+            v4d v4dVar = new v4d();
+            v4dVar.external_exceptions = new ArrayList<>();
+            v4dVar.inapp_exceptions = new ArrayList<>();
+            w4dVar = v4dVar;
+        }
+        return (u4d) TLObject.TLdeserialize("account.WebBrowserSettings", w4dVar, inputSerializedData, i, z);
     }
 }

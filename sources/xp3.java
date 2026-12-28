@@ -1,99 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xp3 extends FrameLayout {
-    public static final /* synthetic */ int P = 0;
-    public um9 H;
-    public boolean I;
-    public oo3 J;
-    public jq3 K;
-    public boolean L;
-    public final yn3 M;
-    public final yn3 N;
-    public final /* synthetic */ yp3 O;
-    public up3 a;
-    public jr b;
-    public zn3 c;
-    public do3 d;
-    public c76 e;
-    public wp3 f;
-    public int h;
-    public co3 n;
-    public v87 r;
-    public int s;
-    public byte w;
-    public ht4 x;
-    public xn3 y;
+public final class xp3 {
+    public final String a;
+    public final String[] b;
+    public volatile String[] c;
+    public volatile String[] d;
+    public volatile long e;
+    public volatile long f;
+    public long g;
+    public boolean h;
+    public int j;
+    public boolean l;
+    public boolean m;
+    public volatile float n;
+    public final Object i = new Object();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList o = new ArrayList();
+    public final HashSet p = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xp3(yp3 yp3Var, Context context) {
-        super(context);
-        this.O = yp3Var;
-        this.M = new yn3(this, (byte) 1);
-        this.N = new yn3(this, (byte) 2);
+    public xp3(String str, String[] strArr, String[] strArr2, long j) {
+        this.a = str;
+        this.b = strArr;
+        this.c = strArr2;
+        this.e = j;
     }
 
-    public final boolean a() {
-        int i = this.s;
-        return i == 0 || i == 7 || i == 8;
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        z2 = ((e) this.O).isPaused;
-        if (z2) {
-            return;
-        }
-        yn3 yn3Var = this.N;
-        if (z) {
-            an.r(yn3Var);
-            this.a.setItemAnimator(this.y);
-            yn3Var.run();
-        } else {
-            if (this.L) {
-                return;
+    public final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (String str2 : str.split(",")) {
+            if (sb.length() > 0) {
+                sb.append(',');
             }
-            this.L = true;
-            if (!this.y.k()) {
-                this.a.setItemAnimator(null);
+            sb.append(DictationAsr.M0(this, str2));
+        }
+        return sb.toString();
+    }
+
+    public final String b() {
+        return h50.k(new StringBuilder(), this.a, ".tzf");
+    }
+
+    public final boolean c(String str) {
+        String u = DictationAsr.u(str);
+        for (String str2 : this.b) {
+            if (str2.equals(u)) {
+                return true;
             }
-            an.i3(yn3Var, 36L);
         }
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        da5 da5Var;
-        xp3 xp3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            yp3 yp3Var = this.O;
-            if (yp3Var.m3 && (xp3Var = yp3Var.i0[0]) == this) {
-                yp3Var.D0.j(Math.abs(xp3Var.getTranslationX()) / yp3Var.i0[0].getMeasuredWidth(), yp3Var.i0[1].h);
+    public final String[] d(String str) {
+        String[] strArr = this.c;
+        String[] strArr2 = this.d;
+        ArrayList arrayList = new ArrayList();
+        for (String str2 : strArr2 != null ? strArr2 : strArr) {
+            if (DictationAsr.u(str2).equals(str)) {
+                arrayList.add(str2);
             }
-            da5Var = ((e) yp3Var).glassEngine;
-            da5Var.g();
         }
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        da5 da5Var;
-        if (getTranslationY() != f) {
-            da5Var = ((e) this.O).glassEngine;
-            da5Var.g();
+        if (strArr2 != null) {
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            for (String str3 : strArr) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str4 = (String) obj;
+                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
+                        arrayList2.add(str4);
+                    }
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                String L0 = DictationAsr.L0(arrayList);
+                if (L0 != null) {
+                    arrayList.remove(L0);
+                    arrayList.add(0, L0);
+                }
+            } else {
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    String str5 = (String) obj2;
+                    if (!arrayList2.contains(str5)) {
+                        arrayList2.add(str5);
+                    }
+                }
+                arrayList = arrayList2;
+            }
         }
-        super.setTranslationY(f);
+        String[] strArr3 = DictationAsr.d[0];
+        if (DictationAsr.u(strArr3[0]).equals(str)) {
+            Collections.sort(arrayList, new a11(strArr3, (byte) 3));
+        }
+        return (String[]) arrayList.toArray(new String[0]);
     }
 }

@@ -2,13 +2,13 @@ package org.webrtc;
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
 public class DataChannel {
     private final NativeLifecycleLock lifecycleLock;
     private long nativeObserver;
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class Buffer {
         public final boolean binary;
         public final ByteBuffer data;
@@ -19,7 +19,7 @@ public class DataChannel {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes2.dex */
     public static class Init {
         public boolean negotiated;
@@ -54,7 +54,7 @@ public class DataChannel {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     interface Natives {
         long bufferedAmount(DataChannel dataChannel);
 
@@ -73,7 +73,8 @@ public class DataChannel {
         void unregisterObserver(DataChannel dataChannel, long j);
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* loaded from: classes.dex */
     public interface Observer {
         void onBufferedAmountChange(long j);
 
@@ -82,7 +83,7 @@ public class DataChannel {
         void onStateChange();
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public enum State {
         CONNECTING,
         OPEN,
@@ -145,11 +146,11 @@ public class DataChannel {
     }
 
     public long bufferedAmount() {
-        return ((Long) this.lifecycleLock.call(new kb3(this, (byte) 5))).longValue();
+        return ((Long) this.lifecycleLock.call(new o83(this, (byte) 5))).longValue();
     }
 
     public void close() {
-        this.lifecycleLock.runIfAlive(new kb3(this, (byte) 0));
+        this.lifecycleLock.runIfAlive(new o83(this, (byte) 0));
     }
 
     public void dispose() {
@@ -159,7 +160,7 @@ public class DataChannel {
         if (this.nativeObserver != 0) {
             unregisterObserver();
         }
-        this.lifecycleLock.dispose(new xr2((byte) 18));
+        this.lifecycleLock.dispose(new jp2((byte) 18));
     }
 
     public long getNativeDataChannel() {
@@ -167,26 +168,26 @@ public class DataChannel {
     }
 
     public int id() {
-        return ((Integer) this.lifecycleLock.call(new kb3(this, (byte) 4))).intValue();
+        return ((Integer) this.lifecycleLock.call(new o83(this, (byte) 4))).intValue();
     }
 
     public String label() {
-        return (String) this.lifecycleLock.call(new kb3(this, (byte) 3));
+        return (String) this.lifecycleLock.call(new o83(this, (byte) 3));
     }
 
     public void registerObserver(Observer observer) {
-        this.lifecycleLock.run(new db2((Object) this, (Object) observer, (byte) 16));
+        this.lifecycleLock.run(new e92((Object) this, (Object) observer, (byte) 16));
     }
 
     public boolean send(Buffer buffer) {
-        return ((Boolean) this.lifecycleLock.call(new db2((Object) this, (Object) buffer, (byte) 17))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new e92((Object) this, (Object) buffer, (byte) 17))).booleanValue();
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new kb3(this, (byte) 1));
+        return (State) this.lifecycleLock.call(new o83(this, (byte) 1));
     }
 
     public void unregisterObserver() {
-        this.lifecycleLock.runIfAlive(new kb3(this, (byte) 2));
+        this.lifecycleLock.runIfAlive(new o83(this, (byte) 2));
     }
 }

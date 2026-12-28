@@ -1,46 +1,81 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class dya extends ao9 {
-    public final /* synthetic */ zxa a;
-    public final /* synthetic */ t0b b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class dya {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public dya(t0b t0bVar, zxa zxaVar) {
-        this.b = t0bVar;
-        this.a = zxaVar;
+    public dya(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // ao9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
-        zxa zxaVar = this.a;
-        if (zxaVar.h.getAdapter() == this.b.H) {
-            int U = RecyclerView.U(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            aya ayaVar = zxaVar.s;
-            ayaVar.z1();
-            if (U <= ayaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = an.M(2.0f);
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
             }
-            rect.right = zxaVar.s.C1(U) ? 0 : an.M(2.0f);
-            return;
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
         }
-        if (view instanceof w0b) {
-            zxaVar.f((w0b) view);
-            int i = t0b.r0(zxaVar) ? zxaVar.N.b : 0;
-            rect.set(0, 0, i, i);
-        } else {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
+        mq1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            cdg.h("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            evh.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(eph.b(((parseLong >> 24) & 255) ^ 255), eph.b(parseLong & 255), eph.b((parseLong >> 8) & 255), eph.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            cdg.h("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
     }
 }

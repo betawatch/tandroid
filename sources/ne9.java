@@ -1,52 +1,89 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ne9 extends c4 {
-    public static final Parcelable.Creator<ne9> CREATOR = new kff((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class ne9 extends jf9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
 
-    public ne9(String str, String str2, String str3) {
-        t2h.h(str);
-        this.a = str;
-        t2h.h(str2);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ne9)) {
-            return false;
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+            return;
         }
-        ne9 ne9Var = (ne9) obj;
-        return m1h.a(this.a, ne9Var.a) && m1h.a(this.b, ne9Var.b) && m1h.a(this.c, ne9Var.c);
+        ((ku1) this).J(false);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    @Override // of9
+    public void f() {
+        if (this.c) {
+            this.d = true;
+        } else {
+            super.f();
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return w50.k(sb, this.c, "'}");
+    @Override // of9
+    public void g(int i) {
+        if (this.c) {
+            return;
+        }
+        super.g(i);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.l(parcel, 4, this.c);
-        s4h.s(parcel, r);
+    @Override // of9
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
+    }
+
+    @Override // of9
+    public void m(int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        super.m(i, i2);
+    }
+
+    @Override // of9
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
+        }
+    }
+
+    @Override // of9
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
+        }
+    }
+
+    @Override // of9
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
     }
 }

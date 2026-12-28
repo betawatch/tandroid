@@ -1,59 +1,137 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class js3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ h5e c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class js3 extends Thread {
+    private static final int THREAD_PRIORITY_DEFAULT = -1000;
+    private static int indexPointer;
+    public final int index;
+    private long lastTaskTime;
+    private int threadPriority;
+    private volatile Handler handler = null;
+    private CountDownLatch syncLatch = new CountDownLatch(1);
 
-    public /* synthetic */ js3(boolean[] zArr, h5e h5eVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = h5eVar;
+    public js3(String str, boolean z) {
+        int i = indexPointer;
+        indexPointer = i + 1;
+        this.index = i;
+        this.threadPriority = THREAD_PRIORITY_DEFAULT;
+        setName(str);
+        if (z) {
+            start();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                h5e h5eVar = this.c;
-                xs3[] xs3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    h5eVar.a(null, null, true);
-                    break;
-                }
-                break;
-            case 1:
-                boolean[] zArr2 = this.b;
-                h5e h5eVar2 = this.c;
-                xs3[] xs3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    h5eVar2.a(null, null, true);
-                    break;
-                }
-                break;
-            case 2:
-                boolean[] zArr3 = this.b;
-                h5e h5eVar3 = this.c;
-                xs3[] xs3VarArr3 = DictationAsr.a;
-                if (!zArr3[0]) {
-                    h5eVar3.a(null, null, true);
-                    break;
-                }
-                break;
-            default:
-                boolean[] zArr4 = this.b;
-                h5e h5eVar4 = this.c;
-                xs3[] xs3VarArr4 = DictationAsr.a;
-                if (!zArr4[0]) {
-                    h5eVar4.a(null, null, true);
-                    break;
-                }
-                break;
+    public void cancelRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacks(runnable);
+        } catch (Exception e) {
+            tg4.g(e, false);
         }
+    }
+
+    public void cancelRunnables(Runnable[] runnableArr) {
+        try {
+            this.syncLatch.await();
+            for (Runnable runnable : runnableArr) {
+                this.handler.removeCallbacks(runnable);
+            }
+        } catch (Exception e) {
+            tg4.g(e, false);
+        }
+    }
+
+    public void cleanupQueue() {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacksAndMessages(null);
+        } catch (Exception e) {
+            tg4.g(e, false);
+        }
+    }
+
+    public Handler getHandler() {
+        return this.handler;
+    }
+
+    public long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public boolean isReady() {
+        return this.syncLatch.getCount() == 0;
+    }
+
+    public boolean postRunnable(Runnable runnable, long j) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            tg4.g(e, false);
+        }
+        Handler handler = this.handler;
+        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+    }
+
+    public boolean postToFrontRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            tg4.g(e, false);
+        }
+        return this.handler.postAtFrontOfQueue(runnable);
+    }
+
+    public void recycle() {
+        this.handler.getLooper().quit();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public void run() {
+        Looper.prepare();
+        this.handler = new Handler(Looper.myLooper(), new fs3(this, (byte) 0));
+        this.syncLatch.countDown();
+        int i = this.threadPriority;
+        if (i != THREAD_PRIORITY_DEFAULT) {
+            Process.setThreadPriority(i);
+        }
+        Looper.loop();
+    }
+
+    public void sendMessage(Message message, int i) {
+        try {
+            this.syncLatch.await();
+            Handler handler = this.handler;
+            if (i <= 0) {
+                handler.sendMessage(message);
+            } else {
+                handler.sendMessageDelayed(message, i);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public void handleMessage(Message message) {
+    }
+
+    public boolean postRunnable(Runnable runnable) {
+        this.lastTaskTime = SystemClock.elapsedRealtime();
+        return postRunnable(runnable, 0L);
+    }
+
+    public js3(String str, int i) {
+        int i2 = indexPointer;
+        indexPointer = i2 + 1;
+        this.index = i2;
+        this.threadPriority = i;
+        setName(str);
+        start();
     }
 }

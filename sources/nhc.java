@@ -4,33 +4,60 @@ import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class nhc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.Peer> missing_peers;
-    public ArrayList<TLRPC.User> users;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class nhc extends mhc {
+    public static final int constructor = -1879910928;
+    public ArrayList<TL_iv.PageBlock> blocks = new ArrayList<>();
+    public String type;
 
     @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "chatlists.chatlistUpdates";
+    public String getName() {
+        return "pageListOrderedItemBlocks";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.missing_peers = Vector.deserialize(inputSerializedData, new sb7((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.checkbox = TLObject.hasFlag(readInt32, 1);
+        this.checked = TLObject.hasFlag(this.flags, 2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.num = inputSerializedData.readString(z);
+        }
+        this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.value = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.type = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1816295539);
-        Vector.serialize(outputSerializedData, this.missing_peers);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.checked);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.num != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.type != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.num);
+        }
+        Vector.serialize(outputSerializedData, this.blocks);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.value);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.type);
+        }
     }
 }

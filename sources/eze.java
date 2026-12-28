@@ -1,90 +1,34 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class eze implements zfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nze b;
-    public final /* synthetic */ c c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class eze extends vxa {
+    public final bl2 b0;
+    public final /* synthetic */ hze c0;
 
-    public /* synthetic */ eze(nze nzeVar, c cVar, long j, byte b) {
-        this.a = b;
-        this.b = nzeVar;
-        this.c = cVar;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eze(hze hzeVar, Context context) {
+        super(context);
+        this.c0 = hzeVar;
+        this.b0 = new bl2((byte) 17);
     }
 
-    @Override // zfe
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        final nze nzeVar = this.b;
-        switch (b) {
-            case 0:
-                final ege egeVar = (ege) obj3;
-                final byte b2 = 0;
-                this.c.u0(nzeVar.f, nzeVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? nzeVar.v0() : null, null, nzeVar.n, new ege() { // from class: gze
-                    @Override // ege
-                    public final void a(Object obj4) {
-                        byte b3 = b2;
-                        byte b4 = 4;
-                        ege egeVar2 = egeVar;
-                        nze nzeVar2 = nzeVar;
-                        String str = (String) obj4;
-                        nzeVar2.getClass();
-                        switch (b3) {
-                            case 0:
-                                egeVar2.a(str);
-                                if (!c.P(str) && str == null) {
-                                    nzeVar2.fragmentView.postDelayed(new aze(nzeVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                egeVar2.a(str);
-                                if (!c.P(str) && str == null) {
-                                    nzeVar2.fragmentView.postDelayed(new aze(nzeVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new dze(nzeVar, (byte) 2));
-                break;
-            default:
-                String str = (String) obj;
-                final ege egeVar2 = (ege) obj3;
-                final byte b3 = 1;
-                this.c.u0(nzeVar.f, nzeVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? nzeVar.v0() : null, null, nzeVar.n, new ege() { // from class: gze
-                    @Override // ege
-                    public final void a(Object obj4) {
-                        byte b32 = b3;
-                        byte b4 = 4;
-                        ege egeVar22 = egeVar2;
-                        nze nzeVar2 = nzeVar;
-                        String str2 = (String) obj4;
-                        nzeVar2.getClass();
-                        switch (b32) {
-                            case 0:
-                                egeVar22.a(str2);
-                                if (!c.P(str2) && str2 == null) {
-                                    nzeVar2.fragmentView.postDelayed(new aze(nzeVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                egeVar22.a(str2);
-                                if (!c.P(str2) && str2 == null) {
-                                    nzeVar2.fragmentView.postDelayed(new aze(nzeVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new dze(nzeVar, (byte) 3));
-                break;
-        }
+    @Override // vxa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int M = nm.M(8.0f) + this.c0.d.getWidth();
+        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), yv7.d4, 31);
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        zxa.a(canvas, getLayout());
+        canvas.restore();
+        RectF rectF = nm.P;
+        rectF.set((getWidth() - M) - nm.M(24.0f), 0.0f, getWidth() - M, getHeight());
+        this.b0.l(canvas, rectF, 2, 1.0f);
+        canvas.restore();
     }
 }

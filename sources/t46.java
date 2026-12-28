@@ -1,125 +1,63 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t46 extends on9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final /* synthetic */ w46 n;
+public final /* synthetic */ class t46 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t56 b;
 
-    public t46(w46 w46Var, Context context) {
-        this.n = w46Var;
-        this.c = context;
+    public /* synthetic */ t46(t56 t56Var, byte b) {
+        this.a = b;
+        this.b = t56Var;
     }
 
-    @Override // un9
-    public final void A(qo9 qo9Var) {
-        View view = qo9Var.a;
-        if (view instanceof b66) {
-            ((b66) view).a.getImageReceiver().c();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        t56 t56Var = this.b;
+        switch (b) {
+            case 0:
+                if (!t56Var.x0) {
+                    t56Var.y0(0);
+                    break;
+                } else {
+                    t56Var.n0(null, true);
+                    break;
+                }
+            case 1:
+                int i = t56Var.K0;
+                t56Var.y0(1);
+                t56Var.postDelayed(new x46(t56Var, b3), 350L);
+                i56 i56Var = new i56(t56Var, t56Var.getContext(), t56Var.v1);
+                t56Var.F1 = i56Var;
+                i56Var.x1 = new a56(t56Var);
+                i56Var.F0(new x22(t56Var, (byte) 4));
+                i56Var.setOnDismissListener(new c56(t56Var, i56Var, i, b2));
+                i56Var.show();
+                t56Var.k0(true);
+                break;
+            case 2:
+                t56Var.a0();
+                m8 m8Var = t56Var.w1;
+                if (m8Var != null && m8Var.isShowing()) {
+                    t56Var.w1.d(true);
+                    break;
+                }
+                break;
+            case 3:
+                t56Var.h0();
+                break;
+            default:
+                t56Var.y0(2);
+                if (!(t56Var.w0 instanceof tge)) {
+                    t56Var.Z(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return qo9Var.f != 2;
-    }
-
-    public final void E(String str) {
-        byte b = 1;
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-        } else {
-            Timer timer2 = new Timer();
-            this.f = timer2;
-            timer2.schedule(new x23(this, str, b), 200L, 300L);
-        }
-    }
-
-    @Override // un9
-    public final int b() {
-        return this.h ? this.d.size() : this.n.w.size() + 2;
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        if (this.h) {
-            return 0;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i == 1 ? 2 : 0;
-    }
-
-    @Override // un9
-    public final void f() {
-        super.f();
-        w46 w46Var = this.n;
-        t46 t46Var = w46Var.s;
-        if (t46Var == null || w46Var.y) {
-            return;
-        }
-        w46Var.r.setVisibility(t46Var.b() == 2 ? 0 : 4);
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        xz2 xz2Var;
-        CharSequence charSequence;
-        if (qo9Var.f == 0) {
-            b66 b66Var = (b66) qo9Var.a;
-            boolean z = this.h;
-            w46 w46Var = this.n;
-            if (z) {
-                xz2Var = (xz2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                xz2Var = (xz2) w46Var.w.get(i - 2);
-                charSequence = null;
-            }
-            b66Var.a(xz2Var, charSequence);
-            boolean containsKey = w46Var.H.containsKey(xz2Var.b);
-            vk2 vk2Var = b66Var.e;
-            if (vk2Var != null) {
-                vk2Var.a(containsKey, false);
-            }
-        }
-    }
-
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 1) {
-            ymd ymdVar = new ymd(context);
-            int i2 = fqd.A6;
-            ymdVar.g(i2, i2);
-            ymdVar.u(oo6.M0(2131744983, null), "", false, R.drawable.msg_shareout, false);
-            view = ymdVar;
-        } else {
-            view = i == 2 ? new iua(context, (dd9) null) : new b66(context, true);
-        }
-        return new zm9(view);
     }
 }

@@ -1,151 +1,86 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.CharsetEncoder;
-import java.nio.charset.StandardCharsets;
-import java.nio.charset.UnsupportedCharsetException;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mz3 {
-    public static final ArrayList c = new ArrayList();
-    public final CharsetEncoder[] a;
-    public final int b;
+public final class mz3 extends jz3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public iz3 c;
+    public boolean d;
 
-    static {
-        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
-        for (int i = 0; i < 20; i++) {
-            String str = strArr[i];
-            in1 in1Var = (in1) in1.e.get(str);
-            if (in1Var != null && in1Var.b == null && !Charset.isSupported(in1Var.name())) {
-                in1Var = null;
-            }
-            if (in1Var != null) {
-                try {
-                    c.add(Charset.forName(str).newEncoder());
-                } catch (UnsupportedCharsetException unused) {
-                }
-            }
-        }
+    @Override // jz3
+    public final boolean a() {
+        Bitmap[][] bitmapArr = nz3.f;
+        iz3 iz3Var = this.c;
+        return bitmapArr[iz3Var.a][iz3Var.b] != null;
     }
 
-    public mz3(String str, Charset charset) {
-        int i;
-        boolean z;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(StandardCharsets.ISO_8859_1.newEncoder());
-        int i2 = 0;
-        boolean z2 = charset != null && charset.name().startsWith("UTF");
-        int i3 = 0;
-        while (true) {
-            i = -1;
-            if (i3 >= str.length()) {
-                break;
-            }
-            char charAt = str.charAt(i3);
-            boolean c2 = c(i3, str);
-            String substring = c2 ? str.substring(i3, i3 + 2) : null;
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                CharsetEncoder charsetEncoder = (CharsetEncoder) obj;
-                if (substring == null) {
-                    if (charAt != 65535 && !b(charsetEncoder, charAt)) {
-                    }
-                    z = true;
-                    break;
-                } else if (charsetEncoder.canEncode(substring)) {
-                    z = true;
-                    break;
-                }
-            }
-            z = false;
-            if (!z) {
-                ArrayList arrayList2 = c;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (i5 < size2) {
-                    Object obj2 = arrayList2.get(i5);
-                    i5++;
-                    CharsetEncoder charsetEncoder2 = (CharsetEncoder) obj2;
-                    if (substring != null) {
-                        if (charsetEncoder2.canEncode(substring)) {
-                            arrayList.add(charsetEncoder2);
-                            z = true;
-                            break;
-                        }
-                    } else if (b(charsetEncoder2, charAt)) {
-                        arrayList.add(charsetEncoder2);
-                        z = true;
-                        break;
-                    }
-                }
-            }
-            z2 = z ? z2 : true;
-            if (c2) {
-                i3++;
-            }
-            i3++;
+    @Override // jz3
+    public final void b() {
+        if (a()) {
+            return;
         }
-        if (arrayList.size() != 1 || z2) {
-            this.a = new CharsetEncoder[arrayList.size() + 2];
-            int size3 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size3) {
-                Object obj3 = arrayList.get(i7);
-                i7++;
-                this.a[i6] = (CharsetEncoder) obj3;
-                i6++;
-            }
-            this.a[i6] = StandardCharsets.UTF_8.newEncoder();
-            this.a[i6 + 1] = StandardCharsets.UTF_16BE.newEncoder();
+        iz3 iz3Var = this.c;
+        nz3.i(iz3Var.a, iz3Var.b);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        boolean z = this.d;
+        iz3 iz3Var = this.c;
+        if (!a()) {
+            nz3.i(iz3Var.a, iz3Var.b);
+            Paint paint = nz3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            int i = z2 ? nz3.c : nz3.b;
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            bounds.right = ((z2 ? nz3.c : nz3.b) / 2) + centerX;
+            bounds.top = centerY - ((z2 ? nz3.c : nz3.b) / 2);
+            bounds.bottom = ((z2 ? nz3.c : nz3.b) / 2) + centerY;
         } else {
-            this.a = new CharsetEncoder[]{(CharsetEncoder) arrayList.get(0)};
+            bounds = getBounds();
         }
-        if (charset != null) {
-            while (true) {
-                CharsetEncoder[] charsetEncoderArr = this.a;
-                if (i2 < charsetEncoderArr.length) {
-                    if (charsetEncoderArr[i2] != null && charset.name().equals(this.a[i2].charset().name())) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
+        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            return;
         }
-        this.b = i;
+        if (z) {
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        }
+        canvas.drawBitmap(nz3.f[iz3Var.a][iz3Var.b], (Rect) null, bounds, e);
+        if (z) {
+            canvas.restore();
+        }
     }
 
-    public static boolean b(CharsetEncoder charsetEncoder, char c2) {
-        if (!charsetEncoder.canEncode(c2)) {
-            return false;
-        }
-        Charset charset = charsetEncoder.charset();
-        if (!charset.equals(wvb.b)) {
-            return true;
-        }
-        if (c2 != '\\' && c2 != '~' && c2 != 165 && c2 != 8254) {
-            return true;
-        }
-        String valueOf = String.valueOf(c2);
-        return valueOf.equals(new String(valueOf.getBytes(charset), charset));
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static boolean c(int i, String str) {
-        int i2 = i + 1;
-        return i2 < str.length() && Character.isHighSurrogate(str.charAt(i)) && Character.isLowSurrogate(str.charAt(i2));
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
     }
 
-    public final boolean a(int i, String str) {
-        int length = str.length();
-        CharsetEncoder[] charsetEncoderArr = this.a;
-        return length == 1 ? b(charsetEncoderArr[i], str.charAt(0)) : charsetEncoderArr[i].canEncode(str);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

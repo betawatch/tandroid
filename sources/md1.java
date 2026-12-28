@@ -1,41 +1,30 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
+import android.content.Context;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class md1 implements SurfaceTexture.OnFrameAvailableListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class md1 extends vw9 {
+    public final /* synthetic */ od1 J;
 
-    public /* synthetic */ md1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public md1(od1 od1Var, Context context) {
+        super(context);
+        this.J = od1Var;
     }
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
-                return;
-            case 1:
-                ((co4) obj).b(false, true, true);
-                return;
-            case 2:
-                i6a i6aVar = (i6a) obj;
-                synchronized (i6aVar.c) {
-                    i6aVar.n = true;
-                    i6aVar.c.notifyAll();
-                }
-                return;
-            default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
-                return;
+    @Override // vw9
+    public final void c() {
+        nm.r(this.h);
+        if (this.c <= 0) {
+            a(true);
+        } else {
+            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
+        }
+        od1 od1Var = this.J;
+        if (od1Var.R1) {
+            od1Var.z(true, false);
         }
     }
 }

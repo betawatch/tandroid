@@ -1,43 +1,54 @@
 // default package
 
-import java.util.Iterator;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fn1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fn1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
-
-    public fn1(char c, char c2) {
-        this.a = c2;
-        boolean z = g46.d(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
+    public /* synthetic */ fn1(yv1 yv1Var, int i, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = i;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
         int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                we5.n();
-                return null;
-            }
-            this.b = false;
+        yv1 yv1Var = this.b;
+        switch (b) {
+            case 0:
+                yv1Var.l9(i);
+                break;
+            case 1:
+                yv1Var.m9(i);
+                break;
+            case 2:
+                yv1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 3:
+                this.b.l(this.c, 0, false, 0, true, 0);
+                break;
+            case 4:
+                yv1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 5:
+                yv1Var.N8(i);
+                break;
+            case 6:
+                yv1Var.M8(i);
+                break;
+            case 7:
+                yv1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 8:
+                yv1Var.R9(i);
+                break;
+            default:
+                yv1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
         }
-        return Character.valueOf((char) i);
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

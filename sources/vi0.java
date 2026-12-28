@@ -1,143 +1,184 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.ui.ProfileActivity;
+import android.os.SystemClock;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vi0 implements yu5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class vi0 implements ra4 {
+    public static final ua g = new ua(7);
+    public final wwe a;
+    public final int b;
+    public final int[] c;
+    public final dt4[] d;
+    public final long[] e;
+    public int f;
 
-    public /* synthetic */ vi0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    @Override // yu5
-    public final void a(mxb mxbVar, RectF rectF) {
-        byte b = this.a;
-        mxbVar.b = true;
-    }
-
-    @Override // yu5
-    public final void e(Canvas canvas, RectF rectF) {
-        RectF rectF2;
-        RectF rectF3 = rectF;
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                mfa mfaVar = (mfa) obj2;
-                rn0.a(mfaVar, canvas, rectF3, mfaVar, (FrameLayout) obj);
+    public vi0(int i, wwe wweVar, int[] iArr) {
+        dt4[] dt4VarArr;
+        int i2 = 0;
+        evh.q(iArr.length > 0);
+        wweVar.getClass();
+        this.a = wweVar;
+        int length = iArr.length;
+        this.b = length;
+        this.d = new dt4[length];
+        int i3 = 0;
+        while (true) {
+            int length2 = iArr.length;
+            dt4VarArr = this.d;
+            if (i3 >= length2) {
                 break;
-            case 1:
-                pn9 pn9Var = (pn9) obj2;
-                rn0.a(pn9Var, canvas, rectF3, pn9Var, (FrameLayout) obj);
-                break;
-            case 2:
-                ((rv0) obj2).f.d(canvas, rectF3, (ff) obj);
-                break;
-            case 3:
-                ((w91) obj2).f0.d(canvas, rectF3, (tg0) obj);
-                break;
-            case 4:
-                wd3 wd3Var = (wd3) obj2;
-                b6 b6Var = (b6) obj;
-                int childCount = wd3Var.a.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = wd3Var.a.getChildAt(i);
-                    if (childAt instanceof pn9) {
-                        pn9 pn9Var2 = (pn9) childAt;
-                        rn0.a(pn9Var2, canvas, rectF3, pn9Var2, b6Var);
-                    }
-                }
-                break;
-            case 5:
-                ((uq5) obj2).n.x(canvas, rectF3, (FrameLayout) obj);
-                break;
-            case 6:
-                ((jz6) obj2).V.x(canvas, rectF3, (ye6) obj);
-                break;
-            case 7:
-                k08 k08Var = (k08) obj2;
-                ye6 ye6Var = (ye6) obj;
-                g08[] g08VarArr = k08Var.b;
-                int length = g08VarArr.length;
-                int i2 = 0;
-                while (i2 < length) {
-                    g08 g08Var = g08VarArr[i2];
-                    f08 f08Var = g08Var.h;
-                    if (f08Var != null && f08Var.K && f08Var.getVisibility() == 0 && f08Var.getAlpha() > 0.0f) {
-                        float alpha = f08Var.getAlpha();
-                        if (g08Var != g08VarArr[2]) {
-                            if (k08Var.x.getVisibility() == 0 && k08Var.x.getAlpha() > 0.0f) {
-                                alpha *= k08Var.x.getAlpha();
-                            }
-                        }
-                        rectF2 = rectF3;
-                        rn0.b(f08Var, canvas, rectF2, f08Var, ye6Var, (int) (Math.min(1.0f, alpha) * 255.0f));
-                        i2++;
-                        rectF3 = rectF2;
-                    }
-                    rectF2 = rectF3;
-                    i2++;
-                    rectF3 = rectF2;
-                }
-                break;
-            case 8:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                gme gmeVar = (gme) obj;
-                RectF rectF4 = ProfileActivity.o7;
-                Paint paint = profileActivity.i7;
-                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                b69 b69Var = profileActivity.R;
-                float f = (b69Var == null || b69Var.getParent() != profileActivity.a) ? 0.0f : profileActivity.i6;
-                if (f < 1.0f) {
-                    q89 q89Var = profileActivity.g1;
-                    RectF rectF5 = ProfileActivity.o7;
-                    if (tne.c(q89Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
-                        rn0.a(new sd0(profileActivity, (byte) 9), canvas, rectF3, profileActivity.g1, viewGroup);
-                    }
-                    d69 d69Var = profileActivity.a;
-                    Objects.requireNonNull(d69Var);
-                    rn0.a(new sd0(d69Var, (byte) 10), canvas, rectF3, profileActivity.a, viewGroup);
-                    gmeVar.e(canvas, rectF3);
-                }
-                if (f > 0.0f) {
-                    float y = f < 1.0f ? profileActivity.R.getY() + profileActivity.a.getY() : Float.MAX_VALUE;
-                    paint.setColor(fqd.u0(fqd.U6, profileActivity.D0));
-                    paint.setAlpha((int) (f * 255.0f));
-                    canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, y), paint);
-                }
-                profileActivity.R.x(canvas, rectF3, viewGroup);
-                ProfileActivity.S1(profileActivity.x0, canvas, rectF3, viewGroup);
-                ProfileActivity.S1(profileActivity.r0, canvas, rectF3, viewGroup);
-                ProfileActivity.S1(profileActivity.q0, canvas, rectF3, viewGroup);
-                break;
-            case 9:
-                ((xhb) obj2).Y.d(canvas, rectF3, (tgb) obj);
-                break;
-            case 10:
-                ((zjd) obj2).Y.d(canvas, rectF3, (tgb) obj);
-                break;
-            case 11:
-                nze nzeVar = (nze) obj2;
-                rn0.a(new sd0(nzeVar, (byte) 14), canvas, rectF3, nzeVar.w, (FrameLayout) obj);
-                break;
-            default:
-                c0f c0fVar = (c0f) obj2;
-                rn0.a(new sd0(c0fVar, (byte) 15), canvas, rectF3, c0fVar.r, (FrameLayout) obj);
-                break;
+            }
+            dt4VarArr[i3] = wweVar.d[iArr[i3]];
+            i3++;
         }
+        Arrays.sort(dt4VarArr, g);
+        this.c = new int[this.b];
+        while (true) {
+            int i4 = this.b;
+            if (i2 >= i4) {
+                this.e = new long[i4];
+                return;
+            } else {
+                this.c[i2] = wweVar.a(this.d[i2]);
+                i2++;
+            }
+        }
+    }
+
+    @Override // ra4
+    public final boolean a(int i, long j) {
+        return this.e[i] > j;
+    }
+
+    @Override // ra4
+    public final wwe c() {
+        return this.a;
+    }
+
+    @Override // ra4
+    public final int e(dt4 dt4Var) {
+        for (int i = 0; i < this.b; i++) {
+            if (this.d[i] == dt4Var) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && getClass() == obj.getClass()) {
+            vi0 vi0Var = (vi0) obj;
+            if (this.a.equals(vi0Var.a) && Arrays.equals(this.c, vi0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // ra4
+    public final void f() {
+        Arrays.fill(this.e, 0L);
+    }
+
+    @Override // ra4
+    public final boolean g(long j, lj2 lj2Var, List list) {
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.f;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
+        this.f = hashCode;
+        return hashCode;
+    }
+
+    @Override // ra4
+    public final dt4 i(int i) {
+        return this.d[i];
+    }
+
+    @Override // ra4
+    public final int j(int i) {
+        return this.c[i];
+    }
+
+    @Override // ra4
+    public int k(long j, List list) {
+        return list.size();
+    }
+
+    @Override // ra4
+    public final int length() {
+        return this.c.length;
+    }
+
+    @Override // ra4
+    public final int m() {
+        return this.c[d()];
+    }
+
+    @Override // ra4
+    public final dt4 n() {
+        return this.d[d()];
+    }
+
+    @Override // ra4
+    public final boolean p(int i, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean a = a(i, elapsedRealtime);
+        int i2 = 0;
+        while (i2 < this.b && !a) {
+            a = (i2 == i || a(i2, elapsedRealtime)) ? false : true;
+            i2++;
+        }
+        if (!a) {
+            return false;
+        }
+        long[] jArr = this.e;
+        jArr[i] = Math.max(jArr[i], t7f.a(elapsedRealtime, j));
+        return true;
+    }
+
+    @Override // ra4
+    public final int u(int i) {
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if (this.c[i2] == i) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    @Override // ra4
+    public void enable() {
+    }
+
+    @Override // ra4
+    public void l() {
+    }
+
+    @Override // ra4
+    public final void s() {
+    }
+
+    @Override // ra4
+    public final void t() {
+    }
+
+    @Override // ra4
+    public final void h(boolean z) {
+    }
+
+    @Override // ra4
+    public void q(float f) {
     }
 }

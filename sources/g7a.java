@@ -1,105 +1,70 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.provider.Settings;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class g7a {
+    public static final g7a c;
+    public static final g7a d;
+    public static final g7a e;
+    public static final g7a f;
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g7a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z7a b;
-
-    public /* synthetic */ g7a(z7a z7aVar, byte b) {
-        this.a = b;
-        this.b = z7aVar;
+    static {
+        g7a g7aVar = new g7a(0L, 0L);
+        c = g7aVar;
+        d = new g7a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new g7a(Long.MAX_VALUE, 0L);
+        new g7a(0L, Long.MAX_VALUE);
+        f = g7aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        z7a z7aVar = this.b;
-        switch (b) {
-            case 0:
-                z7aVar.e();
-                break;
-            case 1:
-                LaunchActivity launchActivity = z7aVar.a;
-                Typeface typeface = an.a;
-                if (Settings.canDrawOverlays(launchActivity) && !d8a.e()) {
-                    d8a.f(launchActivity);
-                    break;
-                }
-                break;
-            case 2:
-                TextView textView = z7aVar.x;
-                if (!z7aVar.x0 && !z7aVar.M0) {
-                    if (xg2.w(14, z7aVar.d)) {
-                        textView.setText(an.X2(oo6.M0(2131747732, null)));
-                    } else {
-                        TLRPC.Chat chat = z7aVar.d;
-                        textView.setText(oo6.a0(null, null, 2131747731, chat != null ? chat.title : ""));
-                    }
-                    z7aVar.w.setVisibility(8);
-                    textView.setAlpha(0.0f);
-                    textView.setVisibility(0);
-                    g09.t(textView.animate(), 1.0f, 150L);
-                    break;
-                }
-                break;
-            case 3:
-                if (!z7aVar.M0) {
-                    an.i3(z7aVar.Q0, 2000L);
-                    if (z7aVar.x0 && !z7aVar.W && !z7aVar.L0 && z7aVar.v0 && gl6.e(512) && (bitmap = z7aVar.n.getBitmap(4, 4)) != null) {
-                        int b2 = z7a.b(0, bitmap);
-                        int b3 = z7a.b(2, bitmap);
-                        bitmap.recycle();
-                        int i = z7aVar.C0;
-                        int i2 = z7aVar.D0;
-                        if (i != b2 || i2 != b3) {
-                            if (i == 0) {
-                                i = b2 & 16777215;
-                            }
-                            z7aVar.E0 = i;
-                            if (i2 == 0) {
-                                i2 = b3 & 16777215;
-                            }
-                            z7aVar.F0 = i2;
-                            z7aVar.G0 = b2;
-                            z7aVar.H0 = b3;
-                            z7aVar.I0 = SystemClock.uptimeMillis();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 4:
-                z7aVar.q();
-                break;
-            case 5:
-                z7aVar.dismiss();
-                break;
-            case 6:
-                z7aVar.d0 = false;
-                z7aVar.k(!z7aVar.q0, true);
-                break;
-            case 7:
-                if (!z7aVar.N.L) {
-                    z7aVar.k(false, true);
-                    break;
-                } else {
-                    z7aVar.j();
-                    break;
-                }
-            default:
-                z7a z7aVar2 = z7a.T0;
-                z7aVar.u();
-                break;
+    public g7a(long j, long j2) {
+        evh.f(j >= 0);
+        evh.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        long j4 = this.a;
+        long j5 = this.b;
+        if (j4 == 0 && j5 == 0) {
+            return j;
         }
+        String str = t7f.a;
+        long j6 = j - j4;
+        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
+            j7 = Long.MIN_VALUE;
+        }
+        long a = t7f.a(j, j5);
+        boolean z = j7 <= j2 && j2 <= a;
+        boolean z2 = j7 <= j3 && j3 <= a;
+        if (z) {
+            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z2) {
+            return j7;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && g7a.class == obj.getClass()) {
+            g7a g7aVar = (g7a) obj;
+            if (this.a == g7aVar.a && this.b == g7aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

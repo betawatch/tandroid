@@ -1,113 +1,62 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ic8 extends x34 {
-    public final /* synthetic */ int C1;
-    public final /* synthetic */ sc8 D1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ic8 extends v9a {
+    public final /* synthetic */ lc8 i2;
+    public final /* synthetic */ m9a[] j2;
+    public final /* synthetic */ mc8 k2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ic8(sc8 sc8Var, Context context, uw5 uw5Var, int i) {
-        super(uw5Var, context, false, false);
-        this.D1 = sc8Var;
-        this.C1 = i;
+    public ic8(mc8 mc8Var, e eVar, Context context, Integer num, int i, wie wieVar, int i2, int i3, lc8 lc8Var, m9a[] m9aVarArr) {
+        super(eVar, context, true, num, i, true, wieVar, i2, i3);
+        this.k2 = mc8Var;
+        this.i2 = lc8Var;
+        this.j2 = m9aVarArr;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
-    @Override // x34
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean A0(Integer num) {
-        df1 df1Var;
-        sc8 sc8Var = this.D1;
-        oc8 oc8Var = sc8Var.v0;
-        boolean z = false;
-        if (sc8Var.D1) {
-            return num.intValue() == 2;
-        }
-        if (num.intValue() == 5) {
-            int i = 0;
-            while (true) {
-                if (i >= oc8Var.getChildCount()) {
-                    break;
-                }
-                if (oc8Var.getChildAt(i) instanceof o2f) {
-                    z = true;
-                    break;
-                }
-                i++;
-            }
-            return !z;
-        }
-        if (num.intValue() != 6 || ((df1Var = sc8Var.Q1) != null && df1Var.c())) {
-        }
+    @Override // v9a
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
-    @Override // x34
-    public final boolean B0(Runnable runnable) {
-        nub nubVar = ((rtb) this.D1).k2;
-        Activity activity = nubVar.b;
-        if (activity == null) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
-                return true;
-            }
-            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, q28.z1);
-            nubVar.C2 = (e53) runnable;
-            return false;
-        }
-        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
-            return true;
-        }
-        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, q28.z1);
-        nubVar.C2 = (e53) runnable;
-        return false;
-    }
-
-    @Override // d01
-    public final void h0() {
-        this.D1.L0(this.C1);
-    }
-
-    @Override // x34
-    public final boolean z0(Integer num) {
-        oc8 oc8Var = this.D1.v0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < oc8Var.getChildCount(); i2++) {
-                if (oc8Var.getChildAt(i2) instanceof ik9) {
-                    i++;
+    @Override // v9a
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        mc8 mc8Var = this.k2;
+        if (tL_starGiftUnique != null) {
+            if (mc8Var.q0) {
+                mc8Var.s = null;
+                mc8Var.r = gj7.q0(tL_starGiftUnique);
+            } else {
+                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
+                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
+                    return;
                 }
+                mc8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
+                mc8Var.r = null;
             }
-            int f = wp7.w1(this.a).r4.N1.f();
-            uz0 uz0Var = this.c;
-            if (i >= f && !aee.h(this.a).p()) {
-                String G = oo6.G(wp7.w1(this.a).r4.O1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    uz0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new w51(uz0Var, this.K0).I(R.raw.star_premium_2, oo6.M0(2131748841, null), an.S2(G, fqd.Rc, 0, new f24((Object) this, (byte) 2), this.K0)).k(true);
-                return false;
-            }
-            if (i >= wp7.w1(this.a).r4.O1.f()) {
-                try {
-                    uz0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new w51(uz0Var, this.K0).I(R.raw.chats_infotip, oo6.M0(2131748617, "LimitReached"), oo6.G(wp7.w1(this.a).r4.O1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
+            mc8Var.M = null;
+            mc8Var.h = -1;
+        } else {
+            mc8Var.n = l == null ? 0L : l.longValue();
+            mc8Var.r = null;
+            mc8Var.s = null;
+            mc8Var.M = null;
         }
-        return true;
+        this.i2.b(true);
+        mc8Var.j(true);
+        mc8Var.i();
+        mc8Var.f(true);
+        m9a m9aVar = this.j2[0];
+        if (m9aVar != null) {
+            mc8Var.s0 = null;
+            m9aVar.dismiss();
+        }
     }
 }

@@ -1,190 +1,146 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.text.style.CharacterStyle;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class oj6 {
-    public static final ArrayList s = new ArrayList();
-    public int a;
-    public int b;
-    public Paint c;
-    public Paint d;
-    public int e;
-    public int f;
-    public final CharacterStyle i;
-    public final float j;
-    public final float k;
-    public Rect m;
-    public float n;
-    public final long q;
-    public final ArrayList g = new ArrayList();
-    public int h = 0;
-    private final Path l = new Path();
-    public long o = -1;
-    public long p = -1;
-    public final boolean r = !gl6.e(360928);
+public final class oj6 extends zua implements xr7 {
+    public final b99 a0;
+    public boolean b0;
+    public final /* synthetic */ qj6 c0;
 
-    public oj6(CharacterStyle characterStyle, bqd bqdVar, float f, float f2, int i) {
-        this.i = characterStyle;
-        d(fqd.u0(fqd.we, bqdVar));
-        this.j = f;
-        this.k = f2;
-        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oj6(qj6 qj6Var, Context context) {
+        super(context, null);
+        this.c0 = qj6Var;
+        this.b0 = true;
+        this.a0 = new b99((byte) 3);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean a(Canvas canvas) {
+    @Override // wr7
+    public final void k(int i, View view) {
+        this.a0.b = 0;
+    }
+
+    @Override // xr7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        jj6 jj6Var;
+        qj6 qj6Var = this.c0;
+        try {
+            if (view == qj6Var.U && (jj6Var = qj6Var.U0) != null && jj6Var.isAttachedToWindow()) {
+                kf9 currentListView = qj6Var.U0.getCurrentListView();
+                int top = qj6Var.U0.getTop();
+                if (currentListView == null || top != 0) {
+                    return;
+                }
+                iArr[1] = i4;
+                currentListView.scrollBy(0, i4);
+            }
+        } catch (Throwable th) {
+            tg4.g(th, true);
+            nm.h3(new xy5(this, (byte) 17));
+        }
+    }
+
+    @Override // wr7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return this.c0.U0 != null && i == 2;
+    }
+
+    @Override // zua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        qj6 qj6Var = this.c0;
+        if (!z) {
+            qj6Var.V0(true);
+        } else {
+            qj6Var.v0(this.b0);
+            this.b0 = false;
+        }
+    }
+
+    @Override // wr7
+    public final void q(View view, View view2, int i, int i2) {
+        this.a0.b = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x002b  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0076  */
+    @Override // wr7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        jj6 jj6Var;
+        mta mtaVar;
         boolean z;
-        boolean z2;
-        boolean z3;
-        float f;
-        boolean z4 = this.r;
-        int M = z4 ? 0 : an.M(4.0f);
-        boolean z5 = this.a != M;
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.c.setColor(this.b);
-            this.e = Color.alpha(this.b);
-        }
-        if (this.d == null) {
-            Paint paint2 = new Paint(1);
-            this.d = paint2;
-            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.d.setColor(this.b);
-            this.f = Color.alpha(this.b);
-        }
-        if (z5) {
-            this.a = M;
-            Paint paint3 = this.c;
-            if (M <= 0) {
-                paint3.setPathEffect(null);
-                this.d.setPathEffect(null);
-            } else {
-                paint3.setPathEffect(new CornerPathEffect(this.a));
-                this.d.setPathEffect(new CornerPathEffect(this.a));
-            }
-        }
-        Rect rect = this.m;
-        float f2 = this.k;
-        float f3 = this.j;
-        ArrayList arrayList = this.g;
-        if (rect != null || this.h <= 0) {
-            z = 0;
-            z2 = z4;
-            z3 = true;
-            f = f3;
-        } else {
-            dj6 dj6Var = (dj6) arrayList.get(0);
-            RectF rectF = an.P;
-            dj6Var.computeBounds(rectF, false);
-            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            for (int i = 1; i < this.h; i++) {
-                dj6 dj6Var2 = (dj6) arrayList.get(i);
-                RectF rectF2 = an.P;
-                dj6Var2.computeBounds(rectF2, false);
-                Rect rect2 = this.m;
-                rect2.left = Math.min(rect2.left, (int) rectF2.left);
-                Rect rect3 = this.m;
-                rect3.top = Math.min(rect3.top, (int) rectF2.top);
-                Rect rect4 = this.m;
-                rect4.right = Math.max(rect4.right, (int) rectF2.right);
-                Rect rect5 = this.m;
-                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
-            }
-            z = 0;
-            z2 = z4;
-            z3 = true;
-            f = f3;
-            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
-        }
-        if (z2) {
-            for (int i2 = z; i2 < this.h; i2++) {
-                canvas.drawPath((Path) arrayList.get(i2), this.d);
-            }
-        } else {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = this.o;
-            if (j < 0) {
-                this.o = elapsedRealtime;
-                j = elapsedRealtime;
-            }
-            float interpolation = c93.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
-            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
-            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
-            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * an.M(5.0f));
-            for (int i3 = z; i3 < this.h; i3++) {
-                ((dj6) arrayList.get(i3)).a();
-                canvas.drawPath((Path) arrayList.get(i3), this.c);
-            }
-            this.d.setAlpha((int) (this.f * 0.8f * min));
-            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * an.M(5.0f));
-            if (interpolation < 1.0f) {
-                float f4 = interpolation * this.n;
-                canvas.save();
-                this.l.reset();
-                this.l.addCircle(f, f2, f4, Path.Direction.CW);
-                canvas.clipPath(this.l);
-                for (int i4 = z; i4 < this.h; i4++) {
-                    canvas.drawPath((Path) arrayList.get(i4), this.d);
-                }
-                canvas.restore();
-            } else {
-                for (int i5 = z; i5 < this.h; i5++) {
-                    canvas.drawPath((Path) arrayList.get(i5), this.d);
-                }
-            }
-            if (interpolation < 1.0f || this.p >= 0) {
-                return z3;
-            }
-        }
-        return z;
-    }
-
-    public final dj6 b() {
-        ArrayList arrayList = s;
-        dj6 dj6Var = !arrayList.isEmpty() ? (dj6) arrayList.remove(0) : new dj6(true);
-        dj6Var.c = !this.r;
-        dj6Var.reset();
-        ArrayList arrayList2 = this.g;
-        arrayList2.add(dj6Var);
-        this.h = arrayList2.size();
-        return dj6Var;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.g;
-        if (arrayList.isEmpty()) {
+        int i4;
+        kf9 currentListView;
+        mta mtaVar2;
+        qj6 qj6Var = this.c0;
+        if (view != qj6Var.U || (jj6Var = qj6Var.U0) == null || !jj6Var.isAttachedToWindow()) {
             return;
         }
-        s.addAll(arrayList);
-        arrayList.clear();
-        this.h = 0;
+        mtaVar = ((e) qj6Var).simpleActionBar;
+        boolean z2 = false;
+        if (mtaVar != null) {
+            mtaVar2 = ((e) qj6Var).simpleActionBar;
+            if (mtaVar2.Q) {
+                z = true;
+                int top = qj6Var.U0.getTop();
+                if (i2 < 0) {
+                    if (z) {
+                        kf9 currentListView2 = qj6Var.U0.getCurrentListView();
+                        iArr[1] = i2;
+                        if (top > 0) {
+                            iArr[1] = 0;
+                        }
+                        if (currentListView2 == null || (i4 = iArr[1]) <= 0) {
+                            return;
+                        }
+                        currentListView2.scrollBy(0, i4);
+                        return;
+                    }
+                    return;
+                }
+                if (top <= 0 && (currentListView = qj6Var.U0.getCurrentListView()) != null) {
+                    int K0 = ((tb6) currentListView.getLayoutManager()).K0();
+                    if (K0 != -1) {
+                        kg9 N = currentListView.N(K0);
+                        int top2 = N != null ? N.a.getTop() : -1;
+                        int paddingTop = currentListView.getPaddingTop();
+                        if (top2 != paddingTop || K0 != 0) {
+                            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
+                            currentListView.scrollBy(0, i2);
+                            z2 = true;
+                        }
+                    }
+                }
+                if (z) {
+                    if (z2 || top >= 0) {
+                        iArr[1] = i2;
+                        return;
+                    } else {
+                        iArr[1] = i2 - Math.max(top, i2);
+                        return;
+                    }
+                }
+                return;
+            }
+        }
+        z = false;
+        int top3 = qj6Var.U0.getTop();
+        if (i2 < 0) {
+        }
     }
 
-    public final void d(int i) {
-        this.b = i;
-        Paint paint = this.c;
-        if (paint != null) {
-            paint.setColor(i);
-            this.e = Color.alpha(i);
-        }
-        Paint paint2 = this.d;
-        if (paint2 != null) {
-            paint2.setColor(i);
-            this.f = Color.alpha(i);
-        }
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override // wr7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

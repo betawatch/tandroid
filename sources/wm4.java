@@ -1,58 +1,76 @@
 // default package
 
-import android.view.View;
+import android.hardware.fingerprint.FingerprintManager;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wm4 implements ve, fn9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yn4 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class wm4 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ yu9 a;
 
-    public /* synthetic */ wm4(yn4 yn4Var, byte b) {
-        this.a = b;
-        this.b = yn4Var;
+    public wm4(yu9 yu9Var) {
+        this.a = yu9Var;
     }
 
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        yn4 yn4Var = this.b;
-        qn4 qn4Var = (qn4) yn4Var.T.get(i);
-        if (qn4Var == null || !(view instanceof xde)) {
-            return false;
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((x60) this.a.b).c.a(i, charSequence);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((x60) this.a.b).c.a;
+        if (weakReference.get() == null || !((kl0) weakReference.get()).l) {
+            return;
         }
-        xde xdeVar = (xde) view;
-        yn4Var.J0(qn4Var, xdeVar.getName(), xdeVar.getCurrentObject(), qn4Var.g);
-        return true;
+        kl0 kl0Var = (kl0) weakReference.get();
+        hq7 hq7Var = kl0Var.s;
+        if (hq7Var == null) {
+            hq7Var = new hq7();
+            kl0Var.s = hq7Var;
+        }
+        kl0.f(hq7Var, Boolean.TRUE);
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        yn4 yn4Var = this.b;
-        switch (b) {
-            case 0:
-                yn4Var.E0();
-                break;
-            case 1:
-            default:
-                yn4Var.finishFragment();
-                break;
-            case 2:
-                byte b2 = 3;
-                df dfVar2 = null;
-                if (yn4Var.getParentActivity() != null) {
-                    df dfVar3 = new df(3, null, yn4Var.getParentActivity());
-                    dfVar3.m0 = false;
-                    dfVar3.show();
-                    dfVar2 = dfVar3;
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((x60) this.a.b).c.a;
+        if (weakReference.get() != null) {
+            kl0 kl0Var = (kl0) weakReference.get();
+            hq7 hq7Var = kl0Var.r;
+            if (hq7Var == null) {
+                hq7Var = new hq7();
+                kl0Var.r = hq7Var;
+            }
+            kl0.f(hq7Var, charSequence);
+        }
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        yu9 yu9Var = this.a;
+        bl2 f = xm4.f(xm4.b(authenticationResult));
+        yu9Var.getClass();
+        fl0 fl0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                fl0Var = new fl0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    fl0Var = new fl0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        fl0Var = new fl0(mac);
+                    }
                 }
-                xad xadVar = new xad();
-                xadVar.id = yn4Var.r.a;
-                yn4Var.getConnectionsManager().sendRequest(xadVar, new k34(yn4Var, dfVar2, b2));
-                break;
-            case 3:
-                yn4Var.E0();
-                break;
+            }
         }
+        ((x60) yu9Var.b).c.b(new el0(fl0Var, 2));
     }
 }

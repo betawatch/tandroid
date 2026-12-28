@@ -1,155 +1,253 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.BatteryManager;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.CallReceiver;
+import org.telegram.messenger.KeepAliveJob;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.messenger.support.JobIntentService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wq3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public fy2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final ti9 f;
-    public final TextView h;
-    public final cpd n;
-    public int r;
-    public int s;
-    public final int w;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wq3 implements Runnable {
+    public final /* synthetic */ byte a;
 
-    public wq3(Context context) {
-        super(context);
-        this.r = -1;
-        this.w = aee.w0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new p72((byte) 4));
-        ti9 ti9Var = new ti9(context);
-        this.f = ti9Var;
-        ti9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(ti9Var, hyg.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        ti9Var.setOnClickListener(new ok3(this, (byte) 4));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        jl4.w(textView, fqd.g9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, hyg.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        cpd cpdVar = new cpd(context);
-        this.n = cpdVar;
-        cpdVar.setFactory(new tq3(context, (byte) 0));
-        cpdVar.setInAnimation(context, R.anim.alpha_in);
-        cpdVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(cpdVar, hyg.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+    public /* synthetic */ wq3(byte b) {
+        this.a = b;
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x01c9  */
+    /* JADX WARN: Removed duplicated region for block: B:143:0x01ce  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Object[] objArr = 0;
+        switch (this.a) {
+            case 0:
+                DictationLid.c();
+                return;
+            case 1:
+                return;
+            case 2:
+                EglBase10Impl.EglConnection.lambda$new$1();
+                return;
+            case 3:
+                EglBase14Impl.EglConnection.lambda$new$1();
+                return;
+            case 4:
+                yv7.e().k(yv7.r4, new Object[0]);
+                return;
+            case 5:
+                fna.z1 = !fna.z1;
+                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", fna.z1);
+                nm.d0(LaunchActivity.N1.B0.getRootView(), new ao0((byte) 12));
+                return;
+            case 6:
+                String str = "Dark Blue";
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String str2 = "Blue";
+                String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                if (aje.Q0(string) == null || aje.Q0(string).o()) {
+                    string = "Blue";
+                }
+                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                if (aje.Q0(string2) == null || !aje.Q0(string2).o()) {
+                    string2 = "Dark Blue";
+                }
+                zie zieVar = aje.I;
+                if (!string.equals(string2)) {
+                    str = string2;
+                } else if (zieVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    str = string2;
+                    nm.i3(new wp4(aje.I.o() ? aje.Q0(str) : aje.Q0(str2), objArr == true ? 1 : 0), 200L);
+                    return;
+                }
+                str2 = string;
+                nm.i3(new wp4(aje.I.o() ? aje.Q0(str) : aje.Q0(str2), objArr == true ? 1 : 0), 200L);
+                return;
+            case 7:
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    ai0 ai0Var = new ai0();
+                    ai0Var.a = true;
+                    R.showAsSheet(new PremiumPreviewFragment(0, "gifts"), ai0Var);
+                    return;
+                }
+                return;
+            case 8:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    n41 I = u41.b0(T).I(R.raw.contact_check, ki6.M0(2131742635, null), ki6.M0(2131742633, null));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                }
+                return;
+            case 9:
+                CopyOnWriteArrayList copyOnWriteArrayList = db5.j;
+                Iterator it = copyOnWriteArrayList.iterator();
+                while (it.hasNext()) {
+                    WeakReference weakReference = (WeakReference) it.next();
+                    Runnable runnable = (Runnable) weakReference.get();
+                    if (runnable == null) {
+                        copyOnWriteArrayList.remove(weakReference);
+                    } else {
+                        runnable.run();
+                    }
+                }
+                return;
+            case 10:
+                mg5 mg5Var = mg5.r5;
+                if (mg5Var != null) {
+                    mg5Var.show();
+                    return;
+                }
+                return;
+            case 11:
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(false, true, false);
+                    return;
+                }
+                return;
+            case 12:
+                yv7.e().k(yv7.G2, new Object[0]);
+                return;
+            case 13:
+                if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
+                    return;
+                }
+                VoIPService.getSharedInstance().setMicMute(false, true, false);
+                return;
+            case 14:
+                ix0.h();
+                return;
+            case 15:
+                return;
+            case 16:
+                KeepAliveJob.a();
+                return;
+            case 17:
+                if (KeepAliveJob.b || KeepAliveJob.a != null) {
+                    return;
+                }
+                try {
+                    if (y21.a) {
+                        tg4.b("starting keep-alive job");
+                    }
+                    synchronized (KeepAliveJob.c) {
+                        KeepAliveJob.b = true;
+                    }
+                    JobIntentService.enqueueWork(a.b, KeepAliveJob.class, 1000, new Intent());
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 18:
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            case 19:
+                String str3 = LaunchActivity.I1;
+                a.I = false;
+                a.K = System.currentTimeMillis();
+                return;
+            case 20:
+                return;
+            case 21:
+                int i = -1;
+                try {
+                    BatteryManager batteryManager = (BatteryManager) a.b.getSystemService("batterymanager");
+                    if (batteryManager != null) {
+                        i = batteryManager.getIntProperty(4);
+                    }
+                } catch (Throwable th) {
+                    tg4.g(th, true);
+                }
+                crh.l = SystemClock.elapsedRealtime();
+                crh.m = false;
+                if (i < 0 || i > 100) {
+                    return;
+                }
+                crh.l = SystemClock.elapsedRealtime();
+                if (crh.k != i) {
+                    crh.k = i;
+                    nm.h3(new wq3((byte) 22));
+                    return;
+                }
+                return;
+            case 22:
+                crh.d(false);
+                return;
+            case 23:
+                yv7.e().k(yv7.G4, new Object[0]);
+                return;
+            case 24:
+                yv7.e().k(yv7.N4, new Object[0]);
+                return;
+            case 25:
+                int i2 = LocationSharingService.d;
+                for (int i3 = 0; i3 < 4; i3++) {
+                    ek6.f(i3).t();
+                }
+                return;
+            case 26:
+                return;
+            case 27:
+                CallReceiver.a();
+                return;
+            case 28:
+                CallReceiver.a();
+                return;
+            default:
+                Looper myLooper2 = Looper.myLooper();
+                if (myLooper2 != null) {
+                    myLooper2.quit();
+                    return;
+                }
+                return;
         }
-        this.d = true;
-        if (z) {
-            String M0 = oo6.M0(2131747798, null);
-            if (an.S1() && !an.R1()) {
-                M0 = M0.replace('\n', ' ');
-            }
-            this.n.a(M0, true, false);
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(sz3.d);
-        this.e.addUpdateListener(new uq3(this, (byte) 0));
-        this.e.addListener(new vq3(this, (byte) 1));
-        this.e.start();
     }
 
-    public final void b() {
-        int i;
-        int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
-        }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
-        }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
+    public /* synthetic */ wq3(View view, ld6 ld6Var, ClickableSpan clickableSpan, byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
+    public /* synthetic */ wq3(Object obj, byte b) {
+        this.a = b;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
+    private final void a() {
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size = (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom();
-            } else {
-                size = View.MeasureSpec.getSize(i2);
-            }
-            if (size == 0) {
-                size = (an.q.y - a.getCurrentActionBarHeight()) - an.m;
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((an.M(320.0f) - size) * this.a) + size), TLObject.FLAG_30));
-            return;
-        }
-        if (i3 != 2 && i3 != 3 && i3 != 4) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(166.0f), TLObject.FLAG_30));
-            return;
-        }
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size2 = view2.getMeasuredHeight();
-            if (view2.getPaddingTop() != 0) {
-                size2 -= an.m;
-            }
-        } else {
-            size2 = View.MeasureSpec.getSize(i2);
-        }
-        if (size2 == 0) {
-            size2 = (an.q.y - a.getCurrentActionBarHeight()) - an.m;
-        }
-        if (getParent() instanceof oo0) {
-            size2 -= ((oo0) getParent()).i3;
-        }
-        ArrayList arrayList = wp7.w1(this.w).s;
-        if (!arrayList.isEmpty()) {
-            size2 = g09.C(50.0f, (arrayList.size() + (arrayList.size() * an.M(72.0f))) - 1, size2);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+    private final void b() {
     }
 
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
+    private final void c() {
     }
 
-    public void setOnUtyanAnimationUpdateListener(fy2 fy2Var) {
-        this.c = fy2Var;
+    private final void d() {
     }
 }

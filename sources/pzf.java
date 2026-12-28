@@ -1,45 +1,47 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class pzf {
-    public static urg a;
+public final class pzf extends qzf {
+    public final WindowInsetsAnimation e;
 
-    public static mm0 a(Bitmap bitmap) {
-        try {
-            urg urgVar = a;
-            t2h.i(urgVar, "IBitmapDescriptorFactory is not initialized");
-            egg eggVar = (egg) urgVar;
-            Parcel R = eggVar.R();
-            brf.b(R, bitmap);
-            Parcel Q = eggVar.Q(R, 6);
-            ax5 T = h68.T(Q.readStrongBinder());
-            Q.recycle();
-            return new mm0(T, (byte) 0);
-        } catch (RemoteException e) {
-            j9f.j(e);
-            return null;
-        }
+    public pzf(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public static mm0 b(int i) {
-        try {
-            urg urgVar = a;
-            t2h.i(urgVar, "IBitmapDescriptorFactory is not initialized");
-            egg eggVar = (egg) urgVar;
-            Parcel R = eggVar.R();
-            R.writeInt(i);
-            Parcel Q = eggVar.Q(R, 1);
-            ax5 T = h68.T(Q.readStrongBinder());
-            Q.recycle();
-            return new mm0(T, (byte) 0);
-        } catch (RemoteException e) {
-            j9f.j(e);
-            return null;
-        }
+    public static dx5 e(WindowInsetsAnimation.Bounds bounds) {
+        return dx5.c(bounds.getUpperBound());
+    }
+
+    public static dx5 f(WindowInsetsAnimation.Bounds bounds) {
+        return dx5.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, ezf ezfVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new ozf(ezfVar));
+    }
+
+    @Override // qzf
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // qzf
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // qzf
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // qzf
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

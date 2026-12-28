@@ -1,23 +1,21 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vw7 extends w63 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vw7(w63 w63Var) {
-        super((byte) 0);
-        w63Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) w63Var.a);
+public abstract class vw7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
     }
 
-    @Override // w63
-    public final Object b(v63 v63Var) {
-        return ((LinkedHashMap) this.a).get(v63Var);
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
     }
 
-    public vw7() {
-        this(u63.b);
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
     }
 }

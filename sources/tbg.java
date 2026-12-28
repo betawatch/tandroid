@@ -1,58 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tbg extends sxg {
-    private static final tbg zzj;
-    private static volatile i6h zzk;
-    private int zzc;
-    private float zzd;
-    private float zze;
-    private float zzf;
-    private float zzg;
-    private float zzh;
-    private float zzi;
+import java.util.ListIterator;
 
-    static {
-        tbg tbgVar = new tbg();
-        zzj = tbgVar;
-        sxg.g(tbg.class, tbgVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tbg extends b5f implements ListIterator {
+    public final int b;
+    public int c;
+    public final jcg d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tbg(jcg jcgVar, int i) {
+        super((byte) 7);
+        int size = jcgVar.size();
+        if (i < 0 || i > size) {
+            as3.f(l8i.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = jcgVar;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [i6h, java.lang.Object] */
-    @Override // sxg
-    public final Object d(int i) {
-        i6h i6hVar;
-        switch (scg.a[i - 1]) {
-            case 1:
-                return new tbg();
-            case 2:
-                return new gbg(zzj);
-            case 3:
-                return new x6h(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-            case 4:
-                return zzj;
-            case 5:
-                i6h i6hVar2 = zzk;
-                if (i6hVar2 != null) {
-                    return i6hVar2;
-                }
-                synchronized (tbg.class) {
-                    i6h i6hVar3 = zzk;
-                    i6hVar = i6hVar3;
-                    if (i6hVar3 == null) {
-                        ?? nxgVar = new nxg();
-                        zzk = nxgVar;
-                        i6hVar = nxgVar;
-                    }
-                }
-                return i6hVar;
-            case 6:
-                return (byte) 1;
-            default:
-                j9f.a();
-            case 7:
-                return null;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ua5.n();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ua5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

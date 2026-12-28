@@ -1,121 +1,85 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xq2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public byte c;
-    public int d;
-    public final /* synthetic */ dr2 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xq2(dr2 dr2Var, Context context) {
-        super(context);
-        this.e = dr2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(an.M(3.0f));
+public final class xq2 extends c3f {
+    static {
+        c3f.h(new xq2());
     }
 
-    public final void a() {
-        int argb;
-        int argb2;
-        byte b = this.c;
-        dr2 dr2Var = this.e;
-        if (b != 1) {
-            int i = dr2Var.o1;
-            if (b != 2) {
-                argb = Color.argb(q28.d4, 0, Color.green(i), Color.blue(dr2Var.o1));
-                argb2 = Color.argb(q28.d4, q28.d4, Color.green(dr2Var.o1), Color.blue(dr2Var.o1));
+    public static d3f i(mi7 mi7Var, ti3 ti3Var) {
+        qzc qzcVar = mi7Var.c;
+        if (qzcVar != null) {
+            d3f M = d3f.M(xq2.class);
+            long j = qzcVar.id;
+            M.C = j;
+            M.d = (int) (j ^ (j >>> 32));
+            M.H = qzcVar;
+            M.I = ti3Var;
+            return M;
+        }
+        tub tubVar = mi7Var.b;
+        d3f M2 = d3f.M(xq2.class);
+        long j2 = tubVar != null ? -tubVar.id : 0L;
+        M2.C = j2;
+        M2.d = (int) (j2 ^ (j2 >>> 32));
+        M2.H = tubVar;
+        M2.I = ti3Var;
+        return M2;
+    }
+
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        xi3 xi3Var = (xi3) view;
+        xi3Var.setDialogCellDelegate((ti3) d3fVar.I);
+        Object obj = d3fVar.H;
+        if (obj instanceof tub) {
+            tub tubVar = (tub) obj;
+            xi3Var.T0 = pe2.e0(b6f.w0, tubVar);
+            yxb U0 = gj7.w1(b6f.w0).U0(-tubVar.id);
+            xi3Var.S0 = U0 == null;
+            if (U0 != null) {
+                xi3Var.setCustomMessageWithoutRebuild(null);
+                xi3Var.e0(U0, 0, 0);
+                return;
             } else {
-                argb = Color.argb(q28.d4, Color.red(i), Color.green(dr2Var.o1), 0);
-                argb2 = Color.argb(q28.d4, Color.red(dr2Var.o1), Color.green(dr2Var.o1), q28.d4);
+                xi3Var.setCustomMessageWithoutRebuild(ki6.G(tubVar.participants_count, "Members", new Object[0]));
+                xi3Var.d0(-tubVar.id, null, 0, false, false);
+                return;
             }
-        } else {
-            argb = Color.argb(q28.d4, Color.red(dr2Var.o1), 0, Color.blue(dr2Var.o1));
-            argb2 = Color.argb(q28.d4, Color.red(dr2Var.o1), q28.d4, Color.blue(dr2Var.o1));
         }
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        int argb;
-        float M = an.M(6.0f);
-        float a = lzg.a(((f - M) + (an.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        byte b = this.c;
-        dr2 dr2Var = this.e;
-        if (b != 1) {
-            int i = dr2Var.o1;
-            argb = b != 2 ? Color.argb(q28.d4, (int) (a * 255.0f), Color.green(i), Color.blue(dr2Var.o1)) : Color.argb(q28.d4, Color.red(i), Color.green(dr2Var.o1), (int) (a * 255.0f));
-        } else {
-            argb = Color.argb(q28.d4, Color.red(dr2Var.o1), (int) (a * 255.0f), Color.blue(dr2Var.o1));
-        }
-        dr2Var.A0(fr2.p(argb, Color.alpha(dr2Var.o1)), 4);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int green;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = an.M(6.0f);
-        RectF rectF = an.P;
-        rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), this.a);
-        byte b = this.c;
-        dr2 dr2Var = this.e;
-        if (b != 1) {
-            int i = dr2Var.o1;
-            green = b != 2 ? Color.red(i) : Color.blue(i);
-        } else {
-            green = Color.green(dr2Var.o1);
-        }
-        float f = green / 255.0f;
-        float M2 = an.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        ta8.J1(max, height, strokeWidth, this.d, canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            } else if (actionMasked != 2) {
-                if (actionMasked == 3) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
-                }
+        if (obj instanceof qzc) {
+            qzc qzcVar = (qzc) obj;
+            xi3Var.T0 = pe2.f0(b6f.w0, qzcVar);
+            yxb U02 = gj7.w1(b6f.w0).U0(qzcVar.id);
+            xi3Var.S0 = U02 == null;
+            if (U02 != null) {
+                xi3Var.setCustomMessageWithoutRebuild(null);
+                xi3Var.e0(U02, 0, 0);
+            } else {
+                xi3Var.setCustomMessageWithoutRebuild(ki6.M0(2131753111, null));
+                xi3Var.d0(qzcVar.id, null, 0, false, false);
             }
-            return true;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+    }
+
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d;
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        xi3 xi3Var = new xi3(null, context, false, i, wieVar);
+        xi3Var.R0 = true;
+        return xi3Var;
+    }
+
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d;
     }
 }

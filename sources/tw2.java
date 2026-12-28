@@ -1,92 +1,33 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.IntSupplier;
-import org.telegram.tgnet.TLRPC;
+import java.text.Collator;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class tw2 extends ow2 {
-    public final IntSupplier d;
-    public final int e;
-    public final int f;
-    public final Integer g;
-    public final int h;
-    public volatile boolean i;
-    public volatile int j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tw2 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Collator b;
+    public final /* synthetic */ Object c;
 
-    public tw2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
-        super(str);
-        this.d = intSupplier;
-        this.e = i;
-        this.f = i2;
-        this.g = num;
-        this.h = i3;
+    public /* synthetic */ tw2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
     }
 
-    @Override // ow2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        double d;
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        } else {
-            if (this.g == null) {
-                return false;
-            }
-            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
-                return c(editor);
-            }
-            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Collator collator = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                hx2 hx2Var = (hx2) obj3;
+                return collator.compare(n6f.k(hx2Var.getMessagesController().b2(Long.valueOf(((rxb) obj).user_id)), true), n6f.k(hx2Var.getMessagesController().b2(Long.valueOf(((rxb) obj2).user_id)), true));
+            default:
+                xo6 xo6Var = (xo6) obj3;
+                return collator.compare(n6f.k((qzc) xo6Var.f(((rxb) obj).user_id), true), n6f.k((qzc) xo6Var.f(((rxb) obj2).user_id), true));
         }
-        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
-            return false;
-        }
-        int max = Math.max(this.e, Math.min(this.f, (int) d));
-        if (max == f()) {
-            return false;
-        }
-        this.j = max;
-        this.i = true;
-        editor.putInt(e(), max);
-        return true;
-    }
-
-    @Override // ow2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2 && this.i) {
-            int i = this.j;
-            this.i = false;
-            editor.remove(e());
-            if (i != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // ow2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.i = false;
-                return;
-            }
-            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
-            this.i = true;
-        } catch (ClassCastException e) {
-            lk4.g(e, true);
-            this.i = false;
-        }
-    }
-
-    public final int f() {
-        if (this.i) {
-            return this.j;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
-    }
-
-    public final String toString() {
-        return this.a + "=" + f();
     }
 }

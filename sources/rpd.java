@@ -1,40 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class rpd extends Drawable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class rpd extends TLMethod {
+    public b9c bot;
+    public String webapp_req_id;
 
-    public rpd(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int max = Math.max(bounds.width(), bounds.height()) / 2;
-        int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), max + i + i2, fqd.z);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.getRequestedWebViewButton";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1088047117);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.webapp_req_id);
     }
 }

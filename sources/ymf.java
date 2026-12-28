@@ -1,146 +1,121 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicLong;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class ymf {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ymf extends FrameLayout {
     public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+    public final /* synthetic */ cof b;
 
-    public ymf(String str, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ymf(cof cofVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        switch (b) {
-            case 6:
-                ymf ymfVar = new ymf((byte) 3);
-                this.c = ymfVar;
-                this.d = ymfVar;
-                this.b = str;
-                break;
-            case 11:
-                ymf ymfVar2 = new ymf((byte) 5);
-                this.c = ymfVar2;
-                this.d = ymfVar2;
-                this.b = str;
-                break;
-            default:
-                ymf ymfVar3 = new ymf((byte) 1);
-                this.c = ymfVar3;
-                this.d = ymfVar3;
-                this.b = str;
-                break;
-        }
+        this.b = cofVar;
     }
 
-    public final void a(int i, String str, String str2) {
-        ((HashMap) this.b).put(str, str2);
-        ((HashMap) this.c).put(str2, str);
-        ((HashMap) this.d).put(str, Integer.valueOf(i));
-    }
-
-    public final void b(Object obj, String str) {
-        ymf ymfVar = new ymf((byte) 1);
-        ((ymf) this.d).d = ymfVar;
-        this.d = ymfVar;
-        ymfVar.c = obj;
-        ymfVar.b = str;
-    }
-
-    public final String toString() {
-        String str = "";
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
         switch (this.a) {
-            case 2:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                ymf ymfVar = (ymf) ((ymf) this.c).d;
-                while (ymfVar != null) {
-                    Object obj = ymfVar.c;
-                    sb.append(str);
-                    String str2 = (String) ymfVar.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj == null || !obj.getClass().isArray()) {
-                        sb.append(obj);
-                    } else {
-                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r5.length() - 1);
-                    }
-                    ymfVar = (ymf) ymfVar.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            case 6:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                ymf ymfVar2 = (ymf) ((ymf) this.c).d;
-                while (ymfVar2 != null) {
-                    Object obj2 = ymfVar2.c;
-                    sb2.append(str);
-                    String str3 = (String) ymfVar2.b;
-                    if (str3 != null) {
-                        sb2.append(str3);
-                        sb2.append('=');
-                    }
-                    if (obj2 == null || !obj2.getClass().isArray()) {
-                        sb2.append(obj2);
-                    } else {
-                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r5.length() - 1);
-                    }
-                    ymfVar2 = (ymf) ymfVar2.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            case 11:
-                StringBuilder sb3 = new StringBuilder(32);
-                sb3.append((String) this.b);
-                sb3.append('{');
-                ymf ymfVar3 = (ymf) ((ymf) this.c).d;
-                while (ymfVar3 != null) {
-                    Object obj3 = ymfVar3.c;
-                    sb3.append(str);
-                    String str4 = (String) ymfVar3.b;
-                    if (str4 != null) {
-                        sb3.append(str4);
-                        sb3.append('=');
-                    }
-                    if (obj3 == null || !obj3.getClass().isArray()) {
-                        sb3.append(obj3);
-                    } else {
-                        sb3.append((CharSequence) Arrays.deepToString(new Object[]{obj3}), 1, r5.length() - 1);
-                    }
-                    ymfVar3 = (ymf) ymfVar3.d;
-                    str = ", ";
-                }
-                sb3.append('}');
-                return sb3.toString();
+            case 0:
+                break;
             default:
-                return super.toString();
+                super.dispatchSetPressed(z);
+                break;
         }
     }
 
-    public ymf() {
-        this.a = (byte) 4;
-        this.b = new HashMap();
-        this.c = new HashMap();
-        this.d = new HashMap();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        switch (this.a) {
+            case 0:
+                cof cofVar = this.b;
+                if (cofVar.y0) {
+                    xa xaVar = cofVar.a;
+                    i = -(xaVar != null ? xaVar.getPaddingTop() : 0);
+                } else {
+                    i = 0;
+                }
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                xa xaVar2 = cofVar.a;
+                canvas.clipRect(0, i, width, (xaVar2 != null ? xaVar2.getPaddingBottom() : 0) + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
     }
 
-    public ymf(gq9 gq9Var) {
-        this.a = (byte) 0;
-        this.d = gq9Var;
-        this.c = new AtomicLong((og1.b.nextLong() & 65535) * 10000);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
     }
 
-    public /* synthetic */ ymf(byte b) {
-        this.a = b;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                cof cofVar = this.b;
+                ms1 ms1Var = cofVar.A0;
+                xa xaVar = cofVar.a;
+                int i5 = -(xaVar != null ? xaVar.getPaddingTop() : 0);
+                int i6 = i3 - i;
+                int i7 = i4 - i2;
+                xa xaVar2 = cofVar.a;
+                ms1Var.layout(0, i5, i6, (xaVar2 != null ? xaVar2.getPaddingBottom() : 0) + i7);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        cof cofVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                cofVar.s1(0);
+                cofVar.s1(1);
+                ms1 ms1Var = cofVar.A0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                xa xaVar = cofVar.a;
+                int paddingTop = (xaVar != null ? xaVar.getPaddingTop() : 0) + size2;
+                xa xaVar2 = cofVar.a;
+                ms1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((xaVar2 != null ? xaVar2.getPaddingBottom() : 0) + paddingTop, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(cofVar.W.c(nm.M(4.0f))));
+                break;
+        }
+    }
+
+    private final void a(boolean z) {
     }
 }

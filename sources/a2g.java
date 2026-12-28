@@ -1,50 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class a2g extends u1g {
-    public static final a2g e = new a2g(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class a2g implements e2g {
+    public static final Object c = new Object();
+    public volatile b2g a;
+    public volatile Object b;
 
-    public a2g(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static a2g b(b2g b2gVar) {
+        if (b2gVar instanceof a2g) {
+            return (a2g) b2gVar;
+        }
+        a2g a2gVar = new a2g();
+        a2gVar.b = c;
+        a2gVar.a = b2gVar;
+        return a2gVar;
     }
 
-    @Override // u1g, h1g
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // h1g
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        lch.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
+    @Override // f2g
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.a();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
         return obj;
-    }
-
-    @Override // h1g
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // h1g
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
     }
 }

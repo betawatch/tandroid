@@ -1,37 +1,28 @@
 // default package
 
-import android.text.InputFilter;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class v54 extends sqg {
-    public final u54 a;
+public final class v54 implements xv5 {
+    public final boolean a;
 
-    public v54(TextView textView) {
-        this.a = new u54(textView);
+    public v54(boolean z) {
+        this.a = z;
     }
 
-    @Override // sqg
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(e44.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
+    @Override // xv5
+    public final ev7 b() {
+        return null;
     }
 
-    @Override // sqg
-    public final void b(boolean z) {
-        if (e44.j != null) {
-            this.a.b(z);
-        }
+    @Override // xv5
+    public final boolean isActive() {
+        return this.a;
     }
 
-    @Override // sqg
-    public final void c(boolean z) {
-        boolean z2 = e44.j != null;
-        u54 u54Var = this.a;
-        if (z2) {
-            u54Var.c(z);
-        } else {
-            u54Var.c = z;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Empty{");
+        sb.append(this.a ? "Active" : "New");
+        sb.append('}');
+        return sb.toString();
     }
 }

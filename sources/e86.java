@@ -1,116 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e86 implements l16 {
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    public static final /* synthetic */ long d;
-    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
-    private volatile /* synthetic */ int _isCompleting$volatile = 0;
-    private volatile /* synthetic */ Object _rootCause$volatile;
-    public final v18 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e86 implements re {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    static {
-        Unsafe unsafe = cz.a;
-        c = unsafe.objectFieldOffset(e86.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(e86.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(e86.class.getDeclaredField("_exceptionsHolder$volatile"));
+    public /* synthetic */ e86(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
-    public e86(v18 v18Var, Throwable th) {
-        this.a = v18Var;
-        this._rootCause$volatile = th;
-    }
-
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            cz.a.putObjectVolatile(this, d, th);
-            return;
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
+                String str = LaunchActivity.I1;
+                Utilities.e.b(new sw2(hx2.r(i2), hashMap, z, z2, false, (byte) 0));
+                break;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.I1;
+                Utilities.e.b(new sw2(hx2.r(i3), hashMap2, z3, z4, true, (byte) 0));
+                break;
+            default:
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.I1;
+                Utilities.e.b(new sw2(hx2.r(i4), hashMap3, z5, z6, true, (byte) 0));
+                break;
         }
-        if (th != c2) {
-            Unsafe unsafe = cz.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-                return;
-            }
-            if (!(objectVolatile instanceof Throwable)) {
-                if (objectVolatile instanceof ArrayList) {
-                    ((ArrayList) objectVolatile).add(th);
-                    return;
-                } else {
-                    we5.j(objectVolatile, "State is ");
-                    return;
-                }
-            }
-            if (th == objectVolatile) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(4);
-            arrayList.add(objectVolatile);
-            arrayList.add(th);
-            unsafe.putObjectVolatile(this, j, arrayList);
-        }
-    }
-
-    @Override // l16
-    public final v18 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) cz.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        return c() != null;
-    }
-
-    public final boolean e() {
-        return cz.a.getIntVolatile(this, c) != 0;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = cz.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else {
-            if (!(objectVolatile instanceof ArrayList)) {
-                we5.j(objectVolatile, "State is ");
-                return null;
-            }
-            arrayList = (ArrayList) objectVolatile;
-        }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, blf.e);
-        return arrayList;
-    }
-
-    @Override // l16
-    public final boolean isActive() {
-        return c() == null;
-    }
-
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + cz.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

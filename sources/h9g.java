@@ -1,18 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class h9g implements f68 {
-    public static final h9g a = new h9g();
-    public static final bj4 b = new bj4("confidence", w50.o(uwb.p(vif.class, new ohf(1))));
-    public static final bj4 c = new bj4("languageCode", w50.o(uwb.p(vif.class, new ohf(2))));
+public final class h9g {
+    public static final h9g a;
+    public static final /* synthetic */ h9g[] b;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        jwg jwgVar = (jwg) obj;
-        g68 g68Var = (g68) obj2;
-        jwgVar.getClass();
-        g68Var.a(b, null);
-        g68Var.a(c, jwgVar.a);
+    static {
+        h9g h9gVar = new h9g("DEFAULT", 0);
+        a = h9gVar;
+        b = new h9g[]{h9gVar, new h9g("SIGNED", 1), new h9g("FIXED", 2)};
+    }
+
+    public static h9g[] values() {
+        return (h9g[]) b.clone();
     }
 }

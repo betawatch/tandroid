@@ -1,108 +1,51 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.Arrays;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dx0 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class dx0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public /* synthetic */ dx0(hy0 hy0Var, boolean[] zArr, ey0 ey0Var, String str) {
-        this.a = (byte) 0;
-        this.c = hy0Var;
-        this.b = zArr;
-        this.d = ey0Var;
-        this.e = str;
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        boolean[] zArr = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                hy0 hy0Var = (hy0) obj3;
-                ey0 ey0Var = (ey0) obj2;
-                String str = (String) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    hy0Var.u(ey0Var, "requested_chat_failed", hy0.x(str, "req_id"));
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    public dx0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = aje.k7;
                     break;
                 }
                 break;
-            case 1:
-                d4c[] d4cVarArr = (d4c[]) obj3;
-                d01[] d01VarArr = (d01[]) obj2;
-                d01[] d01VarArr2 = (d01[]) obj;
-                zArr[0] = true;
-                d4c d4cVar = d4cVarArr[0];
-                if (d4cVar != null) {
-                    Arrays.fill(d4cVar.challenge_answer, (byte) 0);
-                    d4cVarArr[0] = null;
-                }
-                d01 d01Var = d01VarArr[0];
-                if (d01Var != null) {
-                    d01Var.dismiss();
-                    d01VarArr[0] = null;
-                }
-                a68.a = null;
-                d01 d01Var2 = d01VarArr2[0];
-                if (d01Var2 != null) {
-                    d01Var2.dismiss();
-                    d01VarArr2[0] = null;
-                    break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = ki6.M0(2131752532, null);
+                    return;
                 }
                 break;
-            case 2:
-                ege egeVar = (ege) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                xfe xfeVar = (xfe) obj;
-                if (egeVar != null && !zArr[0]) {
-                    egeVar.a(Boolean.FALSE);
-                    if (!zArr2[0]) {
-                        xfeVar.a("cancelled", 0L);
-                        zArr2[0] = true;
-                        break;
-                    }
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = ki6.M0(2131747396, null);
+                    return;
                 }
                 break;
-            default:
-                ege egeVar2 = (ege) obj3;
-                boolean[] zArr3 = (boolean[]) obj2;
-                ege egeVar3 = (ege) obj;
-                if (egeVar2 != null && !zArr[0]) {
-                    egeVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && egeVar3 != null) {
-                        egeVar3.a("cancelled");
-                        zArr3[0] = true;
-                        break;
-                    }
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = ki6.M0(2131751964, null);
+                    return;
                 }
+                break;
+            case 1544803905:
+                string.equals("default");
                 break;
         }
-    }
-
-    public /* synthetic */ dx0(tfb tfbVar, ege egeVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
-        this.a = b;
-        this.c = egeVar;
-        this.b = zArr;
-        this.d = zArr2;
-        this.e = obj;
-    }
-
-    public /* synthetic */ dx0(boolean[] zArr, d4c[] d4cVarArr, d01[] d01VarArr, d01[] d01VarArr2) {
-        this.a = (byte) 1;
-        this.b = zArr;
-        this.c = d4cVarArr;
-        this.d = d01VarArr;
-        this.e = d01VarArr2;
+        this.b = jSONObject.getString("text");
     }
 }

@@ -1,53 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class p31 {
-    private int flags;
+public final /* synthetic */ class p31 implements fw3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s31 b;
+    public final /* synthetic */ ov2 c;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
+    public /* synthetic */ p31(ov2 ov2Var, s31 s31Var, byte b) {
+        this.a = b;
+        this.c = ov2Var;
+        this.b = s31Var;
     }
 
-    public void clear() {
-        this.flags = 0;
-    }
-
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
-    }
-
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
-    }
-
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    @Override // fw3
+    public final void a(xxa xxaVar, float f, float f2) {
+        byte b = this.a;
+        s31 s31Var = this.b;
+        ov2 ov2Var = this.c;
+        switch (b) {
+            case 0:
+                ((px) ov2Var).accept(Float.valueOf(s31Var.getTranslationY()));
+                break;
+            default:
+                ((h62) ov2Var).accept(Float.valueOf(s31Var.getTranslationY()));
+                break;
+        }
     }
 }

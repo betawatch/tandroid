@@ -1,37 +1,12 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class k8d extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public String message;
-    public byte[] option;
-    public TLRPC.InputPeer peer;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return f6c.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.report";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-59199589);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
-        outputSerializedData.writeByteArray(this.option);
-        outputSerializedData.writeString(this.message);
+public abstract class k8d extends TLObject {
+    public static k8d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (k8d) TLObject.TLdeserialize("help.AppConfig", i != -585598930 ? i != 2094949405 ? null : new m8d() : new l8d(), inputSerializedData, i, z);
     }
 }

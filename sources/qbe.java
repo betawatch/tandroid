@@ -1,68 +1,30 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qbe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rbe b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ e91 d;
-    public final /* synthetic */ TLRPC.TL_error e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qbe extends TLMethod {
+    public ArrayList<b9c> id = new ArrayList<>();
 
-    public /* synthetic */ qbe(rbe rbeVar, TLObject tLObject, e91 e91Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = rbeVar;
-        this.c = tLObject;
-        this.d = e91Var;
-        this.e = tL_error;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new wbe((byte) 6));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        e91 e91Var = this.d;
-        rbe rbeVar = this.b;
-        switch (b) {
-            case 0:
-                sbe sbeVar = rbeVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    sbeVar.getClass();
-                    r1 = false;
-                }
-                e91Var.a(Boolean.valueOf(r1));
-                sbeVar.getClass();
-                break;
-            case 1:
-                sbe sbeVar2 = rbeVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    wp7.w1(sbeVar2.a).f4((TLRPC.Updates) tLObject, false);
-                }
-                r61.a(sbeVar2.a).b();
-                e91Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
-            default:
-                sbe sbeVar3 = rbeVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    sbeVar3.getClass();
-                    r1 = false;
-                }
-                e91Var.a(Boolean.valueOf(r1));
-                sbeVar3.getClass();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "users.getUsers";
     }
 
-    public /* synthetic */ qbe(rbe rbeVar, e91 e91Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = rbeVar;
-        this.d = e91Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(227648840);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

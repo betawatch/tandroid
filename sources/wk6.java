@@ -1,28 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wk6 {
-    public final Object a;
-    public final String b;
+public enum wk6 implements yy7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    b(3);
 
-    public wk6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    wk6(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof wk6)) {
-            return false;
-        }
-        wk6 wk6Var = (wk6) obj;
-        return this.a == wk6Var.a && this.b.equals(wk6Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    @Override // yy7
+    public final int a() {
+        return this.a;
     }
 }

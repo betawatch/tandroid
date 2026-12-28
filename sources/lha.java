@@ -1,36 +1,35 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lha extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ pia c;
+public final class lha extends dz0 {
+    public aqb k1;
+    public SessionsActivity l1;
+    public sa9 m1;
 
-    public lha(pia piaVar, Integer num) {
-        this.c = piaVar;
-        this.b = num;
+    public final void A0() {
+        rjd rjdVar = new rjd();
+        aqb aqbVar = this.k1;
+        rjdVar.encrypted_requests_disabled = aqbVar.encrypted_requests_disabled;
+        rjdVar.call_requests_disabled = aqbVar.call_requests_disabled;
+        rjdVar.flags = 3;
+        rjdVar.hash = aqbVar.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(rjdVar, new ag1((byte) 2));
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        pia piaVar = this.c;
-        byte b = piaVar.h1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + an.M(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean l = piaVar.l();
-        Rect rect = this.a;
-        if (l) {
-            rect.set((int) ((width - (piaVar.e1 * width)) + view.getPaddingLeft()), (int) jl4.z(1.0f, piaVar.f1, an.M(b), jl4.z(1.0f, piaVar.f1, height, view.getPaddingTop())), (int) (((width2 - width) * piaVar.e1) + view.getPaddingLeft() + width), (int) jl4.z(1.0f, piaVar.f1, an.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (piaVar.e1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * piaVar.e1) + view.getPaddingLeft() + width), (int) ((height * piaVar.f1) + view.getPaddingTop()));
-        }
-        outline.setRoundRect(rect, an.M(12.0f));
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        super.show();
+        this.m1.d();
+    }
+
+    public final void z0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{ki6.M0(2131751690, null)}, new zi((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
     }
 }

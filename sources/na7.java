@@ -1,26 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class na7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eb7 b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ na7(eb7 eb7Var, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class na7 implements zm {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ na7(Object obj, byte b) {
         this.a = b;
-        this.b = eb7Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zm
+    public final void a(TLRPC.Document document) {
         byte b = this.a;
-        eb7 eb7Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                eb7Var.m0(new na7(eb7Var, (byte) 1));
+                nm.h3(new d77((xa7) obj, document, (byte) 1));
+                break;
+            case 1:
+                nm.h3(new h79((s79) obj, document));
                 break;
             default:
-                eb7Var.p0();
+                nm.h3(new r0b(obj, (Object) document, (byte) 17));
                 break;
         }
     }

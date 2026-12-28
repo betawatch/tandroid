@@ -2,29 +2,40 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wac extends p8c {
-    public int msg_id;
-    public TLRPC.Peer peer;
-
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class wac extends vac {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateGeoLiveViewed";
+        return "mediaAreaCoordinates";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.x = inputSerializedData.readDouble(z);
+        this.y = inputSerializedData.readDouble(z);
+        this.w = inputSerializedData.readDouble(z);
+        this.h = inputSerializedData.readDouble(z);
+        this.rotation = inputSerializedData.readDouble(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.radius = inputSerializedData.readDouble(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2027964103);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(-808853502);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeDouble(this.x);
+        outputSerializedData.writeDouble(this.y);
+        outputSerializedData.writeDouble(this.w);
+        outputSerializedData.writeDouble(this.h);
+        outputSerializedData.writeDouble(this.rotation);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeDouble(this.radius);
+        }
     }
 }

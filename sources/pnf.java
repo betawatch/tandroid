@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class pnf {
-    public static final fb4 a = new fb4("audio_recorder_noise_suppression", u50.a);
-    public static final fb4 b = new fb4("round_video_output_resolution", w5a.b);
-    public static final fb4 c = new fb4("round_video_camera_resolution", s5a.a);
-    public static final fb4 d = new fb4("round_video_frame_rate", t5a.b);
-    public static final w36 e = new w36();
-    public static final ep0 f = new ep0();
-    public static final fb4 g = new fb4("round_video_last_camera", r5a.a);
-    public static final fb4 h = new fb4("header_done_button_style", q3b.a);
-    public static final fb4 i = new fb4("header_done_button_shape", p3b.b);
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class pnf extends oof {
+    public final /* synthetic */ cof q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pnf(cof cofVar, Context context) {
+        super(context);
+        this.q0 = cofVar;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        cof cofVar = this.q0;
+        if (cofVar.r <= 0 || getMeasuredHeight() <= cofVar.r) {
+            return;
+        }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, cofVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
+    }
+
+    @Override // oof
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        cof cofVar = this.q0;
+        cofVar.n1(cofVar.I0);
+        cofVar.o1(fArr);
+    }
 }

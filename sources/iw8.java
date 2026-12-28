@@ -1,36 +1,54 @@
 // default package
 
-import android.os.Looper;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class iw8 implements bff {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ lw8 c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class iw8 {
-    public final hw8 a;
-    public final ce4 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
-
-    public iw8(ce4 ce4Var, hw8 hw8Var, nud nudVar, int i, Looper looper) {
-        this.b = ce4Var;
-        this.a = hw8Var;
-        this.e = looper;
+    public iw8(lw8 lw8Var) {
+        this.c = lw8Var;
     }
 
-    public final synchronized void a(boolean z) {
-        notifyAll();
-    }
-
-    public final void b() {
-        v2h.q(!this.f);
-        this.f = true;
-        ce4 ce4Var = this.b;
-        if (!ce4Var.d0 && ce4Var.r.getThread().isAlive()) {
-            ce4Var.h.c(14, this).b();
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // bff
+    public final void a(int i) {
+        int i2 = this.a;
+        lw8 lw8Var = this.c;
+        ?? r2 = lw8Var.H;
+        if (i2 == 0) {
+            if (i <= r2) {
+                lw8Var.n = (byte) 1;
+            } else {
+                lw8Var.n = (byte) 2;
+            }
+            lw8Var.b();
+            return;
+        }
+        if (i <= r2) {
+            this.b = (byte) 1;
         } else {
-            flf.g("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-            a(false);
+            this.b = (byte) 2;
+        }
+    }
+
+    @Override // bff
+    public final void b(float f, int i, int i2) {
+        lw8 lw8Var = this.c;
+        lw8Var.y = i;
+        lw8Var.x = f;
+        lw8Var.d();
+    }
+
+    @Override // bff
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            lw8 lw8Var = this.c;
+            lw8Var.n = b;
+            lw8Var.b();
         }
     }
 }

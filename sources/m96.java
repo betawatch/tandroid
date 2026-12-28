@@ -1,72 +1,97 @@
 // default package
 
-import java.util.Date;
-import java.util.HashMap;
+import java.io.OutputStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class m96 implements ha4 {
-    public static final k96 f;
-    public static final k96 h;
-    public final HashMap a;
-    public final HashMap b;
-    public final j96 c;
-    public boolean d;
-    public static final j96 e = new j96((byte) 0);
-    public static final l96 n = new l96();
+public final class m96 extends OutputStream {
+    public final /* synthetic */ byte a;
+    public long b;
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [k96] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [k96] */
-    static {
-        final byte b = 0;
-        f = new nge() { // from class: k96
-            @Override // ga4
-            public final void a(Object obj, Object obj2) {
-                switch (b) {
-                    case 0:
-                        ((oge) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((oge) obj2).c(((Boolean) obj).booleanValue());
-                        break;
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        int i3;
+        int length;
+        int i4;
+        int length2;
+        int i5;
+        int length3;
+        int i6;
+        int length4;
+        int i7;
+        switch (this.a) {
+            case 0:
+                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
+                    throw new IndexOutOfBoundsException();
                 }
-            }
-        };
-        final byte b2 = 1;
-        h = new nge() { // from class: k96
-            @Override // ga4
-            public final void a(Object obj, Object obj2) {
-                switch (b2) {
-                    case 0:
-                        ((oge) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((oge) obj2).c(((Boolean) obj).booleanValue());
-                        break;
+                this.b += i2;
+                return;
+            case 1:
+                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
+                    throw new IndexOutOfBoundsException();
                 }
-            }
-        };
+                this.b += i2;
+                return;
+            case 2:
+                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+            case 3:
+                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+            default:
+                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
+                    throw new IndexOutOfBoundsException();
+                }
+                this.b += i2;
+                return;
+        }
     }
 
-    public m96() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, h);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, n);
-        hashMap.remove(Date.class);
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        switch (this.a) {
+            case 0:
+                this.b += bArr.length;
+                break;
+            case 1:
+                this.b += bArr.length;
+                break;
+            case 2:
+                this.b += bArr.length;
+                break;
+            case 3:
+                this.b += bArr.length;
+                break;
+            default:
+                this.b += bArr.length;
+                break;
+        }
     }
 
-    @Override // ha4
-    public final ha4 c(Class cls, f68 f68Var) {
-        this.a.put(cls, f68Var);
-        this.b.remove(cls);
-        return this;
+    @Override // java.io.OutputStream
+    public final void write(int i) {
+        switch (this.a) {
+            case 0:
+                this.b++;
+                break;
+            case 1:
+                this.b++;
+                break;
+            case 2:
+                this.b++;
+                break;
+            case 3:
+                this.b++;
+                break;
+            default:
+                this.b++;
+                break;
+        }
     }
 }

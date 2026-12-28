@@ -1,113 +1,124 @@
 // default package
 
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class pu5 {
-    public final /* synthetic */ byte a;
-    public int b;
-    public String c;
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final ilf f;
+    public final ilf g;
+    public ValueAnimator j;
+    public int k;
+    public float d = 0.0f;
+    public boolean h = false;
+    public float i = 1.0f;
 
-    public pu5(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 4:
-                this.c = str;
-                this.b = 0;
-                return;
-            default:
-                String[] split = str.split(" +", 3);
-                if (split.length < 2) {
-                    le8.d();
-                    throw null;
+    public pu5(int i, int i2, int i3, int i4) {
+        ilf ilfVar = new ilf(i4 - 1);
+        this.f = ilfVar;
+        ilf ilfVar2 = new ilf(i4);
+        this.g = ilfVar2;
+        ilfVar.a = i;
+        ilfVar.b = i2;
+        ilfVar2.a = i - i3;
+        ilfVar2.b = i2 - i3;
+        ilfVar.b();
+        ilfVar2.b();
+        ilfVar.d.setColor(-1);
+        ilfVar.d.setAlpha(20);
+        ilfVar2.d.setColor(-1);
+        ilfVar2.d.setAlpha(36);
+    }
+
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        ilf ilfVar = this.f;
+        Paint paint = ilfVar.d;
+        float f3 = (this.a * 0.4f) + 0.8f;
+        if (this.e || this.d != 0.0f) {
+            canvas.save();
+            float interpolation = h63.f.getInterpolation(this.d) * f3;
+            canvas.scale(interpolation, interpolation, f, f2);
+            ilfVar.g(this.a, this.i);
+            ilfVar.a(f, f2, canvas, paint);
+            float f4 = this.a;
+            float f5 = this.i;
+            ilf ilfVar2 = this.g;
+            ilfVar2.g(f4, f5);
+            ilfVar2.a(f, f2, canvas, paint);
+            canvas.restore();
+        }
+        if (this.h && this.k == 0) {
+            return;
+        }
+        int i = this.k;
+        if (i != 0) {
+            this.k = i - 1;
+        }
+        if (this.d != 0.0f) {
+            view.invalidate();
+        }
+    }
+
+    public final void b(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void c() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
                 }
-                String str2 = split[0];
-                this.b = Integer.parseInt(split[1]);
-                if (split.length == 3) {
-                    String str3 = split[2];
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        if (z) {
+            float f5 = this.d;
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                    return;
                 }
-                this.c = str;
                 return;
-        }
-    }
-
-    public static pu5 c(String str) {
-        ConcurrentHashMap concurrentHashMap = e1f.a;
-        Point point = an.q;
-        int min = Math.min(1440, Math.min(point.x, point.y));
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return new pu5("r-default_pattern", min);
-        }
-        StringBuilder sb = new StringBuilder("s-");
-        StringBuilder sb2 = new StringBuilder(str.length());
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
-                charAt = '.';
             }
-            sb2.append(charAt);
         }
-        sb.append(sb2.toString());
-        return new pu5(sb.toString(), min);
-    }
-
-    public final String a() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append("_w");
-        return uwb.j(sb, this.b, "_v1.pgm.gz");
-    }
-
-    public final int b() {
-        String str = this.c;
-        int i = this.b;
-        this.b = i + 1;
-        char charAt = str.charAt(i);
-        if (charAt < 55296) {
-            return charAt;
+        if (z) {
+            return;
         }
-        int i2 = charAt & 8191;
-        int i3 = 13;
-        while (true) {
-            int i4 = this.b;
-            this.b = i4 + 1;
-            char charAt2 = str.charAt(i4);
-            if (charAt2 < 55296) {
-                return i2 | (charAt2 << i3);
+        float f7 = this.d;
+        if (f7 != 0.0f) {
+            float f8 = f7 - 0.045714285f;
+            this.d = f8;
+            if (f8 < 0.0f) {
+                this.d = 0.0f;
             }
-            i2 |= (charAt2 & 8191) << i3;
-            i3 += 13;
         }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b + ": " + this.c;
-            case 2:
-                return this.c;
-            default:
-                return super.toString();
-        }
-    }
-
-    public pu5(int i, String str, Object[] objArr) {
-        this.a = (byte) 1;
-        this.c = String.format(str, objArr);
-        this.b = i;
-    }
-
-    public pu5(int i, String str) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = str;
-    }
-
-    public pu5(String str, int i) {
-        this.a = (byte) 3;
-        this.c = str;
-        this.b = i;
     }
 }

@@ -1,62 +1,110 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class or7 implements Runnable {
-    public final /* synthetic */ int H;
-    public final /* synthetic */ boolean I;
-    public final /* synthetic */ int J;
-    public final /* synthetic */ long K;
-    public final /* synthetic */ int L;
-    public final /* synthetic */ boolean M;
-    public final /* synthetic */ int N;
-    public final /* synthetic */ boolean O;
-    public final /* synthetic */ boolean P;
-    public final /* synthetic */ hvd Q;
-    public final /* synthetic */ ms7 a;
-    public final /* synthetic */ TLRPC.TL_messages_messages b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ int y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class or7 extends dz0 {
+    public final ms1 k1;
+    public final ArrayList l1;
+    public boolean m1;
+    public FrameLayout n1;
+    public Integer o1;
 
-    public /* synthetic */ or7(ms7 ms7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, hvd hvdVar) {
-        this.a = ms7Var;
-        this.b = tL_messages_messages;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.H = i10;
-        this.I = z;
-        this.J = i11;
-        this.K = j3;
-        this.L = i12;
-        this.M = z2;
-        this.N = i13;
-        this.O = z3;
-        this.P = z4;
-        this.Q = hvdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public or7(Context context, wie wieVar, View... viewArr) {
+        super(1, wieVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.l1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        mr7 mr7Var = new mr7(this, context);
+        this.b = mr7Var;
+        ms1 ms1Var = new ms1((byte) 4, context, this);
+        this.k1 = ms1Var;
+        int i = this.v0;
+        ms1Var.setPadding(i, 0, i, nm.n);
+        mr7Var.addView(ms1Var, nqh.e(-1, -1, yv7.D1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.a.getMessagesController().b4(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.H, this.I, this.J, this.K, this.L, this.M, this.N, this.O, this.P, this.Q);
+    public final void A0(int i) {
+        this.o1 = Integer.valueOf(i);
+        p0(i);
+        E(i);
+        ((mr7) this.b).invalidate();
+    }
+
+    @Override // dz0
+    public final boolean B(MotionEvent motionEvent) {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    public final void B0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.n1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.n1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.n1.setClipToPadding(false);
+            this.b.addView(this.n1, nqh.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.n1.addView(linearLayout, nqh.e(-1, -2, 80));
+        ms1 ms1Var = this.k1;
+        int i = this.v0;
+        ms1Var.setPadding(i, 0, i, 0);
+        ((mr7) this.b).requestLayout();
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void onBackPressed() {
+        ms1 ms1Var = this.k1;
+        if (ms1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : ms1Var.getViewPages()) {
+            if (view != null) {
+                nm.x1(view);
+            }
+        }
+        ms1Var.E(ms1Var.getCurrentPosition() - 1);
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        if (!this.m1) {
+            this.m1 = true;
+            this.k1.setAdapter(new io2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.o1;
+        if (num != null) {
+            u0(num.intValue());
+        }
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    public final void z0(nr7 nr7Var) {
+        this.l1.add(nr7Var);
+        if (this.m1) {
+            ms1 ms1Var = this.k1;
+            ms1Var.D(false);
+            ms1Var.n(false);
+        }
     }
 }

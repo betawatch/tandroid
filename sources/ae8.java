@@ -1,64 +1,53 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ae8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ae8 implements r42 {
+    public final /* synthetic */ bf8 a;
 
-    public /* synthetic */ ae8(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public ae8(bf8 bf8Var) {
+        this.a = bf8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
-                passcodeActivity.V = true;
-                break;
-            case 1:
-                dn4 dn4Var = passcodeActivity.Z;
-                if (dn4Var != null) {
-                    an.h3(dn4Var);
-                    passcodeActivity.Z = null;
-                }
-                passcodeActivity.finishFragment();
-                break;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                vi6 vi6Var = passcodeActivity.Y;
-                if (vi6Var != null) {
-                    an.h3(vi6Var);
-                    passcodeActivity.Y = null;
-                    break;
-                }
-                break;
-            case 3:
-                an.i3(new ae8(passcodeActivity, (byte) 4), passcodeActivity.y0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.y0()) {
-                    for (vo2 vo2Var : passcodeActivity.n.f) {
-                        vo2Var.B(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.V = false;
-                an.W3(passcodeActivity.r, false);
-                break;
-            default:
-                passcodeActivity.F0();
-                break;
+    @Override // r42
+    public final void E() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.n0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
+            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
+    }
+
+    @Override // r42
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        j5 accountInstance;
+        bf8 bf8Var = this.a;
+        TL_stories.StoryItem storyItem = bf8Var.s1.a;
+        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            return;
+        }
+        accountInstance = bf8Var.getAccountInstance();
+        vfa.U(i, bf8Var.f1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+        bf8Var.U(j2 <= 0);
+    }
+
+    @Override // r42
+    public final void Z() {
+    }
+
+    @Override // r42
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

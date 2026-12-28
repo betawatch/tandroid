@@ -1,42 +1,30 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oqd implements an9, ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class oqd extends TLMethod {
+    public h2c channel;
+    public n2c photo;
 
-    public /* synthetic */ oqd(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                dl.T(themeActivity, 0, null, null);
-                break;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.editPhoto";
     }
 
-    @Override // an9
-    public final int run() {
-        return this.b.I0();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-248621111);
+        this.channel.serializeToStream(outputSerializedData);
+        this.photo.serializeToStream(outputSerializedData);
     }
 }

@@ -1,27 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kt8 b;
+import android.content.Context;
+import android.widget.Scroller;
 
-    public /* synthetic */ gt8(kt8 kt8Var, byte b) {
-        this.a = b;
-        this.b = kt8Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gt8 extends Scroller {
+    public final /* synthetic */ ht8 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gt8(ht8 ht8Var, Context context) {
+        super(context);
+        this.a = ht8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kt8 kt8Var = this.b;
-        switch (b) {
-            case 0:
-                kt8Var.d();
-                break;
-            default:
-                kt8Var.f();
-                break;
-        }
+    @Override // android.widget.Scroller
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        super.startScroll(i, i2, i3, i4, i5 * (this.a.B0 ? 3 : 1));
     }
 }

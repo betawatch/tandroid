@@ -1,9 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface dl2 extends tv3 {
-    boolean a(Throwable th);
+public final class dl2 implements f1a {
+    public final f1a a;
+    public final boolean b;
+    public boolean c;
+    public final /* synthetic */ el2 d;
 
-    x76 getParent();
+    public dl2(el2 el2Var, f1a f1aVar, boolean z) {
+        this.d = el2Var;
+        this.a = f1aVar;
+        this.b = z;
+    }
+
+    @Override // f1a
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.s != Long.MIN_VALUE) {
+            a |= 1;
+        }
+        return this.b ? (a & (-3)) | 4 : a;
+    }
+
+    @Override // f1a
+    public final boolean d() {
+        return !this.d.a() && this.a.d();
+    }
+
+    @Override // f1a
+    public final void e() {
+        this.a.e();
+    }
+
+    @Override // f1a
+    public final int o(long j) {
+        if (this.d.a()) {
+            return -3;
+        }
+        return this.a.o(j);
+    }
+
+    @Override // f1a
+    public final int p(dy3 dy3Var, wb3 wb3Var, int i) {
+        el2 el2Var = this.d;
+        if (el2Var.a()) {
+            return -3;
+        }
+        boolean z = el2Var.x;
+        f1a f1aVar = this.a;
+        if (z) {
+            int p = f1aVar.p(dy3Var, wb3Var, i);
+            if (p != -5) {
+                return p;
+            }
+            el2.e(dy3Var, el2Var.r, el2Var.s);
+            return -5;
+        }
+        if (this.c) {
+            wb3Var.setFlags(4);
+            return -4;
+        }
+        long u = el2Var.u();
+        int p2 = f1aVar.p(dy3Var, wb3Var, i);
+        if (el2Var.n != -9223372036854775807L && p2 != -3) {
+            el2Var.n = -9223372036854775807L;
+        }
+        if (p2 == -5) {
+            el2.e(dy3Var, el2Var.r, el2Var.s);
+            return -5;
+        }
+        long j = el2Var.s;
+        if (j == Long.MIN_VALUE || ((p2 != -4 || wb3Var.e < j) && !(p2 == -3 && u == Long.MIN_VALUE && !wb3Var.d))) {
+            return p2;
+        }
+        wb3Var.clear();
+        wb3Var.setFlags(4);
+        this.c = true;
+        return -4;
+    }
 }

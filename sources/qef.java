@@ -1,80 +1,19 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qef extends xce implements ListIterator {
-    public final int b;
-    public int c;
-    public final tef d;
+public final class qef {
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qef(tef tefVar, int i) {
-        super((byte) 2);
-        int size = tefVar.size();
-        if (i < 0 || i > size) {
-            av3.f(wah.c(i, size, "index"));
-            throw null;
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        Iterator it = linkedHashMap.values().iterator();
+        while (it.hasNext()) {
+            ((kef) it.next()).a();
         }
-        this.b = size;
-        this.c = i;
-        this.d = tefVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            we5.n();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            we5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        linkedHashMap.clear();
     }
 }

@@ -1,166 +1,113 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class veb implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject h;
-    public final /* synthetic */ TLObject n;
-    public final /* synthetic */ Object r;
+public final class veb extends p38 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ qkb d;
+    public final /* synthetic */ x73 e;
+    public final /* synthetic */ gkb f;
 
-    public /* synthetic */ veb(tfb tfbVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, ula ulaVar) {
-        this.e = tfbVar;
-        this.f = zArr;
-        this.h = starGift;
-        this.b = z;
-        this.d = z2;
-        this.c = j;
-        this.n = tL_textWithEntities;
-        this.r = ulaVar;
+    public veb(gkb gkbVar, Context context, qkb qkbVar, x73 x73Var) {
+        this.f = gkbVar;
+        this.c = context;
+        this.d = qkbVar;
+        this.e = x73Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        TL_stories.StoryItem storyItem;
-        TLRPC.InputGroupCall inputGroupCall;
-        byte b = this.a;
-        Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        int i3 = 0;
-        switch (b) {
-            case 0:
-                ((boolean[]) obj2)[0] = true;
-                ((tfb) obj3).g((TL_stars.StarGift) tLObject2, this.b, this.d, this.c, (TLRPC.TL_textWithEntities) tLObject, (ula) obj);
-                break;
-            default:
-                nub nubVar = (nub) obj3;
-                TLObject tLObject3 = (TLObject) obj2;
-                rhd rhdVar = (rhd) tLObject2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) tLObject;
-                ubb ubbVar = (ubb) obj;
-                ta3 ta3Var = nubVar.a;
-                int i4 = nubVar.c;
-                if (!(tLObject3 instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!tL_error.text.startsWith("STORY_LIVE_ALREADY_")) {
-                            qsb qsbVar = nubVar.u0;
-                            if (qsbVar != null) {
-                                new w51(qsbVar.c, ta3Var).g0(tL_error, true);
-                                ubbVar.run();
-                                break;
-                            }
-                        } else {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ta3Var, nubVar.b);
-                            String M0 = oo6.M0(2131748465, null);
-                            df dfVar = alertDialog$Builder.a;
-                            dfVar.V = M0;
-                            dfVar.X = oo6.M0(2131748466, null);
-                            w50.v(null, 2131747396, alertDialog$Builder, null);
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject3;
-                    wp7.w1(i4).f4(updates, false);
-                    stb stbVar = nubVar.F0;
-                    if (stbVar != null) {
-                        stbVar.destroy(true, null);
-                    }
-                    ArrayList z0 = wp7.z0(updates, cec.class);
-                    int size = z0.size();
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 < size) {
-                            Object obj4 = z0.get(i5);
-                            i5++;
-                            cec cecVar = (cec) obj4;
-                            i = i3;
-                            if (cecVar.random_id == rhdVar.random_id) {
-                                i2 = cecVar.id;
-                            } else {
-                                i3 = i;
-                            }
-                        } else {
-                            i = i3;
-                            i2 = -1;
-                        }
-                    }
-                    ArrayList z02 = wp7.z0(updates, bec.class);
-                    int size2 = z02.size();
-                    int i6 = i;
-                    while (i6 < size2) {
-                        Object obj5 = z02.get(i6);
-                        i6++;
-                        TL_stories.StoryItem storyItem2 = ((bec) obj5).story;
-                        if (storyItem2 != null && (storyItem2.id == i2 || i2 == -1)) {
-                            storyItem = storyItem2;
-                            if (storyItem != null) {
-                                TLRPC.MessageMedia messageMedia = storyItem.media;
-                                if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-                                    inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
-                                    if (inputGroupCall != null) {
-                                        wm6 wm6Var = wm6.Q;
-                                        if (wm6Var != null) {
-                                            wm6Var.h();
-                                            if (wm6.Q != null) {
-                                                wm6.Q = null;
-                                                q28 f = q28.f(i4);
-                                                Object[] objArr = new Object[1];
-                                                objArr[i] = Long.valueOf(wm6.Q.j());
-                                                f.k(q28.H2, objArr);
-                                            }
-                                        }
-                                        an.i3(new sn3(nubVar, this.b, storyItem, this.c, inputGroupCall, this.d), 100L);
-                                        break;
-                                    }
-                                }
-                            }
-                            inputGroupCall = null;
-                            if (inputGroupCall != null) {
-                            }
-                        }
-                    }
-                    storyItem = null;
-                    if (storyItem != null) {
-                    }
-                    inputGroupCall = null;
-                    if (inputGroupCall != null) {
-                    }
-                }
-                break;
+    @Override // p38
+    public final void a(dff dffVar, Object obj) {
+        FrameLayout frameLayout = (FrameLayout) obj;
+        dffVar.removeView(frameLayout);
+        bf8 bf8Var = (bf8) frameLayout.getChildAt(0);
+        nm.F2(bf8Var);
+        this.f.T0.add(bf8Var);
+    }
+
+    @Override // p38
+    public final int b() {
+        gkb gkbVar = this.f;
+        ArrayList arrayList = gkbVar.B0;
+        return arrayList != null ? arrayList.size() : gkbVar.E0.size();
+    }
+
+    @Override // p38
+    public final Object e(dff dffVar, int i) {
+        bf8 uebVar;
+        Context context = this.c;
+        gkb gkbVar = this.f;
+        web webVar = new web(gkbVar, context);
+        ArrayList arrayList = gkbVar.T0;
+        boolean isEmpty = arrayList.isEmpty();
+        qkb qkbVar = this.d;
+        if (isEmpty) {
+            uebVar = new ueb(this, this.c, qkbVar, gkbVar.L0, this.e);
+        } else {
+            uebVar = (bf8) arrayList.remove(0);
+            uebVar.S0.a.getImageReceiver().t0(true, true);
+            if (uebVar.I1 != null) {
+                uebVar.F1.F1();
+                uebVar.F1.setAlpha(1.0f - uebVar.H3);
+            }
+            vc9 vc9Var = uebVar.J1;
+            if (vc9Var != null) {
+                vc9Var.k();
+            }
+            vc9 vc9Var2 = uebVar.V2;
+            if (vc9Var2 != null) {
+                vc9Var2.k();
+            }
+            s sVar = uebVar.n2;
+            if (sVar != null) {
+                nm.F2(sVar);
+                uebVar.n2.v();
+                uebVar.n2 = null;
+            }
+            uebVar.setActive(false);
+            uebVar.setIsVisible(false);
+            uebVar.p2 = false;
+            uebVar.s2.f(false, 0.0f);
+            uebVar.P0 = null;
+            uebVar.M2 = false;
+            uebVar.Z();
         }
+        webVar.a = uebVar;
+        uebVar.setAccount(gkbVar.C0);
+        uebVar.setDelegate(gkbVar.F0);
+        uebVar.setLongpressed(qkbVar.d1);
+        webVar.setTag(Integer.valueOf(i));
+        ArrayList arrayList2 = gkbVar.B0;
+        if (arrayList2 != null) {
+            if (qkbVar.U0) {
+                i = (arrayList2.size() - 1) - i;
+            }
+            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
+            webVar.c = arrayList3;
+            wdb wdbVar = qkbVar.R0;
+            if ((wdbVar instanceof rdb) || (wdbVar instanceof ydb)) {
+                xa7 f = wdbVar.f(((Integer) arrayList3.get(0)).intValue());
+                webVar.b = f == null ? gkbVar.A0 : xa7.E0(f.k);
+            } else {
+                webVar.b = gkbVar.A0;
+            }
+        } else {
+            webVar.c = null;
+            webVar.b = ((Long) gkbVar.E0.get(i)).longValue();
+        }
+        webVar.addView(uebVar);
+        uebVar.requestLayout();
+        dffVar.addView(webVar);
+        return webVar;
     }
 
-    public /* synthetic */ veb(nub nubVar, TLObject tLObject, rhd rhdVar, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, ubb ubbVar) {
-        this.e = nubVar;
-        this.f = tLObject;
-        this.h = rhdVar;
-        this.b = z;
-        this.c = j;
-        this.d = z2;
-        this.n = tL_error;
-        this.r = ubbVar;
+    @Override // p38
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

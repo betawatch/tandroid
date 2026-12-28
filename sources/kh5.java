@@ -1,136 +1,226 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.HashSet;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kh5 extends FrameLayout implements ypd {
-    public static final /* synthetic */ int h = 0;
-    public final zn a;
-    public final mk b;
-    public final FrameLayout.LayoutParams c;
-    public final bqd d;
-    public int e;
-    public boolean f;
+public final class kh5 extends View implements tie {
+    public lg5 H;
+    public lg5 I;
+    public int J;
+    public float K;
+    public final /* synthetic */ lh5 L;
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public final sd0 c;
+    public final hm0 d;
+    public final hm0 e;
+    public final Paint f;
+    public final Paint h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public final lg5[] y;
 
-    public kh5(int i, bqd bqdVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kh5(lh5 lh5Var, Context context) {
         super(context);
-        this.e = 32;
-        this.d = bqdVar;
-        hrd.h(fqd.Y6, bqdVar, this);
-        zn znVar = new zn(getContext());
-        this.a = znVar;
-        boolean z = true;
-        znVar.setTextSize(1, 14.0f);
-        znVar.setTypeface(an.o());
-        int i2 = fqd.Z6;
-        hrd.X(znVar, i2, bqdVar);
-        znVar.setGravity((oo6.a0 ? 5 : 3) | 16);
-        float f = i;
-        addView(znVar, hyg.d(-1, -1.0f, (oo6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        mk mkVar = new mk(getContext(), z, z, z, (byte) 2);
-        this.b = mkVar;
-        mkVar.setPadding(an.M(2.0f), 0, an.M(2.0f), 0);
-        mkVar.b(0.9f, 420L, c93.h);
-        mkVar.setTextSize(an.M(14.0f));
-        hrd.U(mkVar, i2, bqdVar);
-        mkVar.setGravity(oo6.a0 ? 3 : 5);
-        FrameLayout.LayoutParams d = hyg.d(-2, -1.0f, (oo6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
-        this.c = d;
-        addView(mkVar, d);
-        WeakHashMap weakHashMap = dme.a;
-        new rle(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+        this.L = lh5Var;
+        this.a = new ImageReceiver(null);
+        this.b = new ImageReceiver(null);
+        this.c = new sd0((wie) null);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        this.y = new lg5[3];
+        this.J = -1;
+        this.K = 1.0f;
+        hm0 hm0Var = new hm0(9);
+        this.d = hm0Var;
+        hm0 hm0Var2 = new hm0(12);
+        this.e = hm0Var2;
+        hm0Var.a = nm.M(76.0f);
+        hm0Var.b = nm.M(92.0f);
+        hm0Var.b();
+        hm0Var2.a = nm.M(80.0f);
+        hm0Var2.b = nm.M(95.0f);
+        hm0Var2.b();
+        paint.setColor(ro2.f(0.0f, aje.v0(null, aje.Yg, false), aje.v0(null, aje.Zg, false)));
+        paint.setAlpha(yv7.m1);
+        paint2.setColor(ro2.p(-16777216, yv7.K1));
     }
 
-    public final void a(CharSequence charSequence, View.OnClickListener onClickListener) {
-        mk mkVar = this.b;
-        mkVar.c(charSequence, true, true);
-        mkVar.setOnClickListener(onClickListener);
-        mkVar.setVisibility(0);
+    public final void a(boolean z) {
+        d1c d1cVar;
+        ki5 ki5Var = this.L.q0;
+        int i = (ki5Var.k || !((d1cVar = ki5Var.h) == null || !d1cVar.muted || d1cVar.can_self_unmute)) ? 2 : ki5Var.e ? 1 : 0;
+        if (i == this.J) {
+            return;
+        }
+        this.J = i;
+        lg5[] lg5VarArr = this.y;
+        if (lg5VarArr[i] == null) {
+            lg5VarArr[i] = new lg5(i);
+            int i2 = this.J;
+            if (i2 == 2) {
+                lg5VarArr[i2].g = new LinearGradient(0.0f, 400.0f, 400.0f, 0.0f, new int[]{aje.v0(null, aje.Rh, false), aje.v0(null, aje.Th, false), aje.v0(null, aje.Sh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+            } else if (i2 == 1) {
+                lg5VarArr[i2].g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{aje.v0(null, aje.oh, false), aje.v0(null, aje.qh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+            } else {
+                lg5VarArr[i2].g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{aje.v0(null, aje.sh, false), aje.v0(null, aje.rh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        }
+        lg5 lg5Var = lg5VarArr[this.J];
+        lg5 lg5Var2 = this.H;
+        if (lg5Var != lg5Var2) {
+            this.I = lg5Var2;
+            this.H = lg5Var;
+            if (lg5Var2 == null || !z) {
+                this.K = 1.0f;
+                this.I = null;
+            } else {
+                this.K = 0.0f;
+            }
+        }
+        invalidate();
     }
 
-    public final void b(CharSequence charSequence, CharSequence charSequence2, View.OnClickListener onClickListener) {
-        this.a.setText(charSequence);
-        mk mkVar = this.b;
-        mkVar.c(charSequence2, false, true);
-        mkVar.setOnClickListener(onClickListener);
-        mkVar.setVisibility(0);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
     }
 
-    public CharSequence getText() {
-        return this.a.getText();
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
     }
 
-    public TextView getTextView() {
-        return this.a;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        lg5 lg5Var;
+        float f;
+        lg5 lg5Var2;
+        super.onDraw(canvas);
+        RectF rectF = nm.P;
+        hh5 hh5Var = this.L.a;
+        rectF.set(hh5Var.getX() + hh5Var.S, hh5Var.getY() + hh5Var.R, (hh5Var.getX() + hh5Var.getMeasuredWidth()) - hh5Var.S, hh5Var.getY() + hh5Var.getMeasuredHeight() + hh5Var.R);
+        float f2 = rectF.left;
+        float f3 = rectF.top;
+        float width = rectF.width();
+        float height = rectF.height();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(f2, f3, width, height);
+        imageReceiver.o0((int) hh5Var.b);
+        imageReceiver.g(canvas);
+        float f4 = hh5Var.b;
+        canvas.drawRoundRect(rectF, f4, f4, this.h);
+        float f5 = this.r;
+        float f6 = this.n;
+        if (f5 != f6) {
+            float f7 = this.s;
+            float f8 = (16.0f * f7) + f6;
+            this.n = f8;
+            if (f7 > 0.0f) {
+                if (f8 > f5) {
+                    this.n = f5;
+                }
+                f5 = f8;
+            } else {
+                if (f8 < f5) {
+                    this.n = f5;
+                }
+                f5 = f8;
+            }
+        } else {
+            f5 = f6;
+        }
+        float f9 = this.K;
+        if (f9 != 1.0f) {
+            if (this.I != null) {
+                f9 += 0.07272727f;
+                this.K = f9;
+            }
+            if (f9 >= 1.0f) {
+                this.K = 1.0f;
+                this.I = null;
+            }
+        }
+        float f10 = (f5 * 0.8f) + 1.0f;
+        canvas.save();
+        canvas.scale(f10, f10, this.w, this.x);
+        lg5 lg5Var3 = this.H;
+        if (lg5Var3 != null) {
+            lg5Var3.b((int) (this.x - nm.M(100.0f)), (int) (this.w - nm.M(100.0f)), nm.M(200.0f), 16L, this.n);
+        }
+        float f11 = this.n;
+        hm0 hm0Var = this.e;
+        hm0Var.e(f11, 1.0f);
+        float f12 = this.n;
+        hm0 hm0Var2 = this.d;
+        hm0Var2.e(f12, 1.0f);
+        for (int i = 0; i < 2; i++) {
+            Paint paint = this.f;
+            if (i != 0 || (lg5Var2 = this.I) == null) {
+                if (i == 1 && (lg5Var = this.H) != null) {
+                    paint.setShader(lg5Var.g);
+                    f = this.K;
+                }
+            } else {
+                paint.setShader(lg5Var2.g);
+                f = 1.0f - this.K;
+            }
+            paint.setAlpha((int) (f * 76.0f));
+            hm0Var.a(this.w, this.x, canvas, paint);
+            hm0Var2.a(this.w, this.x, canvas, paint);
+        }
+        canvas.restore();
+        float f13 = (this.n * 0.2f) + 1.0f;
+        canvas.save();
+        canvas.scale(f13, f13, this.w, this.x);
+        this.a.g(canvas);
+        canvas.restore();
+        invalidate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(this.e), TLObject.FLAG_30));
+        super.onMeasure(i, i2);
+        float M = nm.M(157.0f);
+        this.w = getMeasuredWidth() >> 1;
+        this.x = (getMeasuredHeight() >> 1) + (mg5.t5 ? 0.0f : (-getMeasuredHeight()) * 0.12f);
+        float f = M / 2.0f;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0((int) f);
+        imageReceiver.g0(this.w - f, this.x - f, M, M);
     }
 
-    public void setLayerHeight(int i) {
-        this.e = i;
-        requestLayout();
-    }
-
-    public void setNoBackground(boolean z) {
-        this.f = z;
-        updateColors();
-    }
-
-    public void setRightText(CharSequence charSequence) {
-        mk mkVar = this.b;
-        mkVar.c(charSequence, true, true);
-        mkVar.setVisibility(0);
-    }
-
-    public void setRightTextMargin(int i) {
-        float f = i;
-        int M = an.M(f);
-        FrameLayout.LayoutParams layoutParams = this.c;
-        layoutParams.leftMargin = M;
-        layoutParams.rightMargin = an.M(f);
-        this.b.setLayoutParams(layoutParams);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
-        mk mkVar = this.b;
-        mkVar.setVisibility(8);
-        mkVar.setOnClickListener(null);
-    }
-
-    public void setTextColor(int i) {
-        zn znVar = this.a;
-        bqd bqdVar = this.d;
-        hrd.X(znVar, i, bqdVar);
-        hrd.U(this.b, i, bqdVar);
-    }
-
-    @Override // ypd
+    @Override // tie
     public final void updateColors() {
-        boolean z = this.f;
-        bqd bqdVar = this.d;
-        setBackgroundColor(z ? 0 : fqd.u0(fqd.Y6, bqdVar));
-        int i = fqd.Z6;
-        this.a.setTextColor(fqd.u0(i, bqdVar));
-        this.b.setTextColor(fqd.u0(i, bqdVar));
+        try {
+            this.f.setColor(ro2.f(0.0f, aje.v0(null, aje.Yg, false), aje.v0(null, aje.Zg, false)));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 
-    @Override // ypd
+    @Override // tie
     public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public kh5(Context context, bqd bqdVar) {
-        this(16, bqdVar, context);
     }
 }

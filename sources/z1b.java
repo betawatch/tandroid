@@ -1,684 +1,252 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.Icon;
-import android.media.MediaRoute2Info;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.ext.SdkExtensions;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.Surface;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.inputmethod.EditorInfo;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class z1b {
-    public static volatile w1b a;
-    public static volatile ArrayList b;
+public final class z1b extends FrameLayout {
+    public final m45 a;
+    public final FrameLayout b;
+    public final cg0 c;
+    public final TextView d;
+    public final FrameLayout e;
+    public final ImageView f;
+    public final RadialProgressView h;
+    public boolean n;
+    public TL_stars.StarGift r;
+    public boolean s;
 
-    public static void A(Context context, ArrayList arrayList) {
-        List q = q(arrayList);
-        int i = Build.VERSION.SDK_INT;
-        if (i <= 29) {
-            c(context, q);
-        }
-        if (i >= 25) {
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = (ArrayList) q;
-            int size = arrayList3.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                arrayList2.add(((u1b) obj).c());
-            }
-            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).updateShortcuts(arrayList2)) {
-                return;
-            }
-        }
-        k(context).a(q);
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw cz6.k(it);
-        }
+    public z1b(Context context) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, nqh.d(-1, -1.0f, yv7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
+        frameLayout.setBackground(aje.Z(nm.M(18.0f), aje.q1(0.12f, -4530177)));
+        frameLayout.setForeground(new p2b(nm.M(18.0f), 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.filled_add_album);
+        imageView.setScaleX(1.25f);
+        imageView.setScaleY(1.25f);
+        frameLayout.addView(imageView, nqh.e(24, 24, 17));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.b = frameLayout2;
+        m45 m45Var = new m45(null, frameLayout2, false);
+        this.a = m45Var;
+        frameLayout2.setBackground(m45Var);
+        m45Var.t = nm.M(18.0f);
+        m45Var.w = false;
+        frameLayout.addView(frameLayout2, nqh.e(-1, -1, yv7.D1));
+        frameLayout2.setAlpha(0.0f);
+        frameLayout2.setScaleX(0.6f);
+        frameLayout2.setScaleY(0.6f);
+        cg0 cg0Var = new cg0(context);
+        this.c = cg0Var;
+        frameLayout2.addView(cg0Var, nqh.e(52, 52, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setPadding(nm.M(5.0f), 0, nm.M(5.0f), 0);
+        textView.setGravity(17);
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 10.0f);
+        textView.setTextColor(-1);
+        textView.setAlpha(0.0f);
+        addView(textView, nqh.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.e = frameLayout3;
+        frameLayout3.setAlpha(0.0f);
+        addView(frameLayout3, nqh.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setImageResource(R.drawable.msg_close);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        frameLayout3.addView(imageView2, nqh.e(12, 12, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.h = radialProgressView;
+        radialProgressView.setSize(nm.M(13.0f));
+        radialProgressView.setStrokeWidth(2.0f);
+        radialProgressView.setProgressColor(-1);
+        radialProgressView.setVisibility(8);
+        frameLayout3.addView(radialProgressView, nqh.e(16, 16, 17));
+        b(false, false);
     }
 
-    public static void a(Context context, ArrayList arrayList) {
-        List q = q(arrayList);
-        int i = Build.VERSION.SDK_INT;
-        if (i <= 29) {
-            c(context, q);
+    public final void a(TL_stars.StarGift starGift, boolean z) {
+        boolean z2 = false;
+        c(false);
+        this.r = starGift;
+        if (starGift != null) {
+            rpc rpcVar = (rpc) o5b.i(starGift.attributes, rpc.class);
+            xpc xpcVar = (xpc) o5b.i(starGift.attributes, xpc.class);
+            tpc tpcVar = (tpc) o5b.i(starGift.attributes, tpc.class);
+            m45 m45Var = this.a;
+            m45Var.d(rpcVar);
+            m45Var.e(xpcVar);
+            s7b.m1(this.c.getImageReceiver(), tpcVar.document, 52);
+            int a = aje.a(-0.05f, -0.15f, aje.q1(0.88f, rpcVar.edge_color | (-16777216)));
+            String R0 = dc.R0(starGift.craft_chance_permille);
+            TextView textView = this.d;
+            textView.setText(R0);
+            textView.setBackground(new p2b(nm.M(10.0f), a));
+            this.e.setBackground(new p2b(nm.M(10.0f), a));
+            z2 = true;
         }
-        if (i >= 25) {
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = (ArrayList) q;
-            int size = arrayList3.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                arrayList2.add(((u1b) obj).c());
-            }
-            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).addDynamicShortcuts(arrayList2)) {
-                return;
-            }
-        }
-        k(context).a(q);
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw cz6.k(it);
-        }
+        b(z2, z);
     }
 
-    public static boolean b(Context context, u1b u1bVar) {
-        Bitmap decodeStream;
-        IconCompat c;
-        IconCompat iconCompat = u1bVar.h;
-        if (iconCompat == null) {
-            return false;
-        }
-        int i = iconCompat.a;
-        if (i != 6 && i != 4) {
-            return true;
-        }
-        InputStream k = iconCompat.k(context);
-        if (k == null || (decodeStream = BitmapFactory.decodeStream(k)) == null) {
-            return false;
-        }
-        if (i == 6) {
-            c = new IconCompat(5);
-            c.b = decodeStream;
-        } else {
-            c = IconCompat.c(decodeStream);
-        }
-        u1bVar.h = c;
-        return true;
-    }
-
-    public static void c(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            u1b u1bVar = (u1b) obj;
-            if (!b(context, u1bVar)) {
-                list.remove(u1bVar);
-            }
-        }
-    }
-
-    public static Icon d(Uri uri) {
-        return Icon.createWithAdaptiveBitmapContentUri(uri);
-    }
-
-    public static void e(WindowManager.LayoutParams layoutParams) {
-        layoutParams.setFitInsetsTypes(0);
-    }
-
-    public static List f(Context context) {
-        if (Build.VERSION.SDK_INT < 25) {
-            try {
-                return k(context).b();
-            } catch (Exception unused) {
-                return new ArrayList();
-            }
-        }
-        List<ShortcutInfo> dynamicShortcuts = pfa.c(context.getSystemService(pfa.l())).getDynamicShortcuts();
-        ArrayList arrayList = new ArrayList(dynamicShortcuts.size());
-        Iterator<ShortcutInfo> it = dynamicShortcuts.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new t1b(context, it.next()).a());
-        }
-        return arrayList;
-    }
-
-    public static void g(int i) {
-        SdkExtensions.getExtensionVersion(i);
-    }
-
-    public static int h(Context context) {
-        context.getClass();
-        if (Build.VERSION.SDK_INT >= 25) {
-            return pfa.c(context.getSystemService(pfa.l())).getMaxShortcutCountPerActivity();
-        }
-        return 5;
-    }
-
-    public static ArrayList i(List list) {
-        if (list == null) {
-            return new ArrayList();
-        }
-        ArrayList arrayList = new ArrayList();
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            MediaRoute2Info mediaRoute2Info = (MediaRoute2Info) it.next();
-            if (mediaRoute2Info != null) {
-                arrayList.add(mediaRoute2Info.getId());
-            }
-        }
-        return arrayList;
-    }
-
-    public static List j(Context context) {
-        Bundle bundle;
-        String string;
-        if (b == null) {
-            ArrayList arrayList = new ArrayList();
-            PackageManager packageManager = context.getPackageManager();
-            Intent intent = new Intent("androidx.core.content.pm.SHORTCUT_LISTENER");
-            intent.setPackage(context.getPackageName());
-            Iterator<ResolveInfo> it = packageManager.queryIntentActivities(intent, 128).iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                if (activityInfo != null && (bundle = activityInfo.metaData) != null && (string = bundle.getString("androidx.core.content.pm.shortcut_listener_impl")) != null) {
-                    try {
-                        if (Class.forName(string, false, z1b.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context) != null) {
-                            throw new ClassCastException();
-                        }
-                        arrayList.add(null);
-                    } catch (Exception unused) {
-                        continue;
-                    }
-                }
-            }
-            if (b == null) {
-                b = arrayList;
-            }
-        }
-        return b;
-    }
-
-    public static w1b k(Context context) {
-        if (a == null) {
-            try {
-                a = (w1b) Class.forName("androidx.sharetarget.ShortcutInfoCompatSaverImpl", false, z1b.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context);
-            } catch (Exception unused) {
-            }
-            if (a == null) {
-                a = new v1b();
-            }
-        }
-        return a;
-    }
-
-    public static List l(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            return u1b.a(context, ((ShortcutManager) context.getSystemService(ShortcutManager.class)).getShortcuts(4));
-        }
-        if (i < 25) {
-            return Collections.EMPTY_LIST;
-        }
-        ShortcutManager shortcutManager = (ShortcutManager) context.getSystemService(ShortcutManager.class);
-        ArrayList arrayList = new ArrayList();
-        arrayList.addAll(shortcutManager.getPinnedShortcuts());
-        return u1b.a(context, arrayList);
-    }
-
-    public static CharSequence m(AccessibilityNodeInfo accessibilityNodeInfo) {
-        return accessibilityNodeInfo.getStateDescription();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x00d6, code lost:
-    
-        if (r0.next() != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0117, code lost:
-    
-        java.util.Collections.singletonList(r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x011a, code lost:
-    
-        throw null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0113, code lost:
-    
-        mvd.f();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0116, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0111, code lost:
-    
-        if (r0.next() != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00ee, code lost:
-    
-        if (r1.next() != null) goto L55;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void n(Context context, u1b u1bVar) {
-        context.getClass();
-        u1bVar.getClass();
-        int i = Build.VERSION.SDK_INT;
-        int h = h(context);
-        if (h != 0) {
-            if (i <= 29) {
-                b(context, u1bVar);
-            }
-            int i2 = -1;
-            if (i >= 30) {
-                ((ShortcutManager) context.getSystemService(ShortcutManager.class)).pushDynamicShortcut(u1bVar.c());
-            } else if (i >= 25) {
-                ShortcutManager shortcutManager = (ShortcutManager) context.getSystemService(ShortcutManager.class);
-                if (shortcutManager.isRateLimitingActive()) {
-                    return;
-                }
-                List<ShortcutInfo> dynamicShortcuts = shortcutManager.getDynamicShortcuts();
-                if (dynamicShortcuts.size() >= h) {
-                    int i3 = -1;
-                    String str = null;
-                    for (ShortcutInfo shortcutInfo : dynamicShortcuts) {
-                        if (shortcutInfo.getRank() > i3) {
-                            str = shortcutInfo.getId();
-                            i3 = shortcutInfo.getRank();
-                        }
-                    }
-                    shortcutManager.removeDynamicShortcuts(Arrays.asList(str));
-                }
-                shortcutManager.addDynamicShortcuts(Arrays.asList(u1bVar.c()));
-            }
-            w1b k = k(context);
-            try {
-                List<u1b> b2 = k.b();
-                if (b2.size() >= h) {
-                    String str2 = null;
-                    for (u1b u1bVar2 : b2) {
-                        int i4 = u1bVar2.m;
-                        if (i4 > i2) {
-                            str2 = u1bVar2.b;
-                            i2 = i4;
-                        }
-                    }
-                    k.d(Arrays.asList(str2));
-                }
-                k.a(Arrays.asList(u1bVar));
-                Iterator it = ((ArrayList) j(context)).iterator();
-                if (it.hasNext()) {
-                }
-            } catch (Exception unused) {
-                Iterator it2 = ((ArrayList) j(context)).iterator();
-                if (it2.hasNext()) {
-                }
-            } catch (Throwable th) {
-                Iterator it3 = ((ArrayList) j(context)).iterator();
-                if (!it3.hasNext()) {
-                    r(context, u1bVar.b);
-                    throw th;
-                }
-            }
-            r(context, u1bVar.b);
-        }
-    }
-
-    public static void o(Context context) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            pfa.c(context.getSystemService(pfa.l())).removeAllDynamicShortcuts();
-        }
-        k(context).c();
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw cz6.k(it);
-        }
-    }
-
-    public static void p(Context context, ArrayList arrayList) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).removeDynamicShortcuts(arrayList);
-        }
-        k(context).d(arrayList);
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw cz6.k(it);
-        }
-    }
-
-    public static List q(ArrayList arrayList) {
-        if (Build.VERSION.SDK_INT > 32) {
-            return arrayList;
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((u1b) obj).getClass();
-        }
-        return arrayList2;
-    }
-
-    public static void r(Context context, String str) {
-        context.getClass();
-        str.getClass();
-        if (Build.VERSION.SDK_INT >= 25) {
-            pfa.c(context.getSystemService(pfa.l())).reportShortcutUsed(str);
-        }
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            if (it.next() != null) {
-                mvd.f();
-            } else {
-                Collections.singletonList(str);
-                throw null;
-            }
-        }
-    }
-
-    public static void s(Context context, u1b u1bVar, IntentSender intentSender) {
-        boolean z;
-        Bitmap bitmap;
-        Object obj;
-        Resources resources;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).requestPinShortcut(u1bVar.c(), intentSender);
+    public final void b(final boolean z, boolean z2) {
+        FrameLayout frameLayout = this.b;
+        frameLayout.animate().cancel();
+        TextView textView = this.d;
+        textView.animate().cancel();
+        FrameLayout frameLayout2 = this.e;
+        frameLayout2.animate().cancel();
+        if (!z2) {
+            frameLayout.setVisibility(z ? 0 : 8);
+            frameLayout.setScaleX(z ? 1.0f : 0.6f);
+            frameLayout.setScaleY(z ? 1.0f : 0.6f);
+            frameLayout.setAlpha(z ? 1.0f : 0.0f);
+            textView.setVisibility(z ? 0 : 8);
+            textView.setAlpha(z ? 1.0f : 0.0f);
+            frameLayout2.setVisibility(z ? (byte) 0 : (byte) 8);
+            frameLayout2.setAlpha(z ? 1.0f : 0.0f);
             return;
         }
-        if (i >= 26) {
-            z = ((ShortcutManager) context.getSystemService(ShortcutManager.class)).isRequestPinShortcutSupported();
-        } else {
-            if (te.b(context, "com.android.launcher.permission.INSTALL_SHORTCUT") == 0) {
-                Iterator<ResolveInfo> it = context.getPackageManager().queryBroadcastReceivers(new Intent("com.android.launcher.action.INSTALL_SHORTCUT"), 0).iterator();
-                while (it.hasNext()) {
-                    String str = it.next().activityInfo.permission;
-                    if (TextUtils.isEmpty(str) || "com.android.launcher.permission.INSTALL_SHORTCUT".equals(str)) {
-                        z = true;
-                        break;
-                    }
-                }
+        frameLayout.setVisibility(0);
+        ViewPropertyAnimator alpha = frameLayout.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).alpha(z ? 1.0f : 0.0f);
+        h63 h63Var = h63.h;
+        alpha.setInterpolator(h63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: y1b
+            public final /* synthetic */ z1b b;
+
+            {
+                this.b = this;
             }
-            z = false;
-        }
-        if (z) {
-            Intent intent = new Intent("com.android.launcher.action.INSTALL_SHORTCUT");
-            Intent[] intentArr = u1bVar.c;
-            intent.putExtra("android.intent.extra.shortcut.INTENT", intentArr[intentArr.length - 1]).putExtra("android.intent.extra.shortcut.NAME", u1bVar.e.toString());
-            IconCompat iconCompat = u1bVar.h;
-            if (iconCompat != null) {
-                Context context2 = u1bVar.a;
-                if (iconCompat.a == 2 && (obj = iconCompat.b) != null) {
-                    String str2 = (String) obj;
-                    if (str2.contains(":")) {
-                        String str3 = str2.split(":", -1)[1];
-                        String str4 = str3.split("/", -1)[0];
-                        String str5 = str3.split("/", -1)[1];
-                        String str6 = str2.split(":", -1)[0];
-                        if ("0_resource_name_obfuscated".equals(str5)) {
-                            Log.i("IconCompat", "Found obfuscated resource, not trying to update resource id for it");
-                        } else {
-                            String h = iconCompat.h();
-                            if ("android".equals(h)) {
-                                resources = Resources.getSystem();
-                            } else {
-                                PackageManager packageManager = context2.getPackageManager();
-                                try {
-                                    ApplicationInfo applicationInfo = packageManager.getApplicationInfo(h, TLObject.FLAG_13);
-                                    if (applicationInfo != null) {
-                                        resources = packageManager.getResourcesForApplication(applicationInfo);
-                                    }
-                                } catch (PackageManager.NameNotFoundException e) {
-                                    Log.e("IconCompat", "Unable to find pkg=" + h + " for icon", e);
-                                }
-                                resources = null;
-                            }
-                            int identifier = resources.getIdentifier(str5, str4, str6);
-                            if (iconCompat.e != identifier) {
-                                Log.i("IconCompat", "Id has changed for " + h + " " + str2);
-                                iconCompat.e = identifier;
-                            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
                         }
-                    }
-                }
-                int i2 = iconCompat.a;
-                if (i2 == 1) {
-                    bitmap = (Bitmap) iconCompat.b;
-                } else if (i2 == 2) {
-                    try {
-                        intent.putExtra("android.intent.extra.shortcut.ICON_RESOURCE", Intent.ShortcutIconResource.fromContext(context2.createPackageContext(iconCompat.h(), 0), iconCompat.e));
-                    } catch (PackageManager.NameNotFoundException e2) {
-                        throw new IllegalArgumentException("Can't find package " + iconCompat.b, e2);
-                    }
-                } else {
-                    if (i2 != 5) {
-                        no6.j("Icon type not supported for intent shortcuts");
-                        return;
-                    }
-                    bitmap = IconCompat.b((Bitmap) iconCompat.b, true);
-                }
-                intent.putExtra("android.intent.extra.shortcut.ICON", bitmap);
-            }
-            if (intentSender == null) {
-                context.sendBroadcast(intent);
-            } else {
-                context.sendOrderedBroadcast(intent, null, new tl(intentSender, (byte) 12), null, -1, null, null);
-            }
-        }
-    }
-
-    public static void t(Window window) {
-        View decorView = window.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 256);
-        window.setDecorFitsSystemWindows(false);
-    }
-
-    public static void u(Window window) {
-        window.setDecorFitsSystemWindows(false);
-    }
-
-    public static void v(EditorInfo editorInfo, CharSequence charSequence) {
-        editorInfo.setInitialSurroundingSubText(charSequence, 0);
-    }
-
-    public static void w(AccessibilityNodeInfo accessibilityNodeInfo, CharSequence charSequence) {
-        accessibilityNodeInfo.setStateDescription(charSequence);
-    }
-
-    public static void x(Surface surface, float f) {
-        try {
-            surface.setFrameRate(f, f == 0.0f ? 0 : 1);
-        } catch (IllegalStateException e) {
-            flf.e("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
-        }
-    }
-
-    public static boolean y(View view, b1 b1Var) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        WindowInsetsController windowInsetsController = view.getWindowInsetsController();
-        if (rootWindowInsets == null || windowInsetsController == null || !rootWindowInsets.isVisible(WindowInsets.Type.ime())) {
-            return false;
-        }
-        view.setWindowInsetsAnimationCallback(new ue(view, b1Var));
-        windowInsetsController.hide(WindowInsets.Type.ime());
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x011a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static t77 z(MediaRoute2Info mediaRoute2Info) {
-        int i;
-        CharSequence description;
-        Uri iconUri;
-        Bundle extras;
-        Bundle bundle;
-        ArrayList parcelableArrayList;
-        if (mediaRoute2Info != null) {
-            s77 s77Var = new s77(mediaRoute2Info.getId(), mediaRoute2Info.getName().toString());
-            int connectionState = mediaRoute2Info.getConnectionState();
-            Bundle bundle2 = s77Var.a;
-            bundle2.putInt("connectionState", connectionState);
-            bundle2.putInt("volumeHandling", mediaRoute2Info.getVolumeHandling());
-            bundle2.putInt("volumeMax", mediaRoute2Info.getVolumeMax());
-            bundle2.putInt("volume", mediaRoute2Info.getVolume());
-            Bundle extras2 = mediaRoute2Info.getExtras();
-            if (extras2 == null) {
-                bundle2.putBundle("extras", null);
-            } else {
-                bundle2.putBundle("extras", new Bundle(extras2));
-            }
-            bundle2.putBoolean("enabled", true);
-            bundle2.putBoolean("canDisconnect", false);
-            if (Build.VERSION.SDK_INT >= 34) {
-                bundle2.putStringArrayList("deduplicationIds", new ArrayList<>(y87.b(mediaRoute2Info)));
-                int c = y87.c(mediaRoute2Info);
-                i = 2;
-                if (c == 2) {
-                    i = 12;
-                } else if (c == 3) {
-                    i = 13;
-                } else if (c == 4) {
-                    i = 14;
-                } else if (c == 22) {
-                    i = 20;
-                } else if (c == 23) {
-                    i = 21;
-                } else if (c == 26) {
-                    i = 22;
-                } else if (c == 29) {
-                    i = 24;
-                } else if (c != 2000) {
-                    switch (c) {
-                        case 8:
-                            i = 3;
+                        break;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
                             break;
-                        case 9:
-                            i = 16;
+                        }
+                        break;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
                             break;
-                        case 10:
-                            i = 23;
-                            break;
-                        case 11:
-                            i = 17;
-                            break;
-                        case 12:
-                            i = 18;
-                            break;
-                        case 13:
-                            i = 19;
-                            break;
-                        default:
-                            switch (c) {
-                                case 1001:
-                                    i = 1;
-                                    break;
-                                case 1003:
-                                    i = 4;
-                                    break;
-                                case 1004:
-                                    i = 5;
-                                    break;
-                                case 1005:
-                                    i = 6;
-                                    break;
-                                case 1006:
-                                    i = 7;
-                                    break;
-                                case 1007:
-                                    i = 8;
-                                    break;
-                                case 1008:
-                                    i = 9;
-                                    break;
-                                case 1009:
-                                    i = 10;
-                                    break;
-                                case 1010:
-                                    i = 11;
-                                    break;
-                            }
-                    }
-                } else {
-                    i = 1000;
-                }
-                description = mediaRoute2Info.getDescription();
-                if (description != null) {
-                    bundle2.putString("status", description.toString());
-                }
-                iconUri = mediaRoute2Info.getIconUri();
-                if (iconUri != null) {
-                    bundle2.putString("iconUri", iconUri.toString());
-                }
-                extras = mediaRoute2Info.getExtras();
-                if (extras != null && extras.containsKey("androidx.mediarouter.media.KEY_EXTRAS") && extras.containsKey("androidx.mediarouter.media.KEY_DEVICE_TYPE") && extras.containsKey("androidx.mediarouter.media.KEY_CONTROL_FILTERS")) {
-                    bundle = extras.getBundle("androidx.mediarouter.media.KEY_EXTRAS");
-                    if (bundle != null) {
-                        bundle2.putBundle("extras", null);
-                    } else {
-                        bundle2.putBundle("extras", new Bundle(bundle));
-                    }
-                    if (i == 0) {
-                        i = extras.getInt("androidx.mediarouter.media.KEY_DEVICE_TYPE", 0);
-                    }
-                    bundle2.putInt("deviceType", i);
-                    bundle2.putInt("playbackType", extras.getInt("androidx.mediarouter.media.KEY_PLAYBACK_TYPE", 1));
-                    parcelableArrayList = extras.getParcelableArrayList("androidx.mediarouter.media.KEY_CONTROL_FILTERS");
-                    if (parcelableArrayList != null) {
-                        s77Var.a(parcelableArrayList);
-                    }
-                    return s77Var.b();
+                        }
+                        break;
                 }
             }
-            i = 0;
-            description = mediaRoute2Info.getDescription();
-            if (description != null) {
+        }).start();
+        textView.setVisibility(0);
+        final byte b = 1;
+        textView.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(h63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: y1b
+            public final /* synthetic */ z1b b;
+
+            {
+                this.b = this;
             }
-            iconUri = mediaRoute2Info.getIconUri();
-            if (iconUri != null) {
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b2) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                }
             }
-            extras = mediaRoute2Info.getExtras();
-            if (extras != null) {
-                bundle = extras.getBundle("androidx.mediarouter.media.KEY_EXTRAS");
-                if (bundle != null) {
-                }
-                if (i == 0) {
-                }
-                bundle2.putInt("deviceType", i);
-                bundle2.putInt("playbackType", extras.getInt("androidx.mediarouter.media.KEY_PLAYBACK_TYPE", 1));
-                parcelableArrayList = extras.getParcelableArrayList("androidx.mediarouter.media.KEY_CONTROL_FILTERS");
-                if (parcelableArrayList != null) {
-                }
-                return s77Var.b();
+        }).start();
+        frameLayout2.setVisibility(0);
+        final byte b2 = 2;
+        frameLayout2.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(h63Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: y1b
+            public final /* synthetic */ z1b b;
+
+            {
+                this.b = this;
             }
-        }
-        return null;
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                boolean z3 = z;
+                z1b z1bVar = this.b;
+                switch (b22) {
+                    case 0:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!z3) {
+                            z1bVar.e.setVisibility(8);
+                            break;
+                        }
+                        break;
+                }
+            }
+        }).start();
+    }
+
+    public final void c(boolean z) {
+        this.n = z;
+        this.f.setVisibility(z ? 8 : 0);
+        this.h.setVisibility(z ? 0 : 8);
+    }
+
+    public final void d(boolean z) {
+        ImageView imageView = this.f;
+        imageView.setScaleX(0.8f);
+        imageView.setScaleY(0.8f);
+        imageView.setScaleType(z ? ImageView.ScaleType.FIT_CENTER : ImageView.ScaleType.CENTER);
+        this.s = z;
+        imageView.setImageResource(z ? R.drawable.mini_replace2 : R.drawable.msg_close);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(76.0f), TLObject.FLAG_30));
     }
 }

@@ -1,166 +1,88 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.nio.charset.Charset;
+import java.util.List;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class jp2 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Path d;
-    public final float[] e;
-    public final boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jp2 implements c8f, qs2, re, NativeLifecycleLock.NativeDisposer, dye, i55, we6 {
+    public final /* synthetic */ byte a;
 
-    public jp2(ip2 ip2Var, boolean z) {
-        ip2 ip2Var2 = ip2Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        Path path = new Path();
-        this.d = path;
-        this.e = new float[8];
-        this.f = z;
-        paint.setColor(-1);
-        float O = an.O(13.333333f);
-        float O2 = an.O(18.666666f);
-        float O3 = an.O(3.0f);
-        float O4 = an.O(10.0f);
-        float O5 = an.O(15.333333f);
-        float O6 = an.O(1.0f);
-        float f = 1.33f;
-        float O7 = an.O(1.33f);
-        path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = an.P;
-        float f2 = 2.0f;
-        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
-        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
-        ArrayList arrayList = ip2Var2.e;
-        int i = ip2Var2.c;
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            int i4 = i3 + 1;
-            hp2 hp2Var = (hp2) obj;
-            int[] iArr = ip2Var2.d;
-            float f3 = f;
-            int i5 = hp2Var.c;
-            int i6 = hp2Var.b;
-            int i7 = iArr[i5];
-            float f4 = f2;
-            int i8 = i7 - 1;
-            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
-            int i9 = i - 1;
-            int i10 = i2;
-            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = an.P;
-            ArrayList arrayList2 = arrayList;
-            float f5 = (-O4) / f4;
-            int i11 = i;
-            float f6 = i6;
-            float f7 = (max * f6) + f5;
-            float f8 = f6 * O7;
-            int i12 = size;
-            float f9 = (-O5) / f4;
-            float f10 = O4;
-            float f11 = i5;
-            float f12 = (max2 * f11) + f9;
-            float f13 = f11 * O7;
-            float f14 = O5;
-            float f15 = f13 + f12;
-            float f16 = O6;
-            rectF2.set(f8 + f7, f15, rw2.i(max, i6 + 1, f5, f8), rw2.i(max2, i5 + 1, f9, f13));
-            float[] fArr = this.e;
-            float f17 = 0.0f;
-            float f18 = (i6 == 0 && i5 == 0) ? f16 : 0.0f;
-            fArr[1] = f18;
-            fArr[i10] = f18;
-            float f19 = (i6 == i8 && i5 == 0) ? f16 : 0.0f;
-            fArr[3] = f19;
-            fArr[2] = f19;
-            float f20 = (i6 == i8 && i5 == i9) ? f16 : 0.0f;
-            fArr[5] = f20;
-            fArr[4] = f20;
-            if (i6 == 0 && i5 == i9) {
-                f17 = f16;
-            }
-            fArr[7] = f17;
-            fArr[6] = f17;
-            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            ip2Var2 = ip2Var;
-            f = f3;
-            f2 = f4;
-            i2 = i10;
-            arrayList = arrayList2;
-            i = i11;
-            i3 = i4;
-            size = i12;
-            O4 = f10;
-            O6 = f16;
-            O5 = f14;
+    @Override // dye
+    public final Object apply(Object obj) {
+        pa3.b.getClass();
+        return z13.a.t0((x13) obj).getBytes(Charset.forName("UTF-8"));
+    }
+
+    @Override // qs2
+    public final List b(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override // i55
+    public final void d(laf lafVar) {
+        cdg.e("DebugViewShaderProgram", "Exception caught by errorListener.", lafVar);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // c8f
+    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override // we6
+    public final void invoke(Object obj) {
+        bl blVar = (bl) obj;
+        switch (this.a) {
+            case 21:
+                blVar.getClass();
+                break;
+            case 22:
+                blVar.getClass();
+                break;
+            case 23:
+                blVar.getClass();
+                break;
+            case 24:
+                blVar.getClass();
+                break;
+            case 25:
+                blVar.getClass();
+                break;
+            case 26:
+                blVar.getClass();
+                break;
+            case 27:
+                blVar.getClass();
+                break;
+            case 28:
+                blVar.getClass();
+                break;
+            default:
+                blVar.getClass();
+                break;
         }
-        Paint paint2 = this.b;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.b.setStrokeWidth(an.M(3.33f));
-        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.c.setStyle(style);
-        this.c.setStrokeWidth(an.M(f));
-        this.c.setColor(-1);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.c.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        boolean z = this.f;
-        if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, q28.d4, 31);
-        } else {
-            canvas.save();
-        }
-        canvas.translate(getBounds().centerX(), getBounds().centerY());
-        canvas.drawPath(this.d, this.a);
-        if (z) {
-            canvas.drawLine(-an.M(8.66f), -an.M(8.66f), an.M(8.66f), an.M(8.66f), this.b);
-            canvas.drawLine(-an.M(8.66f), -an.M(8.66f), an.M(8.66f), an.M(8.66f), this.c);
-        }
-        canvas.restore();
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        zeVar.dismiss();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(32.0f);
+    public /* synthetic */ jp2(byte b) {
+        this.a = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public /* synthetic */ jp2(al alVar, String str, long j, long j2) {
+        this.a = (byte) 27;
     }
 }

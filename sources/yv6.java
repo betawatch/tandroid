@@ -1,79 +1,139 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yv6 {
-    public static final int[][] h = {new int[]{11025, -1, 22050, 44100}, new int[]{12000, -1, 24000, 48000}, new int[]{8000, -1, mf1.AUDIO_CONTENT_SAMPLING_RATE, 32000}, new int[]{-1, -1, -1, -1}};
-    public static final int[][] i = {new int[]{0, 0, 0, 0, 0}, new int[]{32000, 32000, 32000, 32000, 8000}, new int[]{64000, 48000, 40000, 48000, mf1.AUDIO_CONTENT_SAMPLING_RATE}, new int[]{96000, 56000, 48000, 56000, 24000}, new int[]{128000, 64000, 56000, 64000, 32000}, new int[]{160000, 80000, 64000, 80000, 40000}, new int[]{192000, 96000, 80000, 96000, 48000}, new int[]{224000, 112000, 96000, 112000, 56000}, new int[]{256000, 128000, 112000, 128000, 64000}, new int[]{288000, 160000, 128000, 144000, 80000}, new int[]{320000, 192000, 160000, 160000, 96000}, new int[]{352000, 224000, 192000, 176000, 112000}, new int[]{384000, 256000, 224000, 192000, 128000}, new int[]{416000, 320000, 256000, 224000, 144000}, new int[]{448000, 384000, 320000, 256000, 160000}, new int[]{-1, -1, -1, -1, -1}};
-    public static final int[][] j = {new int[]{-1, 4, 4, 3}, new int[]{-1, -1, -1, -1}, new int[]{-1, 4, 4, 3}, new int[]{-1, 2, 1, 0}};
-    public static final int[][] k = {new int[]{-1, 72, q28.Z1, 12}, new int[]{-1, -1, -1, -1}, new int[]{-1, 72, q28.Z1, 12}, new int[]{-1, q28.Z1, q28.Z1, 12}};
-    public static final int[] l = {-1, 1, 1, 4};
-    public static final int[][] m = {new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{9, -1, 9, 17}};
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
+public final /* synthetic */ class yv6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-    public yv6(int i2, int i3, int i4) {
-        int i5 = (i2 >> 3) & 3;
-        this.a = i5;
-        if (i5 == 1) {
-            throw new wv6("Reserved version");
-        }
-        int i6 = (i2 >> 1) & 3;
-        this.b = i6;
-        if (i6 == 0) {
-            throw new wv6("Reserved layer");
-        }
-        int i7 = (i3 >> 4) & 15;
-        this.d = i7;
-        if (i7 == 15) {
-            throw new wv6("Reserved bitrate");
-        }
-        if (i7 == 0) {
-            throw new wv6("Free bitrate");
-        }
-        int i8 = (i3 >> 2) & 3;
-        this.c = i8;
-        if (i8 == 3) {
-            throw new wv6("Reserved frequency");
-        }
-        int i9 = (i4 >> 6) & 3;
-        this.e = i9;
-        this.f = (i3 >> 1) & 1;
-        int i10 = i2 & 1;
-        this.g = i10;
-        int i11 = i10 != 0 ? 4 : 6;
-        i11 = i6 == 1 ? i11 + m[i9][i5] : i11;
-        if (b() < i11) {
-            throw new wv6(uwb.i(i11, "Frame size must be at least "));
+    public /* synthetic */ yv6(sy6 sy6Var, long j, long j2, ArrayList arrayList) {
+        this.a = (byte) 1;
+        this.b = sy6Var;
+        this.c = j;
+        this.d = j2;
+        this.e = arrayList;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        long j2;
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                sy6 sy6Var = (sy6) obj2;
+                int[] iArr = (int[]) obj;
+                sy6Var.getClass();
+                for (int i3 = 0; i3 < 9; i3++) {
+                    if (iArr[i3] < 0) {
+                        iArr[i3] = 0;
+                    }
+                }
+                boolean z = tLObject instanceof Vector;
+                long j3 = this.c;
+                long j4 = this.d;
+                if (z) {
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        rdd rddVar = (rdd) vector.objects.get(i4);
+                        agc agcVar = rddVar.filter;
+                        if (agcVar instanceof ggc) {
+                            i2 = 0;
+                        } else if (agcVar instanceof cgc) {
+                            i2 = 1;
+                        } else {
+                            if (agcVar instanceof jgc) {
+                                i = 2;
+                            } else if (agcVar instanceof kgc) {
+                                i = 3;
+                            } else if (agcVar instanceof egc) {
+                                i = 4;
+                            } else if (agcVar instanceof dgc) {
+                                i = 5;
+                            } else if (agcVar instanceof hgc) {
+                                i = 6;
+                            } else if (agcVar instanceof lgc) {
+                                i = 7;
+                            } else if (agcVar instanceof igc) {
+                                i = 8;
+                            } else {
+                                j = j3;
+                                j2 = j4;
+                                i4++;
+                                j3 = j;
+                                j4 = j2;
+                            }
+                            i2 = i;
+                        }
+                        int i5 = rddVar.count;
+                        iArr[i2] = i5;
+                        long j5 = j3;
+                        long j6 = j4;
+                        sy6Var.M1(i2, i5, j5, j6);
+                        j = j5;
+                        j2 = j6;
+                        i4++;
+                        j3 = j;
+                        j4 = j2;
+                    }
+                }
+                nm.h3(new xv6(sy6Var, j3, j4, iArr, (byte) 2));
+                break;
+            case 1:
+                sy6 sy6Var2 = (sy6) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                long j7 = this.d;
+                if (tL_error == null) {
+                    pcd pcdVar = (pcd) tLObject;
+                    sy6.P1(pcdVar.messages);
+                    if (!pcdVar.messages.isEmpty()) {
+                        sy6Var2.getMessagesController().O0(Long.valueOf(this.c));
+                        xt5.T(pcdVar.messages);
+                        sy6Var2.n(pcdVar.messages, pcdVar.users, pcdVar.chats, false, false);
+                        sy6Var2.getMessagesStorage().r1(pcdVar.users, pcdVar.chats, true, true);
+                        ArrayList<TLRPC.Message> arrayList2 = pcdVar.messages;
+                        if (!arrayList2.isEmpty()) {
+                            sy6Var2.getMessagesStorage().a.b(new ti6((Object) sy6Var2, (Object) arrayList2, j7, (byte) 2));
+                            break;
+                        }
+                    }
+                }
+                sy6Var2.getMessagesStorage().j2(j7, arrayList, false, -1, 0, false, null);
+                break;
+            case 2:
+                c3b c3bVar = (c3b) obj2;
+                d8f d8fVar = (d8f) obj;
+                if (tLObject instanceof ezc) {
+                    gj7.w1(c3bVar.a).f4((ezc) tLObject, false);
+                }
+                nm.h3(new ab5(c3bVar, d8fVar, tL_error, tLObject, this.c, this.d));
+                break;
+            default:
+                nm.h3(new z05(obj2, tLObject, (TLObject) obj, this.c, this.d, (byte) 1));
+                break;
         }
     }
 
-    public final int a() {
-        return i[this.d][j[this.a][this.b]];
-    }
-
-    public final int b() {
-        int[][] iArr = k;
-        int i2 = this.a;
-        int[] iArr2 = iArr[i2];
-        int i3 = this.b;
-        return (((a() * iArr2[i3]) / h[this.c][i2]) + this.f) * l[i3];
-    }
-
-    public final long c(long j2) {
-        long j3 = (this.b == 3 ? 384 : 1152) * j2 * 1000;
-        int b = b();
-        int[] iArr = h[this.c];
-        long j4 = j3 / (iArr[r0] * b);
-        return (this.a == 3 || this.e != 3) ? j4 : j4 / 2;
-    }
-
-    public final boolean d(yv6 yv6Var) {
-        return this.b == yv6Var.b && this.a == yv6Var.a && this.c == yv6Var.c && this.e == yv6Var.e;
+    public /* synthetic */ yv6(Object obj, Object obj2, long j, long j2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = j;
+        this.d = j2;
     }
 }

@@ -1,58 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum txd extends izd {
-    public txd() {
-        super("BeforeAttributeName", 33);
+public final class txd extends TLMethod {
+    public ArrayList<Long> id = new ArrayList<>();
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uad.a(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char d = hn1Var.d();
-        uxd uxdVar = izd.b0;
-        if (d == 0) {
-            swdVar.m(this);
-            swdVar.i.A();
-            hn1Var.q();
-            swdVar.c = uxdVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    swdVar.c = izd.i0;
-                    return;
-                }
-                dxd dxdVar = izd.a;
-                if (d == 65535) {
-                    swdVar.l(this);
-                    swdVar.c = dxdVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case q28.w0 /* 60 */:
-                    case q28.x0 /* 61 */:
-                        break;
-                    case q28.y0 /* 62 */:
-                        swdVar.k();
-                        swdVar.c = dxdVar;
-                        break;
-                    default:
-                        swdVar.i.A();
-                        hn1Var.q();
-                        swdVar.c = uxdVar;
-                        break;
-                }
-                return;
-            }
-            swdVar.m(this);
-            swdVar.i.A();
-            swdVar.i.u(d);
-            swdVar.c = uxdVar;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getChats";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1240027791);
+        Vector.serializeLong(outputSerializedData, this.id);
     }
 }

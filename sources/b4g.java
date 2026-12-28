@@ -1,101 +1,126 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class b4g {
-    public static final b4g c = new b4g();
-    public final qyf a;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
+public final class b4g implements j4g, w75 {
+    public final ReentrantLock a;
+    public final Condition b;
+    public final Context c;
+    public final v75 d;
+    public final u3g e;
+    public final bu f;
+    public final HashMap i = new HashMap();
+    public final ai4 j;
+    public final bu k;
+    public final ry5 l;
+    public volatile z3g m;
+    public int n;
+    public final w3g o;
+    public final i4g p;
 
-    public b4g() {
-        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
-        qyf qyfVar = null;
-        for (int i = 0; i <= 0; i++) {
-            try {
-                qyfVar = (qyf) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
-            } catch (Throwable unused) {
-                qyfVar = null;
-            }
-            if (qyfVar != null) {
-                break;
-            }
+    public b4g(Context context, w3g w3gVar, ReentrantLock reentrantLock, Looper looper, v75 v75Var, bu buVar, ai4 ai4Var, bu buVar2, ry5 ry5Var, ArrayList arrayList, i4g i4gVar) {
+        this.c = context;
+        this.a = reentrantLock;
+        this.d = v75Var;
+        this.f = buVar;
+        this.j = ai4Var;
+        this.k = buVar2;
+        this.l = ry5Var;
+        this.o = w3gVar;
+        this.p = i4gVar;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((s5g) arrayList.get(i)).c = this;
         }
-        this.a = qyfVar == null ? new qyf() : qyfVar;
+        this.e = new u3g(this, looper, (byte) 1);
+        this.b = reentrantLock.newCondition();
+        this.m = new x6b((Object) this, (byte) 11);
     }
 
-    public final d5g a(Class cls) {
-        w2g w2gVar;
-        cxf cxfVar;
-        r8g r8gVar;
-        spf spfVar;
-        f0g f0gVar;
-        d5g n;
-        Class cls2;
-        Charset charset = otf.a;
-        if (cls == null) {
-            j9f.i("messageType");
-            return null;
+    @Override // j4g
+    public final boolean a(h6g h6gVar) {
+        return false;
+    }
+
+    @Override // j4g
+    public final void b() {
+        if (this.m.j0()) {
+            this.i.clear();
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        d5g d5gVar = (d5g) concurrentHashMap.get(cls);
-        if (d5gVar != null) {
-            return d5gVar;
+    }
+
+    @Override // j4g
+    public final void c(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        printWriter.append((CharSequence) str).append("mState=").println(this.m);
+        Iterator it = ((zt) this.k.keySet()).iterator();
+        while (it.hasNext()) {
+            mp mpVar = (mp) it.next();
+            printWriter.append((CharSequence) str).append((CharSequence) mpVar.c).println(":");
+            p75 p75Var = (p75) this.f.get(mpVar.b);
+            dvh.h(p75Var);
+            p75Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
         }
-        qyf qyfVar = this.a;
-        qyfVar.getClass();
-        Class cls3 = o5g.a;
-        if (!ftf.class.isAssignableFrom(cls) && (cls2 = o5g.a) != null && !cls2.isAssignableFrom(cls)) {
-            no6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
+    }
+
+    @Override // j4g
+    public final void d() {
+        this.m.d();
+    }
+
+    @Override // j4g
+    public final ji0 e(ji0 ji0Var) {
+        ji0Var.l();
+        return this.m.e(ji0Var);
+    }
+
+    @Override // j4g
+    public final boolean g() {
+        return this.m instanceof n3g;
+    }
+
+    public final void h() {
+        this.a.lock();
+        try {
+            this.m = new x6b((Object) this, (byte) 11);
+            this.m.q0();
+            this.b.signalAll();
+        } finally {
+            this.a.unlock();
         }
-        n4g zzb = qyfVar.a.zzb(cls);
-        if (!((zzb.b.d & 2) == 2)) {
-            if (ftf.class.isAssignableFrom(cls)) {
-                int i = zzb.b.d & 1;
-                w2gVar = d3g.b;
-                if (i == 1) {
-                    cxfVar = cxf.b;
-                    r8gVar = o5g.d;
-                    spfVar = cqf.a;
-                } else {
-                    cxfVar = cxf.b;
-                    r8gVar = o5g.d;
-                    spfVar = null;
-                }
-                f0gVar = l0g.b;
-            } else {
-                if ((zzb.b.d & 1) == 1) {
-                    w2gVar = d3g.a;
-                    cxfVar = cxf.a;
-                    r8gVar = o5g.b;
-                    spfVar = cqf.b;
-                    if (spfVar == null) {
-                        ujd.b("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    w2gVar = d3g.a;
-                    cxfVar = cxf.a;
-                    r8gVar = o5g.c;
-                    spfVar = null;
-                }
-                f0gVar = l0g.a;
-            }
-            n = t1g.n(zzb, w2gVar, cxfVar, r8gVar, spfVar, f0gVar);
-        } else if (ftf.class.isAssignableFrom(cls)) {
-            n = new f2g(o5g.d, cqf.a, zzb.a);
-        } else {
-            r8g r8gVar2 = o5g.b;
-            spf spfVar2 = cqf.b;
-            if (spfVar2 == null) {
-                ujd.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            n = new f2g(r8gVar2, spfVar2, zzb.a);
+    }
+
+    @Override // w75
+    public final void onConnected(Bundle bundle) {
+        this.a.lock();
+        try {
+            this.m.i(bundle);
+        } finally {
+            this.a.unlock();
         }
-        d5g d5gVar2 = (d5g) concurrentHashMap.putIfAbsent(cls, n);
-        return d5gVar2 != null ? d5gVar2 : n;
+    }
+
+    @Override // w75
+    public final void onConnectionSuspended(int i) {
+        this.a.lock();
+        try {
+            this.m.M(i);
+        } finally {
+            this.a.unlock();
+        }
+    }
+
+    @Override // j4g
+    public final void f() {
     }
 }

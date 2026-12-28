@@ -1,93 +1,46 @@
 // default package
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class u49 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final ArrayList e;
-    public final String f;
-    public final wte g;
+public final class u49 implements z57 {
+    public final f93 a;
+    public final e58 b;
+    public final bl2 c;
+    public final k4i d;
+    public final int e;
 
-    public u49(JSONObject jSONObject) {
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        String optString = jSONObject.optString("offerIdToken");
-        wte wteVar = null;
-        this.d = true == optString.isEmpty() ? null : optString;
-        jSONObject.optString("offerId").getClass();
-        jSONObject.optString("purchaseOptionId").getClass();
-        jSONObject.optInt("offerType");
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        this.e = new ArrayList();
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                this.e.add(optJSONArray.getString(i));
-            }
-        }
-        if (jSONObject.has("fullPriceMicros")) {
-            jSONObject.optLong("fullPriceMicros");
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
-        if (optJSONObject != null) {
-            if (optJSONObject.has("percentageDiscount")) {
-                optJSONObject.optInt("percentageDiscount");
-            }
-            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
-            if (optJSONObject2 != null) {
-                optJSONObject2.optString("formattedDiscountAmount");
-                optJSONObject2.optLong("discountAmountMicros");
-                optJSONObject2.optString("discountAmountCurrencyCode");
-            }
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
-        if (optJSONObject3 != null) {
-            if (optJSONObject3.has("startTimeMillis")) {
-                optJSONObject3.optLong("startTimeMillis");
-            }
-            if (optJSONObject3.has("endTimeMillis")) {
-                optJSONObject3.optLong("endTimeMillis");
-            }
-        }
-        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
-        if (optJSONObject4 != null) {
-            optJSONObject4.getInt("maximumQuantity");
-            optJSONObject4.getInt("remainingQuantity");
-        }
-        this.f = jSONObject.optString("serializedDocid");
-        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
-        if (optJSONObject5 != null) {
-            optJSONObject5.getLong("preorderReleaseTimeMillis");
-            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
-        }
-        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
-        if (optJSONObject6 != null) {
-            optJSONObject6.getString("rentalPeriod");
-            optJSONObject6.optString("rentalExpirationPeriod").getClass();
-        }
-        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
-        if (optJSONObject7 != null) {
-            wteVar = new wte();
-            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
-        }
-        this.g = wteVar;
-        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
-        if (optJSONArray2 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
-                if (optJSONObject8 != null) {
-                    arrayList.add(new v49(optJSONObject8));
-                }
-            }
-        }
+    public u49(f93 f93Var, td3 td3Var) {
+        e58 e58Var = new e58(td3Var, (byte) 25);
+        bl2 bl2Var = new bl2((byte) 6);
+        k4i k4iVar = new k4i((byte) 18);
+        this.a = f93Var;
+        this.b = e58Var;
+        this.c = bl2Var;
+        this.d = k4iVar;
+        this.e = TLObject.FLAG_20;
+    }
+
+    @Override // z57
+    /* renamed from: e, reason: merged with bridge method [inline-methods] */
+    public final v49 d(nz6 nz6Var) {
+        nz6Var.b.getClass();
+        return new v49(nz6Var, this.a, this.b, this.c.s(nz6Var), this.d, this.e, null);
+    }
+
+    @Override // z57
+    public final z57 a() {
+        return this;
+    }
+
+    @Override // z57
+    public final z57 b() {
+        return this;
+    }
+
+    @Override // z57
+    public final z57 c(egi egiVar) {
+        return this;
     }
 }

@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ma0 implements f68 {
-    public static final ma0 a = new ma0();
-    public static final bj4 b = bj4.c("eventType");
-    public static final bj4 c = bj4.c("sessionData");
-    public static final bj4 d = bj4.c("applicationInfo");
+public final class ma0 extends c13 {
+    public final na0 a;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        jra jraVar = (jra) obj;
-        g68 g68Var = (g68) obj2;
-        jraVar.getClass();
-        g68Var.a(b, dc4.b);
-        g68Var.a(c, jraVar.a);
-        g68Var.a(d, jraVar.b);
+    public ma0(na0 na0Var) {
+        this.a = na0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof c13)) {
+            return false;
+        }
+        return this.a.equals(((ma0) ((c13) obj)).a);
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

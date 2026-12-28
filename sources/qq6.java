@@ -1,31 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qq6 extends c4 implements ru9 {
-    public static final Parcelable.Creator<qq6> CREATOR = new kff((byte) 3);
-    public final Status a;
-    public final rq6 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qq6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xq6 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    public qq6(Status status, rq6 rq6Var) {
-        this.a = status;
-        this.b = rq6Var;
+    public /* synthetic */ qq6(xq6 xq6Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = xq6Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
-    @Override // ru9
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.k(parcel, 1, this.a, i);
-        s4h.k(parcel, 2, this.b, i);
-        s4h.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        xq6 xq6Var = this.b;
+        switch (b) {
+            case 0:
+                xq6Var.getNotificationCenter().d(new qq6(xq6Var, tL_error, tLObject, (byte) 1));
+                break;
+            default:
+                xq6Var.o0(tLObject, tL_error);
+                break;
+        }
     }
 }

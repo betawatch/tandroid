@@ -1,49 +1,81 @@
 // default package
 
-import android.os.Parcel;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wpf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hqf b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wpf {
-    public byte a;
-    public Object b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ wpf(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public /* synthetic */ wpf(hqf hqfVar, byte b) {
+        this.a = b;
+        this.b = hqfVar;
     }
 
-    public final String a(lhh lhhVar) {
-        usf usfVar = (usf) this.b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        upf j;
         byte b = this.a;
-        try {
-            if (usfVar.E == null) {
-                throw null;
-            }
-            lkf lkfVar = usfVar.E;
-            String packageName = usfVar.C.getPackageName();
-            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            esf esfVar = new esf(lhhVar);
-            pjf pjfVar = (pjf) lkfVar;
-            Parcel X = pjfVar.X();
-            X.writeString(packageName);
-            X.writeString(str);
-            int i = njf.a;
-            X.writeStrongBinder(esfVar);
-            try {
-                pjfVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            } catch (Throwable th) {
-                X.recycle();
-                throw th;
-            }
-        } catch (Exception e) {
-            usfVar.E(95, 28, auf.p);
-            grf.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            lhhVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+        hqf hqfVar = this.b;
+        switch (b) {
+            case 0:
+                hqfVar.w0 = false;
+                hqfVar.k0 = null;
+                hqfVar.h0();
+                break;
+            case 1:
+                hqfVar.R();
+                break;
+            case 2:
+                gqf gqfVar = hqfVar.k0;
+                if (gqfVar != null && !hqfVar.q0) {
+                    if (!hqfVar.y0) {
+                        if (hqfVar.t0 && (j = hqfVar.j(gqfVar)) != null) {
+                            hqfVar.T(j);
+                            break;
+                        }
+                    } else {
+                        hqfVar.r0 = true;
+                        hqfVar.l0 = gqfVar;
+                        hqfVar.F0 = Float.NaN;
+                        hqfVar.I0 = Float.NaN;
+                        hqfVar.G0 = 0.0f;
+                        hqfVar.P0 = false;
+                        hqfVar.H0 = gqfVar.i.b;
+                        gqfVar.q.a(0.0f);
+                        gqf gqfVar2 = hqfVar.k0;
+                        eqf eqfVar = gqfVar2.l;
+                        eqfVar.d = 260.0f;
+                        eqfVar.e = 0.58f;
+                        eqfVar.b = 1.0f;
+                        long j2 = hqfVar.R0 + 1;
+                        hqfVar.R0 = j2;
+                        gqfVar2.I = j2;
+                        tm tmVar = gqfVar2.c;
+                        tmVar.y0 = true;
+                        tmVar.u0(false);
+                        hqfVar.performHapticFeedback(0);
+                        hqfVar.h0();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (hqfVar.u0 && hqfVar.k0 != null) {
+                    hqfVar.u0 = false;
+                    hqfVar.t0 = true;
+                    hqfVar.removeCallbacks(hqfVar.F1);
+                    ((ynf) hqfVar.d.b).Q();
+                    hqfVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    hqfVar.performHapticFeedback(4);
+                    upf j3 = hqfVar.j(hqfVar.k0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    hqfVar.h0();
+                    break;
+                }
+                break;
         }
     }
 }

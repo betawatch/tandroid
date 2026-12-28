@@ -1,47 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public interface uud {
-    void B0(float f, int i);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    void C(long j, boolean z);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class uud extends TLMethod {
+    public int hash;
 
-    void C1(float f);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return k8d.a(inputSerializedData, i, z);
+    }
 
-    void F1(float f, int i);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.getAppConfig";
+    }
 
-    void G0(float f);
-
-    void R1(float f);
-
-    void S();
-
-    void T1();
-
-    void W0(long j);
-
-    void X(boolean z, float f);
-
-    void Z1(float f);
-
-    void b0(float f);
-
-    void b2(int i, long j);
-
-    void d1(boolean z);
-
-    void g2(long j);
-
-    void m(int i);
-
-    void p1(float f, int i);
-
-    void r0(boolean z);
-
-    void s1(float f);
-
-    void t(float f);
-
-    void z(float f);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1642330196);
+        outputSerializedData.writeInt32(this.hash);
+    }
 }

@@ -1,187 +1,697 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.URLSpan;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class yye extends e {
-    public final ArrayList a;
-    public ScrollView b;
-    public ImageView c;
-    public LinearLayout d;
-    public y71 e;
-    public Runnable f;
-    public boolean h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class yye extends dz0 implements uv7 {
+    public static final String[] Q1 = {"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 Safari/537.36", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:94.0) Gecko/20100101 Firefox/94.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:95.0) Gecko/20100101 Firefox/95.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.55 Safari/537.36"};
+    public static HashMap R1;
+    public final Drawable A1;
+    public int B1;
+    public int C1;
+    public boolean D1;
+    public boolean E1;
+    public final sc8 F1;
+    public final xye G1;
+    public final che H1;
+    public final nhe I1;
+    public final View J1;
+    public final TextView K1;
+    public e L1;
+    public e8f M1;
+    public boolean N1;
+    public final sn O1;
+    public Boolean P1;
+    public Integer k1;
+    public final CharSequence l1;
+    public final p5c m1;
+    public final int n1;
+    public final boolean o1;
+    public final ylc p1;
+    public final xr9 q1;
+    public final xr9 r1;
+    public final String s1;
+    public String t1;
+    public String u1;
+    public final wye v1;
+    public final u8 w1;
+    public final am8 x1;
+    public final kd6 y1;
+    public final Drawable z1;
 
-    public yye() {
-        super(null);
-        this.a = new ArrayList();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        final byte b = 0;
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setOccupyStatusBar(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yye(Context context, String str, String str2, CharSequence charSequence, p5c p5cVar, int i, boolean z, ylc ylcVar) {
+        super(1, (wie) null, context, false);
+        byte b = 0;
+        this.D1 = aje.I.o();
+        this.N1 = true;
+        this.v0 = 0;
+        D();
+        this.l1 = charSequence;
+        this.m1 = p5cVar;
+        this.n1 = i;
+        this.o1 = z;
+        this.p1 = ylcVar;
+        this.s1 = str;
+        this.t1 = str2;
+        sye syeVar = new sye(this, context);
+        this.b = syeVar;
+        this.O1 = new sn(320L, syeVar, h63.h);
+        u8 u8Var = new u8(context);
+        this.w1 = u8Var;
+        u8Var.setPadding(nm.M(22.0f), nm.M(12.0f), nm.M(22.0f), nm.M(6.0f));
+        u8Var.setTextSize(1, fna.S0);
+        int i2 = aje.d5;
+        cke.X(u8Var, i2, null);
+        yje K = cke.K(0.2f, i2);
+        cke.n(u8Var, 2, K.a, -1, 2, K.d, null);
+        u8Var.setText(nz3.m(charSequence == null ? "" : charSequence.toString(), u8Var.getPaint().getFontMetricsInt(), true, null, 0));
+        this.x1 = new am8(context, (byte) 25);
+        kd6 kd6Var = new kd6(context, null);
+        this.y1 = kd6Var;
+        kd6Var.setDisablePaddingsOffsetY(true);
+        kd6Var.setPadding(nm.M(22.0f), nm.M(12.0f), nm.M(22.0f), nm.M(6.0f));
+        kd6Var.setTextSize(1, fna.S0);
+        cke.X(kd6Var, i2, null);
+        cke.G(kd6Var, aje.Rc, null);
+        kd6Var.setTextIsSelectable(true);
+        cke.C(kd6Var, aje.fg, null);
+        int u0 = aje.u0(aje.gg, this.K0);
+        this.C1 = u0;
+        try {
+            if (Build.VERSION.SDK_INT >= 29 && !v2i.b()) {
+                Drawable textSelectHandleLeft = kd6Var.getTextSelectHandleLeft();
+                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                textSelectHandleLeft.setColorFilter(u0, mode);
+                kd6Var.setTextSelectHandleLeft(textSelectHandleLeft);
+                this.z1 = textSelectHandleLeft;
+                Drawable textSelectHandleRight = kd6Var.getTextSelectHandleRight();
+                textSelectHandleRight.setColorFilter(u0, mode);
+                kd6Var.setTextSelectHandleRight(textSelectHandleRight);
+                this.A1 = textSelectHandleRight;
+            }
+        } catch (Exception unused) {
+        }
+        this.x1.addView(this.y1, nqh.c(-1.0f, -1));
+        if (this.p1 != null) {
+            xr9 xr9Var = new xr9(this.a, null, context);
+            this.q1 = xr9Var;
+            xr9Var.setPadding(nm.M(22.0f), nm.M(12.0f), nm.M(22.0f), nm.M(6.0f));
+            xr9Var.set(this.p1);
+            xr9Var.setTranslationLoading(true);
+            xr9 xr9Var2 = new xr9(this.a, null, context);
+            this.r1 = xr9Var2;
+            xr9Var2.setPadding(nm.M(22.0f), nm.M(12.0f), nm.M(22.0f), nm.M(6.0f));
+        }
+        sc8 sc8Var = new sc8((byte) 9, context, this);
+        this.F1 = sc8Var;
+        sc8Var.setOverScrollMode(1);
+        sc8Var.setPadding(0, nm.M(56.0f) + nm.m, 0, nm.M(80.0f));
+        sc8Var.setClipToPadding(true);
+        tb6 tb6Var = new tb6();
+        sc8Var.setLayoutManager(tb6Var);
+        View view = this.p1 != null ? this.q1 : this.w1;
+        xye xyeVar = new xye();
+        xyeVar.e = 1;
+        xyeVar.c = context;
+        xyeVar.d = view;
+        this.G1 = xyeVar;
+        sc8Var.setAdapter(xyeVar);
+        sc8Var.setOnScrollListener(new hsa(this, (byte) 14));
+        mye myeVar = new mye(this);
+        myeVar.n(180L);
+        myeVar.o(new LinearInterpolator());
+        sc8Var.setItemAnimator(myeVar);
+        this.b.addView(sc8Var, nqh.e(-1, -2, 80));
+        che cheVar = new che();
+        this.H1 = cheVar;
+        cheVar.Q(sc8Var);
+        cheVar.z0 = tb6Var;
+        nhe m = cheVar.m(context);
+        this.I1 = m;
+        nm.F2(m);
+        this.b.addView(m, nqh.e(-1, -1, yv7.D1));
+        xr9 xr9Var3 = this.r1;
+        if (xr9Var3 != null) {
+            xr9Var3.setTextSelectionHelper(cheVar);
+        }
+        wye wyeVar = new wye(this, context);
+        this.v1 = wyeVar;
+        this.b.addView(wyeVar, nqh.e(-1, 78, 55));
         FrameLayout frameLayout = new FrameLayout(context);
-        hrd.h(fqd.X5, this.resourceProvider, frameLayout);
-        this.fragmentView = frameLayout;
-        ScrollView scrollView = new ScrollView(context);
-        this.b = scrollView;
-        final byte b2 = 1;
-        scrollView.setFillViewport(true);
-        this.b.setVerticalScrollBarEnabled(false);
-        this.b.setClipToPadding(false);
-        this.b.setPadding(0, an.M(96.0f), 0, 0);
-        frameLayout.addView(this.b, hyg.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(an.M(36.0f), 0, an.M(36.0f), an.M(24.0f));
-        linearLayout.setClipToPadding(false);
-        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ImageView imageView2 = this.c;
-        int i = fqd.A6;
-        hrd.s(imageView2, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
-        this.c.setImageResource(R.drawable.ic_ab_close);
-        ImageView imageView3 = this.c;
-        int i2 = fqd.c6;
-        hrd.R(imageView3, fqd.d0(fqd.u0(i2, this.resourceProvider), 3, -1), null, hrd.M(i2), this.resourceProvider);
-        this.c.setOnClickListener(new View.OnClickListener(this) { // from class: xye
-            public final /* synthetic */ yye b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                yye yyeVar = this.b;
-                switch (b3) {
-                    case 0:
-                        yyeVar.finishFragment();
-                        break;
-                    default:
-                        yyeVar.h0();
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(this.c, hyg.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
-        vg0 vg0Var = new vg0(context);
-        vg0Var.setAspectFit(true);
-        vg0Var.getImageReceiver().d = an.u0();
-        c57.e0(an.u0()).g2(vg0Var, "RestrictedEmoji", "📝", "100_100");
-        vg0Var.getImageReceiver().M(1);
-        linearLayout.addView(vg0Var, hyg.t(100, 100, 1, 0, 0, 0, 12));
+        cke.h(aje.b5, null, frameLayout);
+        View view2 = new View(context);
+        this.J1 = view2;
+        cke.h(aje.P5, null, view2);
+        view2.setAlpha(0.0f);
+        frameLayout.addView(view2, nqh.a(-1.0f, nm.i1() / nm.O(1.0f), 55));
         TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(an.o());
+        this.K1 = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
         textView.setGravity(1);
-        hrd.X(textView, i, this.resourceProvider);
-        textView.setText(oo6.M0(this.h ? 2131742589 : 2131742512, null));
-        TextView l = dd9.l(linearLayout, textView, hyg.t(-1, -2, 1, 32, 0, 32, 10), context);
-        l.setTextSize(1, 14.0f);
-        l.setGravity(1);
-        hrd.X(l, fqd.t6, this.resourceProvider);
-        l.setText(oo6.M0(this.h ? 2131742588 : 2131742511, null));
-        linearLayout.addView(l, hyg.t(-1, -2, 1, 32, 0, 32, 8));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.d = linearLayout2;
-        linearLayout2.setOrientation(0);
-        this.d.setGravity(1);
-        linearLayout.addView(this.d, hyg.t(-1, -2, 1, 4, 24, 4, 0));
-        linearLayout.addView(new View(context), hyg.l(1.0f, -1, 0));
-        y71 y71Var = new y71(this.resourceProvider, context, true);
-        this.e = y71Var;
-        y71Var.f();
-        this.e.setText(oo6.M0(2131742597, null));
-        this.e.setOnClickListener(new View.OnClickListener(this) { // from class: xye
-            public final /* synthetic */ yye b;
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        cke.X(textView, aje.Bi, null);
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setText(ki6.M0(2131751960, null));
+        int v0 = aje.v0(null, aje.xi, false);
+        this.B1 = v0;
+        textView.setBackground(sie.e(v0, 24.0f));
+        textView.setOnClickListener(new kye(this, b));
+        frameLayout.addView(textView, nqh.d(-1, 48.0f, 87, 16.0f, 16.0f, 16.0f, 16.0f));
+        this.b.addView(frameLayout, nqh.e(-1, -2, 87));
+        P0();
+    }
 
-            {
-                this.b = this;
-            }
+    public static SpannableStringBuilder A0(SpannableStringBuilder spannableStringBuilder) {
+        if (spannableStringBuilder.length() <= 0) {
+            return null;
+        }
+        spannableStringBuilder.replace(0, 1, (CharSequence) spannableStringBuilder.toString().substring(0, 1).toUpperCase());
+        return spannableStringBuilder;
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                yye yyeVar = this.b;
-                switch (b3) {
-                    case 0:
-                        yyeVar.finishFragment();
-                        break;
-                    default:
-                        yyeVar.h0();
-                        break;
+    public static String B0(String str) {
+        if (str == null || str.length() <= 0) {
+            return null;
+        }
+        return str.substring(0, 1).toUpperCase() + str.substring(1);
+    }
+
+    public static String D0() {
+        return gj7.g1().getString("translate_to_language", ki6.D0().y.getLanguage());
+    }
+
+    public static HashMap E0(CharSequence charSequence) {
+        HashMap hashMap = new HashMap();
+        if (charSequence != null) {
+            ArrayList j = nz3.j(charSequence, null);
+            String charSequence2 = charSequence.toString();
+            for (int i = 0; i < j.size(); i++) {
+                lz3 lz3Var = (lz3) j.get(i);
+                if (lz3Var != null && lz3Var.c != null) {
+                    String substring = charSequence2.substring(lz3Var.a, lz3Var.b);
+                    ArrayList arrayList = (ArrayList) hashMap.get(substring);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                        hashMap.put(substring, arrayList);
+                    }
+                    arrayList.add(lz3Var);
                 }
             }
-        });
-        linearLayout.addView(this.e, hyg.t(-1, 48, 1, 0, 24, 0, 0));
-        i0();
-        return this.fragmentView;
-    }
-
-    public final void h0() {
-        ArrayList arrayList = this.a;
-        if (arrayList.size() == 12 || arrayList.size() == 24) {
-            i0f i0fVar = new i0f(arrayList, new xpe(this, (byte) 17));
-            i0fVar.setCurrentAccount(this.currentAccount);
-            presentFragment(i0fVar);
         }
+        return hashMap;
     }
 
-    public final void i0() {
-        LinearLayout linearLayout = this.d;
-        if (linearLayout != null) {
-            linearLayout.removeAllViews();
-            Context context = this.d.getContext();
-            ArrayList arrayList = this.a;
-            boolean z = true;
-            int size = (arrayList.size() + 1) / 2;
-            this.d.addView(rye.r0(0, size, this.resourceProvider, context, arrayList), hyg.p(0, -2, 1.0f, 48));
-            this.d.addView(new View(context), hyg.o(10, 0));
-            this.d.addView(rye.r0(size, arrayList.size(), this.resourceProvider, context, arrayList), hyg.p(0, -2, 1.0f, 48));
-            y71 y71Var = this.e;
-            if (y71Var != null) {
-                if (arrayList.size() != 12 && arrayList.size() != 24) {
-                    z = false;
-                }
-                y71Var.setEnabled(z);
+    public static String G0(String str, boolean[] zArr, boolean[] zArr2) {
+        hi6 hi6Var;
+        String str2;
+        if (str == null || str.equals("und") || str.equals(CallAudioDevice.NAME_AUTO)) {
+            return null;
+        }
+        String str3 = str.split("_")[0];
+        if ("nb".equals(str3)) {
+            str3 = "no";
+        }
+        if (zArr != null) {
+            String N0 = ki6.N0("TranslateLanguage" + str3.toUpperCase());
+            boolean startsWith = N0.startsWith("LOC_ERR");
+            zArr[0] = startsWith ^ true;
+            if (!startsWith) {
+                return N0;
             }
         }
+        if (zArr2 != null) {
+            String N02 = ki6.N0("TranslateLanguageGenitive" + str3.toUpperCase());
+            boolean startsWith2 = N02.startsWith("LOC_ERR");
+            zArr2[0] = startsWith2 ^ true;
+            if (!startsWith2) {
+                return N02;
+            }
+        }
+        String O0 = O0(str, false);
+        if (O0 == null) {
+            O0 = O0(str3, false);
+        }
+        if (O0 != null) {
+            return O0;
+        }
+        if ("no".equals(str)) {
+            str = "nb";
+        }
+        hi6 hi6Var2 = ki6.D0().B;
+        Iterator it = ki6.D0().N.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                hi6Var = null;
+                break;
+            }
+            hi6Var = (hi6) it.next();
+            String str4 = hi6Var.d;
+            if (str4 != null && str4.equals("remote") && ((str2 = hi6Var.c) == null || !str2.endsWith("_raw"))) {
+                String str5 = hi6Var.f;
+                if (str5 != null && str5.equals(str)) {
+                    break;
+                }
+            }
+        }
+        if (hi6Var == null) {
+            return null;
+        }
+        return (hi6Var2 == null || !"en".equals(hi6Var2.f)) ? hi6Var.a : hi6Var.b;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public static String H0(String str) {
+        String G0 = G0(str, null, null);
+        if (G0 == null) {
+            return null;
+        }
+        return G0.substring(0, 1).toUpperCase() + G0.substring(1);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        ScrollView scrollView = this.b;
-        if (scrollView != null) {
-            scrollView.setPadding(i, an.M(96.0f) + i2, i3, i4);
+    public static TLRPC.TL_textWithEntities I0(TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2) {
+        lz3 lz3Var;
+        ArrayList<TLRPC.MessageEntity> arrayList;
+        if (tL_textWithEntities2 == null || tL_textWithEntities2.text == null) {
+            return null;
         }
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
-            layoutParams.leftMargin = an.M(4.0f) + i;
-            layoutParams.topMargin = an.M(12.0f) + i2;
-            this.c.setLayoutParams(layoutParams);
+        for (int i = 0; i < tL_textWithEntities2.entities.size(); i++) {
+            TLRPC.MessageEntity messageEntity = tL_textWithEntities2.entities.get(i);
+            if (messageEntity instanceof TLRPC.TL_messageEntityTextUrl) {
+                if (messageEntity.url != null) {
+                    String str = tL_textWithEntities2.text;
+                    int i2 = messageEntity.offset;
+                    String substring = str.substring(i2, messageEntity.length + i2);
+                    if (TextUtils.equals(substring, messageEntity.url)) {
+                        TLRPC.TL_messageEntityUrl tL_messageEntityUrl = new TLRPC.TL_messageEntityUrl();
+                        tL_messageEntityUrl.offset = messageEntity.offset;
+                        tL_messageEntityUrl.length = messageEntity.length;
+                        tL_textWithEntities2.entities.set(i, tL_messageEntityUrl);
+                    } else if (messageEntity.url.startsWith("https://t.me/") && substring.startsWith("@") && TextUtils.equals(substring.substring(1), messageEntity.url.substring(13))) {
+                        TLRPC.TL_messageEntityMention tL_messageEntityMention = new TLRPC.TL_messageEntityMention();
+                        tL_messageEntityMention.offset = messageEntity.offset;
+                        tL_messageEntityMention.length = messageEntity.length;
+                        tL_textWithEntities2.entities.set(i, tL_messageEntityMention);
+                    }
+                }
+            } else if ((messageEntity instanceof TLRPC.TL_messageEntityPre) && tL_textWithEntities != null && (arrayList = tL_textWithEntities.entities) != null && i < arrayList.size() && (tL_textWithEntities.entities.get(i) instanceof TLRPC.TL_messageEntityPre)) {
+                messageEntity.language = tL_textWithEntities.entities.get(i).language;
+            }
         }
+        if (tL_textWithEntities != null && tL_textWithEntities.text != null && !tL_textWithEntities.entities.isEmpty()) {
+            HashMap E0 = E0(tL_textWithEntities.text);
+            HashMap E02 = E0(tL_textWithEntities2.text);
+            for (int i3 = 0; i3 < tL_textWithEntities.entities.size(); i3++) {
+                TLRPC.MessageEntity messageEntity2 = tL_textWithEntities.entities.get(i3);
+                if (messageEntity2 instanceof TLRPC.TL_messageEntityCustomEmoji) {
+                    String str2 = tL_textWithEntities.text;
+                    int i4 = messageEntity2.offset;
+                    String substring2 = str2.substring(i4, messageEntity2.length + i4);
+                    if (!TextUtils.isEmpty(substring2)) {
+                        ArrayList arrayList2 = (ArrayList) E0.get(substring2);
+                        ArrayList arrayList3 = (ArrayList) E02.get(substring2);
+                        if (arrayList2 != null && arrayList3 != null) {
+                            int i5 = 0;
+                            while (true) {
+                                if (i5 >= arrayList2.size()) {
+                                    i5 = -1;
+                                    break;
+                                }
+                                lz3 lz3Var2 = (lz3) arrayList2.get(i5);
+                                int i6 = lz3Var2.a;
+                                int i7 = messageEntity2.offset;
+                                if (i6 == i7 && lz3Var2.b == i7 + messageEntity2.length) {
+                                    break;
+                                }
+                                i5++;
+                            }
+                            if (i5 >= 0 && i5 < arrayList3.size() && (lz3Var = (lz3) arrayList3.get(i5)) != null) {
+                                int i8 = lz3Var.b;
+                                int i9 = lz3Var.a;
+                                int i10 = 0;
+                                while (true) {
+                                    if (i10 >= tL_textWithEntities2.entities.size()) {
+                                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+                                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = (TLRPC.TL_messageEntityCustomEmoji) messageEntity2;
+                                        tL_messageEntityCustomEmoji.document_id = tL_messageEntityCustomEmoji2.document_id;
+                                        tL_messageEntityCustomEmoji.document = tL_messageEntityCustomEmoji2.document;
+                                        tL_messageEntityCustomEmoji.offset = i9;
+                                        tL_messageEntityCustomEmoji.length = i8 - i9;
+                                        tL_textWithEntities2.entities.add(tL_messageEntityCustomEmoji);
+                                        break;
+                                    }
+                                    TLRPC.MessageEntity messageEntity3 = tL_textWithEntities2.entities.get(i10);
+                                    if (messageEntity3 instanceof TLRPC.TL_messageEntityCustomEmoji) {
+                                        int i11 = messageEntity3.offset;
+                                        if (!nm.D1(i9, i8, i11, messageEntity3.length + i11)) {
+                                        }
+                                    }
+                                    i10++;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return tL_textWithEntities2;
+    }
+
+    public static void L0(String str) {
+        gj7.g1().edit().putString("translate_to_language", str).apply();
+    }
+
+    public static pye M0(Activity activity, yv1 yv1Var, p5c p5cVar, int i, boolean z, String str, String str2, CharSequence charSequence, boolean z2, qp1 qp1Var, Runnable runnable) {
+        pye pyeVar = new pye(activity, str, str2, charSequence, p5cVar, i, z, runnable);
+        pyeVar.K0(z2);
+        pyeVar.L1 = yv1Var;
+        pyeVar.M1 = qp1Var;
+        if (yv1Var.getParentActivity() != null) {
+            yv1Var.showDialog(pyeVar);
+        }
+        return pyeVar;
+    }
+
+    public static void N0(Context context, e eVar, String str, String str2, CharSequence charSequence, x22 x22Var, ghb ghbVar) {
+        if (context == null) {
+            return;
+        }
+        rye ryeVar = new rye(context, str, str2, charSequence, ghbVar);
+        ryeVar.K0(false);
+        ryeVar.L1 = eVar;
+        ryeVar.M1 = x22Var;
+        if (eVar == null) {
+            ryeVar.show();
+        } else if (eVar.getParentActivity() != null) {
+            eVar.showDialog(ryeVar);
+        }
+    }
+
+    public static String O0(String str, boolean z) {
+        if (str == null) {
+            return null;
+        }
+        if (R1 == null) {
+            R1 = new HashMap();
+            try {
+                Locale[] availableLocales = Locale.getAvailableLocales();
+                for (int i = 0; i < availableLocales.length; i++) {
+                    R1.put(availableLocales[i].getLanguage(), availableLocales[i]);
+                    String country = availableLocales[i].getCountry();
+                    if (country != null && country.length() > 0) {
+                        R1.put(availableLocales[i].getLanguage() + "-" + country.toLowerCase(), availableLocales[i]);
+                    }
+                }
+            } catch (Exception unused) {
+            }
+        }
+        String lowerCase = str.replace("_", "-").toLowerCase();
+        try {
+            Locale locale = (Locale) R1.get(lowerCase);
+            if (locale == null) {
+                return null;
+            }
+            String displayLanguage = locale.getDisplayLanguage(z ? locale : Locale.getDefault());
+            if (!lowerCase.contains("-")) {
+                return displayLanguage;
+            }
+            String displayCountry = locale.getDisplayCountry(z ? locale : Locale.getDefault());
+            if (TextUtils.isEmpty(displayCountry)) {
+                return displayLanguage;
+            }
+            return displayLanguage + " (" + displayCountry + ")";
+        } catch (Exception unused2) {
+            return null;
+        }
+    }
+
+    public static void z0(String str, String str2, String str3, w7f w7fVar) {
+        if (str2 == null) {
+            eqh.b(str, new lye(w7fVar, str, str3), new lye(w7fVar, str, str3), false);
+            return;
+        }
+        String encode = Uri.encode(str);
+        if (encode.length() <= 5000) {
+            new oye(str2, str3, encode, w7fVar).start();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = 0;
+        while (i < encode.length()) {
+            int min = Math.min(i + 5000, encode.length());
+            int i2 = min - 1;
+            int lastIndexOf = encode.lastIndexOf("%0A", i2);
+            if (lastIndexOf < i) {
+                lastIndexOf = -1;
+            }
+            if (lastIndexOf == -1) {
+                int lastIndexOf2 = encode.lastIndexOf("%20", i2);
+                lastIndexOf = lastIndexOf2 >= i ? lastIndexOf2 : -1;
+            }
+            if (lastIndexOf != -1) {
+                min = lastIndexOf + 3;
+            }
+            arrayList.add(encode.substring(i, min));
+            i = min;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            arrayList2.add(null);
+        }
+        boolean[] zArr = new boolean[1];
+        int i4 = 0;
+        while (i4 < arrayList.size()) {
+            w7f w7fVar2 = w7fVar;
+            new oye(str2, str3, (String) arrayList.get(i4), new e((Object) zArr, (Object) arrayList2, i4, (Object) w7fVar2, (byte) 10)).start();
+            i4++;
+            w7fVar = w7fVar2;
+        }
+    }
+
+    @Override // dz0
+    public final void C() {
+        if (this.k1 != null) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k1.intValue(), true);
+            this.k1 = null;
+        }
+        super.C();
+    }
+
+    public final float C0(boolean z) {
+        sn snVar;
+        sc8 sc8Var = this.F1;
+        float top = sc8Var.getTop();
+        if (sc8Var.getChildCount() >= 1) {
+            top += Math.max(0, sc8Var.getChildAt(sc8Var.getChildCount() - 1).getTop());
+        }
+        float max = Math.max(0.0f, top - nm.M(78.0f));
+        if (z && (snVar = this.O1) != null) {
+            if (!sc8Var.M1 && !this.E1) {
+                return snVar.f(false, max);
+            }
+            snVar.f(true, max);
+        }
+        return max;
+    }
+
+    public final boolean F0() {
+        sc8 sc8Var;
+        float f = 0.0f;
+        int i = 0;
+        while (true) {
+            sc8Var = this.F1;
+            if (i >= sc8Var.getChildCount()) {
+                break;
+            }
+            if (RecyclerView.U(sc8Var.getChildAt(i)) == 1) {
+                f += r3.getHeight();
+            }
+            i++;
+        }
+        return f >= ((float) ((sc8Var.getHeight() - sc8Var.getPaddingTop()) - sc8Var.getPaddingBottom()));
+    }
+
+    public final CharSequence J0(CharSequence charSequence) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+        if (this.M1 != null || this.L1 != null) {
+            for (URLSpan uRLSpan : (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class)) {
+                int spanStart = spannableStringBuilder.getSpanStart(uRLSpan);
+                int spanEnd = spannableStringBuilder.getSpanEnd(uRLSpan);
+                if (spanStart != -1 && spanEnd != -1) {
+                    spannableStringBuilder.removeSpan(uRLSpan);
+                    spannableStringBuilder.setSpan(new q1((Object) this, (Object) uRLSpan, (byte) 9), spanStart, spanEnd, 33);
+                }
+            }
+        }
+        return nz3.m(spannableStringBuilder, this.y1.getPaint().getFontMetricsInt(), true, null, 0);
+    }
+
+    public final void K0(boolean z) {
+        kd6 kd6Var = this.y1;
+        if (kd6Var != null) {
+            kd6Var.setTextIsSelectable(!z);
+        }
+        if (z) {
+            getWindow().addFlags(TLObject.FLAG_13);
+            nm.j2();
+        } else {
+            getWindow().clearFlags(TLObject.FLAG_13);
+            nm.j2();
+        }
+    }
+
+    public final void P0() {
+        if (this.k1 != null) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k1.intValue(), true);
+            this.k1 = null;
+        }
+        if ("alternative".equalsIgnoreCase((String) gj7.w1(this.a).r4.Z2.g)) {
+            Q0();
+            return;
+        }
+        String str = this.t1;
+        byte b = 0;
+        if (str != null) {
+            str = str.split("_")[0];
+        }
+        if ("nb".equals(str)) {
+            str = "no";
+        }
+        if (this.p1 != null && this.m1 != null) {
+            b4e b4eVar = new b4e();
+            b4eVar.flags |= 1;
+            b4eVar.peer = this.m1;
+            b4eVar.id.add(Integer.valueOf(this.n1));
+            b4eVar.to_lang = i0f.F(str);
+            this.k1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequest(b4eVar, new kpa(this, (byte) 15)));
+            return;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence charSequence = this.l1;
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        if (this.o1 && this.m1 != null) {
+            q3e q3eVar = new q3e();
+            q3eVar.peer = this.m1;
+            q3eVar.id = this.n1;
+            q3eVar.to_lang = i0f.F(str);
+            this.k1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequestTyped(q3eVar, new lc(b), new yf7(this, tL_textWithEntities, (byte) 18)));
+            return;
+        }
+        c4e c4eVar = new c4e();
+        p5c p5cVar = this.m1;
+        int i = c4eVar.flags;
+        if (p5cVar != null) {
+            c4eVar.flags = i | 1;
+            c4eVar.peer = p5cVar;
+            c4eVar.id.add(Integer.valueOf(this.n1));
+        } else {
+            c4eVar.flags = i | 2;
+            c4eVar.text.add(tL_textWithEntities);
+        }
+        c4eVar.to_lang = i0f.F(str);
+        this.k1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequest(c4eVar, new ata(this, tL_textWithEntities, (byte) 22)));
+    }
+
+    public final void Q0() {
+        CharSequence charSequence = this.l1;
+        String charSequence2 = charSequence == null ? "" : charSequence.toString();
+        String str = this.s1;
+        if (str != null) {
+            str = str.split("_")[0];
+        }
+        if ("nb".equals(str)) {
+            str = "no";
+        }
+        String str2 = this.t1;
+        if (str2 != null) {
+            str2 = str2.split("_")[0];
+        }
+        z0(charSequence2, str, "nb".equals(str2) ? "no" : str2, new o7b(this, (byte) 10));
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.r4) {
+            this.w1.invalidate();
+            this.y1.invalidate();
+        }
+    }
+
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public void dismiss() {
+        super.dismiss();
+        yv7.e().n(this, yv7.r4);
+        yv7.e().n(this, yv7.R5);
+        yv7.e().n(this, yv7.Q5);
+    }
+
+    @Override // dz0
+    public final void m0() {
+        try {
+            super.m0();
+            int v0 = aje.v0(null, aje.xi, false);
+            TextView textView = this.K1;
+            if (textView != null && (v0 != this.B1 || this.D1 != aje.I.o())) {
+                this.B1 = v0;
+                this.D1 = aje.I.o();
+                textView.setBackground(sie.e(v0, 24.0f));
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+        try {
+            int u0 = aje.u0(aje.gg, this.K0);
+            if (u0 != this.C1) {
+                this.C1 = u0;
+                Drawable drawable = this.z1;
+                if (drawable != null) {
+                    drawable.setColorFilter(u0, PorterDuff.Mode.SRC_IN);
+                }
+                Drawable drawable2 = this.A1;
+                if (drawable2 != null) {
+                    drawable2.setColorFilter(u0, PorterDuff.Mode.SRC_IN);
+                }
+            }
+        } catch (Exception e2) {
+            tg4.g(e2, true);
+        }
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        super.show();
+        yv7.e().b(this, yv7.r4);
+        yv7.e().b(this, yv7.R5);
+        yv7.e().b(this, yv7.Q5);
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        return false;
     }
 }

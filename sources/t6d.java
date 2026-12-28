@@ -2,32 +2,27 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t6d extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public TLRPC.InputPeer peer;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.getScheduledMessages";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1111817116);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+public abstract class t6d extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static t6d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        u6d u6dVar;
+        if (i == -250687953) {
+            u6dVar = new u6d();
+        } else if (i != -91752871) {
+            u6dVar = i != 500007837 ? null : new TL_chatlists.TL_chatlists_chatlistInvite_layer195();
+        } else {
+            v6d v6dVar = new v6d();
+            v6dVar.missing_peers = new ArrayList<>();
+            v6dVar.already_peers = new ArrayList<>();
+            v6dVar.chats = new ArrayList<>();
+            v6dVar.users = new ArrayList<>();
+            u6dVar = v6dVar;
+        }
+        return (t6d) TLObject.TLdeserialize("chatlists.ChatlistInvite", u6dVar, inputSerializedData, i, z);
     }
 }

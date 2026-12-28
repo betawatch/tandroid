@@ -1,33 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class b8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ c8 e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class b8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ActionBarOverlayLayout b;
 
-    public b8(c8 c8Var, boolean z, int i, int i2, int i3) {
-        this.e = c8Var;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public /* synthetic */ b8(ActionBarOverlayLayout actionBarOverlayLayout, byte b) {
+        this.a = b;
+        this.b = actionBarOverlayLayout;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f = this.a ? 1.0f : 0.0f;
-        int i = this.b;
-        int i2 = this.c;
-        int f2 = fr2.f(f, i, i2);
-        c8 c8Var = this.e;
-        c8Var.setTextColor(f2);
-        c8Var.setIconColor(fr2.f(f, this.d, i2));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ActionBarOverlayLayout actionBarOverlayLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarOverlayLayout.b();
+                actionBarOverlayLayout.Q = actionBarOverlayLayout.d.animate().translationY(0.0f).setListener(actionBarOverlayLayout.R);
+                break;
+            default:
+                actionBarOverlayLayout.b();
+                actionBarOverlayLayout.Q = actionBarOverlayLayout.d.animate().translationY(-actionBarOverlayLayout.d.getHeight()).setListener(actionBarOverlayLayout.R);
+                break;
+        }
     }
 }

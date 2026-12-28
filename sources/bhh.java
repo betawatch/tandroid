@@ -1,44 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class bhh {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = ehh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    no6.j(uwb.i(i2, "negative size: "));
-                    return;
-                }
-                a = ehh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
-    }
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            av3.f(d(i, i2, "index"));
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : ehh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
         }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return ehh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
         }
-        if (i2 >= 0) {
-            return ehh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (bool2.booleanValue()) {
+            return !suh.a() || Build.VERSION.SDK_INT >= 30;
         }
-        no6.j(uwb.i(i2, "negative size: "));
-        return null;
+        return false;
     }
 }

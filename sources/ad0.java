@@ -1,131 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ad0 {
-    public static final /* synthetic */ int h = 0;
-    public final String a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final long f;
-    public final String g;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    static {
-        byte b = (byte) (((byte) (0 | 2)) | 1);
-        if (b == 3) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((b & 1) == 0) {
-            sb.append(" expiresInSecs");
-        }
-        if ((b & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        ujd.b(rw2.o("Missing required properties:", sb));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ad0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qd0 b;
+
+    public /* synthetic */ ad0(qd0 qd0Var, byte b) {
+        this.a = b;
+        this.b = qd0Var;
     }
 
-    public ad0(String str, int i, String str2, String str3, long j, long j2, String str4) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = str3;
-        this.e = j;
-        this.f = j2;
-        this.g = str4;
-    }
-
-    public final zc0 a() {
-        zc0 zc0Var = new zc0();
-        zc0Var.a = this.a;
-        zc0Var.b = this.b;
-        zc0Var.c = this.c;
-        zc0Var.d = this.d;
-        zc0Var.e = this.e;
-        zc0Var.f = this.f;
-        zc0Var.g = this.g;
-        zc0Var.h = (byte) 3;
-        return zc0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qd0 qd0Var = this.b;
+        switch (b) {
+            case 0:
+                if (!qd0Var.W) {
+                    if (qd0Var.Q <= 0.0f) {
+                        qd0Var.v0(!qd0Var.a.w, true, false);
+                        break;
+                    } else {
+                        if (qd0Var.P != null) {
+                            qd0Var.I = 1.0f;
+                            qd0Var.J = true;
+                        }
+                        nm.x1(qd0Var.fragmentView);
+                        break;
+                    }
+                }
+                break;
+            default:
+                qd0Var.getClass();
+                qd0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
+                break;
         }
-        if (!(obj instanceof ad0)) {
-            return false;
-        }
-        ad0 ad0Var = (ad0) obj;
-        String str = ad0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (!g09.c(this.b, ad0Var.b)) {
-            return false;
-        }
-        String str3 = ad0Var.c;
-        String str4 = this.c;
-        if (str4 == null) {
-            if (str3 != null) {
-                return false;
-            }
-        } else if (!str4.equals(str3)) {
-            return false;
-        }
-        String str5 = ad0Var.d;
-        String str6 = this.d;
-        if (str6 == null) {
-            if (str5 != null) {
-                return false;
-            }
-        } else if (!str6.equals(str5)) {
-            return false;
-        }
-        if (this.e != ad0Var.e || this.f != ad0Var.f) {
-            return false;
-        }
-        String str7 = ad0Var.g;
-        String str8 = this.g;
-        return str8 == null ? str7 == null : str8.equals(str7);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ g09.F(this.b)) * 1000003;
-        String str2 = this.c;
-        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
-        String str3 = this.d;
-        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
-        long j = this.e;
-        int i = (hashCode3 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.f;
-        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        String str4 = this.g;
-        return i2 ^ (str4 != null ? str4.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PersistedInstallationEntry{firebaseInstallationId=");
-        sb.append(this.a);
-        sb.append(", registrationStatus=");
-        int i = this.b;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? i != 5 ? "null" : "REGISTER_ERROR" : "REGISTERED" : "UNREGISTERED" : "NOT_GENERATED" : "ATTEMPT_MIGRATION");
-        sb.append(", authToken=");
-        sb.append(this.c);
-        sb.append(", refreshToken=");
-        sb.append(this.d);
-        sb.append(", expiresInSecs=");
-        sb.append(this.e);
-        sb.append(", tokenCreationEpochInSecs=");
-        sb.append(this.f);
-        sb.append(", fisError=");
-        return w50.k(sb, this.g, "}");
     }
 }

@@ -1,136 +1,302 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.nio.BufferOverflowException;
+import java.nio.ByteBuffer;
+import java.nio.ReadOnlyBufferException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class lb6 extends FrameLayout {
-    public float a;
-    public float b;
-    private Path c;
-    public final /* synthetic */ bs8 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class lb6 {
+    public ByteBuffer a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lb6(bs8 bs8Var, Context context) {
-        super(context);
-        this.d = bs8Var;
-        this.c = new Path();
-        setWillNotDraw(false);
-        Paint paint = bs8Var.m1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(2.0f));
+    public static int a(CharSequence charSequence) {
+        int length = charSequence.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && charSequence.charAt(i2) < 128) {
+            i2++;
+        }
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            char charAt = charSequence.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = charSequence.length();
+                while (i2 < length2) {
+                    char charAt2 = charSequence.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(charSequence, i2) < 65536) {
+                                StringBuilder sb = new StringBuilder(39);
+                                sb.append("Unpaired surrogate at index ");
+                                sb.append(i2);
+                                throw new IllegalArgumentException(sb.toString());
+                            }
+                            i2++;
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
+        }
+        if (i3 >= length) {
+            return i3;
+        }
+        StringBuilder sb2 = new StringBuilder(54);
+        sb2.append("UTF-8 length does not fit in int: ");
+        sb2.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb2.toString());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ViewGroup barView;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        bs8 bs8Var = this.d;
-        ezb ezbVar = bs8Var.p1;
-        Paint paint = bs8Var.n1;
-        Paint paint2 = bs8Var.m1;
-        Paint paint3 = bs8Var.o1;
-        barView = bs8Var.getBarView();
-        Rect rect = an.Q;
-        int left = barView.getLeft();
-        bb6 bb6Var = bs8Var.l1;
-        rect.set(an.Y1(bs8Var.s1, left, bb6Var.getLeft()), an.Y1(bs8Var.s1, barView.getTop(), bb6Var.getTop()), an.Y1(bs8Var.s1, barView.getRight(), bb6Var.getRight()), an.Y1(bs8Var.s1, barView.getBottom(), bb6Var.getBottom()));
-        RectF rectF = an.P;
-        rectF.set(rect);
-        float Y1 = an.Y1(bs8Var.s1, an.M(32.0f), an.M(24.0f));
-        if (bs8Var.L1 != null) {
-            rect.inset(-an.M(4.0f), -an.M(4.0f));
-            bs8Var.L1.s(Y1);
-            bs8Var.L1.setBounds(rect);
-            bs8Var.L1.draw(canvas);
-        } else {
-            canvas.drawRoundRect(rectF, Y1, Y1, bs8Var.t1);
+    public static int f(int i, String str) {
+        int k = k(i);
+        int a = a(str);
+        return l(a) + a + k;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v15 */
+    public static void h(CharSequence charSequence, ByteBuffer byteBuffer) {
+        int i;
+        char charAt;
+        if (byteBuffer.isReadOnly()) {
+            throw new ReadOnlyBufferException();
         }
-        if (barView.getChildCount() < 1 || bs8Var.s1 == 1.0f) {
+        char c = 57343;
+        int i2 = 0;
+        if (!byteBuffer.hasArray()) {
+            int length = charSequence.length();
+            while (i2 < length) {
+                char charAt2 = charSequence.charAt(i2);
+                char c2 = charAt2;
+                if (charAt2 >= 128) {
+                    if (charAt2 < 2048) {
+                        byteBuffer.put((byte) ((charAt2 >>> 6) | 960));
+                    } else {
+                        if (charAt2 >= 55296 && 57343 >= charAt2) {
+                            int i3 = i2 + 1;
+                            if (i3 != charSequence.length()) {
+                                char charAt3 = charSequence.charAt(i3);
+                                if (Character.isSurrogatePair(charAt2, charAt3)) {
+                                    int codePoint = Character.toCodePoint(charAt2, charAt3);
+                                    byteBuffer.put((byte) ((codePoint >>> 18) | yv7.P3));
+                                    byteBuffer.put((byte) (((codePoint >>> 12) & 63) | 128));
+                                    byteBuffer.put((byte) (((codePoint >>> 6) & 63) | 128));
+                                    byteBuffer.put((byte) ((codePoint & 63) | 128));
+                                    i2 = i3;
+                                    i2++;
+                                } else {
+                                    i2 = i3;
+                                }
+                            }
+                            i1g.c(39, i2 - 1, "Unpaired surrogate at index ");
+                            return;
+                        }
+                        byteBuffer.put((byte) ((charAt2 >>> '\f') | 480));
+                        byteBuffer.put((byte) (((charAt2 >>> 6) & 63) | 128));
+                    }
+                    c2 = (charAt2 & '?') | 128;
+                }
+                byteBuffer.put((byte) c2);
+                i2++;
+            }
             return;
         }
-        canvas.save();
-        canvas.translate(barView.getLeft(), barView.getTop());
-        View childAt = barView.getChildAt(0);
-        if (barView instanceof ab8) {
-            childAt = ((ab8) barView).getColorClickableView();
-        }
-        if (childAt.getAlpha() != 0.0f) {
-            canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
-            paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - bs8Var.s1) * 255.0f));
-            int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
-            int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
-            float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
-            float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
-            int i = ezbVar.a;
-            int i2 = bs8Var.L0;
-            View view = childAt;
-            if (i2 != -1) {
-                ViewGroup viewGroup = i2 == 0 ? bs8Var.X0 : i2 == 2 ? bs8Var.Y0 : null;
-                View childAt2 = (viewGroup == null ? barView : viewGroup).getChildAt(0);
-                if (viewGroup instanceof ab8) {
-                    childAt2 = ((ab8) viewGroup).getColorClickableView();
+        try {
+            byte[] array = byteBuffer.array();
+            int arrayOffset = byteBuffer.arrayOffset() + byteBuffer.position();
+            int remaining = byteBuffer.remaining();
+            int length2 = charSequence.length();
+            int i4 = remaining + arrayOffset;
+            while (i2 < length2) {
+                int i5 = i2 + arrayOffset;
+                if (i5 >= i4 || (charAt = charSequence.charAt(i2)) >= 128) {
+                    break;
                 }
-                x = an.V1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), bs8Var.M0);
-                y = an.V1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), bs8Var.M0);
+                array[i5] = (byte) charAt;
+                i2++;
             }
-            if (bb6Var != null && bb6Var.getChildCount() > 0) {
-                View childAt3 = bb6Var.getChildAt(0);
-                x = an.V1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (bb6Var.getX() - barView.getLeft()), bs8Var.s1);
-                y = an.V1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (bb6Var.getY() - barView.getTop()), bs8Var.s1);
-                i = fr2.f(bs8Var.s1, ezbVar.a, bs8Var.A1.b(0));
+            if (i2 == length2) {
+                i = arrayOffset + length2;
+            } else {
+                i = arrayOffset + i2;
+                while (i2 < length2) {
+                    char charAt4 = charSequence.charAt(i2);
+                    if (charAt4 < 128 && i < i4) {
+                        array[i] = (byte) charAt4;
+                        i++;
+                    } else if (charAt4 < 2048 && i <= i4 - 2) {
+                        int i6 = i + 1;
+                        array[i] = (byte) ((charAt4 >>> 6) | 960);
+                        i += 2;
+                        array[i6] = (byte) ((charAt4 & '?') | 128);
+                    } else {
+                        if ((charAt4 >= 55296 && c >= charAt4) || i > i4 - 3) {
+                            if (i > i4 - 4) {
+                                StringBuilder sb = new StringBuilder(37);
+                                sb.append("Failed writing ");
+                                sb.append(charAt4);
+                                sb.append(" at index ");
+                                sb.append(i);
+                                throw new ArrayIndexOutOfBoundsException(sb.toString());
+                            }
+                            int i7 = i2 + 1;
+                            if (i7 != charSequence.length()) {
+                                char charAt5 = charSequence.charAt(i7);
+                                if (Character.isSurrogatePair(charAt4, charAt5)) {
+                                    int codePoint2 = Character.toCodePoint(charAt4, charAt5);
+                                    array[i] = (byte) ((codePoint2 >>> 18) | yv7.P3);
+                                    array[i + 1] = (byte) (((codePoint2 >>> 12) & 63) | 128);
+                                    int i8 = i + 3;
+                                    array[i + 2] = (byte) (((codePoint2 >>> 6) & 63) | 128);
+                                    i += 4;
+                                    array[i8] = (byte) ((codePoint2 & 63) | 128);
+                                    i2 = i7;
+                                } else {
+                                    i2 = i7;
+                                }
+                            }
+                            StringBuilder sb2 = new StringBuilder(39);
+                            sb2.append("Unpaired surrogate at index ");
+                            sb2.append(i2 - 1);
+                            throw new IllegalArgumentException(sb2.toString());
+                        }
+                        array[i] = (byte) ((charAt4 >>> '\f') | 480);
+                        int i9 = i + 2;
+                        array[i + 1] = (byte) (((charAt4 >>> 6) & 63) | 128);
+                        i += 3;
+                        array[i9] = (byte) ((charAt4 & '?') | 128);
+                    }
+                    i2++;
+                    c = 57343;
+                }
             }
-            float f = x;
-            float f2 = y;
-            if (f != this.a || f2 != this.b) {
-                this.a = f;
-                this.b = f2;
-                paint2.setShader(new SweepGradient(f, f2, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
-            }
-            float min = (Math.min(width, height) / 2.0f) - an.M(0.5f);
-            if (bb6Var != null && bb6Var.getChildCount() > 0) {
-                View childAt4 = bb6Var.getChildAt(0);
-                min = an.V1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - an.M(2.0f), bs8Var.s1);
-            }
-            float f3 = min;
-            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
-            paint.setColor(i);
-            paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
-            paint3.setColor(i);
-            paint3.setAlpha((int) (view.getAlpha() * 255.0f));
-            float M = f3 - an.M(3.0f);
-            if (bb6Var != null && bb6Var.getSelectedColorIndex() != 0) {
-                M = an.V1(f3 - an.M(3.0f), an.M(2.0f) + f3, bs8Var.s1);
-            }
-            ta8.J1(f, f2, M, paint.getColor(), canvas2);
-            if (bb6Var != null && bb6Var.getSelectedColorIndex() == 0) {
-                paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * bs8Var.s1));
-                canvas2.drawCircle(f, f2, dd9.d(1.0f, bs8Var.s1, paint3.getStrokeWidth() + an.M(3.0f), f3), paint3);
-            }
-        } else {
-            canvas2 = canvas;
+            byteBuffer.position(i - byteBuffer.arrayOffset());
+        } catch (ArrayIndexOutOfBoundsException e) {
+            BufferOverflowException bufferOverflowException = new BufferOverflowException();
+            bufferOverflowException.initCause(e);
+            throw bufferOverflowException;
         }
-        canvas2.restore();
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        kb6 kb6Var = this.d.H0;
-        if (kb6Var != null) {
-            kb6Var.invalidate();
+    public static int j(long j) {
+        if (((-128) & j) == 0) {
+            return 1;
         }
+        if (((-16384) & j) == 0) {
+            return 2;
+        }
+        if (((-2097152) & j) == 0) {
+            return 3;
+        }
+        if (((-268435456) & j) == 0) {
+            return 4;
+        }
+        if (((-34359738368L) & j) == 0) {
+            return 5;
+        }
+        if (((-4398046511104L) & j) == 0) {
+            return 6;
+        }
+        if (((-562949953421312L) & j) == 0) {
+            return 7;
+        }
+        if (((-72057594037927936L) & j) == 0) {
+            return 8;
+        }
+        return (j & Long.MIN_VALUE) == 0 ? 9 : 10;
+    }
+
+    public static int k(int i) {
+        return l(i << 3);
+    }
+
+    public static int l(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        return (i & (-268435456)) == 0 ? 4 : 5;
+    }
+
+    public final void b(int i, String str) {
+        ByteBuffer byteBuffer = this.a;
+        g(i, 2);
+        try {
+            int l = l(str.length());
+            if (l != l(str.length() * 3)) {
+                e(a(str));
+                h(str, byteBuffer);
+                return;
+            }
+            int position = byteBuffer.position();
+            if (byteBuffer.remaining() < l) {
+                throw new qm2(position + l, byteBuffer.limit());
+            }
+            byteBuffer.position(position + l);
+            h(str, byteBuffer);
+            int position2 = byteBuffer.position();
+            byteBuffer.position(position);
+            e((position2 - position) - l);
+            byteBuffer.position(position2);
+        } catch (BufferOverflowException e) {
+            qm2 qm2Var = new qm2(byteBuffer.position(), byteBuffer.limit());
+            qm2Var.initCause(e);
+            throw qm2Var;
+        }
+    }
+
+    public final void c(int i, byte[] bArr) {
+        g(i, 2);
+        e(bArr.length);
+        int length = bArr.length;
+        ByteBuffer byteBuffer = this.a;
+        if (byteBuffer.remaining() < length) {
+            throw new qm2(byteBuffer.position(), byteBuffer.limit());
+        }
+        byteBuffer.put(bArr, 0, length);
+    }
+
+    public final void d(int i) {
+        byte b = (byte) i;
+        ByteBuffer byteBuffer = this.a;
+        if (!byteBuffer.hasRemaining()) {
+            throw new qm2(byteBuffer.position(), byteBuffer.limit());
+        }
+        byteBuffer.put(b);
+    }
+
+    public final void e(int i) {
+        while ((i & (-128)) != 0) {
+            d((i & yv7.K1) | 128);
+            i >>>= 7;
+        }
+        d(i);
+    }
+
+    public final void g(int i, int i2) {
+        e((i << 3) | i2);
+    }
+
+    public final void i(long j) {
+        while (((-128) & j) != 0) {
+            d((((int) j) & yv7.K1) | 128);
+            j >>>= 7;
+        }
+        d((int) j);
     }
 }

@@ -1,39 +1,21 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class qfh {
-    public static c9h a;
+public final class qfh implements mz7 {
+    public static final qfh a = new qfh();
+    public static final kf4 b = new kf4("imageFormat", h50.o(fhg.h(mkg.class, new hig(1))));
+    public static final kf4 c = new kf4("originalImageSize", h50.o(fhg.h(mkg.class, new hig(2))));
+    public static final kf4 d = new kf4("compressedImageSize", h50.o(fhg.h(mkg.class, new hig(3))));
+    public static final kf4 e = new kf4("isOdmlImage", h50.o(fhg.h(mkg.class, new hig(4))));
 
-    public static synchronized eeh a(ldh ldhVar) {
-        eeh eehVar;
-        synchronized (qfh.class) {
-            c9h c9hVar = a;
-            if (c9hVar == null) {
-                c9hVar = new c9h((byte) 2);
-                a = c9hVar;
-            }
-            eehVar = (eeh) c9hVar.c(ldhVar);
-        }
-        return eehVar;
-    }
-
-    public static /* synthetic */ boolean b(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, dfh dfhVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(dfhVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(dfhVar) != obj && atomicReferenceFieldUpdater.get(dfhVar) != obj) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static synchronized eeh c() {
-        eeh a2;
-        synchronized (qfh.class) {
-            a2 = a(new ldh());
-        }
-        return a2;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        s5i s5iVar = (s5i) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, s5iVar.a);
+        nz7Var.a(c, s5iVar.b);
+        nz7Var.a(d, null);
+        nz7Var.a(e, null);
     }
 }

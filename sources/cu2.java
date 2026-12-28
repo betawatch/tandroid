@@ -1,11 +1,69 @@
 // default package
 
-import android.animation.ObjectAnimator;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class cu2 {
-    public static void a(ObjectAnimator objectAnimator, boolean z) {
-        objectAnimator.setAutoCancel(z);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class cu2 extends au2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
+
+    public cu2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
+    }
+
+    @Override // au2
+    public final boolean b(SharedPreferences.Editor editor, y9c y9cVar) {
+        if (!(y9cVar instanceof cac)) {
+            return false;
+        }
+        float f = (float) ((cac) y9cVar).value;
+        if (Float.isNaN(f) || Float.isInfinite(f)) {
+            return false;
+        }
+        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+        if (max == this.f) {
+            return false;
+        }
+        this.f = max;
+        editor.putFloat(e(), max);
+        return true;
+    }
+
+    @Override // au2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        float f = this.f;
+        float f2 = this.d;
+        if (f == f2) {
+            return false;
+        }
+        this.f = f2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // au2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            tg4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final float f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

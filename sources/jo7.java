@@ -1,47 +1,27 @@
 // default package
 
-import android.app.Activity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jo7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ df c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jo7 {
+    public final swe a;
+    public final bxe b;
+    public final axe c;
+    public final j1f d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public dt4 h;
 
-    public /* synthetic */ jo7(Activity activity, df dfVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = dfVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        df dfVar = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        dfVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        lk4.g(e, true);
-                    }
-                }
-                break;
-            default:
-                try {
-                    if (!activity.isFinishing()) {
-                        dfVar.dismiss();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                    return;
-                }
-                break;
-        }
+    public jo7(swe sweVar, bxe bxeVar, axe axeVar) {
+        this.a = sweVar;
+        this.b = bxeVar;
+        this.c = axeVar;
+        int i = sweVar.b;
+        dt4 dt4Var = sweVar.g;
+        this.e = i == 2;
+        this.f = Objects.equals(dt4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(dt4Var.t) ? new j1f() : null;
     }
 }

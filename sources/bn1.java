@@ -1,49 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bn1 extends an1 {
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bn1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final char b;
+    public final /* synthetic */ yv1 b;
 
-    public /* synthetic */ bn1(char c, byte b) {
+    public /* synthetic */ bn1(yv1 yv1Var, byte b) {
         this.a = b;
-        this.b = c;
+        this.b = yv1Var;
     }
 
-    @Override // en1
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // an1, en1
-    public final en1 c() {
-        switch (this.a) {
-            case 0:
-                return new bn1(this.b, (byte) 1);
-            default:
-                return new bn1(this.b, (byte) 0);
-        }
-    }
-
-    public final String toString() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        char c = this.b;
+        yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                return "CharMatcher.is('" + en1.d(c) + "')";
+                yv1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1Var.md();
+                break;
+            case 1:
+                yv1Var.nb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1Var.W7();
+                break;
+            case 2:
+                yv1Var.nb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1Var.W7();
+                break;
+            case 3:
+                yv1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1Var.md();
+                break;
             default:
-                return "CharMatcher.isNot('" + en1.d(c) + "')";
+                yv1Var.j9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pu1 pu1Var = yv1Var.q1;
+                if (pu1Var != null) {
+                    pu1Var.invalidate();
+                    yv1Var.E0.invalidate();
+                    break;
+                }
+                break;
         }
     }
 }

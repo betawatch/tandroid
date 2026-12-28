@@ -1,31 +1,24 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class fd3 extends p13 {
-    public Object a;
-    public Object b;
-    public Serializable c;
-    public ap9 d;
-    public boolean e;
-    public int f;
-    public /* synthetic */ Object h;
-    public final /* synthetic */ kd3 n;
-    public int r;
+public final class fd3 implements dv3 {
+    public final bv3 a;
+    public yu3 b;
+    public boolean c;
+    public final /* synthetic */ gd3 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fd3(kd3 kd3Var, p13 p13Var) {
-        super(p13Var);
-        this.n = kd3Var;
+    public fd3(gd3 gd3Var, bv3 bv3Var) {
+        this.d = gd3Var;
+        this.a = bv3Var;
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= TLObject.FLAG_31;
-        return this.n.h(false, this);
+    @Override // dv3
+    public final void release() {
+        Handler handler = this.d.N;
+        handler.getClass();
+        t7f.c0(handler, new ed3((Object) this, (byte) 0));
     }
 }

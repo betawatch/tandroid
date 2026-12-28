@@ -1,42 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class jyb implements hyb {
-    public static final d70 d = new d70(7);
-    public final Object a = new Object();
-    public volatile hyb b;
-    public Object c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public jyb(hyb hybVar) {
-        this.b = hybVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class jyb extends yxb {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "dialogCommunity";
     }
 
-    @Override // hyb
-    public final Object get() {
-        hyb hybVar = this.b;
-        d70 d70Var = d;
-        if (hybVar != d70Var) {
-            synchronized (this.a) {
-                if (this.b != d70Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = d70Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 4);
+        this.community_id = inputSerializedData.readInt64(z);
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-141948557);
+        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.community_id);
+        this.notify_settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,44 +1,47 @@
 // default package
 
-import android.view.View;
-import android.widget.RelativeLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xy8 extends RelativeLayout {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final class xy8 implements if2 {
+    public final /* synthetic */ tub a;
+    public final /* synthetic */ lf2 b;
+    public final /* synthetic */ ProfileActivity c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xy8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
-        super(popupNotificationActivity2);
-        this.a = popupNotificationActivity;
+    public xy8(ProfileActivity profileActivity, tub tubVar, lf2 lf2Var) {
+        this.c = profileActivity;
+        this.a = tubVar;
+        this.b = lf2Var;
     }
 
-    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTag() instanceof String) {
-                int left = childAt.getLeft();
-                PopupNotificationActivity popupNotificationActivity = this.a;
-                childAt.layout(left, an.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
-            }
+    @Override // if2
+    public final void a(qzc qzcVar) {
+        ProfileActivity profileActivity = this.c;
+        profileActivity.P.m(-profileActivity.i1, qzcVar, profileActivity.I2.megagroup ? 10 : 9);
+    }
+
+    @Override // if2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        tub tubVar;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        qzc b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
+        if (b2 == null || (tubVar = this.a) == null || profileActivity.h1 == 0) {
+            return;
         }
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
-        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getTag() instanceof String) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - an.M(3.0f), TLObject.FLAG_30));
+        lf2 lf2Var = this.b;
+        if (!lf2Var.U || lf2Var.getParentLayout() == null) {
+            return;
+        }
+        for (e eVar : lf2Var.getParentLayout().getFragmentStack()) {
+            if (eVar instanceof jh1) {
+                jh1 jh1Var = (jh1) eVar;
+                jh1Var.h1();
+                nm.h3(new o28(jh1Var, b2, tubVar, (byte) 25));
+                return;
             }
         }
     }

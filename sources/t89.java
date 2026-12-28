@@ -1,41 +1,46 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t89 implements rz5 {
-    public final /* synthetic */ Runnable[] a;
-
-    public t89(Runnable[] runnableArr) {
-        this.a = runnableArr;
-    }
-
-    @Override // rz5
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.A()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                qi9 x = imageReceiver.x();
-                if (x == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (x.u()) {
-                    x.C0 = new e89(runnableArr, (byte) 3);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
-            }
-        }
-    }
-
-    @Override // rz5
-    public final void v(ImageReceiver imageReceiver) {
-    }
-
-    @Override // rz5
-    public final void N(int i, Drawable drawable) {
-    }
+public final class t89 {
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public t79 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public cn c;
+    public cn d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

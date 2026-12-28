@@ -1,29 +1,38 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qs5 extends jj0 {
-    public final List d;
-    public final long e;
+public final class qs5 {
+    public static final ms8 c = new ms8("|S||P|");
+    public static final ms8 d = new ms8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final d26 a;
+    public final String b;
 
-    public qs5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
-    }
-
-    @Override // lz6
-    public final long i0() {
-        a();
-        dt5 dt5Var = (dt5) this.d.get((int) this.c);
-        return this.e + dt5Var.e + dt5Var.c;
-    }
-
-    @Override // lz6
-    public final long y() {
-        a();
-        return this.e + ((dt5) this.d.get((int) this.c)).e;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
+    
+        if (r1.isEmpty() != false) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qs5(dn4 dn4Var) {
+        dn4Var.a();
+        this.a = new d26(dn4Var.a, "com.google.android.gms.appid");
+        dn4Var.a();
+        sn4 sn4Var = dn4Var.c;
+        String str = sn4Var.e;
+        if (str == null) {
+            dn4Var.a();
+            str = sn4Var.b;
+            if (str.startsWith("1:") || str.startsWith("2:")) {
+                String[] split = str.split(":");
+                if (split.length == 4) {
+                    str = split[1];
+                }
+                str = null;
+            }
+        }
+        this.b = str;
     }
 }

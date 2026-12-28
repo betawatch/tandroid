@@ -1,80 +1,58 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class w9f extends xce implements ListIterator {
-    public final int b;
-    public int c;
-    public final y9f d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w9f(y9f y9fVar, int i) {
-        super((byte) 1);
-        int size = y9fVar.size();
-        if (i < 0 || i > size) {
-            av3.f(qah.c(i, size, "index"));
-            throw null;
+public final class w9f implements i38, ff8, veg, zgi, xh9 {
+    public static final t9h a(Object obj, Object obj2) {
+        t9h t9hVar = (t9h) obj;
+        t9h t9hVar2 = (t9h) obj2;
+        if (!t9hVar2.isEmpty()) {
+            if (!t9hVar.a) {
+                if (t9hVar.isEmpty()) {
+                    t9hVar = new t9h();
+                } else {
+                    t9h t9hVar3 = new t9h(t9hVar);
+                    t9hVar3.a = true;
+                    t9hVar = t9hVar3;
+                }
+            }
+            t9hVar.c();
+            if (!t9hVar2.isEmpty()) {
+                t9hVar.putAll(t9hVar2);
+            }
         }
-        this.b = size;
-        this.c = i;
-        this.d = y9fVar;
+        return t9hVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            we5.n();
-            return null;
+    @Override // xh9
+    public final void accept(Object obj, Object obj2) {
+        neh nehVar = (neh) ((aji) obj).k();
+        z0h z0hVar = new z0h((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = pjg.a;
+        obtain.writeStrongBinder(z0hVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            nehVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    @Override // veg
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            we5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // ff8
+    public final /* bridge */ /* synthetic */ Object f(km9 km9Var) {
+        return null;
     }
 }

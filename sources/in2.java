@@ -1,43 +1,109 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* loaded from: classes.dex */
-public final class in2 {
-    public static final zp j = new zp("ClearcutLogger.API", new d46(10), new xp());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final mhg f;
-    public final zi4 g;
-    public final m9h h;
-    public final shh i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class in2 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public in2(Context context) {
-        zi4 zi4Var = new zi4(context, j, null, new yn2((byte) 14));
-        m9h m9hVar = m9h.c;
-        shh shhVar = new shh(context);
-        this.e = -1;
-        mhg mhgVar = mhg.b;
-        this.f = mhgVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
+    static {
+        c3f.h(new in2());
+    }
+
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        jn2 jn2Var = (jn2) view;
+        boolean z2 = false;
+        jn2Var.setGrid(d3fVar.v == 1);
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) d3fVar.H;
+        TextView textView = jn2Var.d;
+        TextView textView2 = jn2Var.c;
+        cg0 cg0Var = jn2Var.b;
+        yt5 yt5Var = null;
+        if (TextUtils.isEmpty(nftitem.name)) {
+            textView2.setText(ki6.M0(2131742619, null));
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
+            int indexOf = nftitem.name.indexOf(35);
+            if (indexOf >= 0) {
+                spannableStringBuilder.setSpan(new hn2(), indexOf, spannableStringBuilder.length(), 33);
+            }
+            textView2.setText(spannableStringBuilder);
         }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = zi4Var;
-        this.h = m9hVar;
-        this.f = mhgVar;
-        this.i = shhVar;
+        String b2 = jn2.b(nftitem, "Model");
+        String b3 = jn2.b(nftitem, "Backdrop");
+        if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
+            textView.setText(nftitem.description);
+        } else {
+            textView.setText(ki6.V(null, null, 2131742617, b2, b3));
+        }
+        yt5 c = jn2.c(nftitem, !jn2Var.f);
+        int u0 = aje.u0(aje.s6, jn2Var.a);
+        Drawable mutate = jn2Var.getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+        ShapeDrawable Z = aje.Z(nm.M(jn2Var.f ? 11.0f : 8.0f), aje.q1(0.1f, u0));
+        vo2 vo2Var = new vo2(Z, mutate);
+        jn2Var.h = mutate;
+        jn2Var.n = Z;
+        jn2Var.r = u0;
+        if (c == null) {
+            cg0Var.setImageDrawable(vo2Var);
+        } else if (jn2Var.f) {
+            if (nftitem.image_small != null && nftitem.image != null) {
+                yt5Var = jn2.c(nftitem, true);
+            }
+            cg0Var.a.X(c, "160_160", yt5Var, "100_100", vo2Var, 0L, null, nftitem, 0);
+            cg0Var.f();
+        } else {
+            cg0Var.m(c, "46_46", vo2Var, nftitem);
+        }
+        if (z && !jn2Var.f) {
+            z2 = true;
+        }
+        jn2Var.e = z2;
+        jn2Var.updateColors();
+        jn2Var.invalidate();
+    }
+
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        if (!e(d3fVar, d3fVar2)) {
+            return false;
+        }
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) d3fVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) d3fVar2.H;
+        if (nftitem != nftitem2) {
+            return nftitem != null && nftitem2 != null && Objects.equals(nftitem.name, nftitem2.name) && Objects.equals(nftitem.image, nftitem2.image) && Objects.equals(nftitem.image_small, nftitem2.image_small) && Objects.equals(nftitem.description, nftitem2.description) && Objects.equals(nftitem.attributes, nftitem2.attributes) && nftitem.extra == nftitem2.extra;
+        }
+        return true;
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new jn2(context, wieVar);
+    }
+
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) d3fVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) d3fVar2.H;
+        return (nftitem == null || nftitem2 == null) ? nftitem == nftitem2 : TextUtils.equals(nftitem.address, nftitem2.address);
+    }
+
+    @Override // c3f
+    public final boolean f() {
+        return true;
     }
 }

@@ -1,36 +1,89 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class og8 extends View implements ypd {
-    public Paint a;
-    public Paint b;
-    public float c;
+public final class og8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public ou5 c;
+    public ng8 d;
+    public boolean e;
+    public boolean f;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.L(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.M(-1, false);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(ki6.M0(2131751621, null));
+        this.actionBar.setActionBarMenuOnItemClick(new fz5(this, (byte) 21));
+        this.actionBar.y().g(1, R.drawable.ic_ab_done, nm.M(56.0f), ki6.M0(2131751277, null));
+        ng8 ng8Var = new ng8(this, context);
+        this.d = ng8Var;
+        this.fragmentView = ng8Var;
+        ng8Var.K = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            this.a.setColor(fqd.v0(null, fqd.Pi, false));
-            this.b.setColor(fqd.v0(null, fqd.Qi, false));
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!mq1.u(string)) {
+                return false;
+            }
+            if (nm.S1()) {
+                max = nm.M(520.0f);
+            } else {
+                Point point = nm.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = xt5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
         }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class nvf implements f68 {
-    public static final nvf a = new nvf();
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        uwb.w(uwb.p(vif.class, new ohf(1)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class nvf extends TLObject {
+    public final ArrayList a = new ArrayList();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            ovf ovfVar = new ovf();
+            ovfVar.readParams(inputSerializedData, z);
+            if (TextUtils.isEmpty(ovfVar.b)) {
+                return;
+            }
+            this.a.add(ovfVar);
+        }
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((ovf) arrayList.get(i)).serializeToStream(outputSerializedData);
         }
-        throw null;
     }
 }

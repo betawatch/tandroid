@@ -1,90 +1,92 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xz7 extends ss8 {
-    public ImageReceiver a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ hh7 c;
-    public final /* synthetic */ k08 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xz7 {
+    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
+    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
+    public ByteBuffer a;
+    public int b;
+    public int c;
 
-    public xz7(k08 k08Var, int i, hh7 hh7Var) {
-        this.d = k08Var;
-        this.b = i;
-        this.c = hh7Var;
-    }
-
-    @Override // ss8, ys8
-    public final void C() {
-        ImageReceiver imageReceiver = this.a;
-        if (imageReceiver != null) {
-            imageReceiver.u0(true, true);
+    public xz7(ByteBuffer byteBuffer, byte b) {
+        switch (b) {
+            case 2:
+                this.c = 0;
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
+                break;
+            default:
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
+                break;
         }
-        this.a = null;
     }
 
-    @Override // ss8, ys8
-    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (hh7Var != null) {
-            k08 k08Var = this.d;
-            g08[] g08VarArr = k08Var.b;
-            int length = g08VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
-                }
-                f08 f08Var = g08VarArr[i2].h;
-                if (f08Var != null && f08Var.K) {
-                    for (int i3 = 0; i3 < f08Var.getChildCount(); i3++) {
-                        View childAt = f08Var.getChildAt(i3);
-                        if (childAt instanceof ph4) {
-                            ph4 ph4Var = (ph4) childAt;
-                            ArrayList<hh7> media = ph4Var.getMedia();
-                            int i4 = 0;
-                            while (i4 < media.size()) {
-                                hh7 hh7Var2 = media.get(i4);
-                                if (hh7Var2.i1() == hh7Var.i1() && hh7.E0(hh7Var2.k) == hh7.E0(hh7Var.k)) {
-                                    ArrayList arrayList = ph4Var.Q;
-                                    vg0 vg0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (vg0) arrayList.get(i4);
-                                    if (vg0Var != null && vg0Var.isAttachedToWindow() && vg0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        vg0Var.getLocationInWindow(iArr);
-                                        zs8 zs8Var = new zs8();
-                                        zs8Var.b = iArr[0];
-                                        zs8Var.c = iArr[1];
-                                        zs8Var.d = f08Var;
-                                        f08Var.getLocationInWindow(iArr);
-                                        zs8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = vg0Var.getImageReceiver();
-                                        zs8Var.a = imageReceiver;
-                                        zs8Var.e = imageReceiver.o();
-                                        zs8Var.h = zs8Var.a.y();
-                                        zs8Var.f = hh7.E0(hh7Var.k);
-                                        zs8Var.j = k08Var.R0();
-                                        this.a = zs8Var.a;
-                                        return zs8Var;
-                                    }
-                                } else {
-                                    i4++;
-                                }
-                            }
-                        }
-                    }
-                }
-                i2++;
+    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
+        byteBuffer.put((byte) 79);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 83);
+        byteBuffer.put((byte) 0);
+        byteBuffer.put(z ? (byte) 2 : (byte) 0);
+        byteBuffer.putLong(j);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(i);
+        byteBuffer.putInt(0);
+        byteBuffer.put(i1i.a(i2));
+    }
+
+    public final int a(int i) {
+        int a;
+        ByteBuffer byteBuffer = this.a;
+        int i2 = this.b;
+        int i3 = byteBuffer.get((this.c / 8) + i2);
+        if (i3 < 0) {
+            i3 += 256;
+        }
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i <= i5) {
+            a = ((i3 << (i4 % 8)) & yv7.d4) >> ((i5 - i) + (i4 % 8));
+            this.c = i4 + i;
+        } else {
+            int i6 = i - i5;
+            a = (a(i5) << i6) + a(i6);
+        }
+        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
+        return a;
+    }
+
+    public final boolean b() {
+        return a(1) == 1;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = this.b;
+        ByteBuffer byteBuffer = this.a;
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i2 <= i5) {
+            int i6 = byteBuffer.get((i4 / 8) + i3);
+            if (i6 < 0) {
+                i6 += 256;
             }
+            int i7 = i6 + (i << (i5 - i2));
+            int i8 = (this.c / 8) + i3;
+            if (i7 > 127) {
+                i7 -= 256;
+            }
+            byteBuffer.put(i8, (byte) i7);
+            this.c += i2;
+        } else {
+            int i9 = i2 - i5;
+            c(i >> i9, i5);
+            c(i & ((1 << i9) - 1), i9);
         }
-        return null;
-    }
-
-    @Override // ss8, ys8
-    public final void Y(qx1 qx1Var) {
-        this.d.K1(qx1Var, this.b, this.c);
+        int i10 = this.c;
+        byteBuffer.position((i10 / 8) + i3 + (i10 % 8 <= 0 ? 0 : 1));
     }
 }

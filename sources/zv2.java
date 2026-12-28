@@ -1,67 +1,71 @@
 // default package
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class zv2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+public final class zv2 extends tfe {
+    public final /* synthetic */ byte e0 = 1;
+    public final /* synthetic */ Object f0;
 
-    public static xv2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str == null || (c = c(str)) == null) {
-            return null;
-        }
-        if (num == null) {
-            num = (Integer) c.first;
-        }
-        yv2 yv2Var = new yv2(num.intValue(), 0);
-        if (num2 == null) {
-            num2 = (Integer) c.second;
-        }
-        yv2 yv2Var2 = new yv2(num2.intValue(), 1);
-        xv2 xv2Var = new xv2();
-        xv2Var.c = yv2Var;
-        xv2Var.d = yv2Var2;
-        return xv2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zv2(bw2 bw2Var, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.f0 = bw2Var;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
+    @Override // tfe, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int M = nm.M(21.0f);
+                bw2 bw2Var = (bw2) obj;
+                int measuredHeight = (getMeasuredHeight() - bw2Var.Y.getMeasuredHeight()) / 2;
+                cg0 cg0Var = bw2Var.Y;
+                cg0Var.layout(M, measuredHeight, cg0Var.getMeasuredWidth() + M, bw2Var.Y.getMeasuredHeight() + measuredHeight);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                int M2 = nm.M(21.0f);
+                int measuredHeight2 = getMeasuredHeight();
+                PrivacyControlActivity privacyControlActivity = ((aw8) obj).d;
+                int measuredHeight3 = (measuredHeight2 - privacyControlActivity.A0.getMeasuredHeight()) / 2;
+                cg0 cg0Var2 = privacyControlActivity.A0;
+                cg0Var2.layout(M2, measuredHeight3, cg0Var2.getMeasuredWidth() + M2, privacyControlActivity.A0.getMeasuredHeight() + measuredHeight3);
+                break;
         }
-        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    r3 = i >= 0 ? i : -1;
-                    split = str.split("\u200d");
-                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
-                        return null;
-                    }
-                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
-                        return null;
-                    }
-                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
-                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
-                    }
-                    return null;
-                }
-            }
-            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
+    @Override // tfe, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                bw2 bw2Var = (bw2) obj;
+                bw2Var.Y.measure(View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30));
+                bw2Var.Y.setRoundRadius(nm.M(30.0f));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                PrivacyControlActivity privacyControlActivity = ((aw8) obj).d;
+                privacyControlActivity.A0.measure(View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30));
+                privacyControlActivity.A0.setRoundRadius(nm.M(30.0f));
+                break;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length == 2 ? null : null;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zv2(aw8 aw8Var, Activity activity) {
+        super(activity);
+        this.f0 = aw8Var;
     }
 }

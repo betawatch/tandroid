@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class at4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ft4 b;
-    public final /* synthetic */ sw9 c;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-    public /* synthetic */ at4(ft4 ft4Var, sw9 sw9Var, byte b) {
-        this.a = b;
-        this.b = ft4Var;
-        this.c = sw9Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class at4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final wie d;
+
+    public at4(int i, wie wieVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = wieVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sw9 sw9Var = this.c;
-        ft4 ft4Var = this.b;
-        ft4Var.getClass();
-        switch (b) {
-            case 0:
-                an.i3(new at4(ft4Var, sw9Var, (byte) 1), 320L);
-                break;
-            default:
-                sw9Var.a(new dq3(ft4Var, (byte) 9));
-                break;
+    @Override // android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = aje.q1(this.c, aje.u0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
         }
+    }
+
+    public at4(int i) {
+        this(i, null);
     }
 }

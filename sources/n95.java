@@ -1,33 +1,16 @@
 // default package
 
-import android.opengl.GLES20;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n95 {
-    public static final n95 e = new n95(-1, -1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n95 {
+    public final /* synthetic */ c a;
+    public final /* synthetic */ TL_wallet.walletTransaction b;
 
-    public n95(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public final void a() {
-        int i = this.a;
-        if (i != -1) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            qkf.d();
-        }
-        int i2 = this.b;
-        if (i2 != -1) {
-            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
-            qkf.d();
-        }
+    public /* synthetic */ n95(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

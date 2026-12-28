@@ -1,395 +1,90 @@
 // default package
 
-import android.security.keystore.KeyGenParameterSpec;
-import android.text.TextUtils;
-import android.util.Pair;
-import j$.util.Collection;
-import j$.util.stream.Collectors;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.security.KeyStore;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.GCMParameterSpec;
+import android.app.Activity;
+import java.lang.ref.WeakReference;
 import org.json.JSONObject;
-import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fw0 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public String e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fw0 implements uv7, vv7 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    public fw0(int i, long j, long j2, boolean z) {
-        this.a = i;
-        this.b = j2;
-        this.c = j;
-        this.d = z;
+    public fw0(yv7 yv7Var, uv7 uv7Var) {
+        this.a = (byte) 2;
+        this.b = new fha(yv7Var, this);
+        this.c = new WeakReference(uv7Var);
     }
 
-    public static File b() {
-        try {
-            File filesDir = a.b.getFilesDir();
-            if (filesDir != null) {
-                File file = new File(filesDir, "apps_storage/");
-                file.mkdirs();
-                if (filesDir.exists() || filesDir.mkdirs()) {
-                    if (filesDir.canWrite()) {
-                        return file;
+    @Override // vv7
+    public final void a() {
+        ((fha) this.b).a();
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        dz0 dz0Var;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                if (i == 316) {
+                    int intValue = ((Integer) objArr[0]).intValue();
+                    int[] iArr = (int[]) objArr[2];
+                    if (intValue == 5000) {
+                        yv7.e().n(this, yv7.m5);
+                        hx0 hx0Var = (hx0) obj;
+                        if (iArr[0] != 0) {
+                            hx0Var.u((ex0) obj2, "scan_qr_popup_closed", new JSONObject());
+                            break;
+                        } else {
+                            Activity activity = hx0Var.d0;
+                            if (activity != null) {
+                                hx0Var.k0 = bc1.r0(activity, 3, new yu9((Object) hx0Var, (byte) 12));
+                                break;
+                            }
+                        }
                     }
                 }
-            }
-        } catch (Exception unused) {
-        }
-        return new File("");
-    }
-
-    public static SecretKey g() {
-        KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-        keyStore.load(null);
-        if (!keyStore.containsAlias("MiniAppsKey")) {
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            keyGenerator.init(new KeyGenParameterSpec.Builder("MiniAppsKey", 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(false).build());
-            keyGenerator.generateKey();
-        }
-        return (SecretKey) keyStore.getKey("MiniAppsKey", null);
-    }
-
-    public static HashMap i() {
-        HashMap hashMap = new HashMap();
-        try {
-            File file = new File(b(), "secure_config.json");
-            FileInputStream fileInputStream = new FileInputStream(file);
-            try {
-                byte[] bArr = new byte[(int) file.length()];
-                fileInputStream.read(bArr);
-                fileInputStream.close();
-                JSONObject jSONObject = new JSONObject(new String(bArr));
-                Iterator<String> keys = jSONObject.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    JSONObject jSONObject2 = jSONObject.getJSONObject(next);
-                    ew0 ew0Var = new ew0();
-                    ew0Var.a = next;
-                    ew0Var.b = jSONObject2.getLong("user_id");
-                    ew0Var.c = jSONObject2.getString("user_name");
-                    ew0Var.d = jSONObject2.getLong("created_at");
-                    ew0Var.e = jSONObject2.getLong("edited_at");
-                    hashMap.put(next, ew0Var);
-                }
-                return hashMap;
-            } catch (OutOfMemoryError e) {
-                lk4.g(e, true);
-                throw new RuntimeException("QUOTA_EXCEEDED");
-            }
-        } catch (Exception e2) {
-            lk4.g(e2, true);
-            return hashMap;
-        }
-    }
-
-    public static void k(HashMap hashMap) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            for (Map.Entry entry : hashMap.entrySet()) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("user_id", ((ew0) entry.getValue()).b);
-                jSONObject2.put("user_name", ((ew0) entry.getValue()).c);
-                jSONObject2.put("created_at", ((ew0) entry.getValue()).d);
-                jSONObject2.put("edited_at", ((ew0) entry.getValue()).e);
-                jSONObject.put((String) entry.getKey(), jSONObject2);
-            }
-            File file = new File(b(), "secure_config.json");
-            byte[] bytes = jSONObject.toString().getBytes();
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            fileOutputStream.write(bytes);
-            fileOutputStream.close();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    public final byte[] a(File file) {
-        byte[] bArr;
-        FileInputStream fileInputStream = new FileInputStream(file);
-        int length = (int) file.length();
-        boolean z = this.d;
-        if (z) {
-            int read = fileInputStream.read();
-            bArr = new byte[read];
-            length = (length - 1) - read;
-            fileInputStream.read(bArr);
-        } else {
-            bArr = null;
-        }
-        try {
-            byte[] bArr2 = new byte[length];
-            fileInputStream.read(bArr2);
-            fileInputStream.close();
-            if (!z) {
-                return bArr2;
-            }
-            try {
-                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-                cipher.init(2, g(), new GCMParameterSpec(128, bArr));
-                return cipher.doFinal(bArr2);
-            } catch (Exception e) {
-                lk4.g(e, true);
-                this.l(file, "{}".getBytes());
-                zq4.h("UNKNOWN_ERROR");
-                return null;
-            }
-        } catch (OutOfMemoryError e2) {
-            lk4.g(e2, true);
-            zq4.h("QUOTA_EXCEEDED");
-            return null;
-        }
-    }
-
-    public final File c() {
-        long j;
-        if (this.d && TextUtils.isEmpty(this.e)) {
-            HashMap i = i();
-            Iterator it = i.entrySet().iterator();
-            while (true) {
-                boolean hasNext = it.hasNext();
-                j = this.c;
-                if (!hasNext) {
+                break;
+            case 1:
+                if (i == 284) {
+                    ((ze) obj2).dismiss();
+                    yv7.e().n(this, i);
+                    nm.i3(new xy5(this, (byte) 1), 100L);
                     break;
                 }
-                Map.Entry entry = (Map.Entry) it.next();
-                if (((ew0) entry.getValue()).b == j) {
-                    this.e = (String) entry.getKey();
+                break;
+            case 2:
+                uv7 uv7Var = (uv7) ((WeakReference) obj).get();
+                if (uv7Var == null) {
+                    tg4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                    a();
+                    break;
+                } else {
+                    uv7Var.didReceivedNotification(i, i2, objArr);
                     break;
                 }
-            }
-            if (TextUtils.isEmpty(this.e)) {
-                String uuid = UUID.randomUUID().toString();
-                this.e = uuid;
-                ew0 ew0Var = new ew0();
-                ew0Var.a = uuid;
-                ew0Var.b = j;
-                ew0Var.c = cm3.l(aee.h(this.a).f());
-                long currentTimeMillis = System.currentTimeMillis();
-                ew0Var.e = currentTimeMillis;
-                ew0Var.d = currentTimeMillis;
-                i.put(this.e, ew0Var);
-                k(i);
-            }
-        }
-        return d(this.e);
-    }
-
-    public final File d(String str) {
-        File b = b();
-        StringBuilder sb = new StringBuilder();
-        long j = this.c;
-        boolean z = this.d;
-        Object obj = str;
-        if (!z) {
-            obj = Long.valueOf(j);
-        }
-        sb.append(obj);
-        sb.append("_");
-        long j2 = this.b;
-        sb.append(j2);
-        sb.append(z ? "_s" : "");
-        File file = new File(b, sb.toString());
-        File b2 = b();
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(j2);
-        sb2.append(z ? "_s" : "");
-        File file2 = new File(b2, sb2.toString());
-        if (!file.exists() && file2.exists()) {
-            file2.renameTo(file);
-            return file;
-        }
-        if (z) {
-            File file3 = new File(b(), j + "_" + j2 + "_s");
-            if (!file.exists() && file3.exists()) {
-                file3.renameTo(file);
-            }
-        }
-        return file;
-    }
-
-    public final JSONObject e(File file) {
-        if (!file.exists() || file.length() > 5242880) {
-            return new JSONObject();
-        }
-        try {
-            return new JSONObject(new String(a(file)));
-        } catch (Exception e) {
-            lk4.g(e, true);
-            return new JSONObject();
-        }
-    }
-
-    public final Pair f(String str) {
-        JSONObject e = e(c());
-        String optString = e.optString(str);
-        boolean z = false;
-        if (this.d && optString == null && !e.keys().hasNext()) {
-            HashSet hashSet = new HashSet();
-            for (int i = 0; i < 4; i++) {
-                aee h = aee.h(i);
-                if (h.o()) {
-                    hashSet.add(Long.valueOf(h.e()));
-                }
-            }
-            Iterator it = ((Set) Collection.-EL.stream(i().values()).filter(new cw0(hashSet, (byte) 0)).collect(Collectors.toSet())).iterator();
-            while (true) {
-                if (!it.hasNext()) {
+            default:
+                if (i == 230 && ((boolean[]) obj2)[0] && (dz0Var = ((dz0[]) obj)[0]) != null) {
+                    dz0Var.dismiss();
                     break;
                 }
-                try {
-                    File d = d(((ew0) it.next()).a);
-                    if (d.exists() && e(d).has(str)) {
-                        z = true;
-                        break;
-                    }
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                }
-            }
-        }
-        return new Pair(optString, Boolean.valueOf(z));
-    }
-
-    public final ArrayList h(String str) {
-        if (e(c()).keys().hasNext()) {
-            zq4.h("STORAGE_NOT_EMPTY");
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < 4; i++) {
-            aee h = aee.h(i);
-            if (h.o()) {
-                hashSet.add(Long.valueOf(h.e()));
-            }
-        }
-        for (ew0 ew0Var : (Set) Collection.-EL.stream(i().values()).filter(new cw0(hashSet, (byte) 1)).collect(Collectors.toSet())) {
-            try {
-                File d = d(ew0Var.a);
-                if (d.exists() && e(d).has(str)) {
-                    arrayList.add(ew0Var);
-                }
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-        }
-        return arrayList;
-    }
-
-    public final void j(String str) {
-        if (e(c()).keys().hasNext()) {
-            zq4.h("STORAGE_NOT_EMPTY");
-            return;
-        }
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < 4; i++) {
-            aee h = aee.h(i);
-            if (h.o()) {
-                hashSet.add(Long.valueOf(h.e()));
-            }
-        }
-        HashMap i2 = i();
-        ew0 ew0Var = (ew0) i2.get(str);
-        if (ew0Var == null) {
-            zq4.h("STORAGE_NOT_FOUND");
-            return;
-        }
-        ew0Var.b = this.c;
-        ew0Var.c = cm3.l(aee.h(this.a).f());
-        ew0Var.e = System.currentTimeMillis();
-        k(i2);
-        this.e = ew0Var.a;
-    }
-
-    public final void l(File file, byte[] bArr) {
-        FileOutputStream fileOutputStream = new FileOutputStream(file);
-        if (this.d) {
-            try {
-                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-                cipher.init(1, g());
-                byte[] iv = cipher.getIV();
-                fileOutputStream.write(iv.length);
-                fileOutputStream.write(iv);
-                bArr = cipher.doFinal(bArr);
-            } catch (Exception e) {
-                lk4.g(e, true);
-                zq4.h("UNKNOWN_ERROR");
-                return;
-            }
-        }
-        fileOutputStream.write(bArr);
-        fileOutputStream.close();
-    }
-
-    public final void m(JSONObject jSONObject) {
-        try {
-            byte[] bytes = jSONObject.toString().getBytes();
-            if (bytes.length > 5242880) {
-                zq4.h("QUOTA_EXCEEDED");
-                return;
-            }
-            try {
-                l(c(), bytes);
-            } catch (Exception e) {
-                lk4.g(e, true);
-                zq4.h("UNKNOWN_ERROR");
-            }
-        } catch (Exception e2) {
-            lk4.g(e2, true);
-            zq4.h("UNKNOWN_ERROR");
-        } catch (OutOfMemoryError e3) {
-            lk4.g(e3, true);
-            zq4.h("QUOTA_EXCEEDED");
+                break;
         }
     }
 
-    public final void n(String str, String str2) {
-        if (str2.length() + str.length() > 5242880) {
-            zq4.h("QUOTA_EXCEEDED");
-            return;
-        }
-        JSONObject e = e(c());
-        try {
-            e.put(str, str2);
-            int length = e.length();
-            boolean z = this.d;
-            if (length > 10 && z) {
-                zq4.h("QUOTA_EXCEEDED");
-                return;
-            }
-            m(e);
-            if (z) {
-                try {
-                    HashMap i = i();
-                    ew0 ew0Var = (ew0) i.get(this.e);
-                    if (ew0Var != null) {
-                        ew0Var.e = System.currentTimeMillis();
-                        k(i);
-                    }
-                } catch (Exception unused) {
-                }
-            }
-        } catch (Exception e2) {
-            lk4.g(e2, true);
-            zq4.h("UNKNOWN_ERROR");
-        }
+    public /* synthetic */ fw0(uv7 uv7Var, Object obj, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.b = obj;
+    }
+
+    public fw0(boolean[] zArr, dz0[] dz0VarArr) {
+        this.a = (byte) 3;
+        this.b = zArr;
+        this.c = dz0VarArr;
     }
 }

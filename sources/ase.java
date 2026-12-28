@@ -1,35 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ase implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fse b;
-    public final /* synthetic */ int c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ ase(fse fseVar, int i, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ase extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dse b;
+
+    public /* synthetic */ ase(dse dseVar, byte b) {
         this.a = b;
-        this.b = fseVar;
-        this.c = i;
+        this.b = dseVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = this.c;
-        fse fseVar = this.b;
+        dse dseVar = this.b;
         switch (b) {
             case 0:
-                an.h3(new ase(fseVar, i, (byte) 2));
+                dseVar.w = 0;
+                dseVar.n.setVisibility(8);
                 break;
             case 1:
-                an.h3(new ase(fseVar, i, (byte) 3));
-                break;
-            case 2:
-                fseVar.c(i);
+                dseVar.w = 0;
                 break;
             default:
-                fseVar.a(i);
+                dseVar.J.setVisibility(8);
                 break;
         }
     }

@@ -1,22 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum kbg implements gyg {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public abstract class kbg {
+    public static final /* synthetic */ int a = 0;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    kbg(int i) {
-        this.a = i;
+    static {
+        kbg.class.getClassLoader();
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + kbg.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

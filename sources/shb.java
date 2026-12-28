@@ -1,29 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class shb implements Runnable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+public final class shb extends qe3 {
+    public final /* synthetic */ xhb F;
 
-    public /* synthetic */ shb(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public shb(xhb xhbVar) {
+        this.F = xhbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j = this.a;
-        int i = this.b;
-        int i2 = this.c;
-        if (j != 0) {
-            bw0.g(i).p(i2, j);
-        } else {
-            tfb.v(i, this.d).W(i2);
-        }
+    @Override // qe3
+    public final void M() {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+    }
+
+    @Override // qe3
+    public final void O() {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+    }
+
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+        xhbVar.f.invalidate();
+    }
+
+    @Override // qe3
+    public final void Q() {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+    }
+
+    @Override // fua
+    public final boolean t(kg9 kg9Var) {
+        return true;
     }
 }

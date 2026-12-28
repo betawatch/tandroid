@@ -1,124 +1,67 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vpd extends Drawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public Object d;
+public final class vpd extends TLMethod {
+    public String about;
+    public b9c bot;
+    public String description;
+    public h3c description_document;
+    public e6c description_photo;
+    private int flags;
+    public String lang_code;
+    public String name;
 
-    public vpd(int i, int i2, int i3) {
-        this.b = i;
-        this.c = i3;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(i);
-        paint.setColor(i2);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        byte b = this.a;
-        int i2 = this.c;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
-                break;
-            default:
-                Rect bounds2 = getBounds();
-                int i3 = this.b;
-                if (i3 != 7) {
-                    if (i3 == 1 || i3 == 6) {
-                        if (i2 <= 0) {
-                            i2 = an.M(20.0f);
-                        }
-                        i = i2;
-                    } else {
-                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
-                    }
-                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, fqd.z);
-                    break;
-                } else {
-                    RectF rectF = (RectF) this.d;
-                    if (rectF == null) {
-                        rectF = new RectF();
-                        this.d = rectF;
-                    }
-                    rectF.set(bounds2);
-                    float M = i2 <= 0 ? an.M(6.0f) : i2;
-                    canvas.drawRoundRect((RectF) this.d, M, M, fqd.z);
-                    break;
-                }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.setBotInfo";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1193502914);
+        int flag = TLObject.setFlag(this.flags, 4, this.bot != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.name != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.about != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.description != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.description_photo != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.description_document != null);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.bot.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicHeight();
+        outputSerializedData.writeString(this.lang_code);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.name);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicWidth();
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.about);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            default:
-                return 0;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.description);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setAlpha(i);
-                break;
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                break;
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document.serializeToStream(outputSerializedData);
         }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public vpd(int i, int i2) {
-        this.b = i;
-        this.c = i2;
     }
 }

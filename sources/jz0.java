@@ -1,27 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class jz0 extends tr0 {
-    public final /* synthetic */ nz0 s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jz0 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ d8f b;
+    public final /* synthetic */ boolean[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jz0(nz0 nz0Var, Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        this.s = nz0Var;
+    public /* synthetic */ jz0(d8f d8fVar, boolean[] zArr) {
+        this.b = d8fVar;
+        this.c = zArr;
     }
 
-    @Override // tr0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.i0 && an.S1() && !an.E && !an.R1()) {
-            Point point = an.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        d8f d8fVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    d8fVar.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    d8fVar.a(Boolean.FALSE);
+                    break;
+                }
+                break;
         }
-        super.onMeasure(i, i2);
+    }
+
+    public /* synthetic */ jz0(boolean[] zArr, d8f d8fVar) {
+        this.c = zArr;
+        this.b = d8fVar;
     }
 }

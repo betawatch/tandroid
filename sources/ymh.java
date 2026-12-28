@@ -1,47 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ymh extends c4 {
-    public static final Parcelable.Creator<ymh> CREATOR = new bqh((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+public final class ymh {
+    public final Long a;
+    public final pmh b;
+    public final olh c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    public static ymh b(s63 s63Var) {
-        ymh ymhVar = new ymh();
-        jf0 jf0Var = (jf0) s63Var.b;
-        ymhVar.a = jf0Var.a;
-        ymhVar.b = jf0Var.b;
-        ymhVar.e = jf0Var.c;
-        ymhVar.c = 0;
-        ymhVar.d = 0L;
-        return ymhVar;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        int i2 = this.a;
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        s4h.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        s4h.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        s4h.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        s4h.s(parcel, r);
+    public /* synthetic */ ymh(ai4 ai4Var) {
+        this.a = (Long) ai4Var.a;
+        this.b = (pmh) ai4Var.b;
+        this.c = (olh) ai4Var.c;
+        this.d = (Integer) ai4Var.d;
+        this.e = (Integer) ai4Var.e;
+        this.f = (Integer) ai4Var.f;
+        this.g = (Integer) ai4Var.h;
     }
 }

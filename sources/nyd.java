@@ -1,44 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum nyd extends izd {
-    public nyd() {
-        super("BeforeDoctypeName", 51);
+public final class nyd extends TLMethod {
+    public ArrayList<Integer> msg_id;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 17));
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        jwd jwdVar = swdVar.m;
-        boolean o = hn1Var.o();
-        oyd oydVar = izd.t0;
-        if (o) {
-            jwdVar.s();
-            swdVar.c = oydVar;
-            return;
-        }
-        char d = hn1Var.d();
-        if (d == 0) {
-            swdVar.m(this);
-            jwdVar.s();
-            jwdVar.e.append((char) 65533);
-            swdVar.c = oydVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d == 65535) {
-                swdVar.l(this);
-                jwdVar.s();
-                swdVar.j();
-                swdVar.c = izd.a;
-                return;
-            }
-            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                return;
-            }
-            jwdVar.s();
-            jwdVar.e.append(d);
-            swdVar.c = oydVar;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getFactCheck";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1177696786);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.msg_id);
     }
 }

@@ -1,56 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lp1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lp1 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ lp1(qx1 qx1Var, int i, int i2, CharacterStyle characterStyle, vf2 vf2Var) {
-        this.d = qx1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = vf2Var;
+    public /* synthetic */ lp1(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                qx1 qx1Var = (qx1) obj3;
-                qx1Var.Gc = i;
-                qx1Var.Hc = b2;
-                qx1Var.Ic = (CharacterStyle) obj2;
-                ((vf2) obj).invalidate();
+                zArr[0] = true;
+                break;
+            case 1:
+                String str = LaunchActivity.I1;
+                zArr[0] = true;
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                zArr[0] = true;
+                break;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                zArr[0] = true;
                 break;
             default:
-                ewe eweVar = (ewe) obj;
-                an.h3(new nke((hwe) obj3, new dwe(((Context) obj2).getApplicationContext(), i, b2, eweVar), eweVar, (byte) 13));
+                zArr[0] = true;
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ lp1(hwe hweVar, Context context, int i, int i2, ewe eweVar) {
-        this.d = hweVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = eweVar;
     }
 }

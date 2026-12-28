@@ -1,126 +1,174 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+import android.os.SystemClock;
+import android.view.WindowManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class mr2 extends FrameLayout {
-    public final ImageView a;
-    public final hp b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class mr2 implements SensorEventListener {
+    public float H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public long L;
+    public final zi6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public mr2(Context context, xn0 xn0Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        y4h.a(this);
-        hp hpVar = new hp(false, true, true);
-        this.b = hpVar;
-        hpVar.u(-9866632);
-        hpVar.w(an.M(9.0f));
-        hpVar.setCallback(this);
-        hpVar.x(an.r1("fonts/num.otf"));
-        hpVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        nwb nwbVar = new nwb();
-        nwbVar.a = xn0Var;
-        nwbVar.a();
-        nwbVar.g.setColor(-14670806);
-        nwbVar.invalidateSelf();
-        nwbVar.f = an.M(1.0f);
-        frameLayout.setBackground(nwbVar);
-        addView(frameLayout, hyg.e(40, 40, 17));
-        ImageView l = jl4.l(context, R.drawable.menu_comments);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        l.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(l, hyg.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(R.drawable.menu_comments_arrow);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, hyg.e(20, 20, 17));
-        imageView.setPivotX(an.M(10.27f));
-        imageView.setPivotY(an.M(9.58f));
+    public mr2(zi6 zi6Var) {
+        this.a = zi6Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
+    public final void a(Location location) {
+        if (location == null) {
             return;
         }
-        this.e = z;
-        ImageView imageView = this.a;
-        if (z2) {
-            g09.u(imageView.animate().rotation(z ? 0.0f : 180.0f), c93.h, 420L);
-        } else {
-            imageView.setRotation(z ? 0.0f : 180.0f);
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), q28.d4, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        hp hpVar = this.b;
-        float i = hpVar.i() * f;
-        float max = Math.max(an.M(12.0f), hpVar.c() + an.M(6.0f));
-        canvas.save();
-        RectF rectF = an.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), an.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-an.M(2.0f), -an.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), an.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - hpVar.c()) / 2.0f) + rectF.left, an.M(7.0f));
-        hpVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        this.b.t(i <= 0 ? "" : oo6.E(i, ','), true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x008d  */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        int i2;
+        int i3;
+        WindowManager windowManager;
+        if (!this.f) {
+            return;
+        }
+        if (sensorEvent.sensor.getType() == 11) {
+            try {
+                float[] fArr = sensorEvent.values;
+                if (fArr.length > 4) {
+                    System.arraycopy(fArr, 0, this.r, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.h, this.r);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(this.h, fArr);
+                }
+            } catch (Exception unused) {
+                return;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new uu1(this, (byte) 18));
-            this.n.addListener(new pi2((Object) this, (byte) 5));
-            w50.p(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
+        } else if (sensorEvent.sensor.getType() == 1) {
+            System.arraycopy(sensorEvent.values, 0, this.s, 0, 3);
+            this.x = true;
+            return;
+        } else {
+            if (sensorEvent.sensor.getType() != 2) {
+                return;
+            }
+            System.arraycopy(sensorEvent.values, 0, this.w, 0, 3);
+            if (!this.x || !SensorManager.getRotationMatrix(this.h, null, this.s, this.w)) {
+                return;
+            }
         }
-        invalidate();
+        try {
+            windowManager = (WindowManager) a.b.getSystemService("window");
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+        if (windowManager != null && windowManager.getDefaultDisplay() != null) {
+            i = windowManager.getDefaultDisplay().getRotation();
+            i2 = yv7.M1;
+            if (i == 1) {
+                i3 = yv7.N1;
+                if (i != 2) {
+                    if (i != 3) {
+                        i3 = 2;
+                        i2 = 1;
+                    } else {
+                        i2 = 130;
+                        i3 = 1;
+                    }
+                }
+            } else {
+                i3 = 129;
+                i2 = 2;
+            }
+            if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+                return;
+            }
+            float[] fArr2 = this.n;
+            float f = fArr2[1] - fArr2[2];
+            float f2 = fArr2[4] - fArr2[5];
+            if (f == 0.0f && f2 == 0.0f) {
+                return;
+            }
+            float degrees = (((float) Math.toDegrees(Math.atan2(f, f2))) + this.y) % 360.0f;
+            if (degrees < 0.0f) {
+                degrees += 360.0f;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            if (this.I) {
+                float exp = 1.0f - ((float) Math.exp((-(this.L == 0 ? 0.02f : Math.min(0.25f, (elapsedRealtime - r9) / 1000.0f))) / 0.12f));
+                float f3 = this.H;
+                float f4 = (degrees - f3) % 360.0f;
+                if (f4 > 180.0f) {
+                    f4 -= 360.0f;
+                } else if (f4 <= -180.0f) {
+                    f4 += 360.0f;
+                }
+                degrees = ((f4 * exp) + f3) % 360.0f;
+                if (degrees < 0.0f) {
+                    degrees += 360.0f;
+                }
+                this.H = degrees;
+            } else {
+                this.H = degrees;
+                this.I = true;
+            }
+            this.L = elapsedRealtime;
+            if (this.K) {
+                float f5 = (degrees - this.J) % 360.0f;
+                if (f5 > 180.0f) {
+                    f5 -= 360.0f;
+                } else if (f5 <= -180.0f) {
+                    f5 += 360.0f;
+                }
+                if (Math.abs(f5) < 0.3f) {
+                    return;
+                }
+            }
+            this.J = this.H;
+            this.K = true;
+            this.a.b.Y0(false);
+            return;
+        }
+        i = 0;
+        i2 = yv7.M1;
+        if (i == 1) {
+        }
+        if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+        }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

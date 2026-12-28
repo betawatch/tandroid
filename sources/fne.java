@@ -1,110 +1,167 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.SystemClock;
 import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fne extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qne b;
+public final class fne {
+    public final View a;
+    public final uce b;
+    public final sn c;
+    public boolean d;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public boolean j;
+    public long k;
+    public boolean m;
+    public long n;
+    public boolean o;
+    public boolean p;
+    public float e = 1.0f;
+    public float l = Float.NaN;
+    public float q = Float.NaN;
+    public final uaa r = new uaa((Object) this, (byte) 13);
 
-    public /* synthetic */ fne(qne qneVar, byte b) {
-        this.a = b;
-        this.b = qneVar;
+    public fne(View view, uce uceVar) {
+        this.a = view;
+        this.b = uceVar;
+        this.c = new sn(view, 0L, 320L, h63.h);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qne qneVar = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = qneVar.e;
-                View[] viewArr2 = qneVar.e;
-                if (viewArr[1] != null) {
-                    qneVar.G();
-                    qneVar.h.put(qneVar.f[1], viewArr2[1]);
-                    qneVar.removeView(viewArr2[1]);
-                    qneVar.F(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
-                }
-                qneVar.W = null;
-                qneVar.w(true);
-                gne gneVar = qneVar.Q;
-                if (gneVar != null) {
-                    gneVar.w.invalidate();
-                    qneVar.Q.w.n1();
-                    qneVar.Q.invalidate();
-                }
-                qneVar.t();
-                qneVar.N.e();
-                break;
-            case 1:
-                qneVar.x = null;
-                View[] viewArr3 = qneVar.e;
-                if (viewArr3[1] != null) {
-                    if (!qneVar.J) {
-                        qneVar.G();
-                    }
-                    qneVar.h.put(qneVar.f[1], viewArr3[1]);
-                    qneVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                qneVar.y = false;
-                qneVar.M = false;
-                gne gneVar2 = qneVar.Q;
-                if (gneVar2 != null) {
-                    gneVar2.setEnabled(true);
-                }
-                qneVar.w(false);
-                qneVar.t();
-                qneVar.N.e();
-                break;
-            case 2:
-                qneVar.x = null;
-                View[] viewArr4 = qneVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    qneVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                qneVar.y = false;
-                gne gneVar3 = qneVar.Q;
-                if (gneVar3 != null) {
-                    gneVar3.setEnabled(true);
-                    gne gneVar4 = qneVar.Q;
-                    gneVar4.N = false;
-                    gneVar4.a = 1.0f;
-                    gneVar4.w.n1();
-                    qneVar.Q.invalidate();
-                    break;
-                }
-                break;
-            default:
-                qneVar.x = null;
-                View[] viewArr5 = qneVar.e;
-                if (viewArr5[1] != null) {
-                    if (!qneVar.J) {
-                        qneVar.G();
-                    }
-                    qneVar.h.put(qneVar.f[1], viewArr5[1]);
-                    qneVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
-                }
-                qneVar.y = false;
-                qneVar.M = false;
-                gne gneVar5 = qneVar.Q;
-                if (gneVar5 != null) {
-                    gneVar5.setEnabled(true);
-                }
-                qneVar.w(false);
-                qneVar.t();
-                qneVar.N.e();
-                break;
+    public static void c() {
+        if (gj7.g1().getBoolean("timelinePrecisionTipShown", false)) {
+            return;
         }
+        gj7.g1().edit().putBoolean("timelinePrecisionTipShown", true).apply();
+    }
+
+    public final float a() {
+        return ((this.e - 1.0f) * this.c.c) + 1.0f;
+    }
+
+    public final void b(float f) {
+        if (!this.d || this.i <= 0.0f) {
+            return;
+        }
+        float min = Math.min(nm.M(14.0f) / this.i, 0.25f);
+        float f2 = 1.0f - min;
+        if (!Float.isNaN(this.q)) {
+            float f3 = (this.e * f) + this.q;
+            float min2 = Math.min(nm.M(40.0f), this.i / 4.0f);
+            float f4 = this.i;
+            float f5 = min2 / f4;
+            float f6 = 1.0f / f4;
+            float f7 = this.f;
+            float f8 = this.q;
+            if (f7 < f8) {
+                min = Math.max(min, Math.min(f3, 1.0f - f5) - f6);
+            } else if (f7 > f8) {
+                f2 = Math.min(f2, Math.max(f3, f5) + f6);
+            }
+        }
+        float f9 = this.e;
+        float f10 = f * f9;
+        float f11 = this.f;
+        float f12 = f10 + f11;
+        if (f12 < min) {
+            f11 = min - f10;
+        } else if (f12 > f2) {
+            f11 = f2 - f10;
+        }
+        float i = Utilities.i(f11, 0.0f, 1.0f - f9);
+        if (i != this.f) {
+            this.f = i;
+            this.a.invalidate();
+        }
+    }
+
+    public final void d(long j, boolean z) {
+        if (this.d) {
+            if (!this.o) {
+                this.o = true;
+                this.n = j;
+            } else if (j != this.n) {
+                this.p = false;
+                this.n = j;
+            } else {
+                if (!z || this.p) {
+                    return;
+                }
+                this.p = true;
+                nm.b4(this.a);
+            }
+        }
+    }
+
+    public final float e() {
+        if (this.i > 0.0f && this.m) {
+            float min = Math.min(nm.M(40.0f), this.i / 4.0f);
+            float f = this.g;
+            float f2 = this.h;
+            float f3 = f2 + min;
+            if (f < f3) {
+                return -Utilities.i((f3 - f) / min, 1.0f, 0.0f);
+            }
+            float f4 = (f2 + this.i) - min;
+            if (f > f4) {
+                return Utilities.i((f - f4) / min, 1.0f, 0.0f);
+            }
+        }
+        return 0.0f;
+    }
+
+    public final void f(float f, float f2, float f3) {
+        this.g = f;
+        this.h = f2;
+        this.i = f3;
+        if (this.d && !this.m) {
+            if (Float.isNaN(this.l)) {
+                this.l = f;
+            } else if (Math.abs(f - this.l) > nm.e) {
+                this.m = true;
+            }
+        }
+        boolean z = this.d;
+        uaa uaaVar = this.r;
+        View view = this.a;
+        if (!z || e() == 0.0f) {
+            if (this.j) {
+                this.j = false;
+                view.removeCallbacks(uaaVar);
+                return;
+            }
+            return;
+        }
+        if (this.j) {
+            return;
+        }
+        this.j = true;
+        this.k = SystemClock.uptimeMillis();
+        view.postOnAnimation(uaaVar);
+    }
+
+    public final void g(float f, float f2) {
+        View view = this.a;
+        if (f2 <= 1.0f) {
+            return;
+        }
+        this.e = f2;
+        float f3 = 1.0f - f2;
+        this.f = Utilities.i(f * f3, 0.0f, f3);
+        this.d = true;
+        this.l = Float.NaN;
+        this.m = false;
+        this.o = false;
+        this.p = false;
+        c();
+        try {
+            view.performHapticFeedback(0, 1);
+        } catch (Exception unused) {
+        }
+        view.invalidate();
     }
 }

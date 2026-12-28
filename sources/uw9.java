@@ -1,42 +1,40 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class uw9 implements x72, z42 {
-    public final /* synthetic */ fx9 a;
-    public final /* synthetic */ s42 b;
+public final class uw9 extends CameraView {
+    private final Path a;
+    public final /* synthetic */ vw9 b;
 
-    public /* synthetic */ uw9(fx9 fx9Var, s42 s42Var) {
-        this.a = fx9Var;
-        this.b = s42Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uw9(vw9 vw9Var, Context context) {
+        super(context, true, false);
+        this.b = vw9Var;
+        this.a = new Path();
     }
 
-    @Override // x72
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        s42 s42Var = this.b;
-        if (messageMedia == null || messageMedia.geo == null) {
-            s42Var.V(true);
-            return;
-        }
-        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-        pageblockmap.geo = messageMedia.geo;
-        pageblockmap.zoom = 15;
-        pageblockmap.w = 600;
-        pageblockmap.h = 400;
-        this.a.T.W1(pageblockmap);
-        s42Var.V(true);
+    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // z42
-    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.T.f2((hh7) arrayList.get(0));
-        }
-        this.b.V(true);
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        ((md1) this.b).J.setAmplitude(d);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final boolean square() {
+        return true;
     }
 }

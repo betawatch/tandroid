@@ -1,109 +1,104 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class r0f {
-    public static final Rect h = new Rect();
-    public lu7 c;
-    public h8a d;
-    public final ab5 a = new ab5();
-    public final za5 b = new za5();
-    public final fa7 e = new fa7(new mvd((byte) 25));
-    public final fa7 f = new fa7(new mvd((byte) 26));
-    public final fa7 g = new fa7(new mvd((byte) 27));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class r0f extends View {
+    public final pa9 a;
+    public final uo b;
+    public final Paint c;
+    public final Paint d;
+    public final l61 e;
+    public boolean f;
+    public final sn h;
 
-    public final int a(va5 va5Var) {
-        if (va5Var instanceof ab5) {
-            return ((ab5) va5Var).b;
-        }
-        if (va5Var instanceof za5) {
-            return ((Integer) this.f.F(((za5) va5Var).f)).intValue();
-        }
-        if (va5Var instanceof fb5) {
-            return a(((fb5) va5Var).a);
-        }
-        return 0;
+    public r0f(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new l61(this);
+        h63 h63Var = h63.h;
+        this.h = new sn(this, 0L, 240L, h63Var);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.O(2.66f));
+        paint.setShadowLayer(nm.O(3.0f), 0.0f, nm.M(1.66f), 805306368);
+        paint2.setColor(855638016);
+        pa9 pa9Var = new pa9(R.raw.group_pip_delete_icon, nm.M(48.0f), nm.M(48.0f), true, null);
+        this.a = pa9Var;
+        pa9Var.N(this);
+        pa9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        pa9Var.h = true;
+        pa9Var.L(0);
+        pa9Var.F(true);
+        pa9Var.start();
+        uo uoVar = new uo(true, true, false);
+        this.b = uoVar;
+        uoVar.n(0.3f, 250L, h63Var);
+        uoVar.N = nm.q.x;
+        uoVar.w(nm.M(14.0f));
+        uoVar.u(-1);
+        uoVar.s(nm.O(1.33f), nm.M(1.0f), TLObject.FLAG_30);
+        uoVar.t(ki6.M0(2131743394, null), true, true);
+        uoVar.b = 17;
     }
 
-    public final int b(va5 va5Var) {
-        if (va5Var instanceof ab5) {
-            return ((ab5) va5Var).b;
-        }
-        if (va5Var instanceof za5) {
-            return ((Integer) this.g.F(((za5) va5Var).f)).intValue();
-        }
-        if (va5Var instanceof fb5) {
-            return b(((fb5) va5Var).a);
-        }
-        return 0;
-    }
-
-    public final va5 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        ab5 ab5Var = this.a;
-        if (z) {
-            ab5Var.a(((ColorDrawable) drawable).getColor());
-            return ab5Var;
-        }
-        boolean z2 = drawable instanceof lu7;
-        ya5 ya5Var = za5.s;
-        za5 za5Var = this.b;
-        if (z2) {
-            lu7 lu7Var = (lu7) drawable;
-            if (lu7Var.s < 0) {
-                ab5Var.a(-16777216);
-                return ab5Var;
-            }
-            za5Var.b(lu7Var.h);
-            if (this.c != lu7Var) {
-                this.c = lu7Var;
-                int i = c5b.W;
-                this.d = new h8a((Object) lu7Var, (byte) 6);
-            }
-            ya5 ya5Var2 = this.d;
-            if (ya5Var2 != null) {
-                ya5Var = ya5Var2;
-            }
-            za5Var.d = ya5Var;
-            return za5Var;
-        }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        fa7 fa7Var = this.e;
+    public final void a(boolean z, boolean z2) {
+        this.e.c(z);
+        this.b.t(ki6.M0((z || z2) ? 2131743393 : 2131743394, null), true, true);
+        boolean z3 = z && !z2;
+        this.f = z3;
+        pa9 pa9Var = this.a;
         if (z3) {
-            za5Var.b((Bitmap) fa7Var.F(((BitmapDrawable) drawable).getBitmap()));
-            za5Var.d = ya5Var;
-            return za5Var;
-        }
-        if (drawable instanceof wb2) {
-            return c(((wb2) drawable).c(false));
-        }
-        if (drawable != null) {
-            Bitmap bitmap = za5Var.r;
-            if (bitmap == null || bitmap.isRecycled() || za5Var.r.getWidth() != 120 || za5Var.r.getHeight() != 120) {
-                za5Var.r = Bitmap.createBitmap(q28.E1, q28.E1, Bitmap.Config.ARGB_8888);
-            } else {
-                za5Var.r.eraseColor(0);
+            if (pa9Var.e0 > 34) {
+                pa9Var.J(0, false, false);
             }
-            Canvas canvas = new Canvas(za5Var.r);
-            canvas.scale(1.0f, 1.3333334f);
-            Rect bounds = drawable.getBounds();
-            Rect rect = h;
-            rect.set(bounds);
-            drawable.setBounds(0, 0, q28.E1, q28.p2);
-            drawable.draw(canvas);
-            drawable.setBounds(rect);
-            za5Var.b(za5Var.r);
-            za5Var.r = null;
-            za5Var.b((Bitmap) fa7Var.F(za5Var.f));
-            za5Var.d = ya5Var;
+            pa9Var.L(33);
+            pa9Var.start();
+        } else {
+            pa9Var.L(z2 ? 66 : 0);
+            pa9Var.start();
         }
-        return za5Var;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = nm.M(30.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float e = (this.h.e(this.f) * nm.M(3.0f)) + M;
+        canvas.drawCircle(width, height, e, this.d);
+        canvas.drawCircle(width, height, e, this.c);
+        float M2 = nm.M(48.0f) / 2.0f;
+        pa9 pa9Var = this.a;
+        pa9Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
+        pa9Var.draw(canvas);
+        int width2 = getWidth();
+        int height2 = getHeight();
+        uo uoVar = this.b;
+        uoVar.setBounds(0, (int) (height + M + nm.M(7.0f)), width2, height2);
+        uoVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(i, nm.M(120.0f));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

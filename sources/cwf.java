@@ -1,16 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.RequestTimeDelegate;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class cwf {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            no6.h(i3, rw2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            no6.j(w50.h(i, i2, "fromIndex: ", " > toIndex: "));
-        }
+public final /* synthetic */ class cwf implements RequestTimeDelegate {
+    public final /* synthetic */ ewf a;
+    public final /* synthetic */ dwf b;
+
+    public /* synthetic */ cwf(ewf ewfVar, dwf dwfVar) {
+        this.a = ewfVar;
+        this.b = dwfVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        nm.h3(new eoa((Object) this.a, (Object) this.b, j, (byte) 20));
     }
 }

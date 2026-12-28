@@ -1,228 +1,317 @@
 // default package
 
+import android.animation.Animator;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.c;
+import org.telegram.ui.Components.f;
+import org.telegram.ui.Components.l;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class az1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ az1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public /* synthetic */ az1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                float f = ChatActivityEnterView.s9;
-                i12 i12Var = chatActivityEnterView.Y0;
-                if (i12Var != null) {
-                    if (chatActivityEnterView.d9 == null) {
-                        i12Var.getLayoutParams().height = chatActivityEnterView.v4;
-                    }
-                    chatActivityEnterView.Y0.setLayerType(0, null);
-                    break;
-                }
+                ((pkf) this.b).a((gp3) this.c);
                 break;
             case 1:
-                float f2 = ChatActivityEnterView.s9;
-                qx1 qx1Var = chatActivityEnterView.H3;
-                if (qx1Var != null && !chatActivityEnterView.Q2) {
-                    chatActivityEnterView.J2(qx1Var.e, qx1Var.z8);
+                c cVar = (c) this.b;
+                zkf zkfVar = (zkf) this.c;
+                cVar.getClass();
+                nm.F2(zkfVar);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                chatActivityEnterView.w1 = false;
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
                     break;
                 }
                 break;
             case 2:
-                float f3 = ChatActivityEnterView.s9;
-                chatActivityEnterView.R2();
+                nkf nkfVar = (nkf) this.b;
+                FrameLayout frameLayout = (FrameLayout) this.c;
+                nkfVar.setPillAlpha(1.0f);
+                nm.F2(frameLayout);
                 break;
             case 3:
-                float f4 = ChatActivityEnterView.s9;
-                s12 s12Var = chatActivityEnterView.R3;
-                if (s12Var != null) {
-                    s12Var.h(0.0f);
-                }
-                chatActivityEnterView.requestLayout();
+                ((f) this.b).onAnimationEnd((Animator) this.c);
                 break;
             case 4:
-            case 26:
-                chatActivityEnterView.x2();
-                break;
+                l lVar = (l) this.b;
+                zz1 zz1Var = (zz1) this.c;
+                ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
+                chatActivityEnterView2.a2 = chatActivityEnterView2.l1.getAudioRightMs() - lVar.n1.l1.getAudioLeftMs();
+                MediaController x = MediaController.x();
+                long audioLeftMs = lVar.n1.l1.getAudioLeftMs();
+                long audioRightMs = lVar.n1.l1.getAudioRightMs();
+                if (x.z1 != null) {
+                    j50 j50Var = x.z1.b;
+                    j50Var.getClass();
+                    j50.s();
+                    if (j50Var.G == 5) {
+                        long k = j50Var.k();
+                        long max = Math.max(0L, Math.min(k, audioLeftMs));
+                        long max2 = Math.max(max, Math.min(k, audioRightMs));
+                        if (max2 - max >= Math.min(j50Var.c, k)) {
+                            j50Var.r = max;
+                            j50Var.s = max2;
+                            ea4 ea4Var = j50Var.A;
+                            if (ea4Var != null) {
+                                ea4Var.l1(max);
+                            }
+                            j50Var.f.getClass();
+                            j50Var.n();
+                            nm.h3(zz1Var);
+                            break;
+                        }
+                    }
+                }
+                vs8.r(audioRightMs, vs8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
+                nm.h3(zz1Var);
             case 5:
-                float f5 = ChatActivityEnterView.s9;
-                an.F2(chatActivityEnterView.R);
+                ((v22) this.b).d.removeView((ym5) this.c);
                 break;
             case 6:
-                float f6 = ChatActivityEnterView.s9;
-                if (!chatActivityEnterView.b3 && !chatActivityEnterView.Q2 && chatActivityEnterView.T3 != null) {
-                    chatActivityEnterView.G0().v();
+                v22 v22Var = (v22) this.b;
+                e eVar = (e) this.c;
+                v22Var.V(true);
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
                     break;
                 }
                 break;
             case 7:
-                float f7 = ChatActivityEnterView.s9;
-                chatActivityEnterView.d4 = false;
-                chatActivityEnterView.v1();
+                v22 v22Var2 = (v22) this.b;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.c;
+                if (!v22Var2.Q && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
+                    v22Var2.v(editTextBoldCursor);
+                    break;
+                }
                 break;
             case 8:
-                float f8 = ChatActivityEnterView.s9;
-                w51.b0(chatActivityEnterView.H3).T(oo6.M0(2131752654, null)).j();
+                v22 v22Var3 = (v22) this.b;
+                ppb ppbVar = ((k22) this.c).c;
+                ppbVar.side_menu_disclaimer_needed = false;
+                ppbVar.inactive = false;
+                v22Var3.a1(ppbVar.bot_id, null, false, true);
+                sy6 e0 = sy6.e0(v22Var3.Q2);
+                wpb wpbVar = e0.b;
+                if (wpbVar != null) {
+                    e0.getMessagesStorage().a.b(new xd7((Object) e0, (Object) wpbVar, e0.a, e0.e, (byte) 8));
+                    break;
+                }
                 break;
             case 9:
-                float f9 = ChatActivityEnterView.s9;
-                if (chatActivityEnterView.s7 != 0 && !chatActivityEnterView.B1()) {
-                    chatActivityEnterView.R(true);
+                v22 v22Var4 = (v22) this.b;
+                ppb ppbVar2 = (ppb) this.c;
+                sy6.e0(v22Var4.Q2).I0(false, true, null);
+                if (v22Var4.K1 == v22Var4.J1.get(ppbVar2.bot_id)) {
+                    v22Var4.d1(v22Var4.s1);
                     break;
                 }
                 break;
             case 10:
-                float f10 = ChatActivityEnterView.s9;
-                o02 o02Var = chatActivityEnterView.I0;
-                if (o02Var != null) {
-                    o02Var.setText("");
-                    break;
-                }
+                f32 f32Var = (f32) this.b;
+                ArrayList arrayList = (ArrayList) this.c;
+                f32Var.V = false;
+                f32Var.W = arrayList;
+                f32Var.h0();
                 break;
             case 11:
-                float f11 = ChatActivityEnterView.s9;
-                o02 o02Var2 = chatActivityEnterView.I0;
-                if (o02Var2 != null) {
-                    o02Var2.setText("");
+                p32 p32Var = (p32) this.b;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+                if (!p32Var.j0) {
+                    if (tL_error != null) {
+                        p32Var.d.dismiss();
+                        break;
+                    } else {
+                        nm.i3(p32Var.k0, 60000L);
+                        break;
+                    }
                 }
-                chatActivityEnterView.R(true);
                 break;
             case 12:
-                float f12 = ChatActivityEnterView.s9;
-                qx1 qx1Var2 = chatActivityEnterView.H3;
-                if (qx1Var2 == null || qx1Var2.isLastFragment()) {
-                    chatActivityEnterView.W();
-                }
-                chatActivityEnterView.i7 = null;
+                p32 p32Var2 = (p32) this.b;
+                n41 Q = new u41(p32Var2.d.b, p32Var2.c).Q(R.raw.contact_check, 36, nm.X2((String) this.c));
+                Q.j = 5000;
+                Q.k(true);
                 break;
             case 13:
-                float f13 = ChatActivityEnterView.s9;
-                hj7 hj7Var = chatActivityEnterView.P0;
-                if (hj7Var != null) {
-                    hj7Var.f(false);
-                    chatActivityEnterView.P0 = null;
-                }
-                an.i3(new ey1(chatActivityEnterView, (byte) 2), 120L);
+                nm.h3(new az1((h42) this.b, ((g42) this.c).run(), (byte) 14));
                 break;
             case 14:
-                float f14 = ChatActivityEnterView.s9;
-                dl.I(chatActivityEnterView.G3, chatActivityEnterView.H3.a(), new b02(chatActivityEnterView), chatActivityEnterView.N4);
+                ((h42) this.b).setStatus((CharSequence) this.c);
                 break;
             case 15:
-                float f15 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.L1(true, 2147483646, 0, 0L, true);
-                hj7 hj7Var2 = chatActivityEnterView2.P0;
-                if (hj7Var2 != null) {
-                    hj7Var2.f(false);
-                    chatActivityEnterView2.P0 = null;
-                    break;
+                a52 a52Var = (a52) this.b;
+                String str = (String) this.c;
+                a52Var.getClass();
+                ArrayList arrayList2 = new ArrayList(a52Var.b0.P.e);
+                if (a52Var.b0.P.f.isEmpty()) {
+                    arrayList2.addAll(0, (ArrayList) a52Var.b0.P.h);
                 }
+                Utilities.g.b(new di((Object) a52Var, (Object) str, !a52Var.V.isEmpty(), (Object) arrayList2, (byte) 8));
                 break;
             case 16:
-                float f16 = ChatActivityEnterView.s9;
-                hj7 hj7Var3 = chatActivityEnterView.P0;
-                if (hj7Var3 != null) {
-                    hj7Var3.f(false);
-                    chatActivityEnterView.P0 = null;
+                a52 a52Var2 = (a52) this.b;
+                ArrayList arrayList3 = (ArrayList) this.c;
+                b52 b52Var = a52Var2.b0;
+                boolean z = b52Var.q0;
+                p42 p42Var = b52Var.N;
+                if (z) {
+                    of9 adapter = p42Var.getAdapter();
+                    a52 a52Var3 = b52Var.S;
+                    if (adapter != a52Var3) {
+                        p42Var.setAdapter(a52Var3);
+                    }
                 }
-                an.i3(new ey1(chatActivityEnterView, (byte) 6), 600L);
+                a52Var2.s = arrayList3;
+                a52Var2.f();
                 break;
             case 17:
-                float f17 = ChatActivityEnterView.s9;
-                hj7 hj7Var4 = chatActivityEnterView.P0;
-                if (hj7Var4 != null) {
-                    hj7Var4.f(false);
-                    chatActivityEnterView.P0 = null;
-                }
-                sd.e(chatActivityEnterView.U, chatActivityEnterView.n(), null);
-                chatActivityEnterView.x2();
-                an.i3(new ey1(chatActivityEnterView, (byte) 3), 320L);
+                du2.v(null, 2131742645, new u41((m52) this.b, (wie) this.c), R.raw.copy, 36);
                 break;
             case 18:
-                float f18 = ChatActivityEnterView.s9;
-                qx1 qx1Var3 = chatActivityEnterView.H3;
-                j6c j6cVar = chatActivityEnterView.w2;
-                if (j6cVar != null && chatActivityEnterView.I0 != null && qx1Var3 != null) {
-                    wp7.w1(chatActivityEnterView.U);
-                    boolean z = z31.a;
-                    fx9 fx9Var = new fx9(j6cVar);
-                    fx9Var.e = true;
-                    fx9Var.setResourceProvider(chatActivityEnterView.N4);
-                    fx9Var.N = qx1Var3;
-                    fx9Var.s = qx1Var3.Y;
-                    fx9Var.w = qx1Var3.e0;
-                    fx9Var.P = new az1(chatActivityEnterView, (byte) 24);
-                    fx9Var.O = new az1(chatActivityEnterView, (byte) 25);
-                    qx1Var3.presentFragment(fx9Var);
-                    break;
-                }
+                m52 m52Var = (m52) this.b;
+                qzc qzcVar = (qzc) this.c;
+                v22 v22Var5 = m52Var.d;
+                v22Var5.dismiss();
+                v22Var5.n1.presentFragment(yv1.ra(qzcVar.id));
                 break;
             case 19:
-                float f19 = ChatActivityEnterView.s9;
-                qx1 qx1Var4 = chatActivityEnterView.H3;
-                if (qx1Var4 != null) {
-                    qx1Var4.showDialog(new w09((e) qx1Var4, 43, true));
-                    break;
-                }
+                a62 a62Var = (a62) this.b;
+                float[] fArr = (float[]) this.c;
+                a62Var.w0(fArr[0], fArr[1]);
                 break;
             case 20:
-                float f20 = ChatActivityEnterView.s9;
-                if (!chatActivityEnterView.Q2 && !chatActivityEnterView.x3) {
-                    chatActivityEnterView.R(true);
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b;
+                b72 b72Var = (b72) this.c;
+                boolean z2 = ChatAttachAlertPhotoLayout.T1;
+                chatAttachAlertPhotoLayout.d.b.removeView(b72Var);
+                break;
+            case 21:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = (ChatAttachAlertPhotoLayout) this.b;
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c;
+                boolean z3 = ChatAttachAlertPhotoLayout.T1;
+                b72 b72Var2 = chatAttachAlertPhotoLayout2.h0;
+                if (b72Var2 != null) {
+                    b72Var2.setLayoutParams(layoutParams);
                     break;
                 }
                 break;
-            case 21:
-                float f21 = ChatActivityEnterView.s9;
-                chatActivityEnterView.s2(true, true);
-                chatActivityEnterView.c0 = null;
-                break;
             case 22:
-                float f22 = ChatActivityEnterView.s9;
-                chatActivityEnterView.y1();
+                la2 la2Var = (la2) this.b;
+                nn nnVar = (nn) this.c;
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(la2Var.h.getText());
+                for (nn nnVar2 : (nn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), nn.class)) {
+                    if (nnVar2 == nnVar) {
+                        int editTextSelectionEnd = la2Var.h.getEditTextSelectionEnd();
+                        int spanEnd = spannableStringBuilder.getSpanEnd(nnVar2);
+                        int spanStart = spannableStringBuilder.getSpanStart(nnVar2);
+                        la2Var.h.getText().delete(spanStart, spanEnd);
+                        int i = spanEnd - spanStart;
+                        ia2 ia2Var = la2Var.h;
+                        if (spanEnd <= editTextSelectionEnd) {
+                            editTextSelectionEnd -= i;
+                        }
+                        ia2Var.setSelection(editTextSelectionEnd);
+                        break;
+                    }
+                }
                 break;
             case 23:
-                float f23 = ChatActivityEnterView.s9;
-                chatActivityEnterView.C0(false);
+                la2 la2Var2 = (la2) this.b;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
+                if (la2Var2.a0 == null || !tL_error2.text.equals("BOOSTS_REQUIRED")) {
+                    String str2 = tL_error2.text;
+                    if (str2.equals("REACTIONS_TOO_MANY")) {
+                        str2 = ki6.G(la2Var2.R, "ReactionMaxCountError", new Object[0]);
+                    }
+                    u41.b0(la2Var2).t(str2, null).j();
+                    break;
+                } else {
+                    ld9.f(-la2Var2.W, la2Var2.b0, la2Var2.a0);
+                    break;
+                }
                 break;
             case 24:
-                float f24 = ChatActivityEnterView.s9;
-                o02 o02Var3 = chatActivityEnterView.I0;
-                if (o02Var3 != null) {
-                    o02Var3.setText("");
-                    break;
+                ja2 ja2Var = (ja2) this.b;
+                nn nnVar3 = (nn) this.c;
+                la2 la2Var3 = ja2Var.j2;
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(la2Var3.h.getText());
+                for (nn nnVar4 : (nn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), nn.class)) {
+                    if (nnVar4 == nnVar3) {
+                        int editTextSelectionEnd2 = la2Var3.h.getEditTextSelectionEnd();
+                        int spanEnd2 = spannableStringBuilder2.getSpanEnd(nnVar4);
+                        int spanStart2 = spannableStringBuilder2.getSpanStart(nnVar4);
+                        la2Var3.h.getText().delete(spanStart2, spanEnd2);
+                        int i2 = spanEnd2 - spanStart2;
+                        ia2 ia2Var2 = la2Var3.h;
+                        if (spanEnd2 <= editTextSelectionEnd2) {
+                            editTextSelectionEnd2 -= i2;
+                        }
+                        ia2Var2.setSelection(editTextSelectionEnd2);
+                        break;
+                    }
                 }
                 break;
             case 25:
-                float f25 = ChatActivityEnterView.s9;
-                o02 o02Var4 = chatActivityEnterView.I0;
-                if (o02Var4 != null) {
-                    o02Var4.setText("");
+                ab2 ab2Var = (ab2) this.b;
+                tub tubVar = (tub) this.c;
+                ab2Var.getClass();
+                ab2Var.presentFragment(z9b.m0(tubVar, true));
+                break;
+            case 26:
+                nb2 nb2Var = (nb2) this.b;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.c;
+                boolean z4 = tL_error3 == null || !tL_error3.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH");
+                nb2Var.g0 = z4;
+                if (!z4 && nb2Var.getUserConfig().p() && !nb2Var.h0 && nb2Var.y != null) {
+                    nb2Var.h0 = true;
+                    nb2Var.q0();
+                    nb2Var.getConnectionsManager().sendRequest(new sqd(), new bb2(nb2Var, b));
+                    break;
                 }
-                chatActivityEnterView.R(true);
                 break;
             case 27:
-                float f26 = ChatActivityEnterView.s9;
-                chatActivityEnterView.I();
+                nb2 nb2Var2 = (nb2) this.b;
+                String str3 = (String) this.c;
+                bqd bqdVar = new bqd();
+                bqdVar.username = str3;
+                bqdVar.channel = nb2Var2.getMessagesController().j1(nb2Var2.d0);
+                nb2Var2.l0 = nb2Var2.getConnectionsManager().sendRequest(bqdVar, new dp0((Object) nb2Var2, (Object) str3, (Object) bqdVar, (byte) 18), 2);
                 break;
             case 28:
-                float f27 = ChatActivityEnterView.s9;
-                chatActivityEnterView.o();
+                qb2 qb2Var = (qb2) this.b;
+                q51 q51Var = (q51) this.c;
+                qb2Var.c.d();
+                q51Var.run();
                 break;
             default:
-                float f28 = ChatActivityEnterView.s9;
-                chatActivityEnterView.u0();
+                ((dc2) this.b).h0((ze[]) this.c);
                 break;
         }
     }

@@ -1,323 +1,242 @@
 // default package
 
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RecordingCanvas;
+import android.graphics.PathMeasure;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ua9 implements va9 {
-    public final float f;
-    public final Paint i;
-    public final RectF j;
-    public final /* synthetic */ wa9 k;
-    public final Paint a = new Paint(1);
-    public final RenderNode b = new RenderNode("render");
-    public final RenderNode c = new RenderNode("effectNotch");
-    public final RenderNode d = new RenderNode("effect");
-    public final RenderNode e = new RenderNode("blur");
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ua9 {
+    public static DecelerateInterpolator y;
+    public final View i;
+    public boolean k;
+    public boolean l;
+    public Drawable m;
+    public Drawable n;
+    public final Paint p;
+    public boolean s;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
     public final RectF g = new RectF();
     public final RectF h = new RectF();
+    public float j = 1.0f;
+    public int o = -1;
+    public int q = nm.M(4.0f);
+    public Paint r = null;
+    public float t = 3000.0f;
+    private final Path u = new Path();
+    public final Matrix v = new Matrix();
+    public final PathMeasure w = new PathMeasure();
+    private final Path x = new Path();
 
-    public ua9(wa9 wa9Var, float f) {
-        BlendMode blendMode;
-        this.k = wa9Var;
-        Paint paint = new Paint();
-        this.i = paint;
-        this.j = new RectF();
-        this.f = f;
-        paint.setColor(-16777216);
-        blendMode = BlendMode.SRC_IN;
-        paint.setBlendMode(blendMode);
-    }
-
-    @Override // va9
-    public final void a(float f) {
-        RenderNode renderNode = this.d;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
-    }
-
-    @Override // va9
-    public final void b(yb8 yb8Var, Canvas canvas) {
-        Paint paint;
-        float V1;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        Paint paint2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        Path path5;
-        Path path6;
-        Path path7;
-        Path path8;
-        Path path9;
-        Path path10;
-        Path path11;
-        Path path12;
-        Path path13;
-        Path path14;
-        Path path15;
-        Path path16;
-        Path path17;
-        Path path18;
-        Path path19;
-        Path path20;
-        Path path21;
-        Path path22;
-        Path path23;
-        Path path24;
-        wa9 wa9Var = this.k;
-        Paint paint3 = wa9Var.a;
-        if (canvas.isHardwareAccelerated()) {
-            float width = wa9Var.getWidth();
-            float height = wa9Var.getHeight();
-            RectF rectF = this.g;
-            rectF.set(0.0f, 0.0f, width, height);
-            int childCount = wa9Var.getChildCount();
-            RectF rectF2 = this.j;
-            if (childCount > 0) {
-                View childAt = wa9Var.getChildAt(0);
-                float scaleX = childAt.getScaleX() * childAt.getWidth();
-                float scaleY = childAt.getScaleY() * childAt.getHeight();
-                float x = childAt.getX();
-                float y = childAt.getY();
-                rectF2.set(x, y, scaleX + x, scaleY + y);
-                z18 z18Var = wa9Var.n;
-                if (z18Var != null) {
-                    rectF2.union(z18Var.e);
-                }
-                rectF2.inset(-an.M(20.0f), -an.M(20.0f));
-                rectF2.intersect(rectF);
-                rectF2.top = 0.0f;
-            } else {
-                rectF2.set(rectF);
-            }
-            rectF2.bottom += an.M(32.0f);
-            int ceil = (int) Math.ceil(rectF2.width());
-            int ceil2 = (int) Math.ceil(rectF2.height());
-            float f5 = rectF2.left;
-            float f6 = rectF2.top;
-            this.b.setPosition(0, 0, ceil, ceil2);
-            this.e.setPosition(0, 0, ceil, ceil2);
-            this.d.setPosition(0, 0, ceil, ceil2);
-            this.c.setPosition(0, 0, ceil, ceil2);
-            float f7 = ceil;
-            float f8 = ceil2;
-            rectF2.set(0.0f, 0.0f, f7, f8);
-            RecordingCanvas beginRecording = this.b.beginRecording();
-            float f9 = -f5;
-            float f10 = -f6;
-            beginRecording.translate(f9, f10);
-            int B1 = (int) ((1.0f - an.B1(wa9Var.e, 0.5f, 1.0f)) * 255.0f);
-            int b = lzg.b(B1, 0, q28.d4);
-            ((wa9) yb8Var.b).b(beginRecording);
-            this.b.endRecording();
-            float f11 = this.f;
-            float z = jl4.z(f11, 1.0f, 2.0f, w50.y(wa9Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
-            RecordingCanvas beginRecording2 = this.e.beginRecording();
-            float f12 = 1.0f / z;
-            beginRecording2.scale(f12, f12, 0.0f, 0.0f);
-            beginRecording2.drawRenderNode(this.b);
-            this.e.endRecording();
-            float f13 = f11 + 2.0f;
-            RecordingCanvas beginRecording3 = this.d.beginRecording();
-            float f14 = 1.0f / f13;
-            beginRecording3.scale(f14, f14, 0.0f, 0.0f);
-            Paint paint4 = this.i;
-            if (b < 255) {
-                beginRecording3.saveLayer(rectF2, null);
-                beginRecording3.drawRenderNode(this.b);
-                beginRecording3.drawRect(rectF2, paint4);
-                beginRecording3.restore();
-            }
-            float M = an.M(7.0f) * f13;
-            float f15 = wa9Var.e;
-            if (f15 < 0.5f) {
-                paint = paint4;
-                V1 = an.V1(0.0f, M, f15 / 0.5f);
-            } else {
-                paint = paint4;
-                V1 = an.V1(M, 0.0f, (f15 - 0.5f) / 0.5f);
-            }
-            float f16 = V1;
-            if (wa9Var.getChildCount() > 0) {
-                View childAt2 = wa9Var.getChildAt(0);
-                float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
-                float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + an.M(32.0f)) - f6;
-                float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
-                path19 = wa9Var.b;
-                path19.rewind();
-                path20 = wa9Var.b;
-                f2 = f16;
-                f = f13;
-                float f17 = scaleY2 - (0.70710677f * scaleX3);
-                path20.moveTo(scaleX2 - scaleX3, f17);
-                path21 = wa9Var.b;
-                path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
-                path22 = wa9Var.b;
-                path22.lineTo(scaleX2 + scaleX3, f17);
-                path23 = wa9Var.b;
-                path23.close();
-                path24 = wa9Var.b;
-                beginRecording3.drawPath(path24, paint3);
-            } else {
-                f = f13;
-                f2 = f16;
-            }
-            if (b > 0) {
-                if (b != 255) {
-                    beginRecording3.saveLayerAlpha(rectF2, b);
-                }
-                beginRecording3.drawRenderNode(this.b);
-                if (b != 255) {
-                    beginRecording3.restore();
-                }
-            }
-            this.d.endRecording();
-            RecordingCanvas beginRecording4 = this.c.beginRecording();
-            beginRecording4.scale(f14, f14, 0.0f, 0.0f);
-            if (wa9Var.n != null) {
-                beginRecording4.translate(f9, f10);
-                beginRecording4.translate(0.0f, an.M(32.0f));
-                z18 z18Var2 = wa9Var.n;
-                if (z18Var2.c) {
-                    float min = Math.min(z18Var2.e.width(), wa9Var.n.e.height()) / 2.0f;
-                    RectF rectF3 = wa9Var.n.e;
-                    float width2 = rectF3.bottom - (rectF3.width() / 2.0f);
-                    beginRecording4.drawCircle(wa9Var.n.e.centerX(), width2, min, paint3);
-                    path13 = wa9Var.b;
-                    path13.rewind();
-                    path14 = wa9Var.b;
-                    float f18 = f2 / 2.0f;
-                    path14.moveTo(wa9Var.n.e.centerX() - f18, width2);
-                    path15 = wa9Var.b;
-                    path15.lineTo(wa9Var.n.e.centerX(), min + width2 + f2);
-                    path16 = wa9Var.b;
-                    path16.lineTo(wa9Var.n.e.centerX() + f18, width2);
-                    path17 = wa9Var.b;
-                    path17.close();
-                    path18 = wa9Var.b;
-                    beginRecording4.drawPath(path18, paint3);
-                } else if (z18Var2.b) {
-                    beginRecording4.drawPath(z18Var2.d, paint3);
-                } else {
-                    float max = Math.max(z18Var2.e.width(), wa9Var.n.e.height()) / 2.0f;
-                    RectF rectF4 = wa9Var.n.e;
-                    RectF rectF5 = this.h;
-                    rectF5.set(rectF4);
-                    beginRecording4.drawRoundRect(rectF5, max, max, paint3);
-                    path7 = wa9Var.b;
-                    path7.rewind();
-                    path8 = wa9Var.b;
-                    float f19 = f2 / 2.0f;
-                    path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
-                    path9 = wa9Var.b;
-                    path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
-                    path10 = wa9Var.b;
-                    path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
-                    path11 = wa9Var.b;
-                    path11.close();
-                    path12 = wa9Var.b;
-                    beginRecording4.drawPath(path12, paint3);
-                }
-                f3 = f7;
-                f4 = z;
-                paint2 = paint;
-            } else {
-                f3 = f7;
-                f4 = z;
-                paint2 = paint;
-                beginRecording4.drawRect(0.0f, 0.0f, f3, an.M(32.0f), paint3);
-                path = wa9Var.b;
-                path.rewind();
-                path2 = wa9Var.b;
-                path2.moveTo((f3 - f2) / 2.0f, an.M(32.0f));
-                path3 = wa9Var.b;
-                path3.lineTo(f3 / 2.0f, an.M(32.0f) + f2);
-                path4 = wa9Var.b;
-                path4.lineTo((f3 + f2) / 2.0f, an.M(32.0f));
-                path5 = wa9Var.b;
-                path5.close();
-                path6 = wa9Var.b;
-                beginRecording4.drawPath(path6, paint3);
-            }
-            this.c.endRecording();
-            canvas.save();
-            canvas.translate(f5, f6 - an.M(32.0f));
-            z18 z18Var3 = wa9Var.n;
-            if (z18Var3 != null) {
-                canvas.clipRect(0.0f, z18Var3.e.top, f3, f8);
-            }
-            Paint paint5 = this.a;
-            canvas.saveLayer(rectF2, paint5);
-            float f20 = f;
-            canvas.scale(f20, f20);
-            canvas.drawRenderNode(this.c);
-            canvas.drawRenderNode(this.d);
-            canvas.restore();
-            int b2 = lzg.b((B1 * 3) / 4, 0, q28.d4);
-            if (b2 < 255) {
-                canvas.saveLayer(rectF2, null);
-                if (wa9Var.f != 0.0f) {
-                    canvas.saveLayer(rectF2, paint5);
-                    canvas.scale(f4, f4);
-                    canvas.drawRenderNode(this.e);
-                    canvas.restore();
-                } else {
-                    canvas.drawRenderNode(this.b);
-                }
-                canvas.drawRect(rectF2, paint2);
-                canvas.restore();
-            }
-            if (b2 > 0) {
-                if (b2 != 255) {
-                    canvas.saveLayerAlpha(rectF2, b2);
-                }
-                if (wa9Var.f != 0.0f) {
-                    canvas.saveLayer(rectF2, paint5);
-                    canvas.scale(f4, f4);
-                    canvas.drawRenderNode(this.e);
-                    canvas.restore();
-                } else {
-                    canvas.drawRenderNode(this.b);
-                }
-                if (b2 != 255) {
-                    canvas.restore();
-                }
-            }
-            canvas.restore();
+    public ua9(View view) {
+        if (y == null) {
+            y = new DecelerateInterpolator();
         }
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeWidth(nm.M(3.0f));
+        Paint paint2 = new Paint(1);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(nm.M(2.0f));
+        new Paint(1);
+        this.i = view;
     }
 
-    @Override // va9
-    public final void c(float f) {
-        Shader.TileMode tileMode;
-        RenderNode renderNode = this.e;
-        if (f == 0.0f) {
-            renderNode.setRenderEffect(null);
+    public final void a(Canvas canvas) {
+        Paint paint;
+        Drawable drawable = this.n;
+        RectF rectF = this.g;
+        if (drawable != null) {
+            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
+            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.n.draw(canvas);
+        }
+        Drawable drawable2 = this.m;
+        if (drawable2 != null) {
+            if (this.n != null) {
+                drawable2.setAlpha((int) rh4.h(1.0f, this.j, 255.0f, 1.0f));
+            } else {
+                drawable2.setAlpha(yv7.d4);
+            }
+            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.m.draw(canvas);
+        }
+        if (!this.k && !this.l) {
+            g(false);
             return;
         }
-        float f2 = (f * this.k.d) / this.f;
-        tileMode = Shader.TileMode.DECAL;
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+        Paint paint2 = this.r;
+        if (paint2 != null) {
+            paint = paint2;
+        } else {
+            int i = this.o;
+            Paint paint3 = this.p;
+            paint3.setColor(i);
+            if (this.l) {
+                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
+            } else {
+                paint3.setAlpha(yv7.d4);
+            }
+            paint = paint3;
+        }
+        float f = rectF.left;
+        float f2 = this.q;
+        float f3 = rectF.top + f2;
+        float f4 = rectF.right - f2;
+        float f5 = rectF.bottom - f2;
+        RectF rectF2 = this.h;
+        rectF2.set(f + f2, f3, f4, f5);
+        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
+        g(true);
     }
 
-    @Override // va9
-    public final void d(int i, int i2) {
+    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        if (!this.s) {
+            canvas.drawArc(rectF, f, f2, false, paint);
+            return;
+        }
+        float height = rectF.height() * 0.32f;
+        if (Math.abs(f2) == 360.0f) {
+            canvas.drawRoundRect(rectF, height, height, paint);
+            return;
+        }
+        float f3 = ((((int) f) / 90) * 90) + 90;
+        float f4 = (-199.0f) + f3;
+        float f5 = ((f + f2) - f4) / 360.0f;
+        this.u.rewind();
+        this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
+        Matrix matrix = this.v;
+        matrix.reset();
+        matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
+        this.u.transform(matrix);
+        Path path = this.u;
+        PathMeasure pathMeasure = this.w;
+        pathMeasure.setPath(path, false);
+        float length = pathMeasure.getLength();
+        this.x.reset();
+        pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
+        this.x.rLineTo(0.0f, 0.0f);
+        canvas.drawPath(this.x, paint);
+        if (f5 > 1.0f) {
+            b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
+        }
+    }
+
+    public final void c() {
+        int M = nm.M(2.0f);
+        RectF rectF = this.g;
+        int i = ((int) rectF.left) - M;
+        int i2 = ((int) rectF.top) - M;
+        int i3 = M << 1;
+        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
+    }
+
+    public final void d(Drawable drawable, boolean z, boolean z2) {
+        Drawable drawable2;
+        this.a = System.currentTimeMillis();
+        if (!z2 || (drawable2 = this.m) == drawable) {
+            this.n = null;
+            this.l = false;
+        } else {
+            this.n = drawable2;
+            this.l = this.k;
+            this.j = 1.0f;
+            e(z2, 1.0f);
+        }
+        this.k = z;
+        this.m = drawable;
+        if (z2) {
+            c();
+        } else {
+            this.i.invalidate();
+        }
+    }
+
+    public final void e(boolean z, float f) {
+        if (f != 1.0f && this.j != 0.0f && this.n != null) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        if (z) {
+            float f2 = this.f;
+            if (f2 > f) {
+                this.f = f;
+                f2 = f;
+            }
+            this.d = f2;
+        } else {
+            this.f = f;
+            this.d = f;
+        }
+        this.c = f;
+        this.e = 0L;
+        c();
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.g.set(i, i2, i3, i4);
+    }
+
+    public final void g(boolean z) {
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (!z) {
+            if (this.n != null) {
+                float f = this.j - (j / 200.0f);
+                this.j = f;
+                if (f <= 0.0f) {
+                    this.j = 0.0f;
+                    this.n = null;
+                }
+                c();
+                return;
+            }
+            return;
+        }
+        if (this.f != 1.0f) {
+            this.b = ((360 * j) / this.t) + this.b;
+            float f2 = this.c;
+            float f3 = this.d;
+            float f4 = f2 - f3;
+            if (f4 > 0.0f) {
+                long j2 = this.e + j;
+                this.e = j2;
+                if (j2 >= 300) {
+                    this.f = f2;
+                    this.d = f2;
+                    this.e = 0L;
+                } else {
+                    this.f = (y.getInterpolation(j2 / 300.0f) * f4) + f3;
+                }
+            }
+            c();
+        }
+        if (this.f < 1.0f || this.n == null) {
+            return;
+        }
+        float f5 = this.j - (j / 200.0f);
+        this.j = f5;
+        if (f5 <= 0.0f) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        c();
     }
 }

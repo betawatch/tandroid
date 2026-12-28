@@ -1,92 +1,41 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class trd implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ atd b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class trd extends TLMethod {
+    public boolean apply_to_invites;
+    public h2c channel;
+    public boolean enabled;
+    private int flags;
+    public b9c guard_bot;
 
-    public /* synthetic */ trd(atd atdVar, byte b) {
-        this.a = b;
-        this.b = atdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final atd atdVar = this.b;
-        switch (b) {
-            case 0:
-                atdVar.getClass();
-                final byte b2 = 1;
-                an.h3(new Runnable() { // from class: srd
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        atd atdVar2 = atdVar;
-                        switch (b3) {
-                            case 0:
-                                atdVar2.i1(tLObject2);
-                                break;
-                            default:
-                                atdVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        atdVar2.b1 = tL_wallPaper;
-                                        atdVar2.o1(false);
-                                        atdVar2.w1();
-                                        atdVar2.Z0.add(0, atdVar2.b1);
-                                        ysd ysdVar = atdVar2.V0;
-                                        if (ysdVar != null) {
-                                            ysdVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                an.h3(new Runnable() { // from class: srd
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        atd atdVar2 = atdVar;
-                        switch (b32) {
-                            case 0:
-                                atdVar2.i1(tLObject2);
-                                break;
-                            default:
-                                atdVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        atdVar2.b1 = tL_wallPaper;
-                                        atdVar2.o1(false);
-                                        atdVar2.w1();
-                                        atdVar2.Z0.add(0, atdVar2.b1);
-                                        ysd ysdVar = atdVar2.V0;
-                                        if (ysdVar != null) {
-                                            ysdVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.toggleJoinRequest";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(248260120);
+        int flag = TLObject.setFlag(this.flags, 2, this.apply_to_invites);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.guard_bot != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.guard_bot.serializeToStream(outputSerializedData);
         }
     }
 }

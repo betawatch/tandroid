@@ -1,115 +1,111 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t32 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ s42 d;
+public final class t32 extends j22 {
+    public ov M;
+    public int N;
+    public r32 O;
+    public zq0 P;
+    public byte Q;
+    public ov2 R;
 
-    public t32(s42 s42Var, e eVar) {
-        this.d = s42Var;
-        this.c = eVar;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        int i;
-        s42 s42Var = this.d;
-        bqd bqdVar = s42Var.a;
-        ip ipVar = s42Var.D0;
-        s32 s32Var = s42Var.b2;
-        int i2 = s42Var.Q2;
-        ip ipVar2 = s42Var.E0;
-        if (this.b != TextUtils.isEmpty(editable)) {
-            g42 g42Var = s42Var.K1;
-            if (g42Var != null) {
-                g42Var.N(g42Var.getSelectedItemsCount());
-            }
-            this.b = !this.b;
-        }
-        boolean z2 = false;
-        if (this.a) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            o24.l(editable, s32Var.getEditText().getPaint().getFontMetricsInt(), false);
-            this.a = false;
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        s42Var.P0 = codePointCount;
-        s42Var.y0.a(codePointCount > 0, true);
-        int i3 = s42Var.O0;
-        if (i3 <= 0 || (i = i3 - s42Var.P0) > 100) {
-            ipVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new k01(this, (byte) 17));
-            ipVar.setAlpha(0.0f);
-            z = true;
+    @Override // j22
+    public final void M(int i, int i2) {
+        ov ovVar = this.M;
+        zq0 zq0Var = this.P;
+        v22 v22Var = this.d;
+        if (v22Var.m()) {
+            this.Q = (byte) 4;
+        } else if (v22Var.o()) {
+            this.Q = (byte) 4;
         } else {
-            if (i < -9999) {
-                i = -9999;
-            }
-            long j = i;
-            ipVar2.c(oo6.E(j, ','), ipVar2.getVisibility() == 0, true);
-            if (ipVar2.getVisibility() != 0) {
-                ipVar2.setVisibility(0);
-                ipVar2.setAlpha(0.0f);
-                ipVar2.setScaleX(0.5f);
-                ipVar2.setScaleY(0.5f);
-            }
-            ipVar2.animate().setListener(null).cancel();
-            ipVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                hrd.U(ipVar2, fqd.j7, bqdVar);
-                z = false;
-            } else {
-                hrd.U(ipVar2, fqd.s6, bqdVar);
-                z = true;
-            }
-            ipVar.c(oo6.E(j, ','), false, true);
-            ipVar.setAlpha(1.0f);
+            this.Q = (byte) 3;
         }
-        if (s42Var.g2 != z) {
-            s42Var.g2 = z;
-            s42Var.U1.invalidate();
+        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = v22Var.N0();
+        int M = ((i - nm.M(12.0f)) - nm.M(10.0f)) / this.Q;
+        if (this.N != M) {
+            this.N = M;
+            zq0Var.f();
         }
-        if (!s42Var.l3 && !wp7.w1(i2).T3() && !aee.h(i2).p() && s42Var.P0 > wp7.w1(i2).r4.w1.f() && s42Var.P0 < wp7.w1(i2).r4.x1.f()) {
-            s42Var.l3 = true;
-            s42Var.b1(this.c);
+        this.O.x1(Math.max(1, ((this.Q - 1) * nm.M(5.0f)) + (M * this.Q)));
+        ((ArrayList) zq0Var.d).size();
+        v22Var.N0();
+        int M2 = (v22Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - nm.M(52.0f);
+        if (M2 < 0) {
+            M2 = 0;
         }
-        if (s42Var.k1) {
-            if (s32Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(s32Var.getText().toString().trim())) {
-                z2 = true;
-            }
-            s42Var.Z0(z2);
-        }
-        s42Var.N(true);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i3 - i2 >= 1) {
-            this.a = true;
-        }
-        s42 s42Var = this.d;
-        if (s42Var.J4 == null) {
-            s42Var.T();
-        }
-        if (s42Var.J4.getAdapter() != null) {
-            s42Var.J4.setReversed(true);
-            s42Var.J4.getAdapter().U(charSequence, s42Var.b2.getEditText().getSelectionStart(), null, false, false);
-            s42Var.l1();
+        if (ovVar.getPaddingTop() != M2) {
+            ovVar.setPadding(nm.M(6.0f), M2, nm.M(6.0f), nm.M(48.0f));
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // j22
+    public final void T(j22 j22Var) {
+        try {
+            this.d.k2.getTitleTextView().setBuildFullLayout(true);
+        } catch (Exception unused) {
+        }
+        setHeaderTitle(ki6.M0(2131745219, null));
+        this.O.g1(0, 0);
+    }
+
+    @Override // j22
+    public final void V() {
+        this.M.E0(0);
+    }
+
+    @Override // j22
+    public int getCurrentItemTop() {
+        ov ovVar = this.M;
+        if (ovVar.getChildCount() <= 0) {
+            ovVar.setTopGlowOffset(ovVar.getPaddingTop());
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = ovVar.getChildAt(0);
+        ue9 ue9Var = (ue9) ovVar.J(childAt);
+        int top = childAt.getTop();
+        int M = nm.M(7.0f);
+        if (top < nm.M(7.0f) || ue9Var == null || ue9Var.b() != 0) {
+            top = M;
+        }
+        ovVar.setTopGlowOffset(top);
+        return top;
+    }
+
+    @Override // j22
+    public int getFirstOffset() {
+        return nm.M(56.0f) + getListTopPadding();
+    }
+
+    @Override // j22
+    public int getListTopPadding() {
+        return this.M.getPaddingTop();
+    }
+
+    @Override // j22
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.M);
+    }
+
+    @Override // j22
+    public final int r() {
+        return 1;
+    }
+
+    public void setDelegate(ov2 ov2Var) {
+        this.R = ov2Var;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
+        invalidate();
     }
 }

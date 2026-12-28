@@ -1,36 +1,56 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Build;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cp4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ v62 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cp4 {
+    public final SparseBooleanArray a;
 
-    public cp4(v62 v62Var) {
-        this.b = v62Var;
+    public cp4(SparseBooleanArray sparseBooleanArray) {
+        this.a = sparseBooleanArray;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        v62 v62Var = this.b;
-        switch (b) {
-            case 0:
-                ((np4) v62Var.d).p0.e();
-                break;
-            default:
-                ht4 ht4Var = v62Var.b;
-                ht4Var.setAlpha(1.0f);
-                bo9.w0(ht4Var);
-                ((np4) v62Var.d).b.removeView(ht4Var);
-                break;
+    public final int a(int i) {
+        SparseBooleanArray sparseBooleanArray = this.a;
+        evh.j(i, sparseBooleanArray.size());
+        return sparseBooleanArray.keyAt(i);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof cp4) {
+            cp4 cp4Var = (cp4) obj;
+            SparseBooleanArray sparseBooleanArray = cp4Var.a;
+            int i = Build.VERSION.SDK_INT;
+            SparseBooleanArray sparseBooleanArray2 = this.a;
+            if (i >= 24) {
+                return sparseBooleanArray2.equals(sparseBooleanArray);
+            }
+            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
+                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
+                    if (a(i2) == cp4Var.a(i2)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    public cp4(v62 v62Var, bo9 bo9Var) {
-        this.b = v62Var;
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        SparseBooleanArray sparseBooleanArray = this.a;
+        if (i >= 24) {
+            return sparseBooleanArray.hashCode();
+        }
+        int size = sparseBooleanArray.size();
+        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+            size = (size * 31) + a(i2);
+        }
+        return size;
     }
 }

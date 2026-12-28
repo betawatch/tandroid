@@ -4,58 +4,40 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class yec extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public zec data;
-    private int flags;
-    public boolean instant;
-    public long pts;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yec extends ibc {
+    public int icon_color;
+    public long icon_emoji_id;
+    public boolean title_missing;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "videoMessageTrackEvent";
+        return "messageActionTopicCreate";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject cfcVar;
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.instant = TLObject.hasFlag(readInt32, 1);
-        this.pts = inputSerializedData.readInt64(z);
-        int readInt322 = inputSerializedData.readInt32(z);
-        switch (readInt322) {
-            case -789430660:
-                cfcVar = new cfc();
-                break;
-            case -324598041:
-                cfcVar = new efc();
-                break;
-            case 395493234:
-                cfcVar = new dfc();
-                break;
-            case 606318265:
-                cfcVar = new bfc();
-                break;
-            case 1444392330:
-                cfcVar = new afc();
-                break;
-            default:
-                cfcVar = null;
-                break;
+        this.title_missing = TLObject.hasFlag(readInt32, 2);
+        this.title = inputSerializedData.readString(z);
+        this.icon_color = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
         }
-        this.data = (zec) TLObject.TLdeserialize("VideoMessageTrackEventData", cfcVar, inputSerializedData, readInt322, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1083010565);
-        int flag = TLObject.setFlag(this.flags, 1, this.instant);
+        outputSerializedData.writeInt32(228168278);
+        int flag = TLObject.setFlag(this.flags, 2, this.title_missing);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.pts);
-        this.data.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(this.icon_color);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
+        }
     }
 }

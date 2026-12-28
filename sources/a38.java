@@ -1,25 +1,42 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class a38 {
-    public static Notification.BubbleMetadata a(b38 b38Var) {
-        if (b38Var == null) {
-            return null;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class a38 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = TLObject.FLAG_31;
+
+    public a38(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
+                int i = this.c;
+                if (i != Integer.MIN_VALUE) {
+                    launchActivity.setRequestedOrientation(i);
+                    this.c = TLObject.FLAG_31;
+                    return;
+                }
+                return;
+            }
+            if (this.c == Integer.MIN_VALUE) {
+                this.c = launchActivity.getRequestedOrientation();
+            }
+            if (launchActivity.getRequestedOrientation() != 1) {
+                launchActivity.setRequestedOrientation(1);
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        PendingIntent pendingIntent = b38Var.a;
-        IconCompat iconCompat = b38Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, svg.a(iconCompat, null));
-        builder.setDeleteIntent(null).setAutoExpandBubble((b38Var.d & 1) != 0).setSuppressNotification((b38Var.d & 2) != 0);
-        int i = b38Var.c;
-        if (i != 0) {
-            builder.setDesiredHeight(i);
-        }
-        return builder.build();
     }
 }

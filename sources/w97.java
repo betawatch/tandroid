@@ -1,29 +1,22 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.graphics.Path;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class w97 extends s97 {
-    @Override // s97
-    public final gb7 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        gb7 gb7Var = new gb7();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            j9f.i("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            no6.j("packageName should be nonempty");
-            return null;
-        }
-        gb7Var.a = new jb7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return gb7Var;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class w97 {
+    Path a = new Path();
+    public final Rect b = new Rect();
+    public boolean c;
+    public boolean d;
 
-    @Override // s97
-    public final void e(gb7 gb7Var) {
+    public final boolean a(Rect rect, boolean z, boolean z2) {
+        Rect rect2 = this.b;
+        boolean z3 = (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) ? false : true;
+        this.c = z2;
+        this.d = z;
+        rect2.set(rect);
+        return z3;
     }
 }

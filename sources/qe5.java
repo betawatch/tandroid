@@ -1,100 +1,75 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class qe5 implements AutoCloseable {
-    public final byte[] a;
-    public boolean b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qe5 extends ag9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mg5 b;
 
-    public qe5(byte[] bArr) {
-        if (bArr != null) {
-            this.a = (byte[]) bArr.clone();
-        } else {
-            no6.j("Missing recovery phrase");
-            throw null;
+    public /* synthetic */ qe5(mg5 mg5Var, byte b) {
+        this.a = b;
+        this.b = mg5Var;
+    }
+
+    @Override // ag9
+    public final void a(RecyclerView recyclerView, int i) {
+        ue9 ue9Var;
+        switch (this.a) {
+            case 2:
+                mg5 mg5Var = this.b;
+                qx qxVar = mg5Var.I1;
+                if (i != 0) {
+                    zm5 zm5Var = mg5Var.e2;
+                    if (zm5Var != null) {
+                        zm5Var.a();
+                    }
+                    zm5 zm5Var2 = mg5Var.f2;
+                    if (zm5Var2 != null) {
+                        zm5Var2.a();
+                        break;
+                    }
+                } else {
+                    float M = mg5Var.r2 - nm.M(74.0f);
+                    qxVar.getChildAt(0);
+                    if (M + mg5Var.u0 < a.getCurrentActionBarHeight() && qxVar.canScrollVertically(1) && (ue9Var = (ue9) qxVar.N(0)) != null) {
+                        View view = ue9Var.a;
+                        if (view.getTop() > 0) {
+                            qxVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 
-    public static boolean f(byte b) {
-        return b == 32 || b == 9 || b == 10 || b == 13 || b == 12 || b == 11;
-    }
-
-    public final void a() {
-        if (this.b) {
-            ujd.b("Recovery phrase is closed");
-        }
-    }
-
-    public final synchronized qe5 b() {
-        a();
-        return new qe5(this.a);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final synchronized void close() {
-        Arrays.fill(this.a, (byte) 0);
-        this.b = true;
-    }
-
-    public final synchronized byte[] d() {
-        a();
-        return (byte[]) this.a.clone();
-    }
-
-    public final synchronized boolean e() {
-        return j() == 0;
-    }
-
-    public final synchronized ArrayList i() {
-        ArrayList arrayList;
-        a();
-        arrayList = new ArrayList();
-        int i = 0;
-        while (i < this.a.length) {
-            while (true) {
-                byte[] bArr = this.a;
-                if (i >= bArr.length || !f(bArr[i])) {
+    @Override // ag9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ne2 ne2Var;
+        byte b = this.a;
+        mg5 mg5Var = this.b;
+        switch (b) {
+            case 0:
+                mg5Var.b.invalidate();
+                break;
+            case 1:
+                mg5Var.b.invalidate();
+                mg5Var.S3.invalidate();
+                break;
+            default:
+                if (mg5Var.I1.getChildCount() > 0 && (ne2Var = mg5Var.S2) != null) {
+                    if (!ne2Var.u && !ne2Var.t && mg5Var.Q1.M0() > mg5Var.H1.J - 5) {
+                        mg5Var.S2.l(false);
+                    }
+                    mg5Var.B1();
+                    mg5Var.b.invalidate();
                     break;
                 }
-                i++;
-            }
-            int i2 = i;
-            while (true) {
-                byte[] bArr2 = this.a;
-                if (i2 >= bArr2.length || f(bArr2[i2])) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 > i) {
-                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
-            }
-            i = i2;
+                break;
         }
-        return arrayList;
-    }
-
-    public final synchronized int j() {
-        int i;
-        a();
-        i = 0;
-        boolean z = false;
-        for (byte b : this.a) {
-            if (f(b)) {
-                z = false;
-            } else if (!z) {
-                i++;
-                z = true;
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return "SecretPhrase[redacted]";
     }
 }

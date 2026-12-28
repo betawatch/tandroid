@@ -1,21 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface xqh {
-    void a(Object obj);
-
-    void b(Object obj, qoh qohVar);
-
-    boolean c(zoh zohVar, zoh zohVar2);
-
-    void d(Object obj, Object obj2);
-
-    int e(zoh zohVar);
-
-    int f(zoh zohVar);
-
-    boolean g(Object obj);
-
-    zoh zzc();
+public abstract class xqh {
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
+        }
+        t6a.o(emb.j(i, "Expected positive parallelism level, but got "));
+    }
 }

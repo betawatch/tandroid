@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cd1 implements fz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ id1 b;
+public final class cd1 extends uo {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ dd1 f0;
 
-    public /* synthetic */ cd1(id1 id1Var, byte b) {
-        this.a = b;
-        this.b = id1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cd1(dd1 dd1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = dd1Var;
     }
 
-    @Override // fz3
-    public final void a(a8b a8bVar, float f, float f2) {
-        byte b = this.a;
-        id1 id1Var = this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        dd1 dd1Var = this.f0;
         switch (b) {
             case 0:
-                id1Var.g0 = id1Var.S ? f / 500.0f : 1.0f - (f / 500.0f);
-                id1Var.fragmentView.invalidate();
+                dd1Var.invalidateSelf();
                 break;
             default:
-                id1Var.J = f / 500.0f;
-                id1Var.fragmentView.invalidate();
+                dd1Var.invalidateSelf();
                 break;
         }
     }

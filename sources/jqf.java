@@ -1,30 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class jqf extends wmf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jqf(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jqf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lqf b;
+
+    public /* synthetic */ jqf(lqf lqfVar, byte b) {
+        this.a = b;
+        this.b = lqfVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ahh.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lqf lqfVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, lqfVar.getResourceProvider(), lqfVar.getParentActivity());
+                alertDialog$Builder.a.X = ki6.M0(2131742567, null);
+                h50.v(null, 2131747396, alertDialog$Builder, null);
+                break;
+            default:
+                lqfVar.l0();
+                break;
+        }
     }
 }

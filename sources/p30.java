@@ -1,73 +1,93 @@
 // default package
 
-import android.os.Bundle;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p30 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y40 b;
-    public final /* synthetic */ hh7 c;
+public final class p30 extends sa9 {
+    public final /* synthetic */ j40 H;
+    public float r;
+    public float s;
+    public boolean w;
+    public final o1 x;
+    public final /* synthetic */ float y;
 
-    public /* synthetic */ p30(y40 y40Var, hh7 hh7Var, byte b) {
-        this.a = b;
-        this.b = y40Var;
-        this.c = hh7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p30(j40 j40Var, Activity activity, float f) {
+        super(activity);
+        this.H = j40Var;
+        this.y = f;
+        this.x = new o1(this, (byte) 4);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hh7 hh7Var = this.c;
-        y40 y40Var = this.b;
-        switch (b) {
-            case 0:
-                rp7 rp7Var = y40Var.o2;
-                if (rp7Var != null) {
-                    TLRPC.Document a = rp7Var.a();
-                    rp7Var.c.remove(hh7Var);
-                    if (rp7Var.a() != a) {
-                        rp7Var.e();
-                    }
-                    if (!y40Var.o2.c.isEmpty()) {
-                        q28.f(y40Var.a).k(q28.a4, y40Var.o2);
-                        break;
-                    } else {
-                        MediaController.x().j();
-                        y40Var.dismiss();
-                        break;
-                    }
-                }
-                break;
-            default:
-                LaunchActivity launchActivity = y40Var.y2;
-                int i = aee.w0;
-                int i2 = y40Var.a;
-                if (i != i2) {
-                    launchActivity.P0(i2);
-                }
-                Bundle bundle = new Bundle();
-                long E0 = hh7.E0(hh7Var.k);
-                if (cm3.B(E0)) {
-                    bundle.putInt("enc_id", (int) (E0 & 4294967295L));
-                } else if (cm3.D(E0)) {
-                    bundle.putLong("user_id", E0);
-                } else {
-                    TLRPC.Chat O0 = wp7.w1(y40Var.a).O0(Long.valueOf(-E0));
-                    if (O0 != null && O0.migrated_to != null) {
-                        bundle.putLong("migrated_to", E0);
-                        E0 = -O0.migrated_to.channel_id;
-                    }
-                    bundle.putLong("chat_id", -E0);
-                }
-                bundle.putInt("message_id", hh7Var.i1());
-                q28.f(y40Var.a).k(4, new Object[0]);
-                launchActivity.v0(new qx1(bundle), false, false);
-                y40Var.dismiss();
-                break;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
+    
+        if (r5 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        j40 j40Var = this.H;
+        p30 p30Var = j40Var.D1;
+        if (j40Var.L1.x || j40Var.z2 == -1) {
+            return false;
         }
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        o1 o1Var = this.x;
+        if (action == 0) {
+            this.w = false;
+            this.r = rawX;
+            this.s = rawY;
+            nm.i3(o1Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
+        }
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.y;
+                if (f3 > f4 * f4 && !this.w) {
+                    nm.r(o1Var);
+                    setPressed(false);
+                }
+            }
+            return true;
+        }
+        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
+            MediaController.x().S(false);
+            p30Var.setProgress(0.0f);
+            p30Var.d();
+        }
+        nm.r(o1Var);
+        if (j40Var.B2 > 0) {
+            MediaController.x().k0(true, 1.0f);
+            if (MediaController.x().G()) {
+                j40Var.D2 = 0L;
+                j40Var.G2.run();
+            }
+        }
+        j40Var.z2 = 0;
+        setPressed(false);
+        j40Var.B2 = 0;
+        j40Var.A2 = -1.0f;
+        return true;
     }
 }

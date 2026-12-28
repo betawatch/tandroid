@@ -1,36 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wdh extends zoh {
-    private static final wdh zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        wdh wdhVar = new wdh();
-        zzb = wdhVar;
-        zoh.e(wdh.class, wdhVar);
+public abstract class wdh {
+    public static fz2 a(fz2 fz2Var, gz2 gz2Var) {
+        gz2Var.getClass();
+        if (uy5.a(fz2Var.getKey(), gz2Var)) {
+            return fz2Var;
+        }
+        return null;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", qr5.h});
-        }
-        if (i2 == 3) {
-            return new wdh();
-        }
-        if (i2 == 4) {
-            return new ajg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public static hz2 b(fz2 fz2Var, gz2 gz2Var) {
+        gz2Var.getClass();
+        return uy5.a(fz2Var.getKey(), gz2Var) ? z54.a : fz2Var;
+    }
+
+    public static hz2 c(fz2 fz2Var, hz2 hz2Var) {
+        hz2Var.getClass();
+        return hz2Var == z54.a ? fz2Var : (hz2) hz2Var.fold(fz2Var, new to2((byte) 1));
     }
 }

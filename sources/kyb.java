@@ -1,104 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class kyb extends ActionMode {
-    public final Context a;
-    public final i9 b;
+public final class kyb extends yxb {
+    public p0c folder;
+    public int unread_muted_messages_count;
+    public int unread_muted_peers_count;
+    public int unread_unmuted_messages_count;
+    public int unread_unmuted_peers_count;
 
-    public kyb(Context context, i9 i9Var) {
-        this.a = context;
-        this.b = i9Var;
+    public kyb() {
+        this.isFolder = true;
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "dialogFolder";
     }
 
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 4);
+        this.folder = p0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.unread_muted_peers_count = inputSerializedData.readInt32(z);
+        this.unread_unmuted_peers_count = inputSerializedData.readInt32(z);
+        this.unread_muted_messages_count = inputSerializedData.readInt32(z);
+        this.unread_unmuted_messages_count = inputSerializedData.readInt32(z);
     }
 
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new rf7(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.o(i);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1908216652);
+        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.folder.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.top_message);
+        outputSerializedData.writeInt32(this.unread_muted_peers_count);
+        outputSerializedData.writeInt32(this.unread_unmuted_peers_count);
+        outputSerializedData.writeInt32(this.unread_muted_messages_count);
+        outputSerializedData.writeInt32(this.unread_unmuted_messages_count);
     }
 }

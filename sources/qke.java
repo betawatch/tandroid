@@ -1,167 +1,182 @@
 // default package
 
 import android.content.Context;
-import android.media.MediaCodec;
-import android.media.metrics.LogSessionId;
-import j$.util.Objects;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qke extends q9a {
-    public final pke e;
-    public final gie f;
-    public final se3 g;
-    public volatile long h;
-    public long i;
-    public boolean j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qke extends kf9 {
+    public boolean i3;
+    public float j3;
+    public final /* synthetic */ ple k3;
 
-    public qke(Context context, bx4 bx4Var, m5e m5eVar, nch nchVar, List list, final oj3 oj3Var, wo2 wo2Var, jx7 jx7Var, tjd tjdVar, iq2 iq2Var, long j, boolean z, up9 up9Var, LogSessionId logSessionId) {
-        super(bx4Var, jx7Var);
-        kq2 kq2Var;
-        this.h = -9223372036854775807L;
-        this.i = -9223372036854775807L;
-        kq2 kq2Var2 = bx4Var.L;
-        kq2Var2.getClass();
-        if (Objects.equals(bx4Var.t, "image/jpeg_r") && kq2Var2.c == 2) {
-            kq2Var = new kq2(6, 1, 7, null, -1, -1);
-        } else {
-            int i = kq2Var2.c;
-            kq2Var = (i == 2 || i == 10) ? kq2.h : kq2Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qke(ple pleVar, Context context) {
+        super(context, null);
+        this.k3 = pleVar;
+    }
+
+    @Override // kf9
+    public final boolean M0(View view) {
+        qke qkeVar = this.k3.z0;
+        View I = qkeVar.I(view);
+        kg9 W = I == null ? null : qkeVar.W(I);
+        if (W == null) {
+            return true;
         }
-        ax4 a = bx4Var.a();
-        a.K = kq2Var;
-        gie gieVar = new gie(wo2Var, new bx4(a), up9Var, ((i16) jx7Var.b.a).a(2), m5eVar, iq2Var, logSessionId);
-        this.f = gieVar;
-        this.g = new se3(0, 0);
-        if (gieVar.h == 2 && kq2.h(kq2Var2)) {
-            kq2Var = kq2.h;
-        }
-        try {
-            pke pkeVar = new pke(this, context, z ? new mw7(oj3Var) : new cje(oj3Var) { // from class: androidx.media3.effect.SingleInputVideoGraph$Factory
-                public final sie a;
+        int i = W.f;
+        ub2 ub2Var = ub2.a;
+        return i != 10;
+    }
 
-                {
-                    this.a = oj3Var;
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        kg9 W;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view instanceof od2) {
+            od2 od2Var = (od2) view;
+            od2Var.getMessageObject();
+            ImageReceiver avatarImage = od2Var.getAvatarImage();
+            if (avatarImage != null) {
+                int top = view.getTop();
+                boolean V2 = od2Var.V2();
+                ple pleVar = this.k3;
+                if (V2 && (W = pleVar.z0.W(view)) != null) {
+                    if (pleVar.z0.N(W.b() - 1) != null) {
+                        avatarImage.P0 = -nm.M(1000.0f);
+                        avatarImage.g(canvas);
+                        return drawChild;
+                    }
                 }
-
-                @Override // cje
-                public final eje a(Context context2, kq2 kq2Var3, dje djeVar, Executor executor, long j2, boolean z2) {
-                    return new l4b(context2, this.a, kq2Var3, djeVar, executor, z2);
+                float translationX = od2Var.getTranslationX();
+                int layoutHeight = od2Var.getLayoutHeight() + view.getTop();
+                int measuredHeight = pleVar.z0.getMeasuredHeight() - pleVar.z0.getPaddingBottom();
+                if (layoutHeight > measuredHeight) {
+                    layoutHeight = measuredHeight;
                 }
-            }, kq2Var, nchVar, list, tjdVar, j, true);
-            this.e = pkeVar;
-            pkeVar.a.e();
-        } catch (lie e) {
-            throw pe4.e(e);
-        }
-    }
-
-    @Override // q9a
-    public final jh5 j(k14 k14Var, bx4 bx4Var, int i) {
-        try {
-            pke pkeVar = this.e;
-            eje ejeVar = pkeVar.a;
-            ejeVar.i(i);
-            return new eie(ejeVar, i, pkeVar.e);
-        } catch (lie e) {
-            throw pe4.e(e);
-        }
-    }
-
-    @Override // q9a
-    public final se3 k() {
-        se3 se3Var = this.g;
-        gie gieVar = this.f;
-        MediaCodec.BufferInfo bufferInfo = null;
-        se3Var.c = gieVar.k != null ? gieVar.k.d() : null;
-        if (this.g.c == null) {
-            return null;
-        }
-        gie gieVar2 = this.f;
-        if (gieVar2.k != null) {
-            qf3 qf3Var = gieVar2.k;
-            if (qf3Var.g(false)) {
-                bufferInfo = qf3Var.a;
-            }
-        }
-        bufferInfo.getClass();
-        if (bufferInfo.presentationTimeUs == 0 && this.e.a.o() == this.j && this.h != -9223372036854775807L && bufferInfo.size > 0) {
-            bufferInfo.presentationTimeUs = this.h;
-        }
-        se3 se3Var2 = this.g;
-        se3Var2.e = bufferInfo.presentationTimeUs;
-        se3Var2.setFlags(bufferInfo.flags);
-        this.i = bufferInfo.presentationTimeUs;
-        return this.g;
-    }
-
-    @Override // q9a
-    public final bx4 l() {
-        gie gieVar = this.f;
-        if (gieVar.k == null) {
-            return null;
-        }
-        qf3 qf3Var = gieVar.k;
-        qf3Var.g(false);
-        bx4 bx4Var = qf3Var.j;
-        if (bx4Var == null || gieVar.l == 0) {
-            return bx4Var;
-        }
-        ax4 a = bx4Var.a();
-        a.F = gieVar.l;
-        return new bx4(a);
-    }
-
-    @Override // q9a
-    public final boolean m() {
-        boolean z;
-        gie gieVar = this.f;
-        if (gieVar.k == null || !gieVar.k.e()) {
-            pke pkeVar = this.e;
-            if (pkeVar.d) {
-                z = false;
-            } else {
-                boolean z2 = pkeVar.h.h != -9223372036854775807L;
-                synchronized (pkeVar.b) {
-                    z = pkeVar.f == 0 && z2;
+                if (od2Var.W2() && (r10 = pleVar.z0.W(view)) != null) {
+                    int i = 0;
+                    while (i < 20) {
+                        i++;
+                        kg9 W2 = pleVar.z0.N(W2.b() + 1);
+                        if (W2 == null) {
+                            break;
+                        }
+                        View view2 = W2.a;
+                        int top2 = view2.getTop();
+                        if (layoutHeight - nm.M(48.0f) < view2.getBottom()) {
+                            translationX = Math.min(view2.getTranslationX(), translationX);
+                        }
+                        if (!(view2 instanceof od2) || !((od2) view2).W2()) {
+                            top = top2;
+                            break;
+                        }
+                        top = top2;
+                    }
+                }
+                if (layoutHeight - nm.M(48.0f) < top) {
+                    layoutHeight = nm.M(48.0f) + top;
+                }
+                if (translationX != 0.0f) {
+                    canvas.save();
+                    canvas.translate(translationX, 0.0f);
+                }
+                avatarImage.P0 = layoutHeight - nm.M(44.0f);
+                avatarImage.g(canvas);
+                if (translationX != 0.0f) {
+                    canvas.restore();
                 }
             }
-            if (!z) {
-                return false;
+        }
+        return drawChild;
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.k3.f1();
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        ple pleVar = this.k3;
+        if (action == 1) {
+            if (!pleVar.w0 && (pleVar.G1 instanceof qtf) && pleVar.Q0[0].getVisibility() == 0) {
+                pleVar.s1(0, false, true);
             }
+            pleVar.w0 = false;
         }
-        return true;
+        if (pleVar.f2) {
+            if (motionEvent.getAction() == 0) {
+                this.j3 = motionEvent.getX();
+                motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                this.i3 = true;
+            } else if (motionEvent.getAction() == 2) {
+                if (!this.i3 && Math.abs(this.j3 - motionEvent.getX()) > nm.e) {
+                    if (getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    this.i3 = true;
+                }
+            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.i3 = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            pleVar.X1.a(motionEvent);
+        }
+        return this.i3 || super.onTouchEvent(motionEvent);
     }
 
-    @Override // q9a
-    public final void o() {
-        this.e.a.release();
-        gie gieVar = this.f;
-        if (gieVar.k != null) {
-            gieVar.k.i();
-        }
-        gieVar.m = true;
-    }
-
-    @Override // q9a
-    public final void p() {
-        if (this.i == 0) {
-            this.j = true;
-        }
-        gie gieVar = this.f;
-        if (gieVar.k != null) {
-            gieVar.k.j();
-        }
-        pke pkeVar = this.e;
-        if (pkeVar.d) {
+    @Override // kf9
+    public final void s1(View view, float f, float f2, boolean z) {
+        if (z && (view instanceof od2) && !((od2) view).O2(f)) {
             return;
         }
-        synchronized (pkeVar.b) {
-            v2h.q(pkeVar.f > 0);
-            pkeVar.f--;
+        super.s1(view, f, f2, z);
+    }
+
+    @Override // kf9, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ple pleVar = this.k3;
+        int i = 0;
+        if (pleVar.O0 != null) {
+            int i2 = 0;
+            while (true) {
+                vsf[] vsfVarArr = pleVar.O0;
+                if (i2 >= vsfVarArr.length) {
+                    break;
+                }
+                vsfVarArr[i2].invalidate();
+                i2++;
+            }
         }
-        pkeVar.b();
+        if (pleVar.P0 != null) {
+            while (true) {
+                vsf[] vsfVarArr2 = pleVar.P0;
+                if (i >= vsfVarArr2.length) {
+                    break;
+                }
+                vsfVarArr2[i].invalidate();
+                i++;
+            }
+        }
+        uke ukeVar = pleVar.I0;
+        if (ukeVar != null) {
+            ukeVar.invalidate();
+        }
+        uke ukeVar2 = pleVar.J0;
+        if (ukeVar2 != null) {
+            ukeVar2.invalidate();
+        }
     }
 }

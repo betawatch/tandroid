@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class nkg implements f68 {
-    public static final nkg a = new nkg();
+import java.util.Iterator;
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class nkg extends dig {
+    public final transient wkg c;
+    public final transient qkg d;
+
+    public nkg(wkg wkgVar, qkg qkgVar) {
+        this.c = wkgVar;
+        this.d = qkgVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // sgg
+    public final int c(Object[] objArr) {
+        return this.d.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.c.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override // dig, sgg
+    public final khg k() {
+        return this.d;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.c.h;
     }
 }

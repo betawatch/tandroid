@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x8h implements f68 {
-    public static final x8h a = new x8h();
+public final class x8h extends o9h {
+    public final char[] e;
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+    public x8h(r8h r8hVar) {
+        super(r8hVar, (Character) null);
+        this.e = new char[512];
+        if (r8hVar.b.length != 16) {
+            q78.d();
+            throw null;
+        }
+        for (int i = 0; i < 256; i++) {
+            char[] cArr = this.e;
+            char[] cArr2 = r8hVar.b;
+            cArr[i] = cArr2[i >>> 4];
+            cArr[i | 256] = cArr2[i & 15];
+        }
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // o9h
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        y3i.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw null;
     }
 }

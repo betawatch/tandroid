@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class f6f {
     public final int a;
-    public final long b;
-    public final long c;
-    public long d;
-    public int f;
-    public int e = 30;
-    public final e6f g = new e6f(this, (byte) 0);
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public f6f(long j, int i, long j2) {
+    public f6f(int i) {
         this.a = i;
-        this.b = j;
-        this.c = j2;
     }
 }

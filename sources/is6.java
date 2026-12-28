@@ -1,103 +1,99 @@
 // default package
 
-import android.app.Dialog;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class is6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ms6 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ TLObject f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class is6 {
+    public static final is6 j = new is6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final is6 k = new is6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final is6 l = new is6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final is6 m = new is6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final double h;
+    public final double i;
 
-    public /* synthetic */ is6(ms6 ms6Var, TLRPC.TL_error tL_error, String str, String str2, TLObject tLObject) {
-        this.b = ms6Var;
-        this.c = tL_error;
-        this.d = str;
-        this.e = str2;
-        this.f = tLObject;
+    public is6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
+        this.a = d5;
+        this.b = d6;
+        this.c = d7;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = d8;
+        this.i = d9;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        TLObject tLObject = this.f;
-        String str = this.e;
-        String str2 = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        ms6 ms6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    ms6Var.s = password;
-                    TwoStepVerificationActivity.n0(password);
-                    ms6Var.n(str2, str);
-                    break;
-                }
-                break;
-            default:
-                vu6 vu6Var = ms6Var.K;
-                byte b2 = 1;
-                if (tL_error != null && ("SRP_ID_INVALID".equals(tL_error.text) || "NEW_SALT_INVALID".equals(tL_error.text))) {
-                    hrc hrcVar = new hrc();
-                    i = ((e) vu6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(hrcVar, new ls6(ms6Var, str2, str, b2), 8);
-                    break;
-                } else {
-                    vu6Var.O1(false, true);
-                    if (!(tLObject instanceof TLRPC.auth_Authorization)) {
-                        if (tL_error != null) {
-                            ms6Var.x = false;
-                            if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                                vu6Var.P1(oo6.M0(2131745632, null), tL_error.text);
-                                break;
-                            } else {
-                                int intValue = Utilities.z(tL_error.text).intValue();
-                                vu6Var.P1(oo6.M0(2131745632, null), oo6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? oo6.G(intValue, "Seconds", new Object[0]) : oo6.G(intValue / 60, "Minutes", new Object[0])));
-                                break;
-                            }
-                        }
-                    } else {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vu6Var.getParentActivity());
-                        alertDialog$Builder.j(oo6.M0(2131751694, null), new i04(ms6Var, tLObject, (byte) 27));
-                        boolean isEmpty = TextUtils.isEmpty(str2);
-                        df dfVar = alertDialog$Builder.a;
-                        if (isEmpty) {
-                            dfVar.X = oo6.M0(2131742145, null);
-                        } else {
-                            dfVar.X = oo6.M0(2131742150, null);
-                        }
-                        dfVar.V = oo6.M0(2131743380, null);
-                        Dialog showDialog = vu6Var.showDialog(dfVar);
-                        if (showDialog != null) {
-                            showDialog.setCanceledOnTouchOutside(false);
-                            showDialog.setCancelable(false);
-                            break;
-                        }
-                    }
-                }
-                break;
+    public static is6 a(ByteBuffer byteBuffer) {
+        double d = lph.d(byteBuffer);
+        double d2 = lph.d(byteBuffer);
+        double c = lph.c(byteBuffer);
+        return new is6(d, d2, lph.d(byteBuffer), lph.d(byteBuffer), c, lph.c(byteBuffer), lph.c(byteBuffer), lph.d(byteBuffer), lph.d(byteBuffer));
+    }
+
+    public final void b(ByteBuffer byteBuffer) {
+        mph.b(byteBuffer, this.d);
+        mph.b(byteBuffer, this.e);
+        mph.a(byteBuffer, this.a);
+        mph.b(byteBuffer, this.f);
+        mph.b(byteBuffer, this.g);
+        mph.a(byteBuffer, this.b);
+        mph.b(byteBuffer, this.h);
+        mph.b(byteBuffer, this.i);
+        mph.a(byteBuffer, this.c);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || is6.class != obj.getClass()) {
+            return false;
+        }
+        is6 is6Var = (is6) obj;
+        return Double.compare(is6Var.d, this.d) == 0 && Double.compare(is6Var.e, this.e) == 0 && Double.compare(is6Var.f, this.f) == 0 && Double.compare(is6Var.g, this.g) == 0 && Double.compare(is6Var.h, this.h) == 0 && Double.compare(is6Var.i, this.i) == 0 && Double.compare(is6Var.a, this.a) == 0 && Double.compare(is6Var.b, this.b) == 0 && Double.compare(is6Var.c, this.c) == 0;
     }
 
-    public /* synthetic */ is6(ms6 ms6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, String str2) {
-        this.b = ms6Var;
-        this.c = tL_error;
-        this.f = tLObject;
-        this.d = str;
-        this.e = str2;
+    public final int hashCode() {
+        long doubleToLongBits = Double.doubleToLongBits(this.a);
+        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
+        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
+        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
+        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
+        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
+        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
+        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
+        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
+        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
+        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
+        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
+        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
+        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
+        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
+        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
+        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    }
+
+    public final String toString() {
+        if (equals(j)) {
+            return "Rotate 0°";
+        }
+        if (equals(k)) {
+            return "Rotate 90°";
+        }
+        if (equals(l)) {
+            return "Rotate 180°";
+        }
+        if (equals(m)) {
+            return "Rotate 270°";
+        }
+        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

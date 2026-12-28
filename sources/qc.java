@@ -1,135 +1,33 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_agent;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qc implements we6, nv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qc {
-    public static final String[] i = {"fast", "medium", "expert", "ultra"};
-    public final int a;
-    public long c;
-    public TL_agent.settings d;
-    public boolean e;
-    public long g;
-    public final ArrayList b = new ArrayList();
-    public int f = -1;
-    public int h = -1;
+    public /* synthetic */ qc(float f, byte b) {
+        this.a = b;
+        this.b = f;
+    }
 
-    public qc(int i2) {
-        this.a = i2;
-        String string = wp7.w1(i2).d4.getString("agentSettings", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
-        }
-        try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            this.d = TL_agent.settings.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            serializedData.cleanup();
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // nv2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        ap8 ap8Var = (ap8) obj;
+        switch (b) {
+            case 3:
+                ap8Var.e(f);
+                break;
+            default:
+                ap8Var.R(f);
+                break;
         }
     }
 
-    public static qc c(int i2) {
-        return wp7.w1(i2).E0();
-    }
-
-    public final void a(TL_agent.settings settingsVar) {
-        String str;
-        this.d = settingsVar;
-        if (settingsVar != null) {
-            SerializedData serializedData = new SerializedData(settingsVar.getObjectSize());
-            this.d.serializeToStream(serializedData);
-            str = Utilities.f(serializedData.toByteArray());
-            serializedData.cleanup();
-        } else {
-            str = null;
-        }
-        wp7.w1(this.a).d4.edit().putString("agentSettings", str).apply();
-        i();
-    }
-
-    public final String b() {
-        TL_agent.settings settingsVar = this.d;
-        return (settingsVar == null || TextUtils.isEmpty(settingsVar.effort)) ? "medium" : this.d.effort;
-    }
-
-    public final TL_agent.agentProvider d(String str) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                return null;
-            }
-            if (TextUtils.equals(((TL_agent.agentProvider) arrayList.get(i2)).id, str)) {
-                return (TL_agent.agentProvider) arrayList.get(i2);
-            }
-            i2++;
-        }
-    }
-
-    public final ArrayList e(String str) {
-        tgc tgcVar;
-        ArrayList arrayList = new ArrayList();
-        if (!TextUtils.isEmpty(str)) {
-            String string = wp7.w1(this.a).d4.getString("agentRecentModels_" + str, null);
-            if (!TextUtils.isEmpty(string)) {
-                try {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    int readInt32 = serializedData.readInt32(false);
-                    for (int i2 = 0; i2 < readInt32; i2++) {
-                        int readInt322 = serializedData.readInt32(false);
-                        if (-707511254 != readInt322) {
-                            int i3 = tgc.a;
-                            tgcVar = null;
-                        } else {
-                            tgcVar = new tgc();
-                        }
-                        tgc tgcVar2 = (tgc) TLObject.TLdeserialize("agentModel", tgcVar, (InputSerializedData) serializedData, readInt322, false);
-                        if (tgcVar2 != null && !TextUtils.isEmpty(tgcVar2.id)) {
-                            arrayList.add(tgcVar2);
-                        }
-                    }
-                    serializedData.cleanup();
-                    return arrayList;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return arrayList;
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public final boolean f(long j) {
-        return wp7.w1(this.a).r4.H0.f.contains(Long.valueOf(j));
-    }
-
-    public final void g() {
-        if (this.f < 0) {
-            if (this.b.isEmpty() || System.currentTimeMillis() - this.g >= 1800000) {
-                kuc kucVar = new kuc();
-                kucVar.hash = this.c;
-                this.f = ConnectionsManager.getInstance(this.a).sendRequestTyped(kucVar, new oc((byte) 0), new pc(this, (byte) 1));
-            }
-        }
-    }
-
-    public final void h() {
-        if (this.h >= 0) {
-            return;
-        }
-        this.h = ConnectionsManager.getInstance(this.a).sendRequestTyped(new luc(), new oc((byte) 0), new pc(this, (byte) 0));
-    }
-
-    public final void i() {
-        q28.f(this.a).k(q28.g4, new Object[0]);
+    @Override // we6
+    public final void invoke(Object obj) {
+        ((no8) obj).q(this.b);
     }
 }

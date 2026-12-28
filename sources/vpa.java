@@ -1,29 +1,11 @@
 // default package
 
-import java.util.Iterator;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface vpa {
+    a8 N0(int i, Runnable runnable, String str, boolean z, boolean z2);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vpa implements mpa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    void U();
 
-    public /* synthetic */ vpa(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // mpa
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                qpa qpaVar = new qpa();
-                qpaVar.c = ((h86) obj).create(qpaVar, qpaVar);
-                return qpaVar;
-            default:
-                return (Iterator) obj;
-        }
-    }
+    a8 q0(String str);
 }

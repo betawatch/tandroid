@@ -1,62 +1,73 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u25 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v25 b;
-    public final /* synthetic */ x25 c;
+public final class u25 extends TextView {
+    public int a;
+    public float b;
+    public Typeface c;
+    public final Paint d;
+    public int e;
 
-    public /* synthetic */ u25(v25 v25Var, x25 x25Var, byte b) {
-        this.a = b;
-        this.b = v25Var;
-        this.c = x25Var;
+    public u25(Context context) {
+        super(context);
+        this.a = -1;
+        Paint paint = new Paint();
+        this.d = paint;
+        this.e = -1;
+        setSingleLine();
+        setEllipsize(null);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x25 x25Var = this.c;
-        v25 v25Var = this.b;
-        switch (b) {
-            case 0:
-                cw cwVar = v25Var.c.d;
-                cwVar.getClass();
-                int U = RecyclerView.U(x25Var);
-                if (U != -1) {
-                    dn9 dn9Var = cwVar.X0;
-                    if (dn9Var == null) {
-                        en9 en9Var = cwVar.Y0;
-                        if (en9Var != null) {
-                            en9Var.d(0.0f, 0.0f, U, x25Var);
-                            break;
-                        }
-                    } else {
-                        dn9Var.e(U, x25Var);
-                        break;
-                    }
-                }
-                break;
-            default:
-                cw cwVar2 = v25Var.c.d;
-                cwVar2.getClass();
-                int U2 = RecyclerView.U(x25Var);
-                if (U2 != -1) {
-                    fn9 fn9Var = cwVar2.Z0;
-                    if (fn9Var == null) {
-                        gn9 gn9Var = cwVar2.a1;
-                        if (gn9Var != null) {
-                            gn9Var.d(0.0f, 0.0f, U2, x25Var);
-                            break;
-                        }
-                    } else {
-                        fn9Var.e(U2, x25Var);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Layout layout = getLayout();
+        if (layout == null || layout.getLineCount() <= 0 || layout.getLineWidth(0) <= ((getWidth() - getPaddingLeft()) - getPaddingRight()) + 0.5f) {
+            super.draw(canvas);
+            return;
+        }
+        int width = getWidth();
+        int height = getHeight();
+        int M = nm.M(18.0f);
+        int i = this.e;
+        Paint paint = this.d;
+        if (i != width) {
+            this.e = width;
+            paint.setShader(new LinearGradient(width - M, 0.0f, width, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
+        }
+        float f = width;
+        float f2 = height;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f, f2, null);
+        super.draw(canvas);
+        canvas.drawRect(width - M, 0.0f, f, f2, paint);
+        canvas.restoreToCount(saveLayer);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        TextPaint paint = getPaint();
+        if (this.a < 0 || this.b != paint.getTextSize() || this.c != paint.getTypeface()) {
+            this.b = paint.getTextSize();
+            this.c = paint.getTypeface();
+            this.a = (int) Math.ceil((paint.measureText("abcdefghijklmnopqrstuvwxyz") / 26.0f) * 11.0f);
+        }
+        int paddingRight = getPaddingRight() + getPaddingLeft() + this.a;
+        if (getMeasuredWidth() > paddingRight) {
+            setMeasuredDimension(paddingRight, getMeasuredHeight());
         }
     }
 }

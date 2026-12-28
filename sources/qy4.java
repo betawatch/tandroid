@@ -1,114 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qy4 implements LayoutInflater.Factory2 {
-    public final az4 a;
+public final /* synthetic */ class qy4 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
 
-    public qy4(az4 az4Var) {
-        this.a = az4Var;
+    public /* synthetic */ qy4(ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = arrayList;
     }
 
-    @Override // android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        nz4 g;
-        boolean equals = by4.class.getName().equals(str);
-        az4 az4Var = this.a;
-        if (equals) {
-            return new by4(context, attributeSet, az4Var);
-        }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, ji9.a);
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = xx4.class.isAssignableFrom(uy4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
+    
+        if (r8.a != 0) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
+    
+        if (r8.a != 0) goto L31;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                lu6 lu6Var = (lu6) obj;
+                lu6 lu6Var2 = (lu6) obj2;
+                if (lu6Var.a != 0) {
+                    break;
+                } else {
+                    break;
                 }
-                if (z) {
-                    int id = view != null ? view.getId() : 0;
-                    if (id == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
+                int indexOf = arrayList.indexOf(lu6Var);
+                int indexOf2 = arrayList.indexOf(lu6Var2);
+                if (indexOf <= indexOf2) {
+                    if (indexOf >= indexOf2) {
+                        return 0;
                     }
-                    xx4 C = resourceId != -1 ? az4Var.C(resourceId) : null;
-                    if (C == null && string != null) {
-                        C = az4Var.D(string);
-                    }
-                    if (C == null && id != -1) {
-                        C = az4Var.C(id);
-                    }
-                    if (C == null) {
-                        uy4 H = az4Var.H();
-                        context.getClassLoader();
-                        C = H.a(attributeValue);
-                        C.H = true;
-                        C.R = resourceId != 0 ? resourceId : id;
-                        C.S = id;
-                        C.T = string;
-                        C.I = true;
-                        C.N = az4Var;
-                        zx4 zx4Var = az4Var.w;
-                        C.O = zx4Var;
-                        Context context2 = zx4Var.b;
-                        C.Y = true;
-                        if ((zx4Var == null ? null : zx4Var.a) != null) {
-                            C.Y = true;
-                        }
-                        g = az4Var.a(C);
-                        if (az4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        if (C.I) {
-                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
-                        }
-                        C.I = true;
-                        C.N = az4Var;
-                        zx4 zx4Var2 = az4Var.w;
-                        C.O = zx4Var2;
-                        Context context3 = zx4Var2.b;
-                        C.Y = true;
-                        if ((zx4Var2 == null ? null : zx4Var2.a) != null) {
-                            C.Y = true;
-                        }
-                        g = az4Var.g(C);
-                        if (az4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    oz4 oz4Var = pz4.a;
-                    pz4.b(new fz4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
-                    pz4.a(C).getClass();
-                    C.Z = viewGroup;
-                    g.j();
-                    g.i();
-                    ujd.b(cz6.n("Fragment ", attributeValue, " did not create a view."));
-                    return null;
+                    return -1;
                 }
-            }
+                return 1;
+            case 1:
+                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
+                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
+                if (indexOf3 > indexOf4) {
+                    return 1;
+                }
+                return indexOf3 < indexOf4 ? -1 : 0;
+            default:
+                oy6 oy6Var = (oy6) obj;
+                oy6 oy6Var2 = (oy6) obj2;
+                int indexOf5 = arrayList.indexOf(oy6Var.a);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (indexOf5 < 0) {
+                    indexOf5 = Integer.MAX_VALUE;
+                }
+                int indexOf6 = arrayList.indexOf(oy6Var2.a);
+                if (indexOf6 >= 0) {
+                    i = indexOf6;
+                }
+                if (indexOf5 >= i) {
+                    if (indexOf5 <= i) {
+                        int length = oy6Var.b.length();
+                        int length2 = oy6Var2.b.length();
+                        if (length >= length2) {
+                            if (length <= length2) {
+                                return 0;
+                            }
+                        }
+                    }
+                    return 1;
+                }
+                return -1;
         }
-        return null;
-    }
-
-    @Override // android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
     }
 }

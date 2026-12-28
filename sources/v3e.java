@@ -1,30 +1,34 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class v3e {
-    public static final v3e a;
-    public static final v3e b;
-    public static final v3e c;
-    public static final /* synthetic */ v3e[] d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-    static {
-        v3e v3eVar = new v3e("TOP", 0);
-        a = v3eVar;
-        v3e v3eVar2 = new v3e("LEFT", 1);
-        b = v3eVar2;
-        v3e v3eVar3 = new v3e("BOTTOM", 2);
-        c = v3eVar3;
-        d = new v3e[]{v3eVar, v3eVar2, v3eVar3};
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class v3e extends TLMethod {
+    public TL_stars.PaidReactionPrivacy isPrivate;
+    public int msg_id;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public static v3e valueOf(String str) {
-        return (v3e) Enum.valueOf(v3e.class, str);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.togglePaidReactionPrivacy";
     }
 
-    public static v3e[] values() {
-        return (v3e[]) d.clone();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1129874869);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.isPrivate.serializeToStream(outputSerializedData);
     }
 }

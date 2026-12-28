@@ -1,79 +1,36 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sj1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ ege d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sj1 extends zx3 {
+    public final /* synthetic */ byte g0;
 
-    public /* synthetic */ sj1(tfb tfbVar, TLObject tLObject, TLRPC.TL_error tL_error, ege egeVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = egeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sj1(Context context, zua zuaVar, e eVar, int i, boolean z, wie wieVar, byte b) {
+        super(context, zuaVar, eVar, i, z, wieVar);
+        this.g0 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ege egeVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
-        switch (b) {
+    @Override // zx3
+    public final void g() {
+        switch (this.g0) {
             case 0:
-                if (tLObject == null) {
-                    e R = LaunchActivity.R();
-                    if (tL_error == null || R == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
-                        w51.Y().g0(tL_error, false);
-                    } else {
-                        LaunchActivity launchActivity = LaunchActivity.N1;
-                        if (launchActivity == null || !launchActivity.isFinishing()) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
-                            String M0 = oo6.M0(R.string.AppName, null);
-                            df dfVar = alertDialog$Builder.a;
-                            dfVar.V = M0;
-                            HashMap hashMap = new HashMap();
-                            int i = fqd.F5;
-                            hashMap.put("info1", Integer.valueOf(fqd.v0(null, i, false)));
-                            hashMap.put("info2", Integer.valueOf(fqd.v0(null, i, false)));
-                            alertDialog$Builder.l(R.raw.not_available, 52, fqd.v0(null, i, false), hashMap);
-                            dfVar.a0 = true;
-                            dfVar.V = oo6.M0(2131752258, null);
-                            dfVar.X = oo6.M0(2131752377, null);
-                            w50.v(null, 2131751964, alertDialog$Builder, null);
-                        }
-                    }
-                    egeVar.a(null);
-                    break;
-                } else {
-                    egeVar.a((goc) tLObject);
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(nm.n);
                     break;
                 }
                 break;
             default:
-                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    tfb.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
-                    egeVar.a(null);
-                    break;
-                } else {
-                    egeVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(nm.n);
                     break;
                 }
+                break;
         }
-    }
-
-    public /* synthetic */ sj1(TLObject tLObject, ege egeVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = egeVar;
-        this.c = tL_error;
     }
 }

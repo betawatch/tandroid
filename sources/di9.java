@@ -1,84 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class di9 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final go f;
+public final class di9 {
+    public final HashMap a;
 
-    public di9(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = q28.d4;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(an.M(1.0f));
-        this.f = new go(view, 0L, 350L, c93.h);
-        float O = an.O(4.66f);
-        float O2 = an.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+    public di9(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new HashMap();
+                break;
+            case 3:
+                this.a = new HashMap();
+                break;
+            default:
+                this.a = new HashMap();
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float e = this.f.e(this.e);
-        float O = an.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(an.V1(-1.0f, 1.0f, e), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(an.V1(-1.0f, 1.0f, e), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
+    public final void a(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new hkh();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() != null) {
+                    throw new ClassCastException();
+                }
+                try {
+                    throw null;
+                } catch (RemoteException unused) {
+                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
+                }
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public di9(Set set) {
+        this.a = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ci9 ci9Var = (ci9) it.next();
+            HashMap hashMap = this.a;
+            ci9Var.getClass();
+            hashMap.put(k73.class, ci9Var.a);
+        }
     }
 }

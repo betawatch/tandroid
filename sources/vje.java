@@ -1,523 +1,408 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Typeface;
-import android.os.SystemClock;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextPaint;
-import android.view.MotionEvent;
+import android.view.PixelCopy;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Locale;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vje extends View {
-    public float H;
-    public float I;
-    public float J;
-    public boolean K;
-    public boolean L;
-    public final tje M;
-    public final tje N;
-    public float[] O;
-    private final Path P;
-    public final Paint a;
-    public final Paint b;
-    public final TextPaint c;
-    private final Path d;
-    public final ArrayList e;
-    public uje f;
-    public float h;
-    public float n;
-    public float r;
+public final class vje extends FrameLayout implements tie {
+    public ValueAnimator H;
+    public final Paint I;
+    public final Paint J;
+    public int K;
+    public final /* synthetic */ ThemeActivity L;
+    public final ule a;
+    public final a7a b;
+    public final byte c;
+    public final byte d;
+    public final TextPaint e;
+    public int f;
+    public ValueAnimator h;
+    public Bitmap n;
+    public final Rect r;
     public float s;
-    public boolean w;
-    public boolean x;
-    public long y;
+    public int w;
+    public float x;
+    public int y;
 
-    /* JADX WARN: Type inference failed for: r0v5, types: [tje] */
-    /* JADX WARN: Type inference failed for: r0v6, types: [tje] */
-    public vje(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vje(ThemeActivity themeActivity, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        new Paint(1);
+        jr5 jr5Var;
+        this.L = themeActivity;
+        this.c = (byte) 12;
+        this.d = (byte) 30;
+        this.r = new Rect();
+        this.w = -1;
+        this.I = new Paint(2);
+        this.J = new Paint();
+        setWillNotDraw(false);
         TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.d = new Path();
-        this.e = new ArrayList();
-        this.h = 1.0f;
-        this.n = 1.0f;
-        this.J = Float.NaN;
-        final byte b = 0;
-        this.M = new Runnable(this) { // from class: tje
-            public final /* synthetic */ vje b;
+        this.e = textPaint;
+        textPaint.setTextSize(nm.M(16.0f));
+        a7a a7aVar = new a7a(context);
+        this.b = a7aVar;
+        a7aVar.setReportChanges(true);
+        a7aVar.setSeparatorsCount(19);
+        a7aVar.setDelegate(new ph8(this, (byte) 25));
+        a7aVar.setImportantForAccessibility(2);
+        addView(a7aVar, nqh.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        jr5Var = ((e) themeActivity).parentLayout;
+        ule uleVar = new ule(context, jr5Var, 0);
+        this.a = uleVar;
+        uleVar.setImportantForAccessibility(4);
+        addView(uleVar, nqh.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
+    }
 
-            {
-                this.b = this;
+    public final void a(float f, wx0 wx0Var) {
+        final vje vjeVar;
+        final wx0 wx0Var2;
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            this.H = null;
+            valueAnimator.cancel();
+        }
+        Bitmap bitmap = this.n;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.n = null;
+        }
+        if (this.w >= 0) {
+            this.w = -1;
+            requestLayout();
+        }
+        invalidate();
+        ValueAnimator valueAnimator2 = this.h;
+        ule uleVar = this.a;
+        if (valueAnimator2 != null) {
+            this.h = null;
+            valueAnimator2.cancel();
+            if (uleVar.J != null) {
+                uleVar.J = null;
+                vf0 vf0Var = uleVar.b;
+                if (vf0Var != null) {
+                    vf0Var.dispose();
+                    uleVar.b = null;
+                }
+                uleVar.d = null;
+                uleVar.h = false;
+                uleVar.invalidate();
             }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                vje vjeVar = this.b;
-                switch (b2) {
-                    case 0:
-                        vjeVar.setShown(false);
+            if (this.w >= 0) {
+                this.w = -1;
+                requestLayout();
+            }
+        }
+        Activity parentActivity = this.L.getParentActivity();
+        int width = uleVar.getWidth();
+        final int height = uleVar.getHeight();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && isHardwareAccelerated() && width > 0 && height > 0 && fna.o() != 0 && gj7.g1().getBoolean("view_animations", true)) {
+            uleVar.getLocationInWindow(new int[2]);
+            float f2 = f - r10[0];
+            if (uleVar.J != null) {
+                uleVar.J = null;
+                vf0 vf0Var2 = uleVar.b;
+                if (vf0Var2 != null) {
+                    vf0Var2.dispose();
+                    uleVar.b = null;
+                }
+                uleVar.d = null;
+                uleVar.h = false;
+                uleVar.invalidate();
+            }
+            if (i >= 29 && uleVar.isHardwareAccelerated() && uleVar.getWidth() > 0) {
+                tle tleVar = new tle(uleVar);
+                tleVar.c = f2;
+                int i2 = 0;
+                boolean z = false;
+                while (true) {
+                    od2[] od2VarArr = tleVar.q.r;
+                    if (i2 >= od2VarArr.length) {
                         break;
-                    default:
-                        vjeVar.x = false;
-                        vjeVar.invalidate();
-                        break;
+                    }
+                    od2 od2Var = od2VarArr[i2];
+                    if (od2Var != null && od2Var.Q6 != null && od2Var.getMessageObject() != null && od2Var.getWidth() > 0 && od2Var.S1(false) != null) {
+                        sle sleVar = new sle(tleVar);
+                        tleVar.d[i2] = sleVar;
+                        sleVar.a(od2Var);
+                        tleVar.e[i2] = new sle(tleVar);
+                        z = true;
+                    }
+                    i2++;
                 }
-            }
-        };
-        final byte b2 = 1;
-        this.N = new Runnable(this) { // from class: tje
-            public final /* synthetic */ vje b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                vje vjeVar = this.b;
-                switch (b22) {
-                    case 0:
-                        vjeVar.setShown(false);
-                        break;
-                    default:
-                        vjeVar.x = false;
-                        vjeVar.invalidate();
-                        break;
+                int i3 = Build.VERSION.SDK_INT;
+                if (i3 >= 33) {
+                    tleVar.j = ed.f();
+                    Paint paint = new Paint();
+                    tleVar.k = paint;
+                    paint.setShader(tleVar.j);
+                    tleVar.k.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                    Paint paint2 = new Paint();
+                    tleVar.l = paint2;
+                    paint2.setShader(tleVar.j);
                 }
-            }
-        };
-        this.P = new Path();
-        textPaint.setTypeface(Typeface.create("sans-serif", 0));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(1795162112);
-    }
-
-    public static String c(float f) {
-        if (Math.abs(f - Math.round(f)) >= 0.05f) {
-            return String.format(Locale.US, "%.1f×", Float.valueOf(f));
-        }
-        Locale locale = Locale.US;
-        return wr1.o(Math.round(f), "×");
-    }
-
-    public static float e(float f) {
-        return (float) (Math.log(f) / 0.6931471805599453d);
-    }
-
-    public static String f(float f) {
-        if (Math.abs(f - Math.round(f)) < 0.05f) {
-            return String.valueOf(Math.round(f));
-        }
-        Locale locale = Locale.US;
-        return uwb.i(Math.round(f * 10.0f) % 10, ".");
-    }
-
-    public final float a(float f) {
-        float[] fArr = this.O;
-        if (fArr == null) {
-            return 1.0f;
-        }
-        int length = fArr.length;
-        float f2 = ((float) ((((f / 6.283185307179586d) % 1.0d) + 1.0d) % 1.0d)) * length;
-        int i = (int) f2;
-        int i2 = i % length;
-        int i3 = (i2 + 1) % length;
-        float f3 = f2 - i;
-        float f4 = fArr[i2];
-        return jl4.z(fArr[i3], f4, f3, f4);
-    }
-
-    public final float b(float f, float f2, float f3) {
-        if (this.O == null) {
-            return 1.0f;
-        }
-        float max = f2 / Math.max(1.0f, f3);
-        return Math.min(a(f), Math.min(a(f - max), a(f + max)));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0024, code lost:
-    
-        if (r3 != 3) goto L37;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(MotionEvent motionEvent) {
-        int i = 0;
-        if (this.h > 1.01f) {
-            float M = an.M(1.0f);
-            int actionMasked = motionEvent.getActionMasked();
-            tje tjeVar = this.N;
-            boolean z = true;
-            if (actionMasked == 0) {
-                removeCallbacks(tjeVar);
-                this.K = true;
-                this.L = false;
-                this.H = motionEvent.getX();
-                motionEvent.getY();
-                this.I = this.n;
-                SystemClock.uptimeMillis();
-                return true;
-            }
-            tje tjeVar2 = this.M;
-            if (actionMasked != 1) {
-                if (actionMasked == 2) {
-                    if (this.K) {
-                        if (!this.L && Math.abs(motionEvent.getX() - this.H) > M * 10.0f) {
-                            this.L = true;
-                            if (!this.w) {
-                                setShown(true);
-                            }
-                            this.x = true;
-                            invalidate();
-                        }
-                        if (this.L) {
-                            float pow = (float) Math.pow(2.0d, Math.max(0.0f, Math.min(e(this.h), e(this.I) - ((motionEvent.getX() - this.H) / (M * 30.0f)))));
-                            float floor = (float) Math.floor(e(pow) * 10.0f);
-                            if (floor != this.J) {
-                                this.J = floor;
-                                try {
-                                    performHapticFeedback(floor % 10.0f != 0.0f ? 4 : 3);
-                                } catch (Exception unused) {
-                                }
-                            }
-                            this.n = pow;
-                            uje ujeVar = this.f;
-                            if (ujeVar != null) {
-                                ((y26) ujeVar).a(pow);
-                            }
-                            removeCallbacks(tjeVar2);
-                            invalidate();
-                            return true;
-                        }
-                        return true;
-                    }
+                if (z) {
+                    uleVar.J = tleVar;
+                    this.w = height;
+                    this.x = 0.0f;
+                    wx0Var.run();
+                    b();
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.setDuration(500L);
+                    this.h.setInterpolator(fd7.O);
+                    this.h.addUpdateListener(new tje(this, (byte) 0));
+                    this.h.addListener(new uje(this, (byte) 1));
+                    this.h.start();
+                    return;
                 }
-            }
-            if (this.K) {
-                this.K = false;
-                boolean z2 = this.L;
-                ArrayList arrayList = this.e;
-                if (z2) {
-                    int size = arrayList.size();
-                    while (true) {
-                        if (i >= size) {
-                            break;
-                        }
-                        Object obj = arrayList.get(i);
-                        i++;
-                        float floatValue = ((Float) obj).floatValue();
-                        if (Math.abs(e(floatValue) - e(this.n)) < 0.075f) {
-                            this.n = floatValue;
-                            uje ujeVar2 = this.f;
-                            if (ujeVar2 != null) {
-                                ((y26) ujeVar2).a(floatValue);
-                            }
-                        }
-                    }
-                    removeCallbacks(tjeVar);
-                    postDelayed(tjeVar, 1000L);
-                    postDelayed(tjeVar2, 5000L);
-                    return true;
-                }
-                if (motionEvent.getActionMasked() == 1) {
-                    if (!this.w) {
-                        setShown(true);
-                        return true;
-                    }
-                    float width = getWidth();
-                    float min = Math.min(width, getHeight()) / 2.0f;
-                    float f = 20.0f * M;
-                    float f2 = min - f;
-                    int size2 = arrayList.size();
-                    Float f3 = null;
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj2 = arrayList.get(i2);
-                        i2++;
-                        Float f4 = (Float) obj2;
-                        boolean z3 = z;
-                        float f5 = width;
-                        float e = (float) (1.5707963267948966d - ((((e(f4.floatValue()) - e(this.n)) * 34.0f) * M) / f2));
-                        float b = (b(e, 19.0f * M, f2) * min) - f;
-                        double d = e;
-                        tje tjeVar3 = tjeVar2;
-                        if (Math.hypot(motionEvent.getX() - ((((float) Math.cos(d)) * b) + (f5 / 2.0f)), motionEvent.getY() - ((((float) Math.sin(d)) * b) + (r4 / 2.0f))) < 24.0f * M) {
-                            f3 = f4;
-                        }
-                        tjeVar2 = tjeVar3;
-                        z = z3;
-                        width = f5;
-                    }
-                    boolean z4 = z;
-                    tje tjeVar4 = tjeVar2;
-                    if (f3 == null) {
-                        setShown(false);
-                        return z4;
-                    }
-                    this.n = f3.floatValue();
-                    uje ujeVar3 = this.f;
-                    if (ujeVar3 != null) {
-                        ((y26) ujeVar3).a(f3.floatValue());
-                    }
-                    try {
-                        performHapticFeedback(3);
-                    } catch (Exception unused2) {
-                    }
-                    removeCallbacks(tjeVar4);
-                    postDelayed(tjeVar4, 5000L);
-                    invalidate();
-                    return z4;
-                }
-                return true;
+                i = i3;
             }
         }
-        return false;
+        if (i < 26 || parentActivity == null || parentActivity.getWindow() == null || !isAttachedToWindow() || width <= 0 || height <= 0 || !gj7.g1().getBoolean("view_animations", true)) {
+            wx0Var.run();
+            b();
+            return;
+        }
+        int[] iArr = new int[2];
+        uleVar.getLocationInWindow(iArr);
+        View decorView = parentActivity.getWindow().getDecorView();
+        int i4 = iArr[0];
+        int i5 = iArr[1];
+        Rect rect = new Rect(i4, i5, width + i4, i5 + height);
+        if (!rect.intersect(0, 0, decorView.getWidth(), decorView.getHeight())) {
+            wx0Var.run();
+            b();
+            return;
+        }
+        int i6 = rect.left;
+        int i7 = iArr[0];
+        int i8 = rect.top;
+        int i9 = iArr[1];
+        final Rect rect2 = new Rect(i6 - i7, i8 - i9, rect.right - i7, rect.bottom - i9);
+        final Bitmap createBitmap = Bitmap.createBitmap(rect.width(), rect.height(), Bitmap.Config.ARGB_8888);
+        try {
+            vjeVar = this;
+            wx0Var2 = wx0Var;
+        } catch (Exception e) {
+            e = e;
+            vjeVar = this;
+            wx0Var2 = wx0Var;
+        }
+        try {
+            PixelCopy.request(parentActivity.getWindow(), rect, createBitmap, new PixelCopy.OnPixelCopyFinishedListener() { // from class: sje
+                @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+                public final void onPixelCopyFinished(int i10) {
+                    vje vjeVar2 = vje.this;
+                    Bitmap bitmap2 = createBitmap;
+                    Rect rect3 = rect2;
+                    int i11 = height;
+                    wx0 wx0Var3 = wx0Var2;
+                    if (i10 == 0 && vjeVar2.isAttachedToWindow()) {
+                        vjeVar2.n = bitmap2;
+                        vjeVar2.r.set(rect3);
+                        vjeVar2.y = aje.v0(null, aje.oa, false);
+                        vjeVar2.w = i11;
+                        vjeVar2.x = 0.0f;
+                        vjeVar2.a.n = true;
+                        vjeVar2.s = 0.0f;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        vjeVar2.H = ofFloat2;
+                        ofFloat2.setDuration(420L);
+                        vjeVar2.H.setInterpolator(fd7.O);
+                        vjeVar2.H.addUpdateListener(new tje(vjeVar2, (byte) 1));
+                        vjeVar2.H.addListener(new uje(vjeVar2, (byte) 0));
+                        vjeVar2.H.start();
+                    } else {
+                        bitmap2.recycle();
+                    }
+                    wx0Var3.run();
+                    vjeVar2.b();
+                }
+            }, new Handler(Looper.getMainLooper()));
+        } catch (Exception e2) {
+            e = e2;
+            tg4.g(e, true);
+            createBitmap.recycle();
+            wx0Var2.run();
+            vjeVar.b();
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.Ej));
+    }
+
+    public final void b() {
+        ule uleVar = this.a;
+        for (od2 od2Var : uleVar.getCells()) {
+            od2Var.getMessageObject().S1 = false;
+            od2Var.N1();
+            od2Var.requestLayout();
+        }
+        uleVar.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        if (this.n != null) {
+            ule uleVar = this.a;
+            float height = uleVar.getHeight();
+            int i = (int) ((1.0f - this.s) * 255.0f);
+            if (i <= 0) {
+                return;
+            }
+            canvas.save();
+            canvas.clipRect(uleVar.getLeft(), uleVar.getTop(), uleVar.getRight(), uleVar.getTop() + height);
+            int left = uleVar.getLeft();
+            Rect rect = this.r;
+            canvas.translate(left + rect.left, uleVar.getTop() + rect.top);
+            Paint paint = this.I;
+            paint.setAlpha(i);
+            canvas.drawBitmap(this.n, 0.0f, 0.0f, paint);
+            int height2 = this.n.getHeight();
+            if (rect.top + height2 < height) {
+                int i2 = this.y;
+                Paint paint2 = this.J;
+                paint2.setColor(i2);
+                paint2.setAlpha((int) ((1.0f - this.s) * Color.alpha(this.y)));
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, height2, this.n.getWidth(), height - rect.top, paint2);
+            } else {
+                canvas2 = canvas;
+            }
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            this.h = null;
+            valueAnimator.cancel();
+            ule uleVar = this.a;
+            if (uleVar.J != null) {
+                uleVar.J = null;
+                vf0 vf0Var = uleVar.b;
+                if (vf0Var != null) {
+                    vf0Var.dispose();
+                    uleVar.b = null;
+                }
+                uleVar.d = null;
+                uleVar.h = false;
+                uleVar.invalidate();
+            }
+            if (this.w >= 0) {
+                this.w = -1;
+                requestLayout();
+            }
+        }
+        ValueAnimator valueAnimator2 = this.H;
+        if (valueAnimator2 != null) {
+            this.H = null;
+            valueAnimator2.cancel();
+        }
+        Bitmap bitmap = this.n;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.n = null;
+        }
+        if (this.w >= 0) {
+            this.w = -1;
+            requestLayout();
+        }
+        invalidate();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Paint paint;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Canvas canvas2 = canvas;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        float min = this.y == 0 ? 0.016666668f : Math.min(0.033f, (uptimeMillis - r4) / 1000.0f);
-        this.y = uptimeMillis;
-        float f6 = this.w ? 1.0f : 0.0f;
-        float f7 = this.x ? 1.0f : 0.0f;
-        float f8 = this.r;
-        this.r = (Math.min(1.0f, min * 14.0f) * (f6 - f8)) + f8;
-        float f9 = this.s;
-        this.s = (Math.min(1.0f, min * 16.0f) * (f7 - f9)) + f9;
-        boolean z = Math.abs(this.r - f6) > 0.004f || Math.abs(this.s - f7) > 0.004f;
-        if (!z) {
-            this.r = f6;
-            this.s = f7;
+        int v0 = aje.v0(null, aje.C6, false);
+        TextPaint textPaint = this.e;
+        textPaint.setColor(v0);
+        canvas.drawText(String.valueOf(fna.S0), getMeasuredWidth() - nm.M(39.0f), nm.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.f != size) {
+            int i3 = fna.S0;
+            byte b = this.c;
+            this.b.setProgress((i3 - b) / (this.d - b));
+            this.f = size;
         }
-        if (this.r <= 0.004f || this.h <= 1.01f) {
-            if (z) {
-                invalidate();
-                return;
+        if (this.w >= 0) {
+            ule uleVar = this.a;
+            int measuredHeight = uleVar.getMeasuredHeight();
+            int round = Math.round(nm.Y1(this.x, this.w, measuredHeight));
+            if (round != measuredHeight) {
+                uleVar.measure(View.MeasureSpec.makeMeasureSpec(uleVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(round, TLObject.FLAG_30));
+                setMeasuredDimension(getMeasuredWidth(), (getMeasuredHeight() - measuredHeight) + round);
             }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        a7a a7aVar = this.b;
+        if (a7aVar == null) {
             return;
         }
-        float width = getWidth();
-        float height = getHeight();
-        float min2 = Math.min(width, height) / 2.0f;
-        float f10 = width / 2.0f;
-        float f11 = height / 2.0f;
-        float M = an.M(1.0f);
-        float e = e(this.n);
-        float f12 = 20.0f * M;
-        float f13 = min2 - f12;
-        float f14 = (1.0f - this.s) * this.r;
-        TextPaint textPaint = this.c;
-        if (f14 > 0.01f) {
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.e;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                float floatValue = ((Float) arrayList.get(i)).floatValue();
-                float e2 = (e(floatValue) - e) * 34.0f * M;
-                float f15 = (float) (1.5707963267948966d - (e2 / f13));
-                float f16 = 19.0f * M;
-                float b = (b(f15, f16, f13) * min2) - f12;
-                float f17 = f12;
-                float f18 = f13;
-                double d = f15;
-                float cos = (((float) Math.cos(d)) * b) + f10;
-                float sin = (((float) Math.sin(d)) * b) + f11;
-                float max = Math.max(0.0f, 1.0f - (Math.abs(e2) / (0.9f * f18)));
-                if (max <= 0.0f) {
-                    f4 = f10;
-                    f5 = f14;
-                } else {
-                    float f19 = Float.MAX_VALUE;
-                    f4 = f10;
-                    f5 = f14;
-                    int i2 = 0;
-                    int i3 = 0;
-                    while (i2 < arrayList.size()) {
-                        int i4 = i2;
-                        float abs = Math.abs(e(((Float) arrayList.get(i2)).floatValue()) - e(this.n));
-                        if (abs < f19) {
-                            f19 = abs;
-                            i3 = i4;
-                        }
-                        i2 = i4 + 1;
-                    }
-                    boolean z2 = i == i3 && Math.abs(e2) < 17.0f * M;
-                    canvas2.save();
-                    canvas2.rotate((float) Math.toDegrees(1.5707963267948966d - d), cos, sin);
-                    float f20 = (0.15f * max) + 0.85f;
-                    canvas2.scale(f20, f20, cos, sin);
-                    if (z2) {
-                        Paint paint2 = this.b;
-                        paint2.setAlpha((int) (f5 * 107.0f));
-                        canvas2.drawCircle(cos, sin, f16, paint2);
-                        textPaint.setTextSize(M * 16.0f);
-                        textPaint.setColor(-9390);
-                        textPaint.setAlpha((int) (f5 * 255.0f * max));
-                        canvas2.drawText(c(this.n), cos, (5.5f * M) + sin, textPaint);
-                    } else {
-                        textPaint.setTextSize(15.0f * M);
-                        textPaint.setColor(-1);
-                        textPaint.setAlpha((int) (f5 * 230.0f * max));
-                        textPaint.setShadowLayer(3.0f * M, 0.0f, M, 1711276032);
-                        canvas2.drawText(f(floatValue), cos, (M * 5.0f) + sin, textPaint);
-                        textPaint.clearShadowLayer();
-                    }
-                    canvas2.restore();
-                }
-                i++;
-                f12 = f17;
-                f13 = f18;
-                f10 = f4;
-                f14 = f5;
+        try {
+            int v0 = aje.v0(null, aje.Ej, false);
+            if (v0 != this.K) {
+                this.K = v0;
+                a7aVar.setOuterColor(v0);
             }
-        }
-        float f21 = f10;
-        float f22 = this.s;
-        if (f22 > 0.01f) {
-            float f23 = 5.0f * M;
-            float f24 = min2 - f23;
-            float f25 = f22 * this.r;
-            float e3 = e(this.h);
-            int i5 = 0;
-            while (true) {
-                int round = Math.round(e3 * 10.0f);
-                paint = this.a;
-                if (i5 > round) {
-                    break;
-                }
-                float f26 = i5 / 10.0f;
-                float h = jl4.h(f26, e, 30.0f, M);
-                float f27 = min2;
-                float f28 = (float) (1.5707963267948966d - (h / f24));
-                float max2 = Math.max(0.0f, 1.0f - (Math.abs(h) / (f24 * 1.1f)));
-                if (max2 <= 0.0f) {
-                    f = M;
-                    f2 = e;
-                    f3 = f21;
-                } else {
-                    boolean z3 = i5 % 10 == 0;
-                    float f29 = (z3 ? 12 : 7) * M * max2;
-                    paint.setStrokeWidth((z3 ? 1.6f : 1.1f) * M);
-                    paint.setColor(-1);
-                    paint.setAlpha((int) ((z3 ? q28.d4 : q28.z2) * f25 * max2));
-                    double d2 = f28;
-                    float cos2 = (float) Math.cos(d2);
-                    float sin2 = (float) Math.sin(d2);
-                    float a = (a(f28) * f27) - f23;
-                    float f30 = (cos2 * a) + f21;
-                    float f31 = (sin2 * a) + f11;
-                    float f32 = a - f29;
-                    float f33 = (cos2 * f32) + f21;
-                    float f34 = (f32 * sin2) + f11;
-                    f = M;
-                    f2 = e;
-                    f3 = f21;
-                    canvas2 = canvas;
-                    canvas2.drawLine(f30, f31, f33, f34, paint);
-                    if (z3 && Math.abs(h) > f * 30.0f) {
-                        textPaint.setTextSize(f * 11.0f);
-                        textPaint.setColor(-1);
-                        textPaint.setAlpha((int) (220.0f * f25 * max2));
-                        float b2 = ((b(f28, 8.0f * f, f24) * f27) - f23) - (24.0f * f);
-                        canvas2.drawText(f((float) Math.pow(2.0d, f26)), (cos2 * b2) + f3, (4.0f * f) + (sin2 * b2) + f11, textPaint);
-                    }
-                }
-                i5++;
-                f21 = f3;
-                min2 = f27;
-                M = f;
-                e = f2;
-            }
-            float f35 = M;
-            float f36 = min2;
-            float f37 = f21;
-            this.d.rewind();
-            float b3 = ((b(1.5707964f, f35 * 12.0f, f24) * f36) + f11) - f23;
-            float f38 = (f35 * 2.0f) + b3;
-            this.d.moveTo(f37 - f23, f38);
-            this.d.lineTo(f37 + f23, f38);
-            this.d.lineTo(f37, b3 - f23);
-            this.d.close();
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(-9390);
-            int i6 = (int) (f25 * 255.0f);
-            paint.setAlpha(i6);
-            canvas2.drawPath(this.d, paint);
-            paint.setStyle(Paint.Style.STROKE);
-            textPaint.setTextSize(f35 * 14.0f);
-            textPaint.setColor(-9390);
-            textPaint.setAlpha(i6);
-            canvas2.drawText(c(this.n), f37, b3 - (22.0f * f35), textPaint);
-        }
-        if (z) {
             invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-    }
-
-    public void setListener(uje ujeVar) {
-        this.f = ujeVar;
-    }
-
-    public void setMaxRatio(float f) {
-        this.h = Math.max(1.0f, f);
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        for (float f2 = 1.0f; f2 <= this.h + 0.01f; f2 *= 2.0f) {
-            arrayList.add(Float.valueOf(f2));
-        }
-        invalidate();
-    }
-
-    public void setRatio(float f) {
-        this.n = f;
-        invalidate();
-    }
-
-    public void setShape(float[] fArr) {
-        this.O = fArr;
-        invalidate();
-    }
-
-    public void setShown(boolean z) {
-        if (this.w == z) {
-            return;
-        }
-        this.w = z;
-        if (!z) {
-            this.x = false;
-        }
-        tje tjeVar = this.M;
-        removeCallbacks(tjeVar);
-        if (z) {
-            postDelayed(tjeVar, 5000L);
-        }
-        this.y = 0L;
-        invalidate();
     }
 }

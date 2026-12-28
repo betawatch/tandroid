@@ -1,29 +1,36 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class moh {
-    public static WeakReference b;
-    public final zi4 a;
+public final class moh extends g4h {
+    private static final moh zzb;
+    private int zzd;
+    private int zze;
 
-    public moh(Context context) {
-        this.a = new zi4(context, l3g.a, wp.g, new tfh((byte) 20));
+    static {
+        moh mohVar = new moh();
+        zzb = mohVar;
+        g4h.k(moh.class, mohVar);
     }
 
-    public static synchronized moh a(LaunchActivity launchActivity) {
-        moh mohVar;
-        synchronized (moh.class) {
-            WeakReference weakReference = b;
-            mohVar = weakReference == null ? null : (moh) weakReference.get();
-            if (mohVar == null) {
-                mohVar = new moh(launchActivity.getApplicationContext());
-                b = new WeakReference(mohVar);
-            }
+    @Override // g4h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return mohVar;
+        if (i2 == 2) {
+            return new wch(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", btg.g});
+        }
+        if (i2 == 3) {
+            return new moh();
+        }
+        if (i2 == 4) {
+            return new hrg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

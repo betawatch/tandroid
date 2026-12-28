@@ -1,30 +1,23 @@
 // default package
 
-import android.os.Build;
-import java.util.UUID;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class o05 {
-    public static final boolean c;
-    public final UUID a;
-    public final byte[] b;
+public final class o05 extends m43 {
+    public final Context e;
+    public c43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final l33 i;
 
-    static {
-        boolean z;
-        if ("Amazon".equals(Build.MANUFACTURER)) {
-            String str = Build.MODEL;
-            if ("AFTM".equals(str) || "AFTB".equals(str)) {
-                z = true;
-                c = z;
-            }
-        }
-        z = false;
-        c = z;
-    }
-
-    public o05(UUID uuid, byte[] bArr) {
-        this.a = uuid;
-        this.b = bArr;
+    public o05(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new l33(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

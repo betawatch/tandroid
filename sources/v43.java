@@ -1,133 +1,80 @@
 // default package
 
+import android.content.Context;
+import android.credentials.CreateCredentialRequest;
+import android.credentials.CredentialManager;
+import android.credentials.CredentialOption;
+import android.credentials.GetCredentialRequest;
+import android.graphics.drawable.Icon;
 import android.os.Build;
-import android.util.Log;
-import j$.util.Optional;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.NavigableSet;
-import java.util.TreeSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import java.util.concurrent.Executor;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class v43 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final byte f = 15;
-    public static final t43 g = new t43();
-    public static final u43 h = new u43((byte) 0);
-    public static final h33 i = new h33((byte) 3);
-    public final AtomicInteger a = new AtomicInteger(0);
-    public final sl4 b;
-    public final ef1 c;
-    public final i33 d;
+public final class v43 implements g43 {
+    public final CredentialManager a;
 
-    public v43(sl4 sl4Var, ef1 ef1Var, i33 i33Var) {
-        this.b = sl4Var;
-        this.c = ef1Var;
-        this.d = i33Var;
+    public v43(Context context) {
+        context.getClass();
+        this.a = (CredentialManager) context.getSystemService("credential");
     }
 
-    public static void b(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            ((File) it.next()).delete();
+    @Override // g43
+    public final boolean isAvailableOnDevice() {
+        return Build.VERSION.SDK_INT >= 34 && this.a != null;
+    }
+
+    @Override // g43
+    public final void onCreateCredential(Context context, x23 x23Var, CancellationSignal cancellationSignal, Executor executor, c43 c43Var) {
+        context.getClass();
+        yu9 yu9Var = (yu9) c43Var;
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            yu9Var.r(new r23("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
-    }
-
-    public static String f(File file) {
-        byte[] bArr = new byte[TLObject.FLAG_13];
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        FileInputStream fileInputStream = new FileInputStream(file);
-        while (true) {
-            try {
-                int read = fileInputStream.read(bArr);
-                if (read <= 0) {
-                    String str = new String(byteArrayOutputStream.toByteArray(), e);
-                    fileInputStream.close();
-                    return str;
-                }
-                byteArrayOutputStream.write(bArr, 0, read);
-            } catch (Throwable th) {
-                try {
-                    fileInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
+        u43 u43Var = new u43(yu9Var, (o33) x23Var, this);
+        credentialManager.getClass();
+        Bundle bundle = x23Var.a;
+        i5 i5Var = x23Var.c;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", i5Var.b);
+        String str = i5Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
         }
+        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, R.drawable.adx_ic_passkey));
+        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
+        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, x23Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
+        alwaysSendAppInfoToProvider.getClass();
+        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
+        build.getClass();
+        credentialManager.createCredential(context, build, cancellationSignal, executor, u43Var);
     }
 
-    public static void g(File file, String str) {
-        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(file), e);
-        try {
-            outputStreamWriter.write(str);
-            outputStreamWriter.close();
-        } catch (Throwable th) {
-            try {
-                outputStreamWriter.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
+    @Override // g43
+    public final void onGetCredential(Context context, s05 s05Var, CancellationSignal cancellationSignal, Executor executor, c43 c43Var) {
+        executor.getClass();
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            c43Var.r(new p05("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
-    }
-
-    public final n43 a(String str, lb0 lb0Var) {
-        String str2 = lb0Var.b;
-        return (Build.VERSION.SDK_INT < 37 || !(str2.equals("crash") || str2.equals("ndk-crash"))) ? lb0Var : (n43) Optional.of(this.b.b(str, "profiling-manager-info")).filter(new yi((byte) 4)).flatMap(new k20((byte) 5)).map(new ai1(lb0Var, (byte) 1)).orElse(lb0Var);
-    }
-
-    public final ArrayList c() {
-        ArrayList arrayList = new ArrayList();
-        sl4 sl4Var = this.b;
-        arrayList.addAll(sl4.e(((File) sl4Var.f).listFiles()));
-        arrayList.addAll(sl4.e(((File) sl4Var.h).listFiles()));
-        u43 u43Var = h;
-        Collections.sort(arrayList, u43Var);
-        List e2 = sl4.e(((File) sl4Var.e).listFiles());
-        Collections.sort(e2, u43Var);
-        arrayList.addAll(e2);
-        return arrayList;
-    }
-
-    public final NavigableSet d() {
-        return new TreeSet(sl4.e(((File) this.b.d).list())).descendingSet();
-    }
-
-    public final void e(n43 n43Var, String str, boolean z) {
-        sl4 sl4Var = this.b;
-        int i2 = this.c.c().a.a;
-        g.getClass();
-        try {
-            g(sl4Var.b(str, cz6.n("event", String.format(Locale.US, "%010d", Integer.valueOf(this.a.getAndIncrement())), z ? "_" : "")), t43.a.m(n43Var));
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
+        u43 u43Var = new u43(c43Var, this);
+        credentialManager.getClass();
+        Bundle m = du2.m("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
+        m.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", s05Var.b);
+        m.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
+        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(m);
+        for (f43 f43Var : s05Var.a) {
+            builder.addCredentialOption(new CredentialOption.Builder(f43Var.a, f43Var.b, f43Var.c).setIsSystemProviderRequired(false).setAllowedProviders(f43Var.d).build());
         }
-        h33 h33Var = new h33((byte) 4);
-        File file = new File((File) sl4Var.d, str);
-        file.mkdirs();
-        List<File> e3 = sl4.e(file.listFiles(h33Var));
-        Collections.sort(e3, new u43((byte) 1));
-        int size = e3.size();
-        for (File file2 : e3) {
-            if (size <= i2) {
-                return;
-            }
-            sl4.d(file2);
-            size--;
-        }
+        GetCredentialRequest build = builder.build();
+        build.getClass();
+        credentialManager.getCredential(context, build, cancellationSignal, executor, u43Var);
     }
 }

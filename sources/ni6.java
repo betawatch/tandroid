@@ -1,32 +1,137 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ni6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ui6 b;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
 
-    public /* synthetic */ ni6(ui6 ui6Var, byte b) {
-        this.a = b;
-        this.b = ui6Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ni6 implements oi6 {
+    public static final Locale[] c = new Locale[0];
+    public final Locale[] a;
+    public final String b;
+
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
+        mi6 mi6Var = mi6.b;
+        String[] split = "en-Latn".split("-", -1);
+        if (split.length > 2) {
+            new Locale(split[0], split[1], split[2]);
+            return;
+        }
+        if (split.length > 1) {
+            new Locale(split[0], split[1]);
+        } else if (split.length == 1) {
+            new Locale(split[0]);
+        } else {
+            ji6.l("Can not parse language tag: [en-Latn]");
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ui6 ui6Var = this.b;
-        switch (b) {
-            case 0:
-                f31.u(ui6Var.getParentActivity(), oo6.M0(2131745718, null));
-                break;
-            case 1:
-                ui6Var.r.d.requestFocus();
-                an.J3(ui6Var.r.d);
-                break;
-            default:
-                ui6Var.r.d.clearFocus();
-                an.x1(ui6Var.r.d);
-                break;
+    public ni6(Locale... localeArr) {
+        if (localeArr.length == 0) {
+            this.a = c;
+            this.b = "";
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < localeArr.length; i++) {
+            Locale locale = localeArr[i];
+            if (locale == null) {
+                i1g.h(rh4.p(i, "list[", "] is null"));
+                throw null;
+            }
+            if (!hashSet.contains(locale)) {
+                Locale locale2 = (Locale) locale.clone();
+                arrayList.add(locale2);
+                sb.append(locale2.getLanguage());
+                String country = locale2.getCountry();
+                if (country != null && !country.isEmpty()) {
+                    sb.append('-');
+                    sb.append(locale2.getCountry());
+                }
+                if (i < localeArr.length - 1) {
+                    sb.append(',');
+                }
+                hashSet.add(locale2);
+            }
+        }
+        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
+        this.b = sb.toString();
+    }
+
+    @Override // oi6
+    public final String a() {
+        return this.b;
+    }
+
+    @Override // oi6
+    public final Object b() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ni6)) {
+            return false;
+        }
+        Locale[] localeArr = ((ni6) obj).a;
+        Locale[] localeArr2 = this.a;
+        if (localeArr2.length != localeArr.length) {
+            return false;
+        }
+        for (int i = 0; i < localeArr2.length; i++) {
+            if (!localeArr2[i].equals(localeArr[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // oi6
+    public final Locale get(int i) {
+        if (i < 0) {
+            return null;
+        }
+        Locale[] localeArr = this.a;
+        if (i < localeArr.length) {
+            return localeArr[i];
+        }
+        return null;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (Locale locale : this.a) {
+            i = (i * 31) + locale.hashCode();
+        }
+        return i;
+    }
+
+    @Override // oi6
+    public final int size() {
+        return this.a.length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int i = 0;
+        while (true) {
+            Locale[] localeArr = this.a;
+            if (i >= localeArr.length) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(localeArr[i]);
+            if (i < localeArr.length - 1) {
+                sb.append(',');
+            }
+            i++;
         }
     }
 }

@@ -1,29 +1,32 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nsd extends bwa {
-    public final /* synthetic */ psd T2;
+public final class nsd extends TLMethod {
+    public ArrayList<p5c> peers;
+    public String slug;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nsd(psd psdVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = psdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // bwa
-    public final void H0(dv6 dv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = dv6Var.m();
-            atd atdVar = this.T2.a;
-            if (m == 1) {
-                atdVar.q0.m(((TLRPC.Dialog) dv6Var.n(0)).id, Integer.valueOf(i), 61);
-            } else {
-                atdVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(dv6Var.m()), null, null);
-            }
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.joinChatlistInvite";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1498291302);
+        outputSerializedData.writeString(this.slug);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

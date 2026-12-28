@@ -1,6 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class bl3 {
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bl3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ym3 b;
+
+    public /* synthetic */ bl3(ym3 ym3Var, byte b) {
+        this.a = b;
+        this.b = ym3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 1;
+        ym3 ym3Var = this.b;
+        switch (b) {
+            case 0:
+                ym3Var.d.f();
+                break;
+            case 1:
+                zm3 zm3Var = ym3Var.O;
+                vm3 vm3Var = ym3Var.a;
+                if (vm3Var != null && vm3Var.getScrollState() == 0 && ym3Var.a.getChildCount() > 0 && ym3Var.a.getLayoutManager() != null) {
+                    boolean z = ym3Var.s == 0 && zm3Var.F3() && ym3Var.w == 2;
+                    float f = zm3Var.R;
+                    tb6 tb6Var = (tb6) ym3Var.a.getLayoutManager();
+                    View view = null;
+                    int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    int i3 = -1;
+                    for (int i4 = 0; i4 < ym3Var.a.getChildCount(); i4++) {
+                        int U = RecyclerView.U(ym3Var.a.getChildAt(i4));
+                        View childAt = ym3Var.a.getChildAt(i4);
+                        if (U != -1 && childAt != null && childAt.getTop() < i2) {
+                            i2 = childAt.getTop();
+                            i3 = U;
+                            view = childAt;
+                        }
+                    }
+                    if (view != null) {
+                        float top = view.getTop() - ym3Var.a.getPaddingTop();
+                        if (zm3Var.O) {
+                            f = 0.0f;
+                        }
+                        if (ym3Var.a.getScrollState() != 1) {
+                            if (z && i3 == 0 && ((ym3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
+                                top = f;
+                            } else {
+                                i = i3;
+                            }
+                            tb6Var.g1(i, (int) top);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                ym3Var.d.S(ym3Var.M);
+                ym3Var.O.U = true;
+                vm3 vm3Var2 = ym3Var.a;
+                vm3Var2.n3 = true;
+                ym3Var.L = false;
+                vm3Var2.invalidate();
+                break;
+        }
+    }
 }

@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e7g implements f68 {
-    public static final e7g a = new e7g();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class e7g extends c4 {
+    public static final Parcelable.Creator<e7g> CREATOR = new sbg(13);
+    public final String a;
+
+    public e7g(String str) {
+        this.a = str;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.s(parcel, r);
     }
 }

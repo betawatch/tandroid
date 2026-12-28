@@ -1,35 +1,40 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wdf extends c4 {
-    public static final Parcelable.Creator<wdf> CREATOR = new mbf((byte) 14);
-    public final int a;
-    public final Account b;
-    public final int c;
-    public final GoogleSignInAccount d;
+public final class wdf implements View.OnApplyWindowInsetsListener {
+    public g0g a = null;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ c08 c;
 
-    public wdf(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
-        this.a = i;
-        this.b = account;
-        this.c = i2;
-        this.d = googleSignInAccount;
+    public wdf(View view, c08 c08Var) {
+        this.b = view;
+        this.c = c08Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        s4h.k(parcel, 2, this.b, i);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        s4h.k(parcel, 4, this.d, i);
-        s4h.s(parcel, r);
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        g0g h = g0g.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        c08 c08Var = this.c;
+        if (i < 30) {
+            xdf.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return c08Var.q1(view, h).g();
+            }
+        }
+        this.a = h;
+        g0g q1 = c08Var.q1(view, h);
+        if (i >= 30) {
+            return q1.g();
+        }
+        WeakHashMap weakHashMap = fef.a;
+        vdf.c(view);
+        return q1.g();
     }
 }

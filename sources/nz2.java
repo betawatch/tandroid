@@ -1,65 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nz2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a03 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ HashMap e;
+public final class nz2 {
+    public static final nz2 a;
+    public static final nz2 b;
+    public static final nz2 c;
+    public static final nz2 d;
+    public static final nz2 e;
+    public static final /* synthetic */ nz2[] f;
 
-    public /* synthetic */ nz2(a03 a03Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = a03Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
+    static {
+        nz2 nz2Var = new nz2("CPU_ACQUIRED", 0);
+        a = nz2Var;
+        nz2 nz2Var2 = new nz2("BLOCKING", 1);
+        b = nz2Var2;
+        nz2 nz2Var3 = new nz2("PARKING", 2);
+        c = nz2Var3;
+        nz2 nz2Var4 = new nz2("DORMANT", 3);
+        d = nz2Var4;
+        nz2 nz2Var5 = new nz2("TERMINATED", 4);
+        e = nz2Var5;
+        f = new nz2[]{nz2Var, nz2Var2, nz2Var3, nz2Var4, nz2Var5};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        a03 a03Var = this.b;
-        switch (b) {
-            case 0:
-                a03Var.E(hashMap2, arrayList, hashMap, true);
-                a03Var.N();
-                a03Var.getNotificationCenter().k(25, new Object[0]);
-                a03Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 1:
-                a03Var.E(hashMap2, arrayList, hashMap, true);
-                a03Var.N();
-                a03Var.getNotificationCenter().k(25, new Object[0]);
-                a03Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 2:
-                a03Var.E(hashMap2, arrayList, hashMap, true);
-                break;
-            case 3:
-                a03Var.E(hashMap2, arrayList, hashMap, true);
-                a03Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            default:
-                a03Var.g0 = arrayList;
-                a03Var.h0 = hashMap2;
-                a03Var.f0 = hashMap;
-                break;
-        }
+    public static nz2 valueOf(String str) {
+        return (nz2) Enum.valueOf(nz2.class, str);
     }
 
-    public /* synthetic */ nz2(a03 a03Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = a03Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
+    public static nz2[] values() {
+        return (nz2[]) f.clone();
     }
 }

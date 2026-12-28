@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lpf implements f68 {
-    public static final lpf a = new lpf();
+import org.telegram.ui.Wallet.WalletEngine2;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lpf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ w7f c;
+
+    public /* synthetic */ lpf(WalletEngine2 walletEngine2, w7f w7fVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = w7fVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w7f w7fVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$emulateRotateKey$33(w7fVar);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(w7fVar);
+                break;
+            default:
+                walletEngine2.lambda$balance$17(w7fVar);
+                break;
         }
-        throw null;
     }
 }

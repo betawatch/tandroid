@@ -1,65 +1,158 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class es9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final f8e h;
-    public final si4 i;
-    public int j;
-    public long k;
+public final class es9 extends ReplacementSpan {
+    public final cs9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public es9(f8e f8eVar, xsa xsaVar, si4 si4Var) {
-        double d = xsaVar.d;
-        double d2 = xsaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = xsaVar.f * 1000;
-        this.h = f8eVar;
-        this.i = si4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public es9(ft9 ft9Var, int i, TL_iv.textButton textbutton, Boolean bool) {
+        boolean z;
+        boolean z2;
+        this.b = textbutton;
+        TL_iv.RichText richText = textbutton.text;
+        if (richText instanceof TL_iv.textConcat) {
+            TL_iv.textConcat textconcat = (TL_iv.textConcat) richText;
+            if (!textconcat.texts.isEmpty()) {
+                boolean z3 = textconcat.texts.get(0) instanceof TL_iv.textCustomEmoji;
+                z2 = h50.g(1, textconcat.texts) instanceof TL_iv.textCustomEmoji;
+                z = z3;
+                xlc xlcVar = textbutton.style;
+                boolean z4 = xlcVar == null && xlcVar.link;
+                SpannableStringBuilder l = ft9Var.l(textbutton.text, !z4 ? ft9.Q(512, 0) : ft9.Q(16, 13));
+                TL_keyboard.InlineButtonType inlineButtonType = textbutton.type;
+                cs9 cs9Var = new cs9(ft9Var, i, l, null, inlineButtonType, textbutton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new vm9(this, (byte) 7));
+                this.a = cs9Var;
+                cs9Var.e = cs9Var.h();
+            }
+        }
+        z = false;
+        z2 = false;
+        xlc xlcVar2 = textbutton.style;
+        if (xlcVar2 == null) {
+        }
+        SpannableStringBuilder l2 = ft9Var.l(textbutton.text, !z4 ? ft9.Q(512, 0) : ft9.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType2 = textbutton.type;
+        cs9 cs9Var2 = new cs9(ft9Var, i, l2, null, inlineButtonType2, textbutton.style, inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeDisabled, z, z2, z4, true, bool, new vm9(this, (byte) 7));
+        this.a = cs9Var2;
+        cs9Var2.e = cs9Var2.h();
     }
 
-    public final int a() {
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
-        }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
-        if (this.j != min) {
-            this.j = min;
-            this.k = System.currentTimeMillis();
-        }
-        return min;
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
-    public final void b(va0 va0Var, TaskCompletionSource taskCompletionSource) {
-        String str = "Sending report through Google DataTransport: " + va0Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        cs9 cs9Var = this.a;
+        int i6 = cs9Var.a.s;
+        int i7 = (i6 <= 0 || this.f <= 0) ? 0 : 1;
+        if (i7 == 0 && i6 > 0 && (charSequence instanceof Spanned)) {
+            ct9[] ct9VarArr = (ct9[]) ((Spanned) charSequence).getSpans(i, i2, ct9.class);
+            int length = ct9VarArr.length;
+            int i8 = 0;
+            while (true) {
+                if (i8 >= length) {
+                    break;
+                }
+                if ((ct9VarArr[i8].b & 15) == 14) {
+                    i7 = 1;
+                    break;
+                }
+                i8++;
+            }
         }
-        this.h.a(new hc0(null, va0Var.a, q29.c, null), new uh((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) va0Var, (byte) 6));
+        if (i7 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        int round = Math.round(f + (cs9Var.s ? 0 : nm.M(1.0f)));
+        int ceil = (int) Math.ceil((f2 - (cs9Var.c() / 2.0f)) + (i7 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + cs9Var.e, cs9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        cs9Var.a(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        boolean z = this.e && fontMetricsInt != null;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = nm.M(8.0f);
+        int M2 = nm.M(10.0f);
+        cs9 cs9Var = this.a;
+        if (fontMetricsInt != null && cs9Var.s) {
+            float f = this.d;
+            int i8 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i8;
+            int i9 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i9;
+            fontMetricsInt.ascent = i8;
+            fontMetricsInt.descent = i9;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i10 = this.f;
+            int i11 = i5 - i4;
+            if (i10 > i11) {
+                int i12 = i10 - i11;
+                int i13 = (i12 + 1) / 2;
+                int i14 = i4 - i13;
+                fontMetricsInt.ascent = i14;
+                fontMetricsInt.descent = i5 + (i12 - i13);
+                fontMetricsInt.top = Math.min(i3, i14);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
+        }
+        return cs9Var.e + (cs9Var.s ? 0 : nm.M(1.0f) << 1);
     }
 }

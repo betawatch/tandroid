@@ -1,40 +1,12 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class b41 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
-
-    public b41(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                i5 -= layout.getLineForOffset(i6) != layout.getLineCount() + (-1) ? (int) layout.getSpacingAdd() : 0;
-            }
-            canvas.drawCircle((i2 * r0) + i, (i3 + i5) / 2.0f, this.b, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
+public final /* synthetic */ class b41 implements fw3 {
+    @Override // fw3
+    public final void a(xxa xxaVar, float f, float f2) {
+        if (f <= 0.0f) {
+            xxaVar.d();
         }
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
     }
 }

@@ -1,27 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n5g extends c4 {
-    public static final Parcelable.Creator<n5g> CREATOR = new yzf((byte) 23);
-    public final int a;
-    public final ArrayList b;
+public final class n5g implements Handler.Callback {
+    public final afe a;
+    public final gh9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    public n5g(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    public n5g(Looper looper, afe afeVar) {
+        this.a = afeVar;
+        this.n = new gh9(looper, this);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.p(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    public final void a(x75 x75Var) {
+        dvh.h(x75Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(x75Var)) {
+                String valueOf = String.valueOf(x75Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(x75Var);
+            }
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+            return false;
+        }
+        w75 w75Var = (w75) message.obj;
+        synchronized (this.r) {
+            if (this.e && this.a.c() && this.b.contains(w75Var)) {
+                w75Var.onConnected(null);
+            }
+        }
+        return true;
     }
 }

@@ -1,41 +1,141 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class xy0 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nz0 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class xy0 extends FrameLayout {
+    public final mn a;
+    public final ImageView b;
+    public final ImageView c;
+    public final byte d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ xy0(nz0 nz0Var, byte b) {
-        this.a = b;
-        this.b = nz0Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xy0(int i, wie wieVar, Context context) {
+        super(context);
+        this.f = false;
+        this.d = i;
+        if (i != 4) {
+            setBackgroundDrawable(aje.K0(wieVar, false));
+        }
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        cke.s(imageView, aje.D5, wieVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, nqh.e(56, 48, (ki6.a0 ? 5 : 3) | 16));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        cke.s(imageView2, aje.b7, wieVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, nqh.e(56, 48, (ki6.a0 ? 3 : 5) | 16));
+        mn mnVar = new mn(context);
+        this.a = mnVar;
+        mnVar.setLines(1);
+        mnVar.setSingleLine(true);
+        mnVar.setGravity(1);
+        mnVar.setEllipsize(TextUtils.TruncateAt.END);
+        if (i == 0 || i == 4) {
+            cke.X(mnVar, aje.d5, wieVar);
+            mnVar.setTextSize(1, 16.0f);
+            addView(mnVar, nqh.e(-2, -2, (ki6.a0 ? 5 : 3) | 16));
+            return;
+        }
+        if (i == 1) {
+            mnVar.setGravity(17);
+            cke.X(mnVar, aje.d5, wieVar);
+            mnVar.setTextSize(1, 14.0f);
+            mnVar.setTypeface(nm.o());
+            addView(mnVar, nqh.c(-1.0f, -1));
+            return;
+        }
+        if (i == 2) {
+            mnVar.setGravity(17);
+            cke.X(mnVar, aje.Bi, wieVar);
+            mnVar.setTextSize(1, 14.0f);
+            mnVar.setTypeface(nm.o());
+            mnVar.setBackground(sie.e(aje.u0(aje.xi, wieVar), 6.0f));
+            addView(mnVar, nqh.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        }
     }
 
-    @Override // d6
-    public final void b(int i) {
-        byte b = this.a;
-        nz0 nz0Var = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1) {
-                    if (i == R.id.menu_collapse_bot) {
-                        nz0Var.C0 = true;
-                        nz0Var.m(true);
-                        break;
-                    }
-                } else if (!nz0Var.H.A()) {
-                    nz0Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (i == -1) {
-                    nz0Var.v();
-                    break;
-                }
-                break;
+    public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
+        mn mnVar = this.a;
+        mnVar.setText(charSequence);
+        ImageView imageView = this.b;
+        if (i == 0 && drawable == null) {
+            imageView.setVisibility(4);
+            mnVar.setPadding(nm.M(z ? 21.0f : 16.0f), 0, nm.M(z ? 21.0f : 16.0f), 0);
+            return;
         }
+        if (drawable != null) {
+            imageView.setImageDrawable(drawable);
+        } else {
+            imageView.setImageResource(i);
+        }
+        imageView.setVisibility(0);
+        boolean z2 = ki6.a0;
+        if (z) {
+            mnVar.setPadding(nm.M(z2 ? 21.0f : 72.0f), 0, nm.M(ki6.a0 ? 72.0f : 21.0f), 0);
+            imageView.setPadding(ki6.a0 ? 0 : nm.M(5.0f), 0, ki6.a0 ? nm.M(5.0f) : 5, 0);
+        } else {
+            mnVar.setPadding(nm.M(z2 ? 16.0f : 72.0f), 0, nm.M(ki6.a0 ? 72.0f : 16.0f), 0);
+            imageView.setPadding(0, 0, 0, 0);
+        }
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public mn getTextView() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        int i3 = b == 2 ? 80 : 48;
+        if (b == 0) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(i3), TLObject.FLAG_30));
+    }
+
+    public void setChecked(boolean z) {
+        this.e = z;
+        this.c.setImageResource(z ? R.drawable.checkbig : 0);
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setIconColor(int i) {
+        this.b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

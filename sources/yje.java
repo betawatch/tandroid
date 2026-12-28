@@ -1,49 +1,18 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yje {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yje implements dc3 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
-
-    public yje(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
-    }
-
-    @Override // dc3
-    public final void addTransferListener(k5e k5eVar) {
-        this.a.addTransferListener(k5eVar);
-    }
-
-    @Override // dc3
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // dc3
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // dc3
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // dc3
-    public final long open(jc3 jc3Var) {
-        ic3 a = jc3Var.a();
-        a.e = jc3Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // vb3
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public yje(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

@@ -2,32 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class g7c extends z6c {
-    public byte[] file_hash;
-    public String text;
-    public TLRPC.SecureValueType type;
+public final class g7c extends f7c {
+    public p5c peer;
+    public long saved_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "secureValueErrorSelfie";
+        return "inputSavedStarGiftChat";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.text = inputSerializedData.readString(z);
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.saved_id = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-449327402);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(-251549057);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.saved_id);
     }
 }

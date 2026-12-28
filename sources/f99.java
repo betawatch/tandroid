@@ -1,84 +1,82 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class f99 implements yme {
-    public final /* synthetic */ m99 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class f99 implements ug4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public e99 b;
 
-    public f99(m99 m99Var) {
-        this.a = m99Var;
+    public f99(File file) {
+        this.a = file;
     }
 
-    @Override // yme
-    public final void a(int i) {
-        m99 m99Var = this.a;
-        int i2 = m99Var.s1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            m99Var.s1 = i;
-        }
-        fp7 fp7Var = m99Var.W0;
-        if (fp7Var != null) {
-            l99 l99Var = m99Var.H0;
-            fp7Var.b(i - (l99Var != null ? l99Var.j() : 0), z);
-        }
+    @Override // ug4
+    public final void a() {
+        ep2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
     }
 
-    @Override // yme
-    public final void b(float f, int i, int i2) {
-        mz5 mz5Var;
-        m99 m99Var = this.a;
-        m99Var.B(f, i);
-        if (i2 == 0) {
-            int k = m99Var.H0.k(i);
-            if (m99Var.m1) {
-                k--;
-            }
-            m99Var.getCurrentItemView();
-            int childCount = m99Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = m99Var.getChildAt(i3);
-                if (childAt instanceof vg0) {
-                    l99 l99Var = m99Var.H0;
-                    int k2 = l99Var.k(l99Var.d.indexOf(childAt));
-                    if (m99Var.m1) {
-                        k2--;
-                    }
-                    ImageReceiver imageReceiver = ((vg0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.x0;
-                    if (k2 >= 0 && k2 < m99Var.a1.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.x0 = true;
-                                imageReceiver.v0(false);
-                            }
-                            mz5 mz5Var2 = (mz5) m99Var.a1.get(k2);
-                            if (mz5Var2 != null) {
-                                gk4 I = gk4.I(m99Var.P0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = mz5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    gk4.N.b(new d34(I, tL_fileLocationToBeDeprecated, (byte) 22));
-                                }
-                            }
-                        } else if (z) {
-                            fo l = imageReceiver.l();
-                            if (l != null && (mz5Var = (mz5) m99Var.a1.get(k2)) != null) {
-                                l.y(mz5Var.j, false, true);
-                            }
-                            imageReceiver.x0 = false;
-                            imageReceiver.w0();
-                        }
-                    }
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
+    @Override // ug4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String b() {
+        ch0 ch0Var;
+        byte[] bArr;
+        File file = this.a;
+        if (file.exists()) {
+            if (this.b == null) {
+                try {
+                    this.b = new e99(file);
+                } catch (IOException e) {
+                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
                 }
             }
+            e99 e99Var = this.b;
+            if (e99Var != null) {
+                int[] iArr = {0};
+                int i = 16;
+                if (e99Var.c != 0) {
+                    b99 b99Var = e99Var.e;
+                    int i2 = b99Var.b;
+                    int i3 = e99Var.d.b;
+                    int i4 = b99Var.c;
+                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + e99Var.b) - i3;
+                }
+                byte[] bArr2 = new byte[i];
+                try {
+                    e99Var.a(new jf4(bArr2, iArr, (byte) 28));
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
+                }
+                ch0Var = new ch0(iArr[0], bArr2);
+                if (ch0Var != null) {
+                    bArr = null;
+                } else {
+                    int i5 = ch0Var.b;
+                    bArr = new byte[i5];
+                    System.arraycopy(ch0Var.a, 0, bArr, 0, i5);
+                }
+                if (bArr == null) {
+                    return new String(bArr, c);
+                }
+                return null;
+            }
         }
-    }
-
-    @Override // yme
-    public final void c(int i) {
+        ch0Var = null;
+        if (ch0Var != null) {
+        }
+        if (bArr == null) {
+        }
     }
 }

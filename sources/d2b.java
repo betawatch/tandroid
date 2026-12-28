@@ -1,85 +1,126 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Random;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class d2b {
-    public final Random a;
-    public final int[] b;
-    public final int[] c;
+public final class d2b extends View implements tie {
+    public final q2b a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public d2b(int[] iArr, Random random) {
-        this.b = iArr;
-        this.a = random;
-        this.c = new int[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            this.c[iArr[i]] = i;
+    public d2b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        bke bkeVar = cke.a;
+        q2b q2bVar = new q2b(this, starGift, 60, 0.27f);
+        this.a = q2bVar;
+        q2bVar.O = (byte) 3;
+        sd0 sd0Var = new sd0((wie) null);
+        sd0Var.n(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.o0(nm.M(30.0f));
+        imageReceiver.S(tLObject, sd0Var, null);
+        paint.setColor(aje.v0(null, aje.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(nm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -nm.M(8.0f));
+        path.lineTo(nm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, nm.M(8.0f));
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (nm.M(156.0f) / 2);
+        int height = (getHeight() / 2) - nm.M(30.0f);
+        int M = nm.M(60.0f) + width;
+        int M2 = nm.M(60.0f) + height;
+        q2b q2bVar = this.a;
+        q2bVar.setBounds(width, height, M, M2);
+        q2bVar.draw(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (nm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = nm.M(60.0f);
+        float M4 = nm.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(nm.M(96.0f) + width, height, M3, M4);
+        imageReceiver.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = aje.y6;
+            paint.setColor(aje.v0(null, i, false));
+            paint.setColor(aje.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    public final d2b a() {
-        return new d2b(new Random(this.a.nextLong()));
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    public final d2b b(int i, int i2) {
-        int[] iArr;
-        Random random;
-        int[] iArr2 = new int[i2];
-        int[] iArr3 = new int[i2];
-        int i3 = 0;
-        while (true) {
-            iArr = this.b;
-            random = this.a;
-            if (i3 >= i2) {
-                break;
-            }
-            iArr2[i3] = random.nextInt(iArr.length + 1);
-            int i4 = i3 + 1;
-            int nextInt = random.nextInt(i4);
-            iArr3[i3] = iArr3[nextInt];
-            iArr3[nextInt] = i3 + i;
-            i3 = i4;
-        }
-        Arrays.sort(iArr2);
-        int[] iArr4 = new int[iArr.length + i2];
-        int i5 = 0;
-        int i6 = 0;
-        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
-            if (i5 >= i2 || i6 != iArr2[i5]) {
-                int i8 = i6 + 1;
-                int i9 = iArr[i6];
-                iArr4[i7] = i9;
-                if (i9 >= i) {
-                    iArr4[i7] = i9 + i2;
-                }
-                i6 = i8;
-            } else {
-                iArr4[i7] = iArr3[i5];
-                i5++;
-            }
-        }
-        return new d2b(iArr4, new Random(random.nextLong()));
-    }
-
-    public final int c() {
-        return this.b.length;
-    }
-
-    public final int d(int i) {
-        int i2 = this.c[i] - 1;
-        if (i2 >= 0) {
-            return this.b[i2];
-        }
-        return -1;
-    }
-
-    public d2b() {
-        this(new Random());
-    }
-
-    public d2b(Random random) {
-        this(new int[0], random);
+    public d2b(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        bke bkeVar = cke.a;
+        q2b q2bVar = new q2b(this, starGift, 60, 0.27f);
+        this.a = q2bVar;
+        q2bVar.O = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.o0(nm.M(30.0f));
+        imageReceiver.e0(mha.b(60, "fragment"));
+        paint.setColor(aje.v0(null, aje.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(nm.M(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -nm.M(8.0f));
+        path.lineTo(nm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, nm.M(8.0f));
     }
 }

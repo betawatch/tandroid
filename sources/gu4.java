@@ -1,29 +1,38 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class gu4 implements ez3 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ e83 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gu4 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ uv7 c;
 
-    public gu4(e83 e83Var, ArrayList arrayList) {
-        this.b = e83Var;
-        this.a = arrayList;
+    public /* synthetic */ gu4(uv7 uv7Var, float f, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.b = f;
     }
 
-    @Override // ez3
-    public final void a(a8b a8bVar, boolean z, float f, float f2) {
-        ArrayList arrayList = a8bVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(a8bVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                FragmentContextView fragmentContextView = (FragmentContextView) uv7Var;
+                float[] fArr = FragmentContextView.Z0;
+                if (!((Boolean) obj).booleanValue()) {
+                    fragmentContextView.l(f, MediaController.x().y(fragmentContextView.c0), false);
+                    break;
+                }
+                break;
+            default:
+                nm.h3(new pu6((ru6) uv7Var, (int) h50.B(((Float) obj).floatValue(), r3.c.size(), 100.0f, f), (byte) 1));
+                break;
         }
     }
 }

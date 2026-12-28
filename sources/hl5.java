@@ -1,65 +1,52 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class hl5 extends ul5 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ on9 n;
+public final class hl5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ il5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl5(un5 un5Var, Context context) {
-        super(context, true);
-        this.n = un5Var;
+    public /* synthetic */ hl5(il5 il5Var, boolean z, byte b) {
+        this.a = b;
+        this.c = il5Var;
+        this.b = z;
     }
 
-    @Override // ul5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        on9 on9Var = this.n;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        vh1 vh1Var;
+        ov ovVar;
+        byte b = this.a;
+        boolean z = this.b;
+        il5 il5Var = this.c;
         switch (b) {
             case 0:
-                super.onAttachedToWindow();
-                nl5 nl5Var = ((il5) on9Var).Q;
-                if (nl5Var.I1.getVisibility() == 0 && nl5Var.E4) {
-                    nl5Var.A0(this, true);
-                    break;
-                }
+                f = z ? 1.0f : 0.0f;
+                il5Var.x = f;
+                il5Var.e.setTranslationY(f * nm.M(48.0f));
+                il5Var.e.setPadding(0, 0, 0, (int) (il5Var.x * nm.M(48.0f)));
                 break;
             default:
-                super.onAttachedToWindow();
-                un5 un5Var = (un5) on9Var;
-                if (un5Var.r && getParticipant() != null) {
-                    un5Var.E(this, true);
+                f = z ? 1.0f : 0.0f;
+                il5Var.I = f;
+                il5Var.n.setScaleX(nm.V1(0.95f, 1.0f, f));
+                il5Var.n.setScaleY(nm.V1(0.95f, 1.0f, il5Var.I));
+                ns1 ns1Var = il5Var.f;
+                if (ns1Var != null && (vh1Var = ns1Var.a) != null && (ovVar = vh1Var.e4) != null) {
+                    ovVar.setScaleX(nm.V1(1.0f, 0.95f, il5Var.I));
+                    il5Var.f.a.e4.setScaleY(nm.V1(1.0f, 0.95f, il5Var.I));
+                }
+                il5Var.h.setAlpha(il5Var.I);
+                if (!z) {
+                    il5Var.h.setVisibility(8);
                     break;
                 }
                 break;
         }
-    }
-
-    @Override // ul5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        on9 on9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                nl5 nl5Var = ((il5) on9Var).Q;
-                nl5 nl5Var2 = nl5.r5;
-                nl5Var.A0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((un5) on9Var).E(this, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl5(il5 il5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = il5Var;
     }
 }

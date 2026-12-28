@@ -1,28 +1,34 @@
 // default package
 
-import java.util.TreeMap;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fl3 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public long d = 0;
-    public int e;
-    public final int f;
-    public final int g;
-    public int[] h;
-    public final TreeMap i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fl3 extends u69 {
+    public final /* synthetic */ byte f0 = 0;
+    public final /* synthetic */ Object g0;
 
-    public fl3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.e = i;
-        this.f = i2;
-        this.g = i3;
-        this.h = iArr;
-        this.i = treeMap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl3(uue uueVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(spannableStringBuilder, spannableStringBuilder2);
+        this.g0 = uueVar;
+    }
+
+    @Override // u69
+    public final float d() {
+        byte b = this.f0;
+        Object obj = this.g0;
+        switch (b) {
+            case 0:
+                return ((ym3) obj).a.getViewOffset();
+            default:
+                return ((uue) obj).R.p3;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl3(String str, String str2, ym3 ym3Var) {
+        super(str, str2);
+        this.g0 = ym3Var;
     }
 }

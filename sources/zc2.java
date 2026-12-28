@@ -1,49 +1,36 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zc2 implements TextWatcher {
-    public final /* synthetic */ byte a = 0;
+public final /* synthetic */ class zc2 implements bp4, bu5 {
+    public final /* synthetic */ od2 a;
 
-    public /* synthetic */ zc2() {
+    public /* synthetic */ zc2(od2 od2Var) {
+        this.a = od2Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
+    @Override // bu5
+    public final void g(Canvas canvas, Bitmap bitmap, BitmapShader bitmapShader, int i, float f, int i2, int i3) {
+        this.a.e3(canvas, bitmap, bitmapShader, i, f, i2, i3);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public zc2(mae maeVar) {
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // bp4
+    public final boolean run() {
+        TLRPC.Message message;
+        vj5 vj5Var;
+        od2 od2Var = this.a;
+        xa7 xa7Var = od2Var.W5;
+        if (xa7Var == null || (message = xa7Var.k) == null) {
+            return false;
+        }
+        if (xa7Var.D != 29 || ((vj5Var = od2Var.d6) != null && vj5Var.i)) {
+            return (message.noforwards && !xa7.p3(message)) || od2Var.W5.f5() || od2Var.W5.I2();
+        }
+        return true;
     }
 }

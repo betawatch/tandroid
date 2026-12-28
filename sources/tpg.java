@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import dalvik.system.PathClassLoader;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class tpg {
-    public static Exception a(h1 h1Var, String str, Exception exc) {
-        if (exc instanceof j63) {
-            return new j63(h1Var, str);
+public final class tpg extends PathClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
         }
-        if (exc instanceof w45) {
-            return new w45(h1Var, str);
-        }
-        throw new n05();
+        return super.loadClass(str, z);
     }
 }

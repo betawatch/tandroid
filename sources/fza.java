@@ -1,27 +1,81 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fza extends q0b {
-    public final /* synthetic */ t0b K;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fza extends h75 implements kc4 {
+    public static final /* synthetic */ int w = 0;
+    public final lc4 f;
+    public final mo9 h;
+    public final g75[] n;
+    public final wie r;
+    public int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fza(t0b t0bVar, Context context) {
-        super(t0bVar, context, 0, true);
-        this.K = t0bVar;
+    public fza(Context context, wie wieVar, mo9 mo9Var) {
+        super(context);
+        this.f = new lc4(0, this, h63.h, 1600L);
+        this.h = mo9Var;
+        this.r = wieVar;
+        int i = aje.Fl;
+        int q1 = aje.q1(0.09411765f, aje.u0(i, wieVar));
+        aje.q1(0.1254902f, aje.u0(i, wieVar));
+        this.e.setColor(q1);
+        this.n = new g75[]{g75.c(context, wieVar, f75.L, 2131749314), g75.c(context, wieVar, f75.x, 2131749331), g75.c(context, wieVar, f75.O, 2131749312)};
+        int i2 = 0;
+        while (true) {
+            g75[] g75VarArr = this.n;
+            if (i2 >= g75VarArr.length) {
+                g75VarArr[0].f(true, false);
+                return;
+            } else {
+                this.a.addView(g75VarArr[i2], nqh.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new v0(this, i2, (byte) 27));
+                i2++;
+            }
+        }
     }
 
-    @Override // q0b, un9
-    public final void f() {
-        super.f();
-        t0b t0bVar = this.K;
-        pza Q = t0bVar.Q(9);
-        if (Q != null) {
-            mya myaVar = Q.r;
-            gob gobVar = this.s;
-            myaVar.e(gobVar != null && (gobVar.k() || (t0bVar.f0() && this.s.g() > 0)), true);
+    @Override // kc4
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        b();
+        invalidate();
+    }
+
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            g75[] g75VarArr = this.n;
+            g75VarArr[i2].f(false, true);
+            g75VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
         }
+    }
+
+    public final void b() {
+        float f = this.f.f;
+        float Y1 = nm.Y1(f / 3.0f, nm.M(8.0f), getMeasuredWidth() - nm.M(8.0f));
+        float Y12 = nm.Y1((f + 1.0f) / 3.0f, nm.M(8.0f), getMeasuredWidth() - nm.M(8.0f));
+        int measuredHeight = getMeasuredHeight() - nm.M(8.0f);
+        Rect rect = this.c;
+        rect.set((int) Y1, nm.M(8.0f), (int) Y12, measuredHeight);
+        int M = nm.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override // kc4
+    public final void a0(float f, int i) {
     }
 }

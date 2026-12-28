@@ -1,36 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uy9 b;
-    public final /* synthetic */ int c;
+import java.io.File;
 
-    public /* synthetic */ lx9(uy9 uy9Var, int i, byte b) {
-        this.a = b;
-        this.b = uy9Var;
-        this.c = i;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class lx9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        uy9 uy9Var = this.b;
-        switch (b) {
-            case 0:
-                uy9Var.n4(i);
-                break;
-            case 1:
-                uy9Var.m4(i);
-                break;
-            case 2:
-                uy9Var.o4(i);
-                break;
-            default:
-                uy9Var.scrollBy(0, i);
-                break;
-        }
+    public lx9(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

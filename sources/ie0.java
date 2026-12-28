@@ -2,201 +2,94 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class ie0 extends FrameLayout {
-    public final he0 H;
-    public pn a;
-    public pn b;
-    public vg0 c;
-    public vg0 d;
-    public cd5 e;
-    public cd5 f;
-    public final TextView h;
-    public final TLRPC.TL_emojiList n;
-    public final int r;
-    public int s;
-    public int w;
-    public float x;
-    public boolean y;
+public class ie0 extends View {
+    public final he0 a;
+    public ot8 b;
+    public qfe c;
+    public Paint d;
 
-    public ie0(Context context) {
+    public ie0(Context context, boolean z) {
         super(context);
-        int i = aee.w0;
-        this.r = i;
-        this.s = 0;
-        this.w = 0;
-        this.x = 1.0f;
-        this.H = new he0((e92) this);
-        TLRPC.TL_emojiList a = a(i);
-        this.n = a;
-        this.c = new vg0(context);
-        this.d = new vg0(context);
-        addView(this.c, hyg.e(50, 50, 1));
-        addView(this.d, hyg.e(50, 50, 1));
-        if (!a.document_id.isEmpty()) {
-            pn pnVar = new pn(4, i, a.document_id.get(0).longValue());
-            this.a = pnVar;
-            this.c.setAnimatedEmojiDrawable(pnVar);
-            b();
-        }
-        int[] iArr = ge0.i0[this.s];
-        int i2 = iArr[0];
-        int i3 = iArr[1];
-        int i4 = iArr[2];
-        int i5 = iArr[3];
-        cd5 cd5Var = new cd5();
-        this.e = cd5Var;
-        cd5Var.d(i2, i3, i4, i5);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setTextSize(1, 12.0f);
-        hrd.X(textView, fqd.D7, null);
-        textView.setTypeface(an.o());
-        textView.setGravity(17);
-        textView.setText(oo6.M0(2131743246, null));
-        addView(textView, hyg.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.a = new he0(this, z);
     }
 
-    public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = c57.e0(i).Q1;
-        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
-            return tL_emojiList;
-        }
-        ArrayList u0 = c57.e0(i).u0(5);
-        TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
-        if (u0.isEmpty()) {
-            ArrayList arrayList = c57.e0(i).w0[1];
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
-                TLRPC.Document document = stickerSetCovered.cover;
-                if (document != null) {
-                    tL_emojiList2.document_id.add(Long.valueOf(document.id));
-                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
-                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
-                        tL_emojiList2.document_id.add(Long.valueOf(tL_stickerSetFullCovered.documents.get(0).id));
-                    }
-                }
-            }
-        } else {
-            for (int i3 = 0; i3 < u0.size(); i3++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i3);
-                if (!tL_messages_stickerSet.documents.isEmpty()) {
-                    tL_emojiList2.document_id.add(Long.valueOf(tL_messages_stickerSet.documents.get(Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size())).id));
-                }
-            }
-        }
-        return tL_emojiList2;
+    public final void a(boolean z) {
+        this.a.a(z, true);
     }
 
-    public final void b() {
-        if (this.y) {
-            return;
-        }
-        int i = this.w + 1;
-        TLRPC.TL_emojiList tL_emojiList = this.n;
-        if (i > tL_emojiList.document_id.size() - 1) {
-            this.y = true;
-            return;
-        }
-        pn pnVar = new pn(4, this.r, tL_emojiList.document_id.get(i).longValue());
-        this.b = pnVar;
-        pnVar.m = true;
-        pnVar.t();
+    public final void b(int i, int i2, TLObject tLObject) {
+        this.a.j(i, i2, tLObject);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        cd5 cd5Var = this.e;
-        if (cd5Var != null) {
-            cd5Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        cd5 cd5Var2 = this.f;
-        if (cd5Var2 != null) {
-            cd5Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        float f = this.x;
-        if (f == 1.0f) {
-            this.e.c.setAlpha(q28.d4);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.c.setAlpha(1.0f);
-            this.c.setScaleX(1.0f);
-            this.c.setScaleY(1.0f);
-            this.d.setAlpha(0.0f);
-        } else {
-            float interpolation = c93.f.getInterpolation(f);
-            this.e.c.setAlpha(q28.d4);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.f.c.setAlpha((int) (255.0f * interpolation));
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);
-            this.x += 0.064f;
-            float f2 = 1.0f - interpolation;
-            this.c.setAlpha(f2);
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
-            this.c.setPivotY(0.0f);
-            this.d.setAlpha(interpolation);
-            this.d.setScaleX(interpolation);
-            this.d.setScaleY(interpolation);
-            this.d.setPivotY(r1.getMeasuredHeight());
-            if (this.x > 1.0f) {
-                this.x = 1.0f;
-                this.e = this.f;
-                vg0 vg0Var = this.c;
-                this.c = this.d;
-                this.d = vg0Var;
-            }
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public pn getAnimatedEmoji() {
-        return this.a;
-    }
-
-    public be0 getBackgroundGradient() {
-        be0 be0Var = new be0();
-        int[] iArr = ge0.i0[this.s];
-        be0Var.c = iArr[0];
-        be0Var.d = iArr[1];
-        be0Var.e = iArr[2];
-        be0Var.f = iArr[3];
-        return be0Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        an.i3(this.H, 1000L);
+        this.a.e();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        an.r(this.H);
+        this.a.f();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        if (this.c != null) {
+            RectF rectF = nm.P;
+            rectF.set(getWidth() - nm.M(22.0f), getHeight() - nm.M(22.0f), getWidth() - nm.M(0.0f), getHeight() - nm.M(0.0f));
+            this.b.e(rectF);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + nm.M(1.33f), this.d);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
+            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
+        }
+    }
+
+    @Override // android.view.View
     public void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        int top = (int) (this.h.getTop() * 0.7f);
-        int i3 = (int) ((r3 - top) * 0.7f);
-        ViewGroup.LayoutParams layoutParams = this.c.getLayoutParams();
-        this.c.getLayoutParams().height = top;
-        layoutParams.width = top;
-        ViewGroup.LayoutParams layoutParams2 = this.d.getLayoutParams();
-        this.d.getLayoutParams().height = top;
-        layoutParams2.width = top;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).topMargin = i3;
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = i3;
+        int measuredWidth = getMeasuredWidth();
+        he0 he0Var = this.a;
+        he0Var.p = measuredWidth;
+        he0Var.o = getMeasuredHeight();
+    }
+
+    public void setAvatarsTextSize(int i) {
+        this.a.h(i);
+    }
+
+    public void setCentered(boolean z) {
+        this.a.l = z;
+    }
+
+    public void setCount(int i) {
+        this.a.i(i);
+    }
+
+    public void setDelegate(Runnable runnable) {
+        this.a.j = runnable;
+    }
+
+    public void setSize(int i) {
+        this.a.s = i;
+    }
+
+    public void setStepFactor(float f) {
+        this.a.t = f;
+    }
+
+    public void setStyle(int i) {
+        he0 he0Var = this.a;
+        he0Var.k = i;
+        he0Var.d();
     }
 }

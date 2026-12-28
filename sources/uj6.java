@@ -1,171 +1,225 @@
 // default package
 
-import android.graphics.Color;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class uj6 {
-    public float A;
-    public boolean B;
-    public final RenderNode a;
-    public final RuntimeShader b;
-    public RuntimeShader c;
-    public RuntimeShader d;
-    public RenderEffect e;
-    public RenderEffect[] f;
-    public float[] g;
-    public float[] h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public int s;
-    public float t;
-    public float u;
-    public float v;
+public final class uj6 extends FrameLayout {
+    public static kp4 y;
+    public final vo a;
+    public final vo b;
+    public final cg0 c;
+    public final ShapeDrawable d;
+    public boolean e;
+    public final wie f;
+    public boolean h;
+    public CharSequence n;
+    public String r;
+    public String s;
     public float w;
-    public float x;
-    public float y;
-    public float z;
+    public ValueAnimator x;
 
-    public uj6(RenderNode renderNode) {
-        this.a = renderNode;
-        RuntimeShader e = id.e(an.z2(null, R.raw.liquid_glass_shader));
-        this.b = e;
-        this.d = e;
-        RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(e, "img");
-        this.e = createRuntimeShaderEffect;
-        renderNode.setRenderEffect(createRuntimeShaderEffect);
+    public uj6(Context context, wie wieVar) {
+        super(context);
+        this.w = 0.0f;
+        this.f = wieVar;
+        cg0 cg0Var = new cg0(context);
+        this.c = cg0Var;
+        ShapeDrawable I = aje.I(nm.M(42.0f), -1);
+        this.d = I;
+        cg0Var.setBackground(I);
+        cg0Var.u(nm.M(30.0f), nm.M(30.0f));
+        boolean z = ki6.a0;
+        addView(cg0Var, nqh.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 11.0f, z ? 15.0f : 0.0f, 0.0f));
+        vo voVar = new vo(context, true, true, true);
+        this.a = voVar;
+        h63 h63Var = h63.h;
+        voVar.b(0.4f, 350L, h63Var);
+        voVar.setScaleProperty(0.6f);
+        voVar.setTextSize(nm.M(16.0f));
+        voVar.setEllipsizeByGradient(true);
+        cke.U(voVar, aje.A6, wieVar);
+        voVar.setTypeface(nm.o());
+        voVar.setGravity(ki6.a0 ? 5 : 3);
+        voVar.getDrawable().N = nm.q.x;
+        yv7.i(voVar);
+        boolean z2 = ki6.a0;
+        addView(voVar, nqh.d(-1, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 16 : 73, 10.0f, z2 ? 73 : 16, 0.0f));
+        vo voVar2 = new vo(context, true, true, true);
+        this.b = voVar2;
+        voVar2.setScaleProperty(0.6f);
+        voVar2.b(0.4f, 350L, h63Var);
+        voVar2.setTextSize(nm.M(14.0f));
+        voVar2.setEllipsizeByGradient(true);
+        cke.U(voVar2, aje.u6, wieVar);
+        voVar2.setGravity(ki6.a0 ? 5 : 3);
+        boolean z3 = ki6.a0;
+        addView(voVar2, nqh.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 16 : 73, 35.0f, z3 ? 73 : 16, 0.0f));
+        cg0Var.setAlpha(this.w);
+        voVar.setAlpha(this.w);
+        voVar2.setAlpha(this.w);
     }
 
-    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        if (this.x == f && this.y == f2 && this.z == f3 && this.A == f4 && this.t == f5 && this.u == f6 && this.v == f7 && this.w == f8) {
-            return;
-        }
-        this.x = f;
-        this.y = f2;
-        this.z = f3;
-        this.A = f4;
-        this.t = f5;
-        this.u = f6;
-        this.v = f7;
-        this.w = f8;
-        this.B = true;
-    }
-
-    public final void b(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, int i, float f12, float f13, int i2) {
-        float f14;
-        float f15;
-        float f16;
-        float f17;
-        int length;
-        float f18 = f5 + f8;
-        if (f18 > f2) {
-            float f19 = f5 / f18;
-            f14 = f2 * f19;
-            f15 = (1.0f - f19) * f2;
-        } else {
-            f14 = f5;
-            f15 = f8;
-        }
-        float f20 = f6 + f7;
-        if (f20 > f2) {
-            float f21 = f6 / f20;
-            f16 = f2 * f21;
-            f17 = (1.0f - f21) * f2;
-        } else {
-            f16 = f6;
-            f17 = f7;
-        }
-        if (this.i != i2 || Math.abs(this.j - f) > 0.1f || Math.abs(this.k - f2) > 0.1f || Math.abs(this.l - f14) > 0.1f || Math.abs(this.m - f16) > 0.1f || Math.abs(this.n - f17) > 0.1f || Math.abs(this.o - f15) > 0.1f || Math.abs(this.p - f9) > 0.1f || Math.abs(this.q - f10) > 0.1f || Math.abs(this.r - f11) > 0.1f || this.s != i || this.B) {
-            this.B = false;
-            if (this.t > 0.0f) {
-                RuntimeShader runtimeShader = this.c;
-                if (runtimeShader == null) {
-                    id.c();
-                    runtimeShader = id.e(an.z2(null, R.raw.liquid_glass_arrow_shader));
-                    this.c = runtimeShader;
+    public final void a(TLRPC.TL_messageMediaVenue tL_messageMediaVenue, int i, boolean z, boolean z2) {
+        String str;
+        CharSequence charSequence;
+        this.e = z;
+        vo voVar = this.a;
+        if (tL_messageMediaVenue != null) {
+            if (TextUtils.equals(this.r, tL_messageMediaVenue.emoji) && TextUtils.equals(this.s, tL_messageMediaVenue.title)) {
+                charSequence = this.n;
+            } else {
+                charSequence = tL_messageMediaVenue.title;
+                if (!TextUtils.isEmpty(tL_messageMediaVenue.emoji)) {
+                    charSequence = nz3.m(tL_messageMediaVenue.emoji + " " + ((Object) charSequence), voVar.getPaint().getFontMetricsInt(), false, null, 0);
                 }
-                this.d = runtimeShader;
+                this.r = tL_messageMediaVenue.emoji;
+                this.s = tL_messageMediaVenue.title;
+                this.n = charSequence;
+            }
+            voVar.c(charSequence, this.h && !ki6.a0 && z2, true);
+        }
+        vo voVar2 = this.b;
+        if (tL_messageMediaVenue != null) {
+            voVar2.c(tL_messageMediaVenue.address, this.h && !ki6.a0 && z2, true);
+        }
+        int i2 = i % 7;
+        int i3 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? -1285237 : -12338729 : -7900675 : -13187226 : -12214795 : -868277 : -1351584;
+        cg0 cg0Var = this.c;
+        if (tL_messageMediaVenue != null && (str = tL_messageMediaVenue.icon) != null) {
+            if ("pin".equals(str) || "city".equals(tL_messageMediaVenue.icon) || "country".equals(tL_messageMediaVenue.icon) || tL_messageMediaVenue.icon.startsWith("emoji")) {
+                Drawable mutate = getResources().getDrawable("city".equals(tL_messageMediaVenue.icon) ? R.drawable.location_city : "country".equals(tL_messageMediaVenue.icon) ? R.drawable.location_country : R.drawable.pin).mutate();
+                cke.x(this, mutate, aje.Wi, this.f, PorterDuff.Mode.MULTIPLY);
+                vo2 vo2Var = new vo2(aje.I(nm.M(42.0f), 0), mutate);
+                int M = nm.M(42.0f);
+                int M2 = nm.M(42.0f);
+                vo2Var.h = M;
+                vo2Var.n = M2;
+                int M3 = nm.M(24.0f);
+                int M4 = nm.M(24.0f);
+                vo2Var.e = M3;
+                vo2Var.f = M4;
+                cg0Var.setImageDrawable(vo2Var);
             } else {
-                this.d = this.b;
-            }
-            this.s = i;
-            float alpha = Color.alpha(i) / 255.0f;
-            float f22 = 1.0f / i2;
-            this.i = i2;
-            this.j = f;
-            this.k = f2;
-            this.n = f17;
-            this.m = f16;
-            this.o = f15;
-            this.l = f14;
-            this.p = f9;
-            this.d.setFloatUniform("size", (f / 2.0f) * f22, (f2 / 2.0f) * f22);
-            this.d.setFloatUniform("radius", f17 * f22, f16 * f22, f15 * f22, f14 * f22);
-            this.d.setFloatUniform("thickness", f9 * f22);
-            RuntimeShader runtimeShader2 = this.d;
-            this.q = f10;
-            runtimeShader2.setFloatUniform("refract_intensity", f10);
-            RuntimeShader runtimeShader3 = this.d;
-            this.r = f11;
-            runtimeShader3.setFloatUniform("refract_index", f11);
-            this.d.setFloatUniform("foreground_color_premultiplied", (Color.red(i) / 255.0f) * alpha, (Color.green(i) / 255.0f) * alpha, (Color.blue(i) / 255.0f) * alpha, alpha);
-            RuntimeShader runtimeShader4 = this.d;
-            if (runtimeShader4 == this.c) {
-                runtimeShader4.setFloatUniform("arrow", this.t * f22, this.u * f22, this.v * f22, this.w * f22);
-                this.d.setFloatUniform("arrow_axis", this.x * f22, this.y * f22, this.z, this.A);
-            }
-            int i3 = (i2 * i2) + 1;
-            RenderEffect[] renderEffectArr = this.f;
-            if (renderEffectArr == null || renderEffectArr.length != i3) {
-                this.f = new RenderEffect[i3];
-                this.g = new float[i3];
-                this.h = new float[i3];
-            } else {
-                Arrays.fill(renderEffectArr, (Object) null);
+                cg0Var.p(tL_messageMediaVenue.icon, null, null);
             }
         }
-        float f23 = i2;
-        float f24 = (((f / 2.0f) + f3) - f12) / f23;
-        float f25 = (((f2 / 2.0f) + f4) - f13) / f23;
-        if (f12 == ((int) f12) && f13 == ((int) f13)) {
-            int i4 = (int) (-f13);
-            int i5 = i4 % i2;
-            if (i5 == 0) {
-                i5 = 0;
-            } else if ((((i4 ^ i2) >> 31) | 1) <= 0) {
-                i5 += i2;
+        this.d.getPaint().setColor(i3);
+        setWillNotDraw(false);
+        setClickable(tL_messageMediaVenue == null);
+        ValueAnimator valueAnimator = this.x;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        boolean z3 = tL_messageMediaVenue == null;
+        final float f = this.w;
+        final float f2 = z3 ? 0.0f : 1.0f;
+        final long abs = (long) (Math.abs(f - f2) * 150.0f);
+        this.x = ValueAnimator.ofFloat(f, f2);
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.x.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: tj6
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+                long j = abs;
+                float V1 = nm.V1(f, f2, j > 0 ? Math.min(Math.max(elapsedRealtime2 / j, 0.0f), 1.0f) : 1.0f);
+                uj6 uj6Var = uj6.this;
+                uj6Var.w = V1;
+                uj6Var.c.setAlpha(V1);
+                uj6Var.a.setAlpha(uj6Var.w);
+                uj6Var.b.setAlpha(uj6Var.w);
+                uj6Var.invalidate();
             }
-            int i6 = (int) (-f12);
-            int i7 = i6 % i2;
-            length = (i5 * i2) + (i7 == 0 ? 0 : (((i6 ^ i2) >> 31) | 1) > 0 ? i7 : i7 + i2);
-        } else {
-            length = this.f.length - 1;
+        });
+        this.x.setDuration(z3 ? Long.MAX_VALUE : abs);
+        this.x.start();
+        cg0Var.setAlpha(f);
+        voVar.setAlpha(f);
+        voVar2.setAlpha(f);
+        try {
+            try {
+                if (tL_messageMediaVenue == null) {
+                    setContentDescription(null);
+                } else {
+                    StringBuilder sb = new StringBuilder();
+                    if (tL_messageMediaVenue != null && !TextUtils.isEmpty(tL_messageMediaVenue.title)) {
+                        sb.append(tL_messageMediaVenue.title);
+                    }
+                    String str2 = tL_messageMediaVenue != null ? tL_messageMediaVenue.address : null;
+                    if (!TextUtils.isEmpty(str2)) {
+                        if (sb.length() > 0) {
+                            sb.append(", ");
+                        }
+                        sb.append((CharSequence) str2);
+                    }
+                    setContentDescription(sb.length() > 0 ? sb.toString() : null);
+                }
+            } catch (Exception unused) {
+            }
+        } catch (Exception unused2) {
+            setContentDescription(null);
         }
-        RenderEffect renderEffect = this.f[length];
-        if (renderEffect == null || this.g[length] != f24 || this.h[length] != f25) {
-            this.d.setFloatUniform("center", f24, f25);
-            renderEffect = RenderEffect.createRuntimeShaderEffect(this.d, "img");
-            this.f[length] = renderEffect;
-            this.g[length] = f24;
-            this.h[length] = f25;
+        invalidate();
+    }
+
+    public cg0 getImageView() {
+        return this.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        kp4 kp4Var = y;
+        wie wieVar = this.f;
+        if (kp4Var == null) {
+            kp4 kp4Var2 = new kp4(getContext(), wieVar);
+            y = kp4Var2;
+            kp4Var2.setIsSingleCell(true);
         }
-        if (this.e != renderEffect) {
-            RenderNode renderNode = this.a;
-            this.e = renderEffect;
-            renderNode.setRenderEffect(renderEffect);
+        int indexOfChild = getParent() instanceof ViewGroup ? ((ViewGroup) getParent()).indexOfChild(this) : 0;
+        kp4 kp4Var3 = y;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        int M = nm.M(56.0f);
+        kp4Var3.S = measuredWidth;
+        kp4Var3.T = measuredHeight;
+        kp4Var3.U = M * (-indexOfChild);
+        y.setViewType(4);
+        y.updateColors();
+        y.f();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.w) * 255.0f), 31);
+        canvas.translate(nm.M(2.0f), vs8.E(56.0f, getMeasuredHeight(), 2));
+        y.draw(canvas);
+        canvas.restore();
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint c = wieVar == null ? null : wieVar.c("paintDivider");
+            if (c == null) {
+                c = aje.h0;
+            }
+            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(72.0f), getHeight() - 1, ki6.a0 ? getWidth() - nm.M(72.0f) : getWidth(), getHeight() - 1, c);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setAllowTextAnimation(boolean z) {
+        this.h = z;
     }
 }

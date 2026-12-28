@@ -7,7 +7,7 @@ import java.util.List;
 import org.webrtc.CameraEnumerationAndroid;
 import org.webrtc.CameraVideoCapturer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
 public class Camera1Enumerator implements CameraEnumerator {
     private static final String TAG = "Camera1Enumerator";
@@ -63,10 +63,10 @@ public class Camera1Enumerator implements CameraEnumerator {
                     Logging.e(TAG, "getSupportedFormats() failed on camera index " + i, e);
                 }
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                StringBuilder l = uwb.l(i, "Get supported formats for camera index ", " done. Time spent: ");
-                l.append(elapsedRealtime2 - elapsedRealtime);
-                l.append(" ms.");
-                Logging.d(TAG, l.toString());
+                StringBuilder m = emb.m(i, "Get supported formats for camera index ", " done. Time spent: ");
+                m.append(elapsedRealtime2 - elapsedRealtime);
+                m.append(" ms.");
+                Logging.d(TAG, m.toString());
                 return arrayList;
             } catch (RuntimeException e2) {
                 Logging.e(TAG, "Open camera failed on camera index " + i, e2);
@@ -91,7 +91,7 @@ public class Camera1Enumerator implements CameraEnumerator {
                 return i;
             }
         }
-        no6.j(w50.i("No such camera: ", str));
+        ji6.l(h50.i("No such camera: ", str));
         return 0;
     }
 

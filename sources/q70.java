@@ -1,85 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class q70 extends c4 {
-    public static final Parcelable.Creator<q70> CREATOR = new rqf(7);
-    public final lge a;
-    public final e9g b;
-    public final r70 c;
-    public final qmg d;
-    public final String e;
+public final class q70 implements mz7 {
+    public static final q70 a = new q70();
+    public static final kf4 b = kf4.c("requestTimeMs");
+    public static final kf4 c = kf4.c("requestUptimeMs");
+    public static final kf4 d = kf4.c("clientInfo");
+    public static final kf4 e = kf4.c("logSource");
+    public static final kf4 f = kf4.c("logSourceName");
+    public static final kf4 g = kf4.c("logEvent");
+    public static final kf4 h = kf4.c("qosTier");
 
-    public q70(lge lgeVar, e9g e9gVar, r70 r70Var, qmg qmgVar, String str) {
-        this.a = lgeVar;
-        this.b = e9gVar;
-        this.c = r70Var;
-        this.d = qmgVar;
-        this.e = str;
-    }
-
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            r70 r70Var = this.c;
-            if (r70Var != null) {
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("rk", r70Var.a);
-                    jSONObject.put("credProps", jSONObject2);
-                } catch (JSONException e) {
-                    throw new RuntimeException("Error encoding AuthenticationExtensionsCredPropsOutputs to JSON object", e);
-                }
-            }
-            lge lgeVar = this.a;
-            if (lgeVar != null) {
-                jSONObject.put("uvm", lgeVar.b());
-            }
-            qmg qmgVar = this.d;
-            if (qmgVar != null) {
-                jSONObject.put("prf", qmgVar.b());
-            }
-            String str = this.e;
-            if (str != null) {
-                jSONObject.put("txAuthSimple", str);
-            }
-            return jSONObject;
-        } catch (JSONException e2) {
-            mvd.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof q70)) {
-            return false;
-        }
-        q70 q70Var = (q70) obj;
-        return m1h.a(this.a, q70Var.a) && m1h.a(this.b, q70Var.b) && m1h.a(this.c, q70Var.c) && m1h.a(this.d, q70Var.d) && m1h.a(this.e, q70Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        return cz6.n("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.k(parcel, 1, this.a, i);
-        s4h.k(parcel, 2, this.b, i);
-        s4h.k(parcel, 3, this.c, i);
-        s4h.k(parcel, 4, this.d, i);
-        s4h.l(parcel, 5, this.e);
-        s4h.s(parcel, r);
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        al6 al6Var = (al6) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.g(b, ((fc0) al6Var).a);
+        fc0 fc0Var = (fc0) al6Var;
+        nz7Var.g(c, fc0Var.b);
+        nz7Var.a(d, fc0Var.c);
+        nz7Var.a(e, fc0Var.d);
+        nz7Var.a(f, fc0Var.e);
+        nz7Var.a(g, fc0Var.f);
+        nz7Var.a(h, d79.a);
     }
 }

@@ -1,78 +1,112 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class jhb extends yae {
-    public static final /* synthetic */ int b = 0;
+public final class jhb extends dz0 implements uv7 {
+    public final int k1;
+    public ArrayList l1;
+    public final p5c m1;
+    public final kf9 n1;
+    public final vc o1;
+    public final TextView p1;
 
-    static {
-        yae.h(new jhb());
-    }
-
-    public static zae i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
-        zae M = zae.M(jhb.class);
-        M.d = i;
-        M.A = i2;
-        long j = tL_starsTopupOption.stars;
-        M.C = j;
-        M.m = oo6.H(' ', "StarsCount", (int) j);
-        M.n = tL_starsTopupOption.loadingStorePrice ? null : vk0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
-        M.H = tL_starsTopupOption;
-        return M;
-    }
-
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        khb khbVar = (khb) view;
-        int i = zaeVar.A;
-        CharSequence charSequence = zaeVar.m;
-        CharSequence charSequence2 = zaeVar.n;
-        ip ipVar = khbVar.e;
-        TextView textView = khbVar.d;
-        boolean equals = TextUtils.equals(textView.getText(), charSequence);
-        khbVar.n = i;
-        if (!equals) {
-            khbVar.r.f(true, i);
-        }
-        textView.setText(charSequence);
-        if (charSequence2 == null) {
-            if (khbVar.f == null) {
-                SpannableString spannableString = new SpannableString("x");
-                khbVar.f = spannableString;
-                spannableString.setSpan(new xn6(an.M(55.0f), ipVar), 0, khbVar.f.length(), 33);
+    public jhb(Context context, final int i, boolean z, p5c p5cVar, final d8f d8fVar, final wie wieVar) {
+        super(1, wieVar, context, false);
+        D();
+        gj7.w1(i).S1().T();
+        this.k1 = i;
+        this.l1 = gj7.w1(i).S1().T;
+        this.m1 = p5cVar;
+        this.b = new fq0(this, context, wieVar);
+        kf9 kf9Var = new kf9(context, wieVar);
+        this.n1 = kf9Var;
+        int i2 = this.v0;
+        kf9Var.setPadding(i2, 0, i2, 0);
+        vc vcVar = new vc(this, (byte) 19);
+        this.o1 = vcVar;
+        kf9Var.setAdapter(vcVar);
+        kf9Var.setLayoutManager(new tb6());
+        this.b.addView(kf9Var, nqh.e(-1, -1, yv7.D1));
+        kf9Var.setOnItemClickListener(new ye9() { // from class: ihb
+            @Override // ye9
+            public final void f(int i3, View view) {
+                if (i3 <= 1) {
+                    return;
+                }
+                jhb jhbVar = jhb.this;
+                p5c p5cVar2 = (p5c) jhbVar.l1.get(i3 - 2);
+                long j = p5cVar2.channel_id;
+                d8f d8fVar2 = d8fVar;
+                if (j == 0 && p5cVar2.chat_id == 0) {
+                    d8fVar2.a(p5cVar2);
+                    jhbVar.dismiss();
+                    return;
+                }
+                Context context2 = jhbVar.getContext();
+                wie wieVar2 = wieVar;
+                ze zeVar = new ze(3, wieVar2, context2);
+                zeVar.r(200L);
+                gj7.w1(i).S1().j(fj3.m(p5cVar2), new bg7(zeVar, d8fVar2, p5cVar2, (byte) 17), true, wieVar2);
+                jhbVar.dismiss();
             }
-            charSequence2 = khbVar.f;
+        });
+        kf9Var.setOnScrollListener(new hsa(this, (byte) 8));
+        TextView textView = new TextView(getContext());
+        this.p1 = textView;
+        cke.X(textView, aje.A6, wieVar);
+        textView.setTextSize(1, 20.0f);
+        textView.setPadding(nm.M(22.0f) + this.v0, nm.M(2.0f), nm.M(22.0f) + this.v0, nm.M(14.0f));
+        cke.h(aje.b5, wieVar, textView);
+        textView.setTypeface(nm.o());
+        textView.setText(ki6.M0(z ? 2131743967 : 2131743968, null));
+        this.b.addView(textView, nqh.c(-2.0f, -1));
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.f3) {
+            this.l1 = gj7.w1(this.k1).S1().T;
+            this.o1.f();
         }
-        ipVar.setText(charSequence2);
-        float f = oo6.a0 ? -1.0f : 1.0f;
-        if (equals) {
-            textView.animate().translationX(f * (i - 1) * an.M(2.66f)).setDuration(320L).setInterpolator(c93.h).start();
-        } else {
-            textView.setTranslationX(f * (i - 1) * an.M(2.66f));
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yv7.f(this.k1).b(this, yv7.f3);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yv7.f(this.k1).n(this, yv7.f3);
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        return z0() > ((float) ((int) (((float) nm.q.y) * 0.5f)));
+    }
+
+    public final float z0() {
+        int U;
+        float measuredHeight = this.b.getMeasuredHeight();
+        int i = 0;
+        while (true) {
+            kf9 kf9Var = this.n1;
+            if (i >= kf9Var.getChildCount()) {
+                return measuredHeight;
+            }
+            View childAt = kf9Var.getChildAt(i);
+            if (childAt != null && (U = RecyclerView.U(childAt)) != -1 && U > 0) {
+                measuredHeight = Math.min(nm.V1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
+            }
+            i++;
         }
-        khbVar.h = z;
-        khbVar.invalidate();
-    }
-
-    @Override // yae
-    public final boolean c(zae zaeVar, zae zaeVar2) {
-        return zaeVar.A == zaeVar2.A && zaeVar.d == zaeVar2.d && TextUtils.equals(zaeVar.n, zaeVar2.n);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new khb(context, bqdVar);
-    }
-
-    @Override // yae
-    public final boolean e(zae zaeVar, zae zaeVar2) {
-        return zaeVar.d == zaeVar2.d;
     }
 }

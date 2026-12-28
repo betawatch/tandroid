@@ -1,22 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w00 implements zf4, p23 {
-    public final /* synthetic */ i10 a;
+public final /* synthetic */ class w00 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qy0 b;
 
-    @Override // zf4
-    public final void P(int i, float f, float f2, ag4 ag4Var) {
-        this.a.a1();
+    public /* synthetic */ w00(qy0 qy0Var, byte b) {
+        this.a = b;
+        this.b = qy0Var;
     }
 
-    @Override // p23
-    public final void l(long j) {
-        i10 i10Var = this.a;
-        i10Var.b1(j, i10Var.q2);
-    }
-
-    @Override // zf4
-    public final void e0(float f, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        qy0 qy0Var = this.b;
+        switch (b) {
+            case 0:
+                qy0Var.run();
+                break;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                qy0Var.run();
+                break;
+        }
     }
 }

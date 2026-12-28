@@ -1,39 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class gwb extends fwb {
-    public static String c(String str, String str2, String str3) {
-        str.getClass();
-        str3.getClass();
-        int e = yvb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
-        }
-        int length = str2.length();
-        int i = length >= 1 ? length : 1;
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 < 0) {
-            throw new OutOfMemoryError();
-        }
-        StringBuilder sb = new StringBuilder(length2);
-        int i2 = 0;
-        do {
-            sb.append((CharSequence) str, i2, e);
-            sb.append(str3);
-            i2 = e + length;
-            if (e >= str.length()) {
-                break;
-            }
-            e = yvb.e(e + i, str, str2, false);
-        } while (e > 0);
-        sb.append((CharSequence) str, i2, str.length());
-        return sb.toString();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gwb extends dwb {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatInviteAlready";
     }
 
-    public static boolean d(String str, String str2) {
-        str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat = tub.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1516793212);
+        this.chat.serializeToStream(outputSerializedData);
     }
 }

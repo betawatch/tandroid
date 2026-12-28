@@ -1,55 +1,275 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class sj0 extends se3 {
-    public long r;
-    public int s;
-    public byte w;
+public final class sj0 {
+    public static final String b;
+    public static final String c;
+    public static final sj0 d;
+    public static final sj0 e;
+    public final boolean a;
 
-    @Override // se3, p31
-    public final void clear() {
-        super.clear();
-        this.s = 0;
+    static {
+        e51 e51Var = fge.c;
+        b = "\u200e";
+        c = "\u200f";
+        d = new sj0(false);
+        e = new sj0(true);
     }
 
-    public final boolean e(se3 se3Var) {
-        ByteBuffer byteBuffer;
-        v2h.f(!se3Var.getFlag(TLObject.FLAG_30));
-        v2h.f(!se3Var.hasSupplementalData());
-        v2h.f(!se3Var.isEndOfStream());
-        if (f()) {
-            if (this.s >= this.w) {
-                return false;
+    public sj0(boolean z) {
+        e51 e51Var = fge.a;
+        this.a = z;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0082, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x006c, code lost:
+    
+        if (r1 == 0) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x006e, code lost:
+    
+        if (r2 == 0) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0070, code lost:
+    
+        return r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
+    
+        if (r0.c <= 0) goto L61;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0079, code lost:
+    
+        switch(r0.a()) {
+            case 14: goto L64;
+            case 15: goto L64;
+            case 16: goto L63;
+            case 17: goto L63;
+            case 18: goto L62;
+            default: goto L68;
+        };
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x007d, code lost:
+    
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0080, code lost:
+    
+        if (r1 != r3) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x0086, code lost:
+    
+        r3 = r3 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0083, code lost:
+    
+        if (r1 != r3) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0089, code lost:
+    
+        return 0;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(CharSequence charSequence) {
+        byte directionality;
+        rj0 rj0Var = new rj0(charSequence);
+        rj0Var.c = 0;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int i4 = rj0Var.c;
+            if (i4 < rj0Var.b && i == 0) {
+                CharSequence charSequence2 = rj0Var.a;
+                char charAt = charSequence2.charAt(i4);
+                rj0Var.d = charAt;
+                boolean isHighSurrogate = Character.isHighSurrogate(charAt);
+                int i5 = rj0Var.c;
+                if (isHighSurrogate) {
+                    int codePointAt = Character.codePointAt(charSequence2, i5);
+                    rj0Var.c = Character.charCount(codePointAt) + rj0Var.c;
+                    directionality = Character.getDirectionality(codePointAt);
+                } else {
+                    rj0Var.c = i5 + 1;
+                    char c2 = rj0Var.d;
+                    directionality = c2 < 1792 ? rj0.e[c2] : Character.getDirectionality(c2);
+                }
+                if (directionality != 0) {
+                    if (directionality == 1 || directionality == 2) {
+                        if (i3 == 0) {
+                        }
+                    } else if (directionality != 9) {
+                        switch (directionality) {
+                            case 14:
+                            case 15:
+                                i3++;
+                                i2 = -1;
+                                continue;
+                            case 16:
+                            case 17:
+                                i3++;
+                                i2 = 1;
+                                continue;
+                            case 18:
+                                i3--;
+                                i2 = 0;
+                                continue;
+                        }
+                    }
+                } else if (i3 == 0) {
+                }
+                i = i3;
             }
-            ByteBuffer byteBuffer2 = se3Var.c;
-            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                    return false;
+        }
+        return -1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0033, code lost:
+    
+        return 1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(CharSequence charSequence) {
+        rj0 rj0Var = new rj0(charSequence);
+        rj0Var.c = rj0Var.b;
+        int i = 0;
+        while (true) {
+            int i2 = i;
+            while (rj0Var.c > 0) {
+                byte a = rj0Var.a();
+                if (a != 0) {
+                    if (a == 1 || a == 2) {
+                        if (i != 0) {
+                            if (i2 == 0) {
+                                break;
+                            }
+                        }
+                    } else if (a != 9) {
+                        switch (a) {
+                            case 14:
+                            case 15:
+                                if (i2 == i) {
+                                    return -1;
+                                }
+                                i--;
+                                break;
+                            case 16:
+                            case 17:
+                                if (i2 == i) {
+                                    break;
+                                }
+                                i--;
+                                break;
+                            case 18:
+                                i++;
+                                break;
+                            default:
+                                if (i2 != 0) {
+                                    break;
+                                } else {
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        continue;
+                    }
+                } else {
+                    if (i == 0) {
+                        return -1;
+                    }
+                    if (i2 == 0) {
+                        break;
+                    }
                 }
             }
+            return 0;
         }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = se3Var.e;
-            if (se3Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = se3Var.c;
-        if (byteBuffer3 != null) {
-            b(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = se3Var.e;
-        return true;
     }
 
-    public final boolean f() {
-        return this.s > 0;
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x006f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x005b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final SpannableStringBuilder c(CharSequence charSequence) {
+        String str;
+        e51 e51Var = fge.c;
+        if (charSequence == null) {
+            return null;
+        }
+        boolean k = e51Var.k(charSequence.length(), charSequence);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        boolean k2 = (k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+        String str2 = "";
+        String str3 = c;
+        String str4 = b;
+        boolean z = this.a;
+        if (z) {
+            if (!k2 || a(charSequence) == -1) {
+                str = str3;
+                spannableStringBuilder.append((CharSequence) str);
+                if (k == z) {
+                }
+                boolean k3 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+                if (z) {
+                }
+                spannableStringBuilder.append((CharSequence) str2);
+                return spannableStringBuilder;
+            }
+            str = "";
+            spannableStringBuilder.append((CharSequence) str);
+            if (k == z) {
+            }
+            boolean k32 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+            if (z) {
+            }
+            spannableStringBuilder.append((CharSequence) str2);
+            return spannableStringBuilder;
+        }
+        if (k2 || a(charSequence) == 1) {
+            str = str4;
+            spannableStringBuilder.append((CharSequence) str);
+            if (k == z) {
+                spannableStringBuilder.append(k ? (char) 8235 : (char) 8234);
+                spannableStringBuilder.append(charSequence);
+                spannableStringBuilder.append((char) 8236);
+            } else {
+                spannableStringBuilder.append(charSequence);
+            }
+            boolean k322 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+            if (z) {
+                if (k322 || b(charSequence) == 1) {
+                    str2 = str4;
+                }
+            } else if (!k322 || b(charSequence) == -1) {
+                str2 = str3;
+            }
+            spannableStringBuilder.append((CharSequence) str2);
+            return spannableStringBuilder;
+        }
+        str = "";
+        spannableStringBuilder.append((CharSequence) str);
+        if (k == z) {
+        }
+        boolean k3222 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+        if (z) {
+        }
+        spannableStringBuilder.append((CharSequence) str2);
+        return spannableStringBuilder;
     }
 }

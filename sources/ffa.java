@@ -1,47 +1,39 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ffa implements v68, ve {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ffa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jfa b;
+    public final /* synthetic */ vfa b;
+    public final /* synthetic */ ezc c;
+    public final /* synthetic */ TLRPC.Message d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ ffa(jfa jfaVar, byte b) {
+    public /* synthetic */ ffa(vfa vfaVar, ezc ezcVar, TLRPC.Message message, boolean z, byte b) {
         this.a = b;
-        this.b = jfaVar;
+        this.b = vfaVar;
+        this.c = ezcVar;
+        this.d = message;
+        this.e = z;
     }
 
-    @Override // v68
-    public final h8f C1(View view, h8f h8fVar) {
-        r26 J0 = an.J0(h8fVar, false);
-        jfa jfaVar = this.b;
-        jfaVar.e = J0;
-        jfaVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
-        jfaVar.b.requestLayout();
-        return h8f.b;
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jfa jfaVar = this.b;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        ezc ezcVar = this.c;
+        vfa vfaVar = this.b;
         switch (b) {
-            case 1:
-                df dfVar2 = jfaVar.h0;
-                if (dfVar2 != null) {
-                    dfVar2.dismiss();
-                    break;
-                }
+            case 0:
+                vfaVar.getMessagesController().f4(ezcVar, false);
+                nm.h3(new zda(vfaVar, message, z, (byte) 0));
                 break;
             default:
-                df dfVar3 = jfaVar.h0;
-                if (dfVar3 != null) {
-                    dfVar3.dismiss();
-                    jfaVar.h0 = null;
-                }
-                jfaVar.dismiss();
+                vfaVar.getMessagesController().f4(ezcVar, false);
+                nm.h3(new zda(vfaVar, message, z, (byte) 1));
                 break;
         }
     }

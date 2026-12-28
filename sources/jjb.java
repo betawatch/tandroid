@@ -1,15 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jjb extends ikb {
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(fqd.v0(null, fqd.X5, false));
-        }
-        super.onDraw(canvas);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class jjb extends n53 {
+    public final /* synthetic */ xjb J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jjb(xjb xjbVar, Context context, mjb mjbVar) {
+        super(context, mjbVar);
+        this.J = xjbVar;
     }
 }

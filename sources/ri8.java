@@ -1,124 +1,185 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ShareActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ri8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final vg0 d;
+public final /* synthetic */ class ri8 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ri8(Context context) {
-        super(context);
-        vg0 vg0Var = new vg0(context);
-        this.d = vg0Var;
-        vg0Var.getImageReceiver().p0(an.M(8.0f));
-        addView(vg0Var, hyg.d(100, 100.0f, oo6.a0 ? 5 : 3, 10.0f, 10.0f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        int i = fqd.A6;
-        hrd.X(textView, i, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setTypeface(an.o());
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((oo6.a0 ? 5 : 3) | 48);
-        boolean z = oo6.a0;
-        addView(textView, hyg.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        hrd.X(textView2, i, null);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setMaxLines(3);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((oo6.a0 ? 5 : 3) | 48);
-        boolean z2 = oo6.a0;
-        addView(textView2, hyg.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.c = textView3;
-        hrd.X(textView3, fqd.t6, null);
-        g09.x(textView3, 1, 14.0f, 1, 1);
-        textView3.setSingleLine(true);
-        textView3.setEllipsize(truncateAt);
-        textView3.setGravity((oo6.a0 ? 5 : 3) | 48);
-        boolean z3 = oo6.a0;
-        addView(textView3, hyg.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 9.0f));
+    public /* synthetic */ ri8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
-        int min;
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        TextView textView3 = this.c;
-        textView3.setText(str3);
-        if (an.S1()) {
-            min = an.S0();
-        } else {
-            Point point = an.q;
-            min = Math.min(point.x, point.y);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        pa9 pa9Var;
+        WeakReference weakReference;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                ((PhotoViewer) obj).T1 = null;
+                break;
+            case 1:
+                xt8 xt8Var = (xt8) obj;
+                yc4 yc4Var = xt8Var.l2;
+                if (yc4Var != null) {
+                    yc4Var.setDialogVisible(false);
+                }
+                xt8Var.k2.setPaused(false);
+                break;
+            case 2:
+                PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) obj;
+                boolean g = privacyControlActivity.x0.g();
+                pa9 pa9Var2 = privacyControlActivity.y0;
+                if (!g) {
+                    pa9Var2.L(86);
+                    privacyControlActivity.z0.e.d();
+                    break;
+                } else {
+                    pa9Var2.J(0, false, false);
+                    break;
+                }
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.o7;
+                boolean g2 = profileActivity.u0.g();
+                pa9 pa9Var3 = profileActivity.Y;
+                if (!g2) {
+                    pa9Var3.L(86);
+                    profileActivity.Z.L(86);
+                    mx8 mx8Var = profileActivity.d0;
+                    if (mx8Var != null) {
+                        jx8 i = mx8.i(14, mx8Var.a);
+                        if (i != null && (pa9Var = i.k) != null) {
+                            pa9Var.start();
+                        }
+                    } else {
+                        profileActivity.s.d();
+                    }
+                    tfe tfeVar = profileActivity.Q2;
+                    if (tfeVar != null) {
+                        tfeVar.getImageView().d();
+                        break;
+                    }
+                } else {
+                    pa9Var3.J(0, false, false);
+                    profileActivity.Z.J(0, false, false);
+                    break;
+                }
+                break;
+            case 4:
+                nm.x1((b61) obj);
+                break;
+            case 5:
+                ((xo9) obj).S0 = null;
+                break;
+            case 6:
+                nm.x1((m4a) obj);
+                break;
+            case 7:
+                ((v9a) obj).v(0.0f);
+                break;
+            case 8:
+                ShareActivity shareActivity = (ShareActivity) obj;
+                int i2 = ShareActivity.b;
+                if (!shareActivity.isFinishing()) {
+                    shareActivity.finish();
+                }
+                shareActivity.a = null;
+                break;
+            case 9:
+                ((r0b) obj).run();
+                break;
+            case 10:
+                ((lj9) obj).run();
+                break;
+            case 11:
+                qkb qkbVar = (qkb) obj;
+                if (dialogInterface == qkbVar.y0) {
+                    qkbVar.y0 = null;
+                    qkbVar.U();
+                    break;
+                }
+                break;
+            case 12:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.r = null;
+                themeActivity.h = null;
+                themeActivity.n = null;
+                break;
+            case 13:
+                ThemeEditorView themeEditorView = ((t) obj).d;
+                themeEditorView.n = null;
+                if (themeEditorView.d != null) {
+                    nm.x3(themeEditorView.j, themeEditorView.c, themeEditorView.i);
+                    try {
+                        themeEditorView.j.addView(themeEditorView.c, themeEditorView.i);
+                        themeEditorView.e();
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            case 14:
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
+                twoStepVerificationActivity.getNotificationCenter().k(56, new Object[0]);
+                twoStepVerificationActivity.finishFragment();
+                break;
+            case 15:
+                d7f d7fVar = (d7f) obj;
+                d7fVar.l = false;
+                if (f7f.b != null && (weakReference = f7f.e) != null && weakReference.get() == d7fVar) {
+                    f7f.b.e = null;
+                    break;
+                }
+                break;
+            case 16:
+                ((lhf) obj).x0.b();
+                break;
+            case 17:
+                dwe dweVar = (dwe) obj;
+                if (dweVar != null) {
+                    dweVar.run();
+                    break;
+                }
+                break;
+            case 18:
+                qzc qzcVar = (qzc) obj;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(new nrf(qzcVar));
+                    break;
+                }
+                break;
+            default:
+                nrf nrfVar = (nrf) obj;
+                EditTextBoldCursor editTextBoldCursor = nrfVar.L;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    nm.J3(nrfVar.L);
+                    break;
+                }
+                break;
         }
-        float M = 640.0f / (((int) (min * 0.7f)) - an.M(2.0f));
-        int i = (int) (640.0f / M);
-        int i2 = (int) (360.0f / M);
-        vg0 vg0Var = this.d;
-        if (webDocument == null || !webDocument.mime_type.startsWith("image/")) {
-            textView.setLayoutParams(hyg.d(-1, -2.0f, (oo6.a0 ? 5 : 3) | 48, 17.0f, 9.0f, 17.0f, 0.0f));
-            textView2.setLayoutParams(hyg.d(-1, -2.0f, (oo6.a0 ? 5 : 3) | 48, 17.0f, 33.0f, 17.0f, 0.0f));
-            textView3.setLayoutParams(hyg.d(-1, -2.0f, (oo6.a0 ? 5 : 3) | 48, 17.0f, 90.0f, 17.0f, 9.0f));
-            vg0Var.setVisibility(8);
-            return;
-        }
-        boolean z = oo6.a0;
-        textView.setLayoutParams(hyg.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
-        boolean z2 = oo6.a0;
-        textView2.setLayoutParams(hyg.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
-        boolean z3 = oo6.a0;
-        textView3.setLayoutParams(hyg.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 0.0f));
-        vg0Var.setVisibility(0);
-        Locale locale = Locale.US;
-        vg0Var.getImageReceiver().Y(mz5.p(b3f.c(webDocument)), jl4.o(i, i2, "_"), null, null, null, -1L, null, obj, 1);
-    }
-
-    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
-        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
-    }
-
-    public final void c(vmc vmcVar, String str) {
-        a(vmcVar.title, vmcVar.description, vmcVar.photo, str, vmcVar);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ri8 ri8Var;
-        int i3;
-        int i4;
-        if (this.d.getVisibility() != 8) {
-            i4 = View.MeasureSpec.makeMeasureSpec(an.M(120.0f), TLObject.FLAG_30);
-            ri8Var = this;
-            i3 = i;
-        } else {
-            TextView textView = this.b;
-            ri8Var = this;
-            i3 = i;
-            ri8Var.measureChildWithMargins(textView, i3, 0, i2, 0);
-            ((FrameLayout.LayoutParams) ri8Var.c.getLayoutParams()).topMargin = an.M(3.0f) + textView.getMeasuredHeight() + an.M(33.0f);
-            i4 = 0;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), TLObject.FLAG_30), i4);
     }
 }

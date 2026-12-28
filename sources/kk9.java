@@ -1,57 +1,57 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kk9 extends ao9 {
+public final /* synthetic */ class kk9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wk9 b;
+    public final /* synthetic */ ol9 b;
+    public final /* synthetic */ b25 c;
 
-    public /* synthetic */ kk9(wk9 wk9Var, byte b) {
+    public /* synthetic */ kk9(ol9 ol9Var, b25 b25Var, byte b) {
         this.a = b;
-        this.b = wk9Var;
+        this.b = ol9Var;
+        this.c = b25Var;
     }
 
-    @Override // ao9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, no9 no9Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wk9 wk9Var = this.b;
+        b25 b25Var = this.c;
+        ol9 ol9Var = this.b;
         switch (b) {
             case 0:
-                super.d(rect, view, recyclerView, no9Var);
-                if (!wk9Var.n()) {
-                    int U = RecyclerView.U(view);
-                    if (U == 0) {
-                        rect.left = an.M(6.0f);
+                ol9Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                dl9 dl9Var = ol9Var.d;
+                ArrayList arrayList2 = dl9Var.h;
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    tpc tpcVar = (tpc) obj;
+                    TLRPC.Document document = tpcVar.document;
+                    if (document != null) {
+                        y15 y15Var = new y15();
+                        long j = document.id;
+                        y15Var.a = j;
+                        y15Var.b = tpcVar.name;
+                        y15Var.e = document;
+                        Integer num = (Integer) dl9Var.o.get(Long.valueOf(j));
+                        y15Var.c = num == null ? -1 : num.intValue();
+                        Integer[] numArr = new Integer[1];
+                        y15Var.g = c3b.y1(tpcVar.rarity, numArr);
+                        y15Var.h = numArr[0];
+                        arrayList.add(y15Var);
                     }
-                    rect.right = an.M(4.0f);
-                    if (U == wk9Var.e0.b() - 1) {
-                        if ((!wk9Var.b0.isEmpty() && !wp7.w1(wk9Var.N).T3()) || wk9Var.n()) {
-                            rect.right = an.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = an.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
-                    break;
                 }
+                b25Var.D0(arrayList);
                 break;
             default:
-                int U2 = RecyclerView.U(view);
-                if (U2 == 0) {
-                    rect.left = an.M(8.0f);
-                }
-                if (U2 == wk9Var.e0.b() - 1) {
-                    rect.right = an.M(8.0f);
-                    break;
-                }
+                b25Var.D0(ol9Var.k0());
                 break;
         }
     }

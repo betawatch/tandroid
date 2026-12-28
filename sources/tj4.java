@@ -1,89 +1,121 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tj4 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class tj4 extends bk4 {
+    public final /* synthetic */ uj4 I;
 
-    public /* synthetic */ tj4(gk4 gk4Var, boolean z, String str, long j, long j2, Float f) {
-        this.e = gk4Var;
-        this.c = z;
-        this.f = str;
-        this.b = j;
-        this.d = j2;
-        this.h = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tj4(uj4 uj4Var, Context context, int i, int i2) {
+        super(context, null, i, i2);
+        this.I = uj4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                gk4 gk4Var = (gk4) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                long j = this.b;
-                long j2 = this.d;
-                Float f = (Float) this.h;
-                zl4 zl4Var = z ? (zl4) gk4Var.n.get(str) : (zl4) gk4Var.h.get(str);
-                if (zl4Var != null) {
-                    Utilities.d.b(new e60((Object) zl4Var, (Object) f, j2, j, (byte) 3));
-                    break;
-                } else if (j2 != 0) {
-                    gk4Var.y.put(str, Long.valueOf(j2));
-                    break;
-                }
-                break;
-            default:
-                nob nobVar = (nob) this.e;
-                long j3 = this.b;
-                boolean z2 = this.c;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
-                long j4 = this.d;
-                TLObject tLObject = (TLObject) this.h;
-                nobVar.D.remove(Long.valueOf(j3));
-                if (!z2) {
-                    peerStories = nobVar.x(j4);
-                }
-                if (peerStories != null) {
-                    byte b = 0;
-                    if (tLObject instanceof TL_stories.TL_stories_stories) {
-                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
-                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
-                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    nobVar.Y(j4, tL_stories_stories.stories.get(i));
-                                }
-                            }
+    @Override // bk4
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        vj4 vj4Var = this.I.d;
+        vj4Var.T1.remove(tL_exportedChatlistInvite);
+        vj4Var.X0();
+        vj4Var.Y0(true);
+    }
+
+    @Override // bk4
+    public final void c() {
+        g16 I = g16.I(this.I.d.c, null, this);
+        final byte b = 0;
+        I.b(R.drawable.msg_copy, ki6.M0(2131751685, null), new Runnable(this) { // from class: sj4
+            public final /* synthetic */ tj4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                tj4 tj4Var = this.b;
+                switch (b2) {
+                    case 0:
+                        String str = tj4Var.y;
+                        if (str != null && nm.g(str)) {
+                            new u41(tj4Var.I.d.U1, null).k(false).j();
+                            break;
                         }
-                        if (!z2) {
-                            zob zobVar = nobVar.k;
-                            zobVar.b.a.b(new xob(zobVar, peerStories, b));
-                        }
-                    }
-                    q28.f(nobVar.a).k(q28.E5, new Object[0]);
-                    break;
+                        break;
+                    case 1:
+                        tj4Var.d();
+                        break;
+                    default:
+                        tj4Var.a();
+                        break;
                 }
-                break;
+            }
+        }, false);
+        final byte b2 = 1;
+        I.b(R.drawable.msg_qrcode, ki6.M0(2131750352, null), new Runnable(this) { // from class: sj4
+            public final /* synthetic */ tj4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                tj4 tj4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        String str = tj4Var.y;
+                        if (str != null && nm.g(str)) {
+                            new u41(tj4Var.I.d.U1, null).k(false).j();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        tj4Var.d();
+                        break;
+                    default:
+                        tj4Var.a();
+                        break;
+                }
+            }
+        }, false);
+        final byte b3 = 2;
+        I.b(R.drawable.msg_delete, ki6.M0(2131751457, null), new Runnable(this) { // from class: sj4
+            public final /* synthetic */ tj4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                tj4 tj4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        String str = tj4Var.y;
+                        if (str != null && nm.g(str)) {
+                            new u41(tj4Var.I.d.U1, null).k(false).j();
+                            break;
+                        }
+                        break;
+                    case 1:
+                        tj4Var.d();
+                        break;
+                    default:
+                        tj4Var.a();
+                        break;
+                }
+            }
+        }, true);
+        if (ki6.a0) {
+            I.i = (byte) 3;
         }
-    }
-
-    public /* synthetic */ tj4(nob nobVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = nobVar;
-        this.b = j;
-        this.c = z;
-        this.f = peerStories;
-        this.d = j2;
-        this.h = tLObject;
+        I.c0();
     }
 }

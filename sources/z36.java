@@ -1,15 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface z36 {
-    Object a(jd3 jd3Var);
+public interface z36 extends y36 {
+    Object call(Object... objArr);
 
-    Object b(o13 o13Var);
+    Object callBy(Map map);
 
-    Object c(v05 v05Var, o13 o13Var);
+    List getParameters();
 
-    bv4 d();
+    e46 getReturnType();
 
-    Object e(j15 j15Var, o13 o13Var);
+    List getTypeParameters();
+
+    f46 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

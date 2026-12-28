@@ -1,156 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class nz9 extends gv9 implements ypd, god {
-    public ay9 H;
-    public boolean I;
-    public final int[] J;
-    public final bqd n;
-    public final Paint r;
-    public final HorizontalScrollView s;
-    public final ImageView w;
-    public Bitmap x;
-    public int y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class nz9 extends FrameLayout {
+    public final jjf a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final bv6 e;
+    public final /* synthetic */ oz9 f;
 
-    public nz9(Context context, bqd bqdVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.y = 0;
-        this.J = new int[4];
-        this.n = bqdVar;
-        setWillNotDraw(false);
-        f(an.M(16.0f), an.M(6.0f), an.M(16.0f), an.M(6.0f));
-        ImageView imageView = new ImageView(context);
-        this.w = imageView;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
-        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
-        this.s = horizontalScrollView;
-        horizontalScrollView.setHorizontalScrollBarEnabled(false);
-        horizontalScrollView.setClipToPadding(false);
-        horizontalScrollView.setPadding(0, 0, 0, 0);
-        horizontalScrollView.setFillViewport(true);
-        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, hyg.e(-1, -2, 16));
-        updateColors();
-    }
-
-    private String getSource() {
-        jn0 jn0Var = this.a;
-        if (jn0Var == null) {
-            return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nz9(oz9 oz9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = oz9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new bv6(this, (byte) 28);
+        setBackgroundColor(-16777216);
+        bb1 bb1Var = new bb1(launchActivity);
+        addView(bb1Var, nqh.c(-1.0f, -1));
+        jjf jjfVar = new jjf(launchActivity, false, false, false, false);
+        this.a = jjfVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        ijf ijfVar = jjfVar.d;
+        ijfVar.setScalingType(scalingType);
+        jjfVar.e0 = (byte) 0;
+        ijfVar.setRotateTextureWithScreen(true);
+        ijfVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = jjfVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
-        TL_iv.PageBlock pageBlock = jn0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockMath) {
-            return ((TL_iv.pageBlockMath) pageBlock).source;
-        }
-        return null;
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.fg));
-        hashSet.add(Integer.valueOf(fqd.A6));
-    }
-
-    @Override // god
-    public final void g(ArrayList arrayList) {
-        int[] iArr = this.J;
-        j(iArr);
-        arrayList.add(f4h.a(iArr[0], iArr[1], iArr[2], iArr[3]));
-    }
-
-    public jn0 getRow() {
-        return this.a;
-    }
-
-    public final void h(jn0 jn0Var, ay9 ay9Var) {
-        kc6 a;
-        this.a = jn0Var;
-        this.H = ay9Var;
-        c(jn0Var);
-        this.x = null;
-        this.s.scrollTo(0, 0);
-        String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = kc6.a(source, an.M(pwa.S0 + 4), false)) != null) {
-            this.x = a.a;
-        }
-        this.w.setImageBitmap(this.x);
-        invalidate();
-    }
-
-    public final void j(int[] iArr) {
-        int paddingTop = getPaddingTop();
-        int height = getHeight() - getPaddingBottom();
-        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
-            iArr[0] = getPaddingLeft();
-            iArr[1] = paddingTop;
-            iArr[2] = getWidth() - getPaddingRight();
-            iArr[3] = height;
+        addView(jjfVar, nqh.c(-1.0f, -1));
+        ne2 c = oz9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
             return;
         }
-        Bitmap bitmap = this.x;
-        int width = bitmap != null ? bitmap.getWidth() : Math.max(1, getWidth() / 2);
-        int width2 = (getWidth() - width) / 2;
-        iArr[0] = width2 - an.M(4.0f);
-        iArr[1] = paddingTop;
-        iArr[2] = an.M(4.0f) + width2 + width;
-        iArr[3] = height;
+        sharedInstance.getAccount();
+        bb1Var.a(sharedInstance.getChat());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ay9 ay9Var;
-        hod textSelectionHelper;
-        if (this.y != fqd.u0(fqd.A6, this.n)) {
-            updateColors();
-        }
-        if (this.x == null || (ay9Var = this.H) == null || (textSelectionHelper = ay9Var.a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
+    public final void a() {
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
             return;
         }
-        ((RecyclerView) getParent()).getClass();
-        int U = RecyclerView.U(this);
-        if (U < 0 || U < textSelectionHelper.p0 || U > textSelectionHelper.s0) {
-            return;
-        }
-        j(this.J);
-        canvas.drawRoundRect(r0[0], r0[1], r0[2], r0[3], an.M(4.0f), an.M(4.0f), this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        int i = fqd.fg;
-        bqd bqdVar = this.n;
-        this.r.setColor(fqd.u0(i, bqdVar));
-        int u0 = fqd.u0(fqd.A6, bqdVar);
-        if (!this.I || u0 != this.y) {
-            this.I = true;
-            this.y = u0;
-            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
+        this.c = a;
+        jjf jjfVar = this.a;
+        jjfVar.animate().cancel();
+        vs8.t(jjfVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

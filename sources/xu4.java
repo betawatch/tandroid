@@ -1,27 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xu4 {
-    public final LinearLayout a;
-    public final int b;
-    public final int c;
-    public final Context d;
-    public final /* synthetic */ yu4 e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xu4 implements Parcelable {
+    public static final Parcelable.Creator<xu4> CREATOR = new x41((byte) 18);
+    public String a;
+    public int b;
 
-    public xu4(yu4 yu4Var, Context context, int i) {
-        this.e = yu4Var;
-        this.d = context;
-        this.b = i;
-        int M = an.M(18.0f);
-        this.c = M;
-        av4 av4Var = yu4Var.Q;
-        mu4 mu4Var = av4.p;
-        LinearLayout b = av4Var.b(context, null, true, false, false);
-        b.setPadding(M, 0, M, 0);
-        this.a = b;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
     }
 }

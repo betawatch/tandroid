@@ -1,53 +1,39 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class hpe implements n4 {
-    public final /* synthetic */ jpe a;
-
-    public hpe(jpe jpeVar) {
-        this.a = jpeVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum hpe extends vre {
+    public hpe() {
+        super("RcdataLessthanSign", 10);
     }
 
-    public final void a() {
-        jpe jpeVar = this.a;
-        if (jpeVar.s0 != 17) {
-            if (jpeVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                jpeVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    jpeVar.i(new u6e(this, (byte) 29));
-                    return;
-                }
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        if (xl1Var.m('/')) {
+            fpeVar.e();
+            fpeVar.a(vre.w);
+            return;
+        }
+        if (xl1Var.o() && fpeVar.o != null) {
+            String str = "</" + fpeVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (xl1Var.p(lowerCase) <= -1 && xl1Var.p(upperCase) <= -1) {
+                ape d = fpeVar.d(false);
+                String str2 = fpeVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                fpeVar.i = d;
+                fpeVar.k();
+                xl1Var.q();
+                fpeVar.c = vre.a;
                 return;
             }
         }
-        Intent intent = new Intent(jpeVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", jpeVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", jpeVar.X0);
-        intent.putExtra("can_video_call", jpeVar.X0);
-        intent.putExtra("account", jpeVar.a);
-        try {
-            jpeVar.b.startService(intent);
-        } catch (Throwable th) {
-            lk4.g(th, true);
-        }
-    }
-
-    public final void b() {
-        jpe jpeVar = this.a;
-        if (jpeVar.s0 == 17) {
-            jpeVar.x0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            jpeVar.x0.b();
-        }
+        fpeVar.h("<");
+        fpeVar.c = vre.c;
     }
 }

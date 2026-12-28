@@ -3,7 +3,7 @@ package org.telegram.messenger;
 import android.text.TextUtils;
 import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class b implements PushListenerController.IPushListenerServiceProvider {
     public static final b b = new b();
@@ -24,11 +24,11 @@ public final class b implements PushListenerController.IPushListenerServiceProvi
         Boolean bool = this.a;
         if (bool == null) {
             try {
-                Boolean valueOf = Boolean.valueOf(vb5.e.c(a.b, wb5.a) == 0);
+                Boolean valueOf = Boolean.valueOf(u75.e.c(a.b, v75.a) == 0);
                 this.a = valueOf;
                 bool = valueOf;
             } catch (Exception e) {
-                lk4.g(e, true);
+                tg4.g(e, true);
                 bool = Boolean.FALSE;
                 this.a = bool;
             }
@@ -38,11 +38,11 @@ public final class b implements PushListenerController.IPushListenerServiceProvi
 
     @Override // org.telegram.messenger.PushListenerController.IPushListenerServiceProvider
     public final void onRequestPushToken() {
-        if (!TextUtils.isEmpty(pwa.f)) {
-            boolean z = z31.a;
-        } else if (z31.a) {
-            lk4.b("FCM Registration not found.");
+        if (!TextUtils.isEmpty(fna.f)) {
+            boolean z = y21.a;
+        } else if (y21.a) {
+            tg4.b("FCM Registration not found.");
         }
-        Utilities.e.b(new e89(this, (byte) 10));
+        Utilities.e.b(new qy8(this, (byte) 13));
     }
 }

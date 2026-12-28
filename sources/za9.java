@@ -1,11 +1,12 @@
 // default package
 
-import android.view.Choreographer;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class za9 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new w12(runnable, (byte) 3));
+    public static final s3 a;
+
+    static {
+        Integer num = v16.a;
+        a = (num == null || num.intValue() >= 34) ? new wn8() : new oc4();
     }
 }

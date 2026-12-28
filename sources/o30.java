@@ -1,145 +1,100 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.View;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o30 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
+public final class o30 extends sa9 {
+    public final n30 H;
+    public final n30 I;
+    public long J;
+    public final /* synthetic */ float K;
+    public final /* synthetic */ j40 L;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
-    public /* synthetic */ o30(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o30(j40 j40Var, Activity activity, float f) {
+        super(activity);
+        this.L = j40Var;
+        this.K = f;
+        this.w = 0;
+        this.H = new n30(this, (byte) 0);
+        this.I = new n30(this, (byte) 1);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                if (!MediaController.x().E0) {
-                    if (!MediaController.x().G()) {
-                        MediaController.x().P(MediaController.x().y0, true);
-                        break;
-                    } else {
-                        MediaController.x().Q(MediaController.x().y0);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    break;
-                }
-                break;
-            case 3:
-                a85.c1(false, null);
-                break;
-            case 4:
-                ArrayList arrayList = ExternalActionActivity.y;
-                break;
-            case 5:
-            case 6:
-                break;
-            case 7:
-                float[] fArr = FragmentContextView.Z0;
-                MediaController x = MediaController.x();
-                cke ckeVar = x.I0;
-                if (ckeVar != null) {
-                    ckeVar.r0(false);
-                }
-                x.l0();
-                x.h();
-                hh7 hh7Var = x.y0;
-                if (hh7Var != null) {
-                    q28 f = q28.f(hh7Var.K1);
-                    hh7 hh7Var2 = x.y0;
-                    f.k(q28.i2, Integer.valueOf(hh7Var2 != null ? hh7Var2.i1() : 0));
-                    break;
-                }
-                break;
-            case 8:
-                PhotoViewer.s0().b(1.0f, 0.0f, 0.0f, false);
-                break;
-            case 9:
-                String str = LaunchActivity.I1;
-                break;
-            case 10:
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(new bwe());
-                    break;
-                }
-                break;
-            case 11:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new bwe());
-                    break;
-                }
-                break;
-            case 12:
-                PhotoViewer.s0().b(1.0f, 0.0f, 0.0f, false);
-                break;
-            case 13:
-                RectF rectF = ProfileActivity.o7;
-                try {
-                    view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
-                    break;
-                } catch (ActivityNotFoundException e) {
-                    lk4.g(e, true);
-                    return;
-                }
-            case 14:
-            case 15:
-                break;
-            case 16:
-                ((zk2) view).c(!r5.b(), true);
-                break;
-            default:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance == null) {
-                    dqe.b();
-                    break;
-                } else {
-                    sharedInstance.hangUp();
-                    break;
-                }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
+    
+        if (r6 != 3) goto L19;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        j40 j40Var = this.L;
+        o30 o30Var = j40Var.C1;
+        if (j40Var.L1.x || j40Var.z2 == 1) {
+            return false;
         }
-    }
-
-    public /* synthetic */ o30(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(View view) {
-    }
-
-    private final void c(View view) {
-    }
-
-    private final void d(View view) {
-    }
-
-    private final void e(View view) {
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        int action = motionEvent.getAction();
+        n30 n30Var = this.H;
+        if (action == 0) {
+            this.r = rawX;
+            this.s = rawY;
+            this.J = System.currentTimeMillis();
+            j40Var.z2 = 0;
+            nm.i3(n30Var, 300L);
+            if (getBackground() != null) {
+                getBackground().setHotspot(this.r, this.s);
+            }
+            setPressed(true);
+            return true;
+        }
+        if (action != 1) {
+            if (action == 2) {
+                float f = rawX - this.r;
+                float f2 = rawY - this.s;
+                float f3 = (f2 * f2) + (f * f);
+                float f4 = this.K;
+                if (f3 > f4 * f4 && j40Var.z2 == 0) {
+                    nm.r(n30Var);
+                    setPressed(false);
+                }
+            }
+            return true;
+        }
+        nm.r(n30Var);
+        n30 n30Var2 = this.I;
+        nm.r(n30Var2);
+        if (j40Var.z2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.J < 300) {
+            MediaController.x().T();
+            o30Var.setProgress(0.0f);
+            o30Var.d();
+        }
+        if (this.w > 0) {
+            this.y = 0L;
+            n30Var2.run();
+            MediaController.x().Z();
+        }
+        j40Var.A2 = -1.0f;
+        setPressed(false);
+        j40Var.z2 = 0;
+        this.w = 0;
+        return true;
     }
 }

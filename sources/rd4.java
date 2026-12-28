@@ -1,45 +1,80 @@
 // default package
 
 import android.content.Context;
-import j$.util.function.IntConsumer$-CC;
-import java.lang.ref.WeakReference;
-import java.util.function.IntConsumer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rd4 {
-    public final WeakReference a;
-    public final pd4 b;
-    public final /* synthetic */ sd4 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rd4 extends cg0 {
+    public boolean K;
+    public int L;
+    public xa7 M;
+    public float N;
+    public final Paint O;
+    public final us6 P;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v1, types: [java.util.function.IntConsumer, pd4] */
-    public rd4(sd4 sd4Var, Context context) {
-        this.c = sd4Var;
-        this.a = new WeakReference(context);
-        ?? r0 = new IntConsumer() { // from class: pd4
-            @Override // java.util.function.IntConsumer
-            public final void accept(int i) {
-                sd4 sd4Var2 = rd4.this.c;
-                if (sd4Var2.i0) {
-                    return;
-                }
-                sd4Var2.n1(1, 19, Integer.valueOf(i));
-            }
-
-            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
-                return IntConsumer$-CC.$default$andThen(this, intConsumer);
-            }
-        };
-        this.b = r0;
-        context.registerDeviceIdChangeListener(new qd4(sd4Var.v.a(sd4Var.t, null), (byte) 0), r0);
+    public rd4(Context context) {
+        super(context);
+        this.N = 1.0f;
+        Paint paint = new Paint(1);
+        this.O = paint;
+        us6 us6Var = new us6();
+        this.P = us6Var;
+        paint.setColor(1711276032);
+        us6Var.d(0, false);
+        us6Var.c(-1);
     }
 
-    public final void a() {
-        Context context = (Context) this.a.get();
-        if (context == null) {
+    @Override // cg0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        m92.e(this);
+    }
+
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        rd4 rd4Var;
+        Canvas canvas2;
+        xa7 xa7Var;
+        super.onDraw(canvas);
+        if (this.K || (xa7Var = this.M) == null || PhotoViewer.O0(xa7Var)) {
+            rd4Var = this;
+            canvas2 = canvas;
+            m92.e(rd4Var);
+        } else {
+            rn l = getImageReceiver().l();
+            if (l != null) {
+                rd4Var = this;
+                canvas2 = canvas;
+                m92.a(rd4Var, canvas2, this.L, this.M, l, getImageReceiver(), 34);
+            } else {
+                rd4Var = this;
+                canvas2 = canvas;
+                m92.e(rd4Var);
+            }
+        }
+        if (!rd4Var.K || rd4Var.N <= 0.0f) {
             return;
         }
-        context.unregisterDeviceIdChangeListener(this.b);
+        int width = rd4Var.getWidth() / 2;
+        int height = rd4Var.getHeight() / 2;
+        int M = nm.M(22.0f);
+        float V1 = nm.V1(0.5f, 1.0f, rd4Var.N);
+        canvas2.save();
+        float f = width;
+        float f2 = height;
+        canvas2.scale(V1, V1, f, f2);
+        int i = (int) (rd4Var.N * 102.0f);
+        Paint paint = rd4Var.O;
+        paint.setAlpha(i);
+        canvas2.drawCircle(f, f2, M, paint);
+        float f3 = rd4Var.N;
+        us6 us6Var = rd4Var.P;
+        us6Var.o = f3;
+        us6Var.setBounds(width - M, height - M, width + M, height + M);
+        us6Var.draw(canvas2);
+        canvas2.restore();
     }
 }

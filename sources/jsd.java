@@ -1,37 +1,38 @@
 // default package
 
-import android.graphics.Point;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class jsd extends zyf {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m28 b;
+public final class jsd extends TLMethod {
+    public v2c chatlist;
 
-    public /* synthetic */ jsd(m28 m28Var, byte b) {
-        this.a = b;
-        this.b = m28Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        w6d w6dVar;
+        if (-1816295539 != i) {
+            w6dVar = null;
+        } else {
+            w6dVar = new w6d();
+            w6dVar.missing_peers = new ArrayList<>();
+            w6dVar.chats = new ArrayList<>();
+            w6dVar.users = new ArrayList<>();
+        }
+        return (w6d) TLObject.TLdeserialize("chatlists.chatlistUpdates", w6dVar, inputSerializedData, i, z);
     }
 
-    @Override // zyf
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((jpe) this.b).w.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.getChatlistUpdates";
     }
 
-    @Override // zyf
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = an.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((atd) this.b).C0.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1992190687);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

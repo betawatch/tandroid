@@ -14,7 +14,7 @@ import ru.noties.jlatexmath.awt.Color;
 import ru.noties.jlatexmath.awt.GraphicsEnvironment;
 import ru.noties.jlatexmath.awt.Toolkit;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class TeXFormula {
     public static final int BOLD = 2;
@@ -33,14 +33,14 @@ public class TeXFormula {
     private TeXParser parser;
     public Atom root;
     public String textStyle;
-    public static Map<String, TeXFormula> predefinedTeXFormulas = new HashMap(q28.f2);
-    public static Map<String, String> predefinedTeXFormulasAsString = new HashMap(q28.f2);
+    public static Map<String, TeXFormula> predefinedTeXFormulas = new HashMap(yv7.f2);
+    public static Map<String, String> predefinedTeXFormulasAsString = new HashMap(yv7.f2);
     public static String[] symbolMappings = new String[65536];
     public static String[] symbolTextMappings = new String[65536];
     public static String[] symbolFormulaMappings = new String[65536];
     public static Map<Character.UnicodeBlock, FontInfos> externalFontMap = new HashMap();
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     static class FontInfos {
         String sansserif;
         String serif;
@@ -51,7 +51,7 @@ public class TeXFormula {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public class TeXIconBuilder {
         private Integer align;
         private Color fgcolor;
@@ -73,12 +73,12 @@ public class TeXFormula {
             HorizontalBox horizontalBox;
             Box.resetBoxBudget();
             if (this.style == null) {
-                ujd.b("A style is required. Use setStyle()");
+                vce.b("A style is required. Use setStyle()");
                 return null;
             }
             Float f = this.size;
             if (f == null) {
-                ujd.b("A size is required. Use setStyle()");
+                vce.b("A size is required. Use setStyle()");
                 return null;
             }
             DefaultTeXFont defaultTeXFont = this.type == null ? new DefaultTeXFont(this.size.floatValue()) : TeXFormula.this.createFont(f.floatValue(), this.type.intValue());
@@ -116,7 +116,7 @@ public class TeXFormula {
 
         public TeXIconBuilder setInterLineSpacing(int i, float f) {
             if (this.widthUnit == null) {
-                ujd.b("Cannot set inter line spacing without having specified a width!");
+                vce.b("Cannot set inter line spacing without having specified a width!");
                 return null;
             }
             this.interLineUnit = Integer.valueOf(i);
@@ -126,7 +126,7 @@ public class TeXFormula {
 
         public TeXIconBuilder setIsMaxWidth(boolean z) {
             if (this.widthUnit == null) {
-                ujd.b("Cannot set 'isMaxWidth' without having specified a width!");
+                vce.b("Cannot set 'isMaxWidth' without having specified a width!");
                 return null;
             }
             if (z) {

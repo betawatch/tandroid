@@ -1,71 +1,43 @@
 // default package
 
-import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class bx2 extends ow2 {
-    public final Set d;
-    public final int e;
-    public volatile Set f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bx2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hx2 b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ HashMap d;
 
-    public bx2(String str, Set set, int i) {
-        super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
-        this.e = i;
-        this.f = unmodifiableSet;
+    public /* synthetic */ bx2(hx2 hx2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = hx2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
-    @Override // ow2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        String str;
-        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hx2 hx2Var = this.b;
+                Utilities.e.b(new bx2(hx2Var, this.c, this.d, (byte) 1));
+                if (!hx2Var.e) {
+                    hx2Var.e = true;
+                    xl7 messagesStorage = hx2Var.getMessagesStorage();
+                    messagesStorage.a.b(new tk7(messagesStorage, false, (byte) 0));
+                    break;
+                }
+                break;
+            default:
+                hx2 hx2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                hx2Var2.o0 = hashMap;
+                hx2Var2.p0 = hashMap2;
+                break;
         }
-        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-        HashSet hashSet = new HashSet();
-        int size = tL_jsonArray.value.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
-                hashSet.add(str);
-            }
-        }
-        if (hashSet.equals(this.f)) {
-            return false;
-        }
-        this.f = DesugarCollections.unmodifiableSet(hashSet);
-        editor.putStringSet(e(), new HashSet(hashSet));
-        return true;
-    }
-
-    @Override // ow2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || this.f.equals(this.d)) {
-            return false;
-        }
-        this.f = this.d;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // ow2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
-            this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
-        } catch (ClassCastException e) {
-            lk4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

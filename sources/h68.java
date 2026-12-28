@@ -1,58 +1,31 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.lang.reflect.Field;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class h68 extends o9f implements ax5 {
-    public final Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class h68 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i68 b;
 
-    public h68(Object obj) {
-        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
-        this.b = obj;
+    public /* synthetic */ h68(i68 i68Var, byte b) {
+        this.a = b;
+        this.b = i68Var;
     }
 
-    public static ax5 T(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
-        return queryLocalInterface instanceof ax5 ? (ax5) queryLocalInterface : new bmf(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
-    }
-
-    public static Object U(ax5 ax5Var) {
-        if (ax5Var instanceof h68) {
-            return ((h68) ax5Var).b;
-        }
-        IBinder asBinder = ax5Var.asBinder();
-        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
-        Field field = null;
-        int i = 0;
-        for (Field field2 : declaredFields) {
-            if (!field2.isSynthetic()) {
-                i++;
-                field = field2;
-            }
-        }
-        if (i != 1) {
-            int length = declaredFields.length;
-            j9f.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
-            return null;
-        }
-        t2h.h(field);
-        if (field.isAccessible()) {
-            no6.j("IObjectWrapper declared field not private!");
-            return null;
-        }
-        field.setAccessible(true);
-        try {
-            return field.get(asBinder);
-        } catch (IllegalAccessException e) {
-            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
-        } catch (NullPointerException e2) {
-            throw new IllegalArgumentException("Binder object is null.", e2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        i68 i68Var = this.b;
+        switch (b) {
+            case 0:
+                i68Var.K = null;
+                i68Var.f.f(new su7(this, (byte) 11));
+                break;
+            default:
+                i68Var.f.f(new su7(this, (byte) 12));
+                break;
         }
     }
 }

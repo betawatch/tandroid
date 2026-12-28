@@ -1,69 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rq1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w66 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-    public /* synthetic */ rq1(w66 w66Var, byte b) {
-        this.a = b;
-        this.b = w66Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ xv1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ hua c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ov1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ yv1 h;
+
+    public rq1(yv1 yv1Var, xv1 xv1Var, boolean z, hua huaVar, boolean z2, ov1 ov1Var, boolean z3) {
+        this.h = yv1Var;
+        this.a = xv1Var;
+        this.b = z;
+        this.c = huaVar;
+        this.d = z2;
+        this.e = ov1Var;
+        this.f = z3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w66 w66Var = this.b;
-        switch (b) {
-            case 0:
-                w66Var.s();
-                break;
-            case 1:
-                w66Var.s();
-                break;
-            case 2:
-                w66Var.I0 = false;
-                Runnable runnable = w66Var.p;
-                if (runnable != null) {
-                    w66Var.p = null;
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                w66Var.s();
-                break;
-            case 4:
-                p66 p66Var = w66Var.m;
-                if (p66Var != null) {
-                    an.x1(p66Var.getContentView());
-                    break;
-                }
-                break;
-            case 5:
-                p66 p66Var2 = w66Var.m;
-                if (p66Var2 != null) {
-                    an.x1(p66Var2.getContentView());
-                    break;
-                }
-                break;
-            case 6:
-                p66 p66Var3 = w66Var.m;
-                if (p66Var3 != null) {
-                    an.x1(p66Var3.getContentView());
-                    break;
-                }
-                break;
-            case 7:
-                w66Var.s();
-                break;
-            case 8:
-                w66Var.s();
-                break;
-            default:
-                w66Var.v();
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        yv1 yv1Var = this.h;
+        xv1[] xv1VarArr = yv1Var.V2;
+        hua[] huaVarArr = yv1Var.W2;
+        cg0[] cg0VarArr = yv1Var.U2;
+        Object tag = yv1Var.Y2.getTag();
+        NumberTextView numberTextView = yv1Var.Y2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int l7 = yv1Var.l7();
+            yv1Var.Y2.a(Math.min(l7 - 1, Math.max(1, l7 - yv1Var.f5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
+        yv1Var.Y2.setTranslationY(0.0f);
+        huaVarArr[0].setTranslationX(0.0f);
+        huaVarArr[1].setTranslationX(0.0f);
+        yv1Var.Y2.setTranslationX(yv1Var.Z2 + 0.0f);
+        xv1 xv1Var = this.a;
+        xv1Var.setTranslationY(0.0f);
+        hua huaVar = this.c;
+        if (!this.b) {
+            xv1Var.setTranslationY(0.0f);
+            huaVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        ov1 ov1Var = this.e;
+        if (!z) {
+            ov1Var.setTranslationY(0.0f);
+        }
+        xv1VarArr[0].setTranslationX(0.0f);
+        xv1VarArr[1].setTranslationX(0.0f);
+        cg0VarArr[1].setAlpha(1.0f);
+        cg0VarArr[1].setScaleX(1.0f);
+        cg0VarArr[1].setScaleY(1.0f);
+        cg0VarArr[0].setAlpha(1.0f);
+        cg0VarArr[0].setScaleX(1.0f);
+        cg0VarArr[0].setScaleY(1.0f);
+        hua huaVar2 = huaVarArr[0];
+        huaVarArr[1] = huaVar2;
+        huaVarArr[0] = huaVar;
+        huaVar2.setVisibility(4);
+        ov1[] ov1VarArr = yv1Var.X2;
+        ov1 ov1Var2 = ov1VarArr[0];
+        ov1VarArr[1] = ov1Var2;
+        ov1VarArr[0] = ov1Var;
+        ov1Var2.setVisibility(4);
+        xv1 xv1Var2 = xv1VarArr[0];
+        if (xv1Var != xv1Var2) {
+            xv1VarArr[1] = xv1Var2;
+            xv1VarArr[0] = xv1Var;
+            xv1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            cg0VarArr[1].setImageBitmap(null);
+            cg0VarArr[1].setVisibility(4);
+        }
+        cg0 cg0Var = cg0VarArr[1];
+        cg0 cg0Var2 = cg0VarArr[0];
+        cg0VarArr[1] = cg0Var2;
+        cg0VarArr[0] = cg0Var;
+        cg0Var2.setAlpha(1.0f);
+        cg0VarArr[1].setScaleX(1.0f);
+        cg0VarArr[1].setScaleY(1.0f);
+        cg0VarArr[1].setVisibility(4);
+        yv1Var.a3[0] = null;
+        yv1Var.T2 = false;
     }
 }

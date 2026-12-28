@@ -1,110 +1,64 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class dk1 extends View {
+public final /* synthetic */ class dk1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Canvas b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ Paint f;
-    public final /* synthetic */ Bitmap h;
-    public final /* synthetic */ Paint n;
-    public final /* synthetic */ float r;
-    public final /* synthetic */ float s;
-    public final /* synthetic */ e w;
+    public final /* synthetic */ yk1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dk1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
-        super(activity);
+    public /* synthetic */ dk1(yk1 yk1Var, byte b) {
         this.a = b;
-        this.w = eVar;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+        this.b = yk1Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float f = this.s;
-        float f2 = this.r;
-        Bitmap bitmap = this.h;
-        Paint paint = this.f;
-        Canvas canvas2 = this.b;
-        e eVar = this.w;
-        float f3 = this.c;
-        float f4 = this.d;
-        float f5 = this.e;
-        Paint paint2 = this.n;
+        Object[] objArr = 0;
+        yk1 yk1Var = this.b;
         switch (b) {
             case 0:
-                super.onDraw(canvas);
-                tk1 tk1Var = (tk1) eVar;
-                boolean z = tk1Var.N;
-                float f6 = tk1Var.r0;
-                if (z) {
-                    if (f6 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                tk1Var.P.draw(canvas);
-                canvas.restore();
+                e21.u(yk1Var.getContext(), ki6.M0(2131748038, null));
                 break;
             case 1:
-                super.onDraw(canvas);
-                xj8 xj8Var = (xj8) eVar;
-                boolean z2 = xj8Var.W;
-                float f7 = xj8Var.c0;
-                if (z2) {
-                    if (f7 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
+                e21.u(yk1Var.getContext(), ki6.M0(2131748004, null));
+                break;
+            case 2:
+                t4f t4fVar = yk1Var.a1;
+                if (t4fVar != null) {
+                    boolean z = yk1Var.i0;
+                    t4fVar.j3.O((yk1Var.U0 != -1) == yk1Var.d1.a());
+                    if (z && yk1Var.U0 != -1) {
+                        yk1Var.a();
+                        break;
                     }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                xj8Var.O.draw(canvas);
-                canvas.restore();
+                break;
+            case 3:
+                yk1Var.n1 = yk1Var.m1;
+                break;
+            case 4:
+                yk1Var.b1.setVisibility(8);
+                break;
+            case 5:
+                yk1Var.M0.setLoading(false);
+                break;
+            case 6:
+                yk1Var.b1.setVisibility(8);
                 break;
             default:
-                super.onDraw(canvas);
-                atd atdVar = (atd) eVar;
-                boolean a = atdVar.a.a();
-                float f8 = atdVar.n2;
-                if (a) {
-                    if (f8 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
+                int i = yk1Var.r0;
+                nm.r(yk1Var.v1);
+                if (yk1Var.m1 != yk1Var.n1) {
+                    jrd jrdVar = new jrd();
+                    jrdVar.channel = gj7.w1(i).j1(-yk1Var.s0);
+                    jrdVar.restricted = yk1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(jrdVar, new hk1(yk1Var, objArr == true ? 1 : 0));
+                    break;
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                atdVar.T1.draw(canvas);
-                canvas.restore();
                 break;
         }
     }

@@ -1,84 +1,86 @@
 // default package
 
-import android.view.View;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jva implements m28 {
-    public final /* synthetic */ TLRPC.Dialog a;
-    public final /* synthetic */ AtomicReference b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ bwa d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jva {
+    public static final v5a g = new v5a((byte) 9);
+    public static final v5a h = new v5a((byte) 10);
+    public int d;
+    public int e;
+    public int f;
+    public final iva[] b = new iva[5];
+    public final ArrayList a = new ArrayList();
+    public int c = -1;
 
-    public jva(bwa bwaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
-        this.d = bwaVar;
-        this.a = dialog;
-        this.b = atomicReference;
-        this.c = view;
-    }
-
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        bwa bwaVar = this.d;
-        pn9 pn9Var = bwaVar.y1;
-        zva zvaVar = bwaVar.F1;
-        a aVar = bwaVar.t2;
-        long longValue = ((Long) objArr[0]).longValue();
-        TLRPC.Dialog dialog = this.a;
-        if (longValue == (-dialog.id)) {
-            ArrayList arrayList = zvaVar.f;
-            AtomicReference atomicReference = this.b;
-            boolean z = (arrayList == null && wp7.w1(bwaVar.a).m4.m(-dialog.id) != null) || atomicReference.get() == null;
-            zvaVar.f = wp7.w1(bwaVar.a).m4.m(-dialog.id);
-            zvaVar.d = nee.w(wp7.w1(bwaVar.a).b2(Long.valueOf(dialog.id)));
-            zvaVar.e = nee.x(wp7.w1(bwaVar.a).b2(Long.valueOf(dialog.id)));
-            if (z) {
-                zvaVar.f();
+    public final void a(float f, int i) {
+        iva ivaVar;
+        int i2 = this.c;
+        ArrayList arrayList = this.a;
+        if (i2 != 1) {
+            Collections.sort(arrayList, g);
+            this.c = 1;
+        }
+        int i3 = this.f;
+        iva[] ivaVarArr = this.b;
+        if (i3 > 0) {
+            int i4 = i3 - 1;
+            this.f = i4;
+            ivaVar = ivaVarArr[i4];
+        } else {
+            ivaVar = new iva();
+        }
+        int i5 = this.d;
+        this.d = i5 + 1;
+        ivaVar.a = i5;
+        ivaVar.b = i;
+        ivaVar.c = f;
+        arrayList.add(ivaVar);
+        this.e += i;
+        while (true) {
+            int i6 = this.e;
+            if (i6 <= 2000) {
+                return;
             }
-            if (zvaVar.f != null) {
-                q28.f(bwaVar.a).n(this, q28.z5);
-            }
-            if (z) {
-                pn9Var.setVisibility(0);
-                pn9Var.setAlpha(0.0f);
-                aVar.setVisibility(0);
-                aVar.setAlpha(0.0f);
-                if (nee.w(wp7.w1(bwaVar.a).b2(Long.valueOf(dialog.id)))) {
-                    aVar.setTitle(cm3.t(wp7.w1(bwaVar.a).b2(Long.valueOf(dialog.id))));
-                    aVar.setSubtitle(oo6.M0(2131745225, null));
-                } else if (xg2.o0(bwaVar.a, dialog.id)) {
-                    int i3 = bwaVar.a;
-                    aVar.setTitle(ix4.i(i3, wp7.w1(i3).O0(Long.valueOf(-dialog.id)), false));
-                    aVar.setSubtitle(oo6.M0(2131745225, null));
-                } else {
-                    aVar.setTitle(wp7.w1(bwaVar.a).O0(Long.valueOf(-dialog.id)).title);
-                    aVar.setSubtitle(oo6.M0(2131745205, null));
+            int i7 = i6 - 2000;
+            iva ivaVar2 = (iva) arrayList.get(0);
+            int i8 = ivaVar2.b;
+            if (i8 <= i7) {
+                this.e -= i8;
+                arrayList.remove(0);
+                int i9 = this.f;
+                if (i9 < 5) {
+                    this.f = i9 + 1;
+                    ivaVarArr[i9] = ivaVar2;
                 }
-                bwaVar.G2 = bwaVar.F2;
-                a8b a8bVar = bwaVar.v2;
-                if (a8bVar != null) {
-                    a8bVar.d();
-                }
-                int[] iArr = new int[2];
-                a8b a8bVar2 = new a8b(new lt4(0.0f));
-                b8b b8bVar = new b8b(1000.0f);
-                qx1 qx1Var = bwaVar.Z1;
-                b8bVar.b((qx1Var == null || !qx1Var.b) ? 800.0f : 10.0f);
-                b8bVar.a(1.0f);
-                a8bVar2.m = b8bVar;
-                bwaVar.v2 = a8bVar2;
-                a8bVar2.b(new uua(this, this.c, iArr, (byte) 1));
-                bwaVar.v2.a(new yy0(this, (byte) 12));
-                bwaVar.v2.h();
-                if (atomicReference.get() != null) {
-                    an.r((Runnable) atomicReference.get());
-                    atomicReference.set(null);
-                }
+            } else {
+                ivaVar2.b = i8 - i7;
+                this.e -= i7;
             }
         }
+    }
+
+    public final float b() {
+        int i = this.c;
+        ArrayList arrayList = this.a;
+        if (i != 0) {
+            Collections.sort(arrayList, h);
+            this.c = 0;
+        }
+        float f = 0.5f * this.e;
+        int i2 = 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            iva ivaVar = (iva) arrayList.get(i3);
+            i2 += ivaVar.b;
+            if (i2 >= f) {
+                return ivaVar.c;
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return Float.NaN;
+        }
+        return ((iva) h50.g(1, arrayList)).c;
     }
 }

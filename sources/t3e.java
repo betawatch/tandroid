@@ -1,51 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class t3e extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class t3e extends TLMethod {
+    private int flags;
+    public d3c peer;
+    public boolean pinned;
 
-    static {
-        yae.h(new t3e());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        u3e u3eVar = (u3e) view;
-        boolean z2 = false;
-        if (zaeVar.s) {
-            u3eVar.f();
-        } else {
-            Object obj = zaeVar.H;
-            if (obj == null) {
-                if (zaeVar.d == -2) {
-                    u3eVar.c();
-                } else {
-                    u3eVar.d((zaeVar.z & 1) != 0, zaeVar.r, zaeVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z3 = zaeVar.J;
-                long j = zaeVar.y;
-                if (z3) {
-                    u3eVar.b(j, (TLRPC.TL_forumTopic) obj, zaeVar.e);
-                } else {
-                    u3eVar.g(j, (TLRPC.TL_forumTopic) obj, zaeVar.e);
-                }
-            }
-        }
-        u3eVar.P = wzf.a(zaeVar.z, 8) ? an.M(10.0f) : 0;
-        if (qceVar != null && qceVar.n3 && u3eVar.s) {
-            z2 = true;
-        }
-        u3eVar.setReorder(z2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.toggleDialogPin";
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new u3e(i, bqdVar, context);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1489903017);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

@@ -1,28 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class v9b implements wfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hdb b;
+import java.util.Locale;
 
-    public /* synthetic */ v9b(hdb hdbVar, byte b) {
-        this.a = b;
-        this.b = hdbVar;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class v9b {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    @Override // wfe
-    public final Object run() {
-        byte b = this.a;
-        hdb hdbVar = this.b;
-        switch (b) {
-            case 0:
-                return hdbVar.j();
-            default:
-                if (hdbVar.L) {
-                    return null;
-                }
-                return hdbVar.U0();
+    public static fha a(erc ercVar) {
+        String str;
+        double d = ercVar.current;
+        double d2 = ercVar.previous;
+        int i = (int) (d - d2);
+        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
+        String p0 = nm.p0((int) ercVar.current, 0);
+        boolean z = true;
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                str = ((i > 0 ? "+" : "") + nm.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + nm.p0(i, 0), Float.valueOf(abs), "%");
+            }
         }
+        boolean z2 = i >= 0;
+        if (i == 0 && ercVar.current == 0.0d) {
+            z = false;
+        }
+        Boolean valueOf = Boolean.valueOf(z2);
+        Boolean valueOf2 = Boolean.valueOf(z);
+        fha fhaVar = new fha((byte) 18, false);
+        fhaVar.b = p0;
+        fhaVar.e = str;
+        fhaVar.c = valueOf;
+        fhaVar.d = valueOf2;
+        return fhaVar;
     }
 }

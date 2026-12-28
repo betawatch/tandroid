@@ -1,31 +1,47 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class i26 extends InputConnectionWrapper {
-    public final /* synthetic */ k26 a;
+public final class i26 extends CancellationException {
+    public final transient h26 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i26(InputConnection inputConnection, k26 k26Var) {
-        super(inputConnection, false);
-        this.a = k26Var;
+    public i26(String str, Throwable th, h26 h26Var) {
+        super(str);
+        this.a = h26Var;
+        if (th != null) {
+            initCause(th);
+        }
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        gk3 gk3Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            gk3Var = new gk3((Object) new l26(inputContentInfo), (byte) 16);
-        }
-        if (this.a.b(gk3Var, i, bundle)) {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
             return true;
         }
-        return super.commitContent(inputContentInfo, i, bundle);
+        if (!(obj instanceof i26)) {
+            return false;
+        }
+        i26 i26Var = (i26) obj;
+        return uy5.a(i26Var.getMessage(), getMessage()) && uy5.a(i26Var.a, this.a) && uy5.a(i26Var.getCause(), getCause());
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

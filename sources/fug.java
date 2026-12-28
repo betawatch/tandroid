@@ -1,35 +1,101 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.Locale;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class fug {
-    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
-        float f = i;
-        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class fug extends AbstractList implements e5h {
+    public boolean a;
+
+    public fug(boolean z) {
+        this.a = z;
     }
 
-    public static boolean b(String str, String str2) {
-        if (TextUtils.isEmpty(str2)) {
+    @Override // java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        i1g.a();
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
             return true;
         }
-        if (str != null) {
-            Locale locale = Locale.ROOT;
-            String lowerCase = str.toLowerCase(locale);
-            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
-            if (trim.isEmpty()) {
-                return true;
-            }
-            for (int i = 0; i < lowerCase.length(); i++) {
-                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
-                    return true;
-                }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
         }
-        return false;
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

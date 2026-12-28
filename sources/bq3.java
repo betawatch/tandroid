@@ -1,183 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.Components.FragmentContextView;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class bq3 extends jo implements ypd {
-    public FragmentContextView H;
-    public boolean I;
-    public boolean J;
-    public eo0 s;
-    private final Path w;
-    public final RectF x;
-    public int y;
+public final class bq3 {
+    public final dq3 a;
+    public final xp3 b;
+    public final String c;
+    public final tg d;
+    public final StringBuilder e;
+    public final ArrayList f;
+    public volatile int[] g;
+    public aq3 h;
+    public int i;
+    public final int j;
+    public final int k;
+    public String l;
+    public int m;
+    public boolean n;
+    public volatile boolean o;
+    public volatile boolean p;
+    public volatile int q;
+    public volatile String r;
+    public hr3 s;
+    public vp3 t;
 
-    public bq3(Context context) {
-        super(context);
-        this.w = new Path();
-        this.x = new RectF();
-        this.y = 24;
-        setOrientation(1);
-        updateColors();
+    public bq3(dq3 dq3Var, bl2 bl2Var, aq3 aq3Var, tg tgVar) {
+        StringBuilder sb = new StringBuilder();
+        this.e = sb;
+        this.f = new ArrayList();
+        this.l = "";
+        this.q = -1;
+        this.a = dq3Var;
+        this.b = (xp3) bl2Var.b;
+        this.c = (String) bl2Var.c;
+        this.d = tgVar;
+        if (aq3Var != null && !TextUtils.isEmpty(aq3Var.a)) {
+            sb.append(aq3Var.a);
+            int[] iArr = aq3Var.b;
+            int length = iArr.length;
+            int i = 0;
+            while (i < length) {
+                i = ss6.g(iArr[i], i, 1, this.f);
+            }
+            this.g = aq3Var.b;
+            this.h = aq3Var;
+            this.q = aq3Var.c;
+        }
+        this.j = this.e.length();
+        this.k = this.f.size();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        int currentStyle;
-        FragmentContextView fragmentContextView;
-        Canvas canvas2 = canvas;
-        if (getMetadata().c.a != 0.0f) {
-            eo0 eo0Var = this.s;
-            if (eo0Var != null) {
-                eo0Var.draw(canvas2);
-            }
-            FragmentContextView fragmentContextView2 = this.H;
-            zj6 zj6Var = this.c;
-            View view = null;
-            if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
-                int entriesCount = getEntriesCount();
-                for (int i = 0; i < entriesCount; i++) {
-                    wj6 g = zj6Var.g(i);
-                    float paddingTop = getPaddingTop() + g.b().top;
-                    View view2 = ((io) g.a).a;
-                    float c = g.c();
-                    if (c > 0.0f && (fragmentContextView = this.H) != null && (fragmentContextView == view2 || fragmentContextView.getParent() == view2)) {
-                        zd1 capsuleBlobDrawable = this.H.getCapsuleBlobDrawable();
-                        int M = an.M(1.0f) + ((int) capsuleBlobDrawable.d());
-                        int i2 = -M;
-                        capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i2, (getMeasuredWidth() - getPaddingRight()) + M, an.M(36.0f) + (M << 1) + i2);
-                        capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
-                        canvas2.save();
-                        canvas2.translate(0.0f, paddingTop);
-                        capsuleBlobDrawable.draw(canvas2);
-                        canvas2.restore();
-                        view = view2;
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x010f  */
+    /* JADX WARN: Removed duplicated region for block: B:49:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(String str) {
+        boolean z;
+        if (str == null || str.length() <= 2) {
+            return;
+        }
+        boolean z2 = false;
+        try {
+            JSONArray jSONArray = new JSONArray(str);
+            z = false;
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    JSONObject jSONObject = jSONArray.getJSONObject(i);
+                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+                    switch (optString.hashCode()) {
+                        case -1613589672:
+                            if (!optString.equals("language")) {
+                                break;
+                            } else {
+                                String optString2 = jSONObject.optString("lang");
+                                tg4.b("Dictation: tinyasr: language → " + optString2);
+                                if (TextUtils.isEmpty(optString2)) {
+                                    break;
+                                } else {
+                                    this.r = DictationAsr.u(optString2);
+                                    continue;
+                                }
+                            }
+                        case -1354815177:
+                            if (optString.equals("commit")) {
+                                DictationAsr.t(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
+                                break;
+                            } else {
+                                break;
+                            }
+                        case -792934015:
+                            if (optString.equals("partial")) {
+                                StringBuilder sb = new StringBuilder();
+                                this.n = DictationAsr.J(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
+                                DictationAsr.t(sb, jSONObject.optJSONArray("open"), null, 0);
+                                this.m = sb.length();
+                                DictationAsr.t(sb, jSONObject.optJSONArray("tail"), null, 0);
+                                this.l = sb.toString();
+                                break;
+                            } else {
+                                break;
+                            }
+                        case 1094496948:
+                            if (optString.equals("replace")) {
+                                this.e.setLength(this.j);
+                                while (this.f.size() > this.k) {
+                                    ArrayList arrayList = this.f;
+                                    arrayList.remove(arrayList.size() - 1);
+                                }
+                                DictationAsr.t(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
+                                break;
+                            } else {
+                                break;
+                            }
+                    }
+                    z = true;
+                } catch (Exception e) {
+                    e = e;
+                    z2 = z;
+                    tg4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                    z = z2;
+                    if (z) {
                     }
                 }
             }
-            View view3 = view;
-            canvas2.save();
-            canvas2.clipPath(this.w);
-            int entriesCount2 = getEntriesCount();
-            int i3 = 0;
-            while (i3 < entriesCount2) {
-                wj6 g2 = zj6Var.g(i3);
-                float paddingTop2 = getPaddingTop() + g2.b().top;
-                View view4 = ((io) g2.a).a;
-                float min = Math.min(1.0f, g2.c.a) * g2.c();
-                if (min > 0.0f && view3 != view4) {
-                    int alpha = fqd.h0.getAlpha();
-                    fqd.h0.setAlpha((int) (alpha * min));
-                    float f = 1.0f - min;
-                    canvas2.drawLine(getPaddingLeft() + (an.M(16.0f) * f), paddingTop2, getWidth() - ((an.M(16.0f) * f) + getPaddingRight()), paddingTop2, fqd.h0);
-                    fqd.h0.setAlpha(alpha);
+        } catch (Exception e2) {
+            e = e2;
+        }
+        if (z) {
+            return;
+        }
+        b(null);
+    }
+
+    public final void b(final Runnable runnable) {
+        final String sb = this.e.toString();
+        final String str = this.l;
+        final boolean z = this.n;
+        final int i = this.m;
+        final int max = Math.max(0, this.q);
+        final String w = DictationAsr.w(sb, str, z);
+        int size = this.f.size();
+        final int[] iArr = new int[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            iArr[i2] = ((Integer) this.f.get(i2)).intValue();
+        }
+        nm.h3(new Runnable() { // from class: zp3
+            @Override // java.lang.Runnable
+            public final void run() {
+                bq3 bq3Var = bq3.this;
+                int[] iArr2 = iArr;
+                int i3 = max;
+                String str2 = w;
+                String str3 = sb;
+                String str4 = str;
+                boolean z2 = z;
+                int i4 = i;
+                Runnable runnable2 = runnable;
+                if (bq3Var.p) {
+                    return;
                 }
-                i3++;
-                canvas2 = canvas;
+                bq3Var.g = iArr2;
+                if (i3 > 0 && !str2.isEmpty()) {
+                    bq3Var.h = new aq3(i3, str2, iArr2);
+                }
+                tg tgVar = bq3Var.d;
+                qr3 qr3Var = (qr3) tgVar.c;
+                int i5 = tgVar.b;
+                bl2 bl2Var = (bl2) tgVar.d;
+                if (!qr3Var.i && i5 == qr3Var.s) {
+                    String w2 = DictationAsr.w(str3, str4, z2);
+                    qr3Var.r = w2;
+                    if (!w2.trim().isEmpty()) {
+                        bq3 bq3Var2 = qr3Var.o;
+                        String str5 = bq3Var2 != null ? bq3Var2.r : null;
+                        if (str5 == null) {
+                            str5 = bl2Var.o();
+                        }
+                        qr3Var.n(str5);
+                    }
+                    int length = i4 <= 0 ? str3.length() : DictationAsr.w(str3, str4.substring(0, i4), z2).length();
+                    if (!qr3Var.h) {
+                        qr3Var.d.I(length, qr3Var.r);
+                    }
+                }
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
             }
-            this.I = view3 != null;
-            this.J = false;
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            if (view3 != null) {
-                this.J = true;
-                this.I = false;
-                super.dispatchDraw(canvas);
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        eo0 eo0Var;
-        if (super.dispatchTouchEvent(motionEvent)) {
-            return true;
-        }
-        return motionEvent.getAction() == 0 && (eo0Var = this.s) != null && eo0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        FragmentContextView fragmentContextView = this.H;
-        if (fragmentContextView == null || !(fragmentContextView == view || fragmentContextView.getParent() == view)) {
-            if (this.J) {
-                return false;
-            }
-        } else if (this.I) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // jo
-    public final void f() {
-        k();
-        invalidate();
-    }
-
-    public final void k() {
-        float f = getMetadata().g.a;
-        float f2 = getMetadata().c.a;
-        RectF rectF = this.x;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(an.M(this.y), Math.min(rectF.width(), rectF.height()) / 2.0f);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
-        eo0 eo0Var = this.s;
-        if (eo0Var != null) {
-            eo0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(an.M(4.0f), an.M(14.0f), getMeasuredWidth() - an.M(4.0f), ((getPaddingBottom() + getPaddingTop()) + ((int) f)) - an.M(14.0f));
-            this.s.s(Math.min(an.M(this.y), f / 2.0f));
-        }
-    }
-
-    @Override // jo, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    public void setBlurredBackground(eo0 eo0Var) {
-        this.s = eo0Var;
-    }
-
-    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
-        this.H = fragmentContextView;
-        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
-    }
-
-    public void setDefaultRadiusDp(int i) {
-        this.y = i;
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        eo0 eo0Var = this.s;
-        if (eo0Var != null) {
-            eo0Var.updateColors();
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (super.verifyDrawable(drawable)) {
-            return true;
-        }
-        FragmentContextView fragmentContextView = this.H;
-        return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+        });
     }
 }

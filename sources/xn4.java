@@ -1,44 +1,105 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xn4 extends ReplacementSpan {
-    public final bqd a;
-    public final Paint b;
-    public final int c;
-    public final vmd d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class xn4 {
+    public static tn4 a;
 
-    public xn4(String str, int i, bqd bqdVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = bqdVar;
-        this.c = i;
-        this.d = new vmd(str, 9.33f, an.o());
-        paint.setStyle(Paint.Style.FILL);
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x008f, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r8) != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
+    
+        if (r8.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) goto L33;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0038, code lost:
+    
+        if (r1.getPhoneCount() <= 1) goto L15;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static lj0 a(Context context, j9f j9fVar) {
+        String str;
+        lj0 lj0Var = new lj0();
+        lj0Var.a = j9fVar.a;
+        String str2 = j9fVar.b;
+        if (TextUtils.isEmpty(str2)) {
+            str2 = null;
+        }
+        lj0Var.b = str2;
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            if (telephonyManager != null) {
+                int b = b(context, lj0Var.a);
+                if (b != -1 && Build.VERSION.SDK_INT >= 24) {
+                    telephonyManager = telephonyManager.createForSubscriptionId(b);
+                }
+                String simOperatorName = telephonyManager.getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName) && Build.VERSION.SDK_INT >= 28) {
+                    CharSequence simCarrierIdName = telephonyManager.getSimCarrierIdName();
+                    simOperatorName = simCarrierIdName == null ? null : simCarrierIdName.toString();
+                }
+                if (!TextUtils.isEmpty(simOperatorName)) {
+                    lj0Var.b = simOperatorName;
+                }
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 26) {
+                    if (context.checkSelfPermission("android.permission.READ_PHONE_NUMBERS") == 0) {
+                    }
+                    str = null;
+                    lj0Var.c = TextUtils.isEmpty(str) ? null : str;
+                }
+                if (i >= 33 && b != -1) {
+                    try {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                        str = subscriptionManager == null ? null : subscriptionManager.getPhoneNumber(b);
+                    } catch (SecurityException unused) {
+                    }
+                }
+                str = telephonyManager.getLine1Number();
+                lj0Var.c = TextUtils.isEmpty(str) ? null : str;
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+        return lj0Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int u0 = fqd.u0(this.c, this.a);
-        int q1 = fqd.q1(0.15f, u0);
-        Paint paint2 = this.b;
-        paint2.setColor(q1);
-        float f2 = (i5 + i3) / 2.0f;
-        float M = an.M(14.66f);
-        RectF rectF = an.P;
-        float f3 = M / 2.0f;
-        rectF.set(f, f2 - f3, this.d.j() + f + an.M(9.33f), f3 + f2);
-        canvas.drawRoundRect(rectF, an.M(4.0f), an.M(4.0f), paint2);
-        this.d.c(f + an.M(4.66f), f2, 1.0f, u0, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (this.d.j() + an.M(9.33f));
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                int[] subscriptionIds = subscriptionManager != null ? subscriptionManager.getSubscriptionIds(i) : null;
+                if (subscriptionIds != null && subscriptionIds.length > 0) {
+                    return subscriptionIds[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    SubscriptionInfo activeSubscriptionInfoForSimSlotIndex = subscriptionManager2 != null ? subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i) : null;
+                    if (activeSubscriptionInfoForSimSlotIndex != null) {
+                        return activeSubscriptionInfoForSimSlotIndex.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return -1;
+        }
     }
 }

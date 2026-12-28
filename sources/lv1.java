@@ -1,66 +1,60 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lv1 extends ss8 {
-    public final /* synthetic */ hh7 a;
-    public final /* synthetic */ f17 b;
-    public final /* synthetic */ qx1 c;
+public final class lv1 extends awh {
+    public xa7 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public boolean f;
+    public int g;
+    public final /* synthetic */ yv1 h;
 
-    public lv1(qx1 qx1Var, hh7 hh7Var, f17 f17Var) {
-        this.c = qx1Var;
-        this.a = hh7Var;
-        this.b = f17Var;
+    public lv1(yv1 yv1Var) {
+        this.h = yv1Var;
     }
 
-    @Override // ss8, ys8
-    public final void L(int i, die dieVar, boolean z, int i2, int i3, boolean z2) {
-        qx1 qx1Var = this.c;
-        if (qx1Var.M5 != this.a) {
-            return;
-        }
-        f17 f17Var = this.b;
-        if (f17Var.w || f17Var.v || f17Var.u || dieVar != null) {
-            qx1Var.K(f17Var, dieVar, z, i2, z2, 0L);
+    @Override // awh
+    public final void a() {
+        xa7 xa7Var = this.a;
+        yv1 yv1Var = this.h;
+        ku1 ku1Var = yv1Var.H0;
+        if (xa7Var != null) {
+            ku1Var.O();
+            int indexOf = yv1Var.R6.indexOf(this.a) + yv1Var.H0.N;
+            if (indexOf >= 0) {
+                yv1Var.G0.h1(indexOf, (int) ((this.e + this.g) - yv1Var.Y9), this.f);
+            }
         } else {
-            qx1Var.e0.x0();
+            ku1Var.O();
+            yv1Var.G0.h1(this.b, this.d, this.c);
+        }
+        this.a = null;
+        yv1Var.F3 = true;
+        yv1Var.Zd(false);
+        nm.h3(new ep1(this, (byte) 12));
+    }
+
+    @Override // awh
+    public final void c() {
+        yv1 yv1Var = this.h;
+        yv1Var.ra = yv1Var.getNotificationCenter().p(yv1.ee, yv1Var.ra, true);
+        zs1 zs1Var = yv1Var.fb;
+        if (zs1Var.n) {
+            zs1Var.e();
         }
     }
 
-    @Override // ss8, ys8
-    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.m7(this.a, null, i, z, true);
-    }
-
-    @Override // ss8, ys8
-    public final boolean P() {
-        qx1 qx1Var = this.c;
-        if (qx1Var.e0 == null || !qx1Var.g8()) {
-            return false;
+    @Override // awh
+    public final void d(View view) {
+        if (view instanceof od2) {
+            od2 od2Var = (od2) view;
+            od2Var.setDelegate(null);
+            od2Var.setResourcesProvider(null);
         }
-        qx1Var.e0.W();
-        return true;
-    }
-
-    @Override // ss8, ys8
-    public final hh7 V() {
-        hh7 hh7Var = this.c.M5;
-        hh7 hh7Var2 = this.a;
-        if (hh7Var == hh7Var2) {
-            return hh7Var2;
-        }
-        return null;
-    }
-
-    @Override // ss8, ys8
-    public final void f(CharSequence charSequence) {
-        this.c.e0.W1(charSequence, false);
-    }
-
-    @Override // ss8, ys8
-    public final boolean h() {
-        return false;
     }
 }

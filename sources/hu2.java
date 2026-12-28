@@ -1,45 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hu2 implements o13 {
-    public static final hu2 b = new hu2(0);
-    public static final hu2 c = new hu2(1);
-    public final /* synthetic */ byte a;
+import java.util.function.LongSupplier;
 
-    public /* synthetic */ hu2(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class hu2 extends xt2 {
+    public long d;
+    public long e;
+    public long f;
+
+    public final iu2 u(bl2 bl2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        iu2 iu2Var = new iu2(s(), new LongSupplier() { // from class: gu2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(bl2Var, iu2Var);
+        return iu2Var;
     }
 
-    @Override // o13
-    public final b23 getContext() {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return o94.a;
-        }
-    }
-
-    @Override // o13
-    public final void resumeWith(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "This continuation is already complete";
-            default:
-                return super.toString();
-        }
-    }
-
-    private final void a(Object obj) {
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

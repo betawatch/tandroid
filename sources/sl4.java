@@ -1,105 +1,141 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.io.File;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicMarkableReference;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class sl4 implements id9 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sl4 extends jf9 {
+    public final Context c;
+    public final /* synthetic */ ul4 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v3, types: [java.util.Map] */
-    public sl4(Set set, pu puVar, String str, String str2, o2b o2bVar) {
-        Set unmodifiableSet = set == null ? Collections.EMPTY_SET : DesugarCollections.unmodifiableSet(set);
-        this.b = unmodifiableSet;
-        pu puVar2 = puVar == null ? Collections.EMPTY_MAP : puVar;
-        this.d = puVar2;
-        this.a = str;
-        this.e = str2;
-        this.f = o2bVar == null ? o2b.a : o2bVar;
-        HashSet hashSet = new HashSet(unmodifiableSet);
-        Iterator it = puVar2.values().iterator();
-        if (it.hasNext()) {
-            throw cz6.k(it);
-        }
-        this.c = DesugarCollections.unmodifiableSet(hashSet);
+    public sl4(ul4 ul4Var, Context context) {
+        this.d = ul4Var;
+        this.c = context;
     }
 
-    public static synchronized void c(File file) {
-        synchronized (sl4.class) {
-            if (file.exists()) {
-                if (file.isDirectory()) {
+    @Override // jf9
+    public final boolean D(kg9 kg9Var) {
+        return false;
+    }
+
+    @Override // of9
+    public final int b() {
+        ul4 ul4Var = this.d;
+        if (ul4Var.f.isEmpty()) {
+            return 0;
+        }
+        return ((int) Math.ceil(r0.size() / ul4Var.s)) + (!ul4Var.R ? 1 : 0);
+    }
+
+    @Override // of9
+    public final int d(int i) {
+        ul4 ul4Var = this.d;
+        return i < ((int) Math.ceil((double) (((float) ul4Var.f.size()) / ((float) ul4Var.s)))) ? 0 : 1;
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        ul4 ul4Var = this.d;
+        nl4 nl4Var = ul4Var.W;
+        ArrayList arrayList = ul4Var.f;
+        int i2 = kg9Var.f;
+        View view = kg9Var.a;
+        if (i2 != 0) {
+            if (i2 != 3) {
+                if (i2 == 1) {
+                    int ceil = (int) Math.ceil(arrayList.size() / ul4Var.s);
+                    byte b = ul4Var.s;
+                    ((kp4) view).w = b - ((ceil * b) - arrayList.size());
                     return;
                 }
-                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", str, null);
+                return;
+            }
+            xi3 xi3Var = (xi3) view;
+            xi3Var.w2 = i != b() - 1;
+            xa7 xa7Var = (xa7) arrayList.get(i);
+            boolean z = xi3Var.getMessage() != null && xi3Var.getMessage().j1() == xa7Var.j1();
+            xi3Var.R = ul4Var.t0;
+            xi3Var.d0(xa7.E0(xa7Var.k), xa7Var, xa7Var.k.date, false, false);
+            if (!ul4Var.s0.q()) {
+                xi3Var.c0(false, z);
+                return;
+            }
+            int j1 = xa7Var.j1();
+            nl4Var.a = xa7.E0(xa7Var.k);
+            nl4Var.b = j1;
+            xi3Var.c0(ul4Var.s0.b(nl4Var), z);
+            return;
+        }
+        yqa yqaVar = (yqa) view;
+        yqaVar.setItemsCount(ul4Var.s);
+        yqaVar.setIsFirst(i == 0);
+        int i3 = 0;
+        while (true) {
+            byte b2 = ul4Var.s;
+            if (i3 >= b2) {
+                yqaVar.requestLayout();
+                return;
+            }
+            int i4 = (b2 * i) + i3;
+            if (i4 < arrayList.size()) {
+                xa7 xa7Var2 = (xa7) arrayList.get(i4);
+                yqaVar.c(i3, arrayList.indexOf(xa7Var2), xa7Var2);
+                if (ul4Var.s0.q()) {
+                    int j12 = xa7Var2.j1();
+                    nl4Var.a = xa7.E0(xa7Var2.k);
+                    nl4Var.b = j12;
+                    yqaVar.b(i3, ul4Var.s0.b(nl4Var), true);
+                } else {
+                    yqaVar.b(i3, false, true);
                 }
-                file.delete();
+            } else {
+                yqaVar.c(i3, i4, null);
             }
-            if (!file.mkdirs()) {
-                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
-            }
+            i3++;
         }
     }
 
-    public static boolean d(File file) {
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                d(file2);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v10, types: [il4, kp4] */
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        Context context = this.c;
+        if (i == 0) {
+            yqa yqaVar = new yqa(context);
+            Paint paint = new Paint();
+            yqaVar.n = paint;
+            yqaVar.s = b6f.w0;
+            yqaVar.r = true;
+            paint.setColor(aje.v0(null, aje.ui, false));
+            yqaVar.b = new xa7[6];
+            yqaVar.a = new vqa[6];
+            yqaVar.c = new int[6];
+            for (int i2 = 0; i2 < 6; i2++) {
+                yqaVar.a[i2] = new vqa(yqaVar, context);
+                yqaVar.addView(yqaVar.a[i2]);
+                yqaVar.a[i2].setVisibility(4);
+                yqaVar.a[i2].setTag(Integer.valueOf(i2));
+                yqaVar.a[i2].setOnClickListener(new dja(yqaVar, (byte) 4));
+                yqaVar.a[i2].setOnLongClickListener(new ku(yqaVar, (byte) 18));
             }
+            yqaVar.setDelegate(new mk4(this));
+            frameLayout = yqaVar;
+        } else if (i != 2) {
+            ?? il4Var = new il4((byte) 1, context, this);
+            il4Var.setIsSingleCell(true);
+            il4Var.setViewType(2);
+            frameLayout = il4Var;
+        } else {
+            FrameLayout id5Var = new id5(context, null);
+            id5Var.setBackgroundColor(aje.v0(null, aje.Y6, false) & (-218103809));
+            frameLayout = id5Var;
         }
-        return file.delete();
-    }
-
-    public static List e(Object[] objArr) {
-        return objArr == null ? Collections.EMPTY_LIST : Arrays.asList(objArr);
-    }
-
-    public final void a(String str) {
-        File file = new File((File) this.b, str);
-        if (file.exists() && d(file)) {
-            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str2, null);
-            }
-        }
-    }
-
-    public final File b(String str, String str2) {
-        File file = new File((File) this.d, str);
-        file.mkdirs();
-        return new File(file, str2);
-    }
-
-    @Override // jd9
-    public final Object get() {
-        return new l1b((rsa) ((id9) this.a).get(), (ora) ((id9) this.b).get(), (nra) ((id9) this.c).get(), (eud) ((id9) this.d).get(), (kc3) ((id9) this.e).get(), (l49) ((id9) this.f).get(), (b23) ((yo4) this.h).b);
-    }
-
-    public sl4(String str, sl4 sl4Var, fa7 fa7Var) {
-        this.d = new lq4(this, false);
-        this.e = new lq4(this, true);
-        this.f = new xs4((byte) 3);
-        this.h = new AtomicMarkableReference(null, false);
-        this.a = str;
-        this.b = new us7(sl4Var);
-        this.c = fa7Var;
+        return ss6.i(frameLayout, frameLayout, -1, -2);
     }
 }

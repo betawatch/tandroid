@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.util.Date;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class DateTimeWithZone {
     private static final long MAX_ZONE_OFFSET_SECONDS = 64800;
@@ -21,18 +21,18 @@ public final class DateTimeWithZone {
 
     public static DateTimeWithZone create(long j, int i, String str) {
         if (j < 0) {
-            no6.j("Time since epoch must be greater than or equal to zero");
+            ji6.l("Time since epoch must be greater than or equal to zero");
             return null;
         }
         if (Math.abs(i) > MAX_ZONE_OFFSET_SECONDS) {
-            no6.j("Zone offset not in valid range: -18:00 to +18:00");
+            ji6.l("Zone offset not in valid range: -18:00 to +18:00");
             return null;
         }
         Objects.requireNonNull(str);
         if (!str.isEmpty()) {
             return new DateTimeWithZone(j, i, str);
         }
-        no6.j("The time zone short name can not be null or empty");
+        ji6.l("The time zone short name can not be null or empty");
         return null;
     }
 
@@ -71,7 +71,7 @@ public final class DateTimeWithZone {
         sb.append(")  zone offset (s): ");
         sb.append(this.mZoneOffsetSeconds);
         sb.append(", zone: ");
-        return w50.k(sb, this.mZoneShortName, "]");
+        return h50.k(sb, this.mZoneShortName, "]");
     }
 
     private DateTimeWithZone(long j, int i, String str) {
@@ -85,11 +85,11 @@ public final class DateTimeWithZone {
             Objects.requireNonNull(timeZone);
             return create(j, (int) (timeZone.getOffset(j) / 1000), timeZone.getDisplayName(false, 0));
         }
-        no6.j("timeSinceEpochMillis must be greater than or equal to zero");
+        ji6.l("timeSinceEpochMillis must be greater than or equal to zero");
         return null;
     }
 
     public static DateTimeWithZone create(ZonedDateTime zonedDateTime) {
-        return be3.a(zonedDateTime);
+        return fb3.a(zonedDateTime);
     }
 }

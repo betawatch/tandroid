@@ -1,53 +1,243 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Stack;
+import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kx extends ia8 {
-    public final /* synthetic */ mx c;
+public final class kx implements mhe, fp7, zde {
+    public SpannableStringBuilder H;
+    public int I = -1;
+    public int J = -1;
+    public int K = -1;
+    public jn L;
+    public ArrayList M;
+    public Stack N;
+    public AtomicReference O;
+    public View P;
+    public final kp5 a;
+    public View b;
+    public boolean c;
+    public StaticLayout d;
+    public ad6 e;
+    public ad6 f;
+    public ad6 h;
+    public TL_iv.PageBlock n;
+    public TL_iv.RichText r;
+    public int s;
+    public int w;
+    public int x;
+    public CharSequence y;
 
-    public kx(mx mxVar) {
-        this.c = mxVar;
+    public kx(kp5 kp5Var) {
+        this.a = kp5Var;
     }
 
-    @Override // ia8
+    @Override // mhe
+    public final Layout a() {
+        return this.d;
+    }
+
+    @Override // zde
     public final int b() {
-        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
-        if (pageblockslideshow == null) {
-            return 0;
-        }
-        return pageblockslideshow.items.size();
+        return 0;
     }
 
-    @Override // ia8
-    public final int c(Object obj) {
-        return this.c.e.items.contains(((jx) obj).a) ? -1 : -2;
+    @Override // mhe
+    public final Rect c() {
+        return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ia8
-    public final Object e(ane aneVar, int i) {
-        ux uxVar;
-        mx mxVar = this.c;
-        bz bzVar = mxVar.y;
-        o oVar = mxVar.H;
-        TL_iv.PageBlock pageBlock = mxVar.e.items.get(i);
-        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-            zw zwVar = new zw(mxVar.getContext(), oVar, bzVar, 1);
-            zwVar.a((TL_iv.pageBlockPhoto) pageBlock, bzVar.I.cached_page, false, true);
-            uxVar = zwVar;
+    @Override // zde
+    public final void d(Canvas canvas, View view) {
+        float width;
+        Object obj;
+        TL_iv.RichText richText;
+        this.c = true;
+        this.b = view;
+        kp5 kp5Var = this.a;
+        float f = 0.0f;
+        if (kp5Var.I.isEmpty()) {
+            this.h = null;
         } else {
-            ux uxVar2 = new ux(mxVar.getContext(), oVar, bzVar, 1);
-            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
-            uxVar2.b(pageblockvideo, (vx) oVar.H.f(pageblockvideo.video_id), false, true);
-            uxVar = uxVar2;
+            wx wxVar = (wx) kp5Var.I.get(kp5Var.K);
+            if (wxVar.c != this.n || ((obj = wxVar.b) != (richText = this.r) && (!(obj instanceof String) || richText != null))) {
+                this.h = null;
+            } else if (-1 != wxVar.a) {
+                ad6 ad6Var = new ad6(true);
+                this.h = ad6Var;
+                ad6Var.n = false;
+                ad6Var.d(this.d, wxVar.a, 0.0f);
+                this.h.o = 0;
+                StaticLayout staticLayout = this.d;
+                int i = wxVar.a;
+                staticLayout.getSelectionPath(i, kp5Var.J.length() + i, this.h);
+                this.h.n = true;
+            }
         }
-        aneVar.addView(uxVar);
-        jx jxVar = new jx();
-        jxVar.b = uxVar;
-        jxVar.a = pageBlock;
-        return jxVar;
+        ad6 ad6Var2 = this.h;
+        if (ad6Var2 != null) {
+            canvas.drawPath(ad6Var2, l.D1);
+        }
+        ad6 ad6Var3 = this.e;
+        if (ad6Var3 != null) {
+            canvas.drawPath(ad6Var3, l.C1);
+        }
+        ad6 ad6Var4 = this.f;
+        if (ad6Var4 != null) {
+            canvas.drawPath(ad6Var4, l.E1);
+        }
+        if (kp5Var.c.h(canvas, this)) {
+            view.invalidate();
+        }
+        if (kp5Var.d == this && kp5Var.b == null && kp5Var.h) {
+            int lineCount = this.d.getLineCount();
+            StaticLayout staticLayout2 = this.d;
+            if (lineCount == 1) {
+                width = staticLayout2.getLineWidth(0);
+                f = this.d.getLineLeft(0);
+            } else {
+                width = staticLayout2.getWidth();
+            }
+            canvas.drawRect((-nm.M(2.0f)) + f, 0.0f, f + width + nm.M(2.0f), this.d.getHeight(), l.B1);
+        }
+        ArrayList arrayList = this.M;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.d.draw(canvas);
+        } else {
+            pxa.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
+        }
+        this.c = false;
+    }
+
+    @Override // fp7
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // fp7
+    public final View f() {
+        View view = this.P;
+        return view != null ? view : this.b;
+    }
+
+    @Override // fp7
+    public final String g() {
+        return null;
+    }
+
+    @Override // mhe
+    public final CharSequence getPrefix() {
+        return this.y;
+    }
+
+    @Override // mhe
+    public final int getRow() {
+        return this.x;
+    }
+
+    @Override // mhe
+    public final CharSequence getText() {
+        return this.d.getText();
+    }
+
+    @Override // mhe
+    public final int getX() {
+        return this.s;
+    }
+
+    @Override // mhe
+    public final int getY() {
+        return this.w;
+    }
+
+    @Override // zde
+    public final void h(View view) {
+        if (view == null) {
+            view = this.P;
+        }
+        nn.release(view, this.L);
+        this.P = null;
+    }
+
+    @Override // zde
+    public final void i(int i) {
+        this.x = i;
+    }
+
+    @Override // zde
+    public final void j(int i) {
+        this.w = i;
+    }
+
+    @Override // zde
+    public final void k(View view) {
+        this.P = view;
+        StaticLayout staticLayout = this.d;
+        if (staticLayout != null) {
+            this.L = nn.update(0, view, false, this.L, staticLayout);
+        }
+    }
+
+    @Override // zde
+    public final void l(int i) {
+        this.s = i;
+    }
+
+    public final int m() {
+        int i = this.I;
+        if (i != -1) {
+            return i;
+        }
+        this.I = this.d.getWidth();
+        int i2 = 0;
+        while (true) {
+            int lineCount = this.d.getLineCount();
+            int i3 = this.I;
+            if (i2 >= lineCount) {
+                return i3;
+            }
+            this.I = Math.min(i3, (int) this.d.getLineLeft(i2));
+            i2++;
+        }
+    }
+
+    public final int n() {
+        int i = this.J;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        this.J = 0;
+        while (true) {
+            int lineCount = this.d.getLineCount();
+            int i3 = this.J;
+            if (i2 >= lineCount) {
+                return i3;
+            }
+            this.J = Math.max(i3, (int) this.d.getLineRight(i2));
+            i2++;
+        }
+    }
+
+    public final int o() {
+        int i = this.K;
+        if (i != -1) {
+            return i;
+        }
+        this.K = 0;
+        if (this.d.getLineCount() > 0) {
+            this.K = Math.max(this.K, (int) this.d.getLineRight(r1.getLineCount() - 1));
+        }
+        return this.K;
     }
 }

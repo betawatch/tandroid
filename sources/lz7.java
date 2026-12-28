@@ -1,89 +1,86 @@
 // default package
 
-import android.view.View;
+import java.lang.reflect.Modifier;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lz7 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k08 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class lz7 {
+    public static final Logger a = Logger.getLogger(lz7.class.getName());
+    public static final HashMap b = new HashMap();
 
-    public /* synthetic */ lz7(k08 k08Var, byte b) {
-        this.a = b;
-        this.b = k08Var;
+    static {
+        HashSet hashSet = new HashSet();
+        hashSet.add(bc3.class);
+        hashSet.add(d0a.class);
+        hashSet.add(rh0.class);
+        hashSet.add(jb4.class);
+        hashSet.add(kz7.class);
+        hashSet.add(f39.class);
+        hashSet.add(b60.class);
+        hashSet.add(kb4.class);
+        hashSet.add(pw3.class);
+        hashSet.add(sb3.class);
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Class cls = (Class) it.next();
+            di3 di3Var = (di3) cls.getAnnotation(di3.class);
+            int[] tags = di3Var.tags();
+            int objectTypeIndication = di3Var.objectTypeIndication();
+            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
+            if (map == null) {
+                map = new HashMap();
+            }
+            for (int i : tags) {
+                map.put(Integer.valueOf(i), cls);
+            }
+            b.put(Integer.valueOf(objectTypeIndication), map);
+        }
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        f08 f08Var;
-        byte b = this.a;
-        byte b2 = 4;
-        k08 k08Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !k08Var.h) {
-                    an.i3(new kz7(k08Var, b2), 420L);
-                    break;
-                }
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !k08Var.h) {
-                    an.i3(new kz7(k08Var, b2), 420L);
-                    k08Var.y1(1, true);
-                    break;
-                }
-                break;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = k08Var.d;
-                if (!k08Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    k08Var.g2(k08Var.b[0]);
-                    k08Var.h2(true);
-                    break;
-                }
-                break;
-            case 3:
-                k08Var.u1((String) obj);
-                break;
-            case 4:
-                k08Var.getClass();
-                Integer z = Utilities.z((String) obj);
-                HashSet hashSet2 = k08Var.o0;
-                if (!hashSet2.remove(z)) {
-                    hashSet2.add(z);
-                }
-                k08Var.g2(k08Var.b[1]);
-                k08Var.h2(true);
-                break;
-            case 5:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!k08Var.h && (f08Var = k08Var.b[0].h) != null) {
-                    for (int i = 0; i < f08Var.getChildCount(); i++) {
-                        View childAt = f08Var.getChildAt(i);
-                        if (childAt instanceof ph4) {
-                            ph4 ph4Var = (ph4) childAt;
-                            if (ph4Var.getMessage() != null && ph4Var.getMessage().k == message) {
-                                ph4Var.D(true);
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                HashSet hashSet3 = k08Var.x0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                k08Var.g2(k08Var.b[0]);
-                k08Var.h2(true);
-                break;
+    public static rh0 a(int i, ByteBuffer byteBuffer) {
+        rh0 u4fVar;
+        int i2 = lph.i(byteBuffer);
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = b;
+        Map map = (Map) hashMap.get(valueOf);
+        if (map == null) {
+            map = (Map) hashMap.get(-1);
         }
+        Class cls = (Class) map.get(Integer.valueOf(i2));
+        Logger logger = a;
+        if (cls == null || cls.isInterface() || Modifier.isAbstract(cls.getModifiers())) {
+            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
+            u4fVar = new u4f();
+        } else {
+            try {
+                u4fVar = (rh0) cls.newInstance();
+            } catch (Exception e) {
+                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
+                wte.l(e);
+                return null;
+            }
+        }
+        u4fVar.a = i2;
+        int a2 = lph.a(byteBuffer.get());
+        u4fVar.b = a2 & yv7.K1;
+        int i3 = 1;
+        while ((a2 >>> 7) == 1) {
+            a2 = lph.a(byteBuffer.get());
+            i3++;
+            u4fVar.b = (u4fVar.b << 7) | (a2 & yv7.K1);
+        }
+        u4fVar.c = i3;
+        ByteBuffer slice = byteBuffer.slice();
+        slice.limit(u4fVar.b);
+        u4fVar.b(slice);
+        byteBuffer.position(byteBuffer.position() + u4fVar.b);
+        return u4fVar;
     }
 }

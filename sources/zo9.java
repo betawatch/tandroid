@@ -1,13 +1,31 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zo9 implements Serializable {
-    public long a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class zo9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final v67 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public zo9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, v67 v67Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = v67Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

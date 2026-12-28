@@ -1,29 +1,21 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class et7 {
-    public final SparseArray a;
-    public n44 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class et7 implements e8f {
+    public final /* synthetic */ st7 a;
+    public final /* synthetic */ boolean b;
 
-    public et7(int i) {
-        this.a = new SparseArray(i);
+    public /* synthetic */ et7(st7 st7Var, boolean z) {
+        this.a = st7Var;
+        this.b = z;
     }
 
-    public final void a(n44 n44Var, int i, int i2) {
-        int a = n44Var.a(i);
-        SparseArray sparseArray = this.a;
-        et7 et7Var = (et7) sparseArray.get(a);
-        if (et7Var == null) {
-            et7Var = new et7(1);
-            sparseArray.put(n44Var.a(i), et7Var);
-        }
-        if (i2 > i) {
-            et7Var.a(n44Var, i + 1, i2);
-        } else {
-            et7Var.b = n44Var;
-        }
+    @Override // e8f
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.p1((Context) obj, z);
     }
 }

@@ -1,71 +1,197 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class boe {
-    public static final boe k;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float[] g;
-    public final float h;
-    public final float i;
-    public final float j;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        float c = (float) ((fa3.c() * 63.66197723675813d) / 100.0d);
-        float[] fArr = fa3.c;
-        float f = fArr[0];
-        float[][] fArr2 = fa3.a;
-        float[] fArr3 = fArr2[0];
-        float f2 = fArr3[0] * f;
-        float f3 = fArr[1];
-        float f4 = (fArr3[1] * f3) + f2;
-        float f5 = fArr[2];
-        float f6 = (fArr3[2] * f5) + f4;
-        float[] fArr4 = fArr2[1];
-        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
-        float[] fArr5 = fArr2[2];
-        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
-        float B = uwb.B((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
-        double d = B;
-        if (d > 1.0d) {
-            B = 1.0f;
-        } else if (d < 0.0d) {
-            B = 0.0f;
-        }
-        float[] fArr6 = {(((100.0f / f6) * B) + 1.0f) - B, (((100.0f / f7) * B) + 1.0f) - B, (((100.0f / f8) * B) + 1.0f) - B};
-        float f9 = 1.0f / ((5.0f * c) + 1.0f);
-        float C = uwb.C(f9, f9, f9, f9);
-        float f10 = 1.0f - C;
-        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (C * c);
-        float c2 = fa3.c() / fArr[1];
-        double d2 = c2;
-        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
-        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
-        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
-        float f11 = fArr7[0];
-        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
-        float f13 = fArr7[1];
-        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
-        float f15 = fArr7[2];
-        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
-        k = new boe(c2, uwb.A(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class boe extends e implements uv7 {
+    public t4f a;
+    public LinearLayout b;
+    public aa5 c;
+    public boolean d;
+    public String e;
+    public String f;
+    public boolean h;
+    public String n;
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ki6.M0(2131743563, null));
+        byte b = 24;
+        this.simpleActionBar.setActionBarMenuOnItemClick(new uv8(this, b));
+        tta a = this.simpleActionBar.E().a(1, R.drawable.outline_header_search);
+        a.N();
+        a.H0 = new s30(this, b);
+        a.setSearchFieldHint(ki6.M0(2131745398, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        t4f t4fVar = new t4f(this, new o7b(this, (byte) 8), new uce((Object) this, (byte) 6), null);
+        this.a = t4fVar;
+        t4fVar.z1();
+        this.a.setSectionsDrawBackground(true);
+        frameLayout.addView(this.a, nqh.c(-1.0f, -1));
+        this.a.setOnScrollListener(new hsa(this, (byte) 11));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        this.b.setMinimumHeight(nm.M(500.0f));
+        cg0 cg0Var = new cg0(context);
+        cg0Var.getImageReceiver().C1 = false;
+        sy6.e0(this.currentAccount).g2(cg0Var, "RestrictedEmoji", "🌖", "130_130");
+        this.b.addView(cg0Var, nqh.t(yv7.N1, yv7.N1, 49, 0, 42, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setText(ki6.M0(2131743564, null));
+        cke.X(textView, aje.s6, this.resourceProvider);
+        textView.setTextSize(1, 15.0f);
+        this.b.addView(textView, nqh.t(-2, -2, 49, 0, 0, 0, 0));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public boe(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
-        this.f = f;
-        this.a = f2;
-        this.b = f3;
-        this.c = f4;
-        this.d = f5;
-        this.e = f6;
-        this.g = fArr;
-        this.h = f7;
-        this.i = f8;
-        this.j = f9;
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        t4f t4fVar;
+        o4f o4fVar;
+        if (i != yv7.x3 || (t4fVar = this.a) == null || (o4fVar = t4fVar.j3) == null) {
+            return;
+        }
+        o4fVar.O(true);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final kf9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(ArrayList arrayList, o4f o4fVar) {
+        boolean z = this.d && !TextUtils.isEmpty(this.e);
+        coe b = coe.b(this.currentAccount);
+        ArrayList arrayList2 = b.d;
+        if (!z) {
+            o4fVar.V();
+            String M0 = ki6.M0(2131743567, null);
+            d3f d3fVar = new d3f(9);
+            d3fVar.d = -1;
+            d3fVar.m = M0;
+            d3fVar.N(this.h);
+            arrayList.add(d3fVar);
+            o4fVar.U();
+            arrayList.add(d3f.E(ki6.a0(null, null, 2131743566, b.e(this.n, true))));
+        }
+        o4fVar.V();
+        if (!z) {
+            arrayList.add(d3f.v(ki6.M0(2131743565, null)));
+        }
+        boolean z2 = true;
+        int i = 0;
+        while (true) {
+            b.g();
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            b.g();
+            ksc kscVar = (ksc) arrayList2.get(i);
+            CharSequence d = coe.d(kscVar, false);
+            if (z) {
+                String replace = nm.N3(kscVar.name).toLowerCase().replace("/", " ");
+                String lowerCase = nm.N3(this.e).toLowerCase();
+                if (g59.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
+                    d = nm.y1(d, this.e, this.resourceProvider);
+                } else {
+                    i++;
+                }
+            }
+            String f = coe.f(kscVar);
+            d3f d3fVar2 = new d3f(10);
+            d3fVar2.d = i;
+            d3fVar2.m = d;
+            d3fVar2.o = f;
+            d3fVar2.N(TextUtils.equals(kscVar.id, this.n));
+            d3fVar2.g = !this.h || z;
+            arrayList.add(d3fVar2);
+            z2 = false;
+            i++;
+        }
+        o4fVar.U();
+        if (z2) {
+            arrayList.add(d3f.m(this.b));
+        } else {
+            arrayList.add(d3f.E(null));
+        }
+    }
+
+    public final void i0(d3f d3fVar, View view) {
+        if (d3fVar.d == -1) {
+            boolean z = this.h;
+            this.h = !z;
+            if (!z) {
+                String str = this.f;
+                this.n = str;
+                aa5 aa5Var = this.c;
+                if (aa5Var != null) {
+                    aa5Var.a(str);
+                }
+            }
+            ((xfe) view).setChecked(this.h);
+            this.a.j3.O(true);
+            return;
+        }
+        if (view.isEnabled()) {
+            coe b = coe.b(this.currentAccount);
+            ArrayList arrayList = b.d;
+            int i = d3fVar.d;
+            if (i >= 0) {
+                b.g();
+                if (i < arrayList.size()) {
+                    b.g();
+                    ksc kscVar = (ksc) arrayList.get(d3fVar.d);
+                    this.h = false;
+                    String str2 = kscVar.id;
+                    this.n = str2;
+                    aa5 aa5Var2 = this.c;
+                    if (aa5Var2 != null) {
+                        aa5Var2.a(str2);
+                    }
+                    if (this.d) {
+                        this.simpleActionBar.y(true);
+                    }
+                    this.a.j3.O(true);
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        String c = coe.b(this.currentAccount).c();
+        this.f = c;
+        this.h = TextUtils.equals(c, this.n);
+        getNotificationCenter().b(this, yv7.x3);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, yv7.x3);
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

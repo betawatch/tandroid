@@ -1,30 +1,23 @@
 // default package
 
-import android.content.Context;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h74 extends wh6 {
-    public final /* synthetic */ int r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h74 extends mw5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h74(Context context, int i) {
-        super(context);
-        this.r = i;
+    @Override // mw5
+    public final wp6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(qo5.a(a));
+        }
+        return null;
     }
 
-    @Override // wh6
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
-    }
-
-    @Override // wh6
-    public final int m(int i) {
-        return super.m(i) << 4;
-    }
-
-    @Override // wh6
-    public final int p() {
-        return -1;
+    @Override // mw5
+    public final char c() {
+        return '&';
     }
 }

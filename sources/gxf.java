@@ -1,12 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class gxf {
-    public static Drawable a(Context context, int i) {
-        return du9.d().g(context, i);
+public final class gxf {
+    public static final v5a c = new v5a((byte) 26);
+    public final hxf a;
+    public final int b;
+
+    public gxf(hxf hxfVar, int i) {
+        this.a = hxfVar;
+        this.b = i;
     }
 }

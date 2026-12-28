@@ -1,36 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c6e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xfe b;
-    public final /* synthetic */ String c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ c6e(xfe xfeVar, String str, byte b) {
-        this.a = b;
-        this.b = xfeVar;
-        this.c = str;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class c6e extends TLMethod {
+    public long gift_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        yfd yfdVar;
+        if (1038213101 != i) {
+            yfdVar = null;
+        } else {
+            yfdVar = new yfd();
+            yfdVar.sample_attributes = new ArrayList<>();
+            yfdVar.prices = new ArrayList<>();
+            yfdVar.next_prices = new ArrayList<>();
+        }
+        return (yfd) TLObject.TLdeserialize("payments.starGiftUpgradePreview", yfdVar, inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        xfe xfeVar = this.b;
-        switch (b) {
-            case 0:
-                xfeVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                xfeVar.a(null, str);
-                break;
-            case 2:
-                xfeVar.a(null, str);
-                break;
-            default:
-                xfeVar.a(null, str);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGiftUpgradePreview";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1667580751);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

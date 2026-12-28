@@ -1,25 +1,22 @@
 // default package
 
-import java.util.LinkedHashSet;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h84 extends i84 {
+    public final tne c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h84 implements Runnable {
-    public final /* synthetic */ i84 a;
-
-    public h84(i84 i84Var) {
-        this.a = i84Var;
+    public h84(long j, tne tneVar) {
+        super(j);
+        this.c = tneVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        d34 d34Var = new d34(this, str, (byte) 6);
-        if (o24.d(str)) {
-            clb.J3.c(aee.w0, str, new ow1(linkedHashSet, d34Var, (byte) 20));
-        } else {
-            d34Var.run();
-        }
+        this.c.run();
+    }
+
+    @Override // i84
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

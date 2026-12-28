@@ -1,43 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class a5b extends FrameLayout {
-    public final z4b a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final /* synthetic */ c5b e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a5b implements d8f {
+    public final /* synthetic */ o5b a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ w7f e;
+    public final /* synthetic */ Context f;
+    public final /* synthetic */ wie g;
+    public final /* synthetic */ dwb h;
+    public final /* synthetic */ String i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a5b(c5b c5bVar, Context context) {
-        super(context);
-        this.e = c5bVar;
-        setVisibility(4);
-        z4b z4bVar = new z4b(c5bVar, context, (byte) 1);
-        this.a = z4bVar;
-        addView(z4bVar, new FrameLayout.LayoutParams(0, 0, 51));
+    public /* synthetic */ a5b(o5b o5bVar, long j, int i, boolean[] zArr, w7f w7fVar, Context context, wie wieVar, dwb dwbVar, String str) {
+        this.a = o5bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = w7fVar;
+        this.f = context;
+        this.g = wieVar;
+        this.h = dwbVar;
+        this.i = str;
     }
 
-    public final void a() {
-        if (this.e.P == null) {
+    @Override // d8f
+    public final void a(Object obj) {
+        d8f d8fVar = (d8f) obj;
+        o5b o5bVar = this.a;
+        long j = o5bVar.f.amount;
+        long j2 = this.b;
+        boolean[] zArr = this.d;
+        w7f w7fVar = this.e;
+        dwb dwbVar = this.h;
+        String str = this.i;
+        if (j >= j2) {
+            o5bVar.Z(str, dwbVar, new s3b(d8fVar, zArr, w7fVar));
             return;
         }
-        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
-    }
-
-    public final void b() {
-        z4b z4bVar;
-        setVisibility(((!this.d || (z4bVar = this.e.P) == null) ? 4 : z4bVar.getVisibility()) == 0 ? 0 : 4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+        boolean p5 = gj7.w1(this.c).p5();
+        Context context = this.f;
+        wie wieVar = this.g;
+        if (p5) {
+            boolean[] zArr2 = {false};
+            h7b h7bVar = new h7b(context, wieVar, j2, 1, dwbVar.title, new xg7((Object) o5bVar, (Object) zArr2, (Object) str, (Object) dwbVar, (Object) zArr, (Object) w7fVar, (Object) d8fVar, (byte) 18), 0L);
+            h7bVar.setOnDismissListener(new dw0(o5bVar, d8fVar, zArr2, zArr, w7fVar, (byte) 3));
+            h7bVar.show();
+            return;
+        }
+        if (d8fVar != null) {
+            d8fVar.a(Boolean.FALSE);
+        }
+        if (!zArr[0]) {
+            w7fVar.a("cancelled", 0L);
+            zArr[0] = true;
+        }
+        o5b.d0(context, wieVar);
     }
 }

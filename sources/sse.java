@@ -1,59 +1,123 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sse implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class sse extends LinearLayout implements tie {
+    public final wie a;
+    public final cg0 b;
+    public final kd6 c;
+    public final kd6 d;
+    public int e;
+    public int f;
 
-    public /* synthetic */ sse(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public sse(Context context, wie wieVar) {
+        super(context);
+        this.e = 90;
+        this.a = wieVar;
+        setOrientation(1);
+        cg0 cg0Var = new cg0(context);
+        this.b = cg0Var;
+        cg0Var.getImageReceiver().M(1);
+        cg0Var.getImageReceiver().L(1);
+        cg0Var.setOnClickListener(new dja(this, (byte) 29));
+        addView(cg0Var, nqh.t(90, 90, 17, 0, 9, 0, 9));
+        kd6 kd6Var = new kd6(context, null);
+        this.c = kd6Var;
+        kd6Var.setTextSize(1, 20.0f);
+        kd6Var.setGravity(17);
+        kd6Var.setTypeface(nm.o());
+        kd6Var.setTextAlignment(4);
+        addView(kd6Var, nqh.t(-1, -2, 17, 48, 0, 48, 10));
+        kd6 kd6Var2 = new kd6(context, null);
+        this.d = kd6Var2;
+        kd6Var2.setTextSize(1, 14.0f);
+        kd6Var2.setGravity(17);
+        kd6Var2.setTextAlignment(4);
+        addView(kd6Var2, nqh.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        kce kceVar;
-        byte b;
-        byte b2 = this.a;
-        Object obj2 = this.b;
-        switch (b2) {
-            case 0:
-                ((xse) ((e4f) obj2).e).n(obj);
-                break;
-            case 1:
-                an.h3(new pse((gye) obj2, (TLRPC.UserFull) obj, (byte) 17));
-                break;
-            case 2:
-                kye kyeVar = (kye) obj2;
-                byte b3 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
-                if (kyeVar.a != b3) {
-                    kyeVar.a = b3;
-                    kyeVar.h0(kyeVar.getParentActivity());
-                    kyeVar.l0();
-                    kyeVar.h.setText(kyeVar.s != null ? oo6.V(null, null, 2131742535, Integer.valueOf(b3)) : oo6.V(null, null, 2131742533, Integer.valueOf(b3)));
-                    break;
-                }
-                break;
-            case 3:
-                a3f a3fVar = (a3f) obj2;
-                a3fVar.r = ((ArrayList) obj).size();
-                za zaVar = a3fVar.a;
-                if (zaVar != null && (kceVar = zaVar.j3) != null && zaVar.K) {
-                    kceVar.O(true);
-                    break;
-                }
-                break;
-            default:
-                p8f p8fVar = (p8f) obj2;
-                if (((ja6) obj) == ja6.d && ((b = p8fVar.s) == 2 || b == 3)) {
-                    p8fVar.s = (byte) 1;
-                }
-                p8fVar.h.run();
-                break;
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        kd6 kd6Var = this.c;
+        kd6Var.setText(charSequence);
+        kd6Var.setVisibility(0);
+        kd6 kd6Var2 = this.d;
+        kd6Var2.setText(charSequence2);
+        kd6Var2.setMaxWidth(ym5.a(charSequence2, kd6Var2.getPaint()));
+        kd6Var2.requestLayout();
+        updateColors();
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.Rc));
+        hashSet.add(Integer.valueOf(aje.v6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            pa9 pa9Var = new pa9(i, nm.M(90.0f), nm.M(90.0f));
+            cg0 cg0Var = this.b;
+            cg0Var.setImageDrawable(pa9Var);
+            cg0Var.getImageReceiver().L(2);
         }
+    }
+
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
+        }
+    }
+
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            cg0 cg0Var = this.b;
+            cg0Var.c();
+            this.f = i;
+            cg0Var.setImageResource(i);
+        }
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        kd6 kd6Var = this.d;
+        kd6Var.setText(charSequence);
+        kd6Var.setMaxWidth(ym5.a(charSequence, kd6Var.getPaint()));
+        kd6Var.requestLayout();
+        updateColors();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        int i = aje.A6;
+        wie wieVar = this.a;
+        int u0 = aje.u0(i, wieVar);
+        kd6 kd6Var = this.c;
+        kd6Var.setTextColor(u0);
+        int i2 = aje.Rc;
+        kd6Var.setLinkTextColor(aje.u0(i2, wieVar));
+        if (kd6Var.getVisibility() != 0) {
+            i = aje.v6;
+        }
+        int u02 = aje.u0(i, wieVar);
+        kd6 kd6Var2 = this.d;
+        kd6Var2.setTextColor(u02);
+        kd6Var2.setLinkTextColor(aje.u0(i2, wieVar));
+        int i3 = this.e;
+        this.b.setLayoutParams(nqh.t(i3, i3, 17, 0, kd6Var.getVisibility() == 0 ? 0 : 9, 0, 9));
     }
 }

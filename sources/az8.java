@@ -1,32 +1,45 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class az8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dz8 b;
+public final class az8 extends ProfileStoriesView {
+    public final /* synthetic */ Context x0;
+    public final /* synthetic */ ProfileActivity y0;
 
-    public /* synthetic */ az8(dz8 dz8Var, byte b) {
-        this.a = b;
-        this.b = dz8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public az8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, sx5 sx5Var, yy8 yy8Var, wie wieVar, Context context2) {
+        super(context, i, j, z, sx5Var, yy8Var, wieVar);
+        this.y0 = profileActivity;
+        this.x0 = context2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dz8 dz8Var = this.b;
-        switch (b) {
-            case 0:
-                dz8Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dz8Var.c(true);
-                break;
-            default:
-                dz8Var.getClass();
-                dz8Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dz8Var.c(true);
-                break;
+    @Override // org.telegram.ui.Stories.ProfileStoriesView
+    public final void e(p77 p77Var) {
+        nic nicVar;
+        nic nicVar2;
+        ProfileActivity profileActivity = this.y0;
+        long a = profileActivity.a();
+        deb S1 = profileActivity.getMessagesController().S1();
+        boolean J = S1.J(a);
+        Context context = this.x0;
+        if (J || S1.L(a) || S1.P(a)) {
+            profileActivity.getOrCreateStoryViewer().H(context, a, p77Var);
+            return;
+        }
+        rzc rzcVar = profileActivity.z2;
+        if (rzcVar != null && (nicVar2 = rzcVar.stories) != null && !nicVar2.stories.isEmpty() && profileActivity.h1 != profileActivity.getUserConfig().n) {
+            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.z2.stories, p77Var);
+            return;
+        }
+        vub vubVar = profileActivity.y2;
+        if (vubVar == null || (nicVar = vubVar.stories) == null || nicVar.stories.isEmpty()) {
+            profileActivity.g2();
+        } else {
+            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.y2.stories, p77Var);
         }
     }
 }

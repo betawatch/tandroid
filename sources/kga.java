@@ -1,54 +1,82 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class kga extends dw2 implements x18 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(kga.class, "cleanedAndPointers$volatile");
-    public static final /* synthetic */ long f = cz.a.objectFieldOffset(kga.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile /* synthetic */ int cleanedAndPointers$volatile;
-    public final long d;
+public final class kga implements x0a {
+    public final x0a a;
+    public final int b;
+    public long c;
+    public final /* synthetic */ lga d;
 
-    public kga(long j, kga kgaVar, int i) {
-        super(kgaVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
+    public kga(lga lgaVar, x0a x0aVar, int i) {
+        this.d = lgaVar;
+        this.a = x0aVar;
+        this.b = i;
     }
 
-    @Override // dw2
-    public final boolean d() {
-        return cz.a.getIntVolatile(this, f) == g() && c() != null;
+    @Override // x0a
+    public final Surface a() {
+        return this.a.a();
     }
 
-    public final boolean f() {
-        return e.addAndGet(this, -65536) == g() && c() != null;
+    @Override // x0a
+    public final wb3 b() {
+        return this.a.b();
     }
 
-    public abstract int g();
+    @Override // x0a
+    public final int d() {
+        return this.a.d();
+    }
 
-    public abstract void h(int i, b23 b23Var);
+    @Override // x0a
+    public final int e(Bitmap bitmap, jv2 jv2Var) {
+        return this.a.e(bitmap, jv2Var.a());
+    }
 
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
+    @Override // x0a
+    public final void f() {
+        lga lgaVar = this.d;
+        AtomicInteger atomicInteger = lgaVar.k;
+        atomicInteger.decrementAndGet();
+        if (lgaVar.j()) {
+            this.a.f();
+        } else if (atomicInteger.get() == 0) {
+            lgaVar.f.f(new i7a(this, (byte) 14));
         }
     }
 
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
-            }
-            kga kgaVar = this;
-            if (unsafe.compareAndSwapInt(kgaVar, j, intVolatile, intVolatile + 65536)) {
+    @Override // x0a
+    public final boolean g() {
+        x0a x0aVar = this.a;
+        wb3 b = x0aVar.b();
+        b.getClass();
+        if (b.isEndOfStream()) {
+            lga lgaVar = this.d;
+            lgaVar.k.decrementAndGet();
+            if (!lgaVar.j()) {
+                if (this.b == 1 && lgaVar.p) {
+                    evh.q(x0aVar.g());
+                } else {
+                    b.clear();
+                    b.e = 0L;
+                }
+                if (lgaVar.k.get() == 0) {
+                    lgaVar.f.f(new i7a(this, (byte) 14));
+                }
                 return true;
             }
-            this = kgaVar;
         }
+        evh.q(x0aVar.g());
+        return true;
+    }
+
+    @Override // x0a
+    public final boolean h(long j) {
+        return this.a.h(j);
     }
 }

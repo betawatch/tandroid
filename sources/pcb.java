@@ -1,134 +1,215 @@
 // default package
 
-import android.graphics.Typeface;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class pcb {
-    public final Runnable a;
-    public ocb b;
-    public ocb c;
-    public ocb d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final ocb h;
-    public final ocb i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final go m;
-    public int n = -1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pcb extends jf9 {
+    public final Context c;
+    public int d;
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public int h;
+    public int n;
+    public final /* synthetic */ tcb r;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pcb(Runnable runnable, ArrayList arrayList, ocb ocbVar, ocb ocbVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = ocbVar;
-        this.i = ocbVar2;
-        this.j = f;
-        this.k = i;
-        go goVar = new go(runnable, 300L, c93.h);
-        this.m = goVar;
-        goVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = ocbVar;
-        this.c = d(false);
-        this.d = d(false);
+    public pcb(tcb tcbVar, Context context) {
+        this.r = tcbVar;
+        this.c = context;
     }
 
-    public final void a() {
-        this.h.a();
-        this.i.a();
+    @Override // jf9
+    public final boolean D(kg9 kg9Var) {
+        return false;
     }
 
-    public final boolean b(float f) {
-        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
+    @Override // of9
+    public final int b() {
+        return this.h;
     }
 
-    public final boolean c() {
-        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
+    @Override // of9
+    public final int d(int i) {
+        tcb tcbVar = this.r;
+        if (tcbVar.P1 == null) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = tcbVar.L1;
+            return (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() != i) ? 0 : 3;
+        }
+        Object obj = this.e.get(i);
+        if (obj != null) {
+            return !(obj instanceof TLRPC.Document) ? 2 : 0;
+        }
+        return 1;
     }
 
-    public final ocb d(boolean z) {
-        ArrayList arrayList;
-        if (z) {
-            ocb ocbVar = this.i;
-            if (ocbVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return ocbVar;
+    @Override // of9
+    public final void f() {
+        int i;
+        int i2;
+        int i3;
+        tcb tcbVar = this.r;
+        if (tcbVar.P1 != null) {
+            int measuredWidth = tcbVar.l1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = nm.q.x;
+            }
+            int M = measuredWidth / nm.M(72.0f);
+            this.d = M;
+            tcbVar.F1.x1(M);
+            SparseArray sparseArray = this.e;
+            sparseArray.clear();
+            SparseArray sparseArray2 = this.f;
+            sparseArray2.clear();
+            this.h = 0;
+            this.n = 0;
+            for (int i4 = 0; i4 < tcbVar.P1.size(); i4++) {
+                rrc rrcVar = (rrc) tcbVar.P1.get(i4);
+                List list = rrcVar instanceof trc ? ((trc) rrcVar).documents : rrcVar.covers;
+                if (list != null) {
+                    list = list.subList(0, Math.min(list.size(), this.d));
                 }
-                this.l = i - 1;
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (i2 != this.n && ((ocb) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((ocb) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
+                if (list != null && (!list.isEmpty() || rrcVar.cover != null)) {
+                    this.n++;
+                    sparseArray2.put(this.h, rrcVar);
+                    int i5 = this.h;
+                    this.h = i5 + 1;
+                    sparseArray.put(i5, Integer.valueOf(i4));
+                    int i6 = this.h / this.d;
+                    if (list.isEmpty()) {
+                        sparseArray.put(this.h, rrcVar.cover);
+                        i = 1;
+                    } else {
+                        i = (int) Math.ceil(list.size() / this.d);
+                        for (int i7 = 0; i7 < list.size(); i7++) {
+                            sparseArray.put(this.h + i7, list.get(i7));
+                        }
+                    }
+                    int i8 = 0;
+                    while (true) {
+                        i2 = this.d * i;
+                        i3 = this.h;
+                        if (i8 >= i2) {
+                            break;
+                        }
+                        sparseArray2.put(i3 + i8, rrcVar);
+                        i8++;
+                    }
+                    this.h = i2 + i3;
                 }
             }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
-        }
-        Typeface typeface = an.a;
-        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
-        this.n = intValue;
-        return (ocb) arrayList.get(intValue);
-    }
-
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        long j;
-        ocb ocbVar;
-        int i = this.l;
-        byte b = this.k;
-        if (i >= b) {
-            j = 450;
         } else {
-            j = b == 3 ? 4500 : 2500;
-        }
-        go goVar = this.m;
-        goVar.g = j;
-        float V1 = (f * an.V1(b == 3 ? 0.75f : 2.0f, 7.5f, goVar.e(i >= b)) * this.j) + this.f;
-        this.f = V1;
-        ocb ocbVar2 = this.i;
-        if (V1 >= 0.0f) {
-            double d = V1;
-            if (Math.floor(d) + 1.0d > this.e && (ocbVar = this.c) != ocbVar2) {
-                this.b = ocbVar;
-                ocb ocbVar3 = this.d;
-                this.c = ocbVar3;
-                this.d = ocbVar3 == ocbVar2 ? null : d(z);
-                this.e = ((int) Math.floor(d)) + 1;
+            ArrayList arrayList = tcbVar.R1;
+            if (arrayList != null) {
+                this.h = arrayList.size();
+            } else {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = tcbVar.L1;
+                this.h = tL_messages_stickerSet != null ? tL_messages_stickerSet.documents.size() : 0;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = tcbVar.L1;
+                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
+                    TLRPC.StickerSet stickerSet = tcbVar.L1.set;
+                    if (!stickerSet.masks && !stickerSet.emojis) {
+                        this.h++;
+                    }
+                }
             }
         }
-        return this.c == ocbVar2 ? Math.min(V1, this.e + 0.5f) : V1;
+        super.f();
+    }
+
+    @Override // of9
+    public final void s(int i) {
+        ArrayList arrayList = this.r.R1;
+        if (arrayList != null) {
+            this.h = arrayList.size();
+        }
+        super.s(i);
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        View view = kg9Var.a;
+        tcb tcbVar = this.r;
+        ArrayList arrayList = tcbVar.P1;
+        if (arrayList == null) {
+            if (tcbVar.Q1 != null) {
+                ((xab) view).setSticker((ofa) tcbVar.R1.get(i));
+                return;
+            }
+            if (kg9Var.f != 3) {
+                xab xabVar = (xab) view;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = tcbVar.L1;
+                if (tL_messages_stickerSet != null) {
+                    xabVar.d(tL_messages_stickerSet.documents.get(i), null, tcbVar.L1, null, tcbVar.a2, tcbVar.K1);
+                    xabVar.N.setOnClickListener(new zx8(this, xabVar, (byte) 27));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int i2 = kg9Var.f;
+        SparseArray sparseArray = this.e;
+        if (i2 == 0) {
+            ((xab) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
+        } else if (i2 == 1) {
+            ((y54) view).setHeight(nm.M(82.0f));
+        } else if (i2 == 2) {
+            ((xc4) view).c((rrc) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
+        }
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        tcb tcbVar = this.r;
+        Context context = this.c;
+        if (i == 0) {
+            ocb ocbVar = new ocb(this, context, tcbVar.K0);
+            ocbVar.getImageView().k0(7);
+            frameLayout = ocbVar;
+        } else if (i == 1) {
+            frameLayout = new y54(context);
+        } else if (i == 2) {
+            frameLayout = new xc4(8, tcbVar.K0, this.c, true, false);
+        } else if (i != 3) {
+            frameLayout = null;
+        } else {
+            wie wieVar = tcbVar.K0;
+            ncb ncbVar = new ncb(context);
+            ncbVar.a = wieVar;
+            View view = new View(context);
+            ncbVar.c = view;
+            int M = nm.M(28.0f);
+            int i2 = aje.yf;
+            ShapeDrawable Z = aje.Z(M, aje.q1(0.12f, aje.u0(i2, wieVar)));
+            ncbVar.b = Z;
+            Drawable e = h50.e(context, R.drawable.filled_add_sticker);
+            cke.x(ncbVar, e, i2, wieVar, PorterDuff.Mode.MULTIPLY);
+            vo2 vo2Var = new vo2(Z, e);
+            int M2 = nm.M(56.0f);
+            int M3 = nm.M(56.0f);
+            vo2Var.h = M2;
+            vo2Var.n = M3;
+            int M4 = nm.M(24.0f);
+            int M5 = nm.M(24.0f);
+            vo2Var.e = M4;
+            vo2Var.f = M5;
+            view.setBackground(vo2Var);
+            cxh.a(view);
+            ncbVar.addView(view, nqh.e(56, 56, 17));
+            frameLayout = ncbVar;
+        }
+        return new ue9(frameLayout);
     }
 }

@@ -1,233 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.util.Random;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class g70 {
-    public float f;
-    public boolean g;
-    public final Paint h;
-    public vf2 i;
-    public int p;
-    public int q;
-    public float r;
-    public final int[] b = new int[3];
-    public final float[] c = new float[8];
-    public final float[] d = new float[8];
-    public final float[] e = new float[8];
-    public final Random j = new Random();
-    public final float k = an.M(6.0f) * 0.33f;
-    public final float l = an.M(12.0f) * 0.36f;
-    public final float m = 120.0f;
-    public final byte n = 61;
-    public final float[] o = new float[6];
-    public final fm2[] a = new fm2[2];
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class g70 extends c4 {
+    public static final Parcelable.Creator<g70> CREATOR = new d2i(2);
+    public final b00 a;
+    public final Boolean b;
+    public final w6f c;
+    public final ql9 d;
 
-    public g70() {
-        for (int i = 0; i < 2; i++) {
-            fm2[] fm2VarArr = this.a;
-            fm2 fm2Var = new fm2();
-            fm2VarArr[i] = fm2Var;
-            fm2Var.g = an.M(24.0f);
-            fm2Var.j = 1.0f;
+    public g70(String str, Boolean bool, String str2, String str3) {
+        b00 a;
+        if (str == null) {
+            a = null;
+        } else {
+            try {
+                a = b00.a(str);
+            } catch (a00 | meg | pl9 e) {
+                throw new IllegalArgumentException(e);
+            }
         }
-        this.h = new Paint(1);
+        this.a = a;
+        this.b = bool;
+        this.c = str2 == null ? null : w6f.a(str2);
+        this.d = str3 != null ? ql9.a(str3) : null;
     }
 
-    public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (gl6.e(32)) {
-            Paint paint = this.h;
-            paint.setColor(i);
-            paint.setAlpha((int) (this.n * f3));
-            b(canvas, f, f2);
+    public final ql9 b() {
+        ql9 ql9Var = this.d;
+        if (ql9Var == null) {
+            ql9Var = null;
+            Boolean bool = this.b;
+            if (bool != null) {
+                if (bool.booleanValue()) {
+                    return ql9.b;
+                }
+                return null;
+            }
         }
+        return ql9Var;
     }
 
-    public final void b(Canvas canvas, float f, float f2) {
-        float[] fArr;
-        float f3;
-        int[] iArr;
-        if (gl6.e(32)) {
-            int i = 0;
-            int i2 = 0;
-            while (true) {
-                fArr = this.d;
-                if (i2 >= 8) {
-                    break;
-                }
-                float[] fArr2 = this.c;
-                float f4 = fArr2[i2];
-                float f5 = fArr[i2];
-                if (f4 != f5) {
-                    float[] fArr3 = this.e;
-                    float f6 = (fArr3[i2] * 16.0f) + f5;
-                    fArr[i2] = f6;
-                    float f7 = fArr3[i2];
-                    if ((f7 > 0.0f && f6 > fArr2[i2]) || (f7 < 0.0f && f6 < fArr2[i2])) {
-                        fArr[i2] = fArr2[i2];
-                    }
-                    this.i.invalidate();
-                }
-                i2++;
-            }
-            boolean z = this.g;
-            float f8 = this.f;
-            boolean z2 = true;
-            if (z) {
-                float f9 = f8 + 0.02f;
-                this.f = f9;
-                if (f9 > 1.0f) {
-                    this.g = false;
-                    this.f = 1.0f;
-                }
-            } else {
-                float f10 = f8 - 0.02f;
-                this.f = f10;
-                if (f10 < 0.0f) {
-                    this.g = true;
-                    this.f = 0.0f;
-                }
-            }
-            float f11 = fArr[7];
-            float f12 = fArr[6] * fArr[0];
-            if (f11 == 0.0f && f12 == 0.0f) {
-                return;
-            }
-            int i3 = 0;
-            while (true) {
-                f3 = this.l;
-                iArr = this.b;
-                if (i3 >= 3) {
-                    break;
-                }
-                iArr[i3] = (int) (fArr[i3] * f3);
-                i3++;
-            }
-            fm2[] fm2VarArr = this.a;
-            fm2 fm2Var = fm2VarArr[0];
-            while (i < fm2Var.f) {
-                float[] fArr4 = fm2Var.i;
-                fArr4[i] = iArr[i / 2];
-                fArr4[i + 1] = 0.0f;
-                i += 2;
-                z2 = z2;
-            }
-            boolean z3 = z2;
-            for (int i4 = 0; i4 < 3; i4++) {
-                iArr[i4] = (int) (fArr[i4 + 3] * f3);
-            }
-            fm2 fm2Var2 = fm2VarArr[z3 ? 1 : 0];
-            for (int i5 = 0; i5 < fm2Var2.f; i5 += 2) {
-                float[] fArr5 = fm2Var2.i;
-                fArr5[i5] = iArr[i5 / 2];
-                fArr5[i5 + 1] = 0.0f;
-            }
-            float M = (this.k * f11) + (an.M(4.0f) * f12) + an.M(22.0f);
-            if (M > an.M(26.0f)) {
-                M = an.M(26.0f);
-            }
-            fm2 fm2Var3 = fm2VarArr[0];
-            fm2VarArr[z3 ? 1 : 0].g = M;
-            fm2Var3.g = M;
-            canvas.save();
-            float f13 = (float) (this.r + 0.6d);
-            this.r = f13;
-            canvas.rotate(f13, f, f2);
-            canvas.save();
-            float f14 = (this.f * 0.04f) + 1.0f;
-            canvas.scale(f14, f14, f, f2);
-            fm2 fm2Var4 = fm2VarArr[0];
-            Paint paint = this.h;
-            fm2Var4.a(f, f2, canvas, paint);
-            canvas.restore();
-            canvas.rotate(60.0f, f, f2);
-            float z4 = jl4.z(1.0f, this.f, 0.04f, 1.0f);
-            canvas.scale(z4, z4, f, f2);
-            fm2VarArr[z3 ? 1 : 0].a(f, f2, canvas, paint);
-            canvas.restore();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof g70)) {
+            return false;
         }
+        g70 g70Var = (g70) obj;
+        return tth.a(this.a, g70Var.a) && tth.a(this.b, g70Var.b) && tth.a(this.c, g70Var.c) && tth.a(b(), g70Var.b());
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, bqd bqdVar) {
-        if (gl6.e(32)) {
-            byte b = this.n;
-            Paint paint = this.h;
-            if (z) {
-                paint.setColor(fqd.u0(fqd.yc, bqdVar));
-                paint.setAlpha((int) (b * f3));
-            } else {
-                paint.setColor(fqd.u0(fqd.Te, bqdVar));
-                paint.setAlpha((int) (b * f3));
-            }
-            b(canvas, f, f2);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, b()});
     }
 
-    public final void d(boolean z, float[] fArr) {
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        if (gl6.e(32)) {
-            int i = 0;
-            boolean z2 = fArr != null && fArr[6] == 0.0f;
-            float f = fArr == null ? 0.0f : fArr[6];
-            float[] fArr5 = this.o;
-            if (fArr == null || f <= 0.4d) {
-                this.p = 0;
-            } else {
-                int i2 = this.q;
-                fArr5[i2] = f;
-                int i3 = i2 + 1;
-                this.q = i3;
-                if (i3 > 5) {
-                    this.q = 0;
-                }
-                this.p++;
-            }
-            if (z2) {
-                for (int i4 = 0; i4 < 6; i4++) {
-                    fArr[i4] = (this.j.nextInt() % 500) / 1000.0f;
-                }
-            }
-            float f2 = this.m;
-            float f3 = z2 ? 2.0f * f2 : f2;
-            if (this.p > 6) {
-                float f4 = 0.0f;
-                for (int i5 = 0; i5 < 6; i5++) {
-                    f4 += fArr5[i5];
-                }
-                float f5 = f4 / 6.0f;
-                if (f5 > 0.52f) {
-                    f3 = dd9.d(f5, 0.4f, f2, f3);
-                }
-            }
-            while (true) {
-                fArr2 = this.e;
-                fArr3 = this.c;
-                fArr4 = this.d;
-                if (i >= 7) {
-                    break;
-                }
-                if (fArr == null) {
-                    fArr3[i] = 0.0f;
-                } else {
-                    fArr3[i] = fArr[i];
-                }
-                if (this.i == null) {
-                    fArr4[i] = fArr3[i];
-                } else if (i == 6) {
-                    fArr2[i] = (fArr3[i] - fArr4[i]) / (80.0f + f2);
-                } else {
-                    fArr2[i] = (fArr3[i] - fArr4[i]) / f3;
-                }
-                i++;
-            }
-            float f6 = z ? 1.0f : 0.0f;
-            fArr3[7] = f6;
-            fArr2[7] = (f6 - fArr4[7]) / 120.0f;
-        }
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        StringBuilder p = vs8.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
+        p.append(this.b);
+        p.append(", \n requireUserVerification=");
+        p.append(valueOf2);
+        p.append(", \n residentKeyRequirement=");
+        return h50.k(p, valueOf3, "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        b00 b00Var = this.a;
+        wwh.l(parcel, 2, b00Var == null ? null : b00Var.a);
+        wwh.a(parcel, 3, this.b);
+        w6f w6fVar = this.c;
+        wwh.l(parcel, 4, w6fVar == null ? null : w6fVar.a);
+        ql9 b = b();
+        wwh.l(parcel, 5, b != null ? b.a : null);
+        wwh.s(parcel, r);
     }
 }

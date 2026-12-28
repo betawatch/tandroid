@@ -1,47 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class bof {
-    public static final cy2 a = new cy2("NO_THREAD_ELEMENTS", (byte) 3);
-    public static final hr2 b = new hr2((byte) 6);
-    public static final hr2 c = new hr2((byte) 7);
-    public static final hr2 d = new hr2((byte) 8);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-    public static final void a(b23 b23Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof rtd)) {
-                b23Var.fold(null, c).getClass();
-                mvd.f();
-                return;
-            }
-            x13[] x13VarArr = ((rtd) obj).b;
-            int length = x13VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            x13 x13Var = x13VarArr[length];
-            throw null;
-        }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class bof extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {nm.M(24.0f), nm.M(24.0f), nm.M(24.0f), nm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
-    public static final Object b(b23 b23Var) {
-        Object fold = b23Var.fold(0, b);
-        fold.getClass();
-        return fold;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public static final Object c(b23 b23Var, Object obj) {
-        if (obj == null) {
-            obj = b(b23Var);
-        }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return b23Var.fold(new rtd(((Number) obj).intValue(), b23Var), d);
-        }
-        mvd.f();
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

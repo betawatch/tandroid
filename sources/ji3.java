@@ -1,13 +1,28 @@
 // default package
 
-import android.media.RouteDiscoveryPreference;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class ji3 {
-    static {
-        ii3.c();
-        uv4 uv4Var = r06.b;
-        new RouteDiscoveryPreference.Builder(up9.e, false).build();
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
+
+    public ji3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class gba extends b2 implements l23 {
-    public final o13 e;
+import android.content.Context;
+import android.view.View;
 
-    public gba(o13 o13Var, b23 b23Var) {
-        super(b23Var, true);
-        this.e = o13Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gba extends c3f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        c3f.h(new gba());
     }
 
-    @Override // l86
-    public final boolean A() {
-        return true;
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        hba hbaVar = (hba) view;
+        hbaVar.setUser((qzc) d3fVar.H);
+        hbaVar.c(d3fVar.e, false);
+        hbaVar.setDivider(z);
     }
 
-    @Override // l86
-    public void f(Object obj) {
-        m9f.a(hwg.a(this.e), xjg.a(obj));
-    }
-
-    @Override // l86
-    public void g(Object obj) {
-        this.e.resumeWith(xjg.a(obj));
-    }
-
-    @Override // l23
-    public final l23 getCallerFrame() {
-        o13 o13Var = this.e;
-        if (o13Var instanceof l23) {
-            return (l23) o13Var;
-        }
-        return null;
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new hba(context, true, false, wieVar, false);
     }
 }

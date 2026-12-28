@@ -1,35 +1,39 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class pt5 {
-    public final bx4 a;
-    public final String b;
-    public final String c;
+public final /* synthetic */ class pt5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st5 b;
 
-    public pt5(bx4 bx4Var, String str, String str2) {
-        ax4 a = bx4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new bx4(a);
-        this.b = str;
-        this.c = str2;
+    public /* synthetic */ pt5(st5 st5Var, byte b) {
+        this.a = b;
+        this.b = st5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        st5 st5Var = this.b;
+        switch (b) {
+            case 0:
+                xt5 xt5Var = st5Var.h;
+                ThreadLocal threadLocal = xt5.I;
+                xt5Var.R(true);
+                break;
+            case 1:
+                st5Var.h.u.remove(st5Var.a.e);
+                nm.h3(new pt5(st5Var, (byte) 3));
+                break;
+            case 2:
+                xt5 xt5Var2 = st5Var.h;
+                ThreadLocal threadLocal2 = xt5.I;
+                xt5Var2.R(true);
+                break;
+            default:
+                lt5 lt5Var = st5Var.a;
+                yv7.f(lt5Var.o).k(yv7.b2, lt5Var.e, 1);
+                break;
         }
-        if (!(obj instanceof pt5)) {
-            return false;
-        }
-        pt5 pt5Var = (pt5) obj;
-        return this.a.equals(pt5Var.a) && Objects.equals(this.b, pt5Var.b) && Objects.equals(this.c, pt5Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

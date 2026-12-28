@@ -5,18 +5,18 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public interface ICarHardwareResult extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$hardware$ICarHardwareResult".replace('$', '.');
 
-    void onCarHardwareResult(int i, boolean z, a61 a61Var, IBinder iBinder);
+    void onCarHardwareResult(int i, boolean z, y41 y41Var, IBinder iBinder);
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static abstract class Stub extends Binder implements ICarHardwareResult {
         static final int TRANSACTION_onCarHardwareResult = 2;
 
-        /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+        /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
         private static class Proxy implements ICarHardwareResult {
             private IBinder mRemote;
 
@@ -34,15 +34,15 @@ public interface ICarHardwareResult extends IInterface {
             }
 
             @Override // androidx.car.app.hardware.ICarHardwareResult
-            public void onCarHardwareResult(int i, boolean z, a61 a61Var, IBinder iBinder) {
+            public void onCarHardwareResult(int i, boolean z, y41 y41Var, IBinder iBinder) {
                 Parcel obtain = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ICarHardwareResult.DESCRIPTOR);
                     obtain.writeInt(i);
                     obtain.writeInt(z ? 1 : 0);
-                    if (a61Var != null) {
+                    if (y41Var != null) {
                         obtain.writeInt(1);
-                        obtain.writeBundle(a61Var.a);
+                        obtain.writeBundle(y41Var.a);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -79,7 +79,7 @@ public interface ICarHardwareResult extends IInterface {
             if (i != 2) {
                 return super.onTransact(i, parcel, parcel2, i2);
             }
-            onCarHardwareResult(parcel.readInt(), parcel.readInt() != 0, parcel.readInt() != 0 ? a61.CREATOR.createFromParcel(parcel) : null, parcel.readStrongBinder());
+            onCarHardwareResult(parcel.readInt(), parcel.readInt() != 0, parcel.readInt() != 0 ? y41.CREATOR.createFromParcel(parcel) : null, parcel.readStrongBinder());
             return true;
         }
 
@@ -89,7 +89,7 @@ public interface ICarHardwareResult extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class Default implements ICarHardwareResult {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -97,7 +97,7 @@ public interface ICarHardwareResult extends IInterface {
         }
 
         @Override // androidx.car.app.hardware.ICarHardwareResult
-        public void onCarHardwareResult(int i, boolean z, a61 a61Var, IBinder iBinder) {
+        public void onCarHardwareResult(int i, boolean z, y41 y41Var, IBinder iBinder) {
         }
     }
 }

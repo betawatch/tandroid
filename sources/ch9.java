@@ -1,69 +1,51 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ch9 extends InputStream {
-    public int a;
-    public int b;
-    public final /* synthetic */ eh9 c;
+public final class ch9 extends c4 {
+    public static final Parcelable.Creator<ch9> CREATOR = new xhi((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    public ch9(eh9 eh9Var, bh9 bh9Var) {
-        this.c = eh9Var;
-        this.a = eh9Var.e(bh9Var.b + 4);
-        this.b = bh9Var.c;
+    public ch9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            j9f.i("buffer");
-            return 0;
-        }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
-        }
-        if (i2 > i3) {
-            i2 = i3;
-        }
-        int i4 = this.a;
-        eh9 eh9Var = this.c;
-        int e = eh9Var.e(i4);
-        int i5 = e + i2;
-        int i6 = eh9Var.b;
-        RandomAccessFile randomAccessFile = eh9Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(e);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - e;
-            randomAccessFile.seek(e);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-        }
-        this.a = eh9Var.e(this.a + i2);
-        this.b -= i2;
-        return i2;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.l(parcel, 2, this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.l(parcel, 4, this.d);
+        wwh.l(parcel, 5, this.e);
+        int i2 = this.f;
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        wwh.l(parcel, 7, this.h);
+        wwh.s(parcel, r);
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        eh9 eh9Var = this.c;
-        RandomAccessFile randomAccessFile = eh9Var.a;
-        if (this.b == 0) {
-            return -1;
-        }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = eh9Var.e(this.a + 1);
-        this.b--;
-        return read;
+    public ch9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

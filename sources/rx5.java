@@ -1,66 +1,97 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.os.SystemClock;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rx5 extends n5h {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rx5 extends TextureView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // n5h
-    public final ys7 b(at7 at7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
-        }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new ys7(new tx5(bArr, null, null));
-        }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = jyf.c(group);
-                c2.getClass();
-                if (c2.equals("streamurl")) {
-                    str3 = group2;
-                } else if (c2.equals("streamtitle")) {
-                    str2 = group2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rx5(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        nx9 nx9Var;
+        switch (this.a) {
+            case 0:
+                s sVar = (s) this.b;
+                mbf mbfVar = sVar.T;
+                if (mbfVar.u) {
+                    mbfVar.invalidateSelf();
                 }
-            }
+                sVar.V();
+                sVar.D(false);
+                if (!sVar.M0 && (nx9Var = sVar.a0) != null && nx9Var.a == 3) {
+                    sVar.M0 = true;
+                    try {
+                        sVar.K0 = SystemClock.elapsedRealtimeNanos();
+                        sVar.d0();
+                    } finally {
+                        sVar.M0 = false;
+                    }
+                }
+                super.invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
         }
-        return new ys7(new tx5(bArr, str2, str3));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                View.MeasureSpec.getSize(i);
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                oxa oxaVar = (oxa) this.b;
+                setMeasuredDimension(oxaVar.g, oxaVar.h);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.TextureView
+    public final void setTransform(Matrix matrix) {
+        switch (this.a) {
+            case 1:
+                super.setTransform(matrix);
+                lk4 lk4Var = ((kh8) this.b).p0;
+                if (lk4Var != null) {
+                    int width = getWidth();
+                    int height = getHeight();
+                    yn0 yn0Var = lk4Var.M;
+                    if (yn0Var != null) {
+                        Matrix matrix2 = yn0Var.v;
+                        matrix.invert(matrix2);
+                        float f = width;
+                        float f2 = height;
+                        matrix2.preScale(f, f2);
+                        matrix2.postScale(1.0f / f, 1.0f / f2);
+                        yn0Var.c(matrix2);
+                        lk4Var.b(false, false, false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setTransform(matrix);
+                break;
+        }
     }
 }

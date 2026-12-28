@@ -1,29 +1,25 @@
 // default package
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wq4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class wq4 extends ImageButton {
+    public final /* synthetic */ br4 a;
 
-    public wq4(Context context) {
-        this.a = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wq4(br4 br4Var, Context context) {
+        super(context);
+        this.a = br4Var;
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (xq4.k) {
-            Iterator it = ((iu) xq4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((xq4) it.next()).e();
-            }
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
         }
-        this.a.unregisterReceiver(this);
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

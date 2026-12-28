@@ -1,63 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class s5b implements ws7 {
-    public final ArrayList a;
+public final /* synthetic */ class s5b implements kc4, isa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s7b b;
 
-    public s5b(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((r5b) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((r5b) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((r5b) arrayList.get(i)).b;
-                    i++;
-                }
-            }
+    public /* synthetic */ s5b(s7b s7bVar, byte b) {
+        this.a = b;
+        this.b = s7bVar;
+    }
+
+    @Override // kc4
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        byte b = this.a;
+        s7b s7bVar = this.b;
+        switch (b) {
+            case 0:
+                s7bVar.A1();
+                break;
+            case 1:
+                s7bVar.A1();
+                break;
+            default:
+                s7bVar.a0.setAlpha(f);
+                break;
         }
-        v2h.f(!z);
     }
 
-    @Override // ws7
-    public final bx4 a() {
-        return null;
+    @Override // kc4
+    public final void a0(float f, int i) {
+        byte b = this.a;
     }
 
-    @Override // ws7
-    public final byte[] c() {
-        return null;
+    @Override // isa
+    public final int b() {
+        return this.b.e0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || s5b.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((s5b) obj).a);
+    private final void a(float f, int i) {
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    private final void c(float f, int i) {
     }
 
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // ws7
-    public final void b(d67 d67Var) {
+    private final void d(float f, int i) {
     }
 }

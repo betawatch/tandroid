@@ -3,166 +3,257 @@
 import android.app.Activity;
 import android.graphics.Canvas;
 import android.text.Layout;
-import android.view.MotionEvent;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rw extends View implements god, ay {
-    public final xu5 a;
-    public final bz b;
-    public yx c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockFooter f;
+public final class rw extends View implements bhe {
+    public final kp5 a;
+    public final my b;
+    public kx c;
+    public kx d;
+    public boolean e;
+    public boolean f;
+    public final ImageReceiver h;
+    public iy n;
+    public TLObject r;
+    public final int s;
+    public final int w;
+    public int x;
 
-    public rw(Activity activity, xu5 xu5Var, bz bzVar) {
+    public rw(Activity activity, kp5 kp5Var, my myVar) {
         super(activity);
-        this.a = xu5Var;
-        this.b = bzVar;
+        this.s = nm.M(18.0f);
+        this.w = nm.M(10.0f);
+        this.a = kp5Var;
+        this.b = myVar;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.h = imageReceiver;
+        imageReceiver.o0(nm.M(6.0f));
     }
 
-    @Override // god
-    public final void g(ArrayList arrayList) {
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            arrayList.add(yxVar);
+    @Override // bhe
+    public final void h(ArrayList arrayList) {
+        kx kxVar = this.c;
+        if (kxVar != null) {
+            arrayList.add(kxVar);
         }
-    }
-
-    @Override // ay
-    public int getBoundLeft() {
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return -1;
+        kx kxVar2 = this.d;
+        if (kxVar2 != null) {
+            arrayList.add(kxVar2);
         }
-        return g09.i(this.a, 18.0f, yxVar.m() + yxVar.s);
-    }
-
-    @Override // ay
-    public int getBoundRight() {
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return -1;
-        }
-        return g09.D(this.a, 18.0f, yxVar.n() + yxVar.s);
-    }
-
-    @Override // ay
-    public int getLastLineBoundRight() {
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return -1;
-        }
-        return g09.D(this.a, 18.0f, yxVar.o() + yxVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return g09.a(this);
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            yxVar.k(this);
+        kx kxVar = this.c;
+        if (kxVar != null) {
+            kxVar.k(this);
+        }
+        kx kxVar2 = this.d;
+        if (kxVar2 != null) {
+            kxVar2.k(this);
         }
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            yxVar.h(this);
+        kx kxVar = this.c;
+        if (kxVar != null) {
+            kxVar.h(this);
+        }
+        kx kxVar2 = this.d;
+        if (kxVar2 != null) {
+            kxVar2.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        yx yxVar = this.c;
-        xu5 xu5Var = this.a;
-        if (yxVar != null) {
+        int i;
+        if (this.n != null) {
+            if (this.f) {
+                this.h.g(canvas);
+            }
             canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(xu5Var, canvas, this, 0);
-            this.c.d(canvas, this);
+            canvas.translate(this.s, nm.M(10.0f));
+            kx kxVar = this.c;
+            kp5 kp5Var = this.a;
+            int i2 = 0;
+            if (kxVar != null) {
+                l.s(kp5Var, canvas, this, 0);
+                this.c.d(canvas, this);
+                i = 1;
+            } else {
+                i = 0;
+            }
+            if (this.d != null) {
+                canvas.translate(0.0f, this.x);
+                l.s(kp5Var, canvas, this, i);
+                this.d.d(canvas, this);
+            }
             canvas.restore();
+            if (this.e) {
+                my myVar = this.b;
+                float M = (myVar == null || !myVar.K) ? nm.M(17.0f) : 0.0f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (myVar != null && myVar.K) {
+                    i2 = nm.M(17.0f);
+                }
+                canvas.drawLine(M, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, l.w1);
+            }
         }
-        o.r(canvas, xu5Var, this.f, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence g;
+        CharSequence g2;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        yx yxVar = this.c;
-        if (yxVar == null) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        kx kxVar = this.c;
+        my myVar = this.b;
+        kp5 kp5Var = this.a;
+        if (kxVar != null && (g2 = l.g(kp5Var, myVar, kxVar)) != null) {
+            spannableStringBuilder.append(g2);
+        }
+        kx kxVar2 = this.d;
+        if (kxVar2 != null && (g = l.g(kp5Var, myVar, kxVar2)) != null) {
+            if (spannableStringBuilder.length() > 0) {
+                spannableStringBuilder.append((CharSequence) ", ");
+            }
+            spannableStringBuilder.append(g);
+        }
+        if (spannableStringBuilder.length() == 0) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754860, o.g(this.a, this.b, yxVar)));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ki6.M0(2131754853, null));
+        accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        rw rwVar;
+        ImageReceiver imageReceiver;
         int i3;
+        int i4;
+        int i5;
+        float f;
+        int i6;
+        int i7;
+        String format;
         int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockFooter pageblockfooter = this.f;
-        if (pageblockfooter != null) {
-            int i4 = pageblockfooter.level;
-            xu5 xu5Var = this.a;
-            i3 = 0;
-            if (i4 == 0) {
-                xu5Var.getClass();
-                this.e = an.M(8.0f);
-                xu5Var.getClass();
-                this.d = an.M(18.0f);
-            } else {
-                this.e = 0;
-                xu5Var.getClass();
-                this.d = an.M((this.f.level * 14) + 18);
+        iy iyVar = this.n;
+        this.e = iyVar.b != iyVar.a.articles.size() - 1;
+        iy iyVar2 = this.n;
+        phc phcVar = iyVar2.a.articles.get(iyVar2.b);
+        int M = nm.M(fna.V0 - 16);
+        long j = phcVar.photo_id;
+        my myVar = this.b;
+        TLRPC.Photo f2 = j != 0 ? myVar != null ? ly.f(myVar.I, j) : ly.d(j, this.r) : null;
+        ImageReceiver imageReceiver2 = this.h;
+        if (f2 != null) {
+            this.f = true;
+            TLRPC.PhotoSize y = og4.y(f2.sizes, nm.b1(false), false, null, false);
+            TLRPC.PhotoSize y2 = og4.y(f2.sizes, 80, true, null, false);
+            if (y == y2) {
+                y2 = null;
             }
-            TL_iv.RichText richText = this.f.text;
-            xu5 xu5Var2 = this.a;
-            int i5 = g09.i(xu5Var2, 36.0f, size) - this.d;
-            TL_iv.pageBlockFooter pageblockfooter2 = this.f;
-            bz bzVar = this.b;
-            rwVar = this;
-            yx n = o.n(xu5Var2, rwVar, null, richText, i5, 0, pageblockfooter2, (bzVar == null || !bzVar.K) ? Layout.Alignment.ALIGN_NORMAL : yib.a(), 0, this.b);
-            rwVar.c = n;
-            if (n != null) {
-                int height = n.d.getHeight();
-                i3 = rwVar.f.level > 0 ? g09.D(xu5Var, 8.0f, height) : g09.D(xu5Var, 16.0f, height);
-                yx yxVar = rwVar.c;
-                yxVar.s = rwVar.d;
-                yxVar.w = rwVar.e;
-            }
+            imageReceiver2.X(yt5.i(y, f2), "64_64", yt5.i(y2, f2), "64_64_b", null, y.size, null, this.r, 1);
+            imageReceiver = imageReceiver2;
         } else {
-            rwVar = this;
-            i3 = 1;
+            imageReceiver = imageReceiver2;
+            this.f = false;
         }
-        rwVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockFooter pageblockfooter) {
-        this.f = pageblockfooter;
-        requestLayout();
+        int M2 = nm.M(60.0f);
+        int M3 = size - nm.M(36.0f);
+        if (this.f) {
+            float M4 = nm.M(44.0f);
+            imageReceiver.g0((size - r5) - nm.M(8.0f), nm.M(8.0f), M4, M4);
+            M3 = (int) (M3 - (imageReceiver.Q0 + nm.M(6.0f)));
+        }
+        int M5 = nm.M(18.0f);
+        String str = phcVar.title;
+        if (str != null) {
+            i4 = M3;
+            i5 = 1;
+            i3 = M2;
+            f = 6.0f;
+            this.c = l.n(this.a, this, str, null, i4, this.w, this.n, Layout.Alignment.ALIGN_NORMAL, 3, this.b);
+        } else {
+            i3 = M2;
+            i4 = M3;
+            i5 = 1;
+            f = 6.0f;
+        }
+        kx kxVar = this.c;
+        int i8 = this.s;
+        int i9 = this.w;
+        if (kxVar != null) {
+            int lineCount = kxVar.d.getLineCount();
+            i6 = 4 - lineCount;
+            this.x = g59.v(f, this.c.d.getHeight(), M);
+            M5 = this.c.d.getHeight() + M5;
+            int i10 = 0;
+            while (true) {
+                if (i10 >= lineCount) {
+                    i7 = 0;
+                    break;
+                } else {
+                    if (this.c.d.getLineLeft(i10) != 0.0f) {
+                        i7 = i5;
+                        break;
+                    }
+                    i10++;
+                }
+            }
+            kx kxVar2 = this.c;
+            kxVar2.s = i8;
+            kxVar2.w = i9;
+        } else {
+            this.x = 0;
+            i6 = 4;
+            i7 = 0;
+        }
+        int i11 = i6;
+        if (phcVar.published_date != 0 && !TextUtils.isEmpty(phcVar.author)) {
+            String format2 = ki6.D0().h0().format(phcVar.published_date * 1000);
+            String str2 = phcVar.author;
+            Object[] objArr = new Object[2];
+            objArr[0] = format2;
+            objArr[i5] = str2;
+            format = ki6.a0(null, null, 2131753993, objArr);
+        } else if (TextUtils.isEmpty(phcVar.author)) {
+            format = phcVar.published_date != 0 ? ki6.D0().h0().format(phcVar.published_date * 1000) : !TextUtils.isEmpty(phcVar.description) ? phcVar.description : phcVar.url;
+        } else {
+            Object[] objArr2 = new Object[i5];
+            objArr2[0] = phcVar.author;
+            format = ki6.a0(null, null, 2131754009, objArr2);
+        }
+        kx n = l.n(this.a, this, format, null, i4, this.x + i9, this.n, ((myVar == null || !myVar.K) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : t8b.a(), i11, this.b);
+        this.d = n;
+        if (n != null) {
+            int height = n.d.getHeight() + M5;
+            if (this.c != null) {
+                height = g59.v(f, M, height);
+            }
+            M5 = height;
+            kx kxVar3 = this.d;
+            kxVar3.s = i8;
+            kxVar3.w = i9 + this.x;
+        }
+        setMeasuredDimension(size, Math.max(i3, M5) + (this.e ? 1 : 0));
     }
 }

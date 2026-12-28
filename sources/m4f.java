@@ -1,34 +1,23 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class m4f {
-    public final String a;
-    public final LinkedHashMap b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class m4f extends View {
+    public int a;
 
-    public m4f(String str) {
-        if (!z7h.a(str)) {
-            no6.j("'name' is not a valid token.");
-            throw null;
-        }
-        this.a = str;
-        this.b = new LinkedHashMap();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
         }
-        return sb.toString();
+        this.a = i;
+        requestLayout();
     }
 }

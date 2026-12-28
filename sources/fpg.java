@@ -1,41 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class fpg {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.Z()) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList h = st3.h(context);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.j0((String) obj2) != null) {
-                    return true;
-                }
-            }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fpg extends p75 {
+    @Override // hi0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return false;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        return queryLocalInterface instanceof gvg ? (gvg) queryLocalInterface : new gvg(iBinder);
+    }
+
+    @Override // hi0
+    public final sc4[] f() {
+        return ang.b;
+    }
+
+    @Override // hi0
+    public final int i() {
+        return 261200000;
+    }
+
+    @Override // hi0
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    }
+
+    @Override // hi0
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
+    }
+
+    @Override // hi0
+    public final boolean x() {
+        return true;
     }
 }

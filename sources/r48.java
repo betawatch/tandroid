@@ -1,72 +1,72 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ NotificationsCustomSettingsActivity b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ int d;
+public final class r48 extends kf9 implements uv7 {
+    private Path i3;
+    public ov2 j3;
 
-    public /* synthetic */ r48(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
-        this.a = b;
-        this.b = notificationsCustomSettingsActivity;
-        this.c = view;
-        this.d = i;
+    public r48(Context context) {
+        super(context, null);
+        this.i3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new tb6());
+        setAdapter(new q48());
+        setPadding(0, nm.M(8.0f), 0, nm.M(8.0f));
+        setClipToPadding(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        View view = this.c;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = notificationsCustomSettingsActivity.M;
-                if (!(view instanceof end)) {
-                    notificationsCustomSettingsActivity.y0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList.size()) {
-                        ((x48) arrayList.get(i)).h = notificationsCustomSettingsActivity.o0();
-                    }
-                    ((end) view).b(notificationsCustomSettingsActivity.o0(), oo6.M0(2131748628, "LedColor"), true);
-                    break;
-                }
-                break;
-            case 1:
-                ArrayList arrayList2 = notificationsCustomSettingsActivity.M;
-                if (!(view instanceof wod)) {
-                    notificationsCustomSettingsActivity.y0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList2.size()) {
-                        ((x48) arrayList2.get(i)).f = notificationsCustomSettingsActivity.p0();
-                    }
-                    wod wodVar = (wod) view;
-                    wodVar.c(oo6.M0(2131746662, "PopupNotification"), notificationsCustomSettingsActivity.p0(), true, wodVar.h);
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList3 = notificationsCustomSettingsActivity.M;
-                if (!(view instanceof wod)) {
-                    notificationsCustomSettingsActivity.y0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList3.size()) {
-                        ((x48) arrayList3.get(i)).f = notificationsCustomSettingsActivity.q0();
-                    }
-                    wod wodVar2 = (wod) view;
-                    wodVar2.c(oo6.M0(2131747471, "NotificationsImportance"), notificationsCustomSettingsActivity.q0(), true, wodVar2.h);
-                    break;
-                }
-                break;
+    @Override // kf9
+    public final Integer d1(int i) {
+        return 285212671;
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.L5) {
+            getAdapter().f();
         }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ov2 ov2Var = this.j3;
+        if (ov2Var != null) {
+            ov2Var.accept(this.i3);
+            canvas.save();
+            canvas.clipPath(this.i3);
+        }
+        super.draw(canvas);
+        if (this.j3 != null) {
+            canvas.restore();
+        }
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yv7.e().b(this, yv7.L5);
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yv7.e().n(this, yv7.L5);
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(16.0f) + (nm.M(48.0f) * Math.min(p48.a().size(), 6)), TLObject.FLAG_30));
+    }
+
+    public void setMaskProvider(ov2 ov2Var) {
+        this.j3 = ov2Var;
+        invalidate();
     }
 }

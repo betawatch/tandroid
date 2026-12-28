@@ -1,35 +1,24 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public abstract class xu5 {
-    public String J;
-    public int K;
-    public o8 L;
-    public d01 M;
-    public oj6 b;
-    public yx d;
-    public int e;
-    public View f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public boolean r;
-    public View s;
-    public un6 w;
-    public VideoPlayerHolderBase x;
-    public ux y;
-    public int a = 0;
-    public final kj6 c = new kj6();
-    public final dv6 H = new dv6();
-    public ArrayList I = new ArrayList();
+    public static int b(int i, int i2) {
+        if (i2 < 0) {
+            ji6.l("cannot store more than MAX_VALUE elements");
+            return 0;
+        }
+        if (i2 <= i) {
+            return i;
+        }
+        int i3 = i + (i >> 1) + 1;
+        if (i3 < i2) {
+            i3 = Integer.highestOneBit(i2 - 1) << 1;
+        }
+        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
+    }
 
-    public abstract void a(bz bzVar, vnd vndVar);
-
-    public abstract boolean b(bz bzVar, TL_iv.PageBlock pageBlock);
+    public abstract xu5 a(Object obj);
 }

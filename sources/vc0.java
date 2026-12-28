@@ -1,74 +1,64 @@
 // default package
 
-import java.util.ArrayList;
+import android.util.Base64;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vc0 extends fr6 {
-    public final long a;
-    public final long b;
-    public final ra0 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+public final class vc0 {
+    public final String a;
+    public final byte[] b;
+    public final dv8 c;
 
-    public vc0(long j, long j2, ra0 ra0Var, Integer num, String str, ArrayList arrayList) {
-        df9 df9Var = df9.a;
-        this.a = j;
-        this.b = j2;
-        this.c = ra0Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public vc0(String str, byte[] bArr, dv8 dv8Var) {
+        this.a = str;
+        this.b = bArr;
+        this.c = dv8Var;
+    }
+
+    public static w37 a() {
+        w37 w37Var = new w37((byte) 8);
+        w37Var.d = dv8.a;
+        return w37Var;
+    }
+
+    public final vc0 b(dv8 dv8Var) {
+        w37 a = a();
+        a.g0(this.a);
+        if (dv8Var == null) {
+            i1g.h("Null priority");
+            return null;
+        }
+        a.d = dv8Var;
+        a.c = this.b;
+        return a.u();
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof fr6)) {
-            return false;
-        }
-        vc0 vc0Var = (vc0) ((fr6) obj);
-        if (this.a != vc0Var.a || this.b != vc0Var.b || !this.c.equals(vc0Var.c)) {
-            return false;
-        }
-        Integer num = vc0Var.d;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
+        if (obj instanceof vc0) {
+            vc0 vc0Var = (vc0) obj;
+            if (this.a.equals(vc0Var.a) && Arrays.equals(this.b, vc0Var.b) && this.c.equals(vc0Var.c)) {
+                return true;
             }
-        } else if (!num2.equals(num)) {
-            return false;
         }
-        String str = vc0Var.e;
-        String str2 = this.e;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (!this.f.equals(vc0Var.f)) {
-            return false;
-        }
-        Object obj2 = df9.a;
-        return obj2.equals(obj2);
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        Integer num = this.d;
-        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        String str = this.e;
-        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ df9.a.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + df9.a + "}";
+        byte[] bArr = this.b;
+        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
+        StringBuilder sb = new StringBuilder("TransportContext(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.c);
+        sb.append(", ");
+        return h50.k(sb, encodeToString, ")");
     }
 }

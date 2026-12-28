@@ -1,129 +1,172 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.os.Bundle;
-import android.view.View;
-import java.util.HashSet;
+import android.text.TextPaint;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g59 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-
-    public /* synthetic */ g59(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class g59 {
+    public static /* synthetic */ String A(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "ERROR" : "CANCELLED" : "AUDIO_REMOVED" : "TRIMMED";
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                if (profileActivity.s.getTag() == null) {
-                    profileActivity.u3();
-                    break;
-                }
-                break;
+    public static /* synthetic */ String B(int i) {
+        switch (i) {
             case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.finishPreviewFragment();
-                break;
+                return "IDLE";
             case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.c4();
-                break;
+                return "STARTING";
             case 3:
-                RectF rectF4 = ProfileActivity.o7;
-                TLRPC.UserFull userFull = profileActivity.z2;
-                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
-                    profileActivity.showDialog(new gc9(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
-                    break;
-                }
-                break;
+                return "RECORDING";
             case 4:
-                RectF rectF5 = ProfileActivity.o7;
-                profileActivity.P2();
-                break;
+                return "PAUSING";
             case 5:
-                RectF rectF6 = ProfileActivity.o7;
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", profileActivity.i1);
-                bundle.putLong("user_id", profileActivity.h1);
-                profileActivity.presentFragment(new ig9(bundle));
-                break;
+                return "PREVIEWING";
             case 6:
-                RectF rectF7 = ProfileActivity.o7;
-                profileActivity.f3();
-                break;
+                return "RESUMING";
             case 7:
-                RectF rectF8 = ProfileActivity.o7;
-                profileActivity.b4();
-                break;
+                return "FINISHING";
             case 8:
-                RectF rectF9 = ProfileActivity.o7;
-                profileActivity.b4();
-                break;
+                return "COMPLETED";
             case 9:
-                RectF rectF10 = ProfileActivity.o7;
-                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
-                    int i = 0;
-                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
-                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
-                        if (eVar instanceof yp3) {
-                            yp3 yp3Var = (yp3) eVar;
-                            qo3 qo3Var = yp3Var.K3;
-                            if (qo3Var != null) {
-                                e fragment = qo3Var.getFragment();
-                                if ((fragment instanceof h2e) && (-((h2e) fragment).a) == profileActivity.a()) {
-                                    yp3Var.K3.a();
-                                }
-                            }
-                        } else if (eVar instanceof qx1) {
-                            if (((qx1) eVar).a() == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if (eVar instanceof h2e) {
-                            if ((-((h2e) eVar).a) == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
-                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
-                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        }
-                        i++;
-                    }
-                }
-                profileActivity.M1 = (byte) 0;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.i1);
-                HashSet hashSet = h2e.v1;
-                profileActivity.presentFragment(h2e.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
-                break;
+                return "ERROR";
             case 10:
-                RectF rectF11 = ProfileActivity.o7;
-                profileActivity.W2();
-                break;
-            case 11:
-                RectF rectF12 = ProfileActivity.o7;
-                profileActivity.a4();
-                break;
+                return "RELEASED";
             default:
-                RectF rectF13 = ProfileActivity.o7;
-                profileActivity.t3(view);
-                break;
+                return "null";
         }
+    }
+
+    public static void a(RecyclerView recyclerView) {
+        recyclerView.I0();
+        vf9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof tb6) {
+            ((tb6) layoutManager).g1(0, 0);
+        } else {
+            recyclerView.B0(0);
+        }
+    }
+
+    public static int b(int i, int i2, int i3, int i4) {
+        return i | i2 | i3 | 128 | i4;
+    }
+
+    public static boolean c(int i, boolean z) {
+        int i2 = i & 7;
+        if (i2 != 4) {
+            return z && i2 == 3;
+        }
+        return true;
+    }
+
+    public static float d(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) * f3);
+    }
+
+    public static int e(float f, float f2, int i) {
+        return Math.max(i, Math.round(f / f2));
+    }
+
+    public static int f(float f, int i, int i2) {
+        return i2 - (i - nm.M(f));
+    }
+
+    public static int g(int i, int i2, int i3, int i4) {
+        return ((i * i2) / i3) + i4;
+    }
+
+    public static dz0 h(int i, wie wieVar, Context context, boolean z) {
+        dz0 dz0Var = new dz0(i, wieVar, context, z);
+        dz0Var.D();
+        return dz0Var;
+    }
+
+    public static Bundle i(int i, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(str, i);
+        return bundle;
+    }
+
+    public static LinearLayout j(Context context, int i) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static TextView k(Context context, int i, float f) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(i, f);
+        return textView;
+    }
+
+    public static TextView l(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
+        linearLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static void m(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.translate(f4, f3 - (f / f2));
+    }
+
+    public static void n(int i, String str, ArrayList arrayList) {
+        arrayList.add(new gk9(i, str));
+    }
+
+    public static void o(TextPaint textPaint, float f) {
+        textPaint.setTextSize(f);
+        textPaint.setTypeface(nm.o());
+    }
+
+    public static void p(TextView textView, int i, String str, int i2) {
+        textView.setGravity(i);
+        textView.setText(ki6.M0(i2, str));
+    }
+
+    public static void q(String str, String str2, int i, Object[] objArr, TextView textView) {
+        textView.setText(nm.X2(ki6.a0(str, str2, i, objArr)));
+    }
+
+    public static void r(String str, StringBuilder sb) {
+        sb.append(str);
+        tg4.b(sb.toString());
+    }
+
+    public static boolean s(String str, String str2, String str3) {
+        return str3.contains(str + str2);
+    }
+
+    public static /* synthetic */ boolean t(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
+        return tL_inputMediaUploadedDocument != null;
+    }
+
+    public static float u(float f, float f2, float f3, float f4) {
+        return (f3 - (f / f2)) * f4;
+    }
+
+    public static int v(float f, int i, int i2) {
+        return nm.M(f) + i + i2;
+    }
+
+    public static int w(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.max(i, i2), i3));
+    }
+
+    public static int x(float f, int i, int i2) {
+        return (nm.M(f) * i) + i2;
+    }
+
+    public static int y(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.min(i, i2), i3));
+    }
+
+    public static /* synthetic */ String z(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? "null" : "SCREEN" : "TORCH" : "NONE";
     }
 }

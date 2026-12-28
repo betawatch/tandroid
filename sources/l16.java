@@ -1,9 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface l16 {
-    v18 b();
+import androidx.recyclerview.widget.RecyclerView;
 
-    boolean isActive();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class l16 extends j16 {
+    public byte e;
+
+    @Override // j16
+    public final int f(RecyclerView recyclerView, kg9 kg9Var) {
+        return j16.m(kg9Var.f == 3 ? (byte) 0 : ((mcb) this).e, 0);
+    }
 }

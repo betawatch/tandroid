@@ -2,32 +2,36 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bsc extends TLMethod {
-    public String message;
-    public TLRPC.InputPeer peer;
-    public e6c reason;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bsc extends zrc {
+    private int flags;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "storyViewPublicForward";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.reportPeer";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.blocked = TLObject.hasFlag(readInt32, 1);
+        this.blocked_my_stories_from = TLObject.hasFlag(this.flags, 2);
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-977650298);
-        this.peer.serializeToStream(outputSerializedData);
-        this.reason.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.message);
+        outputSerializedData.writeInt32(-1870436597);
+        int flag = TLObject.setFlag(this.flags, 1, this.blocked);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.blocked_my_stories_from);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

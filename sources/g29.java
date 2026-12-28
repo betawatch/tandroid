@@ -1,103 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Matrix;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class g29 implements vy6 {
-    public final int a;
-    public final int b;
-    public float c = -1.0f;
-    public float d = -1.0f;
-    public float e = -1.0f;
-    public Matrix f = new Matrix();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class g29 extends rma {
+    public final /* synthetic */ e T2;
+    public final /* synthetic */ loa U2;
 
-    public g29(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g29(loa loaVar, Context context, String str, String str2, wie wieVar, e eVar) {
+        super(context, null, str, false, str2, false, wieVar);
+        this.U2 = loaVar;
+        this.T2 = eVar;
     }
 
-    public static g29 h(int i, int i2) {
-        v2h.c(i, "width %s must be positive", i > 0);
-        v2h.c(i2, "height %s must be positive", i2 > 0);
-        return new g29(i, i2);
-    }
-
-    @Override // vy6
-    public final Matrix a() {
-        return this.f;
-    }
-
-    @Override // vy6
-    public final /* synthetic */ float[] b(long j) {
-        return jl4.a(this, j);
-    }
-
-    @Override // vy6
-    public final int c() {
-        return 9729;
-    }
-
-    @Override // f95
-    public final boolean d(int i, int i2) {
-        e(i, i2);
-        return this.f.isIdentity() && i == Math.round(this.d) && i2 == Math.round(this.e);
-    }
-
-    @Override // vy6
-    public final x4b e(int i, int i2) {
-        v2h.e("inputWidth must be positive", i > 0);
-        v2h.e("inputHeight must be positive", i2 > 0);
-        Matrix matrix = new Matrix();
-        this.f = matrix;
-        float f = i;
-        this.d = f;
-        float f2 = i2;
-        this.e = f2;
-        int i3 = this.a;
-        int i4 = this.b;
-        if (i3 != -1 && i4 != -1) {
-            this.c = i3 / i4;
+    @Override // rma
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        u41 b0;
+        if (!z || (b0 = u41.b0(this.T2)) == null) {
+            return;
         }
-        float f3 = this.c;
-        if (f3 != -1.0f) {
-            float f4 = f / f2;
-            if (f3 > f4) {
-                matrix.setScale(f4 / f3, 1.0f);
-                float f5 = this.e;
-                float f6 = this.c * f5;
-                this.d = f6;
-                f2 = f5;
-                f = f6;
+        if (xo6Var.m() == 1) {
+            long j = xo6Var.j(0);
+            if (j == b6f.h(this.a).n) {
+                n41 G = b0.G(R.raw.saved_messages, 5000, nm.X2(ki6.a0(null, null, 2131749668, new Object[0])));
+                G.s = false;
+                G.j();
             } else {
-                matrix.setScale(1.0f, f3 / f4);
-                f = this.d;
-                f2 = f / this.c;
-                this.e = f2;
+                int i2 = this.a;
+                if (j < 0) {
+                    n41 G2 = b0.G(R.raw.forward, 5000, nm.X2(ki6.a0(null, null, 2131749672, tL_forumTopic != null ? tL_forumTopic.title : gj7.w1(i2).O0(Long.valueOf(-j)).title)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    n41 G3 = b0.G(R.raw.forward, 5000, nm.X2(ki6.a0(null, null, 2131749672, gj7.w1(i2).b2(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
+                }
             }
+        } else {
+            n41 Q = b0.Q(R.raw.forward, 36, nm.X2(ki6.G(xo6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(xo6Var.m()))));
+            Q.s = false;
+            Q.j();
         }
-        if (i4 != -1) {
-            if (i3 != -1) {
-                this.d = i3;
-                this.e = i4;
-            } else {
-                float f7 = i4;
-                this.d = (f * f7) / f2;
-                this.d = Math.round(r8 / 1.0d);
-                this.e = f7;
-            }
+        try {
+            this.U2.performHapticFeedback(3);
+        } catch (Exception unused) {
         }
-        return new x4b(Math.round(this.d), Math.round(this.e));
-    }
-
-    @Override // f95
-    public final /* synthetic */ m95 f(Context context, boolean z) {
-        return jl4.c(this, context, z);
-    }
-
-    @Override // q14
-    public final long g(long j) {
-        return j;
     }
 }

@@ -1,45 +1,45 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import j$.util.function.IntConsumer$-CC;
+import java.lang.ref.WeakReference;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class da4 {
-    public final ka4 a;
-    public final byte[] b;
+    public final WeakReference a;
+    public final ba4 b;
+    public final /* synthetic */ ea4 c;
 
-    public da4(ka4 ka4Var, byte[] bArr) {
-        if (ka4Var == null) {
-            j9f.i("encoding is null");
-            throw null;
-        }
-        if (bArr == null) {
-            j9f.i("bytes is null");
-            throw null;
-        }
-        this.a = ka4Var;
-        this.b = bArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [ba4, java.util.function.IntConsumer] */
+    public da4(ea4 ea4Var, Context context) {
+        this.c = ea4Var;
+        this.a = new WeakReference(context);
+        ?? r0 = new IntConsumer() { // from class: ba4
+            @Override // java.util.function.IntConsumer
+            public final void accept(int i) {
+                ea4 ea4Var2 = da4.this.c;
+                if (ea4Var2.i0) {
+                    return;
+                }
+                ea4Var2.n1(1, 19, Integer.valueOf(i));
+            }
+
+            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+                return IntConsumer$-CC.$default$andThen(this, intConsumer);
+            }
+        };
+        this.b = r0;
+        context.registerDeviceIdChangeListener(new ca4(ea4Var.v.a(ea4Var.t, null), (byte) 0), r0);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        Context context = (Context) this.a.get();
+        if (context == null) {
+            return;
         }
-        if (!(obj instanceof da4)) {
-            return false;
-        }
-        da4 da4Var = (da4) obj;
-        if (this.a.equals(da4Var.a)) {
-            return Arrays.equals(this.b, da4Var.b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+        context.unregisterDeviceIdChangeListener(this.b);
     }
 }

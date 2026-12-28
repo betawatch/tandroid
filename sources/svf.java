@@ -1,7 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class svf {
-    public static final hg4[] a = {new hg4("name_ulr_private", 1), new hg4("name_sleep_segment_request", 1), new hg4("get_last_activity_feature_id", 1), new hg4("support_context_feature_id", 1), new hg4("get_current_location", 2), new hg4("get_last_location_with_request", 1), new hg4("set_mock_mode_with_callback", 1), new hg4("set_mock_location_with_callback", 1), new hg4("inject_location_with_callback", 1), new hg4("location_updates_with_callback", 1), new hg4("use_safe_parcelable_in_intents", 1)};
+import android.graphics.Bitmap;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class svf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ awf b;
+
+    public /* synthetic */ svf(awf awfVar, byte b) {
+        this.a = b;
+        this.b = awfVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        awf awfVar = this.b;
+        switch (b) {
+            case 0:
+                wvf wvfVar = awfVar.j0;
+                ccf ccfVar = awfVar.a;
+                if (ccfVar != null && ccfVar.c0()) {
+                    wvfVar.c((int) (ccfVar.S() / 1000));
+                    wvfVar.x = (int) (ccfVar.J() / 1000);
+                    wvfVar.invalidate();
+                    nm.i3(awfVar.m0, 1000L);
+                    break;
+                }
+                break;
+            default:
+                wvf wvfVar2 = awfVar.j0;
+                ImageView imageView = awfVar.e;
+                TextureView textureView = awfVar.d;
+                awfVar.d0 = false;
+                Bitmap bitmap = awfVar.h;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    awfVar.h = null;
+                }
+                awfVar.W = true;
+                if (imageView != null) {
+                    try {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                        Bitmap a = d13.a(width, height);
+                        awfVar.h = a;
+                        textureView.getBitmap(a);
+                    } catch (Throwable th) {
+                        Bitmap bitmap2 = awfVar.h;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                            awfVar.h = null;
+                        }
+                        tg4.g(th, true);
+                    }
+                    if (awfVar.h != null) {
+                        imageView.setVisibility(0);
+                        imageView.setImageBitmap(awfVar.h);
+                    } else {
+                        imageView.setImageDrawable(null);
+                    }
+                }
+                awfVar.b0 = true;
+                awfVar.n();
+                awfVar.o();
+                awfVar.k();
+                awfVar.m();
+                ViewGroup viewGroup = (ViewGroup) wvfVar2.getParent();
+                if (viewGroup != null) {
+                    viewGroup.removeView(wvfVar2);
+                }
+                xvf xvfVar = awfVar.w;
+                wvf wvfVar3 = awfVar.j0;
+                boolean z = awfVar.b0;
+                int i = awfVar.k0;
+                int i2 = awfVar.l0;
+                awfVar.c.getVideoRotation();
+                TextureView f = xvfVar.f(wvfVar3, z, i, i2, awfVar.M);
+                awfVar.n = f;
+                f.setVisibility(4);
+                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
+                if (viewGroup2 != null) {
+                    viewGroup2.removeView(textureView);
+                }
+                wvfVar2.d(false, false);
+                break;
+        }
+    }
 }

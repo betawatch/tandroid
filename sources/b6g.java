@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class b6g implements f68 {
-    public static final b6g a = new b6g();
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class b6g extends tr5 {
+    public final /* synthetic */ TaskCompletionSource b;
+
+    public b6g(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // tr5
+    public final void T(Status status) {
+        wzh.a(status, null, this.b);
     }
 }

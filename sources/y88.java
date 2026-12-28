@@ -1,63 +1,83 @@
 // default package
 
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.TextView;
+import java.io.Serializable;
 import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y88 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b98 b;
+public final class y88 implements TextWatcher {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ Serializable c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ uv7 e;
 
-    public /* synthetic */ y88(b98 b98Var, byte b) {
-        this.a = b;
-        this.b = b98Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public y88(tcb tcbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
+        this.e = tcbVar;
+        this.c = iArr;
+        this.d = textView;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        b98 b98Var = this.b;
-        switch (b) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
             case 0:
-                TextView textView = b98Var.t1;
-                w66 I = w66.I(b98Var.c, b98Var.K0, textView);
-                int[] iArr = b98.y1;
-                for (int i = 0; i < 6; i++) {
-                    int i2 = iArr[i];
-                    I.h(new jr7((Object) b98Var, i2, (byte) 7), oo6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == b98Var.w1);
+                u98 u98Var = (u98) this.e;
+                String str = (String) this.c;
+                boolean z = ((HashMap) this.d) == u98Var.x1;
+                EditTextBoldCursor editTextBoldCursor = this.b;
+                u98Var.X0(editTextBoldCursor, str, editable, z);
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                EditTextBoldCursor editTextBoldCursor2 = u98Var.c0[intValue];
+                if (intValue == 6) {
+                    u98Var.Z0(true);
+                    break;
                 }
-                I.Y(5);
-                b98Var.x0(textView, I, true);
-                break;
-            case 1:
-                b98 b98Var2 = this.b;
-                y71 y71Var = b98Var2.u1;
-                if (y71Var.h0 && !y71Var.U) {
-                    if (wp7.w1(b98Var2.a).B2()) {
-                        i5.b(b98Var2.a);
-                        break;
-                    } else {
-                        an.x1(b98Var2.q1);
-                        long j = b98Var2.v1;
-                        int i3 = b98Var2.w1;
-                        y71Var.setLoading(true);
-                        int i4 = b98Var2.a;
-                        String str = b98Var2.k1.slug;
-                        o08 o08Var = new o08(b98Var2, j, i3, (byte) 1);
-                        HashMap hashMap = e88.a;
-                        xoa.B(i4);
-                        long D = xoa.D();
-                        ms7 b0 = ms7.b0(i4);
-                        b0.a.b(new ig2(b0, D, str, j, i3, o08Var));
-                        break;
-                    }
-                }
-                break;
-            default:
-                bwe.Y0(b98Var.a, b98Var.K0, b98Var.getContext());
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((int[]) this.c)[0] == 2) {
+                    ((tcb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public y88(u98 u98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
+        this.e = u98Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+        this.d = hashMap;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

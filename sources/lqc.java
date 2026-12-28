@@ -2,28 +2,50 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lqc extends TLMethod {
-    public String reason;
+public final class lqc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long amount;
+    public String currency;
+    public boolean extended;
+    private int flags;
+    public boolean loadingStorePrice;
+    public boolean missingStorePrice;
+    public long stars;
+    public String store_product;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starsGiftOption";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.deleteAccount";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.extended = TLObject.hasFlag(readInt32, 2);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.store_product = inputSerializedData.readString(z);
+        }
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1099779595);
-        outputSerializedData.writeString(this.reason);
+        outputSerializedData.writeInt32(1577421297);
+        int flag = TLObject.setFlag(this.flags, 2, this.extended);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.stars);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.store_product);
+        }
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

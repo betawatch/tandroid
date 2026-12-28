@@ -1,44 +1,129 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class jp4 implements twa {
-    public final /* synthetic */ kp4 a;
+public final class jp4 extends View {
+    public int H;
+    public int I;
+    public RectF J;
+    public float K;
+    public ValueAnimator L;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public TextPaint e;
+    public Paint f;
+    public Paint h;
+    public Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public jp4(kp4 kp4Var) {
-        this.a = kp4Var;
-    }
-
-    @Override // twa
-    public final void a(TLRPC.WebPage webPage, hh7 hh7Var) {
-        np4 np4Var = this.a.w;
-        SpannableStringBuilder[] spannableStringBuilderArr = np4.w0;
-        h24.E0(np4Var.P, hh7Var, np4Var.k0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override // twa
-    public final boolean b() {
-        return !this.a.w.s0.z();
-    }
-
-    @Override // twa
-    public final void c(String str, boolean z) {
-        np4 np4Var = this.a.w;
-        if (!z) {
-            SpannableStringBuilder[] spannableStringBuilderArr = np4.w0;
-            np4Var.g(str);
+    public final void a(boolean z, boolean z2) {
+        this.b = z;
+        if (!this.a || !z2) {
+            this.K = z ? 1.0f : 0.0f;
             return;
         }
-        d01 j = g09.j(np4Var.O, false, 1, null);
-        j.R = str;
-        j.S = false;
-        CharSequence[] charSequenceArr = {oo6.M0(2131747382, null), oo6.M0(2131751690, null)};
-        ij ijVar = new ij((Object) this, (Object) str, (byte) 5);
-        j.O = charSequenceArr;
-        j.N = ijVar;
-        np4Var.P.showDialog(j);
+        ValueAnimator valueAnimator = this.L;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.L.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.K, z ? 1.0f : 0.0f);
+        this.L = ofFloat;
+        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 10));
+        this.L.setDuration(300L);
+        this.L.start();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        float f;
+        Canvas canvas2;
+        int i = this.x;
+        RectF rectF = this.J;
+        Paint paint = this.h;
+        Paint paint2 = this.n;
+        Paint paint3 = this.f;
+        TextPaint textPaint = this.e;
+        super.draw(canvas);
+        float f2 = this.K;
+        if (f2 <= 0.5f) {
+            f = f2 / 0.5f;
+            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
+            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
+        } else {
+            textPaint.setColor(this.w);
+            paint3.setColor(this.s);
+            f = 1.0f;
+        }
+        int measuredHeight = getMeasuredHeight() >> 1;
+        paint.setColor(this.s);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
+        String str = this.d;
+        if (str != null) {
+            canvas.drawText(str, (f * this.H) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
+        }
+        float f3 = 2.0f - (this.K / 0.5f);
+        canvas.save();
+        canvas.scale(0.9f, 0.9f, nm.O(7.0f), measuredHeight);
+        canvas.translate(nm.M(12.0f), measuredHeight - nm.M(9.0f));
+        if (this.K > 0.5f) {
+            paint2.setColor(this.w);
+            float f4 = 1.0f - f3;
+            canvas2 = canvas;
+            canvas2.drawLine(nm.O(7.0f), (int) nm.O(13.0f), (int) (nm.O(7.0f) - (nm.M(4.0f) * f4)), (int) (nm.O(13.0f) - (nm.M(4.0f) * f4)), paint2);
+            canvas2.drawLine((int) nm.O(7.0f), (int) nm.O(13.0f), (int) ((nm.M(8.0f) * f4) + nm.O(7.0f)), (int) (nm.O(13.0f) - (nm.M(8.0f) * f4)), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a = false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        Paint paint = this.h;
+        RectF rectF = this.J;
+        int i3 = this.I;
+        String str = this.d;
+        setMeasuredDimension((str == null ? 0 : (int) this.e.measureText(str)) + (this.y << 1) + (i3 << 1), nm.M(4.0f) + this.x);
+        if (getMeasuredWidth() != 0) {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
+        }
+    }
+
+    public void setChecked(boolean z) {
+        a(z, true);
+    }
+
+    public void setText(String str) {
+        this.d = str;
+        requestLayout();
     }
 }

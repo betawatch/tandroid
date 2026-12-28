@@ -1,21 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class lgc extends TLObject {
-    public static lgc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1707242387) {
-            tLObject = i != -199313886 ? null : new ngc();
-        } else {
-            mgc mgcVar = new mgc();
-            mgcVar.themes = new ArrayList<>();
-            tLObject = mgcVar;
-        }
-        return (lgc) TLObject.TLdeserialize("account.Themes", tLObject, inputSerializedData, i, z);
+public final class lgc extends agc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputMessagesFilterVideo";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1614803355);
     }
 }

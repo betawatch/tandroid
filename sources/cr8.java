@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class cr8 extends qod {
-    public final /* synthetic */ byte q0;
+public final class cr8 extends gr8 {
+    public final /* synthetic */ dr8 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cr8(qpb qpbVar, ta3 ta3Var, byte b) {
-        super(qpbVar, ta3Var);
-        this.q0 = b;
-    }
-
-    @Override // tod
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    public cr8(dr8 dr8Var, Context context) {
+        super(dr8Var.s, context);
+        this.e = dr8Var;
     }
 }

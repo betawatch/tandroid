@@ -1,60 +1,66 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class uf4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ tf4 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ hh7 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ df[] e;
-    public final /* synthetic */ View f;
-    public final /* synthetic */ xf4 g;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zf4 b;
+    public final /* synthetic */ boolean c;
 
-    public uf4(xf4 xf4Var, tf4 tf4Var, int i, hh7 hh7Var, boolean z, df[] dfVarArr, View view) {
-        this.g = xf4Var;
-        this.a = tf4Var;
-        this.b = i;
-        this.c = hh7Var;
-        this.d = z;
-        this.e = dfVarArr;
-        this.f = view;
+    public /* synthetic */ uf4(zf4 zf4Var, boolean z, byte b) {
+        this.a = b;
+        this.b = zf4Var;
+        this.c = z;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        zf4 zf4Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    zf4Var.k(0, z, false);
+                    break;
+                } catch (Exception unused) {
+                    zf4Var.j(0, false);
+                    return;
+                }
+            case 1:
+                String str = zf4Var.M0;
+                if (y21.a) {
+                    tg4.b("finished downloading file to " + zf4Var.I0 + " time = " + (System.currentTimeMillis() - zf4Var.a1) + " dc = " + zf4Var.S + " size = " + nm.j0(zf4Var.a0, false, false));
+                }
+                if (z) {
+                    int i = zf4Var.Y0;
+                    if (i == 50331648) {
+                        bab.c(zf4Var.Q).g(a.f(), 3, 1);
+                    } else if (i == 33554432) {
+                        bab.c(zf4Var.Q).g(a.f(), 2, 1);
+                    } else if (i == 16777216) {
+                        bab.c(zf4Var.Q).g(a.f(), 4, 1);
+                    } else if (i == 67108864) {
+                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
+                            bab.c(zf4Var.Q).g(a.f(), 5, 1);
+                        } else {
+                            bab.c(zf4Var.Q).g(a.f(), 7, 1);
+                        }
+                    }
+                }
+                zf4Var.f0.c(zf4Var, zf4Var.I0);
+                break;
+            default:
+                zf4Var.P = 0L;
+                zf4Var.e(null, true, true);
+                zf4Var.y = z;
+                if (zf4Var.i0 != 0 && !zf4Var.e && !zf4Var.j && !zf4Var.q0) {
+                    zf4Var.t();
+                }
+                zf4Var.s(-1);
+                break;
         }
-        tf4 tf4Var = this.a;
-        if (tf4Var.getText().toString().length() > this.b) {
-            an.E3(tf4Var);
-            return true;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {tf4Var.getText()};
-        xf4 xf4Var = this.g;
-        tL_textWithEntities.entities = c57.e0(xf4Var.a).Z(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        xf4Var.a(this.c, tL_textWithEntities, this.d);
-        df[] dfVarArr = this.e;
-        df dfVar = dfVarArr[0];
-        if (dfVar != null) {
-            dfVar.dismiss();
-        }
-        if (dfVarArr[0] == xf4.i) {
-            xf4.i = null;
-        }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
     }
 }

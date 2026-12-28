@@ -1,26 +1,40 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class hre extends ipd {
-    public final /* synthetic */ ire P;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hre(ire ireVar, Context context) {
-        super(context);
-        this.P = ireVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum hre extends vre {
+    public hre() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    @Override // ipd, org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.P.b();
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            fpeVar.c = vre.A0;
+            return;
+        }
+        if (d == '\"') {
+            fpeVar.m(this);
+            fpeVar.c = vre.D0;
+            return;
+        }
+        if (d == '\'') {
+            fpeVar.m(this);
+            fpeVar.c = vre.E0;
+            return;
+        }
+        qpe qpeVar = vre.a;
+        if (d == '>') {
+            fpeVar.j();
+            fpeVar.c = qpeVar;
+        } else if (d != 65535) {
+            fpeVar.m(this);
+            fpeVar.c = vre.G0;
+        } else {
+            fpeVar.l(this);
+            fpeVar.j();
+            fpeVar.c = qpeVar;
+        }
     }
 }

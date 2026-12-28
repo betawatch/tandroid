@@ -1,20 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class eg6 {
-    public uf6 a;
-    public ag6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.animation.LinearInterpolator;
+import android.widget.LinearLayout;
 
-    public final void a(dg6 dg6Var, tf6 tf6Var) {
-        uf6 a = tf6Var.a();
-        uf6 uf6Var = this.a;
-        uf6Var.getClass();
-        if (a.compareTo(uf6Var) < 0) {
-            uf6Var = a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class eg6 extends LinearLayout {
+    public d8b a;
+    final Path b;
+    public final Paint c;
+    public long d;
+    public final sn e;
+    public final /* synthetic */ hg6 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eg6(hg6 hg6Var, Context context) {
+        super(context);
+        this.f = hg6Var;
+        this.b = new Path();
+        this.c = new Paint(1);
+        this.d = 0L;
+        this.e = new sn(this, 0L, 1000L, new LinearInterpolator());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        this.b.rewind();
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.b.addRoundRect(rectF, nm.M(13.0f), nm.M(13.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.b);
+        hg6 hg6Var = this.f;
+        jg6 jg6Var = hg6Var.f;
+        if (jg6Var != null) {
+            int b = rm5.b(jg6Var.a, jg6Var.b(), 3);
+            jg6 jg6Var2 = hg6Var.f;
+            int b2 = rm5.b(jg6Var2.a, jg6Var2.b(), 5);
+            canvas.drawColor(b);
+            long j = this.d;
+            jg6 jg6Var3 = hg6Var.f;
+            long j2 = jg6Var3.b;
+            sn snVar = this.e;
+            if (j != j2) {
+                snVar.f(true, jg6Var3.a());
+            }
+            float f = snVar.f(false, hg6Var.f.a());
+            this.d = hg6Var.f.b;
+            Paint paint = this.c;
+            paint.setColor(b2);
+            paint.setAlpha(yv7.K1);
+            canvas2 = canvas;
+            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
+        } else {
+            canvas2 = canvas;
         }
-        this.a = uf6Var;
-        this.b.b(dg6Var, tf6Var);
-        this.a = a;
+        d8b d8bVar = this.a;
+        if (d8bVar == null) {
+            d8bVar = new d8b(1, yv7.Y3);
+            this.a = d8bVar;
+        }
+        d8bVar.f(0, 0, getWidth(), getHeight());
+        d8b d8bVar2 = this.a;
+        d8bVar2.h = 30.0f;
+        d8bVar2.d();
+        this.a.b(canvas2, -1, 0.85f);
+        invalidate();
+        canvas2.restore();
+        super.dispatchDraw(canvas2);
     }
 }

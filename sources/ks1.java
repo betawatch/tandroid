@@ -1,68 +1,224 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ks1 implements View.OnClickListener {
-    public final /* synthetic */ ri7 a;
-    public final /* synthetic */ pn9 b;
-    public final /* synthetic */ LinearLayout c;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ qx1 f;
+public final class ks1 implements ky2 {
+    public final /* synthetic */ yv1 a;
 
-    public ks1(qx1 qx1Var, ri7 ri7Var, pn9 pn9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = qx1Var;
-        this.a = ri7Var;
-        this.b = pn9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public ks1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ri7 ri7Var = this.a;
-        ArrayList arrayList = ri7Var.b;
-        ArrayList arrayList2 = ri7Var.c;
-        qx1 qx1Var = this.f;
-        if (qx1Var.p9 == null || arrayList2.isEmpty()) {
-            return;
-        }
-        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject != null) {
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                qx1Var.presentFragment(new ProfileActivity(bundle, null));
-                qx1Var.T5(true);
-                return;
+    @Override // ky2
+    public final boolean A0() {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean C1() {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean F0() {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean J0(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // ky2
+    public final String Z0(boolean z) {
+        return null;
+    }
+
+    @Override // ky2
+    public final long a() {
+        return this.a.q6;
+    }
+
+    @Override // ky2
+    public final boolean a2(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean b() {
+        return this.a.T4();
+    }
+
+    @Override // ky2
+    public final boolean e() {
+        return this.a.k4 == 1;
+    }
+
+    @Override // ky2
+    public final TLRPC.TL_messageMediaPoll g() {
+        return null;
+    }
+
+    @Override // ky2
+    public final boolean i(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // ky2
+    public final Boolean j2(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // ky2
+    public final g16 l1(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // ky2
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean m2() {
+        return true;
+    }
+
+    @Override // ky2
+    public final boolean n0() {
+        return true;
+    }
+
+    @Override // ky2
+    public final TLRPC.PollAnswer o() {
+        return null;
+    }
+
+    @Override // ky2
+    public final boolean q() {
+        return true;
+    }
+
+    @Override // ky2
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // ky2
+    public final boolean v(int i) {
+        return true;
+    }
+
+    @Override // ky2
+    public final void x(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.e0.d(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override // ky2
+    public final void y(x7c x7cVar, boolean z) {
+        if (x7cVar != null) {
+            yv1 yv1Var = this.a;
+            if (yv1Var.getParentActivity() != null) {
+                f8c f8cVar = new f8c();
+                f8cVar.access_hash = x7cVar.access_hash;
+                f8cVar.id = x7cVar.id;
+                tcb tcbVar = new tcb(yv1Var.getParentActivity(), yv1Var, f8cVar, null, yv1Var.e0, yv1Var.Na);
+                boolean g8 = yv1Var.g8();
+                tcbVar.j0 = g8;
+                tcbVar.h = g8;
+                tcbVar.b2 = z;
+                yv1Var.showDialog(tcbVar);
             }
-            return;
         }
-        if (pwa.Y0 > 0 && qx1Var.q1.getKeyboardHeight() < an.M(20.0f)) {
-            p51 t = new w51(i41.a(qx1Var.getParentActivity()), qx1Var.Na).t(an.X2(oo6.M0(2131748127, null)), null);
-            qx1Var.G1 = t;
-            t.j = 4000;
-            t.j();
-            pwa.Q(pwa.Y0 - 1);
-        }
-        pn9 pn9Var = this.b;
-        pn9Var.requestLayout();
-        this.c.requestLayout();
-        pn9Var.getAdapter().f();
-        this.d.getSwipeBack().e(this.e[0]);
+    }
+
+    @Override // ky2
+    public final xa7 z0() {
+        return null;
+    }
+
+    @Override // ky2
+    public final void H1() {
+    }
+
+    @Override // ky2
+    public final void S() {
+    }
+
+    @Override // ky2
+    public final void T1() {
+    }
+
+    @Override // ky2
+    public final void V() {
+    }
+
+    @Override // ky2
+    public final void B(String str) {
+    }
+
+    @Override // ky2
+    public final void E0(TLRPC.Document document) {
+    }
+
+    @Override // ky2
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override // ky2
+    public final void M(TLRPC.Document document) {
+    }
+
+    @Override // ky2
+    public final void X0(TLRPC.Document document) {
+    }
+
+    @Override // ky2
+    public final void c2(String str) {
+    }
+
+    @Override // ky2
+    public final void g0(TLRPC.Document document) {
+    }
+
+    @Override // ky2
+    public final void h1(TLRPC.Document document) {
+    }
+
+    @Override // ky2
+    public final void q1(ofa ofaVar) {
+    }
+
+    @Override // ky2
+    public final void u0(String str) {
+    }
+
+    @Override // ky2
+    public final void j0(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // ky2
+    public final void w1(Object obj, Object obj2) {
+    }
+
+    @Override // ky2
+    public final void C(CharSequence charSequence, String str, av1 av1Var) {
+    }
+
+    @Override // ky2
+    public final void q0(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

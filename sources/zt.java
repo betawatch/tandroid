@@ -1,26 +1,142 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zt extends na {
-    public final String c;
-    public final byte d;
+import java.lang.reflect.Array;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zt(int i, int i2, String str) {
-        super(i, false);
-        this.d = i2;
-        this.c = str;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class zt implements Set {
+    public final /* synthetic */ bu a;
+
+    public zt(bu buVar) {
+        this.a = buVar;
     }
 
+    @Override // java.util.Set, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        return this.a.j(collection);
+    }
+
+    @Override // java.util.Set, java.util.Collection
     public final boolean equals(Object obj) {
+        bu buVar = this.a;
         if (this == obj) {
             return true;
         }
-        if (obj == null || zt.class != obj.getClass()) {
+        if (!(obj instanceof Set)) {
             return false;
         }
-        zt ztVar = (zt) obj;
-        return this.d == ztVar.d && this.c.equals(ztVar.c);
+        Set set = (Set) obj;
+        try {
+            if (buVar.c == set.size()) {
+                return buVar.j(set);
+            }
+            return false;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
+        }
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final int hashCode() {
+        bu buVar = this.a;
+        int i = 0;
+        for (int i2 = buVar.c - 1; i2 >= 0; i2--) {
+            Object f = buVar.f(i2);
+            i += f == null ? 0 : f.hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new yt(this.a, (byte) 0);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean remove(Object obj) {
+        bu buVar = this.a;
+        int d = buVar.d(obj);
+        if (d < 0) {
+            return false;
+        }
+        buVar.g(d);
+        return true;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        return this.a.k(collection);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        bu buVar = this.a;
+        int i = buVar.c;
+        for (int i2 = i - 1; i2 >= 0; i2--) {
+            if (!collection.contains(buVar.f(i2))) {
+                buVar.g(i2);
+            }
+        }
+        return i != buVar.c;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final int size() {
+        return this.a.c;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        bu buVar = this.a;
+        int i = buVar.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = buVar.f(i2);
+        }
+        if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        return objArr;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray() {
+        bu buVar = this.a;
+        int i = buVar.c;
+        Object[] objArr = new Object[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = buVar.f(i2);
+        }
+        return objArr;
     }
 }

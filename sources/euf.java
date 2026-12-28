@@ -1,13 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class euf {
-    public static final euf c = new euf();
-    public volatile Thread a;
-    public volatile euf b;
+import java.util.Arrays;
 
-    public euf() {
-        kuf.h.d(this, Thread.currentThread());
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class euf implements jp {
+    public static final euf a = new euf();
+
+    public final boolean equals(Object obj) {
+        return obj instanceof euf;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{euf.class});
     }
 }

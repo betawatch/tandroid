@@ -1,58 +1,160 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
+import android.R;
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ff implements v68, k2b {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+public final class ff extends ze {
+    public static final int[] y1 = {R.attr.windowEnterAnimation, R.attr.windowExitAnimation};
+    public int o1;
+    public int p1;
+    public FrameLayout q1;
+    public View r1;
+    public View s1;
+    public DialogInterface.OnShowListener t1;
+    public DialogInterface.OnDismissListener u1;
+    public boolean v1;
+    public short w1;
+    public final b1 x1;
 
-    public /* synthetic */ ff(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    public ff(int i, wie wieVar, Context context) {
+        super(i, wieVar, context);
+        this.v1 = false;
+        this.w1 = (short) 0;
+        this.x1 = new b1(this, (byte) 13);
     }
 
-    @Override // v68
-    public final h8f C1(View view, h8f h8fVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        e8f e8fVar = h8fVar.a;
-        if (i >= 30) {
-            r26 f = e8fVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
+    public static Activity t(Context context) {
+        if (context instanceof Activity) {
+            return (Activity) context;
+        }
+        if (context instanceof ContextThemeWrapper) {
+            return t(((ContextThemeWrapper) context).getBaseContext());
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0054  */
+    @Override // ze, android.app.Dialog, android.content.DialogInterface
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void dismiss() {
+        Animation animation;
+        if (!isShowing() || this.v1) {
+            return;
+        }
+        this.v1 = true;
+        nm.r(this.x1);
+        if (this.q1.getVisibility() != 0) {
+            u().removeView(this.q1);
+            return;
+        }
+        int i = this.p1;
+        if (i != 0 && i != -1) {
+            try {
+                animation = AnimationUtils.loadAnimation(getContext(), i);
+            } catch (Resources.NotFoundException e) {
+                tg4.g(e, true);
+            }
+            this.r1.clearAnimation();
+            if (animation == null) {
+                animation.setAnimationListener(new df(this, (byte) 0));
+                this.r1.startAnimation(animation);
+            } else {
+                this.r1.animate().cancel();
+                this.r1.animate().setDuration(300L).alpha(0.0f).start();
+            }
+            this.s1.animate().setListener(null).cancel();
+            this.s1.animate().setDuration(300L).alpha(0.0f).setListener(new cf(this, (byte) 1)).start();
+        }
+        animation = null;
+        this.r1.clearAnimation();
+        if (animation == null) {
+        }
+        this.s1.animate().setListener(null).cancel();
+        this.s1.animate().setDuration(300L).alpha(0.0f).setListener(new cf(this, (byte) 1)).start();
+    }
+
+    @Override // ze, android.app.Dialog
+    public final boolean isShowing() {
+        return (u().indexOfChild(this.q1) == -1 || this.v1) ? false : true;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    @Override // ze
+    public final void r(long j) {
+        if (isShowing()) {
+            return;
+        }
+        this.w1 = (int) j;
+        show();
+    }
+
+    @Override // android.app.Dialog
+    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
+        this.u1 = onDismissListener;
+    }
+
+    @Override // android.app.Dialog
+    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
+        this.t1 = onShowListener;
+    }
+
+    @Override // ze, android.app.Dialog
+    public final void show() {
+        TypedValue typedValue = new TypedValue();
+        getContext().getTheme().resolveAttribute(R.attr.windowAnimationStyle, typedValue, true);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, y1);
+        this.o1 = obtainStyledAttributes.getResourceId(0, -1);
+        this.p1 = obtainStyledAttributes.getResourceId(1, -1);
+        obtainStyledAttributes.recycle();
+        this.n0 = true;
+        View g = g(false);
+        this.r1 = g;
+        g.setClickable(true);
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setOnClickListener(new j1(this, (byte) 9));
+        View view = new View(getContext());
+        this.s1 = view;
+        view.setBackgroundColor(aje.q1(attributes.dimAmount, -16777216));
+        frameLayout.addView(this.s1, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.addView(this.r1, new FrameLayout.LayoutParams(-1, -2, 17));
+        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
+        this.q1 = frameLayout;
+        u().addView(this.q1);
+        FrameLayout frameLayout3 = this.q1;
+        WeakHashMap weakHashMap = fef.a;
+        vdf.c(frameLayout3);
+        xdf.i(this.q1, new bf(frameLayout2, (byte) 0));
+        this.q1.setVisibility(4);
+        long j = this.w1;
+        b1 b1Var = this.x1;
+        if (j == 0) {
+            b1Var.run();
         } else {
-            rect.set(e8fVar.i().a, e8fVar.i().b, e8fVar.i().c, e8fVar.i().d);
+            nm.i3(b1Var, j);
         }
-        int i2 = rect.left;
-        int i3 = rect.top;
-        int i4 = rect.right;
-        int i5 = rect.bottom + an.n;
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(i2, i3, i4, i5);
-        frameLayout.requestLayout();
-        return h8fVar;
     }
 
-    @Override // k2b
-    public final void c(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 1:
-                pn9 pn9Var = (pn9) recyclerView;
-                rn0.a(pn9Var, canvas, rectF, pn9Var, frameLayout);
-                break;
-            default:
-                pn9 pn9Var2 = (pn9) recyclerView;
-                rn0.a(pn9Var2, canvas, rectF, pn9Var2, frameLayout);
-                break;
-        }
+    public final ViewGroup u() {
+        return (ViewGroup) t(getContext()).getWindow().getDecorView();
     }
 }

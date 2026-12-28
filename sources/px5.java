@@ -1,26 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.s;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum px5 {
-    c(-15431455, "BLUE"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-15497247, "BLUE_ALT"),
-    d(-13276952, "BLUE_DEEP"),
-    e(-15431455, "BLUE_LIGHT"),
-    f(-1996271, "ORANGE"),
-    h(-1940716, "ORANGE_DEEP"),
-    n(-14175180, "GREEN"),
-    r(-2148011, "RED"),
-    s(-14836538, "CYAN"),
-    w(-6335009, "PURPLE"),
-    x(-9534569, "GRAY");
+public final class px5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
 
-    public final int a;
-    public final int b;
+    public /* synthetic */ px5(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
+    }
 
-    px5(int i, String str) {
-        this.a = r2;
-        this.b = i;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                sVar.postDelayed(new kx5(sVar, (byte) 2), 1500L);
+                break;
+            default:
+                if (animator == sVar.h0) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    break;
+                }
+                break;
+        }
     }
 }

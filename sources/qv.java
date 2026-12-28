@@ -1,50 +1,45 @@
 // default package
 
-import org.telegram.ui.o;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qv extends i0g {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class qv extends od5 {
+    public final /* synthetic */ vv S;
 
-    public /* synthetic */ qv(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qv(vv vvVar) {
+        super(true);
+        this.S = vvVar;
     }
 
-    @Override // i0g, yz0
-    public final void a() {
-        switch (this.a) {
-            case 3:
-                ((bwa) this.b).S1 = true;
-                break;
-        }
+    @Override // nd5, tb6, vf9
+    public final boolean x0() {
+        return false;
     }
 
-    @Override // i0g, yz0
-    public final boolean b() {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                o oVar = (o) obj;
-                hod hodVar = oVar.U0;
-                if (hodVar == null || !hodVar.w()) {
-                    return true;
+    @Override // od5
+    public final boolean z1(int i) {
+        byte b;
+        vv vvVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = vvVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        uv uvVar = vvVar.w;
+        oa7 oa7Var = (oa7) uvVar.b.get(pageBlock);
+        if (oa7Var.a != oa7Var.b && (b = oa7Var.c) == oa7Var.d && b != 0) {
+            int size = uvVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                oa7 oa7Var2 = (oa7) uvVar.a.get(i2);
+                if (oa7Var2 != oa7Var) {
+                    byte b2 = oa7Var2.c;
+                    byte b3 = oa7Var.c;
+                    if (b2 <= b3 && oa7Var2.d >= b3) {
+                        return true;
+                    }
                 }
-                oVar.U0.e(false);
-                return false;
-            case 1:
-                z = ((rg5) obj).m;
-                break;
-            case 2:
-                z = ((hh5) obj).d;
-                break;
-            default:
-                return super.b();
+            }
         }
-        return !z;
+        return false;
     }
 }

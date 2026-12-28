@@ -1,68 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class hvd {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+public final class hvd extends TLMethod {
+    public String lang_code;
+    public String lang_pack;
 
-    public hvd(String str) {
-        this.b = str;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return nac.a(inputSerializedData, i, z);
     }
 
-    public static void a(gvd gvdVar) {
-        if (gvdVar != null) {
-            if (gvdVar.b < 0) {
-                hvd hvdVar = gvdVar.e;
-                int i = hvdVar.a;
-                hvdVar.a = i - 1;
-                gvdVar.d = i;
-            }
-            gvdVar.b = System.currentTimeMillis();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "langpack.getLangPack";
     }
 
-    public static void b(hvd hvdVar) {
-        if (hvdVar != null) {
-            ArrayList arrayList = hvdVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - hvdVar.c;
-            StringBuilder sb = new StringBuilder(hvdVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((gvd) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            lk4.b(sb.toString());
-        }
-    }
-
-    public static void c(hvd hvdVar, String str) {
-        if (hvdVar != null) {
-            hvdVar.d.add(new fvd(hvdVar, str));
-        }
-    }
-
-    public static gvd d(hvd hvdVar, String str) {
-        if (hvdVar == null) {
-            return null;
-        }
-        gvd gvdVar = new gvd(hvdVar, str);
-        hvdVar.d.add(gvdVar);
-        return gvdVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-219008246);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

@@ -1,44 +1,28 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xba extends zn {
-    public final go d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ScrollSlidingTextTabStrip f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class xba extends sb9 {
+    public final /* synthetic */ yba P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xba(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new go(360L, this, c93.h);
+    public xba(int i, x73 x73Var, yba ybaVar, Context context) {
+        super(1, i, x73Var, context, false, true);
+        this.P = ybaVar;
     }
 
-    @Override // zn, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.d.e(this.f.s0);
-        if (e > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (an.V1(1.0f, 0.5f, e) * 255.0f));
-        } else {
-            canvas2 = canvas;
+    @Override // sb9
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
         }
-        super.onDraw(canvas2);
-        if (e > 0.0f) {
-            canvas2.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setSelected(this.f.r == this.e);
+        qkb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, leb.a(this.P.d.r));
     }
 }

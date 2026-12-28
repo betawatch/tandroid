@@ -1,32 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gw2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gw2 extends o3a {
+    public final /* synthetic */ ContactsActivity O;
 
-    public /* synthetic */ gw2(ConferenceCall conferenceCall, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
+    public gw2(ContactsActivity contactsActivity, Context context, xo6 xo6Var, boolean z, boolean z2, boolean z3) {
+        this.O = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.L = new ArrayList();
+        this.c = context;
+        this.h = xo6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        v3a v3aVar = new v3a(true);
+        this.f = v3aVar;
+        v3aVar.a = new q19(this, (byte) 11);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$checkParticipants$1();
-                break;
-            case 1:
-                conferenceCall.lambda$checkEmojiHash$0();
-                break;
-            default:
-                conferenceCall.poll();
-                break;
+    @Override // o3a
+    public final void F() {
+        if (this.H || this.f.e() || b() != 0) {
+            return;
         }
+        this.O.c.e(false, true);
     }
 }

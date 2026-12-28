@@ -1,49 +1,195 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tr6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ht6 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tr6 extends eog {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    public /* synthetic */ tr6(ht6 ht6Var, byte b) {
-        this.a = b;
-        this.b = ht6Var;
+    public tr6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ht6 ht6Var = this.b;
-        switch (b) {
-            case 0:
-                ht6Var.R.m();
-                break;
-            case 1:
-                ht6Var.S = null;
-                ht6Var.T = null;
-                ht6Var.o(true);
-                ht6Var.e.m(null, null, ht6Var.f, null);
-                al1 al1Var = ht6Var.n;
-                qi9 qi9Var = ht6Var.O;
-                al1Var.setAnimation(qi9Var);
-                qi9Var.I(0);
-                ht6Var.Q = true;
-                break;
-            case 2:
-                ht6Var.Q = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = ht6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    an.J3(editTextBoldCursor);
-                    break;
-                }
-                break;
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
+    }
+
+    @Override // eog
+    public final void a(km0 km0Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
+        this.a = i + 1;
+        try {
+            v(km0Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // eog
+    public final void b(z21 z21Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(z21Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // eog
+    public final void c(rl2 rl2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = wr6.l(rl2Var.h);
+        w(textfixed);
+    }
+
+    @Override // eog
+    public final void d(d73 d73Var) {
+        if (d73Var instanceof alb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(d73Var);
+            w(textstrike);
+        } else if (d73Var instanceof z16) {
+            w(wr6.h(((z16) d73Var).g));
+        } else {
+            v(d73Var);
+        }
+    }
+
+    @Override // eog
+    public final void e(u54 u54Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(u54Var);
+        w(textitalic);
+    }
+
+    @Override // eog
+    public final void i(rs5 rs5Var) {
+        w(y(rs5Var));
+    }
+
+    @Override // eog
+    public final void k(xd6 xd6Var) {
+        if (!(xd6Var instanceof w16)) {
+            v(xd6Var);
+            return;
+        }
+        if (!this.c.texts.isEmpty()) {
+            w(wr6.l("\n"));
+        }
+        w(wr6.h(((w16) xd6Var).g));
+        w(wr6.l("\n"));
+    }
+
+    @Override // eog
+    public final void l(ee6 ee6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(ee6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // eog
+    public final void m(y28 y28Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(y28Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // eog
+    public final void n(v68 v68Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(wr6.l("\n\n"));
+        }
+        v(v68Var);
+    }
+
+    @Override // eog
+    public final void o(rfe rfeVar) {
+        w(wr6.l(rfeVar.g));
+    }
+
+    @Override // eog
+    public final void q(rl2 rl2Var) {
+        w(wr6.l(rl2Var.h));
+    }
+
+    @Override // eog
+    public final void r(u54 u54Var) {
+        w(wr6.l("\n"));
+    }
+
+    @Override // eog
+    public final void s(rs5 rs5Var) {
+        String str = rs5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(rs5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+            return;
+        }
+        if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(rs5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+            return;
+        }
+        TL_iv.RichText texturl = new TL_iv.textUrl();
+        texturl.text = y(rs5Var);
+        texturl.url = trim;
+        w(texturl);
+    }
+
+    @Override // eog
+    public final void t(u54 u54Var) {
+        w(wr6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
+    }
+
+    @Override // eog
+    public final void u(u54 u54Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(u54Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(wp6 wp6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(wp6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

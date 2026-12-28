@@ -1,9 +1,27 @@
 // default package
 
-import android.os.Parcelable;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j9a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p00 b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface j9a extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+    public /* synthetic */ j9a(p00 p00Var, byte b) {
+        this.a = b;
+        this.b = p00Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p00 p00Var = this.b;
+        switch (b) {
+            case 0:
+                nm.J3(((n8a) p00Var.j2).h);
+                break;
+            default:
+                p00Var.requestFocus();
+                break;
+        }
+    }
 }

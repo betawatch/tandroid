@@ -1,40 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.util.Base64;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ns4 extends View {
-    public final /* synthetic */ byte a;
-    public final byte b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ns4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final List d;
+    public final String e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ns4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                break;
-            default:
-                this.b = i;
-                break;
-        }
+    public ns4(String str, String str2, String str3, List list) {
+        str.getClass();
+        this.a = str;
+        str2.getClass();
+        this.b = str2;
+        this.c = str3;
+        list.getClass();
+        this.d = list;
+        this.e = h50.j(str, "-", str2, "-", str3);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.b), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.b), TLObject.FLAG_30));
-                break;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
+        sb.append(this.a);
+        sb.append(", mProviderPackage: ");
+        sb.append(this.b);
+        sb.append(", mQuery: ");
+        StringBuilder sb2 = new StringBuilder(h50.k(sb, this.c, ", mCertificates:"));
+        int i = 0;
+        while (true) {
+            List list = this.d;
+            if (i >= list.size()) {
+                sb2.append("}mCertificatesArray: 0");
+                return sb2.toString();
+            }
+            sb2.append(" [");
+            List list2 = (List) list.get(i);
+            for (int i2 = 0; i2 < list2.size(); i2++) {
+                sb2.append(" \"");
+                sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
+                sb2.append("\"");
+            }
+            sb2.append(" ]");
+            i++;
         }
     }
 }

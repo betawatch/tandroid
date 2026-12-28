@@ -1,58 +1,110 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cl2 extends b86 {
-    public final sd1 e;
+public final class cl2 extends Drawable {
+    public final Drawable a;
+    private Path b;
+    public final RectF c;
+    public final RectF d;
+    public boolean e;
+    public final float[] f;
 
-    public cl2(sd1 sd1Var) {
-        this.e = sd1Var;
+    public cl2(Drawable drawable) {
+        wo woVar = new wo(this, (byte) 3);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = false;
+        this.f = new float[8];
+        Drawable drawable2 = this.a;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.a = drawable;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.setCallback(woVar);
+        }
     }
 
-    @Override // b86
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // b86
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        l86 j = j();
-        sd1 sd1Var = this.e;
-        Throwable p = sd1Var.p(j);
-        if (sd1Var.w()) {
-            nv3 nv3Var = (nv3) sd1Var.d;
-            long j2 = nv3.n;
-            loop0: while (true) {
-                Object objectVolatile = cz.a.getObjectVolatile(nv3Var, j2);
-                cy2 cy2Var = m9f.b;
-                if (g46.a(objectVolatile, cy2Var)) {
-                    do {
-                        unsafe = cz.a;
-                        if (unsafe.compareAndSwapObject(nv3Var, nv3.n, cy2Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(nv3Var, j2) == cy2Var);
-                } else {
-                    if (objectVolatile instanceof Throwable) {
-                        return;
-                    }
-                    do {
-                        unsafe2 = cz.a;
-                        if (unsafe2.compareAndSwapObject(nv3Var, nv3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(nv3Var, j2) == objectVolatile);
-                }
+    public final void a() {
+        if (this.e) {
+            Path path = this.b;
+            if (path == null) {
+                this.b = new Path();
+            } else {
+                path.rewind();
             }
+            Rect bounds = getBounds();
+            RectF rectF = this.c;
+            rectF.set(bounds);
+            float f = rectF.left;
+            RectF rectF2 = this.d;
+            rectF.left = f + rectF2.left;
+            rectF.top += rectF2.top;
+            rectF.right -= rectF2.right;
+            rectF.bottom -= rectF2.bottom;
+            this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
         }
-        sd1Var.m(p);
-        if (sd1Var.w()) {
-            return;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            if (!this.e) {
+                canvas.save();
+                canvas.clipRect(getBounds());
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
+            }
+            canvas.save();
+            a();
+            canvas.clipPath(this.b);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        sd1Var.n();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Drawable drawable = this.a;
+        return drawable != null ? drawable.getIntrinsicHeight() : super.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        Drawable drawable = this.a;
+        return drawable != null ? drawable.getIntrinsicWidth() : super.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

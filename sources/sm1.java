@@ -1,67 +1,84 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class sm1 implements qm1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final qb6 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sm1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ String c;
 
-    public sm1(long j, long j2, boolean z, qb6 qb6Var) {
-        v2h.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = qb6Var;
+    public /* synthetic */ sm1(yv1 yv1Var, String str, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = str;
     }
 
-    @Override // ws7
-    public final bx4 a() {
-        return null;
-    }
-
-    @Override // ws7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                yv1 yv1Var = this.b;
+                String str = this.c;
+                yv1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    yv1Var.getMessagesController().T4(yv1Var.f, str);
+                    break;
+                } else {
+                    yv1Var.getSendMessagesHelper().q0(tfa.c("/start", yv1Var.q6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    break;
+                }
+                break;
+            case 1:
+                this.b.Ma(this.c);
+                break;
+            case 2:
+                this.b.g9(this.c);
+                break;
+            case 3:
+                this.b.Da(this.c, false);
+                break;
+            case 4:
+                yv1 yv1Var2 = this.b;
+                String str2 = this.c;
+                yv1Var2.getClass();
+                yv1Var2.presentFragment(new nrf(str2));
+                break;
+            case 5:
+                yv1 yv1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = (String) yv1Var3.getMessagesController().r4.W1.g;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
+                }
+                e21.w(yv1Var3.getParentActivity(), str4 + Uri.encode(str3), false);
+                break;
+            case 6:
+                e21.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 7:
+                yv1 yv1Var4 = this.b;
+                nm.g(this.c);
+                u41.b0(yv1Var4).i(ki6.M0(2131746860, null)).j();
+                break;
+            case 8:
+                this.b.h9(this.c);
+                break;
+            case 9:
+                e21.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 10:
+                yv1 yv1Var5 = this.b;
+                nm.g(this.c);
+                u41.b0(yv1Var5).i(ki6.M0(2131746860, null)).j();
+                break;
+            default:
+                e21.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                break;
         }
-        if (obj == null || sm1.class != obj.getClass()) {
-            return false;
-        }
-        sm1 sm1Var = (sm1) obj;
-        return this.a == sm1Var.a && this.b == sm1Var.b && this.c == sm1Var.c && Objects.equals(this.d, sm1Var.d);
-    }
-
-    public final int hashCode() {
-        int b = (((czg.b(this.b) + ((czg.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        qb6 qb6Var = this.d;
-        return b + (qb6Var != null ? qb6Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : cz6.m(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        qb6 qb6Var = this.d;
-        if (qb6Var != null) {
-            str = ", title=" + qb6Var;
-        }
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // ws7
-    public final void b(d67 d67Var) {
     }
 }

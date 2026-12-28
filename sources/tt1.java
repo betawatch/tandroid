@@ -1,40 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class tt1 extends r0e {
-    public final /* synthetic */ qx1 e;
+public final class tt1 extends qhe {
+    public final /* synthetic */ yv1 O;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tt1(qx1 qx1Var, Context context, int i, bqd bqdVar) {
-        super(i, bqdVar, context);
-        this.e = qx1Var;
+    public tt1(yv1 yv1Var, wie wieVar, Activity activity) {
+        super(activity, wieVar);
+        this.O = yv1Var;
     }
 
-    @Override // r0e, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() == 0.0f) {
-            return false;
-        }
-        qx1 qx1Var = this.e;
-        aVar = ((e) qx1Var).actionBar;
-        if (aVar.D() || qx1Var.m8()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void d() {
+        int i = -(nm.M(16.0f) + getMeasuredHeight());
+        yv1 yv1Var = this.O;
+        setTranslationY((yv1Var.e0.getTop() - yv1Var.q1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+    @Override // qhe, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override // qhe, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

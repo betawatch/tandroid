@@ -1,98 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.util.Pair;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class su6 extends AnimatedPhoneNumberEditText {
-    public final /* synthetic */ byte g2;
-    public final /* synthetic */ uu6 h2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class su6 {
+    public final int a;
+    public i3c b;
+    public long c = -9223372036854775807L;
+    public final ArrayList d = new ArrayList();
+    public final xy5 e = new xy5(this, (byte) 28);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ su6(uu6 uu6Var, Context context, byte b) {
-        super(context);
-        this.g2 = b;
-        this.h2 = uu6Var;
+    public su6(int i) {
+        this.a = i;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.g2;
-        float f = 1.0f;
-        uu6 uu6Var = this.h2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                y98 y98Var = uu6Var.f;
-                if (!z && !uu6Var.b.isFocused()) {
-                    f = 0.0f;
-                }
-                y98Var.b(f, f, true);
-                if (z) {
-                    uu6Var.m0.c.setEditText(this);
-                    break;
-                }
+    public final void a() {
+        if (this.b == null) {
+            return;
+        }
+        e();
+        this.b = null;
+    }
+
+    public final r94 b(ea4 ea4Var) {
+        return new r94(this, ea4Var, (byte) 1);
+    }
+
+    public final long c() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
+        }
+        return j;
+    }
+
+    public final void d(long j, long j2) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
                 break;
-            default:
-                super.onFocusChanged(z, i, rect);
-                vu6 vu6Var = uu6Var.m0;
-                y98 y98Var2 = uu6Var.f;
-                if (!z && !uu6Var.a.isFocused()) {
-                    f = 0.0f;
-                }
-                y98Var2.b(f, f, true);
-                if (!z) {
-                    if (uu6Var.I == 2) {
-                        uu6Var.setCountryButtonText(null);
-                        break;
-                    }
-                } else {
-                    vu6Var.c.setEditText(this);
-                    vu6Var.c.setDispatchBackWhenEmpty(true);
-                    if (uu6Var.I == 2) {
-                        uu6Var.setCountryButtonText(oo6.M0(2131742205, null));
-                        break;
-                    }
-                }
-                break;
+            } else {
+                i++;
+            }
+        }
+        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
+        int max = Math.max(0, i - 1);
+        while (max < arrayList.size() - 1) {
+            Pair pair = (Pair) arrayList.get(max);
+            int i2 = max + 1;
+            Pair pair2 = (Pair) arrayList.get(i2);
+            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
+                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
+                arrayList.remove(i2);
+            } else {
+                max = i2;
+            }
         }
     }
 
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.g2) {
-            case 1:
-                uu6 uu6Var = this.h2;
-                su6 su6Var = uu6Var.a;
-                if (i == 67 && uu6Var.b.length() == 0) {
-                    su6Var.requestFocus();
-                    su6Var.setSelection(su6Var.length());
-                    su6Var.dispatchKeyEvent(keyEvent);
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+    public final void e() {
+        nm.r(this.e);
+        if (this.b == null || c() < 3000) {
+            return;
         }
+        w1e w1eVar = new w1e();
+        w1eVar.id = this.b;
+        w1eVar.listened_duration = (int) Math.round(c() / 1000.0d);
+        ConnectionsManager.getInstance(this.a).sendRequest(w1eVar, null);
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.g2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    vu6 vu6Var = this.h2.m0;
-                    short s = vu6.G0;
-                    if (!vu6Var.d2(this)) {
-                        clearFocus();
-                        requestFocus();
-                    }
-                }
-                break;
+    public final void f(i3c i3cVar) {
+        nm.r(this.e);
+        if (i3cVar.id == 0) {
+            i3cVar = null;
         }
-        return super.onTouchEvent(motionEvent);
+        this.b = i3cVar;
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 }

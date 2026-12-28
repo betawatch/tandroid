@@ -1,32 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class da8 implements pm2 {
-    public final Class a;
-
-    public da8(Class cls) {
-        cls.getClass();
-        this.a = cls;
+public abstract class da8 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // pm2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof da8) {
-            return g46.a(this.a, ((da8) obj).a);
+    public static String a(g01 g01Var, String str) {
+        mx2 parent = g01Var.getParent();
+        ArrayList arrayList = ((yi0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            g01 g01Var2 = (g01) obj;
+            if (g01Var2.getType().equals(g01Var.getType())) {
+                if (g01Var2 == g01Var) {
+                    break;
+                }
+                i++;
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+        String concat = String.format("/%s[%d]", g01Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof g01 ? a((g01) parent, concat) : concat;
     }
 }

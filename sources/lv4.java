@@ -1,166 +1,161 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lv4 implements cv4 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ cv4 b;
-    public final /* synthetic */ Serializable c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lv4 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public pj5 d;
+    public final ArrayList e;
+    public int f;
+    public int h;
+    public int n;
+    public final /* synthetic */ mv4 r;
 
-    public lv4(cv4 cv4Var, ap9 ap9Var) {
-        this.b = cv4Var;
-        this.c = ap9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lv4(mv4 mv4Var, Context context) {
+        super(context);
+        this.r = mv4Var;
+        this.c = new ArrayList();
+        this.e = new ArrayList();
+        this.f = -1;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
-    
-        if (r11.c(r10, r0) == r3) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:?, code lost:
-    
-        return r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
-    
-        if (r11 != r3) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0094  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
-    /* JADX WARN: Type inference failed for: r9v14 */
-    @Override // cv4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(Object obj, o13 o13Var) {
-        kv4 kv4Var;
-        int i;
-        pv4 pv4Var;
-        Object obj2;
-        int i2;
-        ?? r9;
-        lv4 lv4Var;
-        byte b = this.a;
-        Object obj3 = fce.a;
-        Object obj4 = k23.a;
-        boolean z = true;
-        switch (b) {
-            case 0:
-                try {
-                    if (o13Var instanceof kv4) {
-                        kv4Var = (kv4) o13Var;
-                        int i3 = kv4Var.d;
-                        if ((i3 & TLObject.FLAG_31) != 0) {
-                            kv4Var.d = i3 - TLObject.FLAG_31;
-                            Object obj5 = kv4Var.b;
-                            i = kv4Var.d;
-                            if (i != 0) {
-                                c4h.b(obj5);
-                                cv4 cv4Var = this.b;
-                                kv4Var.a = this;
-                                kv4Var.d = 1;
-                                Object c = cv4Var.c(obj, kv4Var);
-                                this = c;
-                                if (c == obj4) {
-                                    obj3 = obj4;
-                                    this = c;
-                                }
-                            } else {
-                                if (i != 1) {
-                                    ujd.b("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                lv4 lv4Var2 = kv4Var.a;
-                                c4h.b(obj5);
-                                this = lv4Var2;
-                            }
-                            return obj3;
-                        }
-                    }
-                    if (i != 0) {
-                    }
-                    return obj3;
-                } catch (Throwable th) {
-                    ((ap9) this.c).a = th;
-                    throw th;
-                }
-                kv4Var = new kv4(this, o13Var);
-                Object obj52 = kv4Var.b;
-                i = kv4Var.d;
-            default:
-                if (o13Var instanceof pv4) {
-                    pv4Var = (pv4) o13Var;
-                    int i4 = pv4Var.c;
-                    if ((i4 & TLObject.FLAG_31) != 0) {
-                        pv4Var.c = i4 - TLObject.FLAG_31;
-                        obj2 = pv4Var.b;
-                        i2 = pv4Var.c;
-                        if (i2 != 0) {
-                            c4h.b(obj2);
-                            rc3 rc3Var = (rc3) this.c;
-                            pv4Var.a = this;
-                            pv4Var.e = obj;
-                            pv4Var.c = 1;
-                            obj2 = rc3Var.invoke(obj, pv4Var);
-                            this = this;
-                            break;
-                        } else {
-                            if (i2 != 1) {
-                                if (i2 != 2) {
-                                    ujd.b("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                lv4 lv4Var3 = pv4Var.a;
-                                c4h.b(obj2);
-                                lv4Var = lv4Var3;
-                                if (z) {
-                                    return obj3;
-                                }
-                                throw new i1(lv4Var);
-                            }
-                            obj = pv4Var.e;
-                            lv4 lv4Var4 = pv4Var.a;
-                            c4h.b(obj2);
-                            r9 = lv4Var4;
-                        }
-                        if (!((Boolean) obj2).booleanValue()) {
-                            cv4 cv4Var2 = r9.b;
-                            pv4Var.a = r9;
-                            pv4Var.e = null;
-                            pv4Var.c = 2;
-                            lv4Var = r9;
-                            break;
-                        } else {
-                            z = false;
-                            lv4Var = r9;
-                        }
-                        if (z) {
-                        }
-                    }
-                }
-                pv4Var = new pv4(this, o13Var);
-                obj2 = pv4Var.b;
-                i2 = pv4Var.c;
-                if (i2 != 0) {
-                }
-                if (!((Boolean) obj2).booleanValue()) {
-                }
-                if (z) {
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
     }
 
-    public lv4(rc3 rc3Var, cv4 cv4Var) {
-        this.c = rc3Var;
-        this.b = cv4Var;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        int E;
+        byte b;
+        byte b2;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - nm.M(26.0f);
+        int M2 = nm.M(10.0f);
+        int M3 = nm.M(10.0f);
+        byte b3 = 0;
+        if (!this.b) {
+            this.n = 0;
+        }
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i3 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i3);
+            if (childAt instanceof pj5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), TLObject.FLAG_30));
+                ArrayList arrayList2 = this.e;
+                boolean contains = arrayList2.contains(childAt);
+                if (contains) {
+                    b2 = b3;
+                } else {
+                    b2 = b3;
+                    if (childAt.getMeasuredWidth() + i4 > M) {
+                        M2 = g59.v(8.0f, childAt.getMeasuredHeight(), M2);
+                        i4 = b2;
+                    }
+                }
+                if (childAt.getMeasuredWidth() + i5 > M) {
+                    M3 = g59.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    i5 = b2;
+                }
+                int M4 = nm.M(13.0f) + i4;
+                if (!this.b) {
+                    if (contains) {
+                        childAt.setTranslationX(nm.M(13.0f) + i5);
+                        childAt.setTranslationY(M3);
+                    } else if (arrayList2.isEmpty()) {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
+                        this.n = Math.max(this.n, M2);
+                    } else {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            float[] fArr = new float[1];
+                            fArr[b2] = f;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr2 = new float[1];
+                            fArr2[b2] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
+                        }
+                        this.n = Math.max(this.n, M2);
+                    }
+                }
+                if (!contains) {
+                    i4 = g59.v(9.0f, childAt.getMeasuredWidth(), i4);
+                }
+                i5 = g59.v(9.0f, childAt.getMeasuredWidth(), i5);
+            } else {
+                b2 = b3;
+            }
+            i3++;
+            b3 = b2;
+        }
+        byte b4 = b3;
+        if (nm.S1()) {
+            E = nm.M(372.0f) / 3;
+        } else {
+            Point point = nm.q;
+            E = vs8.E(158.0f, Math.min(point.x, point.y), 3);
+        }
+        if (M - i4 < E) {
+            M2 += nm.M(40.0f);
+        }
+        if (M - i5 < E) {
+            M3 += nm.M(40.0f);
+        }
+        boolean z = this.b;
+        mv4 mv4Var = this.r;
+        if (z) {
+            b = b4;
+        } else {
+            int M5 = nm.M(42.0f) + M3;
+            mv4Var.n = M2;
+            if (this.a != null) {
+                this.h = nm.M(42.0f) + M2;
+                this.a.playTogether(arrayList);
+                b = b4;
+                this.a.addListener(new kv4(this, b));
+                this.f = yv7.f(mv4Var.a).p(null, this.f, true);
+                this.a.start();
+                this.b = true;
+            } else {
+                b = b4;
+                this.h = M5;
+            }
+        }
+        int i6 = this.n;
+        mv4Var.e = i6 > 0 ? nm.M(40.0f) + i6 : b;
+        setMeasuredDimension(size, this.h);
+        jv4 jv4Var = mv4Var.f;
+        if (jv4Var != null) {
+            jv4Var.a(mv4Var.e);
+        }
     }
 }

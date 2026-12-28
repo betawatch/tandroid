@@ -1,32 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ald {
-    public final int a;
-    public final int b;
+public final class ald extends TLMethod {
+    public long hash;
 
-    public ald(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final int a() {
-        return this.b - this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        a4d a4dVar;
+        if (i != -1718786506) {
+            a4dVar = i != 1338514798 ? null : new c4d();
+        } else {
+            b4d b4dVar = new b4d();
+            b4dVar.ids = new ArrayList<>();
+            a4dVar = b4dVar;
         }
-        if (obj == null || ald.class != obj.getClass()) {
-            return false;
-        }
-        ald aldVar = (ald) obj;
-        return this.b == aldVar.b && this.a == aldVar.a;
+        return (a4d) TLObject.TLdeserialize("account.SavedMusicIds", a4dVar, inputSerializedData, i, z);
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getSavedMusicIds";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-526557265);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

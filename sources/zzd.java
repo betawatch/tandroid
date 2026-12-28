@@ -1,33 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class zzd extends yne {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ a0e c;
+public final class zzd extends TLMethod {
+    private int flags;
+    public long hash;
+    public p5c peer;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zzd(a0e a0eVar, int i) {
-        this.c = a0eVar;
-        this.b = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return odd.a(inputSerializedData, i, z);
     }
 
-    @Override // yne, xne
-    public final void a() {
-        this.a = true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getSavedReactionTags";
     }
 
-    @Override // yne, xne
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // xne
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(909631579);
+        int flag = TLObject.setFlag(this.flags, 1, this.peer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
         }
-        this.c.a.setVisibility(this.b);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

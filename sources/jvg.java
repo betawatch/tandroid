@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class jvg implements f68 {
-    public static final jvg a = new jvg();
+public abstract class jvg {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        Logger.getLogger(jvg.class.getName());
     }
 }

@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ycg implements f68 {
-    public static final ycg a = new ycg();
+public abstract class ycg {
+    public static final lv2 a = new lv2("COMPLETING_ALREADY", (byte) 3);
+    public static final lv2 b = new lv2("COMPLETING_WAITING_CHILDREN", (byte) 3);
+    public static final lv2 c = new lv2("COMPLETING_RETRY", (byte) 3);
+    public static final lv2 d = new lv2("TOO_LATE_TO_CANCEL", (byte) 3);
+    public static final lv2 e = new lv2("SEALED", (byte) 3);
+    public static final v54 f = new v54(false);
+    public static final v54 g = new v54(true);
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final Object a(Object obj) {
+        yv5 yv5Var = obj instanceof yv5 ? (yv5) obj : null;
+        return yv5Var != null ? yv5Var.a : obj;
     }
 }

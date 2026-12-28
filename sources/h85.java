@@ -1,22 +1,25 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h85 extends fma {
-    public final /* synthetic */ w85 t2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h85 implements hq5 {
+    public LatLngBounds a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h85(w85 w85Var, Context context, int i, TL_stars.StarGift starGift, long j, c85 c85Var, boolean z, boolean z2) {
-        super(context, i, starGift, null, j, c85Var, z, z2);
-        this.t2 = w85Var;
-    }
-
-    @Override // fma
-    public final w51 V0() {
-        w85 w85Var = this.t2;
-        return new w51(w85Var.c, w85Var.K0);
+    public final nq5 a() {
+        LatLngBounds latLngBounds = this.a;
+        LatLng latLng = latLngBounds.a;
+        double d = latLng.a;
+        LatLng latLng2 = latLngBounds.b;
+        double d2 = (d + latLng2.a) / 2.0d;
+        double d3 = latLng2.b;
+        double d4 = latLng.b;
+        if (d4 > d3) {
+            d3 += 360.0d;
+        }
+        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
+        return new nq5(latLng3.a, latLng3.b);
     }
 }

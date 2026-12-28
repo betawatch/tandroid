@@ -1,173 +1,164 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class l5f implements lf4 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final lvd b;
-    public final nch d;
-    public final boolean e;
-    public nf4 f;
-    public int h;
-    public final td8 c = new td8();
-    public byte[] g = new byte[1024];
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l5f extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public final TextPaint c;
+    public final TextPaint d;
+    public final TextPaint e;
+    public final Paint f;
+    public final RectF g;
+    public final l61 h;
+    public final vk2 i;
+    public Runnable j;
+    public StaticLayout k;
+    public StaticLayout l;
+    public StaticLayout m;
+    public String n;
+    public String o;
+    public String p;
+    public int q;
+    public int r;
+    public final int s;
+    public final int t;
+    public final int u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public l5f(String str, lvd lvdVar, nch nchVar, boolean z) {
-        this.a = str;
-        this.b = lvdVar;
-        this.d = nchVar;
-        this.e = z;
+    public l5f() {
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.d = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        this.e = textPaint3;
+        this.f = new Paint(1);
+        this.g = new RectF();
+        l61 l61Var = new l61((View) null);
+        this.h = l61Var;
+        this.i = new vk2(new q19(this, (byte) 23));
+        this.s = nm.M(62.33f);
+        this.t = nm.M(12.0f);
+        this.u = nm.M(30.0f);
+        this.v = nm.M(15.0f);
+        this.w = nm.M(7.0f);
+        this.x = nm.M(12.0f);
+        this.y = nm.M(2.0f);
+        this.a = a.b.getDrawable(R.drawable.send_plane_26).mutate();
+        this.b = a.b.getDrawable(R.drawable.large_unsupported).mutate();
+        l61Var.f = new dwe(this, (byte) 11);
+        textPaint.setTypeface(nm.o());
+        textPaint.setTextSize(nm.M(14.0f));
+        textPaint2.setTextSize(nm.M(12.0f));
+        textPaint3.setTypeface(nm.o());
+        textPaint3.setTextSize(nm.M(14.0f));
+        b();
     }
 
-    @Override // lf4
-    public final int b(mf4 mf4Var, p41 p41Var) {
-        String n;
-        this.f.getClass();
-        int i2 = (int) ((og3) mf4Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
-            this.g = bArr;
+    public final int a(int i) {
+        this.q = i;
+        String str = this.p;
+        int length = str.length();
+        TextPaint textPaint = this.e;
+        float measureText = textPaint.measureText((CharSequence) str, 0, length);
+        String str2 = this.p;
+        int ceil = (int) Math.ceil(measureText);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.m = new StaticLayout(str2, textPaint, ceil, alignment, 1.0f, 0.0f, false);
+        int M = (((i - this.s) - ((int) ((this.t << 1) + measureText))) - this.x) - nm.M(11.0f);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        TextPaint textPaint2 = this.c;
+        this.k = new StaticLayout(TextUtils.ellipsize(this.n, textPaint2, M, truncateAt), textPaint2, M, alignment, 1.0f, 0.0f, false);
+        this.l = new StaticLayout(this.o, this.d, M, alignment, 1.0f, 0.0f, false);
+        int max = Math.max(this.l.getHeight() + this.k.getHeight() + this.y, this.u) + (this.w << 1);
+        this.r = max;
+        setBounds(0, 0, this.q, max);
+        return this.r;
+    }
+
+    public final void b() {
+        int v0 = aje.v0(null, aje.Tc, false);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        this.a.setColorFilter(new PorterDuffColorFilter(v0, mode));
+        this.b.setColorFilter(new PorterDuffColorFilter(aje.q1(0.11f, -16777216), mode));
+        this.c.setColor(v0);
+        this.d.setColor(ro2.p(v0, yv7.I2));
+        this.e.setColor(v0);
+        this.f.setColor(aje.q1(0.11f, -16777216));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.k == null || this.l == null || this.m == null) {
+            return;
         }
-        int i4 = this.h;
-        int read = ((og3) mf4Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
-            }
-        }
-        td8 td8Var = new td8(this.g);
-        m5f.d(td8Var);
-        String n2 = td8Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (TextUtils.isEmpty(n2)) {
-                while (true) {
-                    String n3 = td8Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    }
-                    if (m5f.a.matcher(n3).matches()) {
-                        do {
-                            n = td8Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
-                            }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher2 = k5f.a.matcher(n3);
-                        if (matcher2.matches()) {
-                            matcher = matcher2;
-                            break;
-                        }
-                    }
-                }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
-                }
-                String group = matcher.group(1);
-                group.getClass();
-                long c = m5f.c(group);
-                String str = ufe.a;
-                long b = this.b.b(ufe.g0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                m4e g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                td8 td8Var2 = this.c;
-                td8Var2.L(i6, bArr2);
-                g.e(this.h, td8Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
-            }
-            if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                Matcher matcher3 = i.matcher(n2);
-                if (!matcher3.find()) {
-                    throw wd8.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
-                }
-                Matcher matcher4 = j.matcher(n2);
-                if (!matcher4.find()) {
-                    throw wd8.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
-                }
-                String group2 = matcher3.group(1);
-                group2.getClass();
-                j3 = m5f.c(group2);
-                String group3 = matcher4.group(1);
-                group3.getClass();
-                long parseLong = Long.parseLong(group3);
-                String str2 = ufe.a;
-                j2 = ufe.g0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
-            }
-            n2 = td8Var.n(StandardCharsets.UTF_8);
-        }
+        int i = getBounds().left;
+        int i2 = getBounds().right;
+        int centerY = getBounds().centerY();
+        int height = centerY - ((this.l.getHeight() + (this.k.getHeight() + this.y)) / 2);
+        canvas.save();
+        canvas.translate(this.s + i, height);
+        this.k.draw(canvas);
+        canvas.translate(0.0f, this.k.getHeight() + r4);
+        this.l.draw(canvas);
+        canvas.restore();
+        float width = this.m.getWidth();
+        int i3 = this.t;
+        int M = i2 - nm.M(11.0f);
+        float f = centerY - (this.u / 2);
+        RectF rectF = this.g;
+        rectF.set(M - ((int) (width + (i3 << 1))), f, M, r6 + r5);
+        float a = this.h.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        aje.q1(0.18f, -1);
+        int i4 = this.v;
+        canvas.drawRoundRect(rectF, i4, i4, this.f);
+        canvas.save();
+        canvas.translate(r3 + i3, ((r5 - this.m.getHeight()) / 2.0f) + f);
+        this.m.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+        float M2 = nm.M(29.66f) + i;
+        float f2 = centerY + 1;
+        Drawable drawable = this.b;
+        ru3.d(drawable, M2, f2, 17);
+        drawable.draw(canvas);
+        float M3 = nm.M(29.66f) + i;
+        Drawable drawable2 = this.a;
+        ru3.d(drawable2, M3, f2, 17);
+        drawable2.draw(canvas);
     }
 
-    @Override // lf4
-    public final boolean c(mf4 mf4Var) {
-        og3 og3Var = (og3) mf4Var;
-        og3Var.e(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        td8 td8Var = this.c;
-        td8Var.L(6, bArr);
-        if (m5f.a(td8Var)) {
-            return true;
-        }
-        og3Var.e(this.g, 6, 3, false);
-        td8Var.L(9, this.g);
-        return m5f.a(td8Var);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    @Override // lf4
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // lf4
-    public final List e() {
-        uv4 uv4Var = r06.b;
-        return up9.e;
-    }
-
-    @Override // lf4
-    public final void f(nf4 nf4Var) {
-        if (this.e) {
-            nf4Var = new lq4(nf4Var, this.d);
-        }
-        this.f = nf4Var;
-        nf4Var.E0(new if0(-9223372036854775807L));
-    }
-
-    public final m4e g(long j2) {
-        m4e D0 = this.f.D0(0, 3);
-        ax4 ax4Var = new ax4();
-        ax4Var.s = ht7.n("text/vtt");
-        ax4Var.d = this.a;
-        ax4Var.x = j2;
-        uwb.t(ax4Var, D0);
-        this.f.S();
-        return D0;
-    }
-
-    @Override // lf4
-    public final lf4 a() {
-        return this;
-    }
-
-    @Override // lf4
-    public final void release() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

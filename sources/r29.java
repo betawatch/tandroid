@@ -1,40 +1,41 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class r29 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class r29 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(q29.a, 0);
-        hashMap.put(q29.b, 1);
-        hashMap.put(q29.c, 2);
-        for (q29 q29Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(q29Var)).intValue(), q29Var);
-        }
+        c3f.h(new r29());
     }
 
-    public static int a(q29 q29Var) {
-        Integer num = (Integer) b.get(q29Var);
-        if (num != null) {
-            return num.intValue();
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        kd6 kd6Var = (kd6) view;
+        kd6Var.setGravity(d3fVar.A);
+        Object obj = d3fVar.I;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = d3fVar.H;
+            cke.X(kd6Var, intValue, obj2 instanceof wie ? (wie) obj2 : null);
+        } else {
+            bke bkeVar = cke.a;
+            kd6Var.setTag(R.id.theme_bind, null);
+            kd6Var.setTextColor((int) d3fVar.C);
         }
-        zq4.f(q29Var, "PriorityMapping is missing known Priority value ");
-        return 0;
+        kd6Var.setTextSize(1, d3fVar.B);
+        kd6Var.setTypeface(d3fVar.r ? nm.o() : null);
+        int i = d3fVar.i;
+        kd6Var.setPadding(i, 0, i, d3fVar.k);
+        kd6Var.setText(d3fVar.m);
     }
 
-    public static q29 b(int i) {
-        q29 q29Var = (q29) a.get(i);
-        if (q29Var != null) {
-            return q29Var;
-        }
-        no6.j(uwb.i(i, "Unknown Priority for value "));
-        return null;
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new ik(context, null, (byte) 9);
     }
 }

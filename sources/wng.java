@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class wng {
-    public static jc3 a(hs9 hs9Var, String str, dj9 dj9Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = b9h.d(str, dj9Var.c);
-        long j = dj9Var.a;
-        long j2 = dj9Var.b;
-        String a = hs9Var.a();
-        if (a == null) {
-            a = b9h.d(((pj0) hs9Var.b.get(0)).a, dj9Var.c).toString();
+public final class wng implements mz7 {
+    public static final wng a = new wng();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str2 = a;
-        v2h.l(d, "The uri must be set.");
-        return new jc3(d, 1, null, zp9.h, j, j2, str2, i);
+        throw null;
     }
 }

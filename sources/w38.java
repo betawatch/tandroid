@@ -1,182 +1,165 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class w38 extends c4 {
-    public static final Parcelable.Creator<w38> CREATOR;
-    public static final pfg c0;
-    public static final int[] d0;
-    public final int H;
-    public final int I;
-    public final int J;
-    public final int K;
-    public final int L;
-    public final int M;
-    public final int N;
-    public final int O;
-    public final int P;
-    public final int Q;
-    public final int R;
-    public final int S;
-    public final int T;
-    public final int U;
-    public final int V;
-    public final int W;
-    public final int X;
-    public final int Y;
-    public final m3g Z;
-    public final ArrayList a;
-    public final boolean a0;
-    public final int[] b;
-    public final boolean b0;
-    public final long c;
-    public final String d;
-    public final int e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class w38 extends View {
+    public long H;
+    public float I;
+    public final int[] J;
+    public final float K;
+    public final v38 a;
+    public final RectF b;
+    private final Path c;
+    public final d8b d;
+    public final sn e;
+    public final sn f;
+    public final uo h;
+    public final Paint n;
+    public final Paint r;
+    public final Drawable s;
+    public final xlb w;
+    public int x;
+    public boolean y;
 
-    static {
-        pdg pdgVar = beg.n;
-        Object[] objArr = {MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK, MediaIntentReceiver.ACTION_STOP_CASTING};
-        for (int i = 0; i < 2; i++) {
-            if (objArr[i] == null) {
-                j9f.i(uwb.i(i, "at index "));
-                return;
-            }
-        }
-        c0 = beg.z(2, objArr);
-        d0 = new int[]{0, 1};
-        CREATOR = new kff((byte) 5);
+    public w38(Context context, v38 v38Var, bn0 bn0Var) {
+        super(context);
+        this.b = new RectF();
+        this.c = new Path();
+        h63 h63Var = h63.h;
+        this.e = new sn(320L, this, h63Var);
+        this.f = new sn(320L, this, h63Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        this.J = new int[2];
+        this.K = 1.0f;
+        this.a = v38Var;
+        cxh.a(this);
+        this.s = context.getResources().getDrawable(R.drawable.star).mutate();
+        xlb xlbVar = new xlb();
+        this.w = xlbVar;
+        xlbVar.a = bn0Var;
+        xlbVar.a();
+        uo uoVar = new uo(false, true, true);
+        this.h = uoVar;
+        uoVar.u(-9866632);
+        uoVar.w(nm.M(9.0f));
+        uoVar.setCallback(this);
+        uoVar.x(nm.r1("fonts/num.otf"));
+        uoVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        so2 so2Var = new so2(R.drawable.star, 0);
+        so2Var.L = 1.8f;
+        so2Var.M = 1.8f;
+        setCount(0);
+        this.d = new d8b(1, 50);
     }
 
-    public w38(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
-        m3g m3gVar;
-        this.a = new ArrayList(list);
-        this.b = Arrays.copyOf(iArr, iArr.length);
-        this.c = j;
-        this.d = str;
-        this.e = i;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.H = i10;
-        this.I = i11;
-        this.J = i12;
-        this.K = i13;
-        this.L = i14;
-        this.M = i15;
-        this.N = i16;
-        this.O = i17;
-        this.P = i18;
-        this.Q = i19;
-        this.R = i20;
-        this.S = i21;
-        this.T = i22;
-        this.U = i23;
-        this.V = i24;
-        this.W = i25;
-        this.X = i26;
-        this.Y = i27;
-        this.a0 = z;
-        this.b0 = z2;
-        if (iBinder == null) {
-            m3gVar = null;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = nm.M(38.0f);
+        float e = this.e.e(this.y);
+        float e2 = this.f.e(this.x > 0);
+        float width = (getWidth() - M) / 2.0f;
+        float height = (getHeight() - M) / 2.0f;
+        float width2 = (getWidth() + M) / 2.0f;
+        float height2 = (getHeight() + M) / 2.0f;
+        RectF rectF = this.b;
+        rectF.set(width, height, width2, height2);
+        int f = ro2.f(e, -14670806, -548067);
+        Paint paint = this.n;
+        paint.setColor(f);
+        int i = (int) rectF.left;
+        int i2 = (int) rectF.top;
+        int i3 = (int) rectF.right;
+        int i4 = (int) rectF.bottom;
+        xlb xlbVar = this.w;
+        xlbVar.setBounds(i, i2, i3, i4);
+        xlbVar.g.setColor(f);
+        xlbVar.invalidateSelf();
+        xlbVar.draw(canvas);
+        int M2 = nm.M(20.0f);
+        int width3 = (getWidth() - M2) / 2;
+        int height3 = (getHeight() - M2) / 2;
+        int width4 = (getWidth() + M2) / 2;
+        int height4 = (getHeight() + M2) / 2;
+        Drawable drawable = this.s;
+        drawable.setBounds(width3, height3, width4, height4);
+        drawable.draw(canvas);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        float V1 = nm.V1(5.0f, 15.0f, e);
+        d8b d8bVar = this.d;
+        d8bVar.h = V1;
+        d8bVar.g(rectF);
+        d8bVar.d();
+        d8bVar.b(canvas, -1, nm.V1(0.5f, 1.0f, e));
+        invalidate();
+        canvas.restore();
+        if (e2 > 0.0f) {
+            float M3 = nm.M(12.0f);
+            float M4 = nm.M(6.0f);
+            uo uoVar = this.h;
+            float max = Math.max(M3, uoVar.c() + M4);
+            float i5 = uoVar.i() * this.K * e2;
+            canvas.save();
+            RectF rectF2 = nm.P;
+            rectF2.set(getWidth() - max, 0.0f, getWidth(), nm.M(13.0f));
+            canvas.scale(i5, i5, rectF2.centerX(), rectF2.centerY());
+            rectF2.inset(-nm.M(2.0f), -nm.M(2.0f));
+            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, this.r);
+            rectF2.set(getWidth() - max, 0.0f, getWidth(), nm.M(13.0f));
+            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
+            canvas.translate(((max - uoVar.c()) / 2.0f) + rectF2.left, nm.M(6.33f));
+            uoVar.u(ro2.f(e, -9866632, -1));
+            uoVar.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.c(this);
+    }
+
+    public void setCount(int i) {
+        this.x = i;
+        uo uoVar = this.h;
+        if (i > 50000) {
+            uoVar.t(nm.p0(i, 0), true, true);
         } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
-            m3gVar = queryLocalInterface instanceof m3g ? (m3g) queryLocalInterface : new m3g(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
+            uoVar.t(ki6.E(i, ','), true, true);
         }
-        this.Z = m3gVar;
+        invalidate();
+        requestLayout();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.n(parcel, 2, this.a);
-        int[] iArr = this.b;
-        s4h.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
-        s4h.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        s4h.l(parcel, 5, this.d);
-        s4h.q(parcel, 6, 4);
-        parcel.writeInt(this.e);
-        s4h.q(parcel, 7, 4);
-        parcel.writeInt(this.f);
-        s4h.q(parcel, 8, 4);
-        parcel.writeInt(this.h);
-        s4h.q(parcel, 9, 4);
-        parcel.writeInt(this.n);
-        s4h.q(parcel, 10, 4);
-        parcel.writeInt(this.r);
-        s4h.q(parcel, 11, 4);
-        parcel.writeInt(this.s);
-        s4h.q(parcel, 12, 4);
-        parcel.writeInt(this.w);
-        s4h.q(parcel, 13, 4);
-        parcel.writeInt(this.x);
-        s4h.q(parcel, 14, 4);
-        parcel.writeInt(this.y);
-        s4h.q(parcel, 15, 4);
-        parcel.writeInt(this.H);
-        s4h.q(parcel, 16, 4);
-        parcel.writeInt(this.I);
-        s4h.q(parcel, 17, 4);
-        parcel.writeInt(this.J);
-        s4h.q(parcel, 18, 4);
-        parcel.writeInt(this.K);
-        s4h.q(parcel, 19, 4);
-        parcel.writeInt(this.L);
-        s4h.q(parcel, 20, 4);
-        parcel.writeInt(this.M);
-        s4h.q(parcel, 21, 4);
-        parcel.writeInt(this.N);
-        s4h.q(parcel, 22, 4);
-        parcel.writeInt(this.O);
-        s4h.q(parcel, 23, 4);
-        parcel.writeInt(this.P);
-        s4h.q(parcel, 24, 4);
-        parcel.writeInt(this.Q);
-        s4h.q(parcel, 25, 4);
-        parcel.writeInt(this.R);
-        s4h.q(parcel, 26, 4);
-        parcel.writeInt(this.S);
-        s4h.q(parcel, 27, 4);
-        parcel.writeInt(this.T);
-        s4h.q(parcel, 28, 4);
-        parcel.writeInt(this.U);
-        s4h.q(parcel, 29, 4);
-        parcel.writeInt(this.V);
-        s4h.q(parcel, 30, 4);
-        parcel.writeInt(this.W);
-        s4h.q(parcel, 31, 4);
-        parcel.writeInt(this.X);
-        s4h.q(parcel, 32, 4);
-        parcel.writeInt(this.Y);
-        m3g m3gVar = this.Z;
-        s4h.f(parcel, 33, m3gVar == null ? null : m3gVar.b);
-        s4h.q(parcel, 34, 4);
-        parcel.writeInt(this.a0 ? 1 : 0);
-        s4h.q(parcel, 35, 4);
-        parcel.writeInt(this.b0 ? 1 : 0);
-        s4h.s(parcel, r);
+    public void setFilled(boolean z) {
+        if (this.y == z) {
+            return;
+        }
+        this.y = z;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.h == drawable || super.verifyDrawable(drawable);
     }
 }

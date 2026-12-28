@@ -1,51 +1,44 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vz3 extends lff {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ v04 c;
 
-    public /* synthetic */ vz3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vz3(v04 v04Var, boolean z, Context context) {
+        this.c = v04Var;
+        this.a = z;
+        this.b = context;
     }
 
-    public final void a(int i, boolean z) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((xz3) obj).b;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    ((vz3) obj2).a(i, z);
-                }
-                break;
-            case 1:
-                da5 da5Var = (da5) obj;
-                da5Var.h++;
-                da5Var.j += z ? 1 : -1;
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            default:
-                bwe bweVar = (bwe) obj;
-                e2b e2bVar = bweVar.w;
-                if ((i == 1 || i == 3) && (zaVar = bweVar.a) != null) {
-                    bweVar.s = z;
-                    zaVar.removeCallbacks(e2bVar);
-                    e2bVar.run();
-                    break;
-                }
-                break;
+    @Override // lff
+    public final void b(View view, int i, int i2) {
+        f04 f04Var = (f04) view;
+        if (this.a) {
+            i = 1;
         }
+        f04Var.a(i);
+    }
+
+    @Override // lff
+    public final View d(int i) {
+        Context context = this.b;
+        v04 v04Var = this.c;
+        return i == 1 ? new e04(v04Var, context) : new k04(v04Var, context);
+    }
+
+    @Override // lff
+    public final int e() {
+        return this.a ? 1 : 3;
+    }
+
+    @Override // lff
+    public final int h(int i) {
+        return (i == 0 || i == 1) ? 0 : 1;
     }
 }

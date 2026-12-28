@@ -1,25 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class c66 extends b86 {
-    public static final /* synthetic */ long f = cz.a.objectFieldOffset(c66.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final v05 e;
+public final class c66 {
+    public static final c66 a = new c66();
 
-    public c66(v05 v05Var) {
-        this.e = v05Var;
-    }
-
-    @Override // b86
-    public final boolean k() {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof c66) && tth.a(null, null) && tth.a(null, null);
+        }
         return true;
     }
 
-    @Override // b86
-    public final void l(Throwable th) {
-        if (cz.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

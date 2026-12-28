@@ -1,77 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class chf extends o9f {
-    public static final jr6 d = new jr6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class chf extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lhf b;
 
-    public chf() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public /* synthetic */ chf(lhf lhfVar, byte b) {
+        this.a = b;
+        this.b = lhfVar;
     }
 
-    @Override // o9f
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            h68 h68Var = new h68(this);
-            parcel2.writeNoException();
-            sqf.d(parcel2, h68Var);
-            return true;
-        }
-        Set set = this.b;
-        jr6 jr6Var = d;
-        byte b = 0;
-        if (i == 2) {
-            Log.i(jr6Var.a, jr6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                ((alf) it.next()).a.m();
-            }
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i != 3) {
-            if (i != 4) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(12451000);
-            return true;
-        }
-        Log.i(jr6Var.a, jr6Var.d("onAppEnteredBackground", new Object[0]));
-        this.c = (byte) 2;
-        Iterator it2 = set.iterator();
-        while (it2.hasNext()) {
-            dlf dlfVar = ((alf) it2.next()).a;
-            dlf.f.b("Stopping RouteDiscovery.", new Object[0]);
-            dlfVar.c.clear();
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                y4b y4bVar = dlfVar.e;
-                z87 z87Var = (z87) y4bVar.c;
-                if (z87Var == null) {
-                    z87Var = z87.d((Context) y4bVar.b);
-                    y4bVar.c = z87Var;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        tm tmVar;
+        tm tmVar2;
+        byte b = this.a;
+        lhf lhfVar = this.b;
+        switch (b) {
+            case 0:
+                lhfVar.l1 = null;
+                lhfVar.i1 = 1.0f;
+                lhfVar.b1 = 0.0f;
+                lhfVar.c1 = 0.0f;
+                lhfVar.s.invalidate();
+                break;
+            case 1:
+                eif.d().a.setAlpha(1.0f);
+                nm.i3(new ehf(this, (byte) 1), 200L);
+                break;
+            case 2:
+                lhfVar.O0.e();
+                lhfVar.c0.setCornerRadius(-1.0f);
+                lhfVar.H0 = false;
+                lhfVar.c0.f0 = false;
+                lhfVar.t0 = lhfVar.s0;
+                lhfVar.y();
+                break;
+            case 3:
+                for (cg0 cg0Var : lhfVar.Z) {
+                    cn cnVar = cg0Var.e;
+                    if (cnVar != null && (tmVar = cnVar.k) != null) {
+                        tmVar.x0 = true;
+                        tmVar.u0(false);
+                    }
                 }
-                z87Var.h(dlfVar);
-            } else {
-                new mp9(Looper.getMainLooper(), (byte) 3).post(new hkf(dlfVar, b));
-            }
+                break;
+            case 4:
+                lhfVar.s();
+                for (cg0 cg0Var2 : lhfVar.Z) {
+                    cn cnVar2 = cg0Var2.e;
+                    if (cnVar2 != null && (tmVar2 = cnVar2.k) != null) {
+                        tmVar2.x0 = false;
+                        tmVar2.v0();
+                    }
+                }
+                lhfVar.V.setVisibility(8);
+                break;
+            case 5:
+                lhfVar.I.setText(ki6.M0(2131742935, null));
+                lhfVar.I.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                break;
+            case 6:
+                if (lhfVar.d0.getTag() == null) {
+                    lhfVar.d0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 7:
+                lhfVar.c0.setTranslationX(0.0f);
+                lhfVar.c0.setTranslationY(0.0f);
+                lhfVar.c0.setScaleY(1.0f);
+                lhfVar.c0.setScaleX(1.0f);
+                lhfVar.c0.setVisibility(8);
+                break;
+            case 8:
+                lhfVar.H.setVisibility(8);
+                break;
+            default:
+                lhfVar.i0.setVisibility(8);
+                break;
         }
-        parcel2.writeNoException();
-        return true;
     }
 }

@@ -1,35 +1,14 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class br5 {
-    public final long a;
-    public final int b;
+public interface br5 extends IInterface {
+    void C(xq5 xq5Var);
 
-    public br5(TLRPC.Message message) {
-        long E0 = hh7.E0(message);
-        int i = message.id;
-        this.a = E0;
-        this.b = i;
-    }
+    void F(xq5 xq5Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && br5.class == obj.getClass()) {
-            br5 br5Var = (br5) obj;
-            if (this.a == br5Var.a && this.b == br5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
-    }
+    PlaybackStateCompat h();
 }

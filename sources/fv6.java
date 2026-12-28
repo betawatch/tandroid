@@ -1,23 +1,116 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class fv6 {
-    public static final byte[] a;
+public final class fv6 extends Binder implements xq5 {
+    public final WeakReference a;
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+    public fv6(d17 d17Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(d17Var);
+    }
+
+    @Override // xq5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.e(2, playbackStateCompat, null);
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
+    }
+
+    @Override // xq5
+    public final void g(int i) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.e(9, Integer.valueOf(i), null);
         }
-        a = bArr;
+    }
+
+    @Override // xq5
+    public final void i(int i) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) nnh.a(parcel, Bundle.CREATOR);
+                d17 d17Var = (d17) this.a.get();
+                if (d17Var != null) {
+                    d17Var.e(1, readString, bundle);
+                }
+                return true;
+            case 2:
+                ua5.i();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) nnh.a(parcel, PlaybackStateCompat.CREATOR));
+                return true;
+            case 4:
+                ua5.i();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                ua5.i();
+                return false;
+            case 6:
+                ua5.i();
+                return false;
+            case 7:
+                ua5.i();
+                return false;
+            case 8:
+                ua5.i();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                return true;
+            case 10:
+                parcel.readInt();
+                return true;
+            case 11:
+                boolean z = parcel.readInt() != 0;
+                d17 d17Var2 = (d17) this.a.get();
+                if (d17Var2 != null) {
+                    d17Var2.e(11, Boolean.valueOf(z), null);
+                }
+                return true;
+            case 12:
+                i(parcel.readInt());
+                return true;
+            case 13:
+                d17 d17Var3 = (d17) this.a.get();
+                if (d17Var3 != null) {
+                    d17Var3.e(13, null, null);
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

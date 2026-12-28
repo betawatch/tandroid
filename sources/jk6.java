@@ -1,77 +1,32 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class jk6 extends BaseAdapter {
-    public int a = -1;
-    public final /* synthetic */ kk6 b;
+public final class jk6 extends c4 {
+    public static final Parcelable.Creator<jk6> CREATOR = new xhi((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
 
-    public jk6(kk6 kk6Var) {
-        this.b = kk6Var;
-        a();
+    public jk6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a() {
-        te7 te7Var = this.b.c;
-        xe7 xe7Var = te7Var.v;
-        if (xe7Var != null) {
-            te7Var.i();
-            ArrayList arrayList = te7Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((xe7) arrayList.get(i)) == xe7Var) {
-                    this.a = i;
-                    return;
-                }
-            }
-        }
-        this.a = -1;
-    }
-
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final xe7 getItem(int i) {
-        te7 te7Var = this.b.c;
-        te7Var.i();
-        ArrayList arrayList = te7Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (xe7) arrayList.get(i);
-    }
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        te7 te7Var = this.b.c;
-        te7Var.i();
-        int size = te7Var.j.size();
-        return this.a < 0 ? size : size - 1;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
-        }
-        ((pf7) view).a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

@@ -1,48 +1,190 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xi7 extends s24 {
-    public final int[] R;
-    public final /* synthetic */ hj7 S;
+public final class xi7 {
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xi7(hj7 hj7Var, wi7 wi7Var, int i) {
-        super(i, wi7Var);
-        this.S = hj7Var;
-        this.R = new int[2];
+    public static xi7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
+        }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        xi7 xi7Var = new xi7();
+        xi7Var.c = -1;
+        xi7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = xi7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, xi7Var.h, 0, 6);
+        xi7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return xi7Var;
     }
 
-    @Override // s24
-    public final void g(r24 r24Var) {
-        hj7 hj7Var = this.S;
-        dj7 dj7Var = hj7Var.N;
-        if (r24Var != null) {
-            if (hj7Var.o0 != null) {
-                r24Var.c = true;
-                float f = (s24.f() * an.p) / 1.3f;
-                float f2 = f / 3.0f;
-                r24Var.d = f2;
-                r24Var.e = f2;
-                r24Var.a = Utilities.i(hj7Var.o0.right - (0.75f * f), an.q.x - f, 0.0f);
-                r24Var.b = hj7Var.o0.bottom - (f / 2.0f);
-                return;
-            }
-            vf2 vf2Var = hj7Var.T;
-            if (vf2Var == null || !vf2Var.isAttachedToWindow() || hj7Var.T.getMessageObject() == null || hj7Var.T.getMessageObject().i1() != hj7Var.U) {
-                return;
-            }
-            hj7Var.T.getLocationOnScreen(this.R);
-            r24Var.c = true;
-            float f3 = (s24.f() * an.p) / 1.3f;
-            float f4 = f3 / 3.0f;
-            r24Var.d = f4;
-            r24Var.e = f4;
-            float f5 = f3 / 2.0f;
-            r24Var.a = Utilities.i(((dj7Var.getScaleX() * hj7Var.T.getTimeX()) + r9[0]) - f5, an.q.x - f3, 0.0f);
-            r24Var.b = ((dj7Var.getScaleY() * hj7Var.T.getTimeY()) + r9[1]) - f5;
+    public static xi7 b(c9d c9dVar) {
+        if (c9dVar == null) {
+            return null;
         }
+        xi7 xi7Var = new xi7();
+        xi7Var.c = c9dVar.color_id;
+        xi7Var.d = c9dVar.hidden;
+        int i = c9dVar.flags;
+        if ((i & 8) != 0) {
+            xi7Var.e = c9dVar.channel_min_level;
+        }
+        if ((i & 16) != 0) {
+            xi7Var.f = c9dVar.group_min_level;
+        }
+        System.arraycopy(p(c9dVar.colors), 0, xi7Var.g, 0, 6);
+        System.arraycopy(p(c9dVar.dark_colors), 0, xi7Var.h, 0, 6);
+        return xi7Var;
+    }
+
+    public static int[] p(d9d d9dVar) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (d9dVar instanceof f9d) {
+            arrayList = ((f9d) d9dVar).colors;
+        } else if (d9dVar instanceof e9d) {
+            e9d e9dVar = (e9d) d9dVar;
+            ArrayList<Integer> arrayList2 = e9dVar.palette_colors;
+            ArrayList<Integer> arrayList3 = e9dVar.bg_colors;
+            ArrayList<Integer> arrayList4 = e9dVar.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
+                }
+            }
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
+            }
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
+            }
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            }
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
+            }
+        }
+        return iArr;
+    }
+
+    public final int c(boolean z) {
+        return o(z) ? j(z) : h(z);
+    }
+
+    public final int d(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[3];
+        }
+        return h(z);
+    }
+
+    public final int e(int i, wie wieVar) {
+        int i2;
+        if (i < 0 || i > 5) {
+            return 0;
+        }
+        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
+            return (wieVar != null ? wieVar.a() : aje.I.o() ? this.h : this.g)[i];
+        }
+        return aje.u0(aje.l8[i2], wieVar);
+    }
+
+    public final int f() {
+        return (aje.I.o() ? this.h : this.g)[0];
+    }
+
+    public final int g() {
+        return (aje.I.o() ? this.h : this.g)[1];
+    }
+
+    public final int h(boolean z) {
+        return (z ? this.h : this.g)[1];
+    }
+
+    public final int i() {
+        return (aje.I.o() ? this.h : this.g)[2];
+    }
+
+    public final int j(boolean z) {
+        return (z ? this.h : this.g)[2];
+    }
+
+    public final int k() {
+        return (aje.I.o() ? this.h : this.g)[4];
+    }
+
+    public final int l(boolean z) {
+        return z ? this.f : this.e;
+    }
+
+    public final int m(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[4];
+        }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        int i = (z ? iArr2 : iArr)[5];
+        if (z) {
+            iArr = iArr2;
+        }
+        return i != iArr[0];
     }
 }

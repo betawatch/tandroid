@@ -1,47 +1,33 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ez9 implements m04, gz9 {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ez9 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ty9 b;
+    public final /* synthetic */ kz9 b;
 
-    public /* synthetic */ ez9(ty9 ty9Var, byte b) {
+    public /* synthetic */ ez9(kz9 kz9Var, byte b) {
         this.a = b;
-        this.b = ty9Var;
+        this.b = kz9Var;
     }
 
-    @Override // m04
-    public final void a(String str) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ty9 ty9Var = this.b;
+        kz9 kz9Var = this.b;
         switch (b) {
             case 0:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                    tL_inlineButtonTypeUrl.url = str;
-                    ty9Var.a(tL_inlineButtonTypeUrl);
-                    break;
-                }
+                kz9Var.b0 = null;
+                break;
+            case 1:
+                kz9Var.Y = null;
                 break;
             default:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                    tL_inlineButtonTypeCopy.copy_text = str;
-                    ty9Var.a(tL_inlineButtonTypeCopy);
-                    break;
-                }
+                kz9Var.s0 = null;
                 break;
         }
-    }
-
-    @Override // gz9
-    public final void run(long j) {
-        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-        tL_inlineButtonTypeUserProfile.user_id = j;
-        this.b.a(tL_inlineButtonTypeUserProfile);
     }
 }

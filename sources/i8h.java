@@ -1,47 +1,28 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class i8h {
-    public static long a;
-    public static Method b;
+public final class i8h extends z6g {
+    public final /* synthetic */ hi0 g;
 
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, q28.K1);
-        }
-        Trace.beginSection(str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i8h(hi0 hi0Var, int i, Bundle bundle) {
+        super(hi0Var, i, bundle);
+        this.g = hi0Var;
     }
 
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return a4e.a();
-        }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (!(e instanceof InvocationTargetException)) {
-                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-                return false;
-            }
-            Throwable cause = e.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            mvd.j(cause);
-            return false;
-        }
+    @Override // z6g
+    public final boolean a() {
+        this.g.o.a(vu2.f);
+        return true;
+    }
+
+    @Override // z6g
+    public final void b(vu2 vu2Var) {
+        hi0 hi0Var = this.g;
+        hi0Var.o.a(vu2Var);
+        hi0Var.s(vu2Var);
     }
 }

@@ -3,58 +3,49 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lgd extends TLMethod {
-    public boolean emojis;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lgd extends TLObject {
+    public ArrayList<tub> chats;
+    public int count;
     private int flags;
-    public boolean masks;
-    public String short_name;
-    public String software;
-    public ArrayList<TLRPC.TL_inputStickerSetItem> stickers = new ArrayList<>();
-    public boolean text_color;
-    public TLRPC.InputDocument thumb;
-    public String title;
-    public TLRPC.InputUser user_id;
+    public ArrayList<TL_stars.StarGift> gifts;
+    public String next_offset;
+    public ArrayList<qzc> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.unlistedStarGifts";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stickers.createStickerSet";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new vce((byte) 16), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1876841625);
-        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        outputSerializedData.writeInt32(-16212822);
+        int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 32, this.emojis);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 64, this.text_color);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 4, this.thumb != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 8, this.software != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.short_name);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.thumb.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.gifts);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
         }
-        Vector.serialize(outputSerializedData, this.stickers);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.software);
-        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

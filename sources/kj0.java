@@ -1,180 +1,218 @@
 // default package
 
-import android.net.Uri;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.icu.text.DecimalFormatSymbols;
+import android.icu.text.RelativeDateTimeFormatter;
+import android.os.Handler;
+import android.os.LocaleList;
 import android.os.Looper;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.os.UserManager;
+import android.os.storage.StorageManager;
+import android.os.storage.StorageVolume;
+import android.view.FrameMetrics;
+import android.view.PointerIcon;
+import android.view.View;
+import android.view.Window;
+import j$.util.stream.IntStream;
+import java.io.File;
+import java.util.Locale;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class kj0 {
-    public final ArrayList a = new ArrayList(1);
-    public final HashSet b = new HashSet(1);
-    public final jr c = new jr((Object) new CopyOnWriteArrayList(), 0, (Object) null, (byte) 10);
-    public final by3 d = new by3(new CopyOnWriteArrayList(), 0, null);
-    public Looper e;
-    public nud f;
-    public ew8 g;
-    public pf3 h;
-
-    public abstract boolean a(x57 x57Var);
-
-    public final jr b(jc7 jc7Var) {
-        return new jr(this.c.d, 0, (Object) jc7Var, (byte) 10);
+    public static boolean a(NotificationManager notificationManager) {
+        return notificationManager.areNotificationsEnabled();
     }
 
-    public abstract o67 c(jc7 jc7Var, s63 s63Var, long j);
-
-    public final void d(kc7 kc7Var) {
-        HashSet hashSet = this.b;
-        boolean isEmpty = hashSet.isEmpty();
-        hashSet.remove(kc7Var);
-        if (isEmpty || !hashSet.isEmpty()) {
-            return;
-        }
-        e();
+    public static IntStream b(CharSequence charSequence) {
+        IntStream convert;
+        convert = IntStream.VivifiedWrapper.convert(charSequence.chars());
+        return convert;
     }
 
-    public final void f(kc7 kc7Var) {
-        this.e.getClass();
-        HashSet hashSet = this.b;
-        boolean isEmpty = hashSet.isEmpty();
-        hashSet.add(kc7Var);
-        if (isEmpty) {
-            g();
-        }
+    public static IntStream c(CharSequence charSequence) {
+        IntStream convert;
+        convert = IntStream.VivifiedWrapper.convert(charSequence.codePoints());
+        return convert;
     }
 
-    public nud h() {
-        return null;
+    public static Context d(Context context) {
+        return context.createDeviceProtectedStorageContext();
     }
 
-    public abstract x57 i();
-
-    public boolean j() {
-        return true;
+    public static LocaleList e(Locale... localeArr) {
+        return new LocaleList(localeArr);
     }
 
-    public final void l(kc7 kc7Var, ew8 ew8Var, pf3 pf3Var) {
-        Looper myLooper = Looper.myLooper();
-        Looper looper = this.e;
-        v2h.f(looper == null || looper == myLooper);
-        this.g = ew8Var;
-        this.h = pf3Var;
-        nud nudVar = this.f;
-        this.a.add(kc7Var);
-        if (this.e == null) {
-            this.e = myLooper;
-            this.b.add(kc7Var);
-            pf3Var.getClass();
-            m(pf3Var);
-            return;
-        }
-        if (nudVar != null) {
-            f(kc7Var);
-            kc7Var.a(this, nudVar);
-        }
-    }
-
-    public abstract void m(k5e k5eVar);
-
-    public final void n(nud nudVar) {
-        this.f = nudVar;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((kc7) obj).a(this, nudVar);
-        }
-    }
-
-    public void o(o67 o67Var) {
-        ws5 ws5Var = (ws5) o67Var;
-        ws5Var.b.e.remove(ws5Var);
-        for (vt5 vt5Var : ws5Var.N) {
-            if (vt5Var.X) {
-                for (ut5 ut5Var : vt5Var.P) {
-                    ut5Var.l();
-                    yx3 yx3Var = ut5Var.h;
-                    if (yx3Var != null) {
-                        yx3Var.c(ut5Var.e);
-                        ut5Var.h = null;
-                        ut5Var.g = null;
-                    }
-                }
+    public static String f(File file) {
+        try {
+            StorageManager storageManager = (StorageManager) a.b.getSystemService("storage");
+            StorageVolume storageVolume = storageManager != null ? storageManager.getStorageVolume(file) : null;
+            if (storageVolume != null) {
+                return storageVolume.getDescription(a.b);
             }
-            ts5 ts5Var = vt5Var.d;
-            int m = ts5Var.s.m();
-            yg3 yg3Var = ts5Var.g;
-            Uri b = ts5Var.e[m].b();
-            xg3 xg3Var = (xg3) yg3Var.d.get(b);
-            if (xg3Var != null) {
-                HashMap hashMap = xg3Var.b;
-                v2h.q(hashMap.containsKey(b));
-                wg3 wg3Var = (wg3) hashMap.get(b);
-                wg3Var.getClass();
-                wg3Var.x = false;
+            return null;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return null;
+        }
+    }
+
+    public static String g(long j, Locale locale) {
+        RelativeDateTimeFormatter.RelativeUnit relativeUnit;
+        RelativeDateTimeFormatter relativeDateTimeFormatter = RelativeDateTimeFormatter.getInstance(locale);
+        boolean z = j > 0;
+        long max = Math.max(1L, Math.round(Math.abs(j) / 1000.0d));
+        if (max < 60) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.SECONDS;
+        } else if (max < 3600) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MINUTES;
+            max = Math.round(max / 60.0d);
+        } else if (max < 86400) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.HOURS;
+            max = Math.round(max / 3600.0d);
+        } else if (max < 2592000) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.DAYS;
+            max = Math.round(max / 86400.0d);
+        } else if (max < 31536000) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MONTHS;
+            max = Math.round(max / 2592000.0d);
+        } else {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.YEARS;
+            max = Math.round(max / 3.1536E7d);
+        }
+        return relativeDateTimeFormatter.format(max, z ? RelativeDateTimeFormatter.Direction.NEXT : RelativeDateTimeFormatter.Direction.LAST, relativeUnit);
+    }
+
+    public static File h(Context context) {
+        return context.createDeviceProtectedStorageContext().getCodeCacheDir();
+    }
+
+    public static DecimalFormatSymbols i(Locale locale) {
+        return DecimalFormatSymbols.getInstance(locale);
+    }
+
+    public static LocaleList j(Configuration configuration) {
+        return configuration.getLocales();
+    }
+
+    public static boolean k(Context context) {
+        return ((UserManager) context.getSystemService(UserManager.class)).isUserUnlocked();
+    }
+
+    public static void m(View view, String str) {
+        int i;
+        str.getClass();
+        i = 0;
+        switch (str) {
+            case "col-resize":
+            case "ew-resize":
+            case "e-resize":
+            case "w-resize":
+                i = 1014;
+                break;
+            case "se-resize":
+            case "nw-resize":
+            case "nwse-resize":
+                i = 1017;
+                break;
+            case "n-resize":
+            case "s-resize":
+            case "row-resize":
+            case "ns-resize":
+                i = 1015;
+                break;
+            case "vertical-text":
+                i = 1009;
+                break;
+            case "progress":
+            case "wait":
+                i = 1004;
+                break;
+            case "ne-resize":
+            case "sw-resize":
+            case "nesw-resize":
+                i = 1016;
+                break;
+            case "pointer":
+                i = 1002;
+                break;
+            case "zoom-in":
+                i = 1018;
+                break;
+            case "cell":
+                i = 1006;
+                break;
+            case "copy":
+                i = 1011;
+                break;
+            case "grab":
+                i = 1020;
+                break;
+            case "help":
+                i = 1003;
+                break;
+            case "move":
+            case "all-scroll":
+                i = 1013;
+                break;
+            case "none":
+                break;
+            case "text":
+                i = 1008;
+                break;
+            case "grabbing":
+                i = 1021;
+                break;
+            case "alias":
+                i = 1010;
+                break;
+            case "not-allowed":
+            case "no-drop":
+                i = 1012;
+                break;
+            case "zoom-out":
+                i = 1019;
+                break;
+            case "context-menu":
+                i = 1001;
+                break;
+            case "crosshair":
+                i = 1007;
+                break;
+            default:
+                view.setPointerIcon(null);
+                return;
+        }
+        view.setPointerIcon(PointerIcon.getSystemIcon(view.getContext(), i));
+    }
+
+    public static void n(Notification.Action.Builder builder, boolean z) {
+        builder.setAllowGeneratedReplies(z);
+    }
+
+    public static void o(Notification.Builder builder) {
+        builder.setRemoteInputHistory(null);
+    }
+
+    public static void p(Window window, wx5 wx5Var) {
+        window.removeOnFrameMetricsAvailableListener(wx5Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.view.Window$OnFrameMetricsAvailableListener, wx5] */
+    public static wx5 q(Window window, final en3 en3Var) {
+        ?? r0 = new Window.OnFrameMetricsAvailableListener() { // from class: wx5
+            @Override // android.view.Window.OnFrameMetricsAvailableListener
+            public final void onFrameMetricsAvailable(Window window2, FrameMetrics frameMetrics, int i) {
+                en3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
             }
-            ts5Var.o = null;
-            vt5Var.s.i0(vt5Var);
-            vt5Var.L.removeCallbacksAndMessages(null);
-            vt5Var.b0 = true;
-            vt5Var.M.clear();
-        }
-        ws5Var.K = null;
-    }
-
-    public final void p(kc7 kc7Var) {
-        ArrayList arrayList = this.a;
-        arrayList.remove(kc7Var);
-        if (!arrayList.isEmpty()) {
-            d(kc7Var);
-            return;
-        }
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.b.clear();
-        q();
-    }
-
-    public abstract void q();
-
-    public final void r(cy3 cy3Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = this.d.c;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            ay3 ay3Var = (ay3) it.next();
-            if (ay3Var.b == cy3Var) {
-                copyOnWriteArrayList.remove(ay3Var);
-            }
-        }
-    }
-
-    public final void s(nc7 nc7Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.c.d;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            mc7 mc7Var = (mc7) it.next();
-            if (mc7Var.b == nc7Var) {
-                copyOnWriteArrayList.remove(mc7Var);
-            }
-        }
-    }
-
-    public abstract void t(x57 x57Var);
-
-    public void e() {
-    }
-
-    public void g() {
-    }
-
-    public void k() {
+        };
+        window.addOnFrameMetricsAvailableListener(r0, new Handler(Looper.getMainLooper()));
+        return r0;
     }
 }

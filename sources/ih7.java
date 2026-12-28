@@ -1,34 +1,57 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ih7 extends hh7 {
-    public final /* synthetic */ byte C3;
-    public final /* synthetic */ lh7 D3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ih7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ qzc d;
+    public final /* synthetic */ uv7 e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ih7(lh7 lh7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.D3 = lh7Var;
-        this.C3 = i2;
+    public /* synthetic */ ih7(gj7 gj7Var, int i, tub tubVar, qzc qzcVar, boolean z) {
+        this.e = gj7Var;
+        this.b = i;
+        this.f = tubVar;
+        this.d = qzcVar;
+        this.c = z;
     }
 
-    @Override // hh7
-    public final boolean B5() {
-        if (this.D3.k) {
-            return false;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        uv7 uv7Var = this.e;
+        switch (b) {
+            case 0:
+                gj7 gj7Var = (gj7) uv7Var;
+                tub tubVar = (tub) obj;
+                gj7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    gj7Var.getMessagesStorage().j2(tubVar != null ? -tubVar.id : this.d.id, arrayList, !this.c, -1, 0, false, null);
+                    gj7Var.f4((ezc) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                nm.h3(new ca5((sh8) uv7Var, (String) obj, this.b, tLObject, this.c, this.d));
+                break;
         }
-        return super.B5();
     }
 
-    @Override // hh7
-    public final void o0(TLRPC.User user) {
-        super.o0(user);
-        if (this.C3 == 2) {
-            this.D3.b(this);
-        }
+    public /* synthetic */ ih7(sh8 sh8Var, String str, int i, boolean z, qzc qzcVar) {
+        this.e = sh8Var;
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = qzcVar;
     }
 }

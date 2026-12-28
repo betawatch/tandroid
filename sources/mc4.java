@@ -1,57 +1,99 @@
 // default package
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mc4 extends MediaDataSource {
-    public long a;
-    public final /* synthetic */ rc4 b;
+public final class mc4 {
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static /* synthetic */ Class d;
+    public final ClassLoader a;
 
-    public mc4(rc4 rc4Var) {
-        this.b = rc4Var;
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return -1L;
+    public mc4(Class cls, String str) {
+        this.a = cls.getClassLoader();
     }
 
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        rc4 rc4Var = this.b;
-        DataInputStream dataInputStream = rc4Var.a;
-        if (i2 == 0) {
-            return 0;
+    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
+    public static Class a(ClassLoader classLoader, String str) {
+        if (str.equals("*")) {
+            return null;
         }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        rc4Var.b(j);
-                        this.a = j;
-                    }
-                }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = rc4Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
+        Class cls = (Class) b.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        try {
+            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
+        } catch (ClassNotFoundException unused) {
+            Class<ClassNotFoundException> cls2 = d;
+            if (cls2 == null) {
+                cls2 = ClassNotFoundException.class;
+                d = cls2;
             }
-            this.a = -1L;
-            return -1;
+            return cls2;
         }
-        return -1;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    public static fha b(ae3 ae3Var, Object obj, Object obj2) {
+        boolean z = false;
+        return new fha(ae3Var, obj, obj2, c, z, (byte) 8);
+    }
+
+    public static fha c(ae3 ae3Var, Object obj, Object obj2, Object obj3) {
+        return new fha(ae3Var, obj, obj2, new Object[]{obj3}, false, (byte) 8);
+    }
+
+    public final ja d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+        }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        ja jaVar = new ja((byte) 2);
+        jaVar.b = 1;
+        jaVar.c = str;
+        jaVar.e = a;
+        jaVar.g = clsArr;
+        jaVar.h = a2;
+        return jaVar;
+    }
+
+    public final ae3 e(ja jaVar) {
+        ae3 ae3Var = new ae3((byte) 15, false);
+        ae3Var.b = jaVar;
+        return ae3Var;
     }
 }

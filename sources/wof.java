@@ -1,142 +1,450 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class wof extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class wof {
+    public final ViewGroup a;
+    public final View b;
+    public final v22 c;
+    public final hpf d;
+    public final yv1 e;
+    public final TL_wallet.walletTransaction f;
+    public final Runnable g;
+    public final tof h;
+    public final hpf i;
+    public final prf j = new prf();
+    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+    public final float l;
+    public final AnimatorSet m;
+    public final RectF n;
+    public final RectF o;
+    public wh2 p;
+    public final uof q;
+    public float r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public final long w;
+    public final sof x;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v3, types: [java.lang.Runnable, sof] */
+    /* JADX WARN: Type inference failed for: r7v0, types: [sof] */
+    public wof(ViewGroup viewGroup, View view, hpf hpfVar, yv1 yv1Var, TL_wallet.walletTransaction wallettransaction, Runnable runnable, v22 v22Var) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.m = animatorSet;
+        this.o = new RectF();
+        this.w = SystemClock.uptimeMillis();
+        final byte b = 0;
+        ?? r1 = new Runnable(this) { // from class: sof
+            public final /* synthetic */ wof b;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public int g() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int h() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract npf k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, h(), g(), objArr.getClass());
+            {
+                this.b = this;
             }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                wof wofVar = this.b;
+                switch (b2) {
+                    case 0:
+                        hpf hpfVar2 = wofVar.d;
+                        float f = wofVar.l;
+                        ViewGroup viewGroup2 = wofVar.a;
+                        uof uofVar = wofVar.q;
+                        AnimatorSet animatorSet2 = wofVar.m;
+                        hpf hpfVar3 = wofVar.i;
+                        RectF rectF = wofVar.o;
+                        RectF rectF2 = wofVar.n;
+                        if (!wofVar.v && !wofVar.u) {
+                            wofVar.e();
+                            wofVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            wh2 W6 = wofVar.e.W6(wofVar.f);
+                            if (W6 != null && W6.getWidth() > 0) {
+                                wh2 wh2Var = wofVar.p;
+                                if (wh2Var != W6) {
+                                    if (wh2Var != null) {
+                                        wh2Var.H0.q(false);
+                                    }
+                                    wofVar.p = W6;
+                                } else {
+                                    W6 = wh2Var;
+                                }
+                                fmf fmfVar = W6.H0.m;
+                                if (wofVar.t && uofVar.n && fmfVar != null && fmfVar.n && fmfVar.getWidth() > 0 && !wofVar.p.isLayoutRequested()) {
+                                    rectF.set(wofVar.c(fmfVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        wofVar.u = true;
+                                        wofVar.p.H0.q(true);
+                                        hpfVar3.c(hpfVar2);
+                                        hpfVar3.setAlpha(f);
+                                        hpfVar2.setAlpha(0.0f);
+                                        wofVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    } else {
+                                        rectF.setEmpty();
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - wofVar.w <= 700 && !wofVar.s && viewGroup2.isAttachedToWindow()) {
+                                wofVar.h.postOnAnimation(wofVar.x);
+                                break;
+                            } else {
+                                wofVar.u = true;
+                                hpfVar3.setAlpha(0.0f);
+                                uofVar.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        wofVar.d();
+                        break;
+                    default:
+                        wofVar.t = true;
+                        break;
+                }
             }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
+        };
+        this.x = r1;
+        this.c = v22Var;
+        this.a = viewGroup;
+        this.b = view;
+        this.d = hpfVar;
+        this.l = hpfVar.getAlpha();
+        this.e = yv1Var;
+        this.f = wallettransaction;
+        this.g = runnable;
+        RectF a = asf.a(hpfVar, viewGroup);
+        this.n = a;
+        e();
+        tof tofVar = new tof(this, viewGroup.getContext());
+        this.h = tofVar;
+        tofVar.setClipChildren(false);
+        tofVar.setClipToPadding(false);
+        final byte b2 = 1;
+        tofVar.setClickable(true);
+        hpf hpfVar2 = new hpf(60, viewGroup.getContext(), true);
+        this.i = hpfVar2;
+        hpfVar2.setContinuousRotation(540.0f);
+        hpfVar2.c(hpfVar);
+        hpfVar2.setAlpha(0.0f);
+        tofVar.addView(hpfVar2, nqh.e(60, 60, 51));
+        uof uofVar = new uof(this, viewGroup.getContext(), new Runnable(this) { // from class: sof
+            public final /* synthetic */ wof b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                wof wofVar = this.b;
+                switch (b22) {
+                    case 0:
+                        hpf hpfVar22 = wofVar.d;
+                        float f = wofVar.l;
+                        ViewGroup viewGroup2 = wofVar.a;
+                        uof uofVar2 = wofVar.q;
+                        AnimatorSet animatorSet2 = wofVar.m;
+                        hpf hpfVar3 = wofVar.i;
+                        RectF rectF = wofVar.o;
+                        RectF rectF2 = wofVar.n;
+                        if (!wofVar.v && !wofVar.u) {
+                            wofVar.e();
+                            wofVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            wh2 W6 = wofVar.e.W6(wofVar.f);
+                            if (W6 != null && W6.getWidth() > 0) {
+                                wh2 wh2Var = wofVar.p;
+                                if (wh2Var != W6) {
+                                    if (wh2Var != null) {
+                                        wh2Var.H0.q(false);
+                                    }
+                                    wofVar.p = W6;
+                                } else {
+                                    W6 = wh2Var;
+                                }
+                                fmf fmfVar = W6.H0.m;
+                                if (wofVar.t && uofVar2.n && fmfVar != null && fmfVar.n && fmfVar.getWidth() > 0 && !wofVar.p.isLayoutRequested()) {
+                                    rectF.set(wofVar.c(fmfVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        wofVar.u = true;
+                                        wofVar.p.H0.q(true);
+                                        hpfVar3.c(hpfVar22);
+                                        hpfVar3.setAlpha(f);
+                                        hpfVar22.setAlpha(0.0f);
+                                        wofVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    } else {
+                                        rectF.setEmpty();
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - wofVar.w <= 700 && !wofVar.s && viewGroup2.isAttachedToWindow()) {
+                                wofVar.h.postOnAnimation(wofVar.x);
+                                break;
+                            } else {
+                                wofVar.u = true;
+                                hpfVar3.setAlpha(0.0f);
+                                uofVar2.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        wofVar.d();
+                        break;
+                    default:
+                        wofVar.t = true;
+                        break;
+                }
+            }
+        });
+        this.q = uofVar;
+        uofVar.setAlpha(0.001f);
+        uofVar.setPaused(false);
+        tofVar.addView(uofVar, nqh.e(60, 60, 51));
+        viewGroup.addView(tofVar, new ViewGroup.LayoutParams(-1, -1));
+        b(a.centerX(), a.centerY(), a.width());
+        final byte b3 = 2;
+        hpfVar2.l(new Runnable(this) { // from class: sof
+            public final /* synthetic */ wof b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                wof wofVar = this.b;
+                switch (b22) {
+                    case 0:
+                        hpf hpfVar22 = wofVar.d;
+                        float f = wofVar.l;
+                        ViewGroup viewGroup2 = wofVar.a;
+                        uof uofVar2 = wofVar.q;
+                        AnimatorSet animatorSet2 = wofVar.m;
+                        hpf hpfVar3 = wofVar.i;
+                        RectF rectF = wofVar.o;
+                        RectF rectF2 = wofVar.n;
+                        if (!wofVar.v && !wofVar.u) {
+                            wofVar.e();
+                            wofVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            wh2 W6 = wofVar.e.W6(wofVar.f);
+                            if (W6 != null && W6.getWidth() > 0) {
+                                wh2 wh2Var = wofVar.p;
+                                if (wh2Var != W6) {
+                                    if (wh2Var != null) {
+                                        wh2Var.H0.q(false);
+                                    }
+                                    wofVar.p = W6;
+                                } else {
+                                    W6 = wh2Var;
+                                }
+                                fmf fmfVar = W6.H0.m;
+                                if (wofVar.t && uofVar2.n && fmfVar != null && fmfVar.n && fmfVar.getWidth() > 0 && !wofVar.p.isLayoutRequested()) {
+                                    rectF.set(wofVar.c(fmfVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        wofVar.u = true;
+                                        wofVar.p.H0.q(true);
+                                        hpfVar3.c(hpfVar22);
+                                        hpfVar3.setAlpha(f);
+                                        hpfVar22.setAlpha(0.0f);
+                                        wofVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    } else {
+                                        rectF.setEmpty();
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - wofVar.w <= 700 && !wofVar.s && viewGroup2.isAttachedToWindow()) {
+                                wofVar.h.postOnAnimation(wofVar.x);
+                                break;
+                            } else {
+                                wofVar.u = true;
+                                hpfVar3.setAlpha(0.0f);
+                                uofVar2.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        wofVar.d();
+                        break;
+                    default:
+                        wofVar.t = true;
+                        break;
+                }
+            }
+        });
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(600L);
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.addUpdateListener(new ogb(this, (byte) 28));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.addListener(new vof(this, v22Var, hpfVar));
+        tofVar.post(r1);
+    }
+
+    public final void a(boolean z) {
+        if (this.v) {
+            return;
         }
-        c(objArr);
-        return objArr;
+        byte b = 1;
+        this.v = true;
+        sof sofVar = this.x;
+        tof tofVar = this.h;
+        tofVar.removeCallbacks(sofVar);
+        hpf hpfVar = this.i;
+        hpfVar.l(null);
+        wh2 wh2Var = this.p;
+        if (wh2Var != null) {
+            wh2Var.H0.q(false);
+            if (z && this.r >= 1.0f) {
+                RectF rectF = this.o;
+                if (!rectF.isEmpty() && this.p.isAttachedToWindow() && c.W(this.p.getMessageObject(), this.f)) {
+                    float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - nm.M(150.0f))) * 2.0f) / 0.6f) / nm.p;
+                    gmf gmfVar = this.p.H0;
+                    gmfVar.t();
+                    xxa xxaVar = new xxa(new op4(0.0f));
+                    gmfVar.b0 = xxaVar;
+                    yxa yxaVar = new yxa(0.0f);
+                    yxaVar.a(0.65f);
+                    yxaVar.b(200.0f);
+                    xxaVar.m = yxaVar;
+                    gmfVar.b0.f(0.001f);
+                    gmfVar.b0.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
+                    gmfVar.b0.b(new amf(gmfVar, b));
+                    gmfVar.b0.h();
+                }
+            }
+        }
+        uof uofVar = this.q;
+        uofVar.setPaused(true);
+        tofVar.removeView(uofVar);
+        hpfVar.setPaused(true);
+        tofVar.removeView(hpfVar);
+        tofVar.setClickable(false);
+        this.d.setAlpha(this.l);
+        v22 v22Var = this.c;
+        ViewGroup viewGroup = this.a;
+        if (v22Var == null) {
+            this.b.setTranslationY(0.0f);
+        } else {
+            v22Var.V0(1.0f);
+            if (z && this.j.d()) {
+                yv1 yv1Var = this.e;
+                if (yv1Var.getParentLayout() != null) {
+                    ViewGroup view = yv1Var.getParentLayout().getView();
+                    if (view.isAttachedToWindow()) {
+                        viewGroup.getLocationOnScreen(new int[2]);
+                        view.getLocationOnScreen(new int[2]);
+                        viewGroup.removeView(tofVar);
+                        tofVar.setTranslationX(r4[0] - r1[0]);
+                        tofVar.setTranslationY(r4[1] - r1[1]);
+                        view.addView(tofVar, new ViewGroup.LayoutParams(-1, -1));
+                        viewGroup = view;
+                    }
+                }
+            }
+        }
+        this.g.run();
+        nm.i3(new qkf(this, viewGroup, (byte) 14), 650L);
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
+    public final void b(float f, float f2, float f3) {
+        float M = nm.M(60.0f);
+        tof tofVar = this.h;
+        float f4 = M / 2.0f;
+        hpf hpfVar = this.i;
+        hpfVar.setTranslationX((f - tofVar.getLeft()) - f4);
+        hpfVar.setTranslationY((f2 - tofVar.getTop()) - f4);
+        float f5 = f3 / M;
+        hpfVar.setScaleX(f5);
+        hpfVar.setScaleY(f5);
+        float translationX = hpfVar.getTranslationX();
+        uof uofVar = this.q;
+        uofVar.setTranslationX(translationX);
+        uofVar.setTranslationY(hpfVar.getTranslationY());
+        uofVar.setScaleX(f5);
+        uofVar.setScaleY(f5);
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
+    public final RectF c(fmf fmfVar) {
+        v22 v22Var = this.c;
+        ViewGroup viewGroup = this.a;
+        if (v22Var == null) {
+            return asf.a(fmfVar, viewGroup);
+        }
+        ViewGroup viewGroup2 = (ViewGroup) fmfVar.getRootView();
+        RectF a = asf.a(fmfVar, viewGroup2);
+        int[] iArr = new int[2];
+        viewGroup2.getLocationOnScreen(iArr);
+        a.offset(iArr[0], iArr[1]);
+        viewGroup.getLocationOnScreen(iArr);
+        a.offset(-iArr[0], -iArr[1]);
+        return a;
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
+    public final void d() {
+        uof uofVar = this.q;
+        if (uofVar == null) {
+            return;
+        }
+        hpf hpfVar = this.i;
+        float flightYaw = hpfVar.getFlightYaw();
+        float flightPitch = hpfVar.getFlightPitch();
+        if (this.p != null) {
+            float j = du2.j(this.r, 0.55f, 0.45f, 1.0f, 0.0f);
+            float B = emb.B(j, 2.0f, 3.0f, j * j);
+            flightYaw += ((float) Math.IEEEremainder(this.p.H0.p() - flightYaw, 6.283185307179586d)) * B;
+            flightPitch += ((this.p.H0.k.I * 0.14f) - flightPitch) * B;
+        }
+        uofVar.r = flightYaw;
+        uofVar.s = flightPitch;
+        uofVar.w = true;
+        uofVar.x = true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    public final void e() {
+        hpf hpfVar = this.d;
+        if (hpfVar.isAttachedToWindow()) {
+            View rootView = hpfVar.getRootView();
+            ViewGroup viewGroup = this.a;
+            if (rootView == viewGroup.getRootView()) {
+                v22 v22Var = this.c;
+                RectF rectF = this.n;
+                if (v22Var == null) {
+                    asf.f(hpfVar, this.b, viewGroup, rectF);
+                } else {
+                    rectF.set(asf.a(hpfVar, viewGroup));
+                    rectF.offset(0.0f, -v22Var.H1);
+                }
+            }
+        }
     }
 }

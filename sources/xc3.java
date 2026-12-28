@@ -1,26 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xc3 extends p13 {
-    public kd3 a;
-    public ex7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ kd3 d;
-    public int e;
+public final class xc3 extends qi0 {
+    public final wc3 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xc3(kd3 kd3Var, p13 p13Var) {
-        super(p13Var);
-        this.d = kd3Var;
+    public xc3(wc3 wc3Var, long j, long j2) {
+        super(j, j2);
+        this.d = wc3Var;
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.b(this);
+    @Override // bt6
+    public final long i() {
+        a();
+        return this.d.e(this.c);
+    }
+
+    @Override // bt6
+    public final long k() {
+        a();
+        return this.d.d(this.c);
     }
 }

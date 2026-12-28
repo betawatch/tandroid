@@ -1,25 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i86 extends v15 implements l15 {
-    public static final i86 a = new i86(3, l86.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    @Override // l15
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        l86 l86Var = (l86) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i86 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ i86(byte b, int i, Object obj, Object obj2, Object obj3, String str) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
+        this.b = i;
+        this.c = str;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b) {
+            case 0:
+                LaunchActivity launchActivity = (LaunchActivity) obj4;
+                gj7 gj7Var = (gj7) obj3;
+                d21 d21Var = (d21) obj2;
+                Long l = (Long) obj;
+                String str = LaunchActivity.I1;
+                qzc b2 = (l == null || l.longValue() <= 0 || l.longValue() == Long.MAX_VALUE) ? null : gj7Var.b2(l);
+                int i = this.b;
+                if (b2 != null && !n6f.D(b2)) {
+                    launchActivity.Y(i, b2, this.c, d21Var);
+                    break;
+                } else {
+                    if (d21Var != null) {
+                        d21Var.b();
+                    }
+                    if (b2 == null) {
+                        e R = LaunchActivity.R();
+                        if (R != null) {
+                            emb.w(null, 2131747703, u41.b0(R), null);
+                            break;
+                        }
+                    } else {
+                        launchActivity.n0(i, b2.id, null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                Context context = (Context) obj3;
+                wie wieVar = (wie) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                ((boolean[]) obj4)[0] = false;
+                if (arrayList != null) {
+                    new gza(context, wieVar, this.b, this.c, arrayList, false).show();
+                    break;
+                }
+                break;
         }
-        int i = l86.c;
-        do {
-            v = l86Var.v();
-            if (!(v instanceof l16)) {
-                throw null;
-            }
-        } while (l86Var.K(v) < 0);
-        pxg.c(l86Var, true, new f86(l86Var));
-        throw null;
     }
 }

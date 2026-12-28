@@ -1,36 +1,82 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class z8b extends e11 {
-    public qq3 R1;
+public final class z8b extends tff {
+    public boolean c0;
+    public final /* synthetic */ z9b d0;
 
-    public z8b(Context context) {
-        super(context, (e) null, true, false, (bqd) null);
-        D();
-        this.x1 = true;
-        this.w1 = true;
-        P0();
-        pn9 pn9Var = this.m1;
-        int i = this.v0;
-        pn9Var.setPadding(i, 0, i, 0);
-        this.m1.l(new nj7(this, (byte) 28));
-        this.m1.setOnItemClickListener(new if9(this, (byte) 12));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z8b(z9b z9bVar, Activity activity) {
+        super(activity, null);
+        this.d0 = z9bVar;
     }
 
-    @Override // e11
-    public final on9 C0(pn9 pn9Var) {
-        qq3 qq3Var = new qq3(pn9Var, getContext(), this.a, 0, true, this.K0);
-        this.R1 = qq3Var;
-        qq3Var.r = false;
-        return qq3Var;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            z9b z9bVar = this.d0;
+            if (z9bVar.n0 != null) {
+                View currentView = getCurrentView();
+                yk1 yk1Var = z9bVar.n0;
+                if (currentView == yk1Var) {
+                    boolean H = yk1Var.H(motionEvent.getX() - z9bVar.n0.getX(), motionEvent.getY() - z9bVar.n0.getY());
+                    yk1Var.T0 = H;
+                    if (H && yk1Var.d1.b.canScrollHorizontally(-1)) {
+                        z = true;
+                        this.c0 = z;
+                    }
+                }
+            }
+            z = false;
+            this.c0 = z;
+        }
+        try {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (actionMasked != 1 && actionMasked != 3) {
+                return dispatchTouchEvent;
+            }
+            this.c0 = false;
+            return dispatchTouchEvent;
+        } catch (Throwable th) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.c0 = false;
+            }
+            throw th;
+        }
     }
 
-    @Override // e11
-    public final CharSequence F0() {
-        return oo6.M0(2131745383, null);
+    @Override // tff, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !this.c0 && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // tff, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.c0 && B(motionEvent);
+    }
+
+    @Override // tff
+    public final void u() {
+        z9b z9bVar = this.d0;
+        z9bVar.x0(z9bVar.l0.getCurrentPosition(), true);
+        z9bVar.y0(false, 0.0f);
+    }
+
+    @Override // tff
+    public final void w(boolean z) {
+        z9b z9bVar = this.d0;
+        float positionAnimated = z9bVar.l0.getPositionAnimated();
+        z9bVar.y0(!z, positionAnimated);
+        if (z) {
+            return;
+        }
+        z9bVar.x0(Math.round(positionAnimated), true);
     }
 }

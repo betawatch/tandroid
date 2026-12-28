@@ -1,64 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class c3h {
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(t49 t49Var, ml4 ml4Var, p13 p13Var) {
-        s49 s49Var;
-        int i;
-        try {
-            if (p13Var instanceof s49) {
-                s49Var = (s49) p13Var;
-                int i2 = s49Var.c;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    s49Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = s49Var.b;
-                    i = s49Var.c;
-                    if (i != 0) {
-                        c4h.b(obj);
-                        if (s49Var.getContext().get(vt7.b) != t49Var) {
-                            ujd.b("awaitClose() can only be invoked from the producer context");
-                            return null;
-                        }
-                        s49Var.a = ml4Var;
-                        s49Var.c = 1;
-                        sd1 sd1Var = new sd1(1, hwg.a(s49Var));
-                        sd1Var.s();
-                        t49Var.S(new y63(sd1Var, (byte) 1));
-                        Object q = sd1Var.q();
-                        k23 k23Var = k23.a;
-                        if (q == k23Var) {
-                            return k23Var;
-                        }
-                    } else {
-                        if (i != 1) {
-                            ujd.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        ml4Var = s49Var.a;
-                        c4h.b(obj);
-                    }
-                    ml4Var.invoke();
-                    return fce.a;
+public final class c3h extends oph {
+    private static final c3h zzf;
+    private static volatile eyh zzg;
+    private int zzc;
+    private String zzd = "";
+    private String zze = "";
+
+    static {
+        c3h c3hVar = new c3h();
+        zzf = c3hVar;
+        oph.g(c3h.class, c3hVar);
+    }
+
+    public static b3h k() {
+        return (b3h) ((kph) zzf.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [eyh, java.lang.Object] */
+    @Override // oph
+    public final Object d(int i) {
+        eyh eyhVar;
+        switch (p4h.a[i - 1]) {
+            case 1:
+                return new c3h();
+            case 2:
+                return new b3h(zzf);
+            case 3:
+                return new tyh(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                eyh eyhVar2 = zzg;
+                if (eyhVar2 != null) {
+                    return eyhVar2;
                 }
-            }
-            if (i != 0) {
-            }
-            ml4Var.invoke();
-            return fce.a;
-        } catch (Throwable th) {
-            ml4Var.invoke();
-            throw th;
+                synchronized (c3h.class) {
+                    eyh eyhVar3 = zzg;
+                    eyhVar = eyhVar3;
+                    if (eyhVar3 == null) {
+                        ?? jphVar = new jph();
+                        zzg = jphVar;
+                        eyhVar = jphVar;
+                    }
+                }
+                return eyhVar;
+            case 6:
+                return (byte) 1;
+            default:
+                i1g.a();
+            case 7:
+                return null;
         }
-        s49Var = new s49(p13Var);
-        Object obj2 = s49Var.b;
-        i = s49Var.c;
+    }
+
+    public final void j(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void m(String str) {
+        this.zzc |= 2;
+        this.zze = str;
     }
 }

@@ -1,119 +1,40 @@
 // default package
 
-import j$.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import android.text.TextUtils;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pu extends y3b implements Map, j$.util.Map {
-    public lu d;
-    public nu e;
-    public iu f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pu implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l b;
+    public final /* synthetic */ String c;
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
+    public /* synthetic */ pu(l lVar, String str, byte b) {
+        this.a = b;
+        this.b = lVar;
+        this.c = str;
     }
 
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Set entrySet() {
-        lu luVar = this.d;
-        if (luVar != null) {
-            return luVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        l lVar = this.b;
+        switch (b) {
+            case 0:
+                wc wcVar = lVar.l0.f0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                wcVar.setText(str);
+                wc wcVar2 = lVar.l0.f0;
+                wcVar2.setSelection(wcVar2.getText().length());
+                nm.J3(lVar.l0.f0);
+                break;
+            default:
+                e21.o(lVar.P, str, false, null);
+                break;
         }
-        lu luVar2 = new lu(this, (byte) 0);
-        this.d = luVar2;
-        return luVar2;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    public final boolean j(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!super.containsKey(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            super.remove(it.next());
-        }
-        return i != this.c;
-    }
-
-    @Override // java.util.Map
-    public final Set keySet() {
-        nu nuVar = this.e;
-        if (nuVar != null) {
-            return nuVar;
-        }
-        nu nuVar2 = new nu(this);
-        this.e = nuVar2;
-        return nuVar2;
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
-        }
-        if (this.c != i) {
-            vh.b();
-            return;
-        }
-        for (Map.Entry entry : map.entrySet()) {
-            put(entry.getKey(), entry.getValue());
-        }
-    }
-
-    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Collection values() {
-        iu iuVar = this.f;
-        if (iuVar != null) {
-            return iuVar;
-        }
-        iu iuVar2 = new iu(this);
-        this.f = iuVar2;
-        return iuVar2;
     }
 }

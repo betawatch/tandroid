@@ -1,71 +1,47 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ae2 implements ird {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class ae2 implements d8f {
+    public final /* synthetic */ g16 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ yv1 e;
+    public final /* synthetic */ wie f;
 
-    public /* synthetic */ ae2(e eVar, byte b) {
-        this.a = b;
+    public /* synthetic */ ae2(g16 g16Var, int i, long j, long j2, yv1 yv1Var, wie wieVar) {
+        this.a = g16Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = yv1Var;
+        this.f = wieVar;
     }
 
-    @Override // ird
-    public final void a(float f) {
-        byte b = this.a;
-    }
-
-    @Override // ird
-    public final void b() {
-        byte b = this.a;
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
+    @Override // d8f
+    public final void a(Object obj) {
+        Integer num = (Integer) obj;
+        this.a.v();
+        int intValue = num.intValue();
+        int i = this.b;
+        long j = this.c;
+        long j2 = this.d;
+        yv1 yv1Var = this.e;
+        wie wieVar = this.f;
+        if (intValue != 0) {
+            xx7.n(i).H(j, num.intValue(), j2);
+            if (u41.a(yv1Var)) {
+                u41.z(yv1Var, 5, num.intValue(), wieVar).j();
+                return;
+            }
+            return;
+        }
+        if (gj7.w1(i).t2(j, j2, null)) {
+            xx7.n(i).G(j, j2, false);
+        }
+        if (u41.a(yv1Var)) {
+            u41.z(yv1Var, 4, num.intValue(), wieVar).j();
+        }
     }
 }

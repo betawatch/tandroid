@@ -1,63 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class m9f {
-    public static final cy2 a = new cy2("UNDEFINED", (byte) 3);
-    public static final cy2 b = new cy2("REUSABLE_CLAIMED", (byte) 3);
+    public final bu a;
+    public final bu b;
+    public final bu c;
 
-    public static final void a(o13 o13Var, Object obj) {
-        if (!(o13Var instanceof nv3)) {
-            o13Var.resumeWith(obj);
-            return;
+    public m9f(bu buVar, bu buVar2, bu buVar3) {
+        this.a = buVar;
+        this.b = buVar2;
+        this.c = buVar3;
+    }
+
+    public abstract n9f a();
+
+    public final Class b(Class cls) {
+        String name = cls.getName();
+        bu buVar = this.c;
+        Class cls2 = (Class) buVar.get(name);
+        if (cls2 != null) {
+            return cls2;
         }
-        nv3 nv3Var = (nv3) o13Var;
-        e23 e23Var = nv3Var.d;
-        p13 p13Var = nv3Var.e;
-        Throwable a2 = qu9.a(obj);
-        Object iu2Var = a2 == null ? obj : new iu2(a2, false);
-        if (e23Var.e(p13Var.getContext())) {
-            nv3Var.f = iu2Var;
-            nv3Var.c = 1;
-            e23Var.d(p13Var.getContext(), nv3Var);
-            return;
+        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
+        buVar.put(cls.getName(), cls3);
+        return cls3;
+    }
+
+    public final Method c(String str) {
+        bu buVar = this.a;
+        Method method = (Method) buVar.get(str);
+        if (method != null) {
+            return method;
         }
-        tb4 a3 = ptd.a();
-        if (a3.c >= 4294967296L) {
-            nv3Var.f = iu2Var;
-            nv3Var.c = 1;
-            ju juVar = a3.e;
-            if (juVar == null) {
-                juVar = new ju();
-                a3.e = juVar;
-            }
-            juVar.addLast(nv3Var);
-            return;
+        System.currentTimeMillis();
+        Method declaredMethod = Class.forName(str, true, m9f.class.getClassLoader()).getDeclaredMethod("read", m9f.class);
+        buVar.put(str, declaredMethod);
+        return declaredMethod;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Method d(Class cls) {
+        String name = cls.getName();
+        bu buVar = this.b;
+        Method method = (Method) buVar.get(name);
+        if (method != null) {
+            return method;
         }
-        a3.j(true);
+        Class b = b(cls);
+        System.currentTimeMillis();
+        Method declaredMethod = b.getDeclaredMethod("write", cls, m9f.class);
+        buVar.put(cls.getName(), declaredMethod);
+        return declaredMethod;
+    }
+
+    public abstract boolean e(int i);
+
+    public final int f(int i, int i2) {
+        return !e(i2) ? i : ((n9f) this).e.readInt();
+    }
+
+    public final Parcelable g(Parcelable parcelable, int i) {
+        if (!e(i)) {
+            return parcelable;
+        }
+        return ((n9f) this).e.readParcelable(n9f.class.getClassLoader());
+    }
+
+    public final o9f h() {
+        String readString = ((n9f) this).e.readString();
+        if (readString == null) {
+            return null;
+        }
         try {
-            x76 x76Var = (x76) p13Var.getContext().get(vt7.b);
-            if (x76Var == null || x76Var.isActive()) {
-                Object obj2 = nv3Var.h;
-                b23 context = p13Var.getContext();
-                Object c = bof.c(context, obj2);
-                wbe c2 = c != bof.a ? hlg.c(p13Var, context, c) : null;
-                try {
-                    p13Var.resumeWith(obj);
-                } finally {
-                    if (c2 == null || c2.S()) {
-                        bof.a(context, c);
-                    }
-                }
-            } else {
-                nv3Var.resumeWith(c4h.a(x76Var.getCancellationException()));
+            return (o9f) c(readString).invoke(null, a());
+        } catch (ClassNotFoundException e) {
+            wte.i("VersionedParcel encountered ClassNotFoundException", e);
+            return null;
+        } catch (IllegalAccessException e2) {
+            wte.i("VersionedParcel encountered IllegalAccessException", e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            wte.i("VersionedParcel encountered NoSuchMethodException", e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            if (e4.getCause() instanceof RuntimeException) {
+                throw ((RuntimeException) e4.getCause());
             }
-            while (a3.m()) {
-            }
-        } finally {
+            wte.i("VersionedParcel encountered InvocationTargetException", e4);
+            return null;
+        }
+    }
+
+    public abstract void i(int i);
+
+    public final void j(int i, int i2) {
+        i(i2);
+        ((n9f) this).e.writeInt(i);
+    }
+
+    public final void k(Parcelable parcelable, int i) {
+        i(i);
+        ((n9f) this).e.writeParcelable(parcelable, 0);
+    }
+
+    public final void l(o9f o9fVar) {
+        if (o9fVar == null) {
+            ((n9f) this).e.writeString(null);
+            return;
+        }
+        try {
+            ((n9f) this).e.writeString(b(o9fVar.getClass()).getName());
+            n9f a = a();
             try {
-            } finally {
+                d(o9fVar.getClass()).invoke(null, o9fVar, a);
+                Parcel parcel = a.e;
+                int i = a.i;
+                if (i >= 0) {
+                    int i2 = a.d.get(i);
+                    int dataPosition = parcel.dataPosition();
+                    parcel.setDataPosition(i2);
+                    parcel.writeInt(dataPosition - i2);
+                    parcel.setDataPosition(dataPosition);
+                }
+            } catch (ClassNotFoundException e) {
+                wte.i("VersionedParcel encountered ClassNotFoundException", e);
+            } catch (IllegalAccessException e2) {
+                wte.i("VersionedParcel encountered IllegalAccessException", e2);
+            } catch (NoSuchMethodException e3) {
+                wte.i("VersionedParcel encountered NoSuchMethodException", e3);
+            } catch (InvocationTargetException e4) {
+                if (e4.getCause() instanceof RuntimeException) {
+                    throw ((RuntimeException) e4.getCause());
+                }
+                wte.i("VersionedParcel encountered InvocationTargetException", e4);
             }
+        } catch (ClassNotFoundException e5) {
+            wte.i(o9fVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
         }
     }
 }

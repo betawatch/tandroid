@@ -1,27 +1,44 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class p3b {
-    public static final p3b a;
-    public static final p3b b;
-    public static final /* synthetic */ p3b[] c;
+import java.util.ArrayList;
 
-    static {
-        p3b p3bVar = new p3b("ICON", 0);
-        a = p3bVar;
-        p3b p3bVar2 = new p3b("TEXT", 1);
-        b = p3bVar2;
-        c = new p3b[]{p3bVar, p3bVar2};
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p3b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q3b b;
+
+    public /* synthetic */ p3b(q3b q3bVar, byte b) {
+        this.a = b;
+        this.b = q3bVar;
     }
 
-    public static p3b valueOf(String str) {
-        return (p3b) Enum.valueOf(p3b.class, str);
-    }
-
-    public static p3b[] values() {
-        return (p3b[]) c.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        q3b q3bVar = this.b;
+        switch (b) {
+            case 0:
+                q3bVar.r = false;
+                q3bVar.invalidate();
+                q3bVar.a();
+                q3bVar.c();
+                break;
+            case 1:
+                q3bVar.invalidate();
+                break;
+            default:
+                q3bVar.setMessageCell(null);
+                ArrayList arrayList = q3bVar.N;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((pa9) obj).y(true);
+                }
+                arrayList.clear();
+                break;
+        }
     }
 }

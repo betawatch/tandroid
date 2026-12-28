@@ -1,6 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface a15 extends k15 {
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a15 implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ a15(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
+    }
+
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        ezc ezcVar = null;
+        long j = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((fi) obj3).a(((g15) obj4).b(j), (TLRPC.TL_error) obj2);
+                break;
+            case 1:
+                g36 g36Var = (g36) obj4;
+                v0e v0eVar = (v0e) obj3;
+                rad radVar = (rad) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (radVar instanceof sad) {
+                    ezcVar = ((sad) radVar).updates;
+                    gj7.w1(g36Var.a).f4(ezcVar, false);
+                } else if (radVar instanceof tad) {
+                    nm.h3(new b36(g36Var, (tad) radVar, this.b, (byte) 1));
+                }
+                nm.h3(new ke5((Object) g36Var, (Object) tL_error, (Object) ezcVar, (Object) v0eVar, (byte) 7));
+                break;
+            case 2:
+                gj7 gj7Var = (gj7) obj4;
+                yq2 yq2Var = (yq2) obj3;
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tLEnumObject != null) {
+                    gj7Var.j3(0, j, true);
+                }
+                yq2Var.a(tLEnumObject, tL_error2);
+                break;
+            case 3:
+                gj7 gj7Var2 = (gj7) obj4;
+                yq2 yq2Var2 = (yq2) obj3;
+                TLEnumObject tLEnumObject2 = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (tLEnumObject2 != null) {
+                    gj7Var2.j3(0, j, true);
+                }
+                yq2Var2.a(tLEnumObject2, tL_error3);
+                break;
+            case 4:
+                io6 io6Var = (io6) obj3;
+                i5d i5dVar = (i5d) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                ((ze) obj4).dismiss();
+                if (tL_error4 == null) {
+                    io6Var.a(Long.valueOf(j), i5dVar, null);
+                    break;
+                } else {
+                    io6Var.a(Long.valueOf(j), null, tL_error4.text);
+                    break;
+                }
+            case 5:
+                nl9 nl9Var = (nl9) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                f2b f2bVar = (f2b) obj;
+                d21 d21Var = (d21) obj2;
+                d21Var.d();
+                o5b.u(nl9Var.a, f2bVar.a).f(f2bVar.b, tL_starGiftUnique, this.b, null, true, new p((Object) nl9Var, (Object) d21Var, (Object) tL_starGiftUnique, (byte) 27));
+                break;
+            default:
+                ((d7b) obj4).U0((d3f) obj3, this.b, (Boolean) obj, (String) obj2);
+                break;
+        }
+    }
+
+    public /* synthetic */ a15(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+    }
 }

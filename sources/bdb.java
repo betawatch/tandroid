@@ -1,44 +1,80 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class bdb extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bdb implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ddb b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ bdb(ddb ddbVar, byte b) {
+    public /* synthetic */ bdb(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = ddbVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ddb ddbVar = this.b;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                ddbVar.o0 = false;
+                cdb cdbVar = (cdb) obj2;
+                cb5[] cb5VarArr = (cb5[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i = 0; i < cb5VarArr.length; i++) {
+                    cdbVar.c[i] = (cdbVar.d[i] * floatValue) + ((1.0f - floatValue) * cdbVar.e[i]);
+                }
+                cdbVar.invalidate();
                 break;
             case 1:
-                ddbVar.o0 = false;
+                onb onbVar = (onb) obj2;
+                onbVar.getClass();
+                ((nnb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                onbVar.i();
                 break;
             case 2:
-                ddbVar.T.setVisibility(4);
+                ((View) ((kzf) ((afe) obj2).b).d.getParent()).invalidate();
                 break;
             case 3:
-                ddbVar.D0 = ddbVar.C0;
-                ddbVar.d(ddbVar.f0);
+                View view = (View) obj2;
+                View view2 = (View) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = 1.0f - floatValue2;
+                view.setTranslationY(nm.M(8.0f) * f);
+                view.setAlpha(floatValue2);
+                view2.setTranslationY((-nm.M(6.0f)) * floatValue2);
+                view2.setAlpha(f);
+                break;
+            case 4:
+                yjf yjfVar = (yjf) obj2;
+                jgf jgfVar = (jgf) obj;
+                jgfVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jgfVar.c();
+                int i2 = jgfVar.h;
+                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && yjfVar.V) {
+                    yjfVar.U.pause();
+                    AnimatorSet animatorSet = yjfVar.T;
+                    if (animatorSet != null) {
+                        animatorSet.pause();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                ((elf) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((z97) obj).invalidate();
                 break;
             default:
-                ddbVar.E0 = 1.0f;
-                FrameLayout frameLayout = ddbVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(ddbVar.E0);
-                ddbVar.invalidate();
+                klf klfVar = (klf) obj2;
+                klfVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (klfVar.c - r0)) + klfVar.e);
+                klfVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (klfVar.d - r0)) + klfVar.f);
+                ((vjf) obj).invalidate();
                 break;
         }
     }

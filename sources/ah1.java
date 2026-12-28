@@ -1,155 +1,71 @@
 // default package
 
-import java.util.ArrayDeque;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class ah1 implements exb {
-    public final ArrayDeque a = new ArrayDeque();
-    public final ArrayDeque b;
-    public final ArrayDeque c;
-    public yg1 d;
-    public long e;
-    public long f;
-    public long g;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ah1 extends hl8 {
+    public final /* synthetic */ jh1 a;
 
-    public ah1() {
-        for (int i = 0; i < 10; i++) {
-            this.a.add(new yg1());
-        }
-        this.b = new ArrayDeque();
-        for (int i2 = 0; i2 < 2; i2++) {
-            ArrayDeque arrayDeque = this.b;
-            te1 te1Var = new te1((Object) this, (byte) 3);
-            zg1 zg1Var = new zg1();
-            zg1Var.c = te1Var;
-            arrayDeque.add(zg1Var);
-        }
-        this.c = new ArrayDeque();
-        this.g = -9223372036854775807L;
+    public ah1(jh1 jh1Var) {
+        this.a = jh1Var;
     }
 
-    @Override // ne3
-    public final void a(long j) {
-        this.g = j;
-    }
-
-    @Override // exb
-    public final void b(long j) {
-        this.e = j;
-    }
-
-    @Override // ne3
-    public final Object d() {
-        v2h.q(this.d == null);
-        ArrayDeque arrayDeque = this.a;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        yg1 yg1Var = (yg1) arrayDeque.pollFirst();
-        this.d = yg1Var;
-        return yg1Var;
-    }
-
-    @Override // ne3
-    public final void e(Object obj) {
-        jxb jxbVar = (jxb) obj;
-        v2h.f(jxbVar == this.d);
-        yg1 yg1Var = (yg1) jxbVar;
-        if (!yg1Var.isEndOfStream()) {
-            long j = yg1Var.e;
-            if (j != Long.MIN_VALUE) {
-                long j2 = this.g;
-                if (j2 != -9223372036854775807L && j < j2) {
-                    yg1Var.clear();
-                    this.a.add(yg1Var);
-                    this.d = null;
+    @Override // hl8, nl8
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        om1 om1Var;
+        xa7 messageObject;
+        od2 od2Var;
+        xa7 messageObject2;
+        jh1 jh1Var = this.a;
+        int childCount = jh1Var.w.getChildCount();
+        int i2 = 0;
+        while (true) {
+            ImageReceiver imageReceiver = null;
+            if (i2 >= childCount) {
+                return null;
+            }
+            View childAt = jh1Var.w.getChildAt(i2);
+            if (childAt instanceof od2) {
+                if (xa7Var != null && (messageObject2 = (od2Var = (od2) childAt).getMessageObject()) != null && messageObject2.j1() == xa7Var.j1()) {
+                    imageReceiver = od2Var.getPhotoImage();
+                }
+            } else if ((childAt instanceof om1) && (messageObject = (om1Var = (om1) childAt).getMessageObject()) != null) {
+                if (xa7Var != null) {
+                    if (messageObject.j1() == xa7Var.j1()) {
+                        imageReceiver = om1Var.getPhotoImage();
+                    }
+                } else if (fileLocation != null && messageObject.p0 != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= messageObject.p0.size()) {
+                            break;
+                        }
+                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
+                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
+                            imageReceiver = om1Var.getPhotoImage();
+                            break;
+                        }
+                        i3++;
+                    }
                 }
             }
-        }
-        long j3 = this.f;
-        this.f = 1 + j3;
-        yg1Var.s = j3;
-        this.c.add(yg1Var);
-        this.d = null;
-    }
-
-    public abstract jb5 f();
-
-    @Override // ne3
-    public void flush() {
-        ArrayDeque arrayDeque;
-        this.f = 0L;
-        this.e = 0L;
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque = this.a;
-            if (isEmpty) {
-                break;
+            if (imageReceiver != null) {
+                int[] iArr = new int[2];
+                childAt.getLocationInWindow(iArr);
+                ol8 ol8Var = new ol8();
+                ol8Var.b = iArr[0];
+                ol8Var.c = iArr[1];
+                ol8Var.d = jh1Var.w;
+                ol8Var.a = imageReceiver;
+                ol8Var.e = imageReceiver.o();
+                ol8Var.h = imageReceiver.y();
+                ol8Var.l = true;
+                return ol8Var;
             }
-            yg1 yg1Var = (yg1) arrayDeque2.poll();
-            String str = ufe.a;
-            yg1Var.clear();
-            arrayDeque.add(yg1Var);
+            i2++;
         }
-        yg1 yg1Var2 = this.d;
-        if (yg1Var2 != null) {
-            yg1Var2.clear();
-            arrayDeque.add(yg1Var2);
-            this.d = null;
-        }
-    }
-
-    public abstract void g(yg1 yg1Var);
-
-    @Override // ne3
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public kxb c() {
-        ArrayDeque arrayDeque = this.b;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            if (arrayDeque2.isEmpty()) {
-                return null;
-            }
-            yg1 yg1Var = (yg1) arrayDeque2.peek();
-            String str = ufe.a;
-            if (yg1Var.e > this.e) {
-                return null;
-            }
-            yg1 yg1Var2 = (yg1) arrayDeque2.poll();
-            boolean isEndOfStream = yg1Var2.isEndOfStream();
-            ArrayDeque arrayDeque3 = this.a;
-            if (isEndOfStream) {
-                kxb kxbVar = (kxb) arrayDeque.pollFirst();
-                kxbVar.addFlag(4);
-                yg1Var2.clear();
-                arrayDeque3.add(yg1Var2);
-                return kxbVar;
-            }
-            g(yg1Var2);
-            if (i()) {
-                jb5 f = f();
-                kxb kxbVar2 = (kxb) arrayDeque.pollFirst();
-                long j = yg1Var2.e;
-                kxbVar2.timeUs = j;
-                kxbVar2.a = f;
-                kxbVar2.b = j;
-                yg1Var2.clear();
-                arrayDeque3.add(yg1Var2);
-                return kxbVar2;
-            }
-            yg1Var2.clear();
-            arrayDeque3.add(yg1Var2);
-        }
-    }
-
-    public abstract boolean i();
-
-    @Override // ne3
-    public void release() {
     }
 }

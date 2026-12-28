@@ -1,9 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class mn9 {
-    public static final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public interface mn9 {
+    g16 b(do9 do9Var);
 }

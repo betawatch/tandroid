@@ -1,38 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class v6f {
-    public final w5f a;
-    public final w6f[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final c7f g;
-    public final boolean h;
-    public final boolean i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public v6f(w5f w5fVar, w6f[] w6fVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, c7f c7fVar, boolean z, boolean z2) {
-        this.g = c7fVar;
-        this.h = z;
-        this.i = z2;
-        this.a = w5fVar;
-        this.b = w6fVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class v6f extends c4 {
+    public static final Parcelable.Creator<v6f> CREATOR = new sbg((byte) 20);
+    public final boolean a;
+
+    public v6f(boolean z) {
+        this.a = z;
     }
 
-    public final boolean a() {
-        if (this.a.e()) {
-            for (w6f w6fVar : this.b) {
-                if (w6fVar.a.e()) {
-                }
-            }
-            return true;
-        }
-        return false;
+    public final boolean equals(Object obj) {
+        return (obj instanceof v6f) && this.a == ((v6f) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

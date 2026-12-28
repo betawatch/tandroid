@@ -1,25 +1,44 @@
 // default package
 
-import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class lwb extends Exception {
-    public final String a;
+public abstract class lwb extends TLObject {
+    public long admin_id;
+    public long chat_id;
+    public ArrayList<TLRPC.ChatParticipant> participants = new ArrayList<>();
+    public TLRPC.ChatParticipant self_participant;
+    public int version;
 
-    public lwb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
-    }
-
-    @Override // java.lang.Throwable
-    public final String toString() {
-        String str = this.a;
-        return w50.k(new StringBuilder(), super.toString(), str != null ? w50.i("; request-id: ", str) : "");
-    }
-
-    public lwb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    public static lwb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject nwbVar;
+        switch (i) {
+            case nwb.constructor /* -2023500831 */:
+                nwbVar = new nwb();
+                break;
+            case -57668565:
+                nwbVar = new owb();
+                break;
+            case TLRPC.TL_chatParticipantsForbidden_old.constructor /* 265468810 */:
+                nwbVar = new TLRPC.TL_chatParticipantsForbidden_old();
+                break;
+            case mwb.constructor /* 1018991608 */:
+                nwbVar = new mwb();
+                break;
+            case 1061556205:
+                nwbVar = new pwb();
+                break;
+            case TLRPC.TL_chatParticipants_old.constructor /* 2017571861 */:
+                nwbVar = new TLRPC.TL_chatParticipants_old();
+                break;
+            default:
+                nwbVar = null;
+                break;
+        }
+        return (lwb) TLObject.TLdeserialize("ChatParticipants", nwbVar, inputSerializedData, i, z);
     }
 }

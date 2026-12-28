@@ -1,143 +1,174 @@
 // default package
 
-import android.text.Layout;
-import org.telegram.tgnet.TLObject;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class j5f {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = TLObject.FLAG_31;
-    public float j = 1.0f;
-    public int k = TLObject.FLAG_31;
+public abstract class j5f {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final i5f c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
-    
-        if (r7 == false) goto L40;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final d93 a() {
-        Layout.Alignment alignment;
-        float f;
-        CharSequence charSequence;
-        float f2 = this.h;
-        float f3 = -3.4028235E38f;
-        if (f2 == -3.4028235E38f) {
-            byte b = this.d;
-            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
+    static {
+        Unsafe unsafe;
+        i5f i5fVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 1));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        int i = this.i;
-        if (i == Integer.MIN_VALUE) {
-            byte b2 = this.d;
-            if (b2 != 1) {
-                if (b2 != 3) {
-                    if (b2 != 4) {
-                        if (b2 != 5) {
-                            i = 1;
-                        }
-                    }
-                }
-                i = 2;
+        a = unsafe;
+        b = dl.a;
+        boolean d2 = d(Long.TYPE);
+        boolean d3 = d(Integer.TYPE);
+        if (unsafe != null) {
+            if (!dl.a()) {
+                i5fVar = new h5f(unsafe);
+            } else if (d2) {
+                i5fVar = new g5f(unsafe, (byte) 1);
+            } else if (d3) {
+                i5fVar = new g5f(unsafe, (byte) 0);
             }
-            i = 0;
         }
-        d93 d93Var = new d93();
-        byte b3 = this.d;
-        if (b3 != 1) {
-            if (b3 != 2) {
-                if (b3 != 3) {
-                    if (b3 != 4) {
-                        if (b3 != 5) {
-                            g09.q(b3, "Unknown textAlignment: ", "WebvttCueParser");
-                            alignment = null;
-                        }
-                    }
-                }
-                alignment = Layout.Alignment.ALIGN_OPPOSITE;
-            } else {
-                alignment = Layout.Alignment.ALIGN_CENTER;
+        c = i5fVar;
+        d = i5fVar == null ? false : i5fVar.i();
+        e = i5fVar == null ? false : i5fVar.h();
+        f = a(byte[].class);
+        a(boolean[].class);
+        b(boolean[].class);
+        a(int[].class);
+        b(int[].class);
+        a(long[].class);
+        b(long[].class);
+        a(float[].class);
+        b(float[].class);
+        a(double[].class);
+        b(double[].class);
+        a(Object[].class);
+        b(Object[].class);
+        Field c2 = c();
+        if (c2 != null && i5fVar != null) {
+            i5fVar.a.objectFieldOffset(c2);
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+    }
+
+    public static int a(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
+    }
+
+    public static void b(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field c() {
+        Field field;
+        Field field2;
+        if (dl.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
             }
-            d93Var.c = alignment;
-            f = this.e;
-            boolean z = this.f;
-            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
-                if (f == -3.4028235E38f) {
-                    f3 = f;
-                }
-                d93Var.e = f3;
-                d93Var.f = z ? 1 : 0;
-                d93Var.g = this.g;
-                d93Var.h = f2;
-                d93Var.i = i;
-                float f4 = this.j;
-                if (i == 0) {
-                    f2 = 1.0f - f2;
-                } else if (i == 1) {
-                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
-                } else if (i != 2) {
-                    ujd.b(String.valueOf(i));
-                    return null;
-                }
-                d93Var.l = Math.min(f4, f2);
-                d93Var.p = this.k;
-                charSequence = this.c;
-                if (charSequence != null) {
-                    d93Var.a = charSequence;
-                    d93Var.b = null;
-                }
-                return d93Var;
+            if (field2 != null) {
+                return field2;
             }
-            f3 = 1.0f;
-            d93Var.e = f3;
-            d93Var.f = z ? 1 : 0;
-            d93Var.g = this.g;
-            d93Var.h = f2;
-            d93Var.i = i;
-            float f42 = this.j;
-            if (i == 0) {
-            }
-            d93Var.l = Math.min(f42, f2);
-            d93Var.p = this.k;
-            charSequence = this.c;
-            if (charSequence != null) {
-            }
-            return d93Var;
         }
-        alignment = Layout.Alignment.ALIGN_NORMAL;
-        d93Var.c = alignment;
-        f = this.e;
-        boolean z2 = this.f;
-        if (f != -3.4028235E38f) {
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
         }
-        if (f == -3.4028235E38f) {
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
         }
-        d93Var.e = f3;
-        d93Var.f = z2 ? 1 : 0;
-        d93Var.g = this.g;
-        d93Var.h = f2;
-        d93Var.i = i;
-        float f422 = this.j;
-        if (i == 0) {
+        return field;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean d(Class cls) {
+        if (!dl.a()) {
+            return false;
         }
-        d93Var.l = Math.min(f422, f2);
-        d93Var.p = this.k;
-        charSequence = this.c;
-        if (charSequence != null) {
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
-        return d93Var;
+    }
+
+    public static boolean e(long j, Object obj) {
+        return ((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & yv7.d4)) != 0;
+    }
+
+    public static int f(long j, Object obj) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object h(long j, Object obj) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void i(Throwable th) {
+        Logger.getLogger(j5f.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + th);
+    }
+
+    public static void j(byte[] bArr, long j, byte b2) {
+        c.e(f + j, bArr, b2);
+    }
+
+    public static void k(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int f2 = f(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        m(j2, obj, (f2 & (~(yv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void l(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        m(j2, obj, (f(j2, obj) & (~(yv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void m(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void n(Object obj, long j, long j2) {
+        c.a.putLong(obj, j, j2);
+    }
+
+    public static void o(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
     }
 }

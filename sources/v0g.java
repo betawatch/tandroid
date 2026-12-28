@@ -1,27 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class v0g extends c4 {
-    public static final Parcelable.Creator<v0g> CREATOR = new yzf((byte) 2);
-    public final int a;
-    public final ArrayList b;
+public final class v0g extends Binder {
+    public final yd3 a;
 
-    public v0g(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    public v0g(yd3 yd3Var) {
+        this.a = yd3Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.p(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    public final void a(w0g w0gVar) {
+        if (Binder.getCallingUid() != Process.myUid()) {
+            throw new SecurityException("Binding only allowed within app");
+        }
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+        }
+        Intent intent = w0gVar.a;
+        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        firebaseMessagingService.a.execute(new u03(firebaseMessagingService, intent, taskCompletionSource, (byte) 20));
+        taskCompletionSource.getTask().addOnCompleteListener(new lc((byte) 1), new fqf(w0gVar, (byte) 8));
     }
 }

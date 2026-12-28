@@ -1,59 +1,72 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ho0 implements io0, zk6, la7, ey2, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public final class ho0 implements d46 {
+    public static final ho0 a = new ho0();
+    public static final cv8 b = new cv8("kotlin.Boolean", bv8.b);
 
-    public /* synthetic */ ho0(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
-
-    @Override // ey2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((kw8) obj).J(this.b, this.c);
-                break;
-            default:
-                ((kw8) obj).s0(this.b, this.c);
-                break;
+    @Override // d46
+    public final void b(d50 d50Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (d50Var.a) {
+            d50Var.k(String.valueOf(booleanValue));
+        } else {
+            ((ll1) ((e51) d50Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
-    }
-
-    @Override // la7
-    public final void d(k97 k97Var, int i) {
-        k97Var.c(i, this.b, this.c);
-    }
-
-    @Override // io0
-    public final int f(bqd bqdVar, boolean z) {
-        return z ? this.b : this.c;
-    }
-
-    @Override // zk6
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 1:
-                ((xv8) obj).N(this.b, this.c);
-                break;
-            default:
-                ((xv8) obj).N(this.b, this.c);
-                break;
+    @Override // d46
+    public final Object c(iii iiiVar) {
+        boolean z;
+        boolean z2;
+        gxe gxeVar = (gxe) iiiVar.d;
+        int w = gxeVar.w();
+        String str = (String) gxeVar.f;
+        if (w == str.length()) {
+            gxe.n(gxeVar, "EOF", 0, 6);
+            throw null;
         }
+        if (str.charAt(w) == '\"') {
+            w++;
+            z = true;
+        } else {
+            z = false;
+        }
+        int s = gxeVar.s(w);
+        if (s >= str.length() || s == -1) {
+            gxe.n(gxeVar, "EOF", 0, 6);
+            throw null;
+        }
+        int i = s + 1;
+        int charAt = str.charAt(s) | ' ';
+        if (charAt == 102) {
+            gxeVar.g(i, "alse");
+            z2 = false;
+        } else {
+            if (charAt != 116) {
+                gxe.n(gxeVar, "Expected valid boolean literal prefix, but had '" + gxeVar.l() + '\'', 0, 6);
+                throw null;
+            }
+            gxeVar.g(i, "rue");
+            z2 = true;
+        }
+        if (z) {
+            if (gxeVar.b == str.length()) {
+                gxe.n(gxeVar, "EOF", 0, 6);
+                throw null;
+            }
+            if (str.charAt(gxeVar.b) != '\"') {
+                gxe.n(gxeVar, "Expected closing quotation mark", 0, 6);
+                throw null;
+            }
+            gxeVar.b++;
+        }
+        return Boolean.valueOf(z2);
+    }
+
+    @Override // d46
+    public final uga d() {
+        return b;
     }
 }

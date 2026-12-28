@@ -1,27 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class az9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class az9 implements re, c08 {
+    public final /* synthetic */ kz9 a;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public /* synthetic */ az9(kz9 kz9Var) {
+        this.a = kz9Var;
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        return hashMap != null && hashMap.containsKey(str);
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        dx5 g = g0gVar.a.g(647);
+        kz9 kz9Var = this.a;
+        kz9Var.U = g;
+        kz9Var.f.requestLayout();
+        return g0g.b;
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        this.a.dismiss();
+        yv7.e().k(yv7.w2, new Object[0]);
     }
 }

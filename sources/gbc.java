@@ -3,24 +3,41 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gbc extends p8c {
-    public String lang_code;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class gbc extends uac {
+    public String address;
+    public t0c geo;
+    public String provider;
+    public String title;
+    public String venue_id;
+    public String venue_type;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateLangPackTooLong";
+        return "mediaAreaVenue";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.lang_code = inputSerializedData.readString(z);
+        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.geo = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.title = inputSerializedData.readString(z);
+        this.address = inputSerializedData.readString(z);
+        this.provider = inputSerializedData.readString(z);
+        this.venue_id = inputSerializedData.readString(z);
+        this.venue_type = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1180041828);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(-1098720356);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.geo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeString(this.venue_id);
+        outputSerializedData.writeString(this.venue_type);
     }
 }

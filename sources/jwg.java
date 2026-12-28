@@ -1,7 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class jwg {
-    public final String a;
+    public final blg a;
+    public final kwg b;
+
+    public jwg(blg blgVar, String str, Object[] objArr) {
+        this.a = blgVar;
+        this.b = new kwg(blgVar.getClass(), str, objArr);
+    }
 }

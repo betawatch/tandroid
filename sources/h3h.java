@@ -1,47 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class h3h {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
-                }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
-            }
-        } else {
-            if (i3 >= 0) {
-                no6.j("Step is zero.");
-                return 0;
-            }
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
-        }
-        return i2;
+public enum h3h implements cqh {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    h3h(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + h3h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

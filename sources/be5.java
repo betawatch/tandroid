@@ -1,87 +1,142 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class be5 implements xfe {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class be5 implements af9, c08, NativeInstance.AudioLevelsCallback, k8, m7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ mg5 b;
 
-    public /* synthetic */ be5(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+    public /* synthetic */ be5(mg5 mg5Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
+        this.b = mg5Var;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // af9
+    public final boolean f(int i, View view) {
+        byte b = this.a;
+        mg5 mg5Var = this.b;
+        switch (b) {
             case 0:
-                c cVar = (c) this.c;
-                qe5 qe5Var = (qe5) this.d;
-                xfe xfeVar = (xfe) this.e;
-                boolean z = this.b;
-                opc opcVar = (opc) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (opcVar != null) {
-                    int currentTime = ConnectionsManager.getInstance(cVar.a).getCurrentTime();
-                    StringBuilder sb = new StringBuilder("received proof challenge, expires at ");
-                    rw2.w(sb, opcVar.expires, ", now = ", currentTime, ", expires in ");
-                    sb.append(opcVar.expires - currentTime);
-                    sb.append("s");
-                    c.V(sb.toString());
-                    Utilities.d.b(new ee5(cVar, z, qe5Var, opcVar, currentTime, xfeVar));
-                    break;
-                } else {
-                    qe5Var.close();
-                    xfeVar.a(null, tL_error == null ? "NULL_ERROR" : tL_error.text);
-                    break;
+                if (mg5Var.w1(view)) {
+                    try {
+                        mg5Var.I1.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
                 }
+                return false;
             default:
-                ug5 ug5Var = (ug5) this.c;
-                ho7 ho7Var = (ho7) this.d;
-                rg5 rg5Var = (rg5) this.e;
-                boolean z2 = this.b;
-                qe5 qe5Var2 = (qe5) obj;
-                String str = (String) obj2;
-                if (qe5Var2 != null && str == null) {
-                    qe5 b = qe5Var2.b();
-                    de5 de5Var = new de5(b, ho7Var, (byte) 8);
-                    String str2 = rg5Var.e;
-                    TL_wallet.tonConnectSession tonconnectsession = rg5Var.a;
-                    if (!"sendTransaction".equals(str2) || !wp7.w1(ug5Var.a).d4.contains(ug5.k(tonconnectsession.id, rg5Var.b).concat(".transfer"))) {
-                        ng5 ng5Var = new ng5(ug5Var, rg5Var, de5Var, z2, b);
-                        if (!tonconnectsession.closed) {
-                            kjd kjdVar = new kjd();
-                            kjdVar.session_id = tonconnectsession.id;
-                            kjdVar.client_id = tonconnectsession.client_id;
-                            ug5Var.f.sendRequestTyped(kjdVar, new oc((byte) 0), new ex0((Object) de5Var, (Object) b, (Object) rg5Var, (Object) ng5Var, (byte) 10));
-                            break;
-                        } else {
-                            ng5Var.a(null);
-                            break;
+                if (view instanceof sg5) {
+                    return mg5Var.w1(view);
+                }
+                if (!(view instanceof si5)) {
+                    return false;
+                }
+                mg5Var.A1();
+                sa9 sa9Var = ((si5) view).f;
+                if (!sa9Var.isEnabled()) {
+                    return false;
+                }
+                sa9Var.callOnClick();
+                return true;
+        }
+    }
+
+    @Override // m7
+    public final void h(int i) {
+        this.b.G1.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        mg5 mg5Var;
+        tf5 tf5Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (tf5Var = (mg5Var = this.b).T4) != null && tf5Var.isShowing()) {
+            mg5Var.T4.dismiss();
+        }
+    }
+
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        d0g d0gVar = g0gVar.a;
+        dx5 f = d0gVar.f(647);
+        dx5 f2 = d0gVar.f(8);
+        mg5 mg5Var = this.b;
+        cf5 cf5Var = mg5Var.z1;
+        int max = Math.max(f2.d, (cf5Var.Q || cf5Var.e) ? cf5Var.getKeyboardHeight() : 0);
+        ViewGroup.LayoutParams layoutParams = mg5Var.T3.getLayoutParams();
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = -f.d;
+        }
+        if (cf5Var.getEmojiView() != null) {
+            cf5Var.getEmojiView().setBottomInset(f.d);
+        }
+        ViewGroup viewGroup = mg5Var.b;
+        int i = mg5Var.v0;
+        viewGroup.setPadding(f.a + i, f.b, i + f.c, f.d);
+        mg5Var.b.requestLayout();
+        if (max == 0 && !cf5Var.Q && !cf5Var.e && !cf5Var.R) {
+            cf5Var.k();
+        }
+        if (max > 0) {
+            vc9 vc9Var = mg5Var.C1;
+            if (vc9Var == null) {
+                e R = LaunchActivity.R();
+                vc9Var = null;
+                if (R != null) {
+                    vc9 vc9Var2 = new vc9(1, mg5Var.a, mg5Var.K0, mg5Var.getContext(), R);
+                    mg5Var.C1 = vc9Var2;
+                    vc9Var2.setDelegate(new uf5(mg5Var));
+                    mg5Var.b.addView(mg5Var.C1, nqh.e(-2, 52, 81));
+                    mg5Var.C1.m(null, null, false);
+                    mg5Var.y1.bringToFront();
+                    mg5Var.x1.bringToFront();
+                    vc9Var = mg5Var.C1;
+                }
+            }
+            mg5Var.C1 = vc9Var;
+        }
+        cf5Var.R(f2.d, false);
+        mg5Var.v3.j(g0gVar);
+        return g0g.b;
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        kg9 N;
+        mg5 mg5Var = this.b;
+        ov ovVar = mg5Var.d4;
+        we5 we5Var = mg5Var.S3;
+        for (int i = 0; i < iArr.length; i++) {
+            d1c d1cVar = (d1c) mg5Var.S2.p.get(iArr[i]);
+            if (d1cVar != null) {
+                if (we5Var.b) {
+                    for (int i2 = 0; i2 < ovVar.getChildCount(); i2++) {
+                        qg5 qg5Var = (qg5) ovVar.getChildAt(i2);
+                        if (xa7.G1(qg5Var.getParticipant().peer) == xa7.G1(d1cVar.peer)) {
+                            qg5Var.setAmplitude(fArr[i] * 15.0f);
                         }
-                    } else {
-                        ug5Var.B(rg5Var, b, de5Var);
-                        break;
                     }
                 } else {
-                    if (str == null) {
-                        str = "Recovery phrase is unavailable";
+                    int indexOf = (mg5Var.k2 ? mg5Var.w2 : mg5Var.S2.g).indexOf(d1cVar);
+                    if (indexOf >= 0 && (N = mg5Var.I1.N(indexOf + mg5Var.H1.d)) != null) {
+                        View view = N.a;
+                        if (view instanceof si5) {
+                            ((si5) view).setAmplitude(fArr[i] * 15.0f);
+                            if (view == mg5Var.L4 && !mg5Var.c4) {
+                                mg5Var.b.invalidate();
+                            }
+                        }
                     }
-                    ho7Var.a(str);
-                    break;
                 }
+                we5Var.i(d1cVar, fArr[i] * 15.0f);
+            }
         }
     }
 }

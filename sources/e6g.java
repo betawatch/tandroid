@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.util.Base64;
+import java.security.SecureRandom;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class e6g implements f68 {
-    public static final e6g a = new e6g();
+public abstract class e6g {
+    public static final SecureRandom a = new SecureRandom();
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static String a() {
+        byte[] bArr = new byte[16];
+        a.nextBytes(bArr);
+        return Base64.encodeToString(bArr, 11);
     }
 }

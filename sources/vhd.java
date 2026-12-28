@@ -3,58 +3,47 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vhd extends TLMethod {
-    public ArrayList<Integer> add_stories;
-    public int album_id;
-    public ArrayList<Integer> delete_stories;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class vhd extends TLObject {
+    public ArrayList<tub> chats;
+    public int count;
     private int flags;
-    public ArrayList<Integer> order;
-    public TLRPC.InputPeer peer;
-    public String title;
+    public String next_offset;
+    public ArrayList<TL_stories.StoryReaction> reactions;
+    public ArrayList<qzc> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.storyReactionsList";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stories.updateAlbum";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.reactions = Vector.deserialize(inputSerializedData, new dhd((byte) 5), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1582455222);
-        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.delete_stories != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.add_stories != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.order != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.album_id);
+        outputSerializedData.writeInt32(-1436583780);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.reactions);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serializeInt(outputSerializedData, this.delete_stories);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serializeInt(outputSerializedData, this.add_stories);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serializeInt(outputSerializedData, this.order);
+            outputSerializedData.writeString(this.next_offset);
         }
     }
 }

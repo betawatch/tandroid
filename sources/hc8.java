@@ -1,38 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class hc8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sc8 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hc8 extends ule {
+    public final /* synthetic */ byte N = 1;
 
-    public /* synthetic */ hc8(sc8 sc8Var, byte b) {
-        this.a = b;
-        this.b = sc8Var;
+    public /* synthetic */ hc8(Context context, jr5 jr5Var, int i) {
+        super(context, jr5Var, i);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sc8 sc8Var = this.b;
-        switch (b) {
+    public final /* synthetic */ void c(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.N) {
             case 0:
-                sc8Var.H1 = 0.0f;
-                sc8Var.F1.setAlpha(1.0f);
-                sc8Var.F1.setVisibility(8);
-                sc8Var.F1.k();
-                break;
-            case 1:
-                sc8Var.Z1.setTranslationY(0.0f);
-                break;
+                if (!canvas.isHardwareAccelerated()) {
+                    xef.a(canvas, this, new gb7(this, (byte) 12));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
             default:
-                sc8Var.c2 = false;
-                sc8Var.Z1.setTranslationY(0.0f);
-                sc8Var.n0();
+                super.draw(canvas);
                 break;
         }
+    }
+
+    @Override // ule, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.N) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ hc8(Context context, jr5 jr5Var, int i, long j, wie wieVar) {
+        super(context, jr5Var, i, j, wieVar);
     }
 }

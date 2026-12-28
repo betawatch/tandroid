@@ -1,374 +1,396 @@
 // default package
 
-import android.net.Uri;
-import android.net.wifi.WifiManager;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
-import android.util.Pair;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.net.InetAddress;
-import java.net.NetworkInterface;
-import java.net.SocketException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Level;
-import org.telegram.messenger.a;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tl2 extends by7 {
-    public static final vl2 l;
-    public static final HashMap m;
-    public final ExtendedDefaultDataSourceFactory e;
-    public final tz1 f;
-    public final m9h g;
-    public final HashMap h;
-    public Pair i;
-    public boolean j;
-    public final AtomicInteger k;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class tl2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public int b;
+    public int c;
+    public final /* synthetic */ Object d;
 
-    static {
-        vl2 vl2Var = new vl2(new ul2("image/png", Uri.parse("file:///android_asset/cast/default.png"), "/assets/default"));
-        l = vl2Var;
-        vl2[] vl2VarArr = {vl2Var};
-        HashMap hashMap = new HashMap();
-        m = hashMap;
-        vl2 vl2Var2 = vl2VarArr[0];
-        hashMap.put(vl2Var2.d, vl2Var2);
+    public tl2(ul2 ul2Var, int i, int i2) {
+        this.a = (byte) 0;
+        this.d = ul2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public tl2() {
-        this.c = new fl2((byte) 5);
-        this.h = new HashMap();
-        this.i = null;
-        this.j = false;
-        this.k = new AtomicInteger();
-        this.f = new tz1((byte) 16);
-        this.g = new m9h((byte) 20);
-        this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
-    }
-
-    public static String h() {
-        int ipAddress = ((WifiManager) a.b.getSystemService("wifi")).getConnectionInfo().getIpAddress();
-        if (ipAddress == 0) {
-            try {
-                Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
-                while (networkInterfaces.hasMoreElements()) {
-                    Enumeration<InetAddress> inetAddresses = networkInterfaces.nextElement().getInetAddresses();
-                    while (inetAddresses.hasMoreElements()) {
-                        InetAddress nextElement = inetAddresses.nextElement();
-                        if (nextElement.isSiteLocalAddress()) {
-                            byte[] address = nextElement.getAddress();
-                            ipAddress = ((address[0] + ConnectionsManager.USE_IPV4_ONLY) % 256) + (((address[1] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 8) + (((address[2] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 16) + (((address[3] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 24);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i9 = this.c;
+                int i10 = this.b;
+                ul2 ul2Var = (ul2) obj;
+                if (!ul2Var.d && (length = editable.length()) >= 1) {
+                    if (length > 1) {
+                        String obj2 = editable.toString();
+                        ul2Var.d = true;
+                        int i11 = i10;
+                        for (int i12 = 0; i12 < Math.min(i9 - i10, length); i12++) {
+                            if (i12 == 0) {
+                                editable.replace(0, length, obj2.substring(i12, i12 + 1));
+                            } else {
+                                i11++;
+                                int i13 = i10 + i12;
+                                hm2[] hm2VarArr = ul2Var.f;
+                                if (i13 < hm2VarArr.length) {
+                                    hm2VarArr[i13].setText(obj2.substring(i12, i12 + 1));
+                                }
+                            }
+                        }
+                        ul2Var.d = false;
+                        i10 = i11;
+                    }
+                    int i14 = i10 + 1;
+                    if (i14 >= 0) {
+                        hm2[] hm2VarArr2 = ul2Var.f;
+                        if (i14 < hm2VarArr2.length) {
+                            hm2 hm2Var = hm2VarArr2[i14];
+                            hm2Var.setSelection(hm2Var.length());
+                            ul2Var.f[i14].requestFocus();
                         }
                     }
+                    if ((i10 == i9 - 1 || (i10 == i9 - 2 && length >= 2)) && ul2Var.getCode().length() == i9) {
+                        ul2Var.a();
+                        break;
+                    }
                 }
-            } catch (SocketException e) {
-                lk4.g(e, true);
-            }
-        }
-        return (String.valueOf(ipAddress & q28.d4) + '.' + ((ipAddress >> 8) & q28.d4) + '.' + ((ipAddress >> 16) & q28.d4) + '.' + ((ipAddress >> 24) & q28.d4)).concat(":61578");
-    }
-
-    public static String i(String str, String str2) {
-        return cz6.n("http://", str, str2);
-    }
-
-    @Override // by7
-    public final zx7 d(xx7 xx7Var) {
-        String str;
-        int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder l2 = uwb.l(incrementAndGet, "Request ", " ");
-        switch (xx7Var.g) {
+                break;
             case 1:
-                str = "GET";
+                oo6 oo6Var = (oo6) obj;
+                mo6 mo6Var = oo6Var.b;
+                if (!oo6Var.P) {
+                    int selectionStart = mo6Var.getSelectionStart();
+                    String obj3 = mo6Var.getText().toString();
+                    if (this.b == 3) {
+                        obj3 = obj3.substring(0, this.c).concat(obj3.substring(this.c + 1));
+                        selectionStart--;
+                    }
+                    StringBuilder sb = new StringBuilder(obj3.length());
+                    int i15 = 0;
+                    while (i15 < obj3.length()) {
+                        int i16 = i15 + 1;
+                        String substring = obj3.substring(i15, i16);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i15 = i16;
+                    }
+                    oo6Var.P = true;
+                    String hintText = mo6Var.getHintText();
+                    if (hintText != null) {
+                        int i17 = 0;
+                        while (true) {
+                            if (i17 < sb.length()) {
+                                if (i17 < hintText.length()) {
+                                    if (hintText.charAt(i17) == ' ') {
+                                        sb.insert(i17, ' ');
+                                        i17++;
+                                        if (selectionStart == i17 && (i2 = this.b) != 2 && i2 != 3) {
+                                            selectionStart++;
+                                        }
+                                    }
+                                    i17++;
+                                } else {
+                                    sb.insert(i17, ' ');
+                                    if (selectionStart == i17 + 1 && (i = this.b) != 2 && i != 3) {
+                                        selectionStart++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    editable.replace(0, editable.length(), sb);
+                    if (selectionStart >= 0) {
+                        mo6Var.setSelection(Math.min(selectionStart, mo6Var.length()));
+                    }
+                    mo6Var.invalidate();
+                    oo6Var.r();
+                    oo6Var.P = false;
+                    break;
+                }
                 break;
             case 2:
-                str = "PUT";
+                ls7 ls7Var = (ls7) obj;
+                if (!ls7Var.x1) {
+                    int selectionStart2 = ls7Var.I1.getSelectionStart();
+                    String obj4 = ls7Var.I1.getText().toString();
+                    if (this.b == 3) {
+                        obj4 = obj4.substring(0, this.c).concat(obj4.substring(this.c + 1));
+                        selectionStart2--;
+                    }
+                    StringBuilder sb2 = new StringBuilder(obj4.length());
+                    int i18 = 0;
+                    while (i18 < obj4.length()) {
+                        int i19 = i18 + 1;
+                        String substring2 = obj4.substring(i18, i19);
+                        if ("0123456789".contains(substring2)) {
+                            sb2.append(substring2);
+                        }
+                        i18 = i19;
+                    }
+                    ls7Var.x1 = true;
+                    String hintText2 = ls7Var.I1.getHintText();
+                    if (hintText2 != null) {
+                        int i20 = 0;
+                        while (true) {
+                            if (i20 < sb2.length()) {
+                                if (i20 < hintText2.length()) {
+                                    if (hintText2.charAt(i20) == ' ') {
+                                        sb2.insert(i20, ' ');
+                                        i20++;
+                                        if (selectionStart2 == i20 && (i4 = this.b) != 2 && i4 != 3) {
+                                            selectionStart2++;
+                                        }
+                                    }
+                                    i20++;
+                                } else {
+                                    sb2.insert(i20, ' ');
+                                    if (selectionStart2 == i20 + 1 && (i3 = this.b) != 2 && i3 != 3) {
+                                        selectionStart2++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    editable.replace(0, editable.length(), sb2);
+                    if (selectionStart2 >= 0) {
+                        ks7 ks7Var = ls7Var.I1;
+                        ks7Var.setSelection(Math.min(selectionStart2, ks7Var.length()));
+                    }
+                    ls7Var.I1.invalidate();
+                    ls7Var.x1 = false;
+                    ls7Var.H0();
+                    break;
+                }
                 break;
             case 3:
-                str = "POST";
-                break;
-            case 4:
-                str = "DELETE";
-                break;
-            case 5:
-                str = "HEAD";
-                break;
-            case 6:
-                str = "OPTIONS";
-                break;
-            case 7:
-                str = "TRACE";
-                break;
-            case 8:
-                str = "CONNECT";
-                break;
-            case 9:
-                str = "PATCH";
-                break;
-            case 10:
-                str = "PROPFIND";
-                break;
-            case 11:
-                str = "PROPPATCH";
-                break;
-            case 12:
-                str = "MKCOL";
-                break;
-            case 13:
-                str = "MOVE";
-                break;
-            case 14:
-                str = "COPY";
-                break;
-            case 15:
-                str = "LOCK";
-                break;
-            case 16:
-                str = "UNLOCK";
+                u98 u98Var = (u98) obj;
+                if (!u98Var.e1) {
+                    tm5 tm5Var = (tm5) u98Var.c0[2];
+                    int selectionStart3 = tm5Var.getSelectionStart();
+                    String obj5 = tm5Var.getText().toString();
+                    if (this.b == 3) {
+                        obj5 = obj5.substring(0, this.c).concat(obj5.substring(this.c + 1));
+                        selectionStart3--;
+                    }
+                    StringBuilder sb3 = new StringBuilder(obj5.length());
+                    int i21 = 0;
+                    while (i21 < obj5.length()) {
+                        int i22 = i21 + 1;
+                        String substring3 = obj5.substring(i21, i22);
+                        if ("0123456789".contains(substring3)) {
+                            sb3.append(substring3);
+                        }
+                        i21 = i22;
+                    }
+                    u98Var.e1 = true;
+                    String hintText3 = tm5Var.getHintText();
+                    if (hintText3 != null) {
+                        int i23 = 0;
+                        while (true) {
+                            if (i23 < sb3.length()) {
+                                if (i23 < hintText3.length()) {
+                                    if (hintText3.charAt(i23) == ' ') {
+                                        sb3.insert(i23, ' ');
+                                        i23++;
+                                        if (selectionStart3 == i23 && (i6 = this.b) != 2 && i6 != 3) {
+                                            selectionStart3++;
+                                        }
+                                    }
+                                    i23++;
+                                } else {
+                                    sb3.insert(i23, ' ');
+                                    if (selectionStart3 == i23 + 1 && (i5 = this.b) != 2 && i5 != 3) {
+                                        selectionStart3++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    tm5Var.setText(sb3);
+                    if (selectionStart3 >= 0) {
+                        tm5Var.setSelection(Math.min(selectionStart3, tm5Var.length()));
+                    }
+                    tm5Var.invalidate();
+                    u98Var.e1 = false;
+                    break;
+                }
                 break;
             default:
-                str = "null";
+                m mVar = (m) obj;
+                if (!mVar.r0) {
+                    tm5 tm5Var2 = (tm5) mVar.f[9];
+                    int selectionStart4 = tm5Var2.getSelectionStart();
+                    String obj6 = tm5Var2.getText().toString();
+                    if (this.b == 3) {
+                        obj6 = obj6.substring(0, this.c).concat(obj6.substring(this.c + 1));
+                        selectionStart4--;
+                    }
+                    StringBuilder sb4 = new StringBuilder(obj6.length());
+                    int i24 = 0;
+                    while (i24 < obj6.length()) {
+                        int i25 = i24 + 1;
+                        String substring4 = obj6.substring(i24, i25);
+                        if ("0123456789".contains(substring4)) {
+                            sb4.append(substring4);
+                        }
+                        i24 = i25;
+                    }
+                    mVar.r0 = true;
+                    String hintText4 = tm5Var2.getHintText();
+                    if (hintText4 != null) {
+                        int i26 = 0;
+                        while (true) {
+                            if (i26 < sb4.length()) {
+                                if (i26 < hintText4.length()) {
+                                    if (hintText4.charAt(i26) == ' ') {
+                                        sb4.insert(i26, ' ');
+                                        i26++;
+                                        if (selectionStart4 == i26 && (i8 = this.b) != 2 && i8 != 3) {
+                                            selectionStart4++;
+                                        }
+                                    }
+                                    i26++;
+                                } else {
+                                    sb4.insert(i26, ' ');
+                                    if (selectionStart4 == i26 + 1 && (i7 = this.b) != 2 && i7 != 3) {
+                                        selectionStart4++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    tm5Var2.setText(sb4);
+                    if (selectionStart4 >= 0) {
+                        tm5Var2.setSelection(Math.min(selectionStart4, tm5Var2.length()));
+                    }
+                    tm5Var2.invalidate();
+                    mVar.r0 = false;
+                    break;
+                }
                 break;
         }
-        l2.append(str);
-        l2.append(" ");
-        l2.append(xx7Var.f);
-        l2.append(" ");
-        l2.append((String) xx7Var.i.get("range"));
-        Log.d("CAST_SERVER", l2.toString());
-        try {
-            zx7 j = j(xx7Var);
-            d22 d22Var = j.e;
-            d22Var.put("Access-Control-Allow-Origin", "*");
-            d22Var.put("Access-Control-Max-Age", "3628800");
-            d22Var.put("Access-Control-Allow-Methods", "*");
-            d22Var.put("Access-Control-Allow-Headers", "*");
-            return j;
-        } catch (Throwable unused) {
-            Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            zx7 b = by7.b(29, "text/plain", "Error reading file");
-            d22 d22Var2 = b.e;
-            d22Var2.put("Access-Control-Allow-Origin", "*");
-            d22Var2.put("Access-Control-Max-Age", "3628800");
-            d22Var2.put("Access-Control-Allow-Methods", "*");
-            d22Var2.put("Access-Control-Allow-Headers", "*");
-            return b;
-        }
     }
 
-    public final void g() {
-        boolean isEmpty = this.h.isEmpty();
-        boolean z = this.j;
-        if (!isEmpty) {
-            if (z) {
-                return;
-            }
-            try {
-                e();
-                this.j = true;
-                return;
-            } catch (IOException e) {
-                mvd.j(e);
-                return;
-            }
-        }
-        if (z) {
-            try {
-                by7.c(this.a);
-                ArrayList arrayList = new ArrayList((List) this.c.c);
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    tx7 tx7Var = (tx7) obj;
-                    by7.c(tx7Var.a);
-                    by7.c(tx7Var.b);
-                }
-                Thread thread = this.b;
-                if (thread != null) {
-                    thread.join();
-                }
-            } catch (Exception e2) {
-                by7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
-            }
-            this.j = false;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:69:0x01dc  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x01eb  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0211  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x01e8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final zx7 j(xx7 xx7Var) {
-        String str;
-        i11 i11Var;
-        long j;
-        long j2;
-        zx7 b;
-        long parseLong;
-        long j3;
-        long j4;
-        String str2 = (String) xx7Var.i.get("host");
-        StringBuilder l2 = w50.l("http://", str2);
-        l2.append(xx7Var.f);
-        String path = Uri.parse(l2.toString()).getPath();
-        if (g09.c(6, xx7Var.g)) {
-            return by7.b(2, "text/plain", "");
-        }
-        boolean equals = TextUtils.equals(path, "/");
-        HashMap hashMap = this.h;
-        HashMap hashMap2 = m;
-        int i = 0;
-        if (equals) {
-            StringBuilder sb = new StringBuilder();
-            if (this.i != null) {
-                if (sb.length() > 0) {
-                    sb.append('\n');
-                }
-                sb.append(i(str2, (String) this.i.first));
-            }
-            while (i < 2) {
-                for (Map.Entry entry : (i == 0 ? hashMap2 : hashMap).entrySet()) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
                     }
-                    sb.append(i(str2, (String) entry.getKey()));
-                    e67 e67Var = ((vl2) entry.getValue()).b;
-                    if (e67Var != null) {
-                        Bundle bundle = e67Var.b;
-                        e67.d(1, "com.google.android.gms.cast.metadata.TITLE");
-                        String string = bundle.getString("com.google.android.gms.cast.metadata.TITLE");
-                        e67.d(1, "com.google.android.gms.cast.metadata.SUBTITLE");
-                        String string2 = bundle.getString("com.google.android.gms.cast.metadata.SUBTITLE");
-                        if (string != null) {
-                            sb.append(' ');
-                            sb.append(string);
-                        }
-                        if (string2 != null) {
-                            sb.append(" [");
-                            sb.append(string2);
-                            sb.append(']');
-                        }
+                } else {
+                    this.b = 1;
+                    break;
+                }
+            case 2:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
                     }
-                }
-                i++;
-            }
-            return by7.b(2, "text/plain", sb.toString());
-        }
-        vl2 vl2Var = (vl2) hashMap2.get(path);
-        if (vl2Var == null) {
-            vl2Var = (vl2) hashMap.get(path);
-        }
-        if (vl2Var == null) {
-            Pair pair = this.i;
-            File file = (pair == null || !((String) pair.first).equalsIgnoreCase(path)) ? null : (File) this.i.second;
-            return file != null ? new zx7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : by7.b(16, "text/plain", "file not found");
-        }
-        Uri uri = vl2Var.c;
-        String str3 = (String) xx7Var.i.get("host");
-        String str4 = vl2Var.a;
-        if (uri.toString().startsWith("data:application/x-mpegurl;base64,")) {
-            return by7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
-        }
-        dc3 createDataSource = (uri.toString().startsWith("file://") ? uri.toString().startsWith("file:///android_asset/") ? this.f : this.g : this.e).createDataSource();
-        Map map = Collections.EMPTY_MAP;
-        long j5 = 0;
-        long j6 = -1;
-        long open = createDataSource.open(new jc3(uri, 1, null, map, 0L, -1L, null, 0));
-        createDataSource.close();
-        boolean equals2 = TextUtils.equals(str4, "application/x-mpegURL");
-        if (!equals2) {
-            String str5 = (String) xx7Var.i.get("range");
-            if (!TextUtils.isEmpty(str5)) {
-                String substring = str5.trim().substring(6);
-                if (substring.startsWith("-")) {
-                    parseLong = open - 1;
-                    j3 = parseLong - Long.parseLong(substring.substring(1));
                 } else {
-                    String[] split = substring.split("-");
-                    long parseLong2 = Long.parseLong(split[0]);
-                    parseLong = split.length > 1 ? Long.parseLong(split[1]) : open - 1;
-                    j3 = parseLong2;
+                    this.b = 1;
+                    break;
                 }
-                long j7 = open - 1;
-                if (parseLong > j7) {
-                    str = "";
-                    j4 = j7;
+            case 3:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
+                    }
                 } else {
-                    str = "";
-                    j4 = parseLong;
+                    this.b = 1;
+                    break;
                 }
-                i11Var = new i11(j3, j4);
-                if (i11Var == null) {
-                    long j8 = i11Var.b;
-                    long j9 = i11Var.a;
-                    j6 = (j8 - j9) + 1;
-                    j5 = j9;
-                    j = j6;
+            default:
+                if (i2 != 0 || i3 != 1) {
+                    if (i2 != 1 || i3 != 0) {
+                        this.b = -1;
+                        break;
+                    } else if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        break;
+                    } else {
+                        this.b = 2;
+                        break;
+                    }
                 } else {
-                    j = open;
+                    this.b = 1;
+                    break;
                 }
-                if (!equals2) {
-                    int i2 = (int) j;
-                    byte[] bArr = new byte[i2];
-                    createDataSource.open(new jc3(uri, 1, null, map, j5, j6, null, 0));
-                    createDataSource.read(bArr, 0, i2);
-                    createDataSource.close();
-                    return by7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
-                }
-                if (j != 0) {
-                    j2 = open;
-                    b = new zx7(i11Var != null ? 6 : 2, vl2Var.a, new sl2(createDataSource, new jc3(uri, 1, null, map, j5, j6, null, 0)), j);
-                } else {
-                    j2 = open;
-                    b = by7.b(5, str4, str);
-                }
-                zx7 zx7Var = b;
-                if (i11Var != null) {
-                    zx7Var.e.put("Content-Range", "bytes " + i11Var.a + "-" + i11Var.b + "/" + j2);
-                }
-                return zx7Var;
-            }
-        }
-        str = "";
-        i11Var = null;
-        if (i11Var == null) {
-        }
-        if (!equals2) {
         }
     }
 
-    public final void k(File file, String str) {
-        if (str == null || file == null) {
-            Pair pair = this.i;
-            if (pair != null && ((File) pair.second).exists()) {
-                try {
-                    ((File) this.i.second).delete();
-                } catch (Exception unused) {
-                }
-            }
-            this.i = null;
-        } else {
-            this.i = new Pair(str, file);
-        }
-        g();
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public /* synthetic */ tl2(Object obj, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = -1;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

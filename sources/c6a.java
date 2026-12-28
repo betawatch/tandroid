@@ -1,81 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class c6a {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public final float[] h = new float[4];
-    public float i;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
 
-    public final void a(float f, float f2, float[] fArr) {
-        float f3 = this.a;
-        float f4 = f3 * f;
-        float f5 = this.b;
-        float f6 = f5 * f2;
-        float f7 = this.c;
-        float f8 = f * f7;
-        float f9 = this.d;
-        float f10 = f2 * f9;
-        if (f3 > 0.0f) {
-            f4 += 2.0f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class c6a extends Fade {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ SecretMediaViewer d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c6a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                break;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                break;
         }
-        if (f5 > 0.0f) {
-            f6 += 2.0f;
-        }
-        if (f7 < 1.0f) {
-            f8 -= 2.0f;
-        }
-        if (f9 < 1.0f) {
-            f10 -= 2.0f;
-        }
-        float z = uwb.z(f10, f6, f8 - f4, 0.001f);
-        fArr[0] = ((f4 + f8) - z) / 2.0f;
-        fArr[1] = ((f6 + f10) - z) / 2.0f;
-        fArr[2] = z;
     }
 
-    public final boolean b(c6a c6aVar) {
-        if (this.a == c6aVar.a && this.b == c6aVar.b && this.c == c6aVar.c && this.d == c6aVar.d && this.e == c6aVar.e && this.f == c6aVar.f && this.g == c6aVar.g && this.i == c6aVar.i) {
-            int i = 0;
-            while (true) {
-                float[] fArr = this.h;
-                if (i >= fArr.length) {
-                    return true;
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.b0) {
+                    onAppear.addListener(new kw8((Object) this, (byte) 17));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new py8(this, (byte) 27));
                 }
-                if (fArr[i] != c6aVar.h[i]) {
-                    break;
-                }
-                i++;
-            }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
         }
-        return false;
     }
 
-    public final void c(c6a c6aVar) {
-        this.a = c6aVar.a;
-        this.b = c6aVar.b;
-        this.c = c6aVar.c;
-        this.d = c6aVar.d;
-        this.e = c6aVar.e;
-        this.f = c6aVar.f;
-        this.g = c6aVar.g;
-        float[] fArr = c6aVar.h;
-        float[] fArr2 = this.h;
-        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
-        this.i = c6aVar.i;
-    }
-
-    public final void d(float f, float[] fArr) {
-        int i = 0;
-        while (i < 4) {
-            this.h[i] = (fArr[i] * f) + (i == 0 ? 1.0f - f : 0.0f);
-            i++;
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.b0) {
+                    onDisappear.addListener(new kw8((Object) this, (byte) 18));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new py8(this, (byte) 28));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

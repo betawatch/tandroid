@@ -1,174 +1,239 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.os.Handler;
+import android.util.Size;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jv9 extends View {
-    public final k0a a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final jr7 e;
-    public final /* synthetic */ mv9 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class jv9 extends CameraCaptureSession.StateCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jv9(mv9 mv9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = mv9Var;
-        this.b = i;
-        int i2 = mv9Var.n;
-        int d = w50.d(32.0f, an.q.x, an.M(240.0f));
-        bqd bqdVar = mv9Var.r;
-        e89 e89Var = new e89(this, (byte) 28);
-        n1a n1aVar = new n1a(i2, d, bqdVar);
-        SpannableStringBuilder l = n1aVar.l(pageButton.text, n1a.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        k0a k0aVar = new k0a(n1aVar, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, e89Var);
-        this.a = k0aVar;
-        this.e = new jr7(this, i, (byte) 18);
-        k0aVar.e = k0aVar.h();
-        setContentDescription(s2a.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public /* synthetic */ jv9(ov9 ov9Var, byte b) {
+        this.a = b;
+        this.b = ov9Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.k(this);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        an.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        k0a k0aVar = this.a;
-        canvas.translate(0.0f, (height - k0aVar.c()) / 2.0f);
-        k0aVar.a(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        k0a k0aVar = this.a;
-        setMeasuredDimension(k0aVar.e, an.M(8.0f) + k0aVar.c());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        mv9 mv9Var;
-        kv9 kv9Var;
-        jn0 jn0Var;
-        char c;
-        int actionMasked = motionEvent.getActionMasked();
-        jr7 jr7Var = this.e;
-        k0a k0aVar = this.a;
-        if (actionMasked == 0) {
-            this.c = true;
-            this.d = false;
-            k0aVar.m(true);
-            an.i3(jr7Var, ViewConfiguration.getLongPressTimeout());
-            return true;
+    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
+    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
+        byte b = this.a;
+        ov9 ov9Var = this.b;
+        switch (b) {
+            case 0:
+                if (ov9Var.A == cameraCaptureSession) {
+                    ov9Var.A = null;
+                    ov9Var.C = null;
+                    ov9Var.q0 = false;
+                    break;
+                }
+                break;
+            default:
+                if (ov9Var.z == cameraCaptureSession) {
+                    ov9Var.z = null;
+                    ov9Var.B = null;
+                    ov9Var.Q = false;
+                    ov9Var.j.b("capture session closed");
+                    break;
+                }
+                break;
         }
-        if (actionMasked == 1) {
-            boolean z = this.c && !this.d;
-            this.c = false;
-            k0aVar.m(false);
-            an.r(jr7Var);
-            if (z && (kv9Var = (mv9Var = this.f).I) != null && (jn0Var = mv9Var.a) != null) {
-                uy9 uy9Var = ((my9) kv9Var).a;
-                TL_iv.PageBlock pageBlock = jn0Var.b;
-                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                    int i = this.b;
-                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
-                        jx9 jx9Var = uy9Var.U3;
-                        if (jx9Var != null) {
-                            jx9Var.d();
-                        }
-                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
-                        if (pageButton != null) {
-                            TL_keyboard.RichButtonStyle richButtonStyle = pageButton.style;
-                            if (richButtonStyle != null) {
-                                if (richButtonStyle.bg_primary) {
-                                    c = 2;
-                                } else if (richButtonStyle.bg_danger) {
-                                    c = 3;
-                                } else if (richButtonStyle.bg_success) {
-                                    c = 0;
-                                }
-                                if (richButtonStyle == null) {
-                                    richButtonStyle = new TL_keyboard.RichButtonStyle();
-                                }
-                                richButtonStyle.flags = 0;
-                                richButtonStyle.bg_primary = c != 1;
-                                richButtonStyle.bg_danger = c != 2;
-                                richButtonStyle.bg_success = c != 3;
-                                richButtonStyle.link = false;
-                                pageButton.style = richButtonStyle;
-                            }
-                            c = 1;
-                            if (richButtonStyle == null) {
-                            }
-                            richButtonStyle.flags = 0;
-                            richButtonStyle.bg_primary = c != 1;
-                            richButtonStyle.bg_danger = c != 2;
-                            richButtonStyle.bg_success = c != 3;
-                            richButtonStyle.link = false;
-                            pageButton.style = richButtonStyle;
-                        }
-                        uy9Var.j3.O(false);
-                        jx9 jx9Var2 = uy9Var.U3;
-                        if (jx9Var2 != null) {
-                            jx9Var2.h();
-                        }
-                        uy9Var.s3.onContentChanged();
+    }
+
+    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
+    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
+        switch (this.a) {
+            case 0:
+                cameraCaptureSession.close();
+                if (this.b.n0 && this.b.s0 != null) {
+                    CameraDevice device = cameraCaptureSession.getDevice();
+                    ov9 ov9Var = this.b;
+                    if (device == ov9Var.s0) {
+                        ov9Var.z("standby session configuration failed", null, true);
+                        break;
                     }
                 }
-            }
-        } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    return super.onTouchEvent(motionEvent);
+                break;
+            default:
+                cameraCaptureSession.close();
+                ov9 ov9Var2 = this.b;
+                if (ov9Var2.y != null) {
+                    CameraDevice device2 = cameraCaptureSession.getDevice();
+                    ov9 ov9Var3 = this.b;
+                    if (device2 == ov9Var3.y) {
+                        if (ov9Var3.z == cameraCaptureSession) {
+                            ov9Var3.z = null;
+                            ov9Var3.B = null;
+                        }
+                        if (ov9Var3.V) {
+                            ov9 ov9Var4 = this.b;
+                            if (ov9Var4.y != null && !ov9Var4.Z) {
+                                boolean z = this.b.n0;
+                                ov9 ov9Var5 = this.b;
+                                if (!z) {
+                                    if (ov9Var5.I != kx9.c) {
+                                        ov9Var5.R(new IllegalStateException("Camera capture session configuration failed"));
+                                        break;
+                                    } else {
+                                        ov9Var5.A("60 fps session configuration failed", null);
+                                        break;
+                                    }
+                                } else {
+                                    ov9Var5.z("active session configuration failed", null, false);
+                                    break;
+                                }
+                            }
+                        }
+                        this.b.j.b("stale capture session configuration failure ignored");
+                        break;
+                    } else {
+                        ov9Var2 = ov9Var3;
+                    }
                 }
-                this.c = false;
-                k0aVar.m(false);
-                an.r(jr7Var);
-                return true;
-            }
-            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
-                this.c = false;
-                k0aVar.m(false);
-                an.r(jr7Var);
-                return true;
-            }
+                ov9Var2.j.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
+                break;
         }
-        return true;
+    }
+
+    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
+    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
+        Surface surface;
+        mv9 mv9Var;
+        String str;
+        switch (this.a) {
+            case 0:
+                if (this.b.V && this.b.n0 && this.b.s0 != null) {
+                    CameraDevice device = cameraCaptureSession.getDevice();
+                    ov9 ov9Var = this.b;
+                    CameraDevice cameraDevice = ov9Var.s0;
+                    if (device == cameraDevice && (surface = ov9Var.u) != null && (mv9Var = ov9Var.t0) != null) {
+                        try {
+                            ov9Var.A = cameraCaptureSession;
+                            ov9Var.C = ov9Var.v(cameraDevice, surface, mv9Var, false, true);
+                            CaptureRequest build = this.b.C.build();
+                            ov9 ov9Var2 = this.b;
+                            cameraCaptureSession.setRepeatingRequest(build, ov9Var2.B1, ov9Var2.n);
+                            ov9 ov9Var3 = this.b;
+                            ov9Var3.q0 = true;
+                            ov9Var3.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + ov9.y(this.b.I0));
+                            this.b.o();
+                            return;
+                        } catch (Exception e) {
+                            this.b.z("standby request submission failed", e, true);
+                            return;
+                        }
+                    }
+                }
+                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
+                cameraCaptureSession.close();
+                return;
+            default:
+                if (this.b.V && this.b.y != null) {
+                    CameraDevice device2 = cameraCaptureSession.getDevice();
+                    ov9 ov9Var4 = this.b;
+                    CameraDevice cameraDevice2 = ov9Var4.y;
+                    if (device2 == cameraDevice2) {
+                        ov9Var4.z = cameraCaptureSession;
+                        try {
+                            ov9Var4.F = ov9Var4.G;
+                            if (cameraDevice2 == null || ov9Var4.t == null) {
+                                throw new IllegalStateException("Camera request surfaces are unavailable");
+                            }
+                            ov9Var4.B = ov9Var4.v(cameraDevice2, ov9Var4.t, ov9Var4.g(), true, true);
+                            ew9 ew9Var = this.b.v;
+                            if (ew9Var != null) {
+                                Handler handler = ew9Var.E;
+                                if (ew9Var.W0 && handler != null) {
+                                    handler.post(new aw9(ew9Var, (byte) 5));
+                                }
+                            }
+                            boolean z = this.b.n0 && this.b.u0 != null;
+                            ov9 ov9Var5 = this.b;
+                            boolean z2 = ov9Var5.X && !z;
+                            CameraCaptureSession cameraCaptureSession2 = ov9Var5.z;
+                            CaptureRequest.Builder builder = ov9Var5.B;
+                            if (cameraCaptureSession2 != null && builder != null) {
+                                cameraCaptureSession2.setRepeatingRequest(builder.build(), ov9Var5.B1, ov9Var5.n);
+                            }
+                            boolean z3 = this.b.e0;
+                            ov9 ov9Var6 = this.b;
+                            if (z3) {
+                                ov9Var6.Z();
+                            } else {
+                                ov9Var6.n.removeCallbacks(ov9Var6.p1);
+                                ov9 ov9Var7 = this.b;
+                                ov9Var7.n.postDelayed(ov9Var7.p1, 2000L);
+                            }
+                            if (this.b.n0) {
+                                this.b.p0 = true;
+                            }
+                            if (!z) {
+                                this.b.X = false;
+                            }
+                            if (z2) {
+                                this.b.W = false;
+                            }
+                            this.b.Y = z2;
+                            rv9 rv9Var = this.b.j;
+                            StringBuilder sb = new StringBuilder("capture session configured: facing=");
+                            sb.append(this.b.F);
+                            sb.append(", fpsRange=");
+                            sb.append(this.b.J);
+                            sb.append(", elapsedMs=");
+                            sb.append(ov9.y(this.b.I0));
+                            sb.append(", segmentElapsedMs=");
+                            sb.append(ov9.y(this.b.G0));
+                            if (z2) {
+                                str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + ov9.y(this.b.J0);
+                            } else {
+                                str = "";
+                            }
+                            sb.append(str);
+                            rv9Var.b(sb.toString());
+                            ov9 ov9Var8 = this.b;
+                            ov9Var8.c.post(new cv9(ov9Var8, (byte) 4));
+                            ov9 ov9Var9 = this.b;
+                            p77 p77Var = ov9Var9.k;
+                            ix9 ix9Var = ov9Var9.F;
+                            jx9 jx9Var = ov9Var9.H;
+                            kx9 kx9Var = ov9Var9.I;
+                            Size size = ov9Var9.q;
+                            ov9 ov9Var10 = this.b;
+                            ((ox9) p77Var.b).i.post(new dy6((Object) p77Var, (Object) new lv9(ix9Var, jx9Var, kx9Var, size, ov9Var10.N, ov9Var10.I()), z2, (byte) 22));
+                            ov9 ov9Var11 = this.b;
+                            if (z) {
+                                ov9Var11.o();
+                                return;
+                            }
+                            ix9 ix9Var2 = ov9Var11.E;
+                            ov9 ov9Var12 = this.b;
+                            if (ix9Var2 != ov9Var12.F) {
+                                ov9Var12.d0(ov9Var12.E);
+                                return;
+                            }
+                            return;
+                        } catch (Exception e2) {
+                            boolean z4 = this.b.n0;
+                            ov9 ov9Var13 = this.b;
+                            if (z4) {
+                                ov9Var13.z("active request submission failed", e2, false);
+                                return;
+                            } else if (ov9Var13.I == kx9.c) {
+                                ov9Var13.A("60 fps request submission rejected", e2);
+                                return;
+                            } else {
+                                ov9Var13.R(e2);
+                                return;
+                            }
+                        }
+                    }
+                }
+                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
+                cameraCaptureSession.close();
+                return;
+        }
     }
 }

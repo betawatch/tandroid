@@ -1,30 +1,39 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rrc extends TLMethod {
-    public u2c password;
-    public int period;
+public abstract class rrc extends TLObject {
+    public TLRPC.Document cover;
+    public ArrayList<TLRPC.Document> covers = new ArrayList<>();
+    public TLRPC.StickerSet set;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ogc) TLObject.TLdeserialize("account.tmpPassword", -614138572 != i ? null : new ogc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getTmpPassword";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1151208273);
-        this.password.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.period);
+    public static rrc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_stickerSetFullCovered_layer146;
+        switch (i) {
+            case TLRPC.TL_stickerSetFullCovered_layer146.constructor /* 451763941 */:
+                tL_stickerSetFullCovered_layer146 = new TLRPC.TL_stickerSetFullCovered_layer146();
+                break;
+            case 872932635:
+                tL_stickerSetFullCovered_layer146 = new urc();
+                break;
+            case trc.constructor /* 1087454222 */:
+                tL_stickerSetFullCovered_layer146 = new trc();
+                break;
+            case 1678812626:
+                tL_stickerSetFullCovered_layer146 = new src();
+                break;
+            case 2008112412:
+                tL_stickerSetFullCovered_layer146 = new vrc();
+                break;
+            default:
+                tL_stickerSetFullCovered_layer146 = null;
+                break;
+        }
+        return (rrc) TLObject.TLdeserialize("StickerSetCovered", tL_stickerSetFullCovered_layer146, inputSerializedData, i, z);
     }
 }

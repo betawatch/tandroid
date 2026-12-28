@@ -1,10 +1,39 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class b57 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class b57 {
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public b57(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof b57)) {
+            return false;
+        }
+        b57 b57Var = (b57) obj;
+        int i = b57Var.c;
+        String str = b57Var.a;
+        int i2 = b57Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
+    }
 }

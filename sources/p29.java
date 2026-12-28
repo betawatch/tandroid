@@ -1,86 +1,26 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class p29 implements ypa {
-    public final String a;
-    public final o29 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class p29 extends c3b {
+    public final /* synthetic */ byte F3;
+    public final /* synthetic */ q29 G3;
 
-    public p29(String str, o29 o29Var) {
-        o29Var.getClass();
-        this.a = str;
-        this.b = o29Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p29(q29 q29Var, Context context, int i, long j, wie wieVar, byte b) {
+        super(context, i, j, wieVar, null);
+        this.F3 = b;
+        this.G3 = q29Var;
     }
 
-    @Override // ypa
-    public final String a() {
-        return this.a;
-    }
-
-    @Override // ypa
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // ypa
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // ypa
-    public final e5h e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // c3b, dz0, zh0
+    public final u41 i() {
+        byte b = this.F3;
+        q29 q29Var = this.G3;
+        switch (b) {
         }
-        if (!(obj instanceof p29)) {
-            return false;
-        }
-        p29 p29Var = (p29) obj;
-        return this.a.equals(p29Var.a) && g46.a(this.b, p29Var.b);
-    }
-
-    @Override // ypa
-    public final int f() {
-        return 0;
-    }
-
-    @Override // ypa
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // ypa
-    public final List getAnnotations() {
-        return r94.a;
-    }
-
-    @Override // ypa
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override // ypa
-    public final ypa i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // ypa
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
+        return u41.b0(q29Var.a.a);
     }
 }

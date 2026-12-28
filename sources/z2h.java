@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class z2h implements f68 {
-    public static final z2h a = new z2h();
+public final class z2h extends h6i {
+    public final ck9 a = new ck9((byte) 24);
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)), 4)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // h6i
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        ck9 ck9Var = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ck9Var.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) ck9Var.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw null;
+        List<Throwable> list = (List) concurrentHashMap.get(new o2h(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

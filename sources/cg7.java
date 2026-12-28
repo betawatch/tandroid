@@ -1,26 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cg7 extends ao {
-    public final /* synthetic */ dg7 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cg7 implements Consumer {
+    public final /* synthetic */ gj7 a;
+    public final /* synthetic */ long b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cg7(dg7 dg7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = dg7Var;
+    public /* synthetic */ cg7(gj7 gj7Var, long j) {
+        this.a = gj7Var;
+        this.b = j;
     }
 
-    @Override // ao, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        dg7 dg7Var = this.a;
-        int i6 = dg7Var.H;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        dg7Var.c.set((int) f, g09.h(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        gj7 gj7Var = this.a;
+        gj7Var.getClass();
+        nm.h3(new vd7(gj7Var, (ArrayList) obj, this.b, (byte) 3));
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

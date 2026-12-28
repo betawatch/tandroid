@@ -1,20 +1,91 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ph0 extends c4 {
-    public static final Parcelable.Creator<ph0> CREATOR = new gah(5);
-    public String a;
-    public String b;
+public abstract class ph0 {
+    protected final int currentAccount;
+    private j5 parentAccountInstance;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    public ph0(int i) {
+        this.parentAccountInstance = j5.a(i);
+        this.currentAccount = i;
+    }
+
+    public final j5 getAccountInstance() {
+        return this.parentAccountInstance;
+    }
+
+    public final ss getAppGlobalConfig() {
+        return getMessagesController().r4;
+    }
+
+    public final nf8 getColorPalette() {
+        return nf8.e(this.parentAccountInstance.a);
+    }
+
+    public final ConnectionsManager getConnectionsManager() {
+        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
+    }
+
+    public final hx2 getContactsController() {
+        return hx2.r(this.parentAccountInstance.a);
+    }
+
+    public final au3 getDownloadController() {
+        return au3.q(this.parentAccountInstance.a);
+    }
+
+    public final og4 getFileLoader() {
+        return og4.I(this.parentAccountInstance.a);
+    }
+
+    public final qh4 getFileRefController() {
+        return qh4.n(this.parentAccountInstance.a);
+    }
+
+    public final ek6 getLocationController() {
+        return ek6.f(this.parentAccountInstance.a);
+    }
+
+    public final sy6 getMediaDataController() {
+        return sy6.e0(this.parentAccountInstance.a);
+    }
+
+    public final a77 getMemberRequestsController() {
+        return a77.a(this.parentAccountInstance.a);
+    }
+
+    public final gj7 getMessagesController() {
+        return gj7.w1(this.parentAccountInstance.a);
+    }
+
+    public final xl7 getMessagesStorage() {
+        return xl7.b0(this.parentAccountInstance.a);
+    }
+
+    public final yv7 getNotificationCenter() {
+        return yv7.f(this.parentAccountInstance.a);
+    }
+
+    public final xx7 getNotificationsController() {
+        return xx7.n(this.parentAccountInstance.a);
+    }
+
+    public final y5a getSecretChatHelper() {
+        return y5a.i(this.parentAccountInstance.a);
+    }
+
+    public final vfa getSendMessagesHelper() {
+        return vfa.B(this.parentAccountInstance.a);
+    }
+
+    public final bab getStatsController() {
+        return bab.c(this.parentAccountInstance.a);
+    }
+
+    public final b6f getUserConfig() {
+        return b6f.h(this.parentAccountInstance.a);
     }
 }

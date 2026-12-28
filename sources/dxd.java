@@ -1,53 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum dxd extends izd {
-    public dxd() {
-        super("Data", 0);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class dxd extends TLMethod {
+    public String shortcut;
+    public int shortcut_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = hn1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // izd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char c;
-        char i = hn1Var.i();
-        if (i == 0) {
-            swdVar.m(this);
-            swdVar.f(hn1Var.d());
-            return;
-        }
-        if (i == '&') {
-            swdVar.a(izd.b);
-            return;
-        }
-        if (i == '<') {
-            swdVar.a(izd.h);
-            return;
-        }
-        if (i == 65535) {
-            swdVar.g(new kwd());
-            return;
-        }
-        hn1Var.b();
-        int i2 = hn1Var.e;
-        int i3 = hn1Var.c;
-        char[] cArr = hn1Var.a;
-        while (true) {
-            int i4 = hn1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                hn1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        swdVar.h(str);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.editQuickReplyShortcut";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1543519471);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeString(this.shortcut);
     }
 }

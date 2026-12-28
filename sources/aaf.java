@@ -1,94 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aaf extends v9f implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final aaf x;
-    public transient z9f n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+public final class aaf extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public baf b;
+    public byte c;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new aaf(objArr, objArr);
-    }
-
-    public aaf(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // v9f
-    public final int c(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        int length = this.s.length;
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+    }
+
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (TextUtils.isEmpty(this.a)) {
+            return;
         }
-        return false;
-    }
-
-    @Override // v9f
-    public final int g() {
-        return 0;
-    }
-
-    @Override // v9f
-    public final int h() {
-        return 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        z9f z9fVar = this.n;
-        if (z9fVar == null) {
-            w9f w9fVar = y9f.n;
-            z9fVar = z9f.s;
-            this.n = z9fVar;
-        }
-        return z9fVar.listIterator(0);
-    }
-
-    @Override // v9f
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
+        outputSerializedData.writeString(this.a);
     }
 }

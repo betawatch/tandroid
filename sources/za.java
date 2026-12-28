@@ -1,132 +1,62 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class za extends qce {
-    public final /* synthetic */ byte q3;
-    public final /* synthetic */ Object r3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class za extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Paint d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(Context context, int i, hy8 hy8Var, ea9 ea9Var, ea9 ea9Var2, bqd bqdVar, vxa vxaVar) {
-        super(context, i, 0, false, hy8Var, ea9Var, ea9Var2, bqdVar, 3, 1);
-        this.q3 = (byte) 3;
-        this.r3 = vxaVar;
+    public za(Context context) {
+        super(context);
+        this.d = new Paint(1);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.menu_clear_recent);
+        addView(imageView, nqh.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        addView(textView, nqh.d(-1, -2.0f, 19, 64.0f, 8.0f, 64.0f, 8.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.menu_browser_arrowup);
+        addView(imageView2, nqh.d(32, 32.0f, 21, 8.0f, 8.0f, 10.0f, 8.0f));
     }
 
-    @Override // pn9
-    public final boolean L0(float f) {
-        switch (this.q3) {
-            case 1:
-                s42 s42Var = ((c52) this.r3).d;
-                return f >= ((float) ((an.M(30.0f) + s42Var.i3.b[0]) + (!s42Var.o1 ? s42Var.W.c : 0)));
-            default:
-                return super.L0(f);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e) {
+            canvas.drawRect(nm.M(64.0f), getHeight() - Math.max(nm.M(0.66f), 1), getWidth(), getHeight(), this.d);
         }
     }
 
-    @Override // qce
-    public final void O1() {
-        switch (this.q3) {
-            case 1:
-                c52 c52Var = (c52) this.r3;
-                c52Var.d.q1(c52Var, 0);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // qce
-    public final void T1() {
-        switch (this.q3) {
-            case 2:
-                an.e0(((itb) this.r3).b, new sh7(this, (byte) 4));
-                break;
-        }
-    }
-
-    @Override // pn9
-    public final Integer d1(int i) {
-        switch (this.q3) {
-            case 2:
-                return 0;
-            case 3:
-            default:
-                return super.d1(i);
-            case 4:
-                return 0;
-        }
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.q3;
-        Object obj = this.r3;
-        switch (b) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                c52 c52Var = (c52) obj;
-                c52Var.d.q1(c52Var, 0);
-                break;
-            case 2:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 3:
-                super.onLayout(z, i, i2, i3, i4);
-                ((vxa) obj).s();
-                break;
-            case 4:
-                super.onLayout(z, i, i2, i3, i4);
-                ((vt9) obj).F0();
-                break;
-            case 5:
-                super.onLayout(z, i, i2, i3, i4);
-                ((mce) obj).c = -1;
-                break;
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        gb gbVar;
-        switch (this.q3) {
-            case 0:
-                if (!canScrollVertically(1) && (gbVar = ((ib) this.r3).H) != null && gbVar.h) {
-                    gbVar.d();
-                    break;
-                }
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(itb itbVar, Activity activity, int i, ow7 ow7Var, as6 as6Var, ta3 ta3Var) {
-        super(activity, i, 0, false, ow7Var, as6Var, null, ta3Var, -1, 0);
-        this.q3 = (byte) 2;
-        this.r3 = itbVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(ib ibVar, Activity activity, int i, d dVar, xa xaVar, uw5 uw5Var) {
-        super(activity, i, 0, false, dVar, xaVar, null, uw5Var);
-        this.q3 = (byte) 0;
-        this.r3 = ibVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(c52 c52Var, Context context, int i, d dVar, w42 w42Var, w42 w42Var2, bqd bqdVar) {
-        super(context, i, 0, false, dVar, w42Var, w42Var2, bqdVar);
-        this.q3 = (byte) 1;
-        this.r3 = c52Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za(e eVar, e eVar2, xfe xfeVar, cge cgeVar, dge dgeVar, byte b) {
-        super(eVar2, xfeVar, cgeVar, dgeVar);
-        this.q3 = b;
-        this.r3 = eVar;
+    public void setAsShowMore(gb gbVar) {
+        ImageView imageView = this.a;
+        imageView.setImageResource(R.drawable.arrow_more);
+        imageView.setColorFilter(new PorterDuffColorFilter(gbVar.L, PorterDuff.Mode.SRC_IN));
     }
 }

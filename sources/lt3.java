@@ -1,120 +1,137 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lt3 extends FrameLayout {
-    public final TextView a;
-    public final pn b;
-    public final Drawable c;
-    public final boolean d;
-    public final Paint e;
-    public final Paint f;
-    public long h;
+public final class lt3 extends jf9 {
+    public final wie c;
+    public final int d;
+    public final boolean e;
+    public final ArrayList f;
+    public final ot8 h;
+    public int n;
+    public gt3 r;
+    public final boolean s;
 
-    public lt3(Context context, gs3 gs3Var, int i, int i2, boolean z) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.f = new Paint(1);
-        this.d = z;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 19.0f);
-        textView.setGravity(17);
-        addView(textView, hyg.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        long j = gs3Var.b;
-        if (j != 0) {
-            this.b = pn.m(i2, j, null, 2);
-        } else if (gs3Var.f != 0) {
-            Drawable mutate = context.getResources().getDrawable(gs3Var.f).mutate();
-            this.c = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(fqd.v0(null, fqd.z8, false), PorterDuff.Mode.SRC_IN));
-        } else if (gs3Var.d) {
-            ud udVar = new ud(context);
-            this.c = udVar;
-            udVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        }
-        TextView textView2 = new TextView(context);
-        this.a = textView2;
-        textView2.setText(gs3Var.a());
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTextColor(i);
-        textView2.setSingleLine(true);
-        textView2.setGravity(16);
-        addView(textView2, hyg.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
-        wr1.r(paint, Paint.Style.STROKE, 1.75f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(i);
+    public lt3(int i, wie wieVar) {
+        ArrayList arrayList = new ArrayList();
+        this.f = arrayList;
+        this.s = true;
+        this.c = wieVar;
+        ot8 ot8Var = new ot8(aje.uk, aje.vk, aje.wk, aje.xk, wieVar);
+        this.h = ot8Var;
+        ot8Var.o = 0.0f;
+        ot8Var.p = 0.0f;
+        ot8Var.q = 1.0f;
+        gj7 w1 = gj7.w1(i);
+        String M0 = ki6.M0(2131749021, null);
+        ss ssVar = w1.r4;
+        arrayList.add(new mt3(ssVar.B3.f(), ssVar.C3.f(), M0, ki6.a0(null, null, 2131749022, Integer.valueOf(ssVar.C3.f()))));
+        String M02 = ki6.M0(2131746812, null);
+        fu2 fu2Var = ssVar.u1;
+        arrayList.add(new mt3(ssVar.t1.f(), fu2Var.f(), M02, ki6.a0(null, null, 2131746813, Integer.valueOf(fu2Var.f()))));
+        String M03 = ki6.M0(2131746153, null);
+        fu2 fu2Var2 = ssVar.v1;
+        arrayList.add(new mt3(ssVar.x3.f(), fu2Var2.f(), M03, ki6.a0(null, null, 2131746154, Integer.valueOf(fu2Var2.f()))));
+        String M04 = ki6.M0(2131745464, null);
+        fu2 fu2Var3 = ssVar.k1;
+        arrayList.add(new mt3(ssVar.j1.f(), fu2Var3.f(), M04, ki6.a0(null, null, 2131745465, Integer.valueOf(fu2Var3.f()))));
+        String M05 = ki6.M0(2131750762, null);
+        fu2 fu2Var4 = ssVar.m1;
+        arrayList.add(new mt3(ssVar.l1.f(), fu2Var4.f(), M05, ki6.a0(null, null, 2131750763, Integer.valueOf(fu2Var4.f()))));
+        arrayList.add(new mt3(ssVar.A1.f(), ssVar.B1.f(), ki6.M0(2131753673, null), ki6.a0(null, null, 2131753674, Integer.valueOf(fu2Var4.f()))));
+        arrayList.add(new mt3(ssVar.w1.f(), ssVar.x1.f(), ki6.M0(2131752497, null), ki6.a0(null, null, 2131752498, Integer.valueOf(fu2Var4.f()))));
+        String M06 = ki6.M0(2131750529, null);
+        fu2 fu2Var5 = ssVar.q1;
+        arrayList.add(new mt3(ssVar.p1.f(), fu2Var5.f(), M06, ki6.a0(null, null, 2131750530, Integer.valueOf(fu2Var5.f()))));
+        String M07 = ki6.M0(2131752139, null);
+        fu2 fu2Var6 = ssVar.s1;
+        arrayList.add(new mt3(ssVar.r1.f(), fu2Var6.f(), M07, ki6.a0(null, null, 2131752140, Integer.valueOf(fu2Var6.f()))));
+        arrayList.add(new mt3(3, 4, ki6.M0(2131751733, null), ki6.a0(null, null, 2131751734, 4)));
+        String M08 = ki6.M0(2131744842, null);
+        fu2 fu2Var7 = ssVar.h2;
+        arrayList.add(new mt3(ssVar.g2.f(), fu2Var7.f(), M08, ki6.a0(null, null, 2131744843, Integer.valueOf(fu2Var7.f()))));
+        this.d = 1;
+        this.e = true;
+        this.d = arrayList.size() + 1;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float height = getHeight() / 2.0f;
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            int M = an.M(24.0f);
-            int M2 = an.M(16.0f);
-            gn gnVar = pnVar.k;
-            if (gnVar != null && gnVar.B() && this.h == 0) {
-                this.h = SystemClock.uptimeMillis();
+    @Override // jf9
+    public final boolean D(kg9 kg9Var) {
+        return false;
+    }
+
+    @Override // of9
+    public final int b() {
+        return this.d;
+    }
+
+    @Override // of9
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        return i == 0 ? 2 : 0;
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        if (kg9Var.f == 0) {
+            nt3 nt3Var = (nt3) kg9Var.a;
+            int i2 = i - (this.e ? 1 : 0);
+            ArrayList arrayList = this.f;
+            nt3Var.a((mt3) arrayList.get(i2));
+            LimitPreviewView limitPreviewView = nt3Var.c;
+            limitPreviewView.J = ((mt3) arrayList.get(i2)).e;
+            limitPreviewView.c = this.n;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v2, types: [a6, android.view.ViewGroup] */
+    /* JADX WARN: Type inference failed for: r15v5, types: [nt3] */
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        so4 so4Var;
+        Context context = viewGroup.getContext();
+        wie wieVar = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                ?? nt3Var = new nt3(context, wieVar);
+                gt3 gt3Var = this.r;
+                LimitPreviewView limitPreviewView = nt3Var.c;
+                limitPreviewView.setParentViewForGradien(gt3Var);
+                limitPreviewView.setStaticGradinet(this.h);
+                so4Var = nt3Var;
+            } else {
+                so4Var = new so4(context, 16, (byte) 0);
             }
-            float min = this.h == 0 ? 0.0f : Math.min(1.0f, (SystemClock.uptimeMillis() - this.h) / 260.0f);
-            if (min < 1.0f) {
-                int q1 = fqd.q1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
-                Paint paint = this.f;
-                paint.setColor(q1);
-                canvas.drawRoundRect(an.M(1.0f) + M2, height - an.M(11.0f), (M2 + M) - an.M(1.0f), height + an.M(11.0f), an.M(7.0f), an.M(7.0f), paint);
-                invalidate();
-            }
-            pnVar.setAlpha((int) (min * 255.0f));
-            float f = M / 2.0f;
-            pnVar.setBounds(M2, (int) (height - f), M + M2, (int) (f + height));
-            pnVar.draw(canvas);
+        } else if (this.s) {
+            ?? a6Var = new a6(context, (byte) 14);
+            LinearLayout j = g59.j(context, 0);
+            ImageView imageView = new ImageView(context);
+            imageView.setImageDrawable(pt8.c(context.getDrawable(R.drawable.other_2x_large), pt8.d().a));
+            j.addView(imageView, nqh.d(40, 28.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
+            TextView textView = new TextView(context);
+            textView.setText(ki6.M0(2131751272, null));
+            textView.setGravity(17);
+            textView.setTextSize(1, 20.0f);
+            cke.X(textView, aje.A6, wieVar);
+            textView.setTypeface(nm.o());
+            j.addView(textView, nqh.e(-2, -2, 16));
+            a6Var.addView(j, nqh.e(-2, -2, 17));
+            so4Var = a6Var;
         } else {
-            Drawable drawable = this.c;
-            if (drawable != null) {
-                int M3 = an.M(24.0f);
-                int M4 = an.M(16.0f);
-                float f2 = M3 / 2.0f;
-                drawable.setBounds(M4, (int) (height - f2), M3 + M4, (int) (f2 + height));
-                drawable.draw(canvas);
-            }
+            so4Var = new so4(context, 64, (byte) 0);
         }
-        if (this.d) {
-            float width = getWidth() - an.M(26.0f);
-            Paint paint2 = this.e;
-            canvas.drawLine(width - an.M(5.0f), height, width - an.M(1.5f), height + an.M(3.5f), paint2);
-            canvas.drawLine(width - an.M(1.5f), height + an.M(3.5f), width + an.M(5.5f), height - an.M(4.0f), paint2);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            pnVar.b(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            pnVar.o(this);
-        }
+        return ss6.i(so4Var, so4Var, -1, -2);
     }
 }

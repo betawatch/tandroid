@@ -1,30 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bs2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hs2 b;
-    public final /* synthetic */ long c;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-    public /* synthetic */ bs2(hs2 hs2Var, long j, byte b) {
-        this.a = b;
-        this.b = hs2Var;
-        this.c = j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class bs2 {
+    public final String a;
+    public final Set b;
+    public final Set c;
+    public final byte d;
+    public final boolean e;
+    public final ps2 f;
+    public final Set g;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public bs2(String str, Set set, Set set2, int i, int i2, ps2 ps2Var, Set set3) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableSet(set);
+        this.c = DesugarCollections.unmodifiableSet(set2);
+        this.d = i;
+        this.e = i2;
+        this.f = ps2Var;
+        this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        hs2 hs2Var = this.b;
-        switch (b) {
-            case 0:
-                hs2Var.i0(j);
-                break;
-            default:
-                hs2Var.presentFragment(qx1.ra(j));
-                break;
+    public static as2 a(z89 z89Var) {
+        return new as2(z89Var, new z89[0]);
+    }
+
+    public static as2 b(Class cls) {
+        return new as2(cls, new Class[0]);
+    }
+
+    public static bs2 c(Object obj, Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        HashSet hashSet2 = new HashSet();
+        HashSet hashSet3 = new HashSet();
+        hashSet.add(z89.a(cls));
+        for (Class cls2 : clsArr) {
+            hvh.a(cls2, "Null interface");
+            hashSet.add(z89.a(cls2));
         }
+        return new bs2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new zr2(obj, (byte) 0), hashSet3);
+    }
+
+    public final String toString() {
+        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
     }
 }

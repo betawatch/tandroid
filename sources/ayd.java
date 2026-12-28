@@ -1,65 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum ayd extends izd {
-    public ayd() {
-        super("AttributeValue_unquoted", 39);
+public final class ayd extends TLMethod {
+    public boolean exclude_pinned;
+    public int flags;
+    public int folder_id;
+    public long hash;
+    public int limit;
+    public int offset_date;
+    public int offset_id;
+    public p5c offset_peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ebd) TLObject.TLdeserialize("messages.Dialogs", i != -780898236 ? i != -253500010 ? i != 771611027 ? null : new fbd() : new gbd() : new hbd(), inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        String h = hn1Var.h(izd.L0);
-        if (h.length() > 0) {
-            swdVar.i.w(h);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getDialogs";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1594569905);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.folder_id);
         }
-        char d = hn1Var.d();
-        if (d == 0) {
-            swdVar.m(this);
-            swdVar.i.v((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '`') {
-                dxd dxdVar = izd.a;
-                if (d == 65535) {
-                    swdVar.l(this);
-                    swdVar.c = dxdVar;
-                    return;
-                }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    if (d == '&') {
-                        int[] c = swdVar.c('>', true);
-                        nwd nwdVar = swdVar.i;
-                        if (c != null) {
-                            nwdVar.x(c);
-                            return;
-                        } else {
-                            nwdVar.v('&');
-                            return;
-                        }
-                    }
-                    if (d != '\'') {
-                        switch (d) {
-                            case q28.w0 /* 60 */:
-                            case q28.x0 /* 61 */:
-                                break;
-                            case q28.y0 /* 62 */:
-                                swdVar.k();
-                                swdVar.c = dxdVar;
-                                break;
-                            default:
-                                swdVar.i.v(d);
-                                break;
-                        }
-                        return;
-                    }
-                }
-            }
-            swdVar.m(this);
-            swdVar.i.v(d);
-            return;
-        }
-        swdVar.c = izd.a0;
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

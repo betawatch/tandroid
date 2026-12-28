@@ -1,63 +1,572 @@
 // default package
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
+import android.R;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum oz0 {
-    e(new long[]{7}, new int[]{65}, new long[]{60}),
-    f(new long[]{7}, new int[]{q28.a2}, new long[]{70}),
-    h(new long[]{7}, new int[]{q28.d4}, new long[]{80}),
-    n(new long[]{3}, new int[]{q28.B3}, new long[]{50}),
-    r(new long[]{10}, new int[]{q28.E2}, new long[]{55}),
-    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{q28.d3, 0, q28.d3, 0, q28.d4, 0, q28.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    w(new long[]{14, 65, 14}, new int[]{q28.E2, 0, q28.d4}, new long[]{50, 60, 65}),
-    x(new long[]{14, 64, 14}, new int[]{q28.B3, 0, q28.E2}, new long[]{65, 60, 40}),
-    y(new long[]{1}, new int[]{65}, new long[]{30}),
-    H(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+public final class oz0 extends FrameLayout {
+    public static final HashMap O = new HashMap();
+    public static final HashMap P = new HashMap();
+    public static TextPaint Q;
+    public boolean H;
+    public final RectF I;
+    public ValueAnimator J;
+    public float K;
+    public int L;
+    public final HashSet M;
+    public final HashSet N;
+    public final Paint a;
+    public boolean b;
+    public boolean c;
+    public final ActionBarLayout d;
+    public final mz0 e;
+    public int f;
+    public final rm h;
+    public int n;
+    public final rm r;
+    public boolean s;
+    public final sn w;
+    public int x;
+    public boolean y;
 
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
-
-    oz0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    public oz0(Context context, ActionBarLayout actionBarLayout) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = true;
+        this.c = false;
+        h63 h63Var = h63.h;
+        this.h = new rm(this, 200L, h63Var, 0);
+        this.r = new rm(this, 200L, h63Var, 0);
+        this.w = new sn(this, 0L, 200L, h63Var);
+        this.x = b6f.w0;
+        this.I = new RectF();
+        this.M = new HashSet();
+        this.N = new HashSet();
+        this.d = actionBarLayout;
+        setNavigationBarColor(aje.v0(null, aje.U6, false));
+        mz0 mz0Var = new mz0(this, this);
+        this.e = mz0Var;
+        fef.l(this, mz0Var);
+        n();
+        o(false);
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT < 26) {
-            Vibrator vibrator = an.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                an.J = vibrator;
-            }
-            vibrator.vibrate(jArr, -1);
+    /* JADX INFO: Access modifiers changed from: private */
+    public static TextPaint getTextPaint() {
+        if (Q == null) {
+            TextPaint textPaint = new TextPaint(1);
+            Q = textPaint;
+            textPaint.setTypeface(nm.o());
+            Q.setTextSize(nm.M(17.0f));
+        }
+        return Q;
+    }
+
+    public static String p(String str) {
+        if (str == null) {
+            return null;
+        }
+        int indexOf = str.indexOf(35);
+        return indexOf >= 0 ? str.substring(0, indexOf + 1) : str;
+    }
+
+    public final void b() {
+        ValueAnimator valueAnimator;
+        ArrayList<nz0> tabs = getTabs();
+        int size = tabs.size();
+        if (size == 0) {
             return;
         }
-        Vibrator vibrator2 = an.J;
-        if (vibrator2 == null) {
-            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-            an.J = vibrator2;
+        nz0 nz0Var = (nz0) h50.g(1, tabs);
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        xz0 xz0Var = launchActivity == null ? null : launchActivity.A0;
+        if (xz0Var != null && (valueAnimator = xz0Var.d) != null) {
+            valueAnimator.cancel();
+            xz0Var.d = null;
         }
-        Vibrator vibrator3 = vibrator2;
-        if (this.d == null) {
-            if (vibrator3 == null) {
-                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-                an.J = vibrator3;
+        if (size == 1 || xz0Var == null) {
+            e(nz0Var);
+        } else {
+            xz0Var.f();
+        }
+    }
+
+    public final lz0 c(nz0 nz0Var) {
+        ArrayList<lz0> tabDrawables = getTabDrawables();
+        for (int i = 0; i < tabDrawables.size(); i++) {
+            if (tabDrawables.get(i).a == nz0Var) {
+                return tabDrawables.get(i);
             }
-            if (vibrator3.hasAmplitudeControl()) {
-                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+        }
+        return null;
+    }
+
+    public final void d(RectF rectF, float f) {
+        rectF.set(nm.M(4.0f), (getHeight() - nm.M(4.0f)) - nm.M(50.0f), getWidth() - nm.M(4.0f), getHeight() - nm.M(4.0f));
+        rectF.offset(0.0f, (-nm.M(8.0f)) * f);
+        float V1 = nm.V1(1.0f, 0.95f, Math.abs(f));
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY();
+        float width = rectF.width();
+        float height = rectF.height();
+        float f2 = (width / 2.0f) * V1;
+        rectF.left = centerX - f2;
+        rectF.right = centerX + f2;
+        float f3 = (height / 2.0f) * V1;
+        rectF.top = centerY - f3;
+        rectF.bottom = centerY + f3;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        getTabs();
+        ArrayList<lz0> tabDrawables = getTabDrawables();
+        if (this.K > 0.0f) {
+            this.a.setColor(this.h.a(this.f, false));
+            super.dispatchDraw(canvas);
+            int a = this.r.a(this.n, false);
+            float e = this.w.e(this.s);
+            if (this.b) {
+                int i = 0;
+                while (i < tabDrawables.size()) {
+                    lz0 lz0Var = tabDrawables.get(i);
+                    float c = lz0Var.c();
+                    float b = lz0Var.b();
+                    if (b <= 0.0f || c > 1.99f) {
+                        canvas2 = canvas;
+                    } else {
+                        RectF rectF = this.I;
+                        d(rectF, c);
+                        lz0Var.w = 0.0f;
+                        boolean z = e > 0.5f;
+                        lz0Var.m = a;
+                        lz0Var.o = z;
+                        canvas2 = canvas;
+                        lz0Var.a(nm.M(18.0f), b, 1.0f, canvas2, rectF);
+                    }
+                    i++;
+                    canvas = canvas2;
+                }
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchHoverEvent(MotionEvent motionEvent) {
+        mz0 mz0Var;
+        if (!this.b || getTabs().isEmpty() || (mz0Var = this.e) == null || !mz0Var.f(motionEvent)) {
+            return super.dispatchHoverEvent(motionEvent);
+        }
+        return true;
+    }
+
+    public final void e(nz0 nz0Var) {
+        yv1 yv1Var;
+        rs1 rs1Var;
+        e R = LaunchActivity.R();
+        if (R == null || R.getParentActivity() == null) {
+            return;
+        }
+        boolean z = R instanceof yv1;
+        if (z && (rs1Var = (yv1Var = (yv1) R).e0) != null) {
+            rs1Var.W();
+            yv1Var.e0.R0(true, false, true);
+        }
+        if (nz0Var.J == null) {
+            new x0(this, nz0Var, (byte) 10).a(R);
+            if (nz0Var.C) {
+                if (z && ((yv1) R).a() == nz0Var.a.c) {
+                    return;
+                }
+                this.c = true;
+                nm.i3(new fx0(this, R, yv1.ra(nz0Var.a.c), (byte) 2), 220L);
+                return;
+            }
+            return;
+        }
+        e sheetFragment = this.d.getSheetFragment();
+        l lVar = nz0Var.J;
+        ay ayVar = lVar.O;
+        iz0.a(ayVar);
+        sheetFragment.addSheet(ayVar);
+        zx zxVar = ayVar.c;
+        ayVar.h = false;
+        ayVar.n = false;
+        ValueAnimator valueAnimator = ayVar.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator valueAnimator2 = ayVar.I;
+        if (valueAnimator2 != null) {
+            valueAnimator2.cancel();
+        }
+        ayVar.y = 0.0f;
+        ayVar.x = 0.0f;
+        ayVar.r();
+        ayVar.A();
+        zxVar.invalidate();
+        zxVar.requestLayout();
+        lVar.W(sheetFragment.getParentActivity(), sheetFragment);
+        ayVar.q(sheetFragment);
+        ayVar.o();
+        h(this.x, nz0Var, false);
+    }
+
+    public final void f() {
+        ArrayList<nz0> tabs = getTabs();
+        ArrayList<lz0> tabDrawables = getTabDrawables();
+        for (int i = 0; i < tabs.size(); i++) {
+            tabs.get(i).a();
+        }
+        tabs.clear();
+        for (int i2 = 0; i2 < tabDrawables.size(); i2++) {
+            tabDrawables.get(i2).d = -1;
+        }
+        n();
+        o(true);
+        invalidate();
+        tabs.isEmpty();
+    }
+
+    public final void g(nz0 nz0Var, d8f d8fVar) {
+        String str;
+        if (nz0Var == null) {
+            d8fVar.a(Boolean.TRUE);
+            return;
+        }
+        if (!nz0Var.y) {
+            h(this.x, nz0Var, true);
+            d8fVar.a(Boolean.TRUE);
+            return;
+        }
+        qzc b2 = gj7.w1(nz0Var.a.a).b2(Long.valueOf(nz0Var.a.c));
+        if (b2 != null) {
+            str = hx2.m(0, b2.first_name, b2.last_name);
+        } else {
+            zwf zwfVar = nz0Var.a;
+            str = zwfVar.g == 6 ? zwfVar.e : null;
+        }
+        boolean[] zArr = {false};
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = str;
+        zeVar.X = ki6.M0(2131752860, null);
+        alertDialog$Builder.j(ki6.M0(2131752859, null), new qi(this, zArr, nz0Var, d8fVar, r9));
+        alertDialog$Builder.g(ki6.M0(2131752532, null), new ag(zArr, (Object) d8fVar, (Object) r9, (byte) 8));
+        ze[] zeVarArr = {zeVar};
+        zeVar.setOnDismissListener(new jz0(zArr, d8fVar));
+        zeVarArr[0].show();
+        cke.X((TextView) zeVarArr[0].d(-1), aje.k7, null);
+    }
+
+    public Paint getBackgroundPaint() {
+        return this.a;
+    }
+
+    public int getExpandedHeight() {
+        int size = getTabs().size();
+        if (size == 0) {
+            return 0;
+        }
+        return size == 1 ? nm.M(60.0f) : nm.M(68.0f);
+    }
+
+    public ArrayList<lz0> getTabDrawables() {
+        int i = this.x;
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = P;
+        ArrayList<lz0> arrayList = (ArrayList) hashMap.get(valueOf);
+        if (arrayList != null) {
+            return arrayList;
+        }
+        Integer valueOf2 = Integer.valueOf(i);
+        ArrayList<lz0> arrayList2 = new ArrayList<>();
+        hashMap.put(valueOf2, arrayList2);
+        return arrayList2;
+    }
+
+    public ArrayList<nz0> getTabs() {
+        int i = this.x;
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = O;
+        ArrayList<nz0> arrayList = (ArrayList) hashMap.get(valueOf);
+        if (arrayList != null) {
+            return arrayList;
+        }
+        Integer valueOf2 = Integer.valueOf(i);
+        ArrayList<nz0> arrayList2 = new ArrayList<>();
+        hashMap.put(valueOf2, arrayList2);
+        return arrayList2;
+    }
+
+    public final boolean h(int i, nz0 nz0Var, boolean z) {
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = O;
+        ArrayList arrayList = (ArrayList) hashMap.get(valueOf);
+        if (arrayList == null) {
+            Integer valueOf2 = Integer.valueOf(i);
+            ArrayList arrayList2 = new ArrayList();
+            hashMap.put(valueOf2, arrayList2);
+            arrayList = arrayList2;
+        }
+        Integer valueOf3 = Integer.valueOf(i);
+        HashMap hashMap2 = P;
+        ArrayList arrayList3 = (ArrayList) hashMap2.get(valueOf3);
+        if (arrayList3 == null) {
+            Integer valueOf4 = Integer.valueOf(i);
+            arrayList3 = new ArrayList();
+            hashMap2.put(valueOf4, arrayList3);
+        }
+        arrayList.remove(nz0Var);
+        if (z) {
+            nz0Var.a();
+        }
+        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+            lz0 lz0Var = (lz0) arrayList3.get(i2);
+            int indexOf = arrayList.indexOf(lz0Var.a);
+            lz0Var.d = indexOf;
+            if (indexOf >= 0) {
+                lz0Var.c = indexOf;
+            }
+        }
+        n();
+        nm.i3(new fx0(this, arrayList3, nz0Var, (byte) 3), 320L);
+        o(true);
+        invalidate();
+        mz0 mz0Var = this.e;
+        if (mz0Var != null) {
+            mz0Var.i();
+        }
+        return arrayList.isEmpty();
+    }
+
+    public final void i(int i, boolean z) {
+        if (i != this.f) {
+            ActionBarLayout actionBarLayout = this.d;
+            if (!actionBarLayout.U || actionBarLayout.a0) {
+                z = false;
+            }
+            this.f = i;
+            int s = aje.s(i, aje.q1((nm.B(i) > 0.721f ? 1 : (nm.B(i) == 0.721f ? 0 : -1)) < 0 ? 0.08f : 0.75f, -1));
+            this.n = s;
+            this.s = nm.B(s) < 0.721f;
+            if (!z) {
+                this.h.a(this.f, true);
+                this.r.a(this.n, true);
+                this.w.g(this.s, true);
+            }
+            invalidate();
+        }
+    }
+
+    public final boolean j(float f, float f2, int i) {
+        ArrayList<nz0> tabs = getTabs();
+        ArrayList<lz0> tabDrawables = getTabDrawables();
+        if (this.b) {
+            nz0 nz0Var = tabs.isEmpty() ? null : tabs.get(0);
+            lz0 c = c(nz0Var);
+            if (c != null) {
+                wu9 wu9Var = c.l;
+                float c2 = c.c();
+                RectF rectF = this.I;
+                d(rectF, c2);
+                byte b = 2;
+                if (i == 0 || i == 2) {
+                    boolean contains = wu9Var.getBounds().contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()));
+                    this.y = contains;
+                    this.H = !contains && rectF.contains(f, f2);
+                    wu9Var.setState(this.y ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
+                } else if (i == 1 || i == 3) {
+                    if (this.H && i == 1) {
+                        b();
+                    } else if (this.y && i == 1) {
+                        g(nz0Var, new ao0(b));
+                    }
+                    this.y = false;
+                    this.H = false;
+                    wu9Var.setState(new int[0]);
+                }
+                for (int i2 = 0; i2 < tabDrawables.size(); i2++) {
+                    if (tabDrawables.get(i2) != c) {
+                        tabDrawables.get(i2).l.setState(new int[0]);
+                    }
+                }
             } else {
-                this.d = VibrationEffect.createWaveform(jArr, -1);
+                this.H = false;
+                this.y = false;
+            }
+        } else {
+            this.H = false;
+            this.y = false;
+        }
+        return this.H || this.y;
+    }
+
+    public final nz0 k(xa7 xa7Var) {
+        TLRPC.Message message;
+        TLRPC.MessageMedia messageMedia;
+        j2d j2dVar;
+        if (xa7Var == null || (message = xa7Var.k) == null || (messageMedia = message.media) == null || (j2dVar = messageMedia.webpage) == null) {
+            return null;
+        }
+        return l(j2dVar);
+    }
+
+    public final nz0 l(j2d j2dVar) {
+        if (j2dVar == null) {
+            return null;
+        }
+        ArrayList<nz0> tabs = getTabs();
+        for (int i = 0; i < tabs.size(); i++) {
+            nz0 nz0Var = tabs.get(i);
+            l lVar = nz0Var.J;
+            if (lVar != null && !lVar.h0.isEmpty()) {
+                Object g = h50.g(1, nz0Var.J.h0);
+                if ((g instanceof j2d) && ((j2d) g).id == j2dVar.id) {
+                    e(nz0Var);
+                    return nz0Var;
+                }
             }
         }
-        vibrator2.vibrate((VibrationEffect) this.d);
+        return null;
+    }
+
+    public final nz0 m(zwf zwfVar) {
+        Integer valueOf = Integer.valueOf(this.x);
+        HashMap hashMap = O;
+        ArrayList arrayList = (ArrayList) hashMap.get(valueOf);
+        if (arrayList == null) {
+            Integer valueOf2 = Integer.valueOf(this.x);
+            ArrayList arrayList2 = new ArrayList();
+            hashMap.put(valueOf2, arrayList2);
+            arrayList = arrayList2;
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            nz0 nz0Var = (nz0) arrayList.get(i);
+            if (zwfVar.equals(nz0Var.a)) {
+                e(nz0Var);
+                return nz0Var;
+            }
+        }
+        return null;
+    }
+
+    public final void n() {
+        CharSequence m;
+        ArrayList<nz0> tabs = getTabs();
+        ArrayList<lz0> tabDrawables = getTabDrawables();
+        CharSequence charSequence = null;
+        for (int i = 0; i < tabDrawables.size(); i++) {
+            lz0 lz0Var = tabDrawables.get(i);
+            if (tabs.size() <= 1 || lz0Var.c != 0) {
+                m = nz3.m(lz0Var.a.b(), getTextPaint().getFontMetricsInt(), false, null, 0);
+                lz0Var.v = null;
+            } else {
+                m = nz3.m(ki6.G(tabs.size() - 1, "BotMoreTabs", lz0Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
+                if (m == null) {
+                    lz0Var.v = null;
+                } else {
+                    lz0Var.v = new qfe(m, 17.0f, nm.o());
+                }
+            }
+            charSequence = m;
+        }
+        if (tabs.isEmpty()) {
+            setImportantForAccessibility(2);
+            setContentDescription(ki6.a0(null, null, 2131754744, ""));
+        } else {
+            setImportantForAccessibility(1);
+            if (charSequence == null) {
+                charSequence = "";
+            }
+            setContentDescription(ki6.a0(null, null, 2131754744, charSequence));
+        }
+    }
+
+    public final void o(boolean z) {
+        if (this.L != getExpandedHeight()) {
+            ValueAnimator valueAnimator = this.J;
+            if (valueAnimator != null) {
+                this.J = null;
+                valueAnimator.cancel();
+            }
+            this.L = getExpandedHeight();
+            Iterator it = this.N.iterator();
+            while (it.hasNext()) {
+                ((Runnable) it.next()).run();
+            }
+            if (z) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.K, this.L);
+                this.J = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 22));
+                this.J.addListener(new g0(this, (byte) 29));
+                this.J.setDuration(250L);
+                this.J.setInterpolator(ib.w);
+                this.J.start();
+            } else {
+                this.K = this.L;
+                invalidate();
+            }
+            Object parent = getParent();
+            if (parent instanceof View) {
+                WeakHashMap weakHashMap = fef.a;
+                vdf.c((View) parent);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return j(motionEvent.getX(), motionEvent.getY(), motionEvent.getAction()) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setCurrentAccount(int i) {
+        if (this.x != i) {
+            this.x = i;
+            o(false);
+            invalidate();
+        }
+    }
+
+    public void setNavigationBarColor(int i) {
+        i(i, true);
+    }
+
+    public void setupTab(lz0 lz0Var) {
+        int a = this.r.a(this.n, false);
+        float e = this.w.e(this.s);
+        lz0Var.w = 0.0f;
+        boolean z = e > 0.5f;
+        lz0Var.m = a;
+        lz0Var.o = z;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        super.verifyDrawable(drawable);
+        return true;
     }
 }

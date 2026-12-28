@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class wxg {
-    public static ime a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (ime) newInstance;
-        } catch (IllegalAccessException e) {
-            ku9.c("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            ku9.c("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            ku9.c("Cannot create an instance of ", cls, e3);
-            return null;
+public final class wxg implements mz7 {
+    public static final wxg a = new wxg();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

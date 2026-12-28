@@ -1,19 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uag implements f68 {
-    public static final uag a = new uag();
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class uag extends aag {
+    public final transient o9g r;
+    public final transient Object[] s;
+    public final transient int w;
+
+    public uag(o9g o9gVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = o9gVar;
+        this.s = objArr;
+        this.w = i;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        a9g a9gVar = this.n;
+        if (a9gVar == null) {
+            a9gVar = new qag(this);
+            this.n = a9gVar;
+        }
+        return a9gVar.listIterator(0);
+    }
+
+    @Override // u1g
+    public final int p(Object[] objArr) {
+        a9g a9gVar = this.n;
+        if (a9gVar == null) {
+            a9gVar = new qag(this);
+            this.n = a9gVar;
+        }
+        return a9gVar.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.w;
     }
 }

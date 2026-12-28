@@ -1,73 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class hcb extends View {
-    public final vcb a;
-    public final ImageReceiver b;
-    public final Drawable c;
+public final class hcb extends rma {
+    public final /* synthetic */ tcb T2;
 
-    public hcb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        vcb vcbVar = new vcb(this, starGift, 60, 0.27f);
-        this.a = vcbVar;
-        vcbVar.O = (byte) 3;
-        je0 je0Var = new je0((bqd) null);
-        je0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.p0(an.M(30.0f));
-        imageReceiver.T(tLObject, je0Var, null);
-        Drawable mutate = context.getDrawable(R.drawable.chats_undo).mutate();
-        this.c = mutate;
-        hrd.x(this, mutate, fqd.t6, null, PorterDuff.Mode.MULTIPLY);
-        mutate.setBounds(an.M(-12.0f), an.M(-12.0f), an.M(12.0f), an.M(12.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hcb(tcb tcbVar, Context context, String str, String str2, wie wieVar) {
+        super(context, null, str, false, str2, false, wieVar);
+        this.T2 = tcbVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.H();
+    @Override // rma, dz0
+    public final void C() {
+        super.C();
+        e eVar = this.T2.E1;
+        if (eVar instanceof yv1) {
+            nm.a3(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((yv1) eVar).e0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
+            }
+        }
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.J();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (an.M(156.0f) / 2);
-        int height = (getHeight() / 2) - an.M(30.0f);
-        int M = an.M(60.0f) + width;
-        int M2 = an.M(60.0f) + height;
-        vcb vcbVar = this.a;
-        vcbVar.setBounds(width, height, M, M2);
-        vcbVar.draw(canvas);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-        this.c.draw(canvas);
-        canvas.restore();
-        float M3 = an.M(60.0f);
-        float M4 = an.M(60.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(an.M(96.0f) + width, height, M3, M4);
-        imageReceiver.g(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(100.0f), TLObject.FLAG_30));
+    @Override // rma
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            nm.i3(new wz8(this, xo6Var, i, (byte) 23), 100L);
+        }
     }
 }

@@ -1,34 +1,67 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lh8 extends c4 {
-    public static final Parcelable.Creator<lh8> CREATOR = new kff(4);
-    public String a;
-    public zf1 b;
-    public UserAddress c;
-    public si8 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lh8 implements re, ok, af9, k8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sh8 b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 1, this.a);
-        s4h.k(parcel, 2, this.b, i);
-        s4h.k(parcel, 3, this.c, i);
-        s4h.k(parcel, 4, this.d, i);
-        s4h.l(parcel, 5, this.e);
-        s4h.b(parcel, 6, this.f);
-        s4h.l(parcel, 7, this.h);
-        s4h.b(parcel, 8, this.n);
-        s4h.s(parcel, r);
+    public /* synthetic */ lh8(sh8 sh8Var, byte b) {
+        this.a = b;
+        this.b = sh8Var;
+    }
+
+    @Override // ok
+    public final void C(int i, int i2, boolean z) {
+        byte b = this.a;
+        sh8 sh8Var = this.b;
+        switch (b) {
+            case 1:
+                sh8Var.r0(i, z);
+                break;
+            default:
+                sh8Var.r0(i, z);
+                break;
+        }
+    }
+
+    @Override // af9
+    public final boolean f(int i, View view) {
+        sh8 sh8Var = this.b;
+        if (sh8Var.c0) {
+            sh8Var.n0(view, sh8Var.N.e.get(i));
+            return true;
+        }
+        if (!(view instanceof lg8)) {
+            return false;
+        }
+        og9 og9Var = sh8Var.Z;
+        boolean z = !((lg8) view).d();
+        sh8Var.b0 = z;
+        og9Var.d(i, view, z);
+        return false;
+    }
+
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        sh8 sh8Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (sh8Var = this.b).q0) != null && m8Var.isShowing()) {
+            sh8Var.q0.d(true);
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        sh8 sh8Var = this.b;
+        rh8 rh8Var = sh8Var.x0;
+        if (rh8Var != null) {
+            rh8Var.b();
+        } else {
+            sh8Var.k0();
+        }
     }
 }

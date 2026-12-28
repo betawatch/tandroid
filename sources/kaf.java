@@ -1,37 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.media.MediaFormat;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class kaf {
-    public final byte a;
-    public final long b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public kaf(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof kaf)) {
-            return false;
-        }
-        kaf kafVar = (kaf) obj;
-        return this.a == kafVar.a && this.b == kafVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return cz6.q(sb, this.b, "}");
-    }
+public interface kaf {
+    void a(long j, long j2, dt4 dt4Var, MediaFormat mediaFormat);
 }

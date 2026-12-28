@@ -1,225 +1,69 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import java.nio.charset.StandardCharsets;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fnf implements ServiceConnection {
-    public final ok0 a;
-    public final rnf b;
-    public final rnf c;
-    public final /* synthetic */ nk0 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fnf extends EditTextBoldCursor {
+    public int Q1;
+    public final rm R1;
+    public final uo S1;
+    public final /* synthetic */ wie T1;
 
-    public fnf(nk0 nk0Var, ok0 ok0Var) {
-        this.d = nk0Var;
-        ykf ykfVar = nk0Var.B;
-        this.b = new rnf(ykfVar);
-        this.c = new rnf(ykfVar);
-        this.a = ok0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fnf(Context context, wie wieVar) {
+        super(context);
+        this.T1 = wieVar;
+        this.Q1 = 960;
+        this.R1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.S1 = uoVar;
+        uoVar.n(0.2f, 160L, h63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.b = 5;
+        uoVar.setCallback(this);
     }
 
-    public final Long a(boolean z) {
-        if (z) {
-            rnf rnfVar = this.b;
-            if (rnfVar.b) {
-                long a = rnfVar.a.a();
-                if (!rnfVar.b) {
-                    ujd.b("This stopwatch is already stopped.");
-                    return null;
-                }
-                rnfVar.b = false;
-                long j = (a - rnfVar.d) + rnfVar.c;
-                rnfVar.c = j;
-                return Long.valueOf(j / 1000000);
-            }
-        } else {
-            rnf rnfVar2 = this.c;
-            if (rnfVar2.b) {
-                long a2 = rnfVar2.a.a();
-                if (rnfVar2.b) {
-                    rnfVar2.b = false;
-                    long j2 = (a2 - rnfVar2.d) + rnfVar2.c;
-                    rnfVar2.c = j2;
-                    return Long.valueOf(j2 / 1000000);
-                }
-                ujd.b("This stopwatch is already stopped.");
-            }
-        }
-        return null;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.R1.a(aje.u0(this.Q1 <= 0 ? aje.j7 : aje.J5, this.T1), false);
+        uo uoVar = this.S1;
+        uoVar.u(a);
+        int M = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+        int height = getHeight() + getScrollY();
+        uoVar.setBounds(M - nm.M(48.0f), height - Math.min(nm.M(44.0f), getHeight()), M, height);
+        uoVar.draw(canvas);
     }
 
-    public final void b(yk0 yk0Var, int i, String str, boolean z) {
-        try {
-            rsg s = ktg.s();
-            int i2 = yk0Var.a;
-            s.b();
-            ktg.r((ktg) s.b, i2);
-            String str2 = yk0Var.c;
-            s.b();
-            ktg.o((ktg) s.b, str2);
-            s.b();
-            ktg.q((ktg) s.b, i);
-            if (str != null) {
-                s.b();
-                ktg.n((ktg) s.b, str);
-            }
-            Long a = a(z);
-            nk0 nk0Var = this.d;
-            if (!z) {
-                tzg p = e0h.p();
-                p.b();
-                e0h.n((e0h) p.b, (ktg) s.a());
-                if (a != null) {
-                    long longValue = a.longValue();
-                    p.b();
-                    e0h.o((e0h) p.b, longValue);
-                }
-                nk0Var.h.N((e0h) p.a());
-                return;
-            }
-            a1h r = i1h.r();
-            r.c(false);
-            r.d();
-            if (a != null) {
-                long longValue2 = a.longValue();
-                r.b();
-                i1h.p((i1h) r.b, longValue2);
-            }
-            yqg u = krg.u();
-            u.c(s);
-            u.b();
-            krg.t((krg) u.b, 6);
-            u.d(r);
-            nk0Var.h((krg) u.a());
-        } catch (Throwable th) {
-            grf.i("BillingClient", "Unable to log.", th);
-        }
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, rx3, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
     }
 
-    public final void c(yk0 yk0Var) {
-        nk0 nk0Var = this.d;
-        synchronized (nk0Var.a) {
-            if (nk0Var.b == 3) {
-                return;
-            }
-            try {
-                this.a.a(yk0Var);
-            } catch (Throwable th) {
-                grf.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
-            }
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, rx3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        uo uoVar = this.S1;
+        if (uoVar == null) {
+            return;
         }
+        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+        uoVar.a();
+        int i4 = this.Q1;
+        uoVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+        invalidate();
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        grf.h("BillingClient", "Billing service died.");
-        try {
-            nk0 nk0Var = this.d;
-            boolean q = nk0.q(nk0Var);
-            m7b m7bVar = nk0Var.h;
-            if (q) {
-                yqg u = krg.u();
-                u.b();
-                krg.t((krg) u.b, 6);
-                rsg s = ktg.s();
-                s.b();
-                ktg.q((ktg) s.b, q28.u1);
-                u.c(s);
-                a1h r = i1h.r();
-                r.c(false);
-                r.d();
-                u.d(r);
-                m7bVar.I((krg) u.a());
-            } else {
-                m7bVar.M(aug.n());
-            }
-        } catch (Throwable th) {
-            grf.i("BillingClient", "Unable to log.", th);
-        }
-        nk0 nk0Var2 = this.d;
-        synchronized (nk0Var2.a) {
-            if (nk0Var2.b == 3 || nk0Var2.b == 0) {
-                return;
-            }
-            nk0Var2.k(0);
-            nk0Var2.m();
-            try {
-                this.a.b();
-            } catch (Throwable th2) {
-                grf.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
-            }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        rif gifVar;
-        grf.g("BillingClient", "Billing service connected.");
-        nk0 nk0Var = this.d;
-        synchronized (nk0Var.a) {
-            if (nk0Var.b == 3) {
-                return;
-            }
-            int i = qif.b;
-            if (iBinder == null) {
-                gifVar = null;
-            } else {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
-                gifVar = queryLocalInterface instanceof rif ? (rif) queryLocalInterface : new gif(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
-            }
-            nk0Var.i = gifVar;
-            if (nk0.f(new wt7(this, (byte) 3), 30000L, new xmf(this, (byte) 0), nk0Var.r(), nk0Var.e()) == null) {
-                yk0 u = nk0Var.u();
-                nk0Var.j(25, u);
-                c(u);
-            }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        grf.h("BillingClient", "Billing service disconnected.");
-        try {
-            nk0 nk0Var = this.d;
-            boolean q = nk0.q(nk0Var);
-            m7b m7bVar = nk0Var.h;
-            if (q) {
-                yqg u = krg.u();
-                u.b();
-                krg.t((krg) u.b, 6);
-                rsg s = ktg.s();
-                s.b();
-                ktg.q((ktg) s.b, q28.t1);
-                u.c(s);
-                a1h r = i1h.r();
-                r.c(false);
-                r.d();
-                u.d(r);
-                m7bVar.I((krg) u.a());
-            } else {
-                m7bVar.O(t0h.n());
-            }
-        } catch (Throwable th) {
-            grf.i("BillingClient", "Unable to log.", th);
-        }
-        rnf rnfVar = this.c;
-        rnfVar.c = 0L;
-        rnfVar.b = false;
-        rnfVar.a();
-        nk0 nk0Var2 = this.d;
-        synchronized (nk0Var2.a) {
-            if (nk0Var2.b == 3) {
-                return;
-            }
-            nk0Var2.k(0);
-            try {
-                this.a.b();
-            } catch (Throwable th2) {
-                grf.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
-            }
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

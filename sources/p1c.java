@@ -1,31 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class p1c extends o1c {
-    public ArrayList<String> emoticons;
-    public String keyword;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum p1c implements TLEnum {
+    a(238759180),
+    b(1664413338),
+    c(-681130742),
+    d(1589952067),
+    e(-2093215828),
+    f(813821341);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "emojiKeyword";
+    private final int constructor;
+
+    p1c(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.keyword = inputSerializedData.readString(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return emb.d(this, tLObject);
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-709641735);
-        outputSerializedData.writeString(this.keyword);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

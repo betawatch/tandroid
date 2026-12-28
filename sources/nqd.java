@@ -1,43 +1,33 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nqd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
+public final class nqd extends TLMethod {
+    public String address;
+    public h2c channel;
+    public f4c geo_point;
 
-    public /* synthetic */ nqd(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.k1(new oqd(themeActivity, b2));
-                break;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(fqd.x, fqd.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                an.h3(new yob(themeActivity, str, (byte) 23));
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.editLocation";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1491484525);
+        this.channel.serializeToStream(outputSerializedData);
+        this.geo_point.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.address);
     }
 }

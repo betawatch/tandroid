@@ -1,62 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qua extends sua {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ pua g;
-    public final /* synthetic */ tua h;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ qua(tua tuaVar, pua puaVar, byte b) {
-        this.f = b;
-        this.h = tuaVar;
-        this.g = puaVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qua extends pi0 {
+    public final int I;
+    public final dt4 J;
+    public long K;
+    public boolean L;
+
+    public qua(h93 h93Var, n93 n93Var, dt4 dt4Var, int i, Object obj, long j, long j2, long j3, int i2, dt4 dt4Var2) {
+        super(h93Var, n93Var, dt4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.I = i2;
+        this.J = dt4Var2;
     }
 
-    @Override // sua
+    @Override // jh6
     public final void a() {
-        byte b = this.f;
-        tua tuaVar = this.h;
-        switch (b) {
-            case 0:
-                kua kuaVar = tuaVar.h;
-                float f = kuaVar.i;
-                float f2 = kuaVar.j;
-                this.d = f;
-                this.e = f2;
-                break;
-            default:
-                kua kuaVar2 = tuaVar.h;
-                float f3 = kuaVar2.d;
-                float f4 = kuaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                break;
+        cab cabVar = this.r;
+        v37 v37Var = this.y;
+        v37Var.getClass();
+        int i = 0;
+        for (d1a d1aVar : (d1a[]) v37Var.c) {
+            if (d1aVar.I != 0) {
+                d1aVar.I = 0L;
+                d1aVar.C = true;
+            }
+        }
+        axe L = v37Var.L(this.I);
+        L.g(this.J);
+        try {
+            long open = cabVar.open(this.b.b(this.K));
+            if (open != -1) {
+                open += this.K;
+            }
+            sd3 sd3Var = new sd3(cabVar, this.K, open);
+            while (true) {
+                long j = this.K;
+                if (i == -1) {
+                    L.a(this.h, 1, (int) j, 0, null);
+                    ggh.a(cabVar);
+                    this.L = true;
+                    return;
+                }
+                this.K = j + i;
+                i = L.f(sd3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
+            }
+        } catch (Throwable th) {
+            ggh.a(cabVar);
+            throw th;
         }
     }
 
-    @Override // sua
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        pua puaVar = this.g;
-        tua tuaVar = this.h;
-        switch (b) {
-            case 0:
-                kua kuaVar = tuaVar.h;
-                kuaVar.i = f;
-                kuaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                puaVar.a();
-                break;
-            default:
-                kua kuaVar2 = tuaVar.h;
-                kuaVar2.d = f;
-                kuaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                puaVar.a();
-                break;
-        }
+    @Override // at6
+    public final boolean c() {
+        return this.L;
+    }
+
+    @Override // jh6
+    public final void e() {
     }
 }

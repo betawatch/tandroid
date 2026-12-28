@@ -1,96 +1,438 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class bq2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class bq2 extends FrameLayout implements tie {
+    public static final /* synthetic */ int L = 0;
+    public int H;
+    public yp2 I;
+    public long J;
+    public long K;
+    public final wie a;
+    public final int b;
+    public final cg0 c;
+    public final TextView d;
+    public final cg0 e;
+    public final TextView f;
+    public final TextView h;
+    public final TextView n;
+    public final v61 r;
+    public final so2 s;
+    public final d75 w;
+    public final in0 x;
+    public boolean y;
 
-    public static List b(Object... objArr) {
-        if (objArr.length <= 0) {
-            return r94.a;
-        }
-        List asList = Arrays.asList(objArr);
-        asList.getClass();
-        return asList;
-    }
-
-    public static v7g c() {
-        String str;
-        ClassLoader classLoader = bq2.class.getClassLoader();
-        if (v7g.class.equals(v7g.class)) {
-            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+    public bq2(int i, wie wieVar, Context context) {
+        super(context);
+        kn0 kn0Var;
+        this.H = cke.b;
+        this.a = wieVar;
+        this.b = i;
+        final byte b = 1;
+        if (Build.VERSION.SDK_INT >= 31) {
+            d75 d75Var = new d75(null);
+            this.w = d75Var;
+            d75Var.m(nm.M(7.0f), vz.g());
+            d75Var.n = true;
+            kn0Var = new kn0(d75Var, d75Var, d75Var);
         } else {
-            if (!v7g.class.getPackage().equals(bq2.class.getPackage())) {
-                no6.j(v7g.class.getName());
-                return null;
-            }
-            str = v7g.class.getPackage().getName() + ".BlazeGenerated" + v7g.class.getSimpleName() + "Loader";
+            this.w = null;
+            z65 z65Var = new z65();
+            z65Var.a(-16777216);
+            kn0Var = new kn0(z65Var, z65Var, z65Var);
         }
-        try {
-            try {
-                try {
-                    rw2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
+        FrameLayout frameLayout = new FrameLayout(context);
+        cg0 cg0Var = new cg0(context);
+        this.c = cg0Var;
+        final byte b2 = 2;
+        cg0Var.setRoundRadius(nm.M(52.0f) / 2);
+        addView(cg0Var, nqh.d(52, 52.0f, 51, 11.0f, 9.0f, 0.0f, 0.0f));
+        final byte b3 = 0;
+        so2 so2Var = new so2(R.drawable.mini_user_channels_10, 0);
+        this.s = so2Var;
+        so2Var.r = nm.M(2.0f);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTypeface(nm.o());
+        textView.setVisibility(8);
+        textView.setTextSize(1, 9.33f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        textView.setPadding(nm.M(1.0f), 0, nm.M(5.0f), 0);
+        frameLayout.addView(textView, nqh.e(-2, -1, 81));
+        addView(frameLayout, nqh.n(14.33f, 52, 48, 11, 48, 0, 0));
+        in0 c = kn0Var.c(textView, null, false);
+        nn0 nn0Var = new nn0(wieVar);
+        nn0Var.e = new jz((byte) 24);
+        nn0Var.f(1627389951, 1358954495);
+        nn0Var.e(603979776, 603979776);
+        nn0Var.d(0, 0);
+        nn0Var.n = 0.0f;
+        nn0Var.r = 0.0f;
+        float O = nm.O(0.43f);
+        float O2 = nm.O(0.43f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        c.q(nn0Var);
+        c.s(nm.M(7.0f));
+        this.x = c;
+        textView.setBackground(c);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTypeface(nm.o());
+        textView2.setTextSize(1, 16.0f);
+        textView2.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, nqh.k(0.0f, 10.0f, 0.0f, 1.33f, -1, -2));
+        cg0 cg0Var2 = new cg0(context);
+        this.e = cg0Var2;
+        cg0Var2.setRoundRadius(nm.M(8.0f));
+        cg0Var2.setOnClickListener(new View.OnClickListener(this) { // from class: xp2
+            public final /* synthetic */ bq2 b;
+
+            {
+                this.b = this;
             }
-        } catch (ClassNotFoundException unused) {
-            try {
-                Iterator it = Arrays.asList(new bq2[0]).iterator();
-                ArrayList arrayList = new ArrayList();
-                while (it.hasNext()) {
-                    try {
-                        if (it.next() == null) {
-                            throw null;
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b3;
+                bq2 bq2Var = this.b;
+                switch (b4) {
+                    case 0:
+                        yp2 yp2Var = bq2Var.I;
+                        if (yp2Var != null) {
+                            long j = bq2Var.K;
+                            ar2 ar2Var = ((br2) yp2Var).h;
+                            if (ar2Var != null) {
+                                ar2Var.A(j);
+                                break;
+                            }
                         }
-                        throw new ClassCastException();
-                    } catch (ServiceConfigurationError e5) {
-                        Logger.getLogger(k6g.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(v7g.class.getSimpleName()), (Throwable) e5);
-                    }
+                        break;
+                    case 1:
+                        yp2 yp2Var2 = bq2Var.I;
+                        if (yp2Var2 != null) {
+                            long j2 = bq2Var.K;
+                            ar2 ar2Var2 = ((br2) yp2Var2).h;
+                            if (ar2Var2 != null) {
+                                ar2Var2.A(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        yp2 yp2Var3 = bq2Var.I;
+                        if (yp2Var3 != null) {
+                            ((br2) yp2Var3).g(bq2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        yp2 yp2Var4 = bq2Var.I;
+                        if (yp2Var4 != null) {
+                            ((br2) yp2Var4).g(bq2Var.J, true);
+                            break;
+                        }
+                        break;
                 }
-                if (arrayList.size() == 1) {
-                    return (v7g) arrayList.get(0);
+            }
+        });
+        addView(cg0Var2, nqh.d(16, 16.0f, 51, 75.0f, 35.0f, 0.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.h = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: xp2
+            public final /* synthetic */ bq2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b;
+                bq2 bq2Var = this.b;
+                switch (b4) {
+                    case 0:
+                        yp2 yp2Var = bq2Var.I;
+                        if (yp2Var != null) {
+                            long j = bq2Var.K;
+                            ar2 ar2Var = ((br2) yp2Var).h;
+                            if (ar2Var != null) {
+                                ar2Var.A(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        yp2 yp2Var2 = bq2Var.I;
+                        if (yp2Var2 != null) {
+                            long j2 = bq2Var.K;
+                            ar2 ar2Var2 = ((br2) yp2Var2).h;
+                            if (ar2Var2 != null) {
+                                ar2Var2.A(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        yp2 yp2Var3 = bq2Var.I;
+                        if (yp2Var3 != null) {
+                            ((br2) yp2Var3).g(bq2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        yp2 yp2Var4 = bq2Var.I;
+                        if (yp2Var4 != null) {
+                            ((br2) yp2Var4).g(bq2Var.J, true);
+                            break;
+                        }
+                        break;
                 }
-                if (arrayList.size() == 0) {
-                    return null;
+            }
+        });
+        TextView l = g59.l(linearLayout, textView3, nqh.k(20.0f, 0.0f, 0.0f, 1.33f, -1, -2), context);
+        this.n = l;
+        l.setTextSize(1, 13.0f);
+        int M = nm.M(12.0f);
+        int i2 = aje.x6;
+        ShapeDrawable Z = aje.Z(M, aje.q1(0.14f, aje.u0(i2, wieVar)));
+        yje K = cke.K(0.14f, i2);
+        l.setBackground(Z);
+        cke.j(l, Z, K, null, wieVar);
+        l.setPadding(nm.M(4.0f), nm.M(1.0f), nm.M(8.0f), nm.M(1.66f));
+        l.setSingleLine(true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new so2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) ki6.M0(2131751822, null));
+        l.setText(spannableStringBuilder);
+        l.setVisibility(8);
+        linearLayout.addView(l, nqh.k(0.0f, 7.0f, 0.0f, 1.33f, -2, -2));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setClipChildren(false);
+        v61 v61Var = new v61(wieVar, context, true);
+        this.r = v61Var;
+        v61Var.setUseWrapContent(true);
+        v61Var.setPadding(nm.M(15.0f), 0, nm.M(15.0f), 0);
+        v61Var.f();
+        v61Var.e();
+        int i3 = aje.t6;
+        v61Var.setColor(aje.q1(0.14f, aje.u0(i3, wieVar)));
+        v61Var.setTextColor(aje.v0(null, aje.A6, false));
+        if (v61Var.getBackground() != null) {
+            Drawable background = v61Var.getBackground();
+            yje K2 = cke.K(0.14f, i3);
+            v61Var.setBackground(background);
+            cke.j(v61Var, background, K2, null, wieVar);
+        }
+        v61Var.i(ki6.M0(2131751527, null), false, true);
+        v61Var.setOnClickListener(new View.OnClickListener(this) { // from class: xp2
+            public final /* synthetic */ bq2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b2;
+                bq2 bq2Var = this.b;
+                switch (b4) {
+                    case 0:
+                        yp2 yp2Var = bq2Var.I;
+                        if (yp2Var != null) {
+                            long j = bq2Var.K;
+                            ar2 ar2Var = ((br2) yp2Var).h;
+                            if (ar2Var != null) {
+                                ar2Var.A(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        yp2 yp2Var2 = bq2Var.I;
+                        if (yp2Var2 != null) {
+                            long j2 = bq2Var.K;
+                            ar2 ar2Var2 = ((br2) yp2Var2).h;
+                            if (ar2Var2 != null) {
+                                ar2Var2.A(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        yp2 yp2Var3 = bq2Var.I;
+                        if (yp2Var3 != null) {
+                            ((br2) yp2Var3).g(bq2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        yp2 yp2Var4 = bq2Var.I;
+                        if (yp2Var4 != null) {
+                            ((br2) yp2Var4).g(bq2Var.J, true);
+                            break;
+                        }
+                        break;
                 }
-                try {
-                    return (v7g) v7g.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    pfa.r(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    pfa.r(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    pfa.r(e8);
-                    return null;
+            }
+        });
+        linearLayout2.addView(v61Var, nqh.q(-2, 30, 0.0f, 16, 0, 0, 4, 0));
+        v61 v61Var2 = new v61(wieVar, context, true);
+        v61Var2.setUseWrapContent(true);
+        v61Var2.setPadding(nm.M(15.0f), 0, nm.M(15.0f), 0);
+        v61Var2.f();
+        v61Var2.i(ki6.M0(2131754479, null), false, true);
+        final byte b4 = 3;
+        v61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: xp2
+            public final /* synthetic */ bq2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b42 = b4;
+                bq2 bq2Var = this.b;
+                switch (b42) {
+                    case 0:
+                        yp2 yp2Var = bq2Var.I;
+                        if (yp2Var != null) {
+                            long j = bq2Var.K;
+                            ar2 ar2Var = ((br2) yp2Var).h;
+                            if (ar2Var != null) {
+                                ar2Var.A(j);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        yp2 yp2Var2 = bq2Var.I;
+                        if (yp2Var2 != null) {
+                            long j2 = bq2Var.K;
+                            ar2 ar2Var2 = ((br2) yp2Var2).h;
+                            if (ar2Var2 != null) {
+                                ar2Var2.A(j2);
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        yp2 yp2Var3 = bq2Var.I;
+                        if (yp2Var3 != null) {
+                            ((br2) yp2Var3).g(bq2Var.J, false);
+                            break;
+                        }
+                        break;
+                    default:
+                        yp2 yp2Var4 = bq2Var.I;
+                        if (yp2Var4 != null) {
+                            ((br2) yp2Var4).g(bq2Var.J, true);
+                            break;
+                        }
+                        break;
                 }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
+        });
+        linearLayout2.addView(v61Var2, nqh.q(-2, 30, 0.0f, 16, 4, 0, 0, 0));
+        linearLayout.addView(linearLayout2, nqh.t(-1, -2, 0, 0, 10, 0, 0));
+        addView(linearLayout, nqh.d(-1, -2.0f, 48, 75.0f, 0.0f, 0.0f, 13.0f));
+        updateColors();
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.A6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i = this.H;
+        int i2 = cke.b;
+        if (i != i2) {
+            this.H = i2;
+            try {
+                v61 v61Var = this.r;
+                if (v61Var != null) {
+                    v61Var.setTextColor(aje.v0(null, aje.A6, false));
+                }
+            } catch (Exception e) {
+                tg4.g(e, true);
             }
         }
+        if (this.y) {
+            canvas2 = canvas;
+            canvas2.drawLine(nm.M(76.0f), getHeight() - 1, getMeasuredWidth(), getHeight() - 1, aje.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        d75 d75Var;
+        cg0 cg0Var;
+        if (Build.VERSION.SDK_INT >= 31 && (d75Var = this.w) != null && view == (cg0Var = this.c)) {
+            int M = nm.M(9.0f);
+            int left = cg0Var.getLeft() - M;
+            int top = cg0Var.getTop() - M;
+            int M2 = nm.M(52.0f) + (M << 1);
+            RecordingCanvas i = d75Var.i(M2, M2);
+            i.translate(-left, -top);
+            i.drawColor(aje.u0(aje.X5, this.a));
+            i.save();
+            float f = M2 / 2.0f;
+            i.scale(1.125f, 1.125f, f, f);
+            super.drawChild(i, view, j);
+            i.restore();
+            i.drawColor(TLObject.FLAG_29);
+            d75Var.j();
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.x.i(nm.M(9.0f) + this.d.getLeft(), nm.M(48.0f));
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        int i = aje.A6;
+        wie wieVar = this.a;
+        this.f.setTextColor(aje.u0(i, wieVar));
+        int i2 = aje.t6;
+        this.h.setTextColor(aje.u0(i2, wieVar));
+        this.n.setTextColor(aje.u0(i2, wieVar));
     }
 }

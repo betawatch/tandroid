@@ -1,83 +1,66 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tf8 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class tf8 implements TextWatcher {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ m28 e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public tf8(cnb cnbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = cnbVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                rg8 rg8Var = (rg8) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == rg8Var.x1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                rg8Var.X0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = rg8Var.c0[intValue];
-                if (intValue == 6) {
-                    rg8Var.Z0(true);
-                    break;
+    public final String a(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(20);
+        boolean z = false;
+        int i = 0;
+        boolean z2 = false;
+        boolean z3 = false;
+        for (int i2 = 0; i2 < this.e.length(); i2++) {
+            char charAt = this.e.charAt(i2);
+            if (charAt != '#') {
+                if (charAt != '(') {
+                    if (charAt == 'c') {
+                        if (str2 != null) {
+                            sb.append(str2);
+                        }
+                        z = true;
+                    } else if (charAt == 'n') {
+                        if (str3 != null) {
+                            sb.append(str3);
+                        }
+                        z2 = true;
+                    }
+                } else if (i < str.length()) {
+                    z3 = true;
                 }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((cnb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
+                if (charAt == ' ' && i2 > 0) {
+                    int i3 = i2 - 1;
+                    if (this.e.charAt(i3) == 'n') {
+                        if (str3 == null) {
+                        }
+                    }
+                    if (this.e.charAt(i3) == 'c' && str2 == null) {
+                    }
                 }
-                break;
+                if (i < str.length() || (z3 && charAt == ')')) {
+                    sb.append(this.e.substring(i2, i2 + 1));
+                    if (charAt == ')') {
+                        z3 = false;
+                    }
+                }
+            } else if (i < str.length()) {
+                int i4 = i + 1;
+                sb.append(str.substring(i, i4));
+                i = i4;
+            } else if (z3) {
+                sb.append(" ");
+            }
         }
-    }
-
-    public tf8(rg8 rg8Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = rg8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        if (str2 != null && !z) {
+            sb.insert(0, str2.concat(" "));
+        } else if (str3 != null && !z2) {
+            sb.insert(0, str3);
+        }
+        return sb.toString();
     }
 }

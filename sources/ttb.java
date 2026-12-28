@@ -1,77 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ttb extends e {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nub b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ttb extends esb {
+    public TLRPC.Message message;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ttb(nub nubVar, byte b) {
-        super(null);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = nubVar;
-                super(null);
-                this.currentAccount = nubVar.c;
-                break;
-            default:
-                this.b = nubVar;
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionSendMessage";
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        nub nubVar = this.b;
-        switch (b) {
-        }
-        return nubVar.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final bqd getResourceProvider() {
-        byte b = this.a;
-        nub nubVar = this.b;
-        switch (b) {
-            case 0:
-                return new gx0(nubVar.a, (byte) 8);
-            default:
-                return new gx0(nubVar.a, (byte) 9);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(663693416);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

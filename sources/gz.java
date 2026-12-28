@@ -1,146 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class gz extends FrameLayout {
-    public final fz a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class gz extends MediaCodec.Callback {
+    public final HandlerThread b;
+    public Handler c;
+    public MediaFormat h;
+    public MediaFormat i;
+    public MediaCodec.CodecException j;
+    public MediaCodec.CryptoException k;
+    public long l;
+    public boolean m;
+    public IllegalStateException n;
+    public ae3 o;
+    public final Object a = new Object();
+    public final cp d = new cp((byte) 1);
+    public final cp e = new cp((byte) 1);
+    public final ArrayDeque f = new ArrayDeque();
+    public final ArrayDeque g = new ArrayDeque();
 
-    public gz(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new fz(this, (byte) 0);
+    public gz(HandlerThread handlerThread) {
+        this.b = handlerThread;
     }
 
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
+    public final void a() {
+        ArrayDeque arrayDeque = this.g;
+        if (!arrayDeque.isEmpty()) {
+            this.i = (MediaFormat) arrayDeque.getLast();
         }
+        cp cpVar = this.d;
+        cpVar.d = cpVar.c;
+        cp cpVar2 = this.e;
+        cpVar2.d = cpVar2.c;
+        this.f.clear();
+        arrayDeque.clear();
     }
 
-    public float getAspectRatio() {
-        return this.b;
-    }
-
-    public int getResizeMode() {
-        return this.c;
-    }
-
-    public int getVideoRotation() {
-        return this.e;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
-    
-        if (r4 > 0.0f) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
-    
-        r1 = r1 / r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
-    
-        r2 = r2 * r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
-    
-        if (r4 <= 0.0f) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
-    
-        if (r4 > 0.0f) goto L30;
-     */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void onMeasure(int i, int i2) {
-        float f;
-        super.onMeasure(i, i2);
-        if (this.b > 0.0f) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            float f2 = measuredWidth;
-            float f3 = measuredHeight;
-            float f4 = (this.b / (f2 / f3)) - 1.0f;
-            float abs = Math.abs(f4);
-            fz fzVar = this.a;
-            if (abs <= 0.01f) {
-                if (fzVar.b) {
-                    return;
-                }
-                fzVar.b = true;
-                ((gz) fzVar.c).post(fzVar);
-                return;
-            }
-            int i3 = this.c;
-            if (i3 == 0) {
-                f = this.b;
-            } else if (i3 == 1) {
-                float f5 = f2 / this.b;
-                measuredHeight = (int) f5;
-            } else if (i3 == 2) {
-                float f6 = f3 * this.b;
-                measuredWidth = (int) f6;
-            } else if (i3 == 3) {
-                f = this.b;
-            } else if (i3 == 4) {
-                f = this.b;
-            }
-            if (!fzVar.b) {
-                fzVar.b = true;
-                ((gz) fzVar.c).post(fzVar);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
-            int childCount = getChildCount();
-            for (int i4 = 0; i4 < childCount; i4++) {
-                View childAt = getChildAt(i4);
-                if (childAt instanceof TextureView) {
-                    Matrix matrix = this.f;
-                    matrix.reset();
-                    float width = getWidth() / 2;
-                    float height = getHeight() / 2;
-                    matrix.postRotate(this.e, width, height);
-                    int i5 = this.e;
-                    if (i5 == 90 || i5 == 270) {
-                        float height2 = getHeight() / getWidth();
-                        matrix.postScale(1.0f / height2, height2, width, height);
-                    }
-                    ((TextureView) childAt).setTransform(matrix);
-                    return;
-                }
-            }
+    public final void b() {
+        IllegalStateException illegalStateException = this.n;
+        if (illegalStateException != null) {
+            this.n = null;
+            throw illegalStateException;
         }
-    }
-
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
+        MediaCodec.CodecException codecException = this.j;
+        if (codecException != null) {
+            this.j = null;
+            throw codecException;
+        }
+        MediaCodec.CryptoException cryptoException = this.k;
+        if (cryptoException == null) {
             return;
         }
-        this.d = z;
+        this.k = null;
+        throw cryptoException;
     }
 
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
+    public final void c(IllegalStateException illegalStateException) {
+        synchronized (this.a) {
+            this.n = illegalStateException;
         }
     }
 
-    public void setAspectRatioListener(ez ezVar) {
+    @Override // android.media.MediaCodec.Callback
+    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
+        synchronized (this.a) {
+            this.k = cryptoException;
+        }
+    }
+
+    @Override // android.media.MediaCodec.Callback
+    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
+        synchronized (this.a) {
+            this.j = codecException;
+        }
+    }
+
+    @Override // android.media.MediaCodec.Callback
+    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
+        ia4 ia4Var;
+        synchronized (this.a) {
+            this.d.a(i);
+            ae3 ae3Var = this.o;
+            if (ae3Var != null && (ia4Var = ((lt6) ae3Var.b).b0) != null) {
+                ia4Var.a();
+            }
+        }
+    }
+
+    @Override // android.media.MediaCodec.Callback
+    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
+        ia4 ia4Var;
+        synchronized (this.a) {
+            MediaFormat mediaFormat = this.i;
+            if (mediaFormat != null) {
+                this.e.a(-2);
+                this.g.add(mediaFormat);
+                this.i = null;
+            }
+            this.e.a(i);
+            this.f.add(bufferInfo);
+            ae3 ae3Var = this.o;
+            if (ae3Var != null && (ia4Var = ((lt6) ae3Var.b).b0) != null) {
+                ia4Var.a();
+            }
+        }
+    }
+
+    @Override // android.media.MediaCodec.Callback
+    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
+        synchronized (this.a) {
+            this.e.a(-2);
+            this.g.add(mediaFormat);
+            this.i = null;
+        }
     }
 }

@@ -1,47 +1,31 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aef extends rb5 {
-    @Override // aj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        return queryLocalInterface instanceof bdf ? (bdf) queryLocalInterface : new bdf(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+public abstract class aef {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    @Override // aj0
-    public final hg4[] f() {
-        return qof.b;
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
     }
 
-    @Override // aj0
-    public final int i() {
-        return 17895000;
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
     }
 
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
     }
 
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
     }
 
-    @Override // aj0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // aj0
-    public final boolean x() {
-        return true;
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

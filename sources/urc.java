@@ -1,37 +1,28 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class urc extends TLMethod {
-    public long hash;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -842824308) {
-            tLObject = i != 471437699 ? null : new rgc();
-        } else {
-            qgc qgcVar = new qgc();
-            qgcVar.wallpapers = new ArrayList<>();
-            tLObject = qgcVar;
-        }
-        return (pgc) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
+public final class urc extends rrc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickerSetMultiCovered";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getWallPapers";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.set = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.covers = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(127302966);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(872932635);
+        this.set.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.covers);
     }
 }

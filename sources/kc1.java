@@ -1,46 +1,39 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kc1 implements VideoSink {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kc1 implements mx4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ kc1(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public /* synthetic */ kc1(oq7 oq7Var, nq7 nq7Var) {
+        this.a = (byte) 1;
+        this.b = oq7Var;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        switch (this.a) {
+    @Override // mx4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        Object obj4 = this.b;
+        switch (b) {
             case 0:
-                boolean z = SystemClock.elapsedRealtime() - ((lc1) this.b).r > 1000;
-                ((lc1) this.b).r = SystemClock.elapsedRealtime();
-                ((lc1) this.b).s = videoFrame.getRotatedWidth();
-                ((lc1) this.b).w = videoFrame.getRotatedHeight();
-                ((lc1) this.b).b.d.onFrame(videoFrame);
-                if (z && !((lc1) this.b).x) {
-                    ((lc1) this.b).x = true;
-                    an.h3(((lc1) this.b).y);
-                    break;
-                }
+                ((z1) obj4).invoke((Throwable) obj);
+                break;
+            case 1:
+                oq7 oq7Var = (oq7) obj4;
+                oq7.h.set(oq7Var, null);
+                oq7Var.f(null);
                 break;
             default:
-                ((dn5) this.b).s = SystemClock.elapsedRealtime();
-                ((dn5) this.b).w = videoFrame.getRotatedWidth();
-                ((dn5) this.b).x = videoFrame.getRotatedHeight();
-                ire ireVar = ((dn5) this.b).c;
-                if (ireVar != null) {
-                    ireVar.d.onFrame(videoFrame);
-                    break;
-                }
+                ((nca) obj4).b();
                 break;
         }
+        return j4fVar;
+    }
+
+    public /* synthetic */ kc1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

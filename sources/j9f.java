@@ -1,100 +1,47 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j9f implements Continuation {
-    public static /* synthetic */ void a() {
-        throw new UnsupportedOperationException();
+public final class j9f extends c4 {
+    public static final Parcelable.Creator<j9f> CREATOR = new r37((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
+
+    public j9f(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    public static /* synthetic */ void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static /* synthetic */ void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void d(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static /* synthetic */ void e(int i, Object obj) {
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
-    }
-
-    public static /* synthetic */ void f(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static /* synthetic */ void g(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void h(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static /* synthetic */ void i(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static /* synthetic */ void j(Throwable th) {
-        throw new ju2(th);
-    }
-
-    public static /* synthetic */ void k() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void l(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static /* synthetic */ void m(String str) {
-        throw new aeg(str);
-    }
-
-    public static /* synthetic */ void n(String str) {
-        throw new zzsx(str);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        Task forException;
-        String message;
-        task.getClass();
-        ll4 ll4Var = ll4.e;
-        boolean isSuccessful = task.isSuccessful();
-        ek0 ek0Var = saf.b;
-        if (isSuccessful) {
-            ek0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(ll4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Log.e(ek0Var.b, ek0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception == null || (message = exception.getMessage()) == null || yvb.f(0, 2, message, "test_number_token is invalid") < 0) {
-            forException = Tasks.forException(new tq4(exception instanceof aq ? ((aq) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
-        } else {
-            ek0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new tq4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        if (!(obj instanceof j9f)) {
+            return false;
         }
-        forException.getClass();
-        return forException;
+        j9f j9fVar = (j9f) obj;
+        return this.a == j9fVar.a && uy5.a(this.b, j9fVar.b) && this.c == j9fVar.c;
+    }
+
+    public final int hashCode() {
+        return du2.k(this.a * 31, 31, this.b) + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.l(parcel, 2, this.b);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        wwh.s(parcel, r);
     }
 }

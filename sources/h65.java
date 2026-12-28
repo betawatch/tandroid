@@ -1,58 +1,153 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h65 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ EditTextBoldCursor c;
+public final class h65 extends tmh {
+    public final RenderNode a = aw1.s();
+    public final RuntimeShader b = ed.d();
+    public int c = -1;
+    public int d = -1;
+    public int e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public final /* synthetic */ i65 i;
 
-    public /* synthetic */ h65(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = editTextBoldCursor;
+    public h65(i65 i65Var) {
+        this.i = i65Var;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        byte b2 = 1;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                m65 m65Var = (m65) obj;
-                if (!z) {
-                    m65Var.i(editTextBoldCursor.getText().toString());
-                }
-                m65Var.m();
-                if (m65Var.B != z) {
-                    m65Var.B = z;
-                    m65Var.m.setPadding(0, 0, z ? an.M(28.0f) : 0, 0);
-                    m65Var.o.animate().cancel();
-                    ImageView imageView = m65Var.o;
-                    if (z) {
-                        imageView.setVisibility(0);
-                        m65Var.o.setAlpha(0.0f);
-                        m65Var.o.setScaleX(0.6f);
-                        m65Var.o.setScaleY(0.6f);
-                        m65Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(c93.h).withEndAction(null).start();
-                    } else {
-                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(c93.h).withEndAction(new d65(m65Var, b2)).start();
-                    }
-                }
-                m65Var.l();
-                break;
-            default:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((vo2) editTextBoldCursor);
-                passcodeActivity.w.setDispatchBackWhenEmpty(true);
-                break;
+    @Override // tmh
+    public final void a(Rect rect, RectF rectF) {
+        float f;
+        float f2;
+        int i;
+        d65 d65Var;
+        int i2;
+        float f3;
+        float f4;
+        int i3;
+        int a;
+        int a2;
+        int f5;
+        int f6;
+        i65 i65Var = this.i;
+        d65 d65Var2 = i65Var.h;
+        int i4 = (d65Var2 == null || !d65Var2.h() || d65Var2.e() <= 0) ? 0 : 1;
+        if (i4 != 0) {
+            int e = d65Var2.e();
+            float f7 = i4 * e;
+            f = i65.k(rectF.left, d65Var2.f(), e) - f7;
+            f2 = i65.k(rectF.top, d65Var2.a(), e) - f7;
+            i = e;
+        } else {
+            f = rectF.left;
+            f2 = rectF.top;
+            i = 1;
         }
+        int i5 = i4;
+        float f8 = f2;
+        float f9 = f - rectF.left;
+        float f10 = f8 - rectF.top;
+        float f11 = i;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f11)) + i5;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f8) / f11)) + i5;
+        if (!i65Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i) {
+            d65Var = d65Var2;
+            f4 = f8;
+            i2 = ceil;
+            f3 = f11;
+            i3 = ceil2;
+        } else {
+            int i6 = i65Var.y;
+            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
+            RuntimeShader runtimeShader = this.b;
+            j65 j65Var = i65Var.H;
+            j65Var.getClass();
+            d65Var = d65Var2;
+            i2 = ceil;
+            f3 = f11;
+            f4 = f8;
+            i3 = ceil2;
+            runtimeShader.setInputShader("alphaMask", i65Var.l(j65Var, height, 0.0f, -1, i));
+            RuntimeShader runtimeShader2 = this.b;
+            j65 j65Var2 = i65Var.I;
+            j65Var2.getClass();
+            runtimeShader2.setInputShader("overlay", i65Var.l(j65Var2, height, 0.0f, i65Var.L, i));
+            this.b.setFloatUniform("background_color_premultiplied", Color.red(i65Var.L) / 255.0f, Color.green(i65Var.L) / 255.0f, Color.blue(i65Var.L) / 255.0f, 1.0f);
+            this.c = rect.width();
+            this.d = rect.height();
+            this.e = i;
+            int i7 = i * i;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr == null || renderEffectArr.length != i7) {
+                this.f = new RenderEffect[i7];
+                this.g = new float[i7];
+                this.h = new float[i7];
+            } else {
+                Arrays.fill(renderEffectArr, (Object) null);
+            }
+        }
+        int i8 = (((i5 == 0 || (a2 = (a = d65Var.a()) % i) == 0) ? 0 : (((a ^ i) >> 31) | 1) > 0 ? a2 : a2 + i) * i) + ((i5 == 0 || (f6 = (f5 = d65Var.f()) % i) == 0) ? 0 : (((f5 ^ i) >> 31) | 1) > 0 ? f6 : f6 + i);
+        float f12 = f9 / f3;
+        float f13 = f10 / f3;
+        RenderEffect renderEffect = this.f[i8];
+        if (renderEffect == null || this.g[i8] != f12 || this.h[i8] != f13) {
+            this.b.setFloatUniform("shader_offset", f12, f13);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
+            this.f[i8] = renderEffect;
+            this.g[i8] = f12;
+            this.h[i8] = f13;
+        }
+        this.a.setPosition(0, 0, i2, i3);
+        this.a.setPivotX(0.0f);
+        this.a.setPivotY(0.0f);
+        this.a.setScaleX(f3);
+        this.a.setScaleY(f3);
+        this.a.setTranslationX(f9);
+        this.a.setTranslationY(f10);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        if (i5 != 0) {
+            i65Var.h.d(f, f4, i, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            i65Var.f.n(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        this.a.endRecording();
+        this.a.setRenderEffect(renderEffect);
+        i65Var.w = false;
+    }
+
+    @Override // tmh
+    public final void b() {
+        this.a.discardDisplayList();
+        this.c = -1;
+    }
+
+    @Override // tmh
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+    }
+
+    @Override // tmh
+    public final boolean d() {
+        return this.a.hasDisplayList();
+    }
+
+    @Override // tmh
+    public final void e(float f) {
+        this.a.setAlpha(f);
     }
 }

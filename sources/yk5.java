@@ -1,81 +1,42 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yk5 implements b06 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public mz5 d;
-    public final long e;
-    public final /* synthetic */ nl5 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yk5 implements ts3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public yk5(nl5 nl5Var, long j) {
-        this.f = nl5Var;
-        this.e = j;
+    public /* synthetic */ yk5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // b06
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // b06
-    public final void L(float f) {
-        this.f.k1.O(this.d, f);
-        a(f);
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        wk5 wk5Var = this.f.I1;
-        if (wk5Var != null) {
-            for (int i = 0; i < wk5Var.getChildCount(); i++) {
-                View childAt = wk5Var.getChildAt(i);
-                if (childAt instanceof bo5) {
-                    bo5 bo5Var = (bo5) childAt;
-                    if (bo5Var.c()) {
-                        xn5 xn5Var = bo5Var.y;
-                        xn5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            an.Y3(xn5Var, true, 1.0f, true, true);
-                        } else {
-                            an.Y3(xn5Var, false, 1.0f, true, true);
+    @Override // ts3
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                zk5 zk5Var = (zk5) this.b;
+                zk5Var.c.removeCallbacks((tne) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                pp7 pp7Var = (pp7) this.c;
+                synchronized (qp7.b) {
+                    LinkedHashMap linkedHashMap = qp7.c;
+                    qp7 qp7Var = (qp7) linkedHashMap.get(str);
+                    if (qp7Var != null) {
+                        qp7Var.a.remove(pp7Var);
+                        if (qp7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            qp7Var.stopWatching();
                         }
                     }
                 }
-            }
+                return;
         }
-    }
-
-    @Override // b06
-    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        an.h3(new zk1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
-    }
-
-    @Override // b06
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // b06
-    public final zs8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // b06
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // b06
-    public final void a0() {
-    }
-
-    @Override // b06
-    public final void U(boolean z, boolean z2) {
     }
 }

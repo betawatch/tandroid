@@ -1,25 +1,129 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class o35 implements q35 {
-    public final /* synthetic */ WeakReference a;
-    public final /* synthetic */ p35 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class o35 {
+    public final TLRPC.TL_premiumGiftOption a;
+    public final ckc b;
+    public final ckc c;
+    public int d;
+    public long e;
+    public long f;
+    public ix8 g;
 
-    public o35(WeakReference weakReference, p35 p35Var) {
-        this.a = weakReference;
-        this.b = p35Var;
+    public o35(ckc ckcVar, ckc ckcVar2) {
+        this.a = null;
+        this.b = ckcVar;
+        this.c = vs8.B(ckcVar2) ? ckcVar2 : null;
     }
 
-    @Override // q35
-    public final void a(n35 n35Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            r35.a().c(this);
-        } else {
-            this.b.a(obj, n35Var, iArr);
+    public final String a() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            ckc ckcVar = this.b;
+            if (ckcVar != null && (y21.b() || ckcVar.store_product == null)) {
+                return ckcVar.currency;
+            }
+        } else if (y21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.currency;
         }
+        ix8 ix8Var = this.g;
+        return ix8Var == null ? "" : ix8Var.a().c;
+    }
+
+    public final int b() {
+        if (this.d == 0) {
+            if (f() == 0) {
+                return 0;
+            }
+            if (this.f != 0) {
+                int f = (int) ((1.0d - (f() / this.f)) * 100.0d);
+                this.d = f;
+                if (f == 0) {
+                    this.d = -1;
+                }
+            }
+        }
+        return this.d;
+    }
+
+    public final String c() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
+        ckc ckcVar;
+        if (y21.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((ckcVar = this.b) != null && ckcVar.store_product == null))) {
+            return ck0.h().e(e(), a());
+        }
+        if (this.g == null) {
+            return "";
+        }
+        ck0.h();
+        return ck0.f(a(), 6, e(), false);
+    }
+
+    public final int d() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.months;
+        }
+        ckc ckcVar = this.b;
+        if (ckcVar != null) {
+            return ckcVar.months;
+        }
+        return 1;
+    }
+
+    public final long e() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            ckc ckcVar = this.b;
+            if (ckcVar != null && (y21.b() || ckcVar.store_product == null)) {
+                return ckcVar.amount;
+            }
+        } else if (y21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.amount;
+        }
+        ix8 ix8Var = this.g;
+        if (ix8Var == null) {
+            return 0L;
+        }
+        return ix8Var.a().b;
+    }
+
+    public final long f() {
+        if (this.e == 0) {
+            long e = e();
+            if (e != 0) {
+                this.e = e / d();
+            }
+        }
+        return this.e;
+    }
+
+    public final long g() {
+        ckc ckcVar = this.c;
+        if (ckcVar != null) {
+            return ckcVar.amount;
+        }
+        return 0L;
+    }
+
+    public final String h() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.store_product;
+        }
+        ckc ckcVar = this.b;
+        if (ckcVar != null) {
+            return ckcVar.store_product;
+        }
+        return null;
+    }
+
+    public o35(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
+        this.a = tL_premiumGiftOption;
+        this.b = null;
+        this.c = null;
     }
 }

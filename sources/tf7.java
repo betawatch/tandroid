@@ -1,151 +1,57 @@
 // default package
 
-import java.util.List;
+import android.content.SharedPreferences;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tf7 implements fe4 {
-    public final fe4 a;
-    public final i4e b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLObject b;
 
-    public tf7(fe4 fe4Var, i4e i4eVar) {
-        this.a = fe4Var;
-        this.b = i4eVar;
+    public /* synthetic */ tf7(TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = tLObject;
     }
 
-    @Override // fe4
-    public final boolean a(int i, long j) {
-        return this.a.a(i, j);
-    }
-
-    @Override // fe4
-    public final void b(long j, long j2, long j3, List list, lz6[] lz6VarArr) {
-        this.a.b(j, j2, j3, list, lz6VarArr);
-    }
-
-    @Override // fe4
-    public final i4e c() {
-        return this.b;
-    }
-
-    @Override // fe4
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override // fe4
-    public final int e(bx4 bx4Var) {
-        return this.a.u(this.b.a(bx4Var));
-    }
-
-    @Override // fe4
-    public final void enable() {
-        this.a.enable();
-    }
-
-    public final boolean equals(Object obj) {
-        if (v(obj) && (obj instanceof tf7)) {
-            return this.b.equals(((tf7) obj).b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof o5d) {
+                    o5d o5dVar = (o5d) tLObject;
+                    if (o5dVar.future_auth_token != null) {
+                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
+                        int i = sharedPreferences.getInt("count", 0);
+                        SerializedData serializedData = new SerializedData(o5dVar.getObjectSize());
+                        o5dVar.serializeToStream(serializedData);
+                        sharedPreferences.edit().putString(emb.j(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        BackupAgent.a();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!(tLObject instanceof a9d)) {
+                    fna.n();
+                    break;
+                } else {
+                    a9d a9dVar = (a9d) tLObject;
+                    String str = a9dVar.countries_langs.data;
+                    int i2 = a9dVar.hash;
+                    fna.e0 = null;
+                    fna.d0 = str;
+                    fna.f0 = i2;
+                    fna.z();
+                    fna.n();
+                    break;
+                }
         }
-        return false;
-    }
-
-    @Override // fe4
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override // fe4
-    public final boolean g(long j, xl2 xl2Var, List list) {
-        return this.a.g(j, xl2Var, list);
-    }
-
-    @Override // fe4
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    @Override // fe4
-    public final bx4 i(int i) {
-        return this.b.d[this.a.j(i)];
-    }
-
-    @Override // fe4
-    public final int j(int i) {
-        return this.a.j(i);
-    }
-
-    @Override // fe4
-    public final int k(long j, List list) {
-        return this.a.k(j, list);
-    }
-
-    @Override // fe4
-    public final void l() {
-        this.a.l();
-    }
-
-    @Override // fe4
-    public final int length() {
-        return this.a.length();
-    }
-
-    @Override // fe4
-    public final int m() {
-        return this.a.m();
-    }
-
-    @Override // fe4
-    public final bx4 n() {
-        return this.b.d[this.a.m()];
-    }
-
-    @Override // fe4
-    public final int o() {
-        return this.a.o();
-    }
-
-    @Override // fe4
-    public final boolean p(int i, long j) {
-        return this.a.p(i, j);
-    }
-
-    @Override // fe4
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // fe4
-    public final Object r() {
-        return this.a.r();
-    }
-
-    @Override // fe4
-    public final void s() {
-        this.a.s();
-    }
-
-    @Override // fe4
-    public final void t() {
-        this.a.t();
-    }
-
-    @Override // fe4
-    public final int u(int i) {
-        return this.a.u(i);
-    }
-
-    public final boolean v(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof tf7) {
-            return this.a.equals(((tf7) obj).a);
-        }
-        return false;
     }
 }

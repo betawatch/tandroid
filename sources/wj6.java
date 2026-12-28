@@ -1,52 +1,46 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wj6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final pge c;
-    public final pge d;
-    public final qge e;
-    public final pge f;
-    public boolean h = false;
+public final /* synthetic */ class wj6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ek6 b;
 
-    public wj6(int i, Object obj, boolean z) {
-        this.a = obj;
-        this.b = i;
-        this.d = new pge(z ? 1.0f : 0.0f);
-        this.c = new pge(i);
-        this.e = new qge();
-        this.f = new pge(0.0f);
-        a(false);
+    public /* synthetic */ wj6(ek6 ek6Var, byte b) {
+        this.a = b;
+        this.b = ek6Var;
     }
 
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof qge) {
-            ((qge) obj).c(z);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ek6 ek6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    ek6Var.getMessagesController().f4((ezc) tLObject, false);
+                    break;
+                }
+                break;
+            case 1:
+                if (tL_error == null) {
+                    ek6Var.getMessagesController().f4((ezc) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                if (!(tLObject instanceof x9d)) {
+                    ek6Var.getClass();
+                    break;
+                } else {
+                    x9d x9dVar = (x9d) tLObject;
+                    ek6Var.getMessagesController().d4(x9dVar.pts, -1, x9dVar.pts_count);
+                    break;
+                }
         }
-    }
-
-    public final RectF b() {
-        qge qgeVar = this.e;
-        RectF rectF = qgeVar.e;
-        rectF.set(qgeVar.a.a, qgeVar.b.a, qgeVar.c.a, qgeVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return lzg.a(this.d.a, 0.0f, 1.0f);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((wj6) obj).b);
     }
 }

@@ -1,24 +1,36 @@
 // default package
 
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class p20 implements AudioManager.OnAudioFocusChangeListener {
-    public final Handler a;
-    public final AudioManager.OnAudioFocusChangeListener b;
+public final class p20 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
 
-    public p20(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
-        this.b = onAudioFocusChangeListener;
-        Looper looper = handler.getLooper();
-        String str = ufe.a;
-        this.a = new Handler(looper, null);
-    }
-
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        ufe.c0(this.a, new bf((Object) this, i, (byte) 4));
+    public final void a(TextureView textureView) {
+        TextureView textureView2 = (TextureView) this.a;
+        if (textureView2 != textureView) {
+            if (textureView2 != null) {
+                ViewParent parent = textureView2.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).removeView((TextureView) this.a);
+                }
+                this.a = null;
+            }
+            this.d = false;
+            this.a = textureView;
+            en3 en3Var = (en3) this.b;
+            if (en3Var != null) {
+                en3Var.a(textureView);
+            }
+        }
     }
 }

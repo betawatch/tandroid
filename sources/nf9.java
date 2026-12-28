@@ -1,33 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class nf9 extends pn9 {
-    public j33 i3;
-    public ag9 j3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class nf9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RecyclerView b;
 
-    @Override // pn9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        if (this.j3 != null) {
-            canvas2 = canvas;
-            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-        } else {
-            canvas2 = canvas;
-            i = -1;
-        }
-        j33 j33Var = this.i3;
-        if (j33Var != null) {
-            j33Var.x(canvas2);
-        }
-        super.dispatchDraw(canvas2);
-        ag9 ag9Var = this.j3;
-        if (ag9Var != null) {
-            ag9Var.x(canvas2);
-            canvas2.restoreToCount(i);
+    public /* synthetic */ nf9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.K) {
+                        recyclerView.requestLayout();
+                        break;
+                    } else if (!recyclerView.P) {
+                        recyclerView.s();
+                        break;
+                    } else {
+                        recyclerView.O = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                tf9 tf9Var = recyclerView.g0;
+                if (tf9Var != null) {
+                    tf9Var.m();
+                }
+                recyclerView.E0 = false;
+                break;
         }
     }
 }

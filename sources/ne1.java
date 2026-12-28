@@ -1,35 +1,46 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import androidx.car.app.model.CarIconSpan;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ClickableSpan;
+import androidx.car.app.model.DistanceSpan;
+import androidx.car.app.model.DurationSpan;
+import androidx.car.app.model.ForegroundCarColorSpan;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ne1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qe1 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ne1 {
+    public static final ne1 b;
+    public final HashSet a;
 
-    public /* synthetic */ ne1(qe1 qe1Var, byte b) {
-        this.a = b;
-        this.b = qe1Var;
+    static {
+        new ne1(Collections.EMPTY_LIST);
+        new ne1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new ne1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
+        new ne1(Arrays.asList(ForegroundCarColorSpan.class));
+        b = new ne1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
+        new ne1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
+        new ne1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new ne1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qe1 qe1Var = this.b;
-        switch (b) {
-            case 0:
-                if (qe1Var.r1) {
-                    qe1Var.r1 = false;
-                    qe1Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                qe1Var.setVisibility(8);
-                break;
+    public ne1(List list) {
+        this.a = new HashSet(list);
+    }
+
+    public final void a(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
+            if (!this.a.contains(cls)) {
+                ji6.l("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                return;
+            }
         }
     }
 }

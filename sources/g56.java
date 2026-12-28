@@ -1,55 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g56 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ on9 h;
+public final class g56 extends z38 {
+    private Path r3;
+    public final /* synthetic */ rk8 s3;
 
-    public /* synthetic */ g56(on9 on9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.h = on9Var;
-        this.b = user;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g56(rk8 rk8Var, Context context) {
+        super(context);
+        this.s3 = rk8Var;
+        this.r3 = new Path();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        bqd bqdVar;
-        byte b = this.a;
-        on9 on9Var = this.h;
-        switch (b) {
-            case 0:
-                q56 q56Var = ((l56) on9Var).c;
-                xld.b(q56Var.getContext(), q56Var.a, -q56Var.Z1, this.b, this.c, this.d, this.e, this.f, q56Var.K0);
-                break;
-            case 1:
-                ProfileActivity profileActivity = ((c89) on9Var).e;
-                Activity parentActivity = profileActivity.getParentActivity();
-                i = ((e) profileActivity).currentAccount;
-                long a = profileActivity.a();
-                bqdVar = ((e) profileActivity).resourceProvider;
-                xld.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, bqdVar);
-                break;
-            default:
-                t0b t0bVar = ((hza) on9Var).f;
-                xld.b(t0bVar.getContext(), t0bVar.k1.getCurrentAccount(), t0bVar.c1, this.b, this.c, this.d, this.e, this.f, t0bVar.u1);
-                break;
-        }
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.s3.getBarView();
+        RectF rectF = nm.P;
+        rectF.set(nm.Y1(r0.s1, barView.getLeft() - getLeft(), 0), nm.Y1(r0.s1, barView.getTop() - getTop(), 0), nm.Y1(r0.s1, barView.getRight() - getLeft(), getWidth()), nm.Y1(r0.s1, barView.getBottom() - getTop(), getHeight()));
+        this.r3.rewind();
+        this.r3.addRoundRect(rectF, nm.M(32.0f), nm.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.r3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

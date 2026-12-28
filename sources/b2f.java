@@ -1,30 +1,34 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b2f implements OnFailureListener {
+public final /* synthetic */ class b2f implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y71 b;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    public /* synthetic */ b2f(y71 y71Var, byte b) {
+    public /* synthetic */ b2f(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = y71Var;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        y71 y71Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                lk4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                y71Var.setLoading(false);
+                twoStepVerificationActivity.L0();
                 break;
             default:
-                lk4.d("wear-auth: /token send failed: " + exc.getMessage());
-                y71Var.setLoading(false);
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    nm.J3(twoStepVerificationActivity.r);
+                    break;
+                }
                 break;
         }
     }

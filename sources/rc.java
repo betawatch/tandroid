@@ -1,36 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wc b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class rc {
+    public final float a;
+    public final fj2 b;
+    public final fj2 c;
 
-    public /* synthetic */ rc(wc wcVar, byte b) {
-        this.a = b;
-        this.b = wcVar;
+    public rc(float f) {
+        this.a = f;
+        this.b = a(10.0f * f, new qc(f, (byte) 0));
+        this.c = a(4.0f * f, new qc(f, (byte) 1));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wc wcVar = this.b;
-        switch (b) {
-            case 0:
-                wcVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wcVar.invalidate();
-                break;
-            case 1:
-                wcVar.f(valueAnimator);
-                break;
-            case 2:
-                wcVar.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            default:
-                wcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
+    public static fj2 a(float f, qc qcVar) {
+        float pow;
+        float[] fArr = new float[32];
+        int[] iArr = new int[32];
+        for (int i = 0; i < 32; i++) {
+            fArr[i] = (i * f) / 31.0f;
+            switch (qcVar.a) {
+                case 0:
+                    pow = (float) Math.pow(Math.max(0.0d, 1.0d - (r4 / (qcVar.b * 10.0f))), 2.2d);
+                    break;
+                default:
+                    pow = (((float) Math.exp((-r4) / (qcVar.b * 0.9f))) - 0.011743626f) / 0.9882564f;
+                    break;
+            }
+            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), yv7.d4, yv7.d4, yv7.d4);
         }
+        return new fj2(fArr, iArr, (byte) 4);
     }
 }

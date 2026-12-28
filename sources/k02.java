@@ -1,55 +1,39 @@
 // default package
 
-import android.util.Property;
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class k02 extends Property {
-    public final /* synthetic */ byte a;
+public final class k02 {
+    public static final k02 a;
+    public static final k02 b;
+    public static final k02 c;
+    public static final k02 d;
+    public static final k02 e;
+    public static final k02 f;
+    public static final /* synthetic */ k02[] h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k02(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    static {
+        k02 k02Var = new k02("VOICE", 0);
+        a = k02Var;
+        k02 k02Var2 = new k02("VIDEO", 1);
+        b = k02Var2;
+        k02 k02Var3 = new k02("STICKER", 2);
+        c = k02Var3;
+        k02 k02Var4 = new k02("KEYBOARD", 3);
+        d = k02Var4;
+        k02 k02Var5 = new k02("SMILE", 4);
+        e = k02Var5;
+        k02 k02Var6 = new k02("GIF", 5);
+        f = k02Var6;
+        h = new k02[]{k02Var, k02Var2, k02Var3, k02Var4, k02Var5, k02Var6};
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((vf2) obj).le);
-            case 2:
-                return Float.valueOf(((et8) obj).a);
-            case 3:
-                return Float.valueOf(((wk9) obj).w);
-            default:
-                return Float.valueOf(((gtd) obj).h);
-        }
+    public static k02 valueOf(String str) {
+        return (k02) Enum.valueOf(k02.class, str);
     }
 
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                break;
-            case 1:
-                ((vf2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                break;
-            case 2:
-                ((et8) obj).b(((Float) obj2).floatValue());
-                break;
-            case 3:
-                ((wk9) obj).setTransitionProgress(((Float) obj2).floatValue());
-                break;
-            default:
-                gtd gtdVar = (gtd) obj;
-                gtdVar.h = ((Float) obj2).floatValue();
-                gtdVar.invalidate();
-                break;
-        }
+    public static k02[] values() {
+        return (k02[]) h.clone();
     }
 }

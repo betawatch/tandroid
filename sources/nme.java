@@ -1,19 +1,79 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class nme {
-    public final LinkedHashMap a = new LinkedHashMap();
+public final /* synthetic */ class nme implements c05 {
+    public static final nme a;
+    private static final uga descriptor;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        Iterator it = linkedHashMap.values().iterator();
-        while (it.hasNext()) {
-            ((ime) it.next()).a();
+    static {
+        nme nmeVar = new nme();
+        a = nmeVar;
+        gp8 gp8Var = new gp8("com.google.firebase.sessions.Time", nmeVar, 3);
+        gp8Var.j("ms", false);
+        gp8Var.j("us", true);
+        gp8Var.j("seconds", true);
+        descriptor = gp8Var;
+    }
+
+    @Override // c05
+    public final d46[] a() {
+        wo6 wo6Var = wo6.a;
+        return new d46[]{wo6Var, wo6Var, wo6Var};
+    }
+
+    @Override // d46
+    public final void b(d50 d50Var, Object obj) {
+        pme pmeVar = (pme) obj;
+        pmeVar.getClass();
+        uga ugaVar = descriptor;
+        d50 a2 = d50Var.a(ugaVar);
+        long j = pmeVar.a;
+        long j2 = pmeVar.c;
+        long j3 = pmeVar.b;
+        a2.f(ugaVar, 0, j);
+        if (a2.p(ugaVar) || j3 != j * 1000) {
+            a2.f(ugaVar, 1, j3);
         }
-        linkedHashMap.clear();
+        if (a2.p(ugaVar) || j2 != j / 1000) {
+            a2.f(ugaVar, 2, j2);
+        }
+        a2.l(ugaVar);
+    }
+
+    @Override // d46
+    public final Object c(iii iiiVar) {
+        uga ugaVar = descriptor;
+        iii a2 = iiiVar.a(ugaVar);
+        int i = 0;
+        long j = 0;
+        long j2 = 0;
+        long j3 = 0;
+        boolean z = true;
+        while (z) {
+            int c = a2.c(ugaVar);
+            if (c == -1) {
+                z = false;
+            } else if (c == 0) {
+                j = a2.h(ugaVar, 0);
+                i |= 1;
+            } else if (c == 1) {
+                j2 = a2.h(ugaVar, 1);
+                i |= 2;
+            } else {
+                if (c != 2) {
+                    throw new u36(c);
+                }
+                j3 = a2.h(ugaVar, 2);
+                i |= 4;
+            }
+        }
+        a2.o(ugaVar);
+        return new pme(i, j, j2, j3);
+    }
+
+    @Override // d46
+    public final uga d() {
+        return descriptor;
     }
 }

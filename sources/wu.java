@@ -1,41 +1,46 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.ui.o;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wu implements wt8, fn9, m8 {
-    public final /* synthetic */ o a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wu implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ uv7 d;
 
-    public /* synthetic */ wu(o oVar) {
-        this.a = oVar;
+    public /* synthetic */ wu(gj7 gj7Var, long j, int i) {
+        this.d = gj7Var;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // wt8
-    public final void b(float[] fArr) {
-        o oVar = this.a;
-        fArr[0] = oVar.N0;
-        fArr[1] = oVar.y0[0].b.getMeasuredHeight();
-    }
-
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        if (!(view instanceof fx)) {
-            return false;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        uv7 uv7Var = this.d;
+        switch (b) {
+            case 0:
+                nm.h3(new xd7(uv7Var, (Object) tLObject, this.c, this.b, (byte) 2));
+                break;
+            default:
+                gj7 gj7Var = (gj7) uv7Var;
+                gj7Var.q5.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                    break;
+                }
+                break;
         }
-        xy xyVar = ((fx) view).n;
-        this.a.X(xyVar.a.articles.get(xyVar.b).url);
-        return true;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        o oVar;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (oVar = this.a).L) != null && o8Var.isShowing()) {
-            oVar.L.d(true);
-        }
+    public /* synthetic */ wu(l lVar, int i, long j) {
+        this.d = lVar;
+        this.c = i;
+        this.b = j;
     }
 }

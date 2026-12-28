@@ -1,29 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l74 extends xq {
-    public final /* synthetic */ i94 c;
+public interface l74 {
+    void A(n74 n74Var);
 
-    public l74(i94 i94Var) {
-        this.c = i94Var;
-    }
+    void B(boolean z);
 
-    @Override // xq
-    public final int i(int i) {
-        i94 i94Var = this.c;
-        t74 t74Var = i94Var.V;
-        k74 k74Var = i94Var.U;
-        un9 adapter = i94Var.T.getAdapter();
-        i84 i84Var = i94Var.W;
-        if (adapter == i84Var) {
-            int d = i84Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return k74Var.J;
-            }
-        } else if ((i94Var.h0 && i == 0) || i == t74Var.d || i == t74Var.c || i == t74Var.f || t74Var.r.indexOfKey(i) >= 0 || t74Var.w.indexOfKey(i) >= 0) {
-            return k74Var.J;
-        }
-        return 1;
-    }
+    void C();
+
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(n74 n74Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(n74 n74Var);
+
+    void x();
 }

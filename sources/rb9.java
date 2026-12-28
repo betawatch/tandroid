@@ -1,30 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rb9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ub9 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-    public /* synthetic */ rb9(ub9 ub9Var, int i, byte b) {
-        this.a = b;
-        this.b = ub9Var;
-        this.c = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rb9 extends cg0 {
+    public final /* synthetic */ boolean K;
+    public final /* synthetic */ sb9 L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public rb9(sb9 sb9Var, Context context, int i) {
+        super(context);
+        this.L = sb9Var;
+        this.K = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ub9 ub9Var = this.b;
-        switch (b) {
-            case 0:
-                ub9Var.b.f(i, ub9Var.d.i(i));
-                break;
-            default:
-                ub9Var.b.f(i, ub9Var.d.i(i));
-                break;
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        sb9 sb9Var = this.L;
+        q92 q92Var = sb9Var.I;
+        ac7 ac7Var = sb9.L;
+        if (!this.K) {
+            super.onDraw(canvas);
+        } else {
+            q92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            teb.h(sb9Var.H, canvas, getImageReceiver(), q92Var);
         }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.L.I.a(this, motionEvent);
     }
 }

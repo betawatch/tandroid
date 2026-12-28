@@ -1,37 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ht9 extends c8 {
-    public final int e0;
-    public long f0;
-    public ft9 g0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ht9 {
+    public final ft9 a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final it9 e;
+    public int f;
+    public int g;
+    public it9 h;
 
-    public ht9(int i, bqd bqdVar, Context context) {
-        super(0, bqdVar, context, false, false);
-        this.e0 = i;
-        setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
-        int i2 = fqd.y8;
-        int i3 = fqd.z8;
-        c(i2, i3);
-        h(fqd.u0(i3, bqdVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(an.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new ke(this, (byte) 16));
+    public ht9(ft9 ft9Var, ArrayList arrayList, int i, int i2, it9 it9Var, int i3, int i4, it9 it9Var2) {
+        this.a = ft9Var;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = it9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = it9Var2;
     }
 
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = an.M(250.0f);
+    public final TL_iv.RichText a(int i) {
+        int i2 = i == this.c ? this.d : 0;
+        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
+        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
+    }
+
+    public final it9 b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        ft9 ft9Var = this.a;
+        if (i != i2) {
+            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+            IdentityHashMap identityHashMap = new IdentityHashMap();
+            return new it9(richText, identityHashMap, ft9Var.o(richText, 0, identityHashMap).length(), 0);
+        }
+        it9 it9Var = this.h;
+        if (it9Var != null) {
+            return it9Var;
+        }
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        it9 it9Var2 = new it9(richText2, identityHashMap2, ft9Var.o(richText2, 0, identityHashMap2).length(), 0);
+        this.h = it9Var2;
+        return it9Var2;
     }
 }

@@ -1,31 +1,30 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class cmd {
-    public final hg4[] a;
-    public final boolean b;
-    public final char c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cmd extends TLMethod {
+    public h3c id;
+    public boolean unsave;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cmd(hg4[] hg4VarArr, boolean z, int i) {
-        this.a = hg4VarArr;
-        boolean z2 = false;
-        if (hg4VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (d4d) TLObject.TLdeserialize("account.SavedRingtone", i != -1222230163 ? i != 523271863 ? null : new f4d() : new e4d(), inputSerializedData, i, z);
     }
 
-    public static bmd b() {
-        bmd bmdVar = new bmd();
-        bmdVar.b = true;
-        bmdVar.d = (char) 0;
-        return bmdVar;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.saveRingtone";
     }
 
-    public abstract void c(rb5 rb5Var, TaskCompletionSource taskCompletionSource);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1038768899);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
+    }
 }

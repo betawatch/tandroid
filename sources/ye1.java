@@ -1,376 +1,245 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkRequest;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ye1 extends View {
-    public Layout.Alignment H;
-    public int I;
-    public float J;
-    public float K;
-    public float L;
-    public int M;
-    public float N;
-    public float O;
-    public float P;
-    public final StaticLayout[] Q;
-    public final String[] R;
-    public final float[] S;
-    public long T;
-    public xe1 U;
-    public String V;
-    public String W;
-    public final xe1[] a;
-    public ege a0;
-    public final Paint b;
-    public ege b0;
-    public final TextPaint c;
-    public xe1 d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ye1 {
+    public static final el6 l = new el6("CastContext", null);
+    public static final Object m = new Object();
+    public static volatile ye1 n;
+    public final Context a;
+    public final v9g b;
+    public final hia c;
+    public final i8g d;
+    public final bf1 e;
+    public final hf4 f;
+    public final y8g g;
+    public final adg h;
+    public final List i;
+    public final dgg j;
+    public final n9g k;
 
-    public ye1(Context context) {
-        super(context);
-        this.a = new xe1[]{new xe1(this, -1), new xe1(this, 1)};
-        this.b = new Paint(1);
-        this.c = new TextPaint(1);
-        this.s = 1.0f;
-        this.H = Layout.Alignment.ALIGN_CENTER;
-        this.I = -1;
-        this.Q = new StaticLayout[2];
-        this.R = new String[2];
-        this.S = new float[4];
-    }
-
-    public static float c(float f, float f2, float f3) {
-        return Utilities.i((f - f2) / (f3 - f2), 1.0f, 0.0f);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x006b, code lost:
-    
-        if (r9[r8 + 1] == r7.getTextSize()) goto L21;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Canvas canvas, int i, String str, xe1 xe1Var, float f, float f2, float f3, float f4, float f5) {
-        if (TextUtils.isEmpty(str) || f5 <= 0.0f || f4 <= 0.0f) {
-            return;
-        }
-        int q1 = fqd.q1(f5, this.I);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(q1);
-        float f6 = this.J;
-        if (f6 > 0.0f) {
-            textPaint.setShadowLayer(f6, this.K, this.L, fqd.q1(f5 * f5, this.M));
+    public ye1(Context context, bf1 bf1Var, List list, ueg uegVar, hf4 hf4Var) {
+        zag zagVar;
+        wcg wcgVar;
+        LinkProperties linkProperties;
+        this.a = context;
+        this.e = bf1Var;
+        this.f = hf4Var;
+        this.i = list;
+        this.h = new adg(context);
+        this.j = uegVar.e;
+        if (TextUtils.isEmpty(bf1Var.a)) {
+            this.k = null;
         } else {
-            textPaint.clearShadowLayer();
+            this.k = new n9g(context, bf1Var, uegVar);
         }
-        int max = Math.max(1, (int) Math.ceil(f4));
-        StaticLayout[] staticLayoutArr = this.Q;
-        StaticLayout staticLayout = staticLayoutArr[i];
-        float[] fArr = this.S;
-        String[] strArr = this.R;
-        if (staticLayout != null && str.equals(strArr[i])) {
-            int i2 = i << 1;
-            if (fArr[i2] == max) {
+        HashMap hashMap = new HashMap();
+        n9g n9gVar = this.k;
+        if (n9gVar != null) {
+            hashMap.put(n9gVar.b, n9gVar.c);
+        }
+        byte b = 1;
+        if (list != null) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                n9g n9gVar2 = (n9g) it.next();
+                dvh.i(n9gVar2, "Additional SessionProvider must not be null.");
+                String str = n9gVar2.b;
+                dvh.g(str, "Category for SessionProvider must not be null or empty string.");
+                dvh.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
+                hashMap.put(str, n9gVar2.c);
             }
         }
-        strArr[i] = str;
-        int i3 = i << 1;
-        fArr[i3] = max;
-        fArr[i3 + 1] = textPaint.getTextSize();
-        staticLayoutArr[i] = StaticLayout.Builder.obtain(str, 0, str.length(), textPaint, max).setAlignment(this.H).setBreakStrategy(0).setHyphenationFrequency(0).setIncludePad(true).setMaxLines(3).build();
-        StaticLayout staticLayout2 = staticLayoutArr[i];
-        float O = an.O(14.0f) / Math.max(1.0f, textPaint.getTextSize());
-        float f7 = (-staticLayout2.getWidth()) / 2.0f;
-        float f8 = (-staticLayout2.getHeight()) / 2.0f;
-        float V1 = an.V1(this.s, O, f);
-        canvas.save();
-        canvas.translate(an.V1(this.e, xe1Var.f.isEmpty() ? this.e : xe1Var.f.centerX(), f), an.V1(this.f, xe1Var.a(), f));
-        canvas.rotate(an.V1(this.r, 0.0f, f));
-        canvas.scale(V1, V1);
-        canvas.translate(an.V1(f2, f7, f), an.V1(f3, f8, f));
-        staticLayout2.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void b() {
-        if (this.U == null) {
-            return;
-        }
-        this.U = null;
-        for (xe1 xe1Var : this.a) {
-            xe1Var.i = null;
-            go goVar = xe1Var.e;
-            vmd vmdVar = xe1Var.h;
-            goVar.f(true, vmdVar == null ? 0.0f : vmdVar.j() + an.M(31.0f) + an.M(31.0f));
-        }
-        ege egeVar = this.b0;
-        if (egeVar != null) {
-            egeVar.a(Float.valueOf(1.0f));
-        }
-        invalidate();
-    }
-
-    public final void d(float f, float f2, float f3, float f4, float f5, float f6, TextPaint textPaint, int i, float f7, float f8, float f9, Layout.Alignment alignment) {
-        boolean z = (this.e == f && this.f == f2 && this.h == f3 && this.n == f4) ? false : true;
-        this.e = f;
-        this.f = f2;
-        this.h = f3;
-        this.n = f4;
-        this.r = f5;
-        this.s = f6;
-        this.w = f7;
-        this.x = f8;
-        this.y = f9;
-        if (alignment != null && alignment != this.H) {
-            this.H = alignment;
-            StaticLayout[] staticLayoutArr = this.Q;
-            staticLayoutArr[1] = null;
-            staticLayoutArr[0] = null;
-        }
-        this.I = i;
-        TextPaint textPaint2 = this.c;
-        textPaint2.set(textPaint);
-        textPaint2.setTextAlign(Paint.Align.LEFT);
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.J = textPaint.getShadowLayerRadius();
-            this.K = textPaint.getShadowLayerDx();
-            this.L = textPaint.getShadowLayerDy();
-            this.M = textPaint.getShadowLayerColor();
-        } else {
-            this.J = 0.0f;
-        }
-        if (z || this.U != null) {
-            invalidate();
-        }
-    }
-
-    public final void e(CharSequence charSequence, CharSequence charSequence2) {
-        if (this.U != null) {
-            return;
-        }
-        xe1[] xe1VarArr = this.a;
-        xe1VarArr[0].b(charSequence == null ? null : charSequence.toString());
-        xe1VarArr[1].b(charSequence2 != null ? charSequence2.toString() : null);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        boolean z2;
-        xe1[] xe1VarArr;
-        xe1 xe1Var;
-        float f6;
-        float c;
-        Canvas canvas2 = canvas;
-        boolean z3 = true;
-        boolean z4 = this.U != null;
-        float f7 = 1.0f;
-        if (z4) {
-            float elapsedRealtime = (SystemClock.elapsedRealtime() - this.T) / 320.0f;
-            if (elapsedRealtime >= 1.0f) {
-                b();
-                f = 1.0f;
-                z = false;
-            } else {
-                float interpolation = c93.h.getInterpolation(elapsedRealtime);
-                ege egeVar = this.b0;
-                if (egeVar != null) {
-                    egeVar.a(Float.valueOf(interpolation));
-                }
-                invalidate();
-                z = z4;
-                f = interpolation;
-            }
-        } else {
-            z = z4;
-            f = 1.0f;
-        }
-        xe1[] xe1VarArr2 = this.a;
-        int length = xe1VarArr2.length;
-        int i = 0;
-        while (i < length) {
-            xe1 xe1Var2 = xe1VarArr2[i];
-            go goVar = xe1Var2.d;
-            go goVar2 = xe1Var2.e;
-            Drawable drawable = xe1Var2.b;
-            RectF rectF = xe1Var2.f;
-            float f8 = f7;
-            float e = goVar.e(xe1Var2.h != null ? z3 : false);
-            vmd vmdVar = xe1Var2.h;
-            float j = vmdVar == null ? 0.0f : vmdVar.j() + an.M(31.0f) + an.M(31.0f);
-            if (z) {
-                float f9 = xe1Var2.k ? xe1Var2.j : j;
-                if (xe1Var2.h == null) {
-                    j = xe1Var2.j;
-                }
-                f3 = an.V1(f9, j, f);
-                goVar2.f(z3, f3);
-                if (xe1Var2 == this.U) {
-                    f2 = 0.0f;
-                    c = f8 - c(f, 0.0f, 0.25f);
-                    f5 = c(f, 0.5f, f8);
+        bf1Var.J = new pyh(1);
+        try {
+            v9g a = c9g.a(context, bf1Var, uegVar, hashMap);
+            this.b = a;
+            try {
+                l9g l9gVar = (l9g) a;
+                Parcel T = l9gVar.T(l9gVar.R(), 6);
+                IBinder readStrongBinder = T.readStrongBinder();
+                if (readStrongBinder == null) {
+                    zagVar = null;
                 } else {
-                    f2 = 0.0f;
-                    c = f8 - c(f, 0.0f, 0.4f);
-                    f5 = c(f, 0.75f, f8);
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
+                    zagVar = queryLocalInterface instanceof zag ? (zag) queryLocalInterface : new zag(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
                 }
-                f4 = c;
-            } else {
-                f2 = 0.0f;
-                f3 = goVar2.f(e <= 0.0f ? z3 : false, j);
-                f4 = 0.0f;
-                f5 = 1.0f;
+                T.recycle();
+                this.d = new i8g(zagVar);
+                try {
+                    l9g l9gVar2 = (l9g) a;
+                    Parcel T2 = l9gVar2.T(l9gVar2.R(), 5);
+                    IBinder readStrongBinder2 = T2.readStrongBinder();
+                    if (readStrongBinder2 == null) {
+                        wcgVar = null;
+                    } else {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
+                        wcgVar = queryLocalInterface2 instanceof wcg ? (wcg) queryLocalInterface2 : new wcg(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
+                    }
+                    T2.recycle();
+                    hia hiaVar = new hia(wcgVar, context);
+                    this.c = hiaVar;
+                    dvh.g("PrecacheManager", "The log tag cannot be null or empty.");
+                    dgg dggVar = this.j;
+                    if (dggVar != null) {
+                        dggVar.f = hiaVar;
+                        dggVar.c.post(new ofg(dggVar, b));
+                    }
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
+                    sqg sqgVar = new sqg(context, newFixedThreadPool instanceof nei ? (nei) newFixedThreadPool : newFixedThreadPool instanceof ScheduledExecutorService ? new afi((ScheduledExecutorService) newFixedThreadPool) : new nei(newFixedThreadPool));
+                    dvh.g("BaseNetUtils", "The log tag cannot be null or empty.");
+                    ConnectivityManager connectivityManager = sqgVar.c;
+                    sqg.j.b("Start monitoring connectivity changes", new Object[0]);
+                    if (!sqgVar.f && connectivityManager != null && pe.b(sqgVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
+                        Network activeNetwork = connectivityManager.getActiveNetwork();
+                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
+                            sqgVar.a(activeNetwork, linkProperties);
+                        }
+                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), sqgVar.b);
+                        sqgVar.f = true;
+                    }
+                    y8g y8gVar = new y8g();
+                    this.g = y8gVar;
+                    try {
+                        l9g l9gVar3 = (l9g) a;
+                        Parcel R = l9gVar3.R();
+                        pig.d(R, y8gVar);
+                        l9gVar3.V(R, 3);
+                        y8gVar.b.add(this.h.a);
+                        if (!DesugarCollections.unmodifiableList(bf1Var.x).isEmpty()) {
+                            el6 el6Var = l;
+                            Log.i(el6Var.a, el6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
+                            adg adgVar = this.h;
+                            List unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
+                            adgVar.getClass();
+                            adg.f.b(rh4.p(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
+                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
+                            Iterator it2 = unmodifiableList.iterator();
+                            while (it2.hasNext()) {
+                                linkedHashSet.add(k5i.a((String) it2.next()));
+                            }
+                            adg.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(adgVar.c.keySet())), new Object[0]);
+                            HashMap hashMap2 = new HashMap();
+                            synchronized (adgVar.c) {
+                                for (String str2 : linkedHashSet) {
+                                    rcg rcgVar = (rcg) adgVar.c.get(k5i.a(str2));
+                                    if (rcgVar != null) {
+                                        hashMap2.put(str2, rcgVar);
+                                    }
+                                }
+                                adgVar.c.clear();
+                                adgVar.c.putAll(hashMap2);
+                            }
+                            adg.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(adgVar.c.keySet())), new Object[0]);
+                            synchronized (adgVar.d) {
+                                adgVar.d.clear();
+                                adgVar.d.addAll(linkedHashSet);
+                            }
+                            adgVar.m();
+                        }
+                        hf4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new zfg(this));
+                        xee b2 = yee.b();
+                        b2.a = new afe(hf4Var, new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"}, (byte) 16);
+                        b2.c = new sc4[]{bhg.d};
+                        b2.b = false;
+                        b2.d = (char) 8427;
+                        hf4Var.e(0, b2.a()).addOnSuccessListener(new pef(this));
+                    } catch (RemoteException e) {
+                        as3.e("Failed to call addAppVisibilityListener", e);
+                        throw null;
+                    }
+                } catch (RemoteException e2) {
+                    as3.e("Failed to call getSessionManagerImpl", e2);
+                    throw null;
+                }
+            } catch (RemoteException e3) {
+                as3.e("Failed to call getDiscoveryManagerImpl", e3);
+                throw null;
             }
-            if (e <= f2 || f3 <= f2) {
-                z2 = z;
-                xe1VarArr = xe1VarArr2;
-                rectF.setEmpty();
-            } else {
-                float a = xe1Var2.a();
-                float M = an.M(30.0f);
-                float f10 = f3 / 2.0f;
-                float f11 = f4;
-                float i2 = Utilities.i(this.e, (getWidth() - an.M(8.0f)) - f10, an.M(8.0f) + f10);
-                float f12 = M / 2.0f;
-                z2 = z;
-                float f13 = i2 + f10;
-                xe1VarArr = xe1VarArr2;
-                rectF.set(i2 - f10, a - f12, f13, a + f12);
-                float V1 = an.V1(0.8f, 1.0f, e) * xe1Var2.c.a(0.04f);
-                canvas2.save();
-                canvas2.scale(V1, V1, i2, a);
-                int q1 = fqd.q1(e, -1946157056);
-                Paint paint = this.b;
-                paint.setColor(q1);
-                canvas2.drawRoundRect(rectF, f12, f12, paint);
-                int M2 = an.M(14.0f);
-                drawable.setAlpha((int) (217.0f * e));
-                int i3 = 0;
-                while (i3 < 2) {
-                    int M3 = (int) (i3 == 0 ? rectF.left + an.M(10.0f) : (rectF.right - an.M(10.0f)) - M2);
-                    int i4 = (int) (a - (M2 / 2.0f));
-                    int i5 = M2;
-                    drawable.setBounds(M3, i4, M3 + M2, i4 + i5);
-                    drawable.draw(canvas2);
-                    i3++;
-                    M2 = i5;
-                }
-                canvas2.save();
-                canvas2.clipRect(rectF.left + an.M(24.0f), rectF.top, rectF.right - an.M(24.0f), rectF.bottom);
-                vmd vmdVar2 = xe1Var2.i;
-                if (vmdVar2 == null) {
-                    xe1Var = xe1Var2;
-                    f6 = 0.0f;
-                } else if (f11 > 0.0f) {
-                    xe1Var = xe1Var2;
-                    f6 = 0.0f;
-                    vmdVar2.c(i2 - (vmdVar2.j() / 2.0f), a, e * 0.85f * f11, -1, canvas);
-                } else {
-                    xe1Var = xe1Var2;
-                    f6 = 0.0f;
-                }
-                vmd vmdVar3 = xe1Var.h;
-                if (vmdVar3 != null && f5 > f6) {
-                    vmdVar3.c(i2 - (vmdVar3.j() / 2.0f), a, e * 0.85f * f5, -1, canvas);
-                }
-                canvas.restore();
-                canvas.restore();
-            }
-            i++;
-            canvas2 = canvas;
-            z = z2;
-            xe1VarArr2 = xe1VarArr;
-            z3 = true;
-            f7 = 1.0f;
-        }
-        xe1[] xe1VarArr3 = xe1VarArr2;
-        if (z) {
-            xe1 xe1Var3 = this.U;
-            xe1 xe1Var4 = xe1VarArr3[xe1Var3 == xe1VarArr3[0] ? (char) 1 : (char) 0];
-            a(canvas, 0, this.V, xe1Var3, 1.0f - f, this.w, this.x, this.y, c(f, 0.0f, 0.25f));
-            a(canvas, 1, this.W, xe1Var4, f, this.N, this.O, this.P, 1.0f - c(f, 0.75f, 1.0f));
+        } catch (RemoteException e4) {
+            as3.e("Failed to call newCastContextImpl", e4);
+            throw null;
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i != i3) {
-            for (xe1 xe1Var : this.a) {
-                String str = xe1Var.g;
-                xe1Var.g = null;
-                xe1Var.h = null;
-                xe1Var.b(str);
+    public static ye1 c(Context context) {
+        dvh.e("Must be called from the main thread.");
+        if (n == null) {
+            synchronized (m) {
+                if (n == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    ChromecastOptionsProvider d = d(applicationContext);
+                    bf1 castOptions = d.getCastOptions(applicationContext);
+                    hf4 hf4Var = new hf4(applicationContext, hf4.u, jp.g, s75.c);
+                    try {
+                        n = new ye1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new ueg(applicationContext, q27.d(applicationContext), castOptions, hf4Var), hf4Var);
+                    } catch (nn7 e) {
+                        throw new RuntimeException(e);
+                    }
+                }
             }
+        }
+        return n;
+    }
+
+    public static ChromecastOptionsProvider d(Context context) {
+        try {
+            cl0 a = a1g.a(context);
+            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+            if (bundle == null) {
+                l.c(new Object[0]);
+            }
+            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
+            if (string != null) {
+                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
+            }
+            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
+        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
+            as3.e("Failed to initialize CastContext.", e);
+            return null;
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ege egeVar;
-        if (motionEvent.getAction() == 0) {
-            this.d = null;
-            for (xe1 xe1Var : this.a) {
-                if (xe1Var.h != null && xe1Var.f.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.d = xe1Var;
-                    xe1Var.c.c(true);
-                    return true;
-                }
-            }
-        } else if (this.d != null) {
-            if (motionEvent.getAction() == 2) {
-                if (!this.d.f.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.d.c.c(false);
-                    this.d = null;
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                xe1 xe1Var2 = this.d;
-                this.d = null;
-                xe1Var2.c.c(false);
-                if (motionEvent.getAction() == 1 && (egeVar = this.a0) != null) {
-                    egeVar.a(Integer.valueOf(xe1Var2.a));
-                }
-            }
-            return true;
+    public final i27 a() {
+        dvh.e("Must be called from the main thread.");
+        try {
+            l9g l9gVar = (l9g) this.b;
+            Parcel T = l9gVar.T(l9gVar.R(), 1);
+            Bundle bundle = (Bundle) pig.a(T, Bundle.CREATOR);
+            T.recycle();
+            return i27.b(bundle);
+        } catch (RemoteException e) {
+            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", v9g.class.getSimpleName());
+            return null;
         }
-        return false;
     }
 
-    public void setOnClick(ege egeVar) {
-        this.a0 = egeVar;
-    }
-
-    public void setOnSwitchProgress(ege egeVar) {
-        this.b0 = egeVar;
+    public final hia b() {
+        dvh.e("Must be called from the main thread.");
+        return this.c;
     }
 }

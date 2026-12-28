@@ -1,26 +1,100 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class blg extends c4 {
-    public static final Parcelable.Creator<blg> CREATOR = new y8g((byte) 17);
-    public final int a;
-    public final rzf b;
+public abstract class blg extends pbg {
+    private static Map<Object, blg> zzjr = new ConcurrentHashMap();
+    protected h0h zzjp;
+    private int zzjq;
 
-    public blg(int i, rzf rzfVar) {
-        this.a = i;
-        this.b = rzfVar;
+    public blg() {
+        this.zzex = 0;
+        this.zzjp = h0h.e;
+        this.zzjq = -1;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.k(parcel, 3, this.b, i);
-        s4h.s(parcel, r);
+    public static Object b(Method method, blg blgVar, Object... objArr) {
+        Throwable e;
+        String str;
+        try {
+            return method.invoke(blgVar, objArr);
+        } catch (IllegalAccessException e2) {
+            e = e2;
+            str = "Couldn't use Java reflection to implement protocol message reflection.";
+            wte.i(str, e);
+            return null;
+        } catch (InvocationTargetException e3) {
+            e = e3.getCause();
+            if (e instanceof RuntimeException) {
+                throw ((RuntimeException) e);
+            }
+            if (e instanceof Error) {
+                throw ((Error) e);
+            }
+            str = "Unexpected exception thrown by generated accessor method.";
+            wte.i(str, e);
+            return null;
+        }
+    }
+
+    public static void c(Class cls, blg blgVar) {
+        zzjr.put(cls, blgVar);
+    }
+
+    public static blg d(Class cls) {
+        blg blgVar = zzjr.get(cls);
+        if (blgVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                blgVar = zzjr.get(cls);
+            } catch (ClassNotFoundException e) {
+                as3.e("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (blgVar != null) {
+            return blgVar;
+        }
+        String name = cls.getName();
+        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
+    }
+
+    public abstract Object a(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!((blg) a(6)).getClass().isInstance(obj)) {
+            return false;
+        }
+        xvg xvgVar = xvg.c;
+        xvgVar.getClass();
+        return xvgVar.a(getClass()).f(this, (blg) obj);
+    }
+
+    public final int hashCode() {
+        int i = this.zzex;
+        if (i != 0) {
+            return i;
+        }
+        xvg xvgVar = xvg.c;
+        xvgVar.getClass();
+        int e = xvgVar.a(getClass()).e(this);
+        this.zzex = e;
+        return e;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        chg.b(this, sb, 0);
+        return sb.toString();
     }
 }

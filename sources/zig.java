@@ -1,19 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zig implements f68 {
-    public static final zig a = new zig();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+/* loaded from: classes.dex */
+public final class zig extends c4 {
+    public static final Parcelable.Creator<zig> CREATOR = new oig((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
+
+    public zig(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (obj instanceof zig) {
+            zig zigVar = (zig) obj;
+            if (this.a == zigVar.a && this.b == zigVar.b && this.c == zigVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return ss6.r(sb, this.c, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        wwh.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        wwh.s(parcel, r);
     }
 }

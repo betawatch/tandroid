@@ -1,28 +1,90 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class dgg extends c4 implements ru9 {
-    public static final Parcelable.Creator<dgg> CREATOR = new y8g(20);
-    public final Status a;
+public final class dgg {
+    public static final el6 i = new el6("SessionTransController", null);
+    public final bf1 a;
+    public hia f;
+    public jb1 g;
+    public nia h;
+    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+    public byte e = 0;
+    public final gh9 c = new gh9(Looper.getMainLooper(), (byte) 3);
+    public final ofg d = new ofg(this, 0);
 
-    public dgg(Status status) {
-        this.a = status;
+    public dgg(bf1 bf1Var) {
+        this.a = bf1Var;
     }
 
-    @Override // ru9
-    public final Status a() {
-        return this.a;
+    public final ai9 a() {
+        hia hiaVar = this.f;
+        el6 el6Var = i;
+        if (hiaVar == null) {
+            el6Var.b("skip transferring as SessionManager is null", new Object[0]);
+            return null;
+        }
+        cf1 c = hiaVar.c();
+        if (c == null) {
+            el6Var.b("skip transferring as CastSession is null", new Object[0]);
+            return null;
+        }
+        dvh.e("Must be called from the main thread.");
+        return c.j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.k(parcel, 1, this.a, i);
-        s4h.s(parcel, r);
+    public final void b(int i2) {
+        jb1 jb1Var = this.g;
+        if (jb1Var != null) {
+            jb1Var.d = true;
+            lb1 lb1Var = jb1Var.b;
+            if (lb1Var != null && lb1Var.b.cancel(true)) {
+                jb1Var.a = null;
+                jb1Var.b = null;
+                jb1Var.c = null;
+            }
+        }
+        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
+        Iterator it = new HashSet(this.b).iterator();
+        while (it.hasNext()) {
+            zoh zohVar = (zoh) it.next();
+            byte b = this.e;
+            switch (zohVar.a) {
+                case 0:
+                    fuh.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
+                    fuh fuhVar = (fuh) zohVar.b;
+                    fuhVar.c();
+                    z5i b2 = fuhVar.c.b(fuhVar.g);
+                    n5i m = o5i.m(b2.d());
+                    m.c();
+                    o5i.v((o5i) m.b, b);
+                    m.c();
+                    o5i.w((o5i) m.b, i2);
+                    b2.e((o5i) m.a());
+                    fuhVar.a.a((b6i) b2.a(), yv7.I3);
+                    fuhVar.i = false;
+                    break;
+                default:
+                    an8 an8Var = new an8(11);
+                    an8Var.b = Integer.valueOf(i2);
+                    un2 un2Var = (un2) zohVar.b;
+                    an8Var.c = Boolean.valueOf(((y8g) un2Var.c).c == 2);
+                    un2.O(un2Var, new xji(an8Var));
+                    break;
+            }
+        }
+        c();
+    }
+
+    public final void c() {
+        this.c.removeCallbacks(this.d);
+        this.e = (byte) 0;
+        this.h = null;
     }
 }

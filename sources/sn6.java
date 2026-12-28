@@ -1,45 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class sn6 extends ime {
-    public static final yn2 d = new yn2((byte) 22);
-    public final p6b b = new p6b();
-    public boolean c = false;
+import android.content.Context;
 
-    @Override // ime
-    public final void b() {
-        p6b p6bVar = this.b;
-        int i = p6bVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            rn6 rn6Var = (rn6) p6bVar.b[i2];
-            kef kefVar = rn6Var.l;
-            kefVar.b();
-            kefVar.c = true;
-            g61 g61Var = rn6Var.n;
-            if (g61Var != null) {
-                rn6Var.h(g61Var);
-            }
-            rn6 rn6Var2 = kefVar.a;
-            if (rn6Var2 == null) {
-                ujd.b("No listener register");
-                return;
-            }
-            if (rn6Var2 != rn6Var) {
-                no6.j("Attempting to unregister the wrong listener");
-                return;
-            }
-            kefVar.a = null;
-            kefVar.d = true;
-            kefVar.b = false;
-            kefVar.c = false;
-            kefVar.e = false;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sn6 extends ql6 {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ fva f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sn6(un6 un6Var, Context context, byte b) {
+        super(un6Var.y0, context);
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = un6Var;
+                super(un6Var.y0, context);
+                break;
+            default:
+                this.f = un6Var;
+                break;
         }
-        int i3 = p6bVar.c;
-        Object[] objArr = p6bVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
+    }
+
+    @Override // ql6
+    public final boolean a() {
+        byte b = this.e;
+        fva fvaVar = this.f;
+        switch (b) {
+            case 0:
+                return ((un6) fvaVar).o0;
+            case 1:
+                return ((un6) fvaVar).o0;
+            default:
+                return ((qm6) fvaVar).Q;
         }
-        p6bVar.c = 0;
+    }
+
+    @Override // ql6
+    public final boolean b() {
+        byte b = this.e;
+        fva fvaVar = this.f;
+        switch (b) {
+            case 0:
+                if (getVisibility() == 0) {
+                    un6 un6Var = (un6) fvaVar;
+                    if (un6Var.e0 <= 0 || un6Var.a0 == null) {
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                un6 un6Var2 = (un6) fvaVar;
+                if (isClickable() && getVisibility() == 0 && !un6Var2.j0) {
+                    sn6 sn6Var = un6Var2.w;
+                    if ((sn6Var == null || sn6Var.getVisibility() == 8) && !un6Var2.o0) {
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (getVisibility() == 0) {
+                    qm6 qm6Var = (qm6) fvaVar;
+                    if (qm6Var.T <= 0 || qm6Var.R == null) {
+                        break;
+                    }
+                }
+                break;
+        }
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sn6(qm6 qm6Var, Context context) {
+        super(qm6Var.e0, context);
+        this.e = (byte) 2;
+        this.f = qm6Var;
     }
 }

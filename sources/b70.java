@@ -1,25 +1,32 @@
 // default package
 
-import android.os.Handler;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class b70 {
-    public final Handler a;
-    public final a70 b;
-    public final /* synthetic */ c70 c;
+public final class b70 extends c4 {
+    public static final Parcelable.Creator<b70> CREATOR = new urg((byte) 13);
+    public final boolean a;
 
-    public b70(c70 c70Var) {
-        this.c = c70Var;
-        Handler r = ufe.r(null);
-        this.a = r;
-        a70 a70Var = new a70(this);
-        this.b = a70Var;
-        c70Var.a.registerStreamEventCallback(new z60(r, (byte) 0), a70Var);
+    public b70(boolean z) {
+        this.a = z;
     }
 
-    public final void a() {
-        this.c.a.unregisterStreamEventCallback(this.b);
-        this.a.removeCallbacksAndMessages(null);
+    public final boolean equals(Object obj) {
+        return (obj instanceof b70) && this.a == ((b70) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

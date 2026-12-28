@@ -1,18 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class a80 implements f68 {
+public final class a80 implements mz7 {
     public static final a80 a = new a80();
-    public static final bj4 b = bj4.c("clientType");
-    public static final bj4 c = bj4.c("androidClientInfo");
+    public static final kf4 b = kf4.c("identifier");
+    public static final kf4 c = kf4.c("version");
+    public static final kf4 d = kf4.c("displayVersion");
+    public static final kf4 e = kf4.c("organization");
+    public static final kf4 f = kf4.c("installationUuid");
+    public static final kf4 g = kf4.c("developmentPlatform");
+    public static final kf4 h = kf4.c("developmentPlatformVersion");
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        on2 on2Var = (on2) obj;
-        g68 g68Var = (g68) obj2;
-        ((ra0) on2Var).getClass();
-        g68Var.a(b, nn2.a);
-        g68Var.a(c, ((ra0) on2Var).a);
+        e13 e13Var = (e13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ((qa0) e13Var).a);
+        qa0 qa0Var = (qa0) e13Var;
+        nz7Var.a(c, qa0Var.b);
+        nz7Var.a(d, qa0Var.c);
+        nz7Var.a(e, null);
+        nz7Var.a(f, qa0Var.d);
+        nz7Var.a(g, qa0Var.e);
+        nz7Var.a(h, qa0Var.f);
     }
 }

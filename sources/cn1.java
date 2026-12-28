@@ -1,22 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cn1 extends an1 {
-    public final char a;
-    public final char b;
+import android.content.DialogInterface;
 
-    public cn1(char c, char c2) {
-        this.a = c;
-        this.b = c2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cn1 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv1 b;
+
+    public /* synthetic */ cn1(yv1 yv1Var, byte b) {
+        this.a = b;
+        this.b = yv1Var;
     }
 
-    @Override // en1
-    public final boolean b(char c) {
-        return c == this.a || c == this.b;
-    }
-
-    public final String toString() {
-        return "CharMatcher.anyOf(\"" + en1.d(this.a) + en1.d(this.b) + "\")";
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        yv1 yv1Var = this.b;
+        switch (b) {
+            case 0:
+                yv1Var.Ec(false);
+                break;
+            default:
+                yv1Var.Ec(false);
+                break;
+        }
     }
 }

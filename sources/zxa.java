@@ -1,61 +1,96 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zxa extends pza {
-    public final /* synthetic */ t0b U;
+public final class zxa extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zxa(t0b t0bVar, Context context) {
-        super(context);
-        this.U = t0bVar;
+    public zxa() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        pza pzaVar;
-        float translationX = getTranslationX();
-        super.setTranslationX(f);
-        t0b t0bVar = this.U;
-        pza[] pzaVarArr = t0bVar.b0;
-        if (pzaVarArr[0] == this) {
-            float f2 = translationX - f;
-            da5 da5Var = t0bVar.W1;
-            if (da5Var != null) {
-                float f3 = t0bVar.X1 + f2;
-                t0bVar.X1 = f3;
-                int i = (int) f3;
-                if (i != 0) {
-                    t0bVar.X1 = f3 - i;
-                    da5Var.h(i, 0);
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        Layout layout2 = layout;
+        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
+            return;
+        }
+        Spanned spanned = (Spanned) text;
+        zxa[] zxaVarArr = (zxa[]) spanned.getSpans(0, spanned.length(), zxa.class);
+        if (zxaVarArr == null || zxaVarArr.length == 0) {
+            return;
+        }
+        int i = 0;
+        while (i < zxaVarArr.length) {
+            zxa zxaVar = zxaVarArr[i];
+            int spanStart = spanned.getSpanStart(zxaVar);
+            int spanEnd = spanned.getSpanEnd(zxaVar);
+            int lineForOffset = layout2.getLineForOffset(spanStart);
+            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+            int i2 = lineForOffset;
+            while (i2 <= lineForOffset2) {
+                float lineBottom = layout2.getLineBottom(i2) - nm.M(1.0f);
+                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
+                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
+                zxaVar.getClass();
+                float M = nm.M(1.33f);
+                float M2 = nm.M(10.0f);
+                float M3 = nm.M(2.0f);
+                Paint paint = zxaVar.a;
+                Spanned spanned2 = spanned;
+                zxa[] zxaVarArr2 = zxaVarArr;
+                int i3 = i;
+                paint.setColor(aje.v0(null, aje.xi, false));
+                paint.setStrokeWidth(M);
+                zxaVar.b.rewind();
+                zxaVar.b.moveTo(primaryHorizontal, lineBottom);
+                float f = primaryHorizontal;
+                while (f < primaryHorizontal2) {
+                    zxaVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                    f += M2;
+                    zxaVar.b.quadTo(ss6.d(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                    spanStart = spanStart;
+                    spanEnd = spanEnd;
                 }
-            }
-        }
-        if (t0bVar.Z0 && (pzaVar = pzaVarArr[0]) == this) {
-            float abs = Math.abs(pzaVar.getTranslationX()) / pzaVarArr[0].getMeasuredWidth();
-            t0bVar.m1(abs, pzaVarArr[1].y);
-            if (t0bVar.q()) {
-                byte b = t0bVar.o0;
-                if (b == 2) {
-                    t0bVar.f0 = 1.0f - abs;
-                } else if (b == 1) {
-                    t0bVar.f0 = abs;
+                int i4 = spanStart;
+                int i5 = spanEnd;
+                if (f > primaryHorizontal2) {
+                    canvas.save();
+                    float f2 = M / 2.0f;
+                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                    canvas.drawPath(zxaVar.b, paint);
+                    canvas.restore();
+                } else {
+                    canvas.drawPath(zxaVar.b, paint);
                 }
-                t0bVar.P1(abs);
-                float V = t0bVar.V(abs);
-                t0bVar.g0 = V;
-                t0bVar.i0.setVisibility((V == 0.0f || !t0bVar.q() || t0bVar.n0()) ? 4 : 0);
-            } else {
-                t0bVar.f0 = 0.0f;
+                i2++;
+                layout2 = layout;
+                spanned = spanned2;
+                zxaVarArr = zxaVarArr2;
+                i = i3;
+                spanStart = i4;
+                spanEnd = i5;
             }
-            t0bVar.L1(false);
+            i++;
+            layout2 = layout;
         }
-        t0bVar.C();
-        bq3 bq3Var = t0bVar.G0;
-        if (bq3Var != null) {
-            bq3Var.setTranslationY(t0bVar.B1);
-        }
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

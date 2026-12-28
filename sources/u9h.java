@@ -1,164 +1,45 @@
 // default package
 
-import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class u9h {
-    public static final u9h f = new u9h(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+public final class u9h extends u6h {
+    public final transient Object s;
 
-    public u9h(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    public u9h(Object obj) {
+        super((byte) 5);
+        this.s = obj;
     }
 
-    public static u9h b() {
-        return new u9h(0, new int[8], new Object[8], true);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
     }
 
-    public final void a(int i, Object obj) {
-        if (!this.e) {
-            j9f.a();
-            return;
-        }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final void c(eff effVar) {
-        if (this.a != 0) {
-            effVar.getClass();
-            qtg qtgVar = (qtg) effVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    long longValue = ((Long) obj).longValue();
-                    qtgVar.c(i3, 0);
-                    qtgVar.d(longValue);
-                } else if (i4 == 1) {
-                    long longValue2 = ((Long) obj).longValue();
-                    qtgVar.c(i3, 1);
-                    qtgVar.j(longValue2);
-                } else if (i4 == 2) {
-                    effVar.b(i3, (xsg) obj);
-                } else if (i4 == 3) {
-                    qtgVar.c(i3, 3);
-                    ((u9h) obj).c(effVar);
-                    qtgVar.c(i3, 4);
-                } else if (i4 != 5) {
-                    mvd.j(new a0h("Protocol message tag had invalid wire type."));
-                    return;
-                } else {
-                    int intValue = ((Integer) obj).intValue();
-                    qtgVar.c(i3, 5);
-                    qtgVar.l(intValue);
-                }
-            }
-        }
-    }
-
-    public final int d() {
-        int n;
-        int i = this.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 == 0) {
-                n = qtg.n(i5, ((Long) this.c[i3]).longValue());
-            } else if (i6 == 1) {
-                ((Long) this.c[i3]).getClass();
-                n = qtg.r(i5);
-            } else if (i6 == 2) {
-                n = qtg.i(i5, (xsg) this.c[i3]);
-            } else if (i6 == 3) {
-                i2 = ((u9h) this.c[i3]).d() + (qtg.m(i5) << 1) + i2;
-            } else {
-                if (i6 != 5) {
-                    pfa.r(new a0h("Protocol message tag had invalid wire type."));
-                    return 0;
-                }
-                ((Integer) this.c[i3]).getClass();
-                n = qtg.v(i5);
-            }
-            i2 = n + i2;
-        }
-        this.d = i2;
-        return i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof u9h)) {
-            return false;
-        }
-        u9h u9hVar = (u9h) obj;
-        int i = this.a;
-        if (i == u9hVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = u9hVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = u9hVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
-            }
-        }
-        return false;
-    }
-
+    @Override // u6h, java.util.Collection, java.util.Set
     public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new z6h(this.s);
+    }
+
+    @Override // u1g
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return ss6.o("[", this.s.toString(), "]");
     }
 }

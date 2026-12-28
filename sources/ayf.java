@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ayf implements f68 {
-    public static final ayf a = new ayf();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ayf implements ed5 {
+    public final /* synthetic */ cyf a;
+    public final /* synthetic */ lyf b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
+    public ayf(cyf cyfVar, lyf lyfVar, long j, byte[] bArr) {
+        this.a = cyfVar;
+        this.b = lyfVar;
+        this.c = j;
+        this.d = bArr;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // ed5
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override // ed5
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

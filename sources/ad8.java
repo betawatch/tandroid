@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ad8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cd8 b;
-    public final /* synthetic */ rz c;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 
-    public /* synthetic */ ad8(cd8 cd8Var, rz rzVar, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ad8 implements NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ SdpObserver c;
+    public final /* synthetic */ SessionDescription d;
+
+    public /* synthetic */ ad8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
-        this.b = cd8Var;
-        this.c = rzVar;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
-    @Override // java.lang.Runnable
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
         byte b = this.a;
-        rz rzVar = this.c;
-        cd8 cd8Var = this.b;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                cd8Var.p(rzVar, true);
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
                 break;
             default:
-                cd8Var.f.f(new ad8(cd8Var, rzVar, (byte) 0));
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
                 break;
         }
     }

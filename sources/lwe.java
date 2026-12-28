@@ -1,62 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class lwe extends gr2 {
-    public final /* synthetic */ nwe P;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lwe extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lwe(nwe nweVar) {
-        super(R.drawable.wallet_gram_large, 0);
-        this.P = nweVar;
+    static {
+        c3f.h(new lwe());
     }
 
-    @Override // gr2, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        nwe nweVar = this.P;
-        FrameLayout.LayoutParams layoutParams = nweVar.U;
-        if (nweVar.n0) {
-            return;
-        }
-        this.x = 1.0f;
-        if (nweVar.a) {
-            float max = Math.max(0.0f, Math.min(1.0f, nweVar.b0));
-            if (max == 0.0f) {
-                float intrinsicWidth = this.c.getIntrinsicWidth() * nweVar.b;
-                float intrinsicHeight = this.c.getIntrinsicHeight();
-                float f2 = nweVar.b;
-                float f3 = intrinsicHeight * f2;
-                float f4 = (f2 * f) + layoutParams.leftMargin;
-                float height = ((nweVar.R.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
-                nweVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
-            }
-            if (max < 1.0f) {
-                if (nweVar.m0 == null) {
-                    nweVar.m0 = new wwe(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                    nweVar.n();
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        mwe mweVar = (mwe) view;
+        boolean z2 = false;
+        if (d3fVar.s) {
+            mweVar.e();
+        } else {
+            Object obj = d3fVar.H;
+            if (obj == null) {
+                if (d3fVar.C == -2) {
+                    mweVar.b(d3fVar.r, d3fVar.e);
+                } else {
+                    mweVar.c((d3fVar.z & 1) != 0, d3fVar.r, d3fVar.e);
                 }
-                Drawable drawable = this.c;
-                nweVar.m0.setBounds(drawable.getBounds());
-                wwe wweVar = nweVar.m0;
-                wweVar.i = nweVar.k0.c;
-                this.c = wweVar;
-                this.d = false;
-                this.x = 1.0f - max;
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                this.c = drawable;
-                this.d = true;
-            }
-            this.x = max;
-            if (max == 0.0f) {
-                return;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (d3fVar.J) {
+                    mweVar.a(d3fVar.y, (TLRPC.TL_forumTopic) obj, d3fVar.e);
+                } else {
+                    mweVar.f((TLRPC.TL_forumTopic) obj, d3fVar.e);
+                }
             }
         }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        if (t4fVar != null && t4fVar.n3 && mweVar.I) {
+            z2 = true;
+        }
+        mweVar.setReorder(z2);
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new mwe(i, wieVar, context);
     }
 }

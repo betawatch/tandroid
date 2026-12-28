@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pvg implements f68 {
-    public static final pvg a = new pvg();
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class pvg extends z33 {
+    public final ym7 b;
+
+    public pvg(ym7 ym7Var) {
+        super((byte) 4);
+        this.b = ym7Var;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // z33
+    public final Object a(Object obj) {
+        sgi b = ahi.b();
+        ym7 ym7Var = this.b;
+        Context b2 = ym7Var.b();
+        uyh uyhVar = new uyh();
+        uyhVar.b = new AtomicLong(-1L);
+        uyhVar.a = new hf4(b2, hf4.o, new ife("mlkit:vision"), s75.c);
+        return new woh(ym7Var, (jmb) obj, b, uyhVar);
     }
 }

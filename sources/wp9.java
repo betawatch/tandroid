@@ -1,59 +1,127 @@
 // default package
 
-import java.util.Map;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wp9 extends d16 {
-    public final transient v06 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class wp9 implements eu9 {
+    public final /* synthetic */ mq9 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wp9(v06 v06Var, Object[] objArr, int i, int i2) {
-        this.d = v06Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public wp9(mq9 mq9Var) {
+        this.a = mq9Var;
     }
 
-    @Override // m06, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
+    public final int a(nm0 nm0Var) {
+        int i;
+        ArrayList arrayList = this.a.w3;
+        int indexOf = arrayList.indexOf(nm0Var);
+        return nm.M((indexOf < 0 || (i = indexOf + 1) >= arrayList.size() || ((nm0) arrayList.get(i)).c <= 0) ? 11.0f : 5.0f);
+    }
+
+    public final int b(nm0 nm0Var) {
+        ArrayList arrayList = this.a.w3;
+        int indexOf = arrayList.indexOf(nm0Var);
+        return nm.M((indexOf <= 0 || ((nm0) arrayList.get(indexOf + (-1))).c <= 0) ? 8.0f : 2.0f);
+    }
+
+    public final void c(nm0 nm0Var, int i) {
+        mq9 mq9Var = this.a;
+        kq9 kq9Var = mq9Var.s3;
+        if (i == 7) {
+            mq9Var.d5(nm0Var, new TL_iv.pageBlockButtonRow(), 0, 0, false, false);
+        }
+        mq9Var.m4 = null;
+        mq9Var.n4 = nm0Var;
+        bp9 bp9Var = mq9Var.U3;
+        if (bp9Var != null) {
+            bp9Var.d();
+        }
+        if (nm0Var != null) {
+            hu9.c(nm0Var.b, "");
+            View L1 = mq9Var.L1(nm0Var);
+            if (L1 instanceof hu9) {
+                ((hu9) L1).getEditText().setTextSilently("");
             }
         }
-        return false;
+        bp9 bp9Var2 = mq9Var.U3;
+        if (bp9Var2 != null) {
+            bp9Var2.h();
+        }
+        byte b = 1;
+        switch (i) {
+            case 1:
+                kq9Var.t(3);
+                break;
+            case 2:
+                kq9Var.t(6);
+                break;
+            case 3:
+                h92.p0(mq9Var.getContext(), "", new mo9(mq9Var, b), mq9Var.r3);
+                break;
+            case 4:
+            case 5:
+                kq9Var.t(1);
+                break;
+            case 6:
+                mq9Var.y3();
+                break;
+        }
     }
 
-    @Override // m06
-    public final int g(int i, Object[] objArr) {
-        return c().g(i, objArr);
-    }
-
-    @Override // m06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final xce iterator() {
-        return c().listIterator(0);
-    }
-
-    @Override // d16
-    public final r06 r() {
-        return new vp9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.h;
+    public final void d(nm0 nm0Var, TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        boolean z3 = pageBlock instanceof TL_iv.pageBlockBlockquote;
+        mq9 mq9Var = this.a;
+        if (!z3) {
+            mq9Var.d5(nm0Var, pageBlock, i, i2, z, z2);
+            return;
+        }
+        if (nm0Var == null) {
+            nm0Var = mq9Var.j5();
+        }
+        if (nm0Var != null) {
+            ArrayList arrayList = nm0Var.k;
+            if (mq9Var.w3.indexOf(nm0Var) < 0 || mq9.C3(nm0Var) || nm0Var.i) {
+                return;
+            }
+            bp9 bp9Var = mq9Var.U3;
+            if (bp9Var != null) {
+                bp9Var.d();
+            }
+            boolean z4 = arrayList.isEmpty() && !hu9.n(nm0Var.b);
+            if (z4) {
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                nm0Var.b = pageblockblockquote;
+            } else {
+                if (hu9.n(nm0Var.b)) {
+                    long a = nn9.a();
+                    TL_iv.RichText i3 = hu9.i(nm0Var.b);
+                    if (i3 != null && !(i3 instanceof TL_iv.textEmpty)) {
+                        mq9Var.x3.put(Long.valueOf(a), i3);
+                    }
+                    arrayList.add(Long.valueOf(a));
+                }
+                nm0Var.b = new TL_iv.pageBlockParagraph();
+                arrayList.add(Long.valueOf(nn9.a()));
+            }
+            mq9Var.C4();
+            if (z4 && (mq9Var.findFocus() instanceof do9)) {
+                mq9Var.c2();
+                bp9 bp9Var2 = mq9Var.U3;
+                if (bp9Var2 != null) {
+                    bp9Var2.h();
+                }
+                mq9Var.i3(nm0Var);
+                return;
+            }
+            mq9Var.j3.O(false);
+            bp9 bp9Var3 = mq9Var.U3;
+            if (bp9Var3 != null) {
+                bp9Var3.h();
+            }
+            mq9Var.post(new rp9(mq9Var, nm0Var, (byte) 5));
+        }
     }
 }

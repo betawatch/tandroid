@@ -1,50 +1,118 @@
 // default package
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.iid.FirebaseInstanceIdReceiver;
+import java.lang.ref.SoftReference;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class o6 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ActionBarLayout e;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public o6(ActionBarLayout actionBarLayout, boolean z, e eVar, e eVar2, boolean z2) {
-        this.e = actionBarLayout;
-        this.a = z;
-        this.b = eVar;
-        this.c = eVar2;
-        this.d = z2;
+    public /* synthetic */ o6(FirebaseInstanceIdReceiver firebaseInstanceIdReceiver, Intent intent, Context context, boolean z, BroadcastReceiver.PendingResult pendingResult) {
+        this.c = intent;
+        this.d = context;
+        this.b = z;
+        this.e = pendingResult;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ActionBarLayout actionBarLayout = this.e;
-        if (actionBarLayout.d == this) {
-            actionBarLayout.d = null;
-            if (this.a) {
-                e eVar = this.b;
-                if (eVar != null) {
-                    eVar.onTransitionAnimationStart(false, false);
+        int i;
+        Executor executor;
+        switch (this.a) {
+            case 0:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) this.e;
+                if (actionBarLayout.e == this) {
+                    actionBarLayout.e = null;
+                    e eVar = (e) this.c;
+                    if (eVar != null) {
+                        eVar.onTransitionAnimationStart(false, false);
+                    }
+                    ((e) this.d).onTransitionAnimationStart(true, false);
+                    actionBarLayout.g0(true, true, this.b);
+                    return;
                 }
-                this.c.onTransitionAnimationStart(true, false);
-                actionBarLayout.g0(true, true, this.d);
                 return;
-            }
-            Runnable runnable = actionBarLayout.e;
-            if (runnable != null) {
-                an.r(runnable);
-                boolean z = actionBarLayout.b1;
-                Runnable runnable2 = actionBarLayout.e;
-                if (z) {
-                    runnable2.run();
-                } else {
-                    an.i3(runnable2, 200L);
+            default:
+                Intent intent = (Intent) this.c;
+                Context context = (Context) this.d;
+                boolean z = this.b;
+                BroadcastReceiver.PendingResult pendingResult = (BroadcastReceiver.PendingResult) this.e;
+                try {
+                    Parcelable parcelableExtra = intent.getParcelableExtra("wrapped_intent");
+                    Intent intent2 = parcelableExtra instanceof Intent ? (Intent) parcelableExtra : null;
+                    if (intent2 != null) {
+                        i = FirebaseInstanceIdReceiver.a(intent2);
+                    } else {
+                        int i2 = 500;
+                        if (intent.getExtras() != null) {
+                            pl2 pl2Var = new pl2(intent);
+                            CountDownLatch countDownLatch = new CountDownLatch(1);
+                            synchronized (FirebaseInstanceIdReceiver.class) {
+                                SoftReference softReference = FirebaseInstanceIdReceiver.b;
+                                executor = softReference != null ? (Executor) softReference.get() : null;
+                                if (executor == null) {
+                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new zy7("pscm-ack-executor"));
+                                    threadPoolExecutor.allowCoreThreadTimeOut(true);
+                                    executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
+                                    FirebaseInstanceIdReceiver.b = new SoftReference(executor);
+                                }
+                            }
+                            executor.execute(new vz1(context, pl2Var, countDownLatch, false, (byte) 8));
+                            try {
+                                i2 = ((Integer) Tasks.await(new v37(context, (byte) 1).G(intent))).intValue();
+                            } catch (InterruptedException | ExecutionException e) {
+                                Log.e("FirebaseMessaging", "Failed to send message to service.", e);
+                            }
+                            try {
+                                if (!countDownLatch.await(1000L, TimeUnit.MILLISECONDS)) {
+                                    Log.w("CloudMessagingReceiver", "Message ack timed out");
+                                }
+                            } catch (InterruptedException e2) {
+                                Log.w("CloudMessagingReceiver", "Message ack failed: ".concat(e2.toString()));
+                            }
+                        }
+                        i = i2;
+                    }
+                    if (z && pendingResult != null) {
+                        pendingResult.setResultCode(i);
+                    }
+                    if (pendingResult != null) {
+                        return;
+                    } else {
+                        return;
+                    }
+                } finally {
+                    if (pendingResult != null) {
+                        pendingResult.finish();
+                    }
                 }
-            }
         }
+    }
+
+    public o6(ActionBarLayout actionBarLayout, e eVar, e eVar2, boolean z) {
+        this.e = actionBarLayout;
+        this.c = eVar;
+        this.d = eVar2;
+        this.b = z;
     }
 }

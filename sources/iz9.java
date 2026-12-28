@@ -1,82 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Editable;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.widget.OverScroller;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class iz9 extends ReplacementSpan {
-    public final TL_iv.textButton a;
-    public m0a b;
-    public View c;
-    public int d = aee.w0;
-    public bqd e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iz9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jz9 b;
 
-    public iz9(TL_iv.textButton textbutton) {
-        this.a = textbutton;
+    public /* synthetic */ iz9(jz9 jz9Var, byte b) {
+        this.a = b;
+        this.b = jz9Var;
     }
 
-    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
-        return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
-    }
-
-    public final void a(int i, bqd bqdVar, View view) {
-        View view2;
-        m0a m0aVar = this.b;
-        if (m0aVar != null && (view2 = this.c) != null) {
-            m0aVar.h = null;
-            m0aVar.a.a.h(view2);
-        }
-        this.c = view;
-        this.d = i;
-        this.e = bqdVar;
-        this.b = null;
-        b();
-    }
-
-    public final m0a b() {
-        if (this.b == null) {
-            int i = this.d;
-            int M = an.M(240.0f);
-            m0a m0aVar = new m0a(new n1a(i, M, this.e), M, this.a, Boolean.FALSE);
-            this.b = m0aVar;
-            View view = this.c;
-            if (view != null) {
-                m0aVar.a(view);
-            }
-        }
-        return this.b;
-    }
-
-    public final void d(Editable editable) {
-        int spanStart = editable.getSpanStart(this);
-        int spanEnd = editable.getSpanEnd(this);
-        if (spanStart < 0 || spanEnd <= spanStart) {
-            return;
-        }
-        for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
-            if (replacementSpan != this) {
-                int spanStart2 = editable.getSpanStart(replacementSpan);
-                int spanEnd2 = editable.getSpanEnd(replacementSpan);
-                if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
-                    editable.removeSpan(replacementSpan);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jz9 jz9Var = this.b;
+        switch (b) {
+            case 0:
+                jz9Var.requestLayout();
+                break;
+            default:
+                kz9 kz9Var = jz9Var.S;
+                OverScroller overScroller = jz9Var.r;
+                if (!overScroller.computeScrollOffset()) {
+                    if (kz9Var.h0 + kz9Var.l0 < a.getCurrentActionBarHeight() + kz9Var.U.b && kz9Var.l0 > (-jz9Var.f())) {
+                        jz9Var.l(-jz9Var.f(), 0.0f, 180.0f);
+                        break;
+                    }
+                } else {
+                    int currY = overScroller.getCurrY();
+                    float f = -jz9Var.f();
+                    float f2 = currY;
+                    jz9Var.k(f2);
+                    if ((f2 > f && currY < 0) || overScroller.isFinished()) {
+                        jz9Var.postOnAnimation(jz9Var.s);
+                        break;
+                    } else {
+                        float min = currY >= 0 ? Math.min(overScroller.getCurrVelocity(), nm.M(1200.0f)) : -Math.min(overScroller.getCurrVelocity(), nm.M(2400.0f));
+                        overScroller.abortAnimation();
+                        jz9Var.l(currY < 0 ? f : 0.0f, min, 380.0f);
+                        break;
+                    }
                 }
-            }
+                break;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

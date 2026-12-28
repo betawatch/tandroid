@@ -1,12 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class q36 extends l4f {
-    public final int b;
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
-    public q36(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
-        this.b = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class q36 implements m8f {
+    public static final SimpleDateFormat a;
+
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    }
+
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        ((n8f) obj2).b(a.format((Date) obj));
     }
 }

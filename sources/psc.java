@@ -2,30 +2,41 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class psc extends TLMethod {
-    public TLRPC.InputDocument id;
-    public boolean unsave;
+public final class psc extends TLObject {
+    private int flags;
+    public f2d icon;
+    public String name;
+    public String url;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (dgc) TLObject.TLdeserialize("account.SavedRingtone", i != -1222230163 ? i != 523271863 ? null : new fgc() : new egc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "tonConnectManifest";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.saveRingtone";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.url = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1038768899);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unsave);
+        outputSerializedData.writeInt32(304255588);
+        int flag = TLObject.setFlag(this.flags, 1, this.icon != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.name);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon.serializeToStream(outputSerializedData);
+        }
     }
 }

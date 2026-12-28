@@ -1,241 +1,48 @@
 // default package
 
-import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class ny7 {
-    public ViewParent a;
-    public ViewParent b;
-    public final ViewGroup c;
-    public boolean d;
-    public int[] e;
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public TLRPC.Document e;
+    public String f;
+    public String g;
 
-    public ny7(ViewGroup viewGroup) {
-        this.c = viewGroup;
-    }
-
-    public final boolean a(float f, float f2, boolean z) {
-        ViewParent e;
-        if (this.d && (e = e(0)) != null) {
-            try {
-                return e.onNestedFling(this.c, f, f2, z);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedFling", e2);
-            }
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
         }
-        return false;
-    }
-
-    public final boolean b(float f, float f2) {
-        ViewParent e;
-        if (this.d && (e = e(0)) != null) {
-            try {
-                return e.onNestedPreFling(this.c, f, f2);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreFling", e2);
-            }
-        }
-        return false;
-    }
-
-    public final boolean c(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        ViewParent e;
-        int i4;
-        int i5;
-        int[] iArr3;
-        if (!this.d || (e = e(i3)) == null) {
-            return false;
-        }
-        if (i == 0 && i2 == 0) {
-            if (iArr2 == null) {
-                return false;
-            }
-            iArr2[0] = 0;
-            iArr2[1] = 0;
-            return false;
-        }
-        ViewGroup viewGroup = this.c;
-        if (iArr2 != null) {
-            viewGroup.getLocationInWindow(iArr2);
-            i4 = iArr2[0];
-            i5 = iArr2[1];
-        } else {
-            i4 = 0;
-            i5 = 0;
-        }
-        if (iArr == null) {
-            int[] iArr4 = this.e;
-            if (iArr4 == null) {
-                iArr4 = new int[2];
-                this.e = iArr4;
-            }
-            iArr3 = iArr4;
-        } else {
-            iArr3 = iArr;
-        }
-        iArr3[0] = 0;
-        iArr3[1] = 0;
-        if (e instanceof oy7) {
-            ((oy7) e).r(viewGroup, i, i2, iArr3, i3);
-            viewGroup = viewGroup;
-        } else if (i3 == 0) {
-            try {
-                e.onNestedPreScroll(viewGroup, i, i2, iArr3);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreScroll", e2);
-            }
-        }
-        if (iArr2 != null) {
-            viewGroup.getLocationInWindow(iArr2);
-            iArr2[0] = iArr2[0] - i4;
-            iArr2[1] = iArr2[1] - i5;
-        }
-        return (iArr3[0] == 0 && iArr3[1] == 0) ? false : true;
-    }
-
-    public final boolean d(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        ViewParent e;
-        int i6;
-        int i7;
-        int[] iArr3;
-        if (this.d && (e = e(i5)) != null) {
-            if (i != 0 || i2 != 0 || i3 != 0 || i4 != 0) {
-                ViewGroup viewGroup = this.c;
-                if (iArr != null) {
-                    viewGroup.getLocationInWindow(iArr);
-                    i6 = iArr[0];
-                    i7 = iArr[1];
-                } else {
-                    i6 = 0;
-                    i7 = 0;
-                }
-                if (iArr2 == null) {
-                    int[] iArr4 = this.e;
-                    if (iArr4 == null) {
-                        iArr4 = new int[2];
-                        this.e = iArr4;
-                    }
-                    iArr4[0] = 0;
-                    iArr4[1] = 0;
-                    iArr3 = iArr4;
-                } else {
-                    iArr3 = iArr2;
-                }
-                if (e instanceof py7) {
-                    ((py7) e).l(viewGroup, i, i2, i3, i4, i5, iArr3);
-                } else {
-                    iArr3[0] = iArr3[0] + i3;
-                    iArr3[1] = iArr3[1] + i4;
-                    if (e instanceof oy7) {
-                        ((oy7) e).m(viewGroup, i, i2, i3, i4, i5);
-                    } else if (i5 == 0) {
-                        try {
-                            e.onNestedScroll(viewGroup, i, i2, i3, i4);
-                        } catch (AbstractMethodError e2) {
-                            Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedScroll", e2);
-                        }
-                    }
-                }
-                if (iArr != null) {
-                    viewGroup.getLocationInWindow(iArr);
-                    iArr[0] = iArr[0] - i6;
-                    iArr[1] = iArr[1] - i7;
-                }
-                return true;
-            }
-            if (iArr != null) {
-                iArr[0] = 0;
-                iArr[1] = 0;
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final ViewParent e(int i) {
-        if (i == 0) {
-            return this.a;
-        }
-        if (i != 1) {
+        TLRPC.Document document = this.e;
+        if (document == null) {
             return null;
         }
-        return this.b;
-    }
-
-    public final boolean f(int i) {
-        return e(i) != null;
-    }
-
-    public final boolean g(int i, int i2) {
-        boolean onStartNestedScroll;
-        if (!f(i2)) {
-            if (this.d) {
-                View view = this.c;
-                View view2 = view;
-                for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
-                    boolean z = parent instanceof oy7;
-                    if (z) {
-                        onStartNestedScroll = ((oy7) parent).n(view2, view, i, i2);
-                    } else {
-                        if (i2 == 0) {
-                            try {
-                                onStartNestedScroll = parent.onStartNestedScroll(view2, view, i);
-                            } catch (AbstractMethodError e) {
-                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onStartNestedScroll", e);
-                            }
-                        }
-                        onStartNestedScroll = false;
-                    }
-                    if (onStartNestedScroll) {
-                        if (i2 == 0) {
-                            this.a = parent;
-                        } else if (i2 == 1) {
-                            this.b = parent;
-                        }
-                        if (z) {
-                            ((oy7) parent).q(view2, view, i, i2);
-                        } else if (i2 == 0) {
-                            try {
-                                parent.onNestedScrollAccepted(view2, view, i);
-                            } catch (AbstractMethodError e2) {
-                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onNestedScrollAccepted", e2);
-                            }
-                        }
-                    } else {
-                        if (parent instanceof View) {
-                            view2 = parent;
-                        }
-                    }
-                }
-            }
-            return false;
+        String str = document.file_name_fixed;
+        String C = og4.C(document);
+        if (C == null) {
+            return null;
         }
-        return true;
-    }
-
-    public final void h(int i) {
-        ViewParent e = e(i);
-        if (e != null) {
-            boolean z = e instanceof oy7;
-            ViewGroup viewGroup = this.c;
-            if (z) {
-                ((oy7) e).k(i, viewGroup);
-            } else if (i == 0) {
-                try {
-                    e.onStopNestedScroll(viewGroup);
-                } catch (AbstractMethodError e2) {
-                    Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onStopNestedScroll", e2);
-                }
-            }
-            if (i == 0) {
-                this.a = null;
-            } else if (i == 1) {
-                this.b = null;
+        String lowerCase = C.toLowerCase();
+        if (!str.endsWith(lowerCase)) {
+            str = ss6.o(str, ".", lowerCase);
+        }
+        File file = new File(nm.F0(), str);
+        if (!file.exists()) {
+            try {
+                og4.I(i);
+                nm.E(og4.L(this.e), file);
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
+        return Uri.fromFile(file);
     }
 }

@@ -1,22 +1,62 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vrg extends c4 {
-    public static final Parcelable.Creator<vrg> CREATOR = new wrg((byte) 6);
-    public final byte[] a;
+public abstract class vrg {
+    public static final StringBuilder a;
 
-    public vrg(byte[] bArr) {
-        this.a = bArr;
+    static {
+        Locale locale = Locale.ROOT;
+        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
+        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
+        a = new StringBuilder(33);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.c(parcel, 2, this.a);
-        s4h.s(parcel, r);
+    public static void a(long j, StringBuilder sb) {
+        if (j == 0) {
+            sb.append("0s");
+            return;
+        }
+        sb.ensureCapacity(sb.length() + 27);
+        boolean z = false;
+        if (j < 0) {
+            sb.append("-");
+            if (j != Long.MIN_VALUE) {
+                j = -j;
+            } else {
+                j = Long.MAX_VALUE;
+                z = true;
+            }
+        }
+        if (j >= 86400000) {
+            sb.append(j / 86400000);
+            sb.append("d");
+            j %= 86400000;
+        }
+        if (true == z) {
+            j = 25975808;
+        }
+        if (j >= 3600000) {
+            sb.append(j / 3600000);
+            sb.append("h");
+            j %= 3600000;
+        }
+        if (j >= 60000) {
+            sb.append(j / 60000);
+            sb.append("m");
+            j %= 60000;
+        }
+        if (j >= 1000) {
+            sb.append(j / 1000);
+            sb.append("s");
+            j %= 1000;
+        }
+        if (j > 0) {
+            sb.append(j);
+            sb.append("ms");
+        }
     }
 }

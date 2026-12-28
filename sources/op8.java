@@ -1,106 +1,137 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class op8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class op8 extends lp8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    public /* synthetic */ op8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public op8(String str) {
+        long j;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
+        }
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        String str2 = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str2;
+        int p1 = nm.p1(name, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (TextUtils.isEmpty(str2)) {
+            this.n = null;
+            return;
+        }
+        TextPaint textPaint = new TextPaint(1);
+        g59.o(textPaint, nm.M(13.0f));
+        textPaint.setColor(aje.v0(null, aje.kj, false));
+        this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, nm.M(34.0f), TextUtils.TruncateAt.END), textPaint, nm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.l3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                CropAreaView cropAreaView = photoViewer.G1.b.a;
-                float V1 = an.V1(photoViewer.c6, photoViewer.g6, photoViewer.n6);
-                float V12 = an.V1(photoViewer.Z5, photoViewer.e6, photoViewer.n6);
-                float V13 = an.V1(photoViewer.a6, photoViewer.f6, photoViewer.n6);
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.s0 = V1;
-                cropAreaView.t0 = V12;
-                cropAreaView.u0 = V13;
-                cropAreaView.invalidate();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.P1.q0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.E2();
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                bs8 bs8Var = photoViewer.P1;
-                if (bs8Var != null) {
-                    bs8Var.H0.invalidate();
-                    break;
+    public static np8 d(View view, String str, String str2, TLRPC.Document document, xa7 xa7Var) {
+        np8 np8Var = new np8();
+        np8Var.a.setColor(aje.v0(null, aje.A6, false));
+        np8Var.b.setColor(aje.v0(null, aje.s6, false));
+        np8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        np8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(nm.M(21.0f));
+        np8Var.c.f(aje.Te, aje.Ue, aje.fd, aje.gd);
+        if (xa7.W3(document)) {
+            if (xa7.j3(document)) {
+                TLRPC.PhotoSize y = og4.y(document.thumbs, nm.M(22.0f), true, null, false);
+                np8Var.c.i(og4.y(document.thumbs, nm.M(44.0f), true, y, true), y, document, xa7Var);
+            } else {
+                String u0 = xa7.u0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(u0);
+                RadialProgress2 radialProgress22 = np8Var.c;
+                if (isEmpty) {
+                    radialProgress22.h(null, null, null);
+                } else {
+                    radialProgress22.g(u0);
                 }
-                break;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.i9;
-                photoViewer.P1.q0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.i9;
-                photoViewer.P1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.i9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.b6 = floatValue;
-                bs8 bs8Var2 = photoViewer.P1;
-                if (bs8Var2 != null && Math.abs(floatValue - bs8Var2.C1) > 0.1f) {
-                    bs8Var2.C1 = floatValue;
-                    bs8Var2.s0(bs8Var2.m0, bs8Var2.n0, bs8Var2.o0, bs8Var2.r0, bs8Var2.s0);
-                }
-                photoViewer.i0.invalidate();
-                break;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.I0();
-                break;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.i9;
-                photoViewer.a1[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                break;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.i9;
-                photoViewer.o6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
+            }
+            np8Var.c.setIcon(0, false, false);
+        } else {
+            np8Var.c.setIcon(5, false, false);
         }
+        if (str == null) {
+            str = "";
+        }
+        np8Var.e = str;
+        np8Var.f = str2;
+        np8Var.m = -1;
+        np8Var.g = null;
+        np8Var.h = null;
+        np8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new mp8(np8Var));
+        return np8Var;
+    }
+
+    @Override // lp8
+    public final void c(Canvas canvas, int i, int i2) {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - nm.M(34.0f)) / 2.0f, nm.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public op8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String w = MediaController.w(uri);
+        this.d = w;
+        String[] split = w.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int p1 = nm.p1(w, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            g59.o(textPaint, nm.M(13.0f));
+            textPaint.setColor(aje.v0(null, aje.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, nm.M(34.0f), TextUtils.TruncateAt.END), textPaint, nm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 }

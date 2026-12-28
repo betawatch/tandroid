@@ -1,117 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.content.res.AssetManager;
-import android.net.Uri;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class iz extends ji0 {
-    public final AssetManager a;
-    public Uri b;
-    public InputStream c;
-    public long d;
-    public boolean e;
+public final class iz implements wva {
+    public final /* synthetic */ byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
-    public iz(Context context) {
-        super(false);
-        this.a = context.getAssets();
+    /* JADX WARN: Multi-variable type inference failed */
+    public iz(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override // dc3
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    inputStream.close();
-                }
-            } catch (IOException e) {
-                throw new hz(e, 2000);
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
             }
-        } finally {
-            this.c = null;
-            if (this.e) {
-                this.e = false;
-                transferEnded();
-            }
+        } else if (this.c >= i2) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            return b != 3 ? 14 : 16;
+        }
+        return 15;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                String str = t7f.a;
+                int i = this.c;
+                sb.append(new String(new byte[]{(byte) (i >> 24), (byte) (i >> 16), (byte) (i >> 8), (byte) i}, StandardCharsets.US_ASCII));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return emb.k(sb, this.d, "}");
+            default:
+                return super.toString();
         }
     }
 
-    @Override // dc3
-    public final Uri getUri() {
-        return this.b;
+    /* JADX WARN: Multi-variable type inference failed */
+    public iz(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // dc3
-    public final long open(jc3 jc3Var) {
-        try {
-            Uri uri = jc3Var.a;
-            long j = jc3Var.e;
-            this.b = uri;
-            String path = uri.getPath();
-            path.getClass();
-            if (path.startsWith("/android_asset/")) {
-                path = path.substring(15);
-            } else if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            transferInitializing(jc3Var);
-            InputStream open = this.a.open(path, 1);
-            this.c = open;
-            if (open.skip(j) < j) {
-                throw new hz(null, 2008);
-            }
-            long j2 = jc3Var.f;
-            if (j2 != -1) {
-                this.d = j2;
-            } else {
-                long available = this.c.available();
-                this.d = available;
-                if (available == 2147483647L) {
-                    this.d = -1L;
-                }
-            }
-            this.e = true;
-            transferStarted(jc3Var);
-            return this.d;
-        } catch (hz e) {
-            throw e;
-        } catch (IOException e2) {
-            throw new hz(e2, e2 instanceof FileNotFoundException ? 2005 : 2000);
-        }
-    }
-
-    @Override // vb3
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.d;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new hz(e, 2000);
-                }
-            }
-            InputStream inputStream = this.c;
-            String str = ufe.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.d;
-                if (j2 != -1) {
-                    this.d = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
+    /* JADX WARN: Multi-variable type inference failed */
+    public iz(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

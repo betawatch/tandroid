@@ -1,71 +1,39 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class t34 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class t34 extends e24 {
+    public final /* synthetic */ TLRPC.StickerSet P1;
+    public final /* synthetic */ t54 Q1;
 
-    public /* synthetic */ t34(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t34(t54 t54Var, e eVar, Context context, wie wieVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, wieVar, arrayList);
+        this.Q1 = t54Var;
+        this.P1 = stickerSet;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new f24((Object) this, (byte) 6));
-                break;
-            case 1:
-                if (((ws6) obj).R != null) {
-                    an.h3(new k46(this, (byte) 19));
-                    break;
-                }
-                break;
-            case 2:
-                an.h3(new e28(this, (byte) 16));
-                break;
-            case 3:
-                try {
-                    Socket socket = ((ql9) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-            default:
-                k57 k57Var = (k57) obj;
-                ArrayDeque arrayDeque = (ArrayDeque) k57Var.h;
-                if (!arrayDeque.isEmpty() && ((BasePendingResult) k57Var.k) == null && k57Var.a != 0) {
-                    gq9 gq9Var = (gq9) k57Var.c;
-                    int[] e = og1.e(arrayDeque);
-                    gq9Var.getClass();
-                    t2h.e("Must be called from the main thread.");
-                    if (gq9Var.w()) {
-                        akf akfVar = new akf(gq9Var, e);
-                        gq9.x(akfVar);
-                        basePendingResult = akfVar;
-                    } else {
-                        basePendingResult = gq9.t();
-                    }
-                    k57Var.k = basePendingResult;
-                    basePendingResult.i(new pfh(k57Var, (byte) 1));
-                    arrayDeque.clear();
-                    break;
-                }
-                break;
+    @Override // e24
+    public final void B0(boolean z) {
+        t54 t54Var = this.Q1;
+        ArrayList arrayList = t54Var.t1;
+        TLRPC.StickerSet stickerSet = this.P1;
+        if (!z) {
+            arrayList.remove(Long.valueOf(stickerSet.id));
+        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+            arrayList.add(Long.valueOf(stickerSet.id));
         }
+        t54Var.T();
+    }
+
+    @Override // e24, dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        this.Q1.y2 = false;
+        super.dismiss();
     }
 }

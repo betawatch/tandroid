@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum mhg {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class mhg implements mz7 {
+    public static final mhg a = new mhg();
 
-    public final byte a;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    mhg(int i) {
-        this.a = i;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

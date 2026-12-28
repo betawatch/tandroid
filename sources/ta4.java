@@ -1,67 +1,169 @@
 // default package
 
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ta4 extends LinearLayout {
-    public final n04 a;
-    public final TextView b;
-    public sa4 c;
+/* loaded from: classes.dex */
+public final class ta4 extends c4 {
+    public static final Parcelable.Creator<ta4> CREATOR = new u0h((byte) 23);
+    public final String a;
+    public final byte[] b;
+    public final byte[][] c;
+    public final byte[][] d;
+    public final byte[][] e;
+    public final byte[][] f;
+    public final int[] h;
+    public final byte[][] n;
 
-    public ta4(Context context, bqd bqdVar) {
-        super(context);
-        setOrientation(0);
-        n04 n04Var = new n04(context, bqdVar);
-        this.a = n04Var;
-        n04Var.setLines(1);
-        n04Var.setSingleLine(true);
-        InputFilter[] inputFilterArr = {new ra4(this)};
-        n04Var.setInputType(TLObject.FLAG_14);
-        n04Var.setFilters(inputFilterArr);
-        n04Var.setTextSize(1, 16.0f);
-        hrd.X(n04Var, fqd.Fe, bqdVar);
-        hrd.G(n04Var, fqd.Sc, bqdVar);
-        hrd.C(n04Var, fqd.fg, bqdVar);
-        int i = fqd.Ge;
-        hrd.l(n04Var, 34, i, bqdVar);
-        hrd.D(n04Var, i, bqdVar);
-        hrd.l(n04Var, 30, fqd.He, bqdVar);
-        hrd.l(n04Var, 36, fqd.gg, bqdVar);
-        n04Var.setBackground(null);
-        n04Var.setHint(oo6.M0(2131753432, null));
-        n04Var.addTextChangedListener(new d7(this, (byte) 22));
-        n04Var.setImeOptions(6);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        hrd.X(textView, fqd.d5, bqdVar);
-        if (!oo6.a0) {
-            addView(textView, hyg.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(n04Var, hyg.t(-1, -2, 16, 36, 0, 20, 0));
-        } else {
-            LinearLayout.LayoutParams t = hyg.t(-1, -2, 16, 20, 0, 36, 0);
-            t.weight = 1.0f;
-            addView(n04Var, t);
-            addView(textView, hyg.t(-2, -2, 16, 0, 0, 20, 0));
+    public ta4(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
+        this.a = str;
+        this.b = bArr;
+        this.c = bArr2;
+        this.d = bArr3;
+        this.e = bArr4;
+        this.f = bArr5;
+        this.h = iArr;
+        this.n = bArr6;
+    }
+
+    public static List b(int[] iArr) {
+        if (iArr == null) {
+            return Collections.EMPTY_LIST;
         }
+        ArrayList arrayList = new ArrayList(iArr.length);
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = ss6.g(iArr[i], i, 1, arrayList);
+        }
+        Collections.sort(arrayList);
+        return arrayList;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
+    public static List d(byte[][] bArr) {
+        if (bArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        ArrayList arrayList = new ArrayList(bArr.length);
+        for (byte[] bArr2 : bArr) {
+            arrayList.add(Base64.encodeToString(bArr2, 3));
+        }
+        Collections.sort(arrayList);
+        return arrayList;
     }
 
-    public void setAfterTextChangedListener(sa4 sa4Var) {
-        this.c = sa4Var;
+    public static void e(StringBuilder sb, String str, byte[][] bArr) {
+        String str2;
+        sb.append(str);
+        sb.append("=");
+        if (bArr == null) {
+            str2 = "null";
+        } else {
+            sb.append("(");
+            int length = bArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                byte[] bArr2 = bArr[i];
+                if (!z) {
+                    sb.append(", ");
+                }
+                sb.append("'");
+                sb.append(Base64.encodeToString(bArr2, 3));
+                sb.append("'");
+                i++;
+                z = false;
+            }
+            str2 = ")";
+        }
+        sb.append(str2);
     }
 
-    public void setCount(int i) {
-        this.b.setText(String.valueOf(i));
+    public final boolean equals(Object obj) {
+        if (obj instanceof ta4) {
+            ta4 ta4Var = (ta4) obj;
+            if (y8i.a(this.a, ta4Var.a) && Arrays.equals(this.b, ta4Var.b) && y8i.a(d(this.c), d(ta4Var.c)) && y8i.a(d(this.d), d(ta4Var.d)) && y8i.a(d(this.e), d(ta4Var.e)) && y8i.a(d(this.f), d(ta4Var.f)) && y8i.a(b(this.h), b(ta4Var.h)) && y8i.a(d(this.n), d(ta4Var.n))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final String toString() {
+        String sb;
+        StringBuilder l = h50.l("ExperimentTokens", "(");
+        String str = this.a;
+        if (str == null) {
+            sb = "null";
+        } else {
+            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
+            sb2.append("'");
+            sb2.append(str);
+            sb2.append("'");
+            sb = sb2.toString();
+        }
+        l.append(sb);
+        l.append(", direct=");
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            l.append("null");
+        } else {
+            l.append("'");
+            l.append(Base64.encodeToString(bArr, 3));
+            l.append("'");
+        }
+        l.append(", ");
+        e(l, "GAIA", this.c);
+        l.append(", ");
+        e(l, "PSEUDO", this.d);
+        l.append(", ");
+        e(l, "ALWAYS", this.e);
+        l.append(", ");
+        e(l, "OTHER", this.f);
+        l.append(", ");
+        l.append("weak");
+        l.append("=");
+        int[] iArr = this.h;
+        if (iArr == null) {
+            l.append("null");
+        } else {
+            l.append("(");
+            int length = iArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                int i2 = iArr[i];
+                if (!z) {
+                    l.append(", ");
+                }
+                l.append(i2);
+                i++;
+                z = false;
+            }
+            l.append(")");
+        }
+        l.append(", ");
+        e(l, "directs", this.n);
+        l.append(")");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.c(parcel, 3, this.b);
+        wwh.d(parcel, 4, this.c);
+        wwh.d(parcel, 5, this.d);
+        wwh.d(parcel, 6, this.e);
+        wwh.d(parcel, 7, this.f);
+        wwh.g(parcel, 8, this.h);
+        wwh.d(parcel, 9, this.n);
+        wwh.s(parcel, r);
     }
 }

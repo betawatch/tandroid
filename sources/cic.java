@@ -1,35 +1,40 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class cic extends bic {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.TL_sponsoredPeer> peers;
-    public ArrayList<TLRPC.User> users;
+public abstract class cic extends TLObject {
+    public long channel_id;
+    public long chat_id;
+    public long user_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "contacts.sponsoredPeers";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peers = Vector.deserialize(inputSerializedData, new xhc((byte) 1), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-352114556);
-        Vector.serialize(outputSerializedData, this.peers);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static cic a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject uicVar;
+        switch (i) {
+            case -1649296275:
+                uicVar = new uic();
+                break;
+            case -1566230754:
+                uicVar = new pic();
+                break;
+            case -1160714821:
+                uicVar = new sic();
+                break;
+            case -1109531342:
+                uicVar = new qic();
+                break;
+            case 918946202:
+                uicVar = new ric();
+                break;
+            case 1498486562:
+                uicVar = new tic();
+                break;
+            default:
+                uicVar = null;
+                break;
+        }
+        return (cic) TLObject.TLdeserialize("Peer", uicVar, inputSerializedData, i, z);
     }
 }

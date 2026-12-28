@@ -1,18 +1,85 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class pf4 {
-    public final int a;
-    public final List b;
-    public final List c;
+public final /* synthetic */ class pf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zf4 b;
 
-    public pf4(int i, ub6[] ub6VarArr, vt7[] vt7VarArr) {
-        this.a = i;
-        this.b = Arrays.asList(ub6VarArr);
-        this.c = Arrays.asList(vt7VarArr);
+    public /* synthetic */ pf4(zf4 zf4Var, byte b) {
+        this.a = b;
+        this.b = zf4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zf4 zf4Var = this.b;
+        switch (b) {
+            case 0:
+                if (zf4Var.X == 1 && !zf4Var.Y) {
+                    zf4Var.s(-1);
+                    break;
+                }
+                break;
+            case 1:
+                if (zf4Var.j) {
+                    if (y21.a) {
+                        tg4.b("debug_loading: " + zf4Var.I0.getName() + " pause operation, clear requests");
+                    }
+                    zf4Var.e(null, false, true);
+                    break;
+                } else {
+                    for (int i = 0; i < zf4Var.D0.size(); i++) {
+                        ConnectionsManager.getInstance(zf4Var.Q).failNotRunningRequest(((yf4) zf4Var.D0.get(i)).a);
+                    }
+                    break;
+                }
+            case 2:
+                if (zf4Var.X == 5) {
+                    zf4Var.j(1, false);
+                    break;
+                }
+                break;
+            case 3:
+                zf4Var.C0.clear();
+                break;
+            case 4:
+                zf4Var.m();
+                og4.I(zf4Var.Q).e(null, null, null, null, null, zf4Var.r);
+                break;
+            case 5:
+                zf4Var.j(0, false);
+                break;
+            case 6:
+                zf4Var.s(-1);
+                break;
+            default:
+                if (zf4Var.X != 3) {
+                    byte b2 = 2;
+                    if (zf4Var.X != 2) {
+                        zf4Var.X = (byte) 5;
+                        pf4 pf4Var = new pf4(zf4Var, b2);
+                        tg4.b("cancelRequests with callback");
+                        if (zf4Var.D0 != null) {
+                            int[] iArr = new int[1];
+                            for (int i2 = 0; i2 < zf4Var.D0.size(); i2++) {
+                                yf4 yf4Var = (yf4) zf4Var.D0.get(i2);
+                                if (yf4Var.a != 0) {
+                                    yf4Var.k = true;
+                                    yf4Var.m = new u03(yf4Var, iArr, pf4Var, (byte) 24);
+                                    iArr[0] = iArr[0] + 1;
+                                    tg4.b("cancelRequests cancel " + yf4Var.a + " with callback");
+                                    ConnectionsManager.getInstance(zf4Var.Q).cancelRequest(yf4Var.a, true, new tf4(yf4Var, (byte) 1));
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
     }
 }

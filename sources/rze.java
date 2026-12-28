@@ -1,38 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rze implements ege {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rze implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vze b;
+    public final /* synthetic */ i0f b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ rze(vze vzeVar, byte b) {
+    public /* synthetic */ rze(i0f i0fVar, long j, byte b) {
         this.a = b;
-        this.b = vzeVar;
+        this.b = i0fVar;
+        this.c = j;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        n7 n7Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        vze vzeVar = this.b;
+        long j = this.c;
+        i0f i0fVar = this.b;
         switch (b) {
             case 0:
-                vzeVar.n0((String) obj);
+                yv7.f(i0fVar.currentAccount).k(yv7.Q1, Long.valueOf(j));
                 break;
             default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!vzeVar.isFinished && (n7Var = vzeVar.R) != null) {
-                    if (user != null) {
-                        an.x1(n7Var);
-                        vzeVar.u0(null, user);
-                        break;
-                    } else {
-                        an.h3(new sze(vzeVar, (byte) 1));
-                        break;
+                ArrayList arrayList = (ArrayList) i0fVar.n.X.f(j);
+                if (arrayList != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        xa7 xa7Var = (xa7) arrayList.get(i);
+                        if (xa7Var == null || xa7Var.k == null) {
+                            arrayList2.add(null);
+                        } else {
+                            arrayList2.add(i0fVar.getMessagesStorage().f0(xa7Var.j1(), xa7.E0(xa7Var.k)));
+                        }
                     }
+                    nm.h3(new jy6((Object) i0fVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
+                    break;
                 }
                 break;
         }

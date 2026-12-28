@@ -1,31 +1,24 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i56 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k56 b;
+public final class i56 extends v04 {
+    public final /* synthetic */ t56 C1;
 
-    public /* synthetic */ i56(k56 k56Var, byte b) {
-        this.a = b;
-        this.b = k56Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i56(t56 t56Var, Context context, u46 u46Var) {
+        super(u46Var, context, false, false);
+        this.C1 = t56Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        k56 k56Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new a56(k56Var, tL_error, tLObject, (byte) 1));
-                break;
-            default:
-                an.h3(new xe5(k56Var, tL_error, (byte) 24));
-                break;
+    @Override // v04
+    public final boolean A0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
+        vd1 vd1Var = this.C1.E1;
+        return vd1Var != null && vd1Var.c();
     }
 }

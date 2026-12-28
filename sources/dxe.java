@@ -1,32 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dxe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gxe b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class dxe {
+    public static final dxe d = new dxe(new y02());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    public /* synthetic */ dxe(gxe gxeVar, byte b) {
-        this.a = b;
-        this.b = gxeVar;
+    static {
+        String str = t7f.a;
+        e = "1";
+        f = "2";
+        g = "3";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gxe gxeVar = this.b;
-        switch (b) {
-            case 0:
-                gxeVar.i();
-                break;
-            default:
-                Runnable runnable = gxeVar.g0;
-                gxeVar.g0 = null;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    public dxe(y02 y02Var) {
+        this.a = y02Var.a;
+        this.b = y02Var.b;
+        this.c = y02Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && dxe.class == obj.getClass()) {
+            dxe dxeVar = (dxe) obj;
+            if (this.a == dxeVar.a && this.b == dxeVar.b && this.c == dxeVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

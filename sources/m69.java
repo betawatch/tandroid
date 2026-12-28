@@ -1,48 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class m69 implements qh2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ th2 b;
-    public final /* synthetic */ ProfileActivity c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class m69 extends c4 {
+    public static final Parcelable.Creator<m69> CREATOR = new f7g((byte) 28);
+    public final p69 a;
+    public final m71 b;
 
-    public m69(ProfileActivity profileActivity, TLRPC.Chat chat, th2 th2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = th2Var;
-    }
-
-    @Override // qh2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.P.m(-profileActivity.i1, user, profileActivity.I2.megagroup ? 10 : 9);
-    }
-
-    @Override // qh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
-        if (b2 == null || (chat = this.a) == null || profileActivity.h1 == 0) {
-            return;
-        }
-        th2 th2Var = this.b;
-        if (!th2Var.U || th2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : th2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof ti1) {
-                ti1 ti1Var = (ti1) eVar;
-                ti1Var.h1();
-                an.h3(new h98(ti1Var, b2, chat, (byte) 25));
-                return;
+    public m69(String str, int i) {
+        dvh.h(str);
+        try {
+            this.a = p69.a(str);
+            try {
+                this.b = m71.a(i);
+            } catch (l71 e) {
+                throw new IllegalArgumentException(e);
             }
+        } catch (o69 e2) {
+            throw new IllegalArgumentException(e2);
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof m69)) {
+            return false;
+        }
+        m69 m69Var = (m69) obj;
+        return this.a.equals(m69Var.a) && this.b.equals(m69Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return h50.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        this.a.getClass();
+        wwh.l(parcel, 2, "public-key");
+        wwh.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        wwh.s(parcel, r);
     }
 }

@@ -1,12 +1,43 @@
 // default package
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class v28 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+public final class v28 implements n59 {
+    public static final yl7 c = new yl7(14);
+    public static final rs2 d = new rs2(6);
+    public bh3 a;
+    public volatile n59 b;
+
+    public v28(yl7 yl7Var, n59 n59Var) {
+        this.a = yl7Var;
+        this.b = n59Var;
+    }
+
+    public final void a(bh3 bh3Var) {
+        n59 n59Var;
+        n59 n59Var2;
+        n59 n59Var3 = this.b;
+        rs2 rs2Var = d;
+        if (n59Var3 != rs2Var) {
+            bh3Var.g(n59Var3);
+            return;
+        }
+        synchronized (this) {
+            n59Var = this.b;
+            if (n59Var != rs2Var) {
+                n59Var2 = n59Var;
+            } else {
+                this.a = new ln6(this.a, bh3Var, (byte) 16);
+                n59Var2 = null;
+            }
+        }
+        if (n59Var2 != null) {
+            bh3Var.g(n59Var);
+        }
+    }
+
+    @Override // n59
+    public final Object get() {
+        return this.b.get();
     }
 }

@@ -1,31 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class e66 extends c4 {
-    public static final Parcelable.Creator<e66> CREATOR = new gah((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+public final class e66 {
+    public final uzh a;
+    public final h8h b;
+    public final w84 c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.h(parcel, 2, this.a);
-        s4h.l(parcel, 4, this.b);
-        s4h.l(parcel, 5, this.c);
-        s4h.h(parcel, 6, this.d);
-        boolean z = this.e;
-        s4h.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        s4h.l(parcel, 8, this.f);
-        s4h.s(parcel, r);
+    public e66(h8h h8hVar, w84 w84Var) {
+        uzh b;
+        this.b = h8hVar;
+        this.c = w84Var;
+        h8hVar.getClass();
+        synchronized (g1i.class) {
+            b = g1i.b(new iyh("language-id"));
+        }
+        this.a = b;
     }
 }

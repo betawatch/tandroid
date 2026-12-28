@@ -1,51 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class az0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ nz0 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class az0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bz0 b;
 
-    public az0(nz0 nz0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = nz0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public /* synthetic */ az0(bz0 bz0Var, byte b) {
+        this.a = b;
+        this.b = bz0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        nz0 nz0Var = this.f;
-        fz0 fz0Var = nz0Var.H;
-        kz0 kz0Var = nz0Var.b0;
-        ez0 ez0Var = nz0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        nz0Var.l0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bz0 bz0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = bz0Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    bz0Var.h = null;
+                }
+                yv7.e().k(yv7.m1, 512);
+                break;
+            case 1:
+                bz0Var.H = 0.0f;
+                dz0 dz0Var = bz0Var.K;
+                dz0Var.b.setTranslationX(0.0f);
+                dz0Var.c.invalidate();
+                break;
+            case 2:
+                dz0 dz0Var2 = bz0Var.K;
+                dz0Var2.P0 = true;
+                dz0Var2.b.setTranslationX(bz0Var.getMeasuredWidth());
+                dz0Var2.dismiss();
+                dz0Var2.c.invalidate();
+                break;
+            default:
+                dz0 dz0Var3 = bz0Var.K;
+                dz0Var3.b.setTranslationY(0.0f);
+                dz0Var3.c0();
+                dz0Var3.k0(dz0Var3.b.getTranslationY());
+                bz0Var.invalidate();
+                break;
         }
-        nz0Var.k0 = floatValue;
-        kz0Var.setAlpha(1.0f - floatValue);
-        kz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * nz0Var.k0);
-        float f = this.b;
-        float f2 = nz0Var.l0;
-        float f3 = this.c;
-        ez0Var.setTranslationY(an.V1(f, f3, f2));
-        ez0Var.setTranslationX(an.V1(this.d, 0.0f, nz0Var.l0));
-        nz0Var.q0.setTranslationX(an.V1(this.e, 0.0f, nz0Var.l0));
-        nz0Var.r0.setAlpha(nz0Var.k0);
-        nz0Var.f.invalidate();
-        fz0Var.setViewPortHeightOffset(ez0Var.getTranslationY() - f3);
-        fz0Var.l(false, false);
-        nz0Var.H();
     }
 }

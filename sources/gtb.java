@@ -1,28 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gtb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nub b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public /* synthetic */ gtb(nub nubVar, byte b) {
-        this.a = b;
-        this.b = nubVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gtb extends esb {
+    public String new_rank;
+    public String prev_rank;
+    public long user_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantEditRank";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nub nubVar = this.b;
-        switch (b) {
-            case 0:
-                nubVar.j0(false);
-                nubVar.i2 = null;
-                break;
-            default:
-                nubVar.T();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.prev_rank = inputSerializedData.readString(z);
+        this.new_rank = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1476834540);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.prev_rank);
+        outputSerializedData.writeString(this.new_rank);
     }
 }

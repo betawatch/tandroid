@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kj4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pj4 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ kj4(pj4 pj4Var, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kj4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hk4 b;
+
+    public /* synthetic */ kj4(hk4 hk4Var, byte b) {
         this.a = b;
-        this.b = pj4Var;
+        this.b = hk4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        pj4 pj4Var = this.b;
+        hk4 hk4Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = pj4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                nm.h3(new mj4(hk4Var, tLObject, (byte) 2));
                 break;
             default:
-                Runnable runnable2 = pj4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
+                hk4Var.getClass();
+                nm.h3(new u03(hk4Var, tL_error, tLObject, (byte) 29));
                 break;
         }
     }

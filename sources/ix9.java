@@ -1,13 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class ix9 {
-    public final hx9[] a;
-    public final gx9 b;
+    public static final ix9 a;
+    public static final ix9 b;
+    public static final /* synthetic */ ix9[] c;
 
-    public ix9(hx9[] hx9VarArr, gx9 gx9Var) {
-        this.a = hx9VarArr;
-        this.b = gx9Var;
+    static {
+        ix9 ix9Var = new ix9("FRONT", 0);
+        a = ix9Var;
+        ix9 ix9Var2 = new ix9("BACK", 1);
+        b = ix9Var2;
+        c = new ix9[]{ix9Var, ix9Var2};
+    }
+
+    public static ix9 valueOf(String str) {
+        return (ix9) Enum.valueOf(ix9.class, str);
+    }
+
+    public static ix9[] values() {
+        return (ix9[]) c.clone();
     }
 }

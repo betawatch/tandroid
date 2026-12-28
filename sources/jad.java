@@ -2,35 +2,60 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jad extends TLMethod {
-    public TLRPC.InputUser bot;
-    public boolean enabled;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jad extends TLObject {
+    public boolean alert;
+    public int cache_time;
     private int flags;
-    public boolean write_allowed;
+    public boolean has_url;
+    public String message;
+    public boolean native_ui;
+    public String url;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public static jad a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (jad) TLObject.TLdeserialize("messages.botCallbackAnswer", 911761060 != i ? null : new jad(), inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.toggleBotInAttachMenu";
+        return "messages.botCallbackAnswer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.alert = TLObject.hasFlag(readInt32, 2);
+        this.has_url = TLObject.hasFlag(this.flags, 8);
+        this.native_ui = TLObject.hasFlag(this.flags, 16);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.message = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.url = inputSerializedData.readString(z);
+        }
+        this.cache_time = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1777704297);
-        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        outputSerializedData.writeInt32(911761060);
+        int flag = TLObject.setFlag(this.flags, 2, this.alert);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        int flag2 = TLObject.setFlag(flag, 8, this.has_url);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.native_ui);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.message);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        outputSerializedData.writeInt32(this.cache_time);
     }
 }

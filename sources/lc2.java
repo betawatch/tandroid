@@ -1,38 +1,88 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lc2 extends ao {
-    public final Bitmap a;
+public final class lc2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ kg9 c;
+    public final /* synthetic */ qc2 d;
 
-    public lc2(mc2 mc2Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(an.M(24.0f), an.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = mc2Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
-        mutate.setBounds(0, 0, an.M(24.0f), an.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    public lc2(qc2 qc2Var, kg9 kg9Var, View view) {
+        this.d = qc2Var;
+        this.c = kg9Var;
+        this.b = view;
     }
 
-    @Override // ao, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - an.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + an.M(12.0f), an.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(1.0f);
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
     }
 
-    @Override // ao, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kg9 kg9Var = this.c;
+        qc2 qc2Var = this.d;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                animator.removeAllListeners();
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleY(1.0f);
+                view.setTranslationY(0.0f);
+                view.setTranslationY(0.0f);
+                if (qc2Var.y.remove(kg9Var)) {
+                    qc2Var.u(kg9Var);
+                    qc2Var.G();
+                    break;
+                }
+                break;
+            default:
+                animator.removeAllListeners();
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleY(1.0f);
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                if (qc2Var.A.remove(kg9Var)) {
+                    qc2Var.d(kg9Var);
+                    qc2Var.G();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    public lc2(qc2 qc2Var, View view, kg9 kg9Var) {
+        this.d = qc2Var;
+        this.b = view;
+        this.c = kg9Var;
+    }
+
+    private final void a(Animator animator) {
     }
 }

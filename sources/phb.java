@@ -1,82 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class phb extends LinearLayout {
-    public final int a;
-    public final bqd b;
-    public final vg0 c;
-    public final j4b d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+public final /* synthetic */ class phb implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xhb b;
 
-    public phb(int i, bqd bqdVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = bqdVar;
-        setOrientation(0);
-        vg0 vg0Var = new vg0(context);
-        this.c = vg0Var;
-        vg0Var.setRoundRadius(an.M(46.0f));
-        addView(vg0Var, hyg.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, hyg.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        j4b j4bVar = new j4b(context);
-        this.d = j4bVar;
-        int i2 = fqd.A6;
-        hrd.W(j4bVar, i2, bqdVar);
-        j4bVar.setTextSize(16);
-        j4bVar.setTypeface(an.o());
-        q28.i(j4bVar);
-        linearLayout.addView(j4bVar, hyg.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        hrd.X(textView, i2, bqdVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView l = dd9.l(linearLayout, textView, hyg.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = l;
-        int i3 = fqd.t6;
-        hrd.X(l, i3, bqdVar);
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, hyg.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, hyg.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        jl4.w(textView2, i2, bqdVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView l2 = dd9.l(linearLayout2, textView2, hyg.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = l2;
-        hrd.X(l2, i3, bqdVar);
-        l2.setTextSize(1, 13.0f);
-        l2.setGravity(5);
-        linearLayout2.addView(l2, hyg.t(-1, -2, 5, 0, 0, 0, 0));
+    public /* synthetic */ phb(xhb xhbVar, byte b) {
+        this.a = b;
+        this.b = xhbVar;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(an.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), fqd.h0);
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        xhb xhbVar = this.b;
+        switch (b) {
+            case 0:
+                cib cibVar = xhbVar.d0;
+                cibVar.l1 = (p5c) obj;
+                HashSet hashSet = cibVar.t1;
+                hashSet.clear();
+                if (cibVar.D1 && cibVar.z1) {
+                    cibVar.z1 = false;
+                }
+                d8f d8fVar = cibVar.P1;
+                if (d8fVar != null) {
+                    d8fVar.a(cibVar.l1);
+                }
+                iib iibVar = cibVar.Q1;
+                if (iibVar != null) {
+                    iibVar.a(new HashSet(hashSet));
+                }
+                xhbVar.h(true);
+                break;
+            case 1:
+                cib cibVar2 = xhbVar.d0;
+                int i = cib.W1;
+                cibVar2.C0(new aib(5, cibVar2.a, (ArrayList) obj), new pe8(cibVar2, b2), false);
+                break;
+            case 2:
+                cib cibVar3 = xhbVar.d0;
+                HashSet hashSet2 = cibVar3.t1;
+                hashSet2.add(Integer.valueOf(((xdb) obj).a));
+                xhbVar.h(true);
+                iib iibVar2 = cibVar3.Q1;
+                if (iibVar2 != null) {
+                    iibVar2.a(new HashSet(hashSet2));
+                    break;
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
+                }
+                xhbVar.M = str;
+                xhbVar.h(false);
+                break;
         }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(this.r ? 68.0f : 58.0f), TLObject.FLAG_30));
     }
 }

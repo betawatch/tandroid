@@ -1,37 +1,9 @@
 // default package
 
-import android.view.animation.Interpolator;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class r7f {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public r7f(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
-    }
-
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+public final class r7f extends IllegalArgumentException {
+    public r7f(int i, int i2) {
+        super(h50.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

@@ -1,138 +1,244 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fm7 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wp7 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fm7 {
+    public static final Charset b = Charset.forName("UTF-8");
+    public final ai4 a;
 
-    public /* synthetic */ fm7(wp7 wp7Var, byte b) {
-        this.a = b;
-        this.b = wp7Var;
+    public fm7(ai4 ai4Var) {
+        this.a = ai4Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x005d, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0062, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00c3, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L67;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x00c8, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L57;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        TLRPC.Dialog dialog;
-        int i;
-        int i2;
-        byte b = this.a;
-        wp7 wp7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) obj;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) obj2;
-                cp7 cp7Var = wp7Var.x4;
-                int i3 = cp7Var == null ? Integer.MIN_VALUE : cp7Var.j.get(dialog2.id, TLObject.FLAG_31);
-                cp7 cp7Var2 = wp7Var.x4;
-                int i4 = cp7Var2 == null ? Integer.MIN_VALUE : cp7Var2.j.get(dialog3.id, TLObject.FLAG_31);
-                if (!(dialog2 instanceof TLRPC.TL_dialogFolder)) {
-                    break;
-                } else {
-                    break;
-                }
-                if (i3 != Integer.MIN_VALUE) {
-                    if (i4 != Integer.MIN_VALUE) {
-                        if (i3 <= i4) {
-                            if (i3 >= i4) {
-                                return 0;
-                            }
-                        }
-                        return 1;
-                    }
-                    return -1;
-                }
-                if (i4 == Integer.MIN_VALUE) {
-                    c57 mediaDataController = wp7Var.getMediaDataController();
-                    long i5 = cm3.i(dialog2, mediaDataController.U(dialog2.id, 0L));
-                    long i6 = cm3.i(dialog3, mediaDataController.U(dialog3.id, 0L));
-                    if (i5 >= i6) {
-                        if (i5 <= i6) {
-                            return 0;
-                        }
-                        return -1;
-                    }
-                }
-                return 1;
-            case 1:
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) obj;
-                TLRPC.Dialog dialog5 = (TLRPC.Dialog) obj2;
-                if (!(dialog4 instanceof TLRPC.TL_dialogFolder)) {
-                    break;
-                } else {
-                    break;
-                }
-                if (dialog4.pinned) {
-                    if (dialog5.pinned) {
-                        int i7 = dialog4.pinnedNum;
-                        int i8 = dialog5.pinnedNum;
-                        if (i7 >= i8) {
-                            if (i7 <= i8) {
-                                return 0;
-                            }
-                        }
-                        return 1;
-                    }
-                    return -1;
-                }
-                if (!dialog5.pinned) {
-                    c57 mediaDataController2 = wp7Var.getMediaDataController();
-                    long i9 = cm3.i(dialog4, mediaDataController2.U(dialog4.id, 0L));
-                    long i10 = cm3.i(dialog5, mediaDataController2.U(dialog5.id, 0L));
-                    if (i9 >= i10) {
-                        if (i9 <= i10) {
-                            return 0;
-                        }
-                        return -1;
-                    }
-                }
-                return 1;
-            case 2:
-                bp7 bp7Var = (bp7) obj2;
-                TLRPC.Dialog dialog6 = ((bp7) obj).d;
-                if (dialog6 != null && (dialog = bp7Var.d) != null) {
-                    return wp7Var.z4.compare(dialog6, dialog);
-                }
-                if (bp7Var.d != null) {
-                    return 1;
-                }
-                return dialog6 != null ? -1 : 0;
-            case 3:
-                SparseIntArray sparseIntArray = wp7Var.K0;
-                i = sparseIntArray.get(((s19) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray.get(((s19) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                break;
-            default:
-                SparseIntArray sparseIntArray2 = wp7Var.J0;
-                i = sparseIntArray2.get(((s19) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray2.get(((s19) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                break;
+    public static HashMap a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        HashMap hashMap = new HashMap();
+        Iterator<String> keys = jSONObject.keys();
+        while (keys.hasNext()) {
+            String next = keys.next();
+            String str2 = null;
+            if (!jSONObject.isNull(next)) {
+                str2 = jSONObject.optString(next, null);
+            }
+            hashMap.put(next, str2);
         }
-        return i - i2;
+        return hashMap;
+    }
+
+    public static ArrayList b(String str) {
+        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            String string = jSONArray.getString(i);
+            try {
+                arrayList.add(xu9.a(string));
+            } catch (Exception e) {
+                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
+            }
+        }
+        return arrayList;
+    }
+
+    public static String e(List list) {
+        HashMap hashMap = new HashMap();
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < list.size(); i++) {
+            try {
+                jSONArray.put(new JSONObject(xu9.a.t0(list.get(i))));
+            } catch (JSONException e) {
+                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
+            }
+        }
+        hashMap.put("rolloutsState", jSONArray);
+        return new JSONObject(hashMap).toString();
+    }
+
+    public static void f(File file) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
+        }
+    }
+
+    public static void g(File file, String str) {
+        if (file.exists() && file.delete()) {
+            Log.i("FirebaseCrashlytics", ss6.p("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
+        }
+    }
+
+    public final Map c(String str, boolean z) {
+        FileInputStream fileInputStream;
+        Exception e;
+        ai4 ai4Var = this.a;
+        File b2 = z ? ai4Var.b(str, "internal-keys") : ai4Var.b(str, "keys");
+        if (!b2.exists() || b2.length() == 0) {
+            g(b2, "The file has a length of zero for session: " + str);
+            return Collections.EMPTY_MAP;
+        }
+        FileInputStream fileInputStream2 = null;
+        try {
+            fileInputStream = new FileInputStream(b2);
+            try {
+                try {
+                    HashMap a = a(ep2.l(fileInputStream));
+                    ep2.b(fileInputStream, "Failed to close user metadata file.");
+                    return a;
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                    f(b2);
+                    ep2.b(fileInputStream, "Failed to close user metadata file.");
+                    return Collections.EMPTY_MAP;
+                }
+            } catch (Throwable th) {
+                th = th;
+                fileInputStream2 = fileInputStream;
+                ep2.b(fileInputStream2, "Failed to close user metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            fileInputStream = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            ep2.b(fileInputStream2, "Failed to close user metadata file.");
+            throw th;
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r2v2, types: [int] */
+    public final String d(String str) {
+        FileInputStream fileInputStream;
+        File b2 = this.a.b(str, "user-data");
+        Closeable closeable = null;
+        if (b2.exists()) {
+            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
+            try {
+                if (r2 != 0) {
+                    try {
+                        fileInputStream = new FileInputStream(b2);
+                        try {
+                            JSONObject jSONObject = new JSONObject(ep2.l(fileInputStream));
+                            String optString = !jSONObject.isNull("userId") ? jSONObject.optString("userId", null) : null;
+                            String str2 = "Loaded userId " + optString + " for session " + str;
+                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                                Log.d("FirebaseCrashlytics", str2, null);
+                            }
+                            ep2.b(fileInputStream, "Failed to close user metadata file.");
+                            return optString;
+                        } catch (Exception e) {
+                            e = e;
+                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
+                            f(b2);
+                            ep2.b(fileInputStream, "Failed to close user metadata file.");
+                            return null;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        fileInputStream = null;
+                    } catch (Throwable th) {
+                        th = th;
+                        ep2.b(closeable, "Failed to close user metadata file.");
+                        throw th;
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                closeable = r2;
+            }
+        }
+        String i = h50.i("No userId set for session ", str);
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", i, null);
+        }
+        f(b2);
+        return null;
+    }
+
+    public final void h(String str, Map map, boolean z) {
+        BufferedWriter bufferedWriter;
+        Exception e;
+        ai4 ai4Var = this.a;
+        File b2 = z ? ai4Var.b(str, "internal-keys") : ai4Var.b(str, "keys");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            String jSONObject = new JSONObject(map).toString();
+            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            try {
+                try {
+                    bufferedWriter.write(jSONObject);
+                    bufferedWriter.flush();
+                } catch (Exception e2) {
+                    e = e2;
+                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
+                    f(b2);
+                    ep2.b(bufferedWriter, "Failed to close key/value metadata file.");
+                }
+            } catch (Throwable th) {
+                th = th;
+                bufferedWriter2 = bufferedWriter;
+                ep2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+                throw th;
+            }
+        } catch (Exception e3) {
+            bufferedWriter = null;
+            e = e3;
+        } catch (Throwable th2) {
+            th = th2;
+            ep2.b(bufferedWriter2, "Failed to close key/value metadata file.");
+            throw th;
+        }
+        ep2.b(bufferedWriter, "Failed to close key/value metadata file.");
+    }
+
+    public final void i(String str, String str2) {
+        String obj;
+        BufferedWriter bufferedWriter;
+        File b2 = this.a.b(str, "user-data");
+        BufferedWriter bufferedWriter2 = null;
+        try {
+            try {
+                em7 em7Var = new em7();
+                em7Var.put("userId", str2);
+                obj = em7Var.toString();
+                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            bufferedWriter.write(obj);
+            bufferedWriter.flush();
+            ep2.b(bufferedWriter, "Failed to close user metadata file.");
+        } catch (Exception e2) {
+            e = e2;
+            bufferedWriter2 = bufferedWriter;
+            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
+            ep2.b(bufferedWriter2, "Failed to close user metadata file.");
+        } catch (Throwable th2) {
+            th = th2;
+            bufferedWriter2 = bufferedWriter;
+            ep2.b(bufferedWriter2, "Failed to close user metadata file.");
+            throw th;
+        }
     }
 }

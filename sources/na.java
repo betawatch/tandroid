@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class na {
-    public int a;
-    public boolean b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class na {
+    public final long a;
+    public final long b;
 
-    public na(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public na(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    public boolean a(na naVar) {
-        return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof na)) {
+            return false;
+        }
+        na naVar = (na) obj;
+        return this.a == naVar.a && this.b == naVar.b;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

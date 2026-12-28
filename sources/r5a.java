@@ -1,27 +1,35 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class r5a {
-    public static final r5a a;
-    public static final r5a b;
-    public static final /* synthetic */ r5a[] c;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        r5a r5aVar = new r5a("FRONT", 0);
-        a = r5aVar;
-        r5a r5aVar2 = new r5a("BACK", 1);
-        b = r5aVar2;
-        c = new r5a[]{r5aVar, r5aVar2};
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y5a b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
+
+    public /* synthetic */ r5a(y5a y5aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = y5aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    public static r5a valueOf(String str) {
-        return (r5a) Enum.valueOf(r5a.class, str);
-    }
-
-    public static r5a[] values() {
-        return (r5a[]) c.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        y5a y5aVar = this.b;
+        switch (b) {
+            case 0:
+                y5aVar.getMessagesController().m4(tL_encryptedChatDiscarded, false);
+                y5aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
+            default:
+                y5aVar.getMessagesController().m4(tL_encryptedChatDiscarded, false);
+                y5aVar.getMessagesStorage().b2(tL_encryptedChatDiscarded);
+                y5aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                break;
+        }
     }
 }

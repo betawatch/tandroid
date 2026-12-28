@@ -1,46 +1,74 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Intent;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class nl {
-    public final long a;
-    public final nud b;
-    public final int c;
-    public final jc7 d;
-    public final long e;
-    public final nud f;
-    public final int g;
-    public final jc7 h;
-    public final long i;
-    public final long j;
+public final /* synthetic */ class nl implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
 
-    public nl(long j, nud nudVar, int i, jc7 jc7Var, long j2, nud nudVar2, int i2, jc7 jc7Var2, long j3, long j4) {
-        this.a = j;
-        this.b = nudVar;
-        this.c = i;
-        this.d = jc7Var;
-        this.e = j2;
-        this.f = nudVar2;
-        this.g = i2;
-        this.h = jc7Var2;
-        this.i = j3;
-        this.j = j4;
+    public /* synthetic */ nl(Intent intent, byte b) {
+        this.a = b;
+        this.b = intent;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    int i = b6f.w0;
+                    a.v();
+                    byte b2 = 0;
+                    if (!nm.r2(false) && !fna.A) {
+                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
+                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
+                            qzc b22 = gj7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b22 == null && (b22 = xl7.b0(i).k0(parseLong)) != null) {
+                                gj7.w1(i).p4(b22, true, false);
+                            }
+                            if (b22 != null) {
+                                hx2.r(i);
+                                if (stringExtra2 != null) {
+                                    Utilities.h.b(new nw2(stringExtra2, b2));
+                                }
+                                vfa.B(i).q0(tfa.c(stringExtra, b22.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+                break;
+            case 1:
+                a.b.sendBroadcast(intent);
+                break;
+            case 2:
+                a.b.sendBroadcast(intent);
+                break;
+            case 3:
+                a.b.sendBroadcast(intent);
+                break;
+            case 4:
+                try {
+                    a.b.sendBroadcast(intent);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+            default:
+                a.b.sendBroadcast(intent);
+                break;
         }
-        if (obj == null || nl.class != obj.getClass()) {
-            return false;
-        }
-        nl nlVar = (nl) obj;
-        return this.a == nlVar.a && this.c == nlVar.c && this.e == nlVar.e && this.g == nlVar.g && this.i == nlVar.i && this.j == nlVar.j && this.b.equals(nlVar.b) && Objects.equals(this.d, nlVar.d) && Objects.equals(this.f, nlVar.f) && Objects.equals(this.h, nlVar.h);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

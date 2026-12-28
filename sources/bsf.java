@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bsf implements f68 {
-    public static final bsf a = new bsf();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bsf implements d8f {
+    public final /* synthetic */ dsf a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
 
-    static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)));
+    public /* synthetic */ bsf(dsf dsfVar, boolean z, long j) {
+        this.a = dsfVar;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // d8f
+    public final void a(Object obj) {
+        this.a.s0(this.c, (String) obj, this.b);
     }
 }

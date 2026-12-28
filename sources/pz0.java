@@ -1,78 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class pz0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final ane f;
-    public final int h;
-    public int n;
-    public int r;
+public final /* synthetic */ class pz0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xz0 b;
 
-    public pz0(Context context, ane aneVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = aneVar;
-        this.h = i;
+    public /* synthetic */ pz0(xz0 xz0Var, byte b) {
+        this.a = b;
+        this.b = xz0Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        an.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((fqd.v0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(fqd.B0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xz0 xz0Var = this.b;
+        switch (b) {
+            case 0:
+                xz0Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xz0Var.invalidate();
                 break;
-            }
-            if (i2 != this.d) {
-                rectF.set(an.M(11.0f) * i2, 0.0f, an.M(5.0f) + r5, an.M(5.0f));
-                canvas.drawRoundRect(rectF, an.M(2.5f), an.M(2.5f), paint);
-            }
-            i2++;
+            case 1:
+                xz0Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            default:
+                xz0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xz0Var.invalidate();
+                break;
         }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(fqd.v0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = an.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, an.M(5.0f) + M, an.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (an.M(11.0f) * this.b) + an.M(5.0f) + M, an.M(5.0f));
-        } else {
-            rectF.set(dd9.d(1.0f, this.b, an.M(11.0f), M), 0.0f, an.M(5.0f) + M, an.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, an.M(2.5f), an.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
     }
 }

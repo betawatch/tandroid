@@ -1,42 +1,73 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r92 implements x72, ve, ks7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ege b;
+public final class r92 extends cg0 {
+    public final q92 K;
+    public final /* synthetic */ e L;
+    public final /* synthetic */ boolean M;
+    public final /* synthetic */ wie N;
+    public final /* synthetic */ u92 O;
 
-    public /* synthetic */ r92(ege egeVar, byte b) {
-        this.a = b;
-        this.b = egeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r92(u92 u92Var, Context context, e eVar, boolean z, wie wieVar) {
+        super(context);
+        this.O = u92Var;
+        this.L = eVar;
+        this.M = z;
+        this.N = wieVar;
+        this.K = new q92(this);
     }
 
-    @Override // ks7
-    public final void a(String str) {
-        this.b.a(str);
-    }
-
-    @Override // x72
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new cx8(messageMedia));
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        ege egeVar = this.b;
-        switch (b) {
-            case 1:
-                if (egeVar != null) {
-                    egeVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
-            default:
-                egeVar.a(dfVar.h(i, true, true));
-                break;
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        long j;
+        u92 u92Var = this.O;
+        if (!u92Var.b || this.e != null) {
+            super.onDraw(canvas);
+            return;
         }
+        q92 q92Var = this.K;
+        q92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        q92Var.a = true;
+        q92Var.v = true;
+        q92Var.J = this.N;
+        Integer num = u92Var.c;
+        if (num != null) {
+            q92Var.z = num.intValue();
+        }
+        yv1 yv1Var = u92Var.K;
+        if (yv1Var != null) {
+            j = yv1Var.a();
+        } else {
+            e eVar = this.L;
+            j = eVar instanceof uue ? -((uue) eVar).a : 0L;
+        }
+        teb.h(j, canvas, this.a, q92Var);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!this.M || !getImageReceiver().D()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+        } else {
+            accessibilityNodeInfo.setText(ki6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131747382, null)));
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.O.b && this.K.a(this, motionEvent)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

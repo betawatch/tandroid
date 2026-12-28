@@ -1,46 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.app.KeyguardManager;
+import android.graphics.Typeface;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import javax.crypto.Cipher;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ykh extends zoh {
-    private static final ykh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private hph zzg;
-    private hph zzh;
-    private int zzi;
+public abstract class ykh {
+    public static KeyStore a;
+    public static KeyPairGenerator b;
+    public static Boolean c;
 
-    static {
-        ykh ykhVar = new ykh();
-        zzb = ykhVar;
-        zoh.e(ykh.class, ykhVar);
+    public static boolean a() {
+        Boolean bool = c;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        try {
+            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
+            c = Boolean.FALSE;
+            return false;
+        } catch (KeyPermanentlyInvalidatedException unused) {
+            c = Boolean.TRUE;
+            return true;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            c = Boolean.FALSE;
+            return false;
+        }
     }
 
-    public ykh() {
-        vqh vqhVar = vqh.d;
-        this.zzg = vqhVar;
-        this.zzh = vqhVar;
+    public static void b(boolean z) {
+        if (d()) {
+            return;
+        }
+        Typeface typeface = nm.a;
+        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && ym4.b(a.b) && ym4.a(a.b)) {
+            Utilities.e.b(new ip3((byte) 1, z));
+        }
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static KeyStore c() {
+        KeyStore keyStore = a;
+        if (keyStore != null) {
+            return keyStore;
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", vt7.x, "zzf", jgg.x, "zzg", mgh.class, "zzh", mgh.class, "zzi", vt7.n});
-        }
-        if (i2 == 3) {
-            return new ykh();
-        }
-        if (i2 == 4) {
-            return new zih(zzb);
-        }
-        if (i2 != 5) {
+        try {
+            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
+            a = keyStore2;
+            keyStore2.load(null);
+            return a;
+        } catch (Exception e) {
+            tg4.g(e, true);
             return null;
         }
-        return zzb;
+    }
+
+    public static boolean d() {
+        try {
+            return c().containsAlias("tmessages_passcode");
+        } catch (KeyStoreException e) {
+            tg4.g(e, true);
+            return false;
+        }
     }
 }

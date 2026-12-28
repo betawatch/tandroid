@@ -1,79 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yc8 implements Runnable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yc8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cd8 b;
-    public final /* synthetic */ kua c;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ RTCStatsCollectorCallback c;
 
-    public /* synthetic */ yc8(cd8 cd8Var, kua kuaVar, byte b) {
+    public /* synthetic */ yc8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
         this.a = b;
-        this.b = cd8Var;
-        this.c = kuaVar;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
         byte b = this.a;
-        kua kuaVar = this.c;
-        cd8 cd8Var = this.b;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                cd8Var.c = kuaVar;
-                RectF rectF = cd8Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    cd8Var.h = rectF;
-                }
-                cd8Var.c.a(rectF);
-                d79 d79Var = cd8Var.a;
-                if (d79Var != null) {
-                    d79Var.n2();
-                    break;
-                }
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
                 break;
             default:
-                if (kuaVar != null && cd8Var.q == 0) {
-                    cd8Var.q = epd.b(cd8Var.g);
-                }
-                byte b2 = 0;
-                if (cd8Var.H == (kuaVar != null)) {
-                    if (kuaVar != cd8Var.d) {
-                        cd8Var.d = kuaVar;
-                        d79 d79Var2 = cd8Var.a;
-                        if (d79Var2 != null) {
-                            d79Var2.n2();
-                            break;
-                        }
-                    }
-                } else {
-                    cd8Var.H = kuaVar != null;
-                    ValueAnimator valueAnimator = cd8Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        cd8Var.K = null;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(cd8Var.I, cd8Var.H ? 1.0f : 0.0f);
-                    cd8Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new xc8(cd8Var, b2));
-                    cd8Var.K.addListener(new bd8(cd8Var, b2));
-                    cd8Var.K.setInterpolator(c93.h);
-                    cd8Var.K.start();
-                    cd8Var.d = kuaVar;
-                    d79 d79Var3 = cd8Var.a;
-                    if (d79Var3 != null) {
-                        d79Var3.n2();
-                    }
-                    if (cd8Var.H) {
-                        oz0.y.a();
-                        break;
-                    }
-                }
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
                 break;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

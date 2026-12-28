@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,19 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        ymf ymfVar = new ymf("IdentifiedLanguage", (byte) 11);
-        ymf ymfVar2 = new ymf((byte) 5);
-        ((ymf) ymfVar.d).d = ymfVar2;
-        ymfVar.d = ymfVar2;
-        ymfVar2.c = this.a;
-        ymfVar2.b = "languageTag";
+        y7g y7gVar = new y7g("IdentifiedLanguage", (byte) 16);
+        byte b = 10;
+        y7g y7gVar2 = new y7g(b);
+        ((y7g) y7gVar.d).d = y7gVar2;
+        y7gVar.d = y7gVar2;
+        y7gVar2.b = this.a;
+        y7gVar2.c = "languageTag";
         String valueOf = String.valueOf(this.b);
-        drf drfVar = new drf((byte) 5);
-        ((ymf) ymfVar.d).d = drfVar;
-        ymfVar.d = drfVar;
-        drfVar.c = valueOf;
-        drfVar.b = "confidence";
-        return ymfVar.toString();
+        ajg ajgVar = new ajg(b);
+        ((y7g) y7gVar.d).d = ajgVar;
+        y7gVar.d = ajgVar;
+        ajgVar.b = valueOf;
+        ajgVar.c = "confidence";
+        return y7gVar.toString();
     }
 }

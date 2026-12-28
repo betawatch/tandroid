@@ -1,35 +1,57 @@
 // default package
 
-import android.os.Build;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class cq extends dq {
-    public final /* synthetic */ byte d;
+public final class cq implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nq b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cq(String str, String str2, byte b) {
-        super(str, str2);
-        this.d = b;
+    public /* synthetic */ cq(nq nqVar, byte b) {
+        this.a = b;
+        this.b = nqVar;
     }
 
-    @Override // dq
-    public final boolean a() {
-        switch (this.d) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        nq nqVar = this.b;
+        byte b2 = 0;
+        switch (b) {
             case 0:
-                return true;
-            case 1:
-                return Build.VERSION.SDK_INT >= 24;
-            case 2:
-                return false;
-            case 3:
-                return Build.VERSION.SDK_INT >= 26;
-            case 4:
-                return Build.VERSION.SDK_INT >= 27;
-            case 5:
-                return Build.VERSION.SDK_INT >= 28;
+                if ((nqVar.m0 & 1) != 0) {
+                    nqVar.k(0);
+                }
+                if ((nqVar.m0 & TLObject.FLAG_12) != 0) {
+                    nqVar.k(yv7.s1);
+                }
+                nqVar.l0 = false;
+                nqVar.m0 = 0;
+                break;
             default:
-                return Build.VERSION.SDK_INT >= 29;
+                nqVar.I.showAtLocation(nqVar.H, 55, 0, 0);
+                xff xffVar = nqVar.K;
+                if (xffVar != null) {
+                    xffVar.b();
+                }
+                if (nqVar.M && (viewGroup = nqVar.N) != null) {
+                    WeakHashMap weakHashMap = fef.a;
+                    if (viewGroup.isLaidOut()) {
+                        nqVar.H.setAlpha(0.0f);
+                        xff a = fef.a(nqVar.H);
+                        a.a(1.0f);
+                        nqVar.K = a;
+                        a.d(new dq(this, b2));
+                        break;
+                    }
+                }
+                nqVar.H.setAlpha(1.0f);
+                nqVar.H.setVisibility(0);
+                break;
         }
     }
 }

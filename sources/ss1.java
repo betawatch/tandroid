@@ -1,46 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ss1 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ wk9 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ kl9 n;
-    public final /* synthetic */ hh7 r;
-    public final /* synthetic */ qx1 s;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public ss1(qx1 qx1Var, boolean z, boolean z2, int i, boolean z3, wk9 wk9Var, float f, float f2, kl9 kl9Var, hh7 hh7Var) {
-        this.s = qx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = wk9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = kl9Var;
-        this.r = hh7Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ss1 extends kw1 {
+    public final /* synthetic */ yv1 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ss1(yv1 yv1Var, Context context) {
+        super(context);
+        this.d = yv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        yv1 yv1Var = this.d;
+        rs1 rs1Var = yv1Var.e0;
+        if (rs1Var != null) {
+            rs1Var.invalidate();
+        }
+        if (getVisibility() != 8) {
+            yv1Var.P7(true);
+            FrameLayout frameLayout = yv1Var.V;
+            if (frameLayout != null) {
+                frameLayout.setTranslationY(f);
+            }
+            yv1Var.W7();
+            yv1Var.Y7();
+            View view = yv1Var.fragmentView;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        FrameLayout frameLayout;
+        super.setVisibility(i);
+        if (i != 8 || (frameLayout = this.d.V) == null) {
             return;
         }
-        qx1 qx1Var = this.s;
-        if (qx1Var.sd != null) {
-            qx1Var.sd = null;
-            if (this.b) {
-                qx1Var.G6(new rs1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-            } else {
-                qx1Var.G6(new wk1(this, this.r, (byte) 21));
-            }
-            qx1Var.T5(true);
-        }
+        frameLayout.setTranslationY(0.0f);
     }
 }

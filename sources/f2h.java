@@ -1,22 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f2h extends c4 {
-    public static final Parcelable.Creator<f2h> CREATOR = new wrg((byte) 20);
-    public final byte[] a;
+public final class f2h implements mz7 {
+    public static final f2h a = new f2h();
 
-    public f2h(byte[] bArr) {
-        this.a = bArr;
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.c(parcel, 2, this.a);
-        s4h.s(parcel, r);
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

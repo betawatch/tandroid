@@ -1,647 +1,660 @@
 // default package
 
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.animation.AnimationUtils;
-import java.util.Arrays;
+import android.text.TextUtils;
+import j$.util.Comparator$-CC;
+import j$.util.Objects;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wdb {
-    public static final int[] V = {-10504961, -13056257, -9445121, -5841665, -11544336, -7362817, -8468225, -3870977};
-    public static final int[] W = {-15233051, -14054705, -14776080, -14575888, -15233051, -14975018, -13984526, -11554059};
-    public static final int[] X = {-12739585, -13662465, -11554561, -13730817, -10831617, -12939275, -13994776, -10305281};
-    public static int[] Y;
-    public final float[] A;
-    public final boolean[] B;
-    public int C;
-    public int D;
-    public int E;
-    public final float[] F;
-    public final float[] G;
-    public final int[] H = new int[72];
-    public final int[] I = new int[72];
-    public final short[] J;
-    public int K;
-    public final Paint L;
-    public final Paint M;
-    public boolean N;
-    public long O;
-    public float P;
-    public int Q;
-    public float R;
-    public float S;
-    public float T;
-    public long U;
-    public boolean a;
-    public int[] b;
-    public final short c;
-    public final float[] d;
-    public final float[] e;
-    public final float[] f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-    public final float[] m;
-    public final float[] n;
-    public final float[] o;
-    public final byte[] p;
-    public final byte[] q;
-    public final byte[] r;
-    public final boolean[] s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public class wdb {
+    public static HashMap B;
+    public final int c;
+    public final long d;
+    public final byte e;
+    public final int f;
+    public final AbstractSet k;
+    public final AbstractSet l;
+    public boolean r;
     public boolean t;
-    public int[] u;
-    public float v;
-    public final float[] w;
-    public final float[] x;
-    public final float[] y;
-    public final float[] z;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public final r0b x;
+    public vdb y;
+    public boolean z;
+    public int a = 0;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final HashMap h = new HashMap();
+    public final ArrayList i = new ArrayList();
+    public final HashMap j = new HashMap();
+    public final HashSet m = new HashSet();
+    public boolean n = true;
+    public boolean o = true;
+    public final ArrayList p = new ArrayList();
+    public final tdb q = new tdb(this, 3);
+    public int s = -1;
+    public int A = -1;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public wdb(int i) {
-        Paint paint = new Paint(1);
-        this.L = paint;
-        Paint paint2 = new Paint(1);
-        this.M = paint2;
-        this.Q = 49734321;
-        this.R = an.M(16.0f);
+    public wdb(int i, long j, int i2, int i3, d8f d8fVar) {
         this.c = i;
-        this.d = new float[i];
-        this.e = new float[i];
-        this.f = new float[i];
-        this.g = new float[i];
-        this.h = new float[i];
-        this.i = new float[i];
-        this.j = new float[i];
-        this.k = new float[i];
-        this.l = new float[i];
-        this.m = new float[i];
-        this.n = new float[i];
-        this.o = new float[i];
-        this.p = new byte[i];
-        this.q = new byte[i];
-        this.r = new byte[i];
-        this.s = new boolean[i];
-        this.J = new short[i];
-        int i2 = i << 1;
-        this.F = new float[i2];
-        this.G = new float[i2];
-        this.w = new float[i2];
-        this.x = new float[i];
-        this.y = new float[i];
-        this.z = new float[i];
-        this.A = new float[i];
-        this.B = new boolean[i];
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint2.setStrokeCap(cap);
+        this.d = j;
+        this.e = i2;
+        this.f = i3;
+        this.x = new r0b((Object) this, (Object) d8fVar, (byte) 24);
+        if (i2 != 0 || i3 <= 0) {
+            this.k = new TreeSet(Comparator$-CC.reverseOrder());
+            this.l = new TreeSet(Comparator$-CC.reverseOrder());
+        } else {
+            this.k = new LinkedHashSet();
+            this.l = new LinkedHashSet();
+        }
+        s();
     }
 
-    public static int[] l(int i, boolean z) {
-        int i2 = i | (-16777216);
-        int[] iArr = Y;
-        if (iArr != null && iArr[8] == i2) {
-            if ((iArr[9] != 0) == z) {
-                return Arrays.copyOf(iArr, 8);
+    public static long b(xa7 xa7Var) {
+        if (xa7Var == null) {
+            return 0L;
+        }
+        long j = xa7Var.k.date;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(j * 1000);
+        return (calendar.get(2) * 100) + (calendar.get(1) * 10000) + calendar.get(5);
+    }
+
+    public static boolean e(xa7 xa7Var, boolean z, boolean z2) {
+        if (xa7Var == null || !xa7Var.J4()) {
+            return false;
+        }
+        if (z && xa7.e4(xa7Var.k)) {
+            return true;
+        }
+        return (z2 && xa7.Y4(xa7Var.k)) || (xa7Var.l.media instanceof TLRPC.TL_messageMediaUnsupported);
+    }
+
+    public static void v(AbstractSet abstractSet, ArrayList arrayList) {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            if (abstractSet.contains(num)) {
+                linkedHashSet.add(num);
             }
         }
-        float[] fArr = new float[8];
+        Iterator it = abstractSet.iterator();
+        while (it.hasNext()) {
+            Integer num2 = (Integer) it.next();
+            if (!linkedHashSet.contains(num2)) {
+                linkedHashSet.add(num2);
+            }
+        }
+        abstractSet.clear();
+        abstractSet.addAll(linkedHashSet);
+    }
+
+    public final void A(List list) {
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        sb.append((int) this.e);
+        sb.append("{");
+        sb.append(this.d);
+        sb.append("} updateDeletedStories {");
+        sb.append(deb.j0(list));
+        g59.r("}", sb);
+        if (list != null) {
+            boolean z = false;
+            for (int i = 0; i < list.size(); i++) {
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) list.get(i);
+                if (storyItem != null) {
+                    Integer valueOf = Integer.valueOf(storyItem.id);
+                    AbstractSet abstractSet = this.l;
+                    boolean contains = abstractSet.contains(valueOf);
+                    AbstractSet abstractSet2 = this.k;
+                    if (contains || abstractSet2.contains(Integer.valueOf(storyItem.id))) {
+                        abstractSet.remove(Integer.valueOf(storyItem.id));
+                        abstractSet2.remove(Integer.valueOf(storyItem.id));
+                        int i2 = this.s;
+                        if (i2 != -1) {
+                            this.s = i2 - 1;
+                        }
+                        z = true;
+                    }
+                    u(storyItem.id, true);
+                }
+            }
+            if (z) {
+                d(true);
+                x();
+            }
+        }
+    }
+
+    public final void B(ArrayList arrayList, boolean z) {
+        v(this.k, arrayList);
+        v(this.l, arrayList);
+        d(false);
         if (z) {
-            fArr[0] = 0.0f;
-            fArr[1] = 0.1f;
-            fArr[2] = 0.22f;
-            fArr[3] = -0.06f;
-            fArr[4] = 0.3f;
-            fArr[5] = 0.14f;
-            fArr[6] = -0.03f;
-            fArr[7] = 0.4f;
-        } else {
-            fArr[0] = 0.0f;
-            fArr[1] = -0.08f;
-            fArr[2] = 0.1f;
-            fArr[3] = -0.04f;
-            fArr[4] = 0.18f;
-            fArr[5] = -0.12f;
-            fArr[6] = 0.05f;
-            fArr[7] = 0.28f;
+            cbe cbeVar = new cbe();
+            int i = this.c;
+            cbeVar.peer = gj7.w1(i).n1(this.d);
+            cbeVar.album_id = this.f;
+            cbeVar.order = new ArrayList<>(arrayList);
+            ConnectionsManager.getInstance(i).sendRequest(cbeVar, null);
         }
-        int[] iArr2 = new int[10];
-        for (int i3 = 0; i3 < 8; i3++) {
-            float f = fArr[i3];
-            iArr2[i3] = f >= 0.0f ? fr2.f(f, i2, -1) : fr2.f(-f, i2, -16777216);
-        }
-        iArr2[8] = i2;
-        iArr2[9] = z ? 1 : 0;
-        Y = iArr2;
-        return Arrays.copyOf(iArr2, 8);
     }
 
-    public final void a() {
-        for (int i = 0; i < this.c; i++) {
-            this.i[i] = 0.0f;
+    public void C(ArrayList arrayList, boolean z) {
+        if (this.f > 0) {
+            B(arrayList, z);
+            return;
         }
-        this.E = 0;
-        this.O = 0L;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        int i = this.c;
+        int f = gj7.w1(i).r4.F2.f();
+        if (arrayList2.size() > f) {
+            arrayList2.subList(f, arrayList2.size()).clear();
+        }
+        ArrayList arrayList3 = this.g;
+        if (arrayList3.size() == arrayList2.size()) {
+            for (int i2 = 0; i2 < arrayList3.size() && arrayList3.get(i2) == arrayList2.get(i2); i2++) {
+            }
+        }
+        arrayList3.clear();
+        arrayList3.addAll(arrayList2);
+        d(false);
+        if (z) {
+            bbe bbeVar = new bbe();
+            bbeVar.id.addAll(arrayList3);
+            bbeVar.peer = gj7.w1(i).n1(this.d);
+            ConnectionsManager.getInstance(i).sendRequest(bbeVar, new ag1((byte) 12));
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0357  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x035b  */
-    /* JADX WARN: Type inference failed for: r3v131, types: [int] */
-    /* JADX WARN: Type inference failed for: r3v151, types: [int] */
+    public final void D(List list, boolean z) {
+        int i;
+        xa7 xa7Var;
+        TL_stories.StoryItem storyItem;
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        byte b = this.e;
+        sb.append((int) b);
+        sb.append("{");
+        sb.append(this.d);
+        sb.append("} updateStories {");
+        sb.append(deb.j0(list));
+        g59.r("}", sb);
+        if (list != null) {
+            ArrayList arrayList = new ArrayList();
+            int i2 = 0;
+            boolean z2 = false;
+            while (true) {
+                int size = list.size();
+                i = this.f;
+                if (i2 >= size) {
+                    break;
+                }
+                TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) list.get(i2);
+                if (storyItem2 != null) {
+                    Integer valueOf = Integer.valueOf(storyItem2.id);
+                    AbstractSet abstractSet = this.l;
+                    boolean contains = abstractSet.contains(valueOf);
+                    AbstractSet abstractSet2 = this.k;
+                    boolean z3 = contains || abstractSet2.contains(Integer.valueOf(storyItem2.id));
+                    boolean z4 = b == 1 || storyItem2.pinned;
+                    if (i > 0) {
+                        ArrayList<Integer> arrayList2 = storyItem2.albums;
+                        z4 = arrayList2 != null && arrayList2.contains(Integer.valueOf(i));
+                    }
+                    if (storyItem2 instanceof TL_stories.TL_storyItemDeleted) {
+                        z4 = false;
+                    }
+                    HashMap hashMap = this.j;
+                    if (z3 != z4) {
+                        if (!z4) {
+                            h50.q(storyItem2.id, new StringBuilder("StoriesList remove story "));
+                            u(storyItem2.id, true);
+                            int i3 = this.s;
+                            if (i3 != -1) {
+                                this.s = i3 - 1;
+                            }
+                        } else if (this.r) {
+                            tg4.b("StoriesList put story " + storyItem2.id);
+                            t(y(storyItem2), false);
+                            arrayList.add(Integer.valueOf(storyItem2.id));
+                            int i4 = this.s;
+                            if (i4 != -1) {
+                                this.s = i4 + 1;
+                            }
+                        } else if (!this.u) {
+                            tg4.b("StoriesList cannot put story " + storyItem2.id + " -> reload");
+                            if (this.A != -1) {
+                                ConnectionsManager.getInstance(this.c).cancelRequest(this.A, true);
+                                this.A = -1;
+                            }
+                            w();
+                            int size2 = this.i.size();
+                            hashMap.clear();
+                            abstractSet.clear();
+                            abstractSet2.clear();
+                            j();
+                            this.r = false;
+                            this.w = false;
+                            p(Utilities.j(size2, 50, 10), true);
+                        }
+                    } else if (z3 && z4 && ((xa7Var = (xa7) hashMap.get(Integer.valueOf(storyItem2.id))) == null || z || (storyItem = xa7Var.l) == null || (storyItem != storyItem2 && (storyItem.id != storyItem2.id || storyItem.media != storyItem2.media || !TextUtils.equals(storyItem.caption, storyItem2.caption))))) {
+                        h50.q(storyItem2.id, new StringBuilder("StoriesList update story "));
+                        hashMap.put(Integer.valueOf(storyItem2.id), y(storyItem2));
+                    }
+                    z2 = true;
+                }
+                i2++;
+            }
+            if (i > 0 && !arrayList.isEmpty()) {
+                B(arrayList, false);
+            }
+            if (z2) {
+                d(true);
+                x();
+            }
+        }
+    }
+
+    public final void E(int i, ArrayList arrayList, boolean z) {
+        TL_stories.StoryItem storyItem;
+        int size = arrayList.size();
+        boolean z2 = false;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            num.getClass();
+            xa7 xa7Var = (xa7) this.j.get(num);
+            if (xa7Var != null && (storyItem = xa7Var.l) != null) {
+                HashSet hashSet = storyItem.albums != null ? new HashSet(storyItem.albums) : new HashSet();
+                Integer valueOf = Integer.valueOf(i);
+                boolean remove = z ? hashSet.remove(valueOf) : hashSet.add(valueOf);
+                storyItem.albums = !hashSet.isEmpty() ? new ArrayList<>(hashSet) : null;
+                z2 |= remove;
+            }
+        }
+        if (z2) {
+            d(true);
+            x();
+        }
+    }
+
+    public final boolean a() {
+        Long l;
+        return B == null || (l = (Long) B.get(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))))) == null || System.currentTimeMillis() - l.longValue() > 120000;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
+    
+        if (r9 >= r7) goto L68;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(Canvas canvas, float f) {
-        int i;
-        long j;
-        float min;
-        int[] iArr;
-        float[] fArr;
-        short s;
-        float[] fArr2;
-        float[] fArr3;
-        int i2;
-        short[] sArr;
-        int i3;
-        float[] fArr4;
-        float[] fArr5;
-        int[] iArr2;
-        float[] fArr6;
-        Paint paint;
-        Paint paint2;
-        int[] iArr3;
-        float f2;
-        float f3;
-        int i4;
-        float[] fArr7;
-        int[] iArr4;
-        float B;
-        float B2;
-        boolean z;
-        float sin;
-        if (this.E <= 0) {
-            this.O = 0L;
+    public final void c(ArrayList arrayList, boolean z, boolean z2) {
+        ArrayList arrayList2 = this.p;
+        arrayList2.clear();
+        HashMap hashMap = this.j;
+        ArrayList arrayList3 = this.g;
+        int i = this.f;
+        byte b = this.e;
+        if (b == 0 && i <= 0) {
+            int size = arrayList3.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList3.get(i2);
+                i2++;
+                Integer num = (Integer) obj;
+                num.getClass();
+                xa7 xa7Var = (xa7) hashMap.get(num);
+                if (e(xa7Var, z, z2)) {
+                    arrayList2.add(xa7Var);
+                }
+            }
+        }
+        int i3 = Integer.MAX_VALUE;
+        for (Integer num2 : this.l) {
+            int intValue = num2.intValue();
+            xa7 xa7Var2 = (xa7) hashMap.get(num2);
+            if (b != 0 || i > 0 || !arrayList3.contains(num2)) {
+                if (e(xa7Var2, z, z2)) {
+                    arrayList2.add(xa7Var2);
+                }
+                if (intValue < i3) {
+                    i3 = intValue;
+                }
+            }
+        }
+        if (!this.r) {
+            Iterator it = this.k.iterator();
+            while (it.hasNext() && (this.s == -1 || arrayList2.size() < this.s)) {
+                Integer num3 = (Integer) it.next();
+                int intValue2 = num3.intValue();
+                if (b != 0 || i > 0 || !arrayList3.contains(num3)) {
+                    xa7 xa7Var3 = (xa7) hashMap.get(num3);
+                    if (e(xa7Var3, z, z2)) {
+                        arrayList2.add(xa7Var3);
+                    }
+                }
+            }
+        }
+        arrayList.clear();
+        arrayList.addAll(arrayList2);
+    }
+
+    public final void d(boolean z) {
+        c(this.i, this.n, this.o);
+        if (z) {
+            tdb tdbVar = this.q;
+            nm.r(tdbVar);
+            nm.h3(tdbVar);
+        }
+    }
+
+    public xa7 f(int i) {
+        return (xa7) this.j.get(Integer.valueOf(i));
+    }
+
+    public int g() {
+        boolean z = this.o;
+        ArrayList arrayList = this.i;
+        return (z && this.n) ? this.s < 0 ? arrayList.size() : Math.max(arrayList.size(), this.s) : arrayList.size();
+    }
+
+    public ArrayList h() {
+        HashMap hashMap = this.h;
+        ArrayList arrayList = new ArrayList(hashMap.keySet());
+        Collections.sort(arrayList, new v5a((byte) 15));
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        ArrayList arrayList3 = this.g;
+        byte b = this.e;
+        if (b == 0) {
+            if (this.f > 0) {
+                ArrayList arrayList4 = new ArrayList();
+                ArrayList arrayList5 = this.i;
+                int size = arrayList5.size();
+                while (i < size) {
+                    Object obj = arrayList5.get(i);
+                    i++;
+                    arrayList4.add(Integer.valueOf(((xa7) obj).l.id));
+                }
+                arrayList2.add(arrayList4);
+                return arrayList2;
+            }
+            if (!arrayList3.isEmpty()) {
+                arrayList2.add(new ArrayList(arrayList3));
+            }
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList.get(i2);
+            i2++;
+            TreeSet treeSet = (TreeSet) hashMap.get((Long) obj2);
+            if (treeSet != null) {
+                ArrayList arrayList6 = new ArrayList(treeSet);
+                if (b == 0 && !arrayList3.isEmpty()) {
+                    int size3 = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        Integer num = (Integer) obj3;
+                        num.getClass();
+                        arrayList6.remove(num);
+                    }
+                }
+                if (!arrayList6.isEmpty()) {
+                    arrayList2.add(arrayList6);
+                }
+            }
+        }
+        return arrayList2;
+    }
+
+    public int i() {
+        return this.l.size();
+    }
+
+    public void j() {
+        byte b = 1;
+        if (this.t) {
+            this.v = true;
+            return;
+        }
+        w();
+        xl7 b0 = xl7.b0(this.c);
+        b0.a.b(new udb(this, b0, b));
+    }
+
+    public boolean k() {
+        return this.t || this.u;
+    }
+
+    public boolean l() {
+        return this.l.isEmpty() && a();
+    }
+
+    public final boolean m(int i) {
+        if (this.e != 0 || this.f > 0) {
             return false;
         }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        float f4 = 0.05f;
-        float f5 = 0.1f;
-        if (this.O == 0) {
-            min = 0.016f;
-            if (this.U != 0) {
-                i = 0;
-                j = uptimeMillis;
-                min = cz6.y(AnimationUtils.currentAnimationTimeMillis() - this.U, 1000.0f, 0.1f, 0.016f);
-            } else {
-                i = 0;
-                j = uptimeMillis;
-            }
-        } else {
-            i = 0;
-            j = uptimeMillis;
-            min = Math.min(0.05f, (j - r8) / 1000.0f);
-        }
-        this.U = 0L;
-        this.O = j;
-        this.P += min;
-        float f6 = an.p;
-        float pow = (float) Math.pow(0.35d, min);
-        int i5 = i;
-        while (true) {
-            iArr = this.H;
-            if (i5 >= 72) {
-                break;
-            }
-            iArr[i5] = i;
-            i5++;
-        }
-        this.K = i;
-        this.C = i;
-        int i6 = 0;
-        int i7 = 0;
-        while (true) {
-            fArr = this.i;
-            s = this.c;
-            fArr2 = this.G;
-            float f7 = f4;
-            fArr3 = this.w;
-            float f8 = f5;
-            i2 = 8;
-            sArr = this.J;
-            i3 = 3;
-            fArr4 = this.e;
-            fArr5 = this.d;
-            if (i6 >= s) {
-                break;
-            }
-            if (fArr[i6] <= 0.0f) {
-                sArr[i6] = -1;
-            } else {
-                float[] fArr8 = this.h;
-                float f9 = fArr8[i6] + min;
-                fArr8[i6] = f9;
-                float f10 = fArr[i6];
-                if (f9 >= f10) {
-                    fArr[i6] = 0.0f;
-                    sArr[i6] = -1;
-                } else {
-                    i7++;
-                    if (f9 < 0.0f) {
-                        sArr[i6] = -1;
-                    } else {
-                        float f11 = f9 / f10;
-                        float f12 = this.j[i6];
-                        f2 = f6;
-                        byte b = this.p[i6];
-                        byte[] bArr = this.r;
-                        byte b2 = bArr[i6];
-                        f3 = pow;
-                        float[] fArr9 = this.m;
-                        float[] fArr10 = this.o;
-                        float[] fArr11 = this.l;
-                        float[] fArr12 = this.f;
-                        float[] fArr13 = this.n;
-                        float[] fArr14 = this.g;
-                        if (b2 == 2) {
-                            boolean z2 = this.B[i6];
-                            float[] fArr15 = this.y;
-                            float[] fArr16 = this.x;
-                            if (z2) {
-                                float z3 = jl4.z(f11, 1.0f, 0.8f * f11 * f11, f11);
-                                float f13 = 1.0f - z3;
-                                float f14 = f13 * f13 * f13;
-                                float f15 = f13 * 3.0f;
-                                float f16 = f15 * f13 * z3;
-                                float f17 = f15 * z3 * z3;
-                                float f18 = z3 * z3 * z3;
-                                i4 = i6;
-                                fArr7 = fArr4;
-                                iArr4 = iArr;
-                                fArr5[i4] = uwb.f(fArr11[i4], this.S, f18, (fArr12[i4] * f17) + (this.z[i4] * f16) + (fArr13[i6] * f14));
-                                fArr7[i4] = uwb.f(fArr9[i4], this.T, f18, (f17 * fArr14[i4]) + (f16 * this.A[i4]) + (f14 * fArr10[i4]));
-                                if (fArr16[i4] != 0.0f || fArr15[i4] != 0.0f) {
-                                    float h = jl4.h(1.0f, (float) Math.exp((-fArr8[i4]) / 0.045f), f13, f13);
-                                    fArr5[i4] = (fArr16[i4] * h) + fArr5[i4];
-                                    fArr7[i4] = (fArr15[i4] * h) + fArr7[i4];
-                                }
-                                if (z3 > 0.6f) {
-                                    b = Math.max(0, b - 1);
-                                }
-                                if (z3 > 0.85f) {
-                                    b = 0;
-                                }
-                                B2 = Math.min(1.0f, f11 / f7) * (z3 > 0.9f ? f13 / f8 : 1.0f);
-                            } else {
-                                i4 = i6;
-                                fArr7 = fArr4;
-                                iArr4 = iArr;
-                                float pow2 = (float) Math.pow(f11, 2.1d);
-                                float f19 = 1.0f - pow2;
-                                float f20 = f19 * f19;
-                                float f21 = f19 * 2.0f * pow2;
-                                float f22 = pow2 * pow2;
-                                fArr5[i4] = uwb.f(fArr11[i4], this.S, f22, (fArr12[i4] * f21) + (fArr13[i4] * f20));
-                                fArr7[i4] = uwb.f(fArr9[i4], this.T, f22, (f21 * fArr14[i4]) + (fArr10[i4] * f20));
-                                if (fArr16[i4] != 0.0f || fArr15[i4] != 0.0f) {
-                                    float h2 = jl4.h(1.0f, (float) Math.exp((-fArr8[i4]) / 0.045f), f19, f19);
-                                    fArr5[i4] = (fArr16[i4] * h2) + fArr5[i4];
-                                    fArr7[i4] = (fArr15[i4] * h2) + fArr7[i4];
-                                }
-                                if (pow2 > 0.55f) {
-                                    b = Math.max(0, b - 1);
-                                }
-                                if (pow2 > 0.8f) {
-                                    b = 0;
-                                }
-                                z = pow2 > 0.72f && !this.t;
-                                B = (pow2 > 0.9f ? f19 / f8 : 1.0f) * Math.min(1.0f, f11 / 0.07f);
-                                sin = ((((float) Math.sin((fArr8[i4] * 11.0f) + (2.0f * f12))) * 0.22f) + 0.78f) * B * f;
-                                if (sin < 0.03f) {
-                                    sArr[i4] = -1;
-                                } else {
-                                    boolean z4 = this.s[i4];
-                                    float[] fArr17 = this.k;
-                                    int i8 = (((b << 3) + (z4 ? (int) fArr17[i4] : ((int) ((this.P * 5.0f) + fArr17[i4])) % 8)) * 3) + (sin > 0.66f ? 2 : sin > 0.33f ? 1 : 0);
-                                    sArr[i4] = (short) i8;
-                                    iArr4[i8] = iArr4[i8] + 1;
-                                    if (!this.a) {
-                                        boolean z5 = this.t;
-                                        byte[] bArr2 = this.q;
-                                        if (!z5 || bArr[i4] != 2) {
-                                            if (!z || sin <= 0.3f) {
-                                                if (bArr2[i4] != 0) {
-                                                    if (((float) Math.sin((fArr8[i4] * 24.0f) + (f12 * 3.0f))) > 0.35f) {
-                                                        if (sin <= 0.3f) {
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            int i9 = this.K;
-                                            int i10 = i9 + 1;
-                                            this.K = i10;
-                                            fArr2[i9] = fArr5[i4];
-                                            this.K = i9 + 2;
-                                            fArr2[i10] = fArr7[i4];
-                                        } else if (bArr2[i4] != 0 && sin > 0.2f) {
-                                            if (((float) Math.sin((fArr8[i4] * 13.0f) + (f12 * 3.0f))) > -0.1f) {
-                                                int i11 = this.C;
-                                                int i12 = i11 + 1;
-                                                this.C = i12;
-                                                fArr3[i11] = fArr5[i4];
-                                                this.C = i11 + 2;
-                                                fArr3[i12] = fArr7[i4];
-                                            }
-                                        }
-                                    }
-                                }
-                                i6 = i4 + 1;
-                                f4 = f7;
-                                f5 = f8;
-                                f6 = f2;
-                                pow = f3;
-                                iArr = iArr4;
-                            }
-                        } else {
-                            i4 = i6;
-                            fArr7 = fArr4;
-                            iArr4 = iArr;
-                            if (b2 != 0) {
-                                float f23 = 1.0f - f11;
-                                float f24 = wr1.f(f23, f23, f23, 1.0f);
-                                float f25 = f23 * 2.2f * f2;
-                                float f26 = fArr13[i4];
-                                fArr5[i4] = (((float) Math.sin((f9 * 17.0f) + f12)) * f25) + jl4.z(fArr11[i4], f26, f24, f26);
-                                float f27 = fArr10[i4];
-                                fArr7[i4] = (f25 * ((float) Math.cos((fArr8[i4] * 15.0f) + (1.3f * f12)))) + jl4.z(fArr9[i4], f27, f24, f27);
-                                B2 = uwb.B(f11, f11, 1.0f, Math.min(1.0f, f11 / 0.15f));
-                            } else {
-                                fArr12[i4] = fArr12[i4] * f3;
-                                fArr14[i4] = (fArr14[i4] * f3) - (this.R * min);
-                                fArr5[i4] = wr1.g(9.0f * f2, (float) Math.sin((fArr8[i4] * 6.5f) + f12), fArr12[i4], min, fArr5[i4]);
-                                fArr7[i4] = wr1.g(7.0f * f2, (float) Math.cos((fArr8[i4] * 5.5f) + (1.7f * f12)), fArr14[i4], min, fArr7[i4]);
-                                B = uwb.B(f11, 0.35f, 1.0f, (1.0f - f11) * Math.min(1.0f, f11 / 0.07f));
-                                z = false;
-                                sin = ((((float) Math.sin((fArr8[i4] * 11.0f) + (2.0f * f12))) * 0.22f) + 0.78f) * B * f;
-                                if (sin < 0.03f) {
-                                }
-                                i6 = i4 + 1;
-                                f4 = f7;
-                                f5 = f8;
-                                f6 = f2;
-                                pow = f3;
-                                iArr = iArr4;
-                            }
-                        }
-                        B = B2;
-                        z = false;
-                        sin = ((((float) Math.sin((fArr8[i4] * 11.0f) + (2.0f * f12))) * 0.22f) + 0.78f) * B * f;
-                        if (sin < 0.03f) {
-                        }
-                        i6 = i4 + 1;
-                        f4 = f7;
-                        f5 = f8;
-                        f6 = f2;
-                        pow = f3;
-                        iArr = iArr4;
-                    }
-                }
-            }
-            f2 = f6;
-            f3 = pow;
-            i4 = i6;
-            iArr4 = iArr;
-            i6 = i4 + 1;
-            f4 = f7;
-            f5 = f8;
-            f6 = f2;
-            pow = f3;
-            iArr = iArr4;
-        }
-        float f28 = f6;
-        int[] iArr5 = iArr;
-        int i13 = 1;
-        this.E = i7;
-        int i14 = 0;
-        int i15 = 0;
-        while (true) {
-            iArr2 = this.I;
-            if (i14 >= 72) {
-                break;
-            }
-            iArr2[i14] = i15;
-            i15 += iArr5[i14] << 1;
-            iArr5[i14] = 0;
-            i14++;
-        }
-        int i16 = 0;
-        while (true) {
-            fArr6 = this.F;
-            if (i16 >= s) {
-                break;
-            }
-            short s2 = sArr[i16];
-            if (s2 >= 0 && fArr[i16] > 0.0f) {
-                int i17 = iArr2[s2];
-                int i18 = iArr5[s2];
-                int i19 = i17 + (i18 << 1);
-                fArr6[i19] = fArr5[i16];
-                fArr6[i19 + 1] = fArr4[i16];
-                iArr5[s2] = i18 + 1;
-            }
-            i16++;
-        }
-        int[] iArr6 = this.b;
-        if (iArr6 == null) {
-            if (this.a) {
-                iArr6 = X;
-            } else {
-                iArr6 = this.u;
-                if (iArr6 == null) {
-                    iArr6 = this.N ? V : W;
-                }
-            }
-        }
-        int i20 = 0;
-        while (true) {
-            paint = this.L;
-            paint2 = this.M;
-            if (i20 >= i3) {
-                break;
-            }
-            float max = Math.max(1.0f, (i20 == 0 ? 0.6f : i20 == i13 ? 1.0f : 1.5f) * f28);
-            int i21 = 0;
-            for (int i22 = i2; i21 < i22; i22 = 8) {
-                int i23 = 0;
-                while (i23 < 3) {
-                    int i24 = (((i20 << 3) + i21) * 3) + i23;
-                    int i25 = iArr5[i24];
-                    if (i25 == 0) {
-                        iArr3 = iArr6;
-                    } else {
-                        float f29 = ((i23 * 0.35f) + 0.3f) * 1.0f;
-                        if (this.N && i20 == 2 && !this.a) {
-                            paint2.setColor(iArr6[i21]);
-                            paint2.setAlpha((int) (f29 * 255.0f * 0.14f));
-                            paint2.setStrokeWidth(2.6f * max);
-                            iArr3 = iArr6;
-                            canvas.drawPoints(fArr6, iArr2[i24], i25 << 1, paint2);
-                        } else {
-                            iArr3 = iArr6;
-                        }
-                        paint.setColor(iArr3[i21]);
-                        paint.setAlpha((int) (Math.min(1.0f, f29 * (this.N ? 1.0f : 1.15f)) * 255.0f));
-                        paint.setStrokeWidth(max);
-                        canvas.drawPoints(fArr6, iArr2[i24], i25 << 1, paint);
-                    }
-                    i23++;
-                    iArr6 = iArr3;
-                }
-                i21++;
-            }
-            i20++;
-            i2 = 8;
-            i3 = 3;
-            i13 = 1;
-        }
-        int[] iArr7 = iArr6;
-        int i26 = this.K;
-        int i27 = q28.d4;
-        if (i26 > 0) {
-            int[] iArr8 = this.b;
-            paint2.setColor(iArr8 != null ? iArr8[7] : this.N ? -7347457 : -10700555);
-            paint2.setAlpha(this.N ? 90 : 100);
-            paint2.setStrokeWidth(f28 * (this.N ? 2.4f : 2.0f));
-            canvas.drawPoints(fArr2, 0, this.K, paint2);
-            paint.setColor(-1);
-            paint.setAlpha(q28.d4);
-            paint.setStrokeWidth(Math.max(1.0f, f28 * 0.9f));
-            canvas.drawPoints(fArr2, 0, this.K, paint);
-        }
-        if (this.C <= 0) {
-            return true;
-        }
-        paint2.setColor(iArr7[7]);
-        paint2.setAlpha(this.N ? 80 : 90);
-        paint2.setStrokeWidth(1.9f * f28);
-        canvas.drawPoints(fArr3, 0, this.C, paint2);
-        paint.setColor(-1);
-        if (this.N) {
-            i27 = q28.K3;
-        }
-        paint.setAlpha(i27);
-        paint.setStrokeWidth(Math.max(1.0f, 0.75f * f28));
-        canvas.drawPoints(fArr3, 0, this.C, paint);
-        return true;
+        return this.g.contains(Integer.valueOf(i));
     }
 
-    public final void c(float f, float f2, int i) {
-        this.i[i] = Math.max(0.05f, f);
-        this.h[i] = -f2;
-        this.j[i] = d() * 6.2832f;
-        this.k[i] = d() * 8.0f;
-        this.s[i] = false;
-        float d = d();
-        this.p[i] = (byte) (d < 0.5f ? 0 : d < 0.86f ? 1 : 2);
-        this.q[i] = (byte) (d() < 0.07f ? 1 : 0);
-    }
-
-    public final float d() {
-        int i = this.Q;
-        int i2 = i ^ (i << 13);
-        int i3 = i2 ^ (i2 >>> 17);
-        this.Q = i3 ^ (i3 << 5);
-        return (r0 >>> 8) / 1.6777216E7f;
-    }
-
-    public final void e(boolean z) {
-        this.a = z;
-        this.N = z;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.M.setBlendMode(z ? BlendMode.PLUS : BlendMode.SRC_OVER);
+    public final int n() {
+        AbstractSet abstractSet = this.l;
+        if (abstractSet.isEmpty()) {
+            return -1;
         }
+        ArrayList arrayList = new ArrayList(abstractSet);
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Integer num = (Integer) arrayList.get(size);
+            int intValue = num.intValue();
+            if (!this.g.contains(num)) {
+                return intValue;
+            }
+        }
+        return -1;
     }
 
-    public final void f(float f) {
-        int i = this.D;
-        short s = this.c;
-        int i2 = ((i + s) - 1) % s;
-        this.B[i2] = true;
-        float f2 = this.n[i2];
-        float[] fArr = this.i;
-        this.z[i2] = cz6.c(f, fArr[i2], 3.0f, f2);
-        this.A[i2] = cz6.c(0.0f, fArr[i2], 3.0f, this.o[i2]);
-    }
-
-    public final int g() {
-        int i = this.D;
-        this.D = (i + 1) % this.c;
-        if (this.i[i] <= 0.0f) {
-            this.E++;
+    public final int o() {
+        int i = this.a;
+        this.a = i + 1;
+        this.b.add(Integer.valueOf(i));
+        r0b r0bVar = this.x;
+        if (r0bVar != null) {
+            nm.r(r0bVar);
         }
         return i;
     }
 
-    public final void h(float f, float f2, float f3, float f4, float f5, float f6) {
-        int g = g();
-        this.d[g] = f;
-        this.e[g] = f2;
-        this.f[g] = f3;
-        this.g[g] = f4;
-        this.r[g] = 0;
-        c(f5, f6, g);
+    public final void p(int i, boolean z) {
+        q(i, Collections.EMPTY_LIST, z);
     }
 
-    public final void i(float f, float f2, float f3, float f4, float f5) {
-        int g = g();
-        this.d[g] = f;
-        this.n[g] = f;
-        this.o[g] = f2;
-        this.e[g] = f2;
-        this.l[g] = f3;
-        this.m[g] = f4;
-        this.g[g] = 0.0f;
-        this.f[g] = 0.0f;
-        this.r[g] = 1;
-        c(f5, 0.0f, g);
-    }
-
-    public final void j(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        int g = g();
-        this.d[g] = f;
-        this.n[g] = f;
-        this.e[g] = f2;
-        this.o[g] = f2;
-        this.l[g] = f5;
-        this.m[g] = f6;
-        this.f[g] = f3;
-        this.g[g] = f4;
-        this.r[g] = 2;
-        c(f7, f8, g);
-        this.y[g] = 0.0f;
-        this.x[g] = 0.0f;
-        this.B[g] = false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public boolean q(int i, List list, boolean z) {
+        int n;
+        mae maeVar;
+        if (this.u || ((this.r || this.w || !a()) && !z)) {
+            return false;
+        }
         if (this.t) {
-            byte b = (byte) (d() < this.v ? 1 : 0);
-            this.q[g] = b;
-            if (b != 0) {
-                this.p[g] = 0;
+            this.y = new vdb(this, z, i, list);
+            return false;
+        }
+        byte b = this.e;
+        long j = this.d;
+        int i2 = this.c;
+        if (b == 0) {
+            int i3 = this.f;
+            if (i3 > 0) {
+                gae gaeVar = new gae();
+                gaeVar.album_id = i3;
+                gaeVar.peer = gj7.w1(i2).n1(j);
+                n = this.l.size();
+                gaeVar.offset = n;
+                gaeVar.limit = i;
+                maeVar = gaeVar;
+            } else {
+                lae laeVar = new lae();
+                laeVar.peer = gj7.w1(i2).n1(j);
+                n = n();
+                laeVar.offset_id = n;
+                laeVar.limit = i;
+                maeVar = laeVar;
+            }
+        } else if (b == 2) {
+            nae naeVar = new nae();
+            naeVar.peer = gj7.w1(i2).n1(j);
+            naeVar.id.addAll(list);
+            n = -1;
+            maeVar = naeVar;
+        } else {
+            mae maeVar2 = new mae();
+            maeVar2.peer = gj7.w1(i2).n1(j);
+            n = n();
+            maeVar2.offset_id = n;
+            maeVar2.limit = i;
+            maeVar = maeVar2;
+        }
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        sb.append((int) b);
+        sb.append("{");
+        sb.append(j);
+        g59.r("} load", sb);
+        this.u = true;
+        this.A = ConnectionsManager.getInstance(i2).sendRequest(maeVar, new i32(this, n, (byte) 8));
+        return true;
+    }
+
+    public boolean r(int i) {
+        Integer valueOf = Integer.valueOf(i);
+        HashSet hashSet = this.m;
+        if (hashSet.contains(valueOf)) {
+            return false;
+        }
+        hashSet.add(Integer.valueOf(i));
+        x();
+        rae raeVar = new rae();
+        raeVar.id = new ArrayList<>();
+        int i2 = this.c;
+        raeVar.peer = gj7.w1(i2).n1(this.d);
+        raeVar.id.add(Integer.valueOf(i));
+        ConnectionsManager.getInstance(i2).sendRequest(raeVar, new ag1((byte) 2));
+        yv7.f(i2).k(yv7.O5, new Object[0]);
+        return true;
+    }
+
+    public void s() {
+        if (this.t || this.u || this.w) {
+            return;
+        }
+        this.t = true;
+        xl7 b0 = xl7.b0(this.c);
+        b0.a.b(new udb(this, b0, (byte) 0));
+    }
+
+    public final void t(xa7 xa7Var, boolean z) {
+        if (xa7Var == null) {
+            return;
+        }
+        this.j.put(Integer.valueOf(xa7Var.j1()), xa7Var);
+        (z ? this.k : this.l).add(Integer.valueOf(xa7Var.j1()));
+        long b = b(xa7Var);
+        Long valueOf = Long.valueOf(b);
+        HashMap hashMap = this.h;
+        TreeSet treeSet = (TreeSet) hashMap.get(valueOf);
+        if (treeSet == null) {
+            Long valueOf2 = Long.valueOf(b);
+            TreeSet treeSet2 = new TreeSet(Comparator$-CC.reverseOrder());
+            hashMap.put(valueOf2, treeSet2);
+            treeSet = treeSet2;
+        }
+        treeSet.add(Integer.valueOf(xa7Var.j1()));
+    }
+
+    public final void u(int i, boolean z) {
+        xa7 xa7Var = (xa7) this.j.remove(Integer.valueOf(i));
+        if (z) {
+            this.k.remove(Integer.valueOf(i));
+        }
+        this.l.remove(Integer.valueOf(i));
+        this.g.remove(Integer.valueOf(i));
+        if (xa7Var != null) {
+            long b = b(xa7Var);
+            Long valueOf = Long.valueOf(b);
+            HashMap hashMap = this.h;
+            Collection collection = (Collection) hashMap.get(valueOf);
+            if (collection != null) {
+                collection.remove(Integer.valueOf(i));
+                if (collection.isEmpty()) {
+                    hashMap.remove(Long.valueOf(b));
+                }
             }
         }
     }
 
-    public final void k(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int i) {
-        j(f, f2, f3, f4, f5, f6, f7, f8);
-        int i2 = this.D;
-        short s = this.c;
-        int i3 = ((i2 + s) - 1) % s;
-        this.k[i3] = Math.max(0, Math.min(7, i));
-        this.s[i3] = true;
+    public final void w() {
+        HashMap hashMap = B;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))));
+        }
+    }
+
+    public void x() {
+        if (this.z) {
+            return;
+        }
+        this.z = true;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(this.g);
+        c(arrayList, true, true);
+        xl7 b0 = xl7.b0(this.c);
+        b0.a.b(new k0b((Object) this, (Object) arrayList, (Object) b0, (Object) arrayList2, (byte) 11));
+    }
+
+    public final xa7 y(TL_stories.StoryItem storyItem) {
+        storyItem.dialogId = this.d;
+        storyItem.messageId = storyItem.id;
+        xa7 xa7Var = new xa7(this.c, storyItem);
+        xa7Var.s0(false);
+        return xa7Var;
+    }
+
+    public final void z(int i) {
+        r0b r0bVar;
+        Integer valueOf = Integer.valueOf(i);
+        ArrayList arrayList = this.b;
+        arrayList.remove(valueOf);
+        if (!arrayList.isEmpty() || (r0bVar = this.x) == null) {
+            return;
+        }
+        nm.r(r0bVar);
+        nm.i3(r0bVar, 300000L);
     }
 }

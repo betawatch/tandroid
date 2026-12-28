@@ -1,53 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pp5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rp5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ pp5(rp5 rp5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = rp5Var;
-        this.c = str;
-        this.d = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class pp5 extends h20 {
+    public static String b(int i, int i2, byte[] bArr) {
+        try {
+            String str = new String(bArr, i, i2, "ISO-8859-1");
+            int indexOf = str.indexOf(0);
+            return indexOf < 0 ? str : str.substring(0, indexOf);
+        } catch (Exception unused) {
+            return "";
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                rp5 rp5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (rp5Var.e != null) {
-                    rp5Var.e = null;
-                    an.h3(new pp5(rp5Var, str, i, (byte) 1));
-                    break;
+    public static boolean c(InputStream inputStream) {
+        boolean z;
+        inputStream.mark(3);
+        try {
+            if (inputStream.read() == 84 && inputStream.read() == 65) {
+                if (inputStream.read() == 71) {
+                    z = true;
+                    return z;
                 }
-                break;
-            default:
-                rp5 rp5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                rp5Var2.e = null;
-                if (!xg2.T(rp5Var2.x.O1) && rp5Var2.x.P1 != null) {
-                    arrayList = new ArrayList(rp5Var2.x.P1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new z17((Object) rp5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
-                } else {
-                    rp5Var2.h = false;
-                }
-                rp5Var2.d.g(str2, xg2.w(3, rp5Var2.x.O1), false, true, false, xg2.T(rp5Var2.x.O1) ? rp5Var2.x.O1.id : 0L, false, 2, i2);
-                break;
+            }
+            z = false;
+            return z;
+        } finally {
+            inputStream.reset();
         }
     }
 }

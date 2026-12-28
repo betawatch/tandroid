@@ -1,23 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class s73 extends i73 {
-    public final Context e;
-    public z63 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final h63 i;
+public final class s73 {
+    public final z89 a;
+    public final boolean b;
 
-    public s73(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new h63(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public s73(z89 z89Var, boolean z) {
+        this.a = z89Var;
+        this.b = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof s73) {
+            s73 s73Var = (s73) obj;
+            if (s73Var.a.equals(this.a) && s73Var.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

@@ -1,76 +1,33 @@
 // default package
 
-import android.webkit.PermissionRequest;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rx0 implements fy2 {
+public final /* synthetic */ class rx0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zx0 b;
-    public final /* synthetic */ PermissionRequest c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ ny0 b;
 
-    public /* synthetic */ rx0(zx0 zx0Var, PermissionRequest permissionRequest, String str, byte b) {
+    public /* synthetic */ rx0(ny0 ny0Var, byte b) {
         this.a = b;
-        this.b = zx0Var;
-        this.c = permissionRequest;
-        this.d = str;
+        this.b = ny0Var;
     }
 
-    @Override // fy2
-    public final void accept(Object obj) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        String str = this.d;
-        PermissionRequest permissionRequest = this.c;
-        zx0 zx0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        ny0 ny0Var = this.b;
         switch (b) {
             case 0:
-                if (zx0Var.a != null) {
-                    zx0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        permissionRequest.deny();
-                        break;
-                    } else {
-                        rx0 rx0Var = new rx0(zx0Var, permissionRequest, str, (byte) 2);
-                        boolean z = hy0.U0;
-                        zx0Var.e.U.R(new String[]{"android.permission.RECORD_AUDIO"}, rx0Var);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (zx0Var.a != null) {
-                    zx0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        permissionRequest.deny();
-                        break;
-                    } else {
-                        rx0 rx0Var2 = new rx0(zx0Var, permissionRequest, str, (byte) 3);
-                        boolean z2 = hy0.U0;
-                        zx0Var.e.U.R(new String[]{"android.permission.CAMERA"}, rx0Var2);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                if (!bool.booleanValue()) {
-                    permissionRequest.deny();
-                    break;
-                } else {
-                    permissionRequest.grant(new String[]{str});
-                    zx0Var.e.U.a0 = true;
+                cx0 webView = ny0Var.H.getWebView();
+                if (webView != null) {
+                    webView.reload();
                     break;
                 }
+                break;
             default:
-                if (!bool.booleanValue()) {
-                    permissionRequest.deny();
-                    break;
-                } else {
-                    permissionRequest.grant(new String[]{str});
-                    zx0Var.e.U.a0 = true;
-                    break;
-                }
+                ny0Var.w();
+                break;
         }
     }
 }

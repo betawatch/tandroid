@@ -1,51 +1,44 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class i33 {
-    public final lb3 a;
-    public final fa7 b;
+public final /* synthetic */ class i33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m33 b;
+    public final /* synthetic */ s23 c;
 
-    public i33(lb3 lb3Var, sl4 sl4Var) {
-        this.a = lb3Var;
-        this.b = new fa7(sl4Var);
+    public /* synthetic */ i33(m33 m33Var, s23 s23Var, byte b) {
+        this.a = b;
+        this.b = m33Var;
+        this.c = s23Var;
     }
 
-    public final String a(String str) {
-        String substring;
-        fa7 fa7Var = this.b;
-        synchronized (fa7Var) {
-            if (Objects.equals((String) fa7Var.c, str)) {
-                return (String) fa7Var.d;
-            }
-            sl4 sl4Var = (sl4) fa7Var.b;
-            h33 h33Var = fa7.n;
-            File file = new File((File) sl4Var.d, str);
-            file.mkdirs();
-            List e = sl4.e(file.listFiles(h33Var));
-            if (e.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(e, fa7.r)).getName().substring(4);
-            }
-            return substring;
-        }
-    }
-
-    public final void b(String str) {
-        fa7 fa7Var = this.b;
-        synchronized (fa7Var) {
-            if (!Objects.equals((String) fa7Var.c, str)) {
-                fa7.h0((sl4) fa7Var.b, str, (String) fa7Var.d);
-                fa7Var.c = str;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        m33 m33Var = this.b;
+        switch (b) {
+            case 0:
+                c43 c43Var = m33Var.f;
+                if (c43Var != null) {
+                    c43Var.r(obj);
+                    return;
+                } else {
+                    uy5.f("callback");
+                    throw null;
+                }
+            default:
+                c43 c43Var2 = m33Var.f;
+                if (c43Var2 == null) {
+                    uy5.f("callback");
+                    throw null;
+                }
+                if (obj == null) {
+                    obj = new r23("No provider data returned", (byte) 2);
+                }
+                c43Var2.r(obj);
+                return;
         }
     }
 }

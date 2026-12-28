@@ -1,84 +1,171 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import androidx.mediarouter.app.OverlayListView;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class y07 {
-    public x07 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public hh7 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public h17 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public die s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class y07 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ g17 b;
 
-    public abstract String a();
+    public y07(g17 g17Var, boolean z) {
+        this.b = g17Var;
+        this.a = z;
+    }
 
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        int i;
+        HashMap hashMap;
+        HashMap hashMap2;
+        Bitmap bitmap;
+        g17 g17Var = this.b;
+        g17Var.N.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        if (g17Var.z0) {
+            g17Var.A0 = true;
+            return;
         }
-        die dieVar = this.s;
-        if (dieVar != null && (dieVar.u || dieVar.a > 0 || dieVar.b > 0)) {
-            return true;
+        o27 o27Var = g17Var.r;
+        int i2 = g17Var.U.getLayoutParams().height;
+        g17.o(-1, g17Var.U);
+        g17Var.u(g17Var.h());
+        View decorView = g17Var.getWindow().getDecorView();
+        decorView.measure(View.MeasureSpec.makeMeasureSpec(g17Var.getWindow().getAttributes().width, TLObject.FLAG_30), 0);
+        g17.o(i2, g17Var.U);
+        if (!(g17Var.O.getDrawable() instanceof BitmapDrawable) || (bitmap = ((BitmapDrawable) g17Var.O.getDrawable()).getBitmap()) == null) {
+            i = 0;
+        } else {
+            i = g17Var.k(bitmap.getWidth(), bitmap.getHeight());
+            g17Var.O.setScaleType(bitmap.getWidth() >= bitmap.getHeight() ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.FIT_CENTER);
         }
-        x07 x07Var = this.A;
-        return ((x07Var == null || x07Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
-    }
-
-    public final boolean c() {
-        Boolean bool = this.z;
-        return bool == null ? pwa.d1 : bool.booleanValue();
-    }
-
-    public boolean d() {
-        return (this instanceof f17) && ((f17) this).d();
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+        int l = g17Var.l(g17Var.h());
+        int size = g17Var.a0.size();
+        int size2 = g17Var.n() ? DesugarCollections.unmodifiableList(o27Var.v).size() * g17Var.i0 : 0;
+        if (size > 0) {
+            size2 += g17Var.k0;
+        }
+        int min = Math.min(size2, g17Var.j0);
+        if (!g17Var.y0) {
+            min = 0;
+        }
+        int max = Math.max(i, min) + l;
+        Rect rect = new Rect();
+        decorView.getWindowVisibleDisplayFrame(rect);
+        int height = rect.height() - (g17Var.M.getMeasuredHeight() - g17Var.N.getMeasuredHeight());
+        if (i <= 0 || max > height) {
+            if (g17Var.U.getMeasuredHeight() + g17Var.Y.getLayoutParams().height >= g17Var.N.getMeasuredHeight()) {
+                g17Var.O.setVisibility(8);
+            }
+            max = min + l;
+            i = 0;
+        } else {
+            g17Var.O.setVisibility(0);
+            g17.o(i, g17Var.O);
+        }
+        if (!g17Var.h() || max > height) {
+            g17Var.V.setVisibility(8);
+        } else {
+            g17Var.V.setVisibility(0);
+        }
+        g17Var.u(g17Var.V.getVisibility() == 0);
+        int l2 = g17Var.l(g17Var.V.getVisibility() == 0);
+        int max2 = Math.max(i, min) + l2;
+        if (max2 > height) {
+            min -= max2 - height;
+        } else {
+            height = max2;
+        }
+        g17Var.U.clearAnimation();
+        g17Var.Y.clearAnimation();
+        g17Var.N.clearAnimation();
+        LinearLayout linearLayout = g17Var.U;
+        boolean z = this.a;
+        if (z) {
+            g17Var.f(l2, linearLayout);
+            g17Var.f(min, g17Var.Y);
+            g17Var.f(height, g17Var.N);
+        } else {
+            g17.o(l2, linearLayout);
+            g17.o(min, g17Var.Y);
+            g17.o(height, g17Var.N);
+        }
+        g17.o(rect.height(), g17Var.L);
+        List unmodifiableList = DesugarCollections.unmodifiableList(o27Var.v);
+        boolean isEmpty = unmodifiableList.isEmpty();
+        ArrayList arrayList = g17Var.a0;
+        if (isEmpty) {
+            arrayList.clear();
+            g17Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
+            g17Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (z) {
+            OverlayListView overlayListView = g17Var.Y;
+            f17 f17Var = g17Var.Z;
+            hashMap = new HashMap();
+            int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
+            for (int i3 = 0; i3 < overlayListView.getChildCount(); i3++) {
+                Object item = f17Var.getItem(firstVisiblePosition + i3);
+                View childAt = overlayListView.getChildAt(i3);
+                hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
+            }
+        } else {
+            hashMap = null;
+        }
+        if (z) {
+            Context context = g17Var.s;
+            OverlayListView overlayListView2 = g17Var.Y;
+            f17 f17Var2 = g17Var.Z;
+            hashMap2 = new HashMap();
+            int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
+            for (int i4 = 0; i4 < overlayListView2.getChildCount(); i4++) {
+                Object item2 = f17Var2.getItem(firstVisiblePosition2 + i4);
+                View childAt2 = overlayListView2.getChildAt(i4);
+                Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
+                childAt2.draw(new Canvas(createBitmap));
+                hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
+            }
+        } else {
+            hashMap2 = null;
+        }
+        ArrayList arrayList2 = g17Var.a0;
+        HashSet hashSet = new HashSet(unmodifiableList);
+        hashSet.removeAll(arrayList2);
+        g17Var.b0 = hashSet;
+        HashSet hashSet2 = new HashSet(g17Var.a0);
+        hashSet2.removeAll(unmodifiableList);
+        g17Var.c0 = hashSet2;
+        g17Var.a0.addAll(0, g17Var.b0);
+        g17Var.a0.removeAll(g17Var.c0);
+        g17Var.Z.notifyDataSetChanged();
+        if (z && g17Var.y0) {
+            if (g17Var.c0.size() + g17Var.b0.size() > 0) {
+                g17Var.Y.setEnabled(false);
+                g17Var.Y.requestLayout();
+                g17Var.z0 = true;
+                g17Var.Y.getViewTreeObserver().addOnGlobalLayoutListener(new a17(g17Var, hashMap, hashMap2));
+                return;
+            }
+        }
+        g17Var.b0 = null;
+        g17Var.c0 = null;
     }
 }

@@ -1,67 +1,48 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.Parcel;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class c9g extends cff {
-    public final IBinder g;
-    public final /* synthetic */ aj0 h;
+public abstract class c9g {
+    public static final el6 a = new el6("CastDynamiteModule", null);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c9g(aj0 aj0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(aj0Var, i, bundle);
-        this.h = aj0Var;
-        this.g = iBinder;
+    public static v9g a(Context context, bf1 bf1Var, ueg uegVar, HashMap hashMap) {
+        v9g l9gVar;
+        x9g b = b(context);
+        oz7 oz7Var = new oz7(context.getApplicationContext());
+        Parcel R = b.R();
+        pig.d(R, oz7Var);
+        pig.c(R, bf1Var);
+        pig.d(R, uegVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = r9g.b;
+        if (readStrongBinder == null) {
+            l9gVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            l9gVar = queryLocalInterface instanceof v9g ? (v9g) queryLocalInterface : new l9g(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
+        }
+        T.recycle();
+        return l9gVar;
     }
 
-    @Override // cff
-    public final boolean a() {
-        IBinder iBinder = this.g;
+    public static x9g b(Context context) {
         try {
-            t2h.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            aj0 aj0Var = this.h;
-            String l = aj0Var.l();
-            h8a h8aVar = aj0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = aj0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
+            IBinder b = kw3.c(context, kw3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
             }
-            IInterface b = aj0Var.b(iBinder);
-            if (b == null || !(aj0Var.y(2, 4, b) || aj0Var.y(3, 4, b))) {
-                return false;
-            }
-            aj0Var.z = null;
-            Bundle g = aj0Var.g();
-            if (h8aVar == null) {
-                return true;
-            }
-            ((xb5) h8aVar.b).onConnected(g);
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            return queryLocalInterface instanceof x9g ? (x9g) queryLocalInterface : new x9g(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (hw3 e) {
+            throw new nn7(e);
         }
-    }
-
-    @Override // cff
-    public final void b(mx2 mx2Var) {
-        aj0 aj0Var = this.h;
-        hde hdeVar = aj0Var.u;
-        if (hdeVar != null) {
-            ((yb5) hdeVar.b).onConnectionFailed(mx2Var);
-        }
-        aj0Var.s(mx2Var);
     }
 }

@@ -1,34 +1,64 @@
 // default package
 
-import android.content.Context;
+import android.text.style.CharacterStyle;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class bu1 extends wh2 {
-    public final /* synthetic */ qx1 f;
+public final class bu1 extends d21 {
+    public final /* synthetic */ byte d = 0;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bu1(qx1 qx1Var, Context context) {
-        super(context);
-        this.f = qx1Var;
+    public bu1(eu1 eu1Var, om1 om1Var) {
+        this.f = eu1Var;
+        this.e = om1Var;
     }
 
-    @Override // wh2
-    public final void a(boolean z) {
-        qx1 qx1Var = this.f;
-        qx1Var.M5();
-        qx1Var.K5();
-        qx1Var.N5();
-        qx1Var.O5();
-        vu1 vu1Var = qx1Var.fc;
-        if (vu1Var != null) {
-            vu1Var.setTranslationY(qx1Var.ca + getCurrentHeight());
+    @Override // d21
+    public final void c(boolean z) {
+        byte b = this.d;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    nm.i3(new nj1(this, (om1) view, (byte) 22), 250L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    nm.i3(new av6((kd6) view, (byte) 29), 240L);
+                    break;
+                }
+                break;
         }
-        if (!z) {
-            qx1Var.W7();
-        } else {
-            qx1Var.ma = true;
-            qx1Var.hd();
+    }
+
+    @Override // d21
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                ku1 ku1Var = ((eu1) obj).a;
+                om1 om1Var = (om1) view;
+                ku1Var.U.Gc = om1Var.getMessageObject().j1();
+                yv1 yv1Var = ku1Var.U;
+                yv1Var.Hc = 4;
+                yv1Var.Ic = null;
+                om1Var.getMessageObject().r = true;
+                om1Var.invalidate();
+                break;
+            default:
+                ((kd6) view).setLoading((CharacterStyle) obj);
+                break;
         }
+    }
+
+    public bu1(kd6 kd6Var, CharacterStyle characterStyle) {
+        this.e = kd6Var;
+        this.f = characterStyle;
     }
 }

@@ -1,28 +1,14 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xq5 extends TextView {
-    public boolean a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public interface xq5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, fqd.h0);
-        }
-    }
+    void g(int i);
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(48.0f) + 1);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.a = z;
-    }
+    void i(int i);
 }

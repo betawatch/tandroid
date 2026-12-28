@@ -2,129 +2,143 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.Components.RadialProgressView;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vx1 extends FrameLayout implements ypd {
-    private Path a;
-    public float b;
-    public int c;
-    public final boolean d;
-    public int e;
-    public int f;
-    public final View h;
-    public yr0 n;
+public final class vx1 extends ImageView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public vx1(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vx1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
         super(context);
-        this.a = new Path();
-        this.c = fqd.v0(null, fqd.xi, false);
-        this.d = true;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 14.0f);
-        textView.setSingleLine();
-        textView.setAlpha(0.0f);
-        textView.setGravity(17);
-        textView.setTypeface(an.o());
-        addView(textView, hyg.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(an.M(18.0f));
-        radialProgressView.setAlpha(0.0f);
-        radialProgressView.setScaleX(0.0f);
-        radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, hyg.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
-        View view = new View(context);
-        this.h = view;
-        int i = fqd.zi;
-        Drawable d0 = fqd.d0(fqd.v0(null, i, false), 2, -1);
-        drd M = hrd.M(i);
-        view.setBackground(d0);
-        hrd.j(view, d0, null, M, null);
-        addView(view, hyg.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
-        setWillNotDraw(false);
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.Of));
-        hashSet.add(Integer.valueOf(fqd.xi));
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (getAlpha() < 0.5f || this.b.B1 > 0.0f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
-        canvas.save();
-        float height = (getHeight() - an.M(32.0f)) / 2.0f;
-        float max = Math.max((getWidth() - this.f) - an.M(4.0f), getHeight()) * this.b;
-        float M = an.M(16.0f) + max;
-        RectF rectF = an.P;
-        rectF.set(an.M(14.0f) - max, (an.M(4.0f) + height) - max, an.M(6.0f) + this.f + max, (getHeight() - an.M(12.0f)) + max);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.clipPath(this.a);
-        canvas.drawColor(this.e);
-        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
-        canvas.translate(an.M(10.0f), height);
-        yr0 yr0Var = this.n;
-        if (yr0Var != null) {
-            yr0Var.setDrawBackgroundDrawable(false);
-            this.n.draw(canvas);
-            this.n.setDrawBackgroundDrawable(true);
+        switch (this.a) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (chatActivityEnterView.B1 < 1.0f) {
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    long j = chatActivityEnterView.W8;
+                    if (uptimeMillis >= j) {
+                        if (chatActivityEnterView.B1 <= 0.0f) {
+                            super.draw(canvas);
+                            break;
+                        } else {
+                            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.B1) * 255.0f));
+                            super.draw(canvas);
+                            canvas.restoreToCount(saveLayerAlpha);
+                            break;
+                        }
+                    } else {
+                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
         }
-        canvas.restore();
-        canvas.translate((1.0f - this.b) * (-an.M(8.0f)), 0.0f);
-        super.draw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        int height = getParent() instanceof View ? ((View) getParent()).getHeight() : 0;
-        if (height > 0) {
-            size = Math.min(size, height);
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                post(new hx1(this.b, (byte) 27));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
     }
 
-    public void setBotMenuButton(yr0 yr0Var) {
-        this.n = yr0Var;
-        invalidate();
-    }
-
-    public void setMeasuredButtonWidth(int i) {
-        this.f = i;
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        this.e = fr2.f(f, fqd.v0(null, fqd.Of, false), this.c);
-        for (int i = 0; i < getChildCount(); i++) {
-            getChildAt(i).setAlpha(f);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 3:
+                if (getAlpha() <= 0.0f) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        invalidate();
     }
 
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            if (this.d) {
-                this.c = fqd.v0(null, fqd.xi, false);
-            }
-            if (this.e != 0) {
-                this.e = fr2.f(this.b, fqd.v0(null, fqd.Of, false), this.c);
-                invalidate();
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 1:
+                super.setAlpha(f);
+                dy1 dy1Var = chatActivityEnterView.B2;
+                if (dy1Var != null) {
+                    dy1Var.setTranslationX(dy1Var.a);
+                    break;
+                }
+                break;
+            case 2:
+                super.setAlpha(f);
+                dy1 dy1Var2 = chatActivityEnterView.B2;
+                if (dy1Var2 != null) {
+                    dy1Var2.setTranslationX(dy1Var2.a);
+                    break;
+                }
+                break;
+            case 3:
+                super.setAlpha(f);
+                a aVar = chatActivityEnterView.d1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                a aVar = this.b.d1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
     }
 }

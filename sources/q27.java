@@ -1,110 +1,251 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.util.Log;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c57 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class q27 {
+    public static m75 c;
+    public final Context a;
+    public final ArrayList b = new ArrayList();
 
-    public /* synthetic */ q27(c57 c57Var, String str, byte b) {
-        this.a = b;
-        this.b = c57Var;
-        this.c = str;
+    static {
+        Log.isLoggable("AxMediaRouter", 3);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        v4d v4dVar;
-        byte b = this.a;
-        String str = this.c;
-        c57 c57Var = this.b;
-        switch (b) {
-            case 0:
-                c57 c57Var2 = this.b;
-                String str2 = this.c;
-                String str3 = null;
-                try {
-                    SQLiteCursor queryFinalized = c57Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
-                    if (queryFinalized.next()) {
-                        str3 = queryFinalized.stringValue(0);
-                        i = queryFinalized.intValue(1);
-                        try {
-                            queryFinalized.longValue(2);
-                        } catch (Exception e) {
-                            e = e;
-                            lk4.g(e, true);
-                            String str4 = str3;
-                            i2 = i;
-                            boolean z = z31.a;
-                            if (i2 != -1) {
-                            }
-                            c57Var2.getConnectionsManager().sendRequest(v4dVar, new fj((Object) c57Var2, i2, (Object) str4, (Object) str2, (byte) 5));
-                            return;
-                        }
-                    } else {
-                        i = -1;
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    i = -1;
+    public q27(Context context) {
+        this.a = context;
+    }
+
+    public static void b() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        vce.b("The media router service must only be accessed on the application's main thread.");
+    }
+
+    public static m75 c() {
+        m75 m75Var = c;
+        if (m75Var != null) {
+            return m75Var;
+        }
+        vce.b("getGlobalRouter cannot be called when sGlobal is null");
+        return null;
+    }
+
+    public static q27 d(Context context) {
+        if (context == null) {
+            ji6.l("context must not be null");
+            return null;
+        }
+        b();
+        m75 m75Var = c;
+        if (m75Var == null) {
+            m75Var = new m75(context.getApplicationContext());
+            c = m75Var;
+        }
+        ArrayList arrayList = m75Var.i;
+        int size = arrayList.size();
+        while (true) {
+            size--;
+            if (size < 0) {
+                q27 q27Var = new q27(context);
+                arrayList.add(new WeakReference(q27Var));
+                return q27Var;
+            }
+            q27 q27Var2 = (q27) ((WeakReference) arrayList.get(size)).get();
+            if (q27Var2 == null) {
+                arrayList.remove(size);
+            } else if (q27Var2.a == context) {
+                return q27Var2;
+            }
+        }
+    }
+
+    public static MediaSessionCompat$Token e() {
+        m75 m75Var = c;
+        if (m75Var == null) {
+            return null;
+        }
+        bl2 bl2Var = m75Var.C;
+        if (bl2Var != null) {
+            w37 w37Var = (w37) bl2Var.b;
+            if (w37Var != null) {
+                return ((j37) w37Var.b).c;
+            }
+            return null;
+        }
+        w37 w37Var2 = m75Var.D;
+        if (w37Var2 != null) {
+            return ((j37) w37Var2.b).c;
+        }
+        return null;
+    }
+
+    public static o27 f() {
+        b();
+        return c().e();
+    }
+
+    public static boolean g() {
+        Bundle bundle;
+        if (c == null) {
+            return false;
+        }
+        s27 s27Var = c().u;
+        return s27Var == null || (bundle = s27Var.e) == null || bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true);
+    }
+
+    public static void i(s27 s27Var) {
+        b();
+        m75 c2 = c();
+        s27 s27Var2 = c2.u;
+        j75 j75Var = c2.a;
+        c2.u = s27Var;
+        boolean f = c2.f();
+        r07 r07Var = c2.r;
+        if (f) {
+            if (r07Var == null) {
+                r07 r07Var2 = new r07(c2.h, new ae3((Object) c2, (byte) 10));
+                c2.r = r07Var2;
+                c2.a(r07Var2, true);
+                c2.k();
+                ii3 ii3Var = c2.c;
+                ((Handler) ii3Var.d).post((bv6) ii3Var.h);
+            }
+            if ((s27Var2 != null && s27Var2.d) != s27Var.d) {
+                r07 r07Var3 = c2.r;
+                r07Var3.h = c2.A;
+                if (!r07Var3.b) {
+                    r07Var3.b = true;
+                    ((c1) r07Var3.e).sendEmptyMessage(2);
                 }
-                String str42 = str3;
-                i2 = i;
-                boolean z2 = z31.a;
-                if (i2 != -1) {
-                    u4d u4dVar = new u4d();
-                    u4dVar.lang_code = str2;
-                    v4dVar = u4dVar;
-                } else {
-                    v4d v4dVar2 = new v4d();
-                    v4dVar2.lang_code = str2;
-                    v4dVar2.from_version = i2;
-                    v4dVar = v4dVar2;
-                }
-                c57Var2.getConnectionsManager().sendRequest(v4dVar, new fj((Object) c57Var2, i2, (Object) str42, (Object) str2, (byte) 5));
-            case 1:
-                try {
-                    SQLitePreparedStatement executeFast = c57Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    executeFast.dispose();
-                    an.h3(new q27(c57Var, str, (byte) 3));
-                    break;
-                } catch (Exception e3) {
-                    lk4.g(e3, true);
-                    return;
-                }
-            case 2:
-                c57Var.F1.remove(str);
-                c57Var.G1.add(str);
-                c57Var.getNotificationCenter().k(q28.r3, new Object[0]);
+            }
+        } else if (r07Var != null) {
+            n27 d = c2.d(r07Var);
+            if (d != null) {
+                b();
+                r07Var.f = null;
+                r07Var.h(null);
+                c2.m(d, null);
+                j75Var.b(514, d);
+                c2.l.remove(d);
+            }
+            c2.r = null;
+            ii3 ii3Var2 = c2.c;
+            ((Handler) ii3Var2.d).post((bv6) ii3Var2.h);
+        }
+        j75Var.b(769, s27Var);
+    }
+
+    public static void j(int i) {
+        if (i < 0 || i > 3) {
+            ji6.l("Unsupported reason to unselect route");
+            return;
+        }
+        b();
+        m75 c2 = c();
+        o27 c3 = c2.c();
+        if (c2.e() != c3) {
+            c2.i(c3, i);
+        }
+    }
+
+    public final void a(i27 i27Var, j27 j27Var, int i) {
+        k27 k27Var;
+        if (i27Var == null) {
+            ji6.l("selector must not be null");
+            return;
+        }
+        if (j27Var == null) {
+            ji6.l("callback must not be null");
+            return;
+        }
+        b();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        boolean z = false;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size) {
+                i2 = -1;
                 break;
-            case 3:
-                c57Var.F1.remove(str);
-                c57Var.G1.add(str);
-                c57Var.P(new String[]{str}, false);
-                c57Var.getNotificationCenter().k(q28.r3, new Object[0]);
+            } else if (((k27) arrayList.get(i2)).b == j27Var) {
                 break;
-            case 4:
-                c57Var.F1.remove(str);
-                c57Var.getNotificationCenter().k(q28.M2, str);
+            } else {
+                i2++;
+            }
+        }
+        if (i2 < 0) {
+            k27Var = new k27(this, j27Var);
+            arrayList.add(k27Var);
+        } else {
+            k27Var = (k27) arrayList.get(i2);
+        }
+        boolean z2 = true;
+        if (i != k27Var.d) {
+            k27Var.d = i;
+            z = true;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if ((i & 1) != 0) {
+            z = true;
+        }
+        k27Var.e = elapsedRealtime;
+        i27 i27Var2 = k27Var.c;
+        i27Var2.a();
+        i27Var.a();
+        if (i27Var2.b.containsAll(i27Var.b)) {
+            z2 = z;
+        } else {
+            i27 i27Var3 = k27Var.c;
+            h27 h27Var = new h27();
+            if (i27Var3 == null) {
+                ji6.l("selector must not be null");
+                return;
+            }
+            i27Var3.a();
+            if (!i27Var3.b.isEmpty()) {
+                h27Var.a = new ArrayList(i27Var3.b);
+            }
+            h27Var.a(i27Var.c());
+            k27Var.c = h27Var.b();
+        }
+        if (z2) {
+            c().k();
+        }
+    }
+
+    public final void h(j27 j27Var) {
+        if (j27Var == null) {
+            ji6.l("callback must not be null");
+            return;
+        }
+        b();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                i = -1;
                 break;
-            default:
-                c57Var.W.remove(str);
+            } else if (((k27) arrayList.get(i)).b == j27Var) {
                 break;
+            } else {
+                i++;
+            }
+        }
+        if (i >= 0) {
+            arrayList.remove(i);
+            c().k();
         }
     }
 }

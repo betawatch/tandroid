@@ -1,44 +1,88 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class gmg extends cj0 {
-    public final u3g q;
+public abstract class gmg implements dpg {
+    public static final Object d = new Object();
+    public static final e96 e = new e96(wqg.class, (byte) 3);
+    public static final boolean f;
+    public static final i4i h;
+    public volatile Object a;
+    public volatile slg b;
+    public volatile amg c;
 
-    public gmg(u3g u3gVar, icf icfVar) {
-        super(in2.j, icfVar);
-        this.q = u3gVar;
-    }
-
-    @Override // cj0
-    public final void n(rb5 rb5Var) {
-        u3g u3gVar = this.q;
-        exg exgVar = (exg) rb5Var;
-        zrg zrgVar = new zrg(this);
+    static {
+        boolean z;
+        i4i ylgVar;
+        Throwable th;
+        Throwable th2;
         try {
-            ymg ymgVar = u3gVar.r;
-            int c = ymgVar.c();
-            byte[] bArr = new byte[c];
-            seg.b(ymgVar, bArr, c);
-            u3gVar.b = bArr;
-            ofh ofhVar = (ofh) exgVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = tqf.a;
-            obtain.writeStrongBinder(zrgVar);
-            obtain.writeInt(1);
-            u3gVar.writeToParcel(obtain, 0);
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
+        }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property == null || property.contains("Android")) {
             try {
-                ofhVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
+                ylgVar = new zlg();
+            } catch (Error | Exception e2) {
+                try {
+                    ylgVar = new xlg();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    ylgVar = new ylg();
+                }
+                th = th3;
+                th2 = e2;
             }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+        } else {
+            try {
+                ylgVar = new xlg();
+            } catch (NoClassDefFoundError unused2) {
+                ylgVar = new ylg();
+            }
+        }
+        th = null;
+        th2 = null;
+        h = ylgVar;
+        if (th != null) {
+            e96 e96Var = e;
+            Logger c = e96Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            e96Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
+
+    public final void a(amg amgVar) {
+        amgVar.a = null;
+        while (true) {
+            amg amgVar2 = this.c;
+            if (amgVar2 != amg.c) {
+                amg amgVar3 = null;
+                while (amgVar2 != null) {
+                    amg amgVar4 = amgVar2.b;
+                    if (amgVar2.a != null) {
+                        amgVar3 = amgVar2;
+                    } else if (amgVar3 != null) {
+                        amgVar3.b = amgVar4;
+                        if (amgVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, amgVar2, amgVar4)) {
+                    }
+                    amgVar2 = amgVar4;
+                }
+                return;
+            }
+            return;
+        }
+    }
+
+    public abstract Throwable d();
 }

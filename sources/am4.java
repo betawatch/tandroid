@@ -1,27 +1,16 @@
 // default package
 
-import java.io.FileOutputStream;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class am4 extends p13 {
-    public FileOutputStream a;
-    public FileOutputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ bm4 d;
-    public int e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class am4 extends FrameLayout {
+    public sa9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public am4(bm4 bm4Var, p13 p13Var) {
-        super(p13Var);
-        this.d = bm4Var;
-    }
-
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.b(null, this);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

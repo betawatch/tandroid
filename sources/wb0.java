@@ -1,37 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wb0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+public final class wb0 extends rb4 {
+    public final Integer a;
 
-    public final xb0 a() {
-        if (this.g == 31) {
-            return new xb0(this.a, this.b, this.c, this.d, this.e, this.f);
+    public wb0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" batteryVelocity");
+        if (!(obj instanceof rb4)) {
+            return false;
         }
-        if ((this.g & 2) == 0) {
-            sb.append(" proximityOn");
-        }
-        if ((this.g & 4) == 0) {
-            sb.append(" orientation");
-        }
-        if ((this.g & 8) == 0) {
-            sb.append(" ramUsed");
-        }
-        if ((this.g & 16) == 0) {
-            sb.append(" diskUsed");
-        }
-        ujd.b(rw2.o("Missing required properties:", sb));
-        return null;
+        Integer num = this.a;
+        wb0 wb0Var = (wb0) ((rb4) obj);
+        return num == null ? wb0Var.a == null : num.equals(wb0Var.a);
+    }
+
+    public final int hashCode() {
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

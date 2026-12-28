@@ -1,116 +1,53 @@
 // default package
 
-import sun.misc.Unsafe;
+import j$.util.Objects;
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class z9g extends ede {
-    public final /* synthetic */ byte b;
+public final class z9g extends j9g {
+    public static final z9g w = new z9g(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z9g(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public z9g(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // ede
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
+    @Override // java.util.List
+    public final Object get(int i) {
+        d9i.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // ede
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (!bag.h) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!bag.h) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return bag.n(j, obj);
+    @Override // u1g
+    public final Object[] r() {
+        return this.r;
     }
 
-    @Override // ede
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
+    @Override // u1g
+    public final int s() {
+        return 0;
     }
 
-    @Override // ede
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    @Override // ede
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!bag.h) {
-                    bag.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    bag.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!bag.h) {
-                    bag.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    bag.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
+    @Override // u1g
+    public final int t() {
+        return this.s;
     }
 
-    @Override // ede
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (bag.h) {
-                    if (bag.m(j, obj) == 0) {
-                    }
-                } else if (bag.n(j, obj) == 0) {
-                }
-                break;
-            default:
-                if (bag.h) {
-                    if (bag.m(j, obj) == 0) {
-                    }
-                } else if (bag.n(j, obj) == 0) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // ede
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    @Override // j9g, u1g
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

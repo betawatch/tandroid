@@ -1,32 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ln7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ip7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
+public final class ln7 extends c4 {
+    public static final Parcelable.Creator<ln7> CREATOR = new l3g((byte) 5);
+    public final int a;
+    public final boolean b;
 
-    public /* synthetic */ ln7(ip7 ip7Var, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = ip7Var;
-        this.c = tL_error;
+    public ln7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        ip7 ip7Var = this.b;
-        switch (b) {
-            case 0:
-                ip7Var.b(tL_error);
-                break;
-            default:
-                ip7Var.b(tL_error);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

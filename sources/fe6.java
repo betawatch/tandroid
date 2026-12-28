@@ -1,74 +1,49 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fe6 extends x1 {
+    public final ee6 a = new ee6();
+    public final int b;
+    public boolean c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fe6 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-
-    public /* synthetic */ fe6(byte b, int i, Object obj, Object obj2, Object obj3, String str) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
+    public fe6(int i) {
         this.b = i;
-        this.c = str;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        switch (b) {
-            case 0:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                wp7 wp7Var = (wp7) obj3;
-                e31 e31Var = (e31) obj2;
-                Long l = (Long) obj;
-                String str = LaunchActivity.I1;
-                TLRPC.User b2 = (l == null || l.longValue() <= 0 || l.longValue() == Long.MAX_VALUE) ? null : wp7Var.b2(l);
-                int i = this.b;
-                if (b2 != null && !nee.D(b2)) {
-                    launchActivity.Y(i, b2, this.c, e31Var);
-                    break;
-                } else {
-                    if (e31Var != null) {
-                        e31Var.b();
-                    }
-                    if (b2 == null) {
-                        e R = LaunchActivity.R();
-                        if (R != null) {
-                            uwb.v(null, 2131747703, w51.b0(R), null);
-                            break;
-                        }
-                    } else {
-                        launchActivity.n0(i, b2.id, null);
-                        break;
-                    }
-                }
-                break;
-            default:
-                Context context = (Context) obj3;
-                bqd bqdVar = (bqd) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ((boolean[]) obj4)[0] = false;
-                if (arrayList != null) {
-                    new j9b(context, bqdVar, this.b, this.c, arrayList, false).show();
-                    break;
-                }
-                break;
+    @Override // x1
+    public final boolean b(im0 im0Var) {
+        if (!this.c) {
+            return true;
         }
+        return true;
+    }
+
+    @Override // x1
+    public final im0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // x1
+    public final km2 h(bt3 bt3Var) {
+        if (bt3Var.h) {
+            if (((wp6) this.a.c) == null) {
+                return null;
+            }
+            im0 e = bt3Var.h().e();
+            this.c = (e instanceof v68) || (e instanceof ee6);
+            return km2.a(bt3Var.e);
+        }
+        int i = bt3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new km2(-1, bt3Var.c + i2, false);
+        }
+        return null;
     }
 }

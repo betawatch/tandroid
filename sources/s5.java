@@ -1,42 +1,35 @@
 // default package
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s5 implements View.OnClickListener {
+public final class s5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ a c;
 
-    public /* synthetic */ s5(a aVar, byte b) {
+    public /* synthetic */ s5(a aVar, boolean z, byte b) {
         this.a = b;
-        this.b = aVar;
+        this.c = aVar;
+        this.b = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        Runnable runnable;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        a aVar = this.b;
+        boolean z = this.b;
+        a aVar = this.c;
         switch (b) {
             case 0:
-                if (!aVar.r0 && (runnable = aVar.n0) != null) {
-                    runnable.run();
-                    break;
-                }
+                aVar.J1 = z ? 1.0f : 0.0f;
+                aVar.o();
                 break;
             default:
-                if (!aVar.N && aVar.r0) {
-                    aVar.t(true);
-                    break;
-                } else {
-                    d6 d6Var = aVar.y0;
-                    if (d6Var != null) {
-                        d6Var.b(-1);
-                        break;
-                    }
-                }
+                aVar.J1 = z ? 1.0f : 0.0f;
+                aVar.o();
                 break;
         }
     }

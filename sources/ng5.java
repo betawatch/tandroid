@@ -1,82 +1,54 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ng5 implements kc4 {
+    public final lc4 a;
+    public final lc4 b;
+    public final fo0 c;
+    public final fo0 d;
+    public final mjf e;
+    public final r45 f;
+    public boolean h;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ng5 implements ege {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-
-    public /* synthetic */ ng5(ug5 ug5Var, rg5 rg5Var, de5 de5Var, boolean z, qe5 qe5Var) {
-        this.c = ug5Var;
-        this.d = rg5Var;
-        this.e = de5Var;
-        this.b = z;
-        this.f = qe5Var;
+    public ng5(mjf mjfVar, r45 r45Var) {
+        h63 h63Var = h63.h;
+        this.a = new lc4(1, this, h63Var, 350L);
+        this.b = new lc4(2, this, h63Var, 350L);
+        this.c = new fo0(0, this, h63Var, 350L, true);
+        this.d = new fo0(3, this, h63Var, 350L, true);
+        this.h = true;
+        this.e = mjfVar;
+        this.f = r45Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                ug5 ug5Var = (ug5) obj5;
-                rg5 rg5Var = (rg5) obj4;
-                de5 de5Var = (de5) obj3;
-                qe5 qe5Var = (qe5) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (!ug5Var.i(rg5Var) && ug5Var.A(rg5Var)) {
-                    ejd ejdVar = new ejd();
-                    ejdVar.session_id = rg5Var.a.id;
-                    ejdVar.msg_id = rg5Var.b;
-                    ejdVar.app_request_id = rg5Var.d;
-                    boolean z = this.b;
-                    ejdVar.declined = z;
-                    ejdVar.challenge_answer = bArr;
-                    ug5Var.f.sendRequestTyped(ejdVar, new oc(b2), new mg5(ug5Var, bArr, rg5Var, de5Var, z, qe5Var));
-                    break;
-                } else {
-                    if (bArr != null) {
-                        Arrays.fill(bArr, (byte) 0);
-                    }
-                    de5Var.a("Request expired or wallet changed");
-                    break;
-                }
-            default:
-                hdb hdbVar = (hdb) obj5;
-                e31 e31Var = (e31) obj4;
-                Runnable runnable = (Runnable) obj3;
-                df dfVar = (df) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    e31Var.c(false);
-                    dfVar.dismiss();
-                    runnable.run();
-                    break;
-                } else {
-                    aee h = aee.h(hdbVar.a);
-                    h.y = null;
-                    h.u(false);
-                    hdbVar.Z1(this.b, e31Var, runnable);
-                    break;
-                }
+    @Override // kc4
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        mjf mjfVar = this.e;
+        if (i == 1) {
+            mjfVar.setTranslationX(this.a.f);
+        }
+        if (i == 2) {
+            mjfVar.setTranslationY(this.b.f);
+        }
+        fo0 fo0Var = this.d;
+        fo0 fo0Var2 = this.c;
+        if (i == 0) {
+            mjfVar.setAlpha(nm.V1(0.5f, 1.0f, fo0Var.e) * fo0Var2.e);
+            mjfVar.setScaleX(nm.V1(0.3f, 1.0f, f));
+            mjfVar.setScaleY(nm.V1(0.3f, 1.0f, f));
+            mjfVar.setVisibility(f > 0.0f ? 0 : 8);
+        }
+        if (i == 3) {
+            mjfVar.setAlpha(nm.V1(0.5f, 1.0f, fo0Var.e) * fo0Var2.e);
+        }
+        r45 r45Var = this.f;
+        if (r45Var != null) {
+            r45Var.run();
         }
     }
 
-    public /* synthetic */ ng5(hdb hdbVar, boolean z, e31 e31Var, Runnable runnable, df dfVar) {
-        this.c = hdbVar;
-        this.b = z;
-        this.d = e31Var;
-        this.e = runnable;
-        this.f = dfVar;
+    @Override // kc4
+    public final void a0(float f, int i) {
     }
 }

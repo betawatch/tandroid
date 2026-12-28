@@ -1,254 +1,157 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.BitmapFactory;
-import android.os.Binder;
-import android.os.DeadObjectException;
-import android.os.Parcel;
-import android.os.PersistableBundle;
-import android.os.Process;
-import android.os.RemoteException;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.Callable;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wt7 implements Callable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wt7 implements d8f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ wt7(Object obj, byte b) {
+    public /* synthetic */ wt7(Object obj, long j, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        rif rifVar;
-        int i;
-        switch (this.a) {
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        long j = this.b;
+        int i = this.c;
+        Object obj2 = this.d;
+        switch (b) {
             case 0:
-                oz ozVar = (oz) this.b;
-                ozVar.d.set(true);
-                try {
-                    Process.setThreadPriority(10);
-                    ozVar.a();
-                    Binder.flushPendingCommands();
-                    return null;
-                } catch (Throwable th) {
-                    try {
-                        ozVar.c.set(true);
-                        throw th;
-                    } finally {
-                        ozVar.b(null);
-                    }
-                }
+                ((yt7) obj2).m0(i, j, (TLRPC.TL_error) obj);
+                break;
             case 1:
-                ArrayList arrayList = new ArrayList();
-                Iterator it = ((iu) ((ShortcutInfoCompatSaverImpl) this.b).b.values()).iterator();
-                while (true) {
-                    mu muVar = (mu) it;
-                    if (!muVar.hasNext()) {
-                        return arrayList;
-                    }
-                    u1b u1bVar = ((a2b) muVar.next()).c;
-                    u1b u1bVar2 = new u1b();
-                    u1bVar2.a = u1bVar.a;
-                    u1bVar2.b = u1bVar.b;
-                    Intent[] intentArr = u1bVar.c;
-                    u1bVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                    u1bVar2.d = u1bVar.d;
-                    u1bVar2.e = u1bVar.e;
-                    u1bVar2.f = u1bVar.f;
-                    u1bVar2.g = u1bVar.g;
-                    u1bVar2.h = u1bVar.h;
-                    u1bVar2.k = u1bVar.k;
-                    u1bVar2.l = u1bVar.l;
-                    u1bVar2.m = u1bVar.m;
-                    sm8[] sm8VarArr = u1bVar.i;
-                    if (sm8VarArr != null) {
-                        u1bVar2.i = (sm8[]) Arrays.copyOf(sm8VarArr, sm8VarArr.length);
-                    }
-                    if (u1bVar.j != null) {
-                        u1bVar2.j = new HashSet(u1bVar.j);
-                    }
-                    PersistableBundle persistableBundle = u1bVar.n;
-                    if (persistableBundle != null) {
-                        u1bVar2.n = persistableBundle;
-                    }
-                    if (TextUtils.isEmpty(u1bVar2.e)) {
-                        no6.j("Shortcut must have a non-empty label");
-                        return null;
-                    }
-                    Intent[] intentArr2 = u1bVar2.c;
-                    if (intentArr2 != null && intentArr2.length != 0) {
-                        arrayList.add(u1bVar2);
-                    }
-                }
-                no6.j("Shortcut must have an intent");
-                return null;
-            case 2:
-                return BitmapFactory.decodeFile(((a2b) this.b).b);
-            case 3:
-                fnf fnfVar = (fnf) this.b;
-                nk0 nk0Var = fnfVar.d;
-                synchronized (nk0Var.a) {
-                    if (nk0Var.b != 3) {
-                        boolean z = nk0Var.b == 1;
-                        synchronized (nk0Var.a) {
-                            rifVar = nk0Var.i;
-                        }
-                        nk0 nk0Var2 = fnfVar.d;
-                        if (rifVar == null) {
-                            nk0Var2.k(0);
-                            yk0 yk0Var = auf.h;
-                            nk0Var2.j(q28.r1, yk0Var);
-                            fnfVar.c(yk0Var);
-                        } else {
-                            String packageName = nk0Var2.g.getPackageName();
-                            int i2 = 25;
-                            int i3 = 3;
-                            int i4 = 25;
-                            while (true) {
-                                if (i4 >= 3) {
-                                    try {
-                                        gif gifVar = (gif) rifVar;
-                                        Parcel X = gifVar.X();
-                                        X.writeInt(i4);
-                                        X.writeString(packageName);
-                                        X.writeString("subs");
-                                        Parcel Y = gifVar.Y(X, 1);
-                                        int readInt = Y.readInt();
-                                        Y.recycle();
-                                        if (readInt == 0) {
-                                            grf.g("BillingClient", "highestLevelSupportedForSubs: " + i4);
-                                            i3 = readInt;
-                                        } else {
-                                            i4--;
-                                            i3 = readInt;
-                                        }
-                                    } catch (Exception e) {
-                                        grf.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
-                                        boolean z2 = e instanceof DeadObjectException;
-                                        int i5 = z2 ? 91 : e instanceof RemoteException ? 90 : e instanceof SecurityException ? 92 : 42;
-                                        String a = g09.c(i5, 42) ? itf.a(e) : null;
-                                        fnfVar.d.k(0);
-                                        fnfVar.b(z2 ? auf.h : auf.f, i5, a, z);
-                                        fnfVar.c(z2 ? auf.h : auf.f);
-                                    }
-                                } else {
-                                    i4 = 0;
+                i28 i28Var = (i28) obj2;
+                Long l = (Long) obj;
+                if (!i28Var.L) {
+                    final Context context = i28Var.getContext();
+                    final int i2 = i28Var.a;
+                    final TL_stars.TL_starGiftUnique tL_starGiftUnique = i28Var.k1;
+                    final long j2 = i28Var.l1;
+                    long longValue = l.longValue();
+                    final wie wieVar = i28Var.K0;
+                    v61 v61Var = i28Var.u1;
+                    Objects.requireNonNull(v61Var);
+                    final gb7 gb7Var = new gb7(v61Var, (byte) 8);
+                    final u41 u41Var = new u41(i28Var.c, i28Var.K0);
+                    final g28 g28Var = new g28(i28Var, (byte) 1);
+                    final g28 g28Var2 = new g28(i28Var, (byte) 2);
+                    HashMap hashMap = l18.a;
+                    y6e y6eVar = new y6e();
+                    y6eVar.slug = tL_starGiftUnique.slug;
+                    final long j3 = this.b;
+                    y6eVar.amount = j3;
+                    y6eVar.duration = i;
+                    y6eVar.random_id = longValue;
+                    d28.j(tL_starGiftUnique);
+                    gb7Var.a(Boolean.TRUE);
+                    ConnectionsManager.getInstance(i2).sendRequestTyped(y6eVar, new lc((byte) 0), new w7f() { // from class: i18
+                        /* JADX WARN: Multi-variable type inference failed */
+                        /* JADX WARN: Type inference failed for: r13v0 */
+                        /* JADX WARN: Type inference failed for: r13v1, types: [java.lang.String, mee[], r61[]] */
+                        /* JADX WARN: Type inference failed for: r13v5 */
+                        @Override // w7f
+                        public final void a(Object obj3, Object obj4) {
+                            c18 c18Var;
+                            sfd sfdVar = (sfd) obj3;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                            gb7.this.a(Boolean.FALSE);
+                            int i3 = i2;
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                            Context context2 = context;
+                            wie wieVar2 = wieVar;
+                            u41 u41Var2 = u41Var;
+                            if (sfdVar == null || sfdVar.message == null) {
+                                if (tL_error != null && "STARGIFT_ONCHAIN_OFFER_INTENT_CONFLICT".equals(tL_error.text)) {
+                                    String str = tL_starGiftUnique2.slug;
+                                    xl7 b0 = xl7.b0(i3);
+                                    b0.a.b(new yj7(b0, str, (byte) 11));
                                 }
+                                d28.w(context2, i3, wieVar2, u41Var2, tL_error, null);
+                                return;
                             }
-                            nk0Var2.k = i4 >= 3;
-                            if (i4 < 3) {
-                                grf.g("BillingClient", "In-app billing API does not support subscription on this device.");
-                                i = 9;
+                            ma5 p = l18.p(context2, wieVar2, u41Var2, i3, sfdVar);
+                            if (p == null) {
+                                return;
+                            }
+                            String j4 = d28.j(tL_starGiftUnique2);
+                            c18 c18Var2 = new c18(context2, i3, tL_starGiftUnique2, wieVar2);
+                            long j5 = j2;
+                            String r = j5 != 0 ? fj3.r(i3, j5) : null;
+                            c18Var2.c1(nm.X2(!TextUtils.isEmpty(r) ? ki6.a0(null, null, 2131749468, r, j4) : ki6.a0(null, null, 2131749469, j4)), ki6.M0(2131749467, null));
+                            int h = d28.h(tL_starGiftUnique2);
+                            long j6 = j3;
+                            long r2 = d28.r(h, j6);
+                            long j7 = p.b;
+                            long j8 = ((j7 + 99999) / 100000) * 100000;
+                            long max = Math.max(0L, j8 - j6);
+                            ?? r13 = 0;
+                            String M0 = ki6.M0(2131749434, null);
+                            SpannableStringBuilder l2 = d28.l(j6 - r2);
+                            nee neeVar = c18Var2.X1;
+                            neeVar.g(M0, l2, null, null);
+                            if (r2 > 0) {
+                                r13 = 0;
+                                neeVar.g(ki6.M0(2131749436, null), TextUtils.concat(d28.l(r2), " ", s61.b(d28.i(h), null, wieVar2, null)), null, null);
+                            }
+                            if (j7 > j6) {
+                                neeVar.g(ki6.M0(2131749401, r13), d28.l(max), r13, r13);
+                            }
+                            neeVar.g(ki6.M0(2131749435, r13), d28.l(j8), r13, r13);
+                            neeVar.g(ki6.M0(2131749393, r13), j4, r13, r13);
+                            int i4 = sfdVar.expires_at;
+                            if (i4 > 0) {
+                                c18Var = c18Var2;
+                                neeVar.g(ki6.M0(2131749437, r13), ki6.x(i4, true), r13, r13);
                             } else {
-                                i = 1;
+                                c18Var = c18Var2;
                             }
-                            while (true) {
-                                if (i2 >= 3) {
-                                    gif gifVar2 = (gif) rifVar;
-                                    Parcel X2 = gifVar2.X();
-                                    X2.writeInt(i2);
-                                    X2.writeString(packageName);
-                                    X2.writeString("inapp");
-                                    Parcel Y2 = gifVar2.Y(X2, 1);
-                                    int readInt2 = Y2.readInt();
-                                    Y2.recycle();
-                                    if (readInt2 == 0) {
-                                        nk0Var2.l = i2;
-                                        grf.g("BillingClient", "mHighestLevelSupportedForInApp: " + i2);
-                                        i3 = readInt2;
-                                    } else {
-                                        i2--;
-                                        i3 = readInt2;
-                                    }
-                                }
+                            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = new TL_wallet.walletOnchainGiftActionOfferCreate();
+                            walletonchaingiftactionoffercreate.offer_address = sfdVar.offer_address;
+                            if (!TextUtils.isEmpty(tL_starGiftUnique2.owner_address)) {
+                                walletonchaingiftactionoffercreate.flags |= 1;
+                                walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
                             }
-                            int i6 = nk0Var2.l;
-                            nk0Var2.l = i6;
-                            nk0Var2.w = i6 >= 26;
-                            nk0Var2.v = i6 >= 24;
-                            nk0Var2.u = i6 >= 21;
-                            nk0Var2.t = i6 >= 20;
-                            nk0Var2.s = i6 >= 19;
-                            nk0Var2.r = i6 >= 17;
-                            nk0Var2.q = i6 >= 16;
-                            nk0Var2.p = i6 >= 15;
-                            nk0Var2.o = i6 >= 14;
-                            nk0Var2.n = i6 >= 9;
-                            nk0Var2.m = i6 >= 6;
-                            if (i6 < 3) {
-                                grf.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
-                                i = 36;
+                            walletonchaingiftactionoffercreate.price = j6;
+                            walletonchaingiftactionoffercreate.amount = j7;
+                            walletonchaingiftactionoffercreate.service_fee = r2;
+                            if (i4 > 0) {
+                                walletonchaingiftactionoffercreate.flags |= 2;
+                                walletonchaingiftactionoffercreate.expires_at = i4;
                             }
-                            nk0.p(nk0Var2, i3);
-                            if (i3 != 0) {
-                                yk0 yk0Var2 = auf.a;
-                                fnfVar.b(yk0Var2, i, null, z);
-                                fnfVar.c(yk0Var2);
-                            } else {
-                                try {
-                                    Long a2 = fnfVar.a(z);
-                                    if (z) {
-                                        srg s = ksg.s();
-                                        s.b();
-                                        ksg.r((ksg) s.b, 6);
-                                        a1h r = i1h.r();
-                                        r.c(false);
-                                        r.d();
-                                        if (a2 != null) {
-                                            long longValue = a2.longValue();
-                                            r.b();
-                                            i1h.p((i1h) r.b, longValue);
-                                        }
-                                        nk0 nk0Var3 = fnfVar.d;
-                                        s.b();
-                                        ksg.q((ksg) s.b, (i1h) r.a());
-                                        nk0Var3.i((ksg) s.a());
-                                    } else {
-                                        tzg p = e0h.p();
-                                        rsg s2 = ktg.s();
-                                        s2.b();
-                                        ktg.r((ktg) s2.b, 0);
-                                        p.b();
-                                        e0h.n((e0h) p.b, (ktg) s2.a());
-                                        if (a2 != null) {
-                                            long longValue2 = a2.longValue();
-                                            p.b();
-                                            e0h.o((e0h) p.b, longValue2);
-                                        }
-                                        fnfVar.d.h.N((e0h) p.a());
-                                    }
-                                } catch (Throwable th2) {
-                                    grf.i("BillingClient", "Unable to log.", th2);
-                                }
-                                fnfVar.c(auf.g);
-                            }
+                            p.h = walletonchaingiftactionoffercreate;
+                            p.i = tL_starGiftUnique2;
+                            c18 c18Var3 = c18Var;
+                            c18Var3.b1(nm.X2(ki6.M0(2131749440, null)));
+                            c18Var3.o2 = 2131749475;
+                            c18Var3.a1(p);
+                            c18Var3.s2 = new lb5(g28Var2, p, i4, (byte) 21);
+                            c18Var3.Y0(new su7(g28Var, (byte) 7), new gb7(tL_starGiftUnique2, (byte) 7), new d18(context2, i3, wieVar2, c18Var3, (byte) 1));
+                            c18Var3.show();
                         }
-                    }
+                    });
+                    break;
                 }
-                return null;
-            case 4:
-                return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
-            case 5:
-                return qf6.c.a(((x7h) this.b).g);
-            case 6:
-                return qf6.c.a(((kbh) this.b).g);
-            case 7:
-                return qf6.c.a(((eeh) this.b).g);
-            case 8:
-                return qf6.c.a(((knh) this.b).a);
+                break;
             default:
-                return qf6.c.a(((woh) this.b).g);
+                ((uqa) obj2).K0(i, j, (ArrayList) obj);
+                break;
         }
     }
 }

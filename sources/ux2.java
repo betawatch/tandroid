@@ -1,50 +1,166 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.ClipData;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ux2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public final class ux2 implements tx2, wx2 {
+    public static ux2 g;
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public byte c;
+    public boolean d;
+    public Object e;
+    public Object f;
 
-    public /* synthetic */ ux2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public ux2(ux2 ux2Var) {
+        ClipData clipData = (ClipData) ux2Var.b;
+        clipData.getClass();
+        this.b = clipData;
+        byte b = ux2Var.c;
+        if (b < 0) {
+            Locale locale = Locale.US;
+            ji6.l("source is out of range of [0, 5] (too low)");
+            throw null;
+        }
+        if (b > 5) {
+            Locale locale2 = Locale.US;
+            ji6.l("source is out of range of [0, 5] (too high)");
+            throw null;
+        }
+        this.c = b;
+        this.d = ux2Var.d;
+        this.e = (Uri) ux2Var.e;
+        this.f = (Bundle) ux2Var.f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
-                break;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                q28.f(i2).k(q28.o2, Integer.valueOf(i));
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
+    public static synchronized ux2 g(Context context) {
+        ux2 ux2Var;
+        synchronized (ux2.class) {
+            ux2Var = g;
+            if (ux2Var == null) {
+                ux2Var = new ux2(context);
+                g = ux2Var;
+            }
         }
+        return ux2Var;
+    }
+
+    @Override // wx2
+    public final int a() {
+        return this.d ? 1 : 0;
+    }
+
+    @Override // wx2
+    public final ClipData b() {
+        return (ClipData) this.b;
+    }
+
+    @Override // tx2
+    public final xx2 build() {
+        return new xx2(new ux2(this));
+    }
+
+    @Override // tx2
+    public final void c(Uri uri) {
+        this.e = uri;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // tx2
+    public final void d(int i) {
+        this.d = i;
+    }
+
+    @Override // wx2
+    public final ContentInfo e() {
+        return null;
+    }
+
+    @Override // wx2
+    public final int f() {
+        return this.c;
+    }
+
+    public final int h() {
+        byte b;
+        synchronized (this.f) {
+            b = this.c;
+        }
+        return b;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void i(int i) {
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            es7 es7Var = (es7) it.next();
+            if (es7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(es7Var);
+            }
+        }
+        synchronized (this.f) {
+            if (this.d && this.c == i) {
+                return;
+            }
+            this.d = true;
+            this.c = i;
+            Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
+            while (it2.hasNext()) {
+                es7 es7Var2 = (es7) it2.next();
+                es7Var2.b.execute(new av6(es7Var2, (byte) 21));
+            }
+        }
+    }
+
+    @Override // tx2
+    public final void setExtras(Bundle bundle) {
+        this.f = bundle;
+    }
+
+    public final String toString() {
+        String str;
+        switch (this.a) {
+            case 1:
+                Uri uri = (Uri) this.e;
+                StringBuilder sb = new StringBuilder("ContentInfoCompat{clip=");
+                sb.append(((ClipData) this.b).getDescription());
+                sb.append(", source=");
+                byte b = this.c;
+                sb.append(b != 0 ? b != 1 ? b != 2 ? b != 3 ? b != 4 ? b != 5 ? String.valueOf((int) b) : "SOURCE_PROCESS_TEXT" : "SOURCE_AUTOFILL" : "SOURCE_DRAG_AND_DROP" : "SOURCE_INPUT_METHOD" : "SOURCE_CLIPBOARD" : "SOURCE_APP");
+                sb.append(", flags=");
+                boolean z = this.d;
+                sb.append(z ? "FLAG_CONVERT_TO_PLAIN_TEXT" : String.valueOf(z ? 1 : 0));
+                if (uri == null) {
+                    str = "";
+                } else {
+                    str = ", hasLinkUri(" + uri.toString().length() + ")";
+                }
+                sb.append(str);
+                return h50.k(sb, ((Bundle) this.f) != null ? ", hasExtras" : "", "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    public ux2(Context context) {
+        Executor a = pf0.a();
+        this.b = a;
+        this.e = new CopyOnWriteArrayList();
+        this.f = new Object();
+        this.c = (byte) 0;
+        a.execute(new yj7(this, context, (byte) 15));
+    }
+
+    public /* synthetic */ ux2() {
     }
 }

@@ -1,308 +1,803 @@
 // default package
 
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextUtils;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
 import android.util.Log;
-import android.view.LayoutInflater;
+import android.util.SparseArray;
+import android.view.KeyCharacterMap;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.RelativeLayout;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import j$.util.DesugarCollections;
-import java.io.IOException;
+import android.view.ViewConfiguration;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class j87 extends un9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
-    public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public h87 r;
-    public final int s;
-    public final AccelerateDecelerateInterpolator w;
-    public final /* synthetic */ l87 x;
+public class j87 implements Menu {
+    public static final int[] y = {1, 4, 5, 3, 2, 0};
+    public final Context a;
+    public final Resources b;
+    public boolean c;
+    public final boolean d;
+    public h87 e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public boolean h;
+    public final ArrayList i;
+    public final ArrayList j;
+    public boolean k;
+    public CharSequence m;
+    public Drawable n;
+    public View o;
+    public n87 v;
+    public boolean x;
+    public boolean l = false;
+    public boolean p = false;
+    public boolean q = false;
+    public boolean r = false;
+    public boolean s = false;
+    public final ArrayList t = new ArrayList();
+    public final CopyOnWriteArrayList u = new CopyOnWriteArrayList();
+    public boolean w = false;
 
-    public j87(l87 l87Var) {
-        this.x = l87Var;
-        Context context = l87Var.H;
-        this.d = LayoutInflater.from(context);
-        this.e = wzg.d(context, R.attr.mediaRouteDefaultIconDrawable);
-        this.f = wzg.d(context, R.attr.mediaRouteTvIconDrawable);
-        this.h = wzg.d(context, R.attr.mediaRouteSpeakerIconDrawable);
-        this.n = wzg.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
-        this.s = context.getResources().getInteger(R.integer.mr_cast_volume_slider_layout_animation_duration_ms);
-        this.w = new AccelerateDecelerateInterpolator();
-        G();
-    }
-
-    @Override // un9
-    public final void A(qo9 qo9Var) {
-        this.x.P.values().remove(qo9Var);
-    }
-
-    public final void D(int i, View view) {
-        j77 j77Var = new j77(i, view.getLayoutParams().height, view, (byte) 1);
-        j77Var.setAnimationListener(new hf(this, (byte) 2));
-        j77Var.setDuration(this.s);
-        j77Var.setInterpolator(this.w);
-        view.startAnimation(j77Var);
-    }
-
-    public final Drawable E(x87 x87Var) {
-        Uri uri = x87Var.f;
-        if (uri != null) {
-            try {
-                Drawable createFromStream = Drawable.createFromStream(this.x.H.getContentResolver().openInputStream(uri), null);
-                if (createFromStream != null) {
-                    return createFromStream;
-                }
-            } catch (IOException e) {
-                Log.w("MediaRouteCtrlDialog", "Failed to load " + uri, e);
+    public j87(Context context) {
+        boolean z;
+        boolean z2 = false;
+        this.a = context;
+        Resources resources = context.getResources();
+        this.b = resources;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
+        this.h = true;
+        this.i = new ArrayList();
+        this.j = new ArrayList();
+        this.k = true;
+        if (resources.getConfiguration().keyboard != 1) {
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            Method method = gef.a;
+            if (Build.VERSION.SDK_INT >= 28) {
+                z = sp.D(viewConfiguration);
+            } else {
+                Resources resources2 = context.getResources();
+                int identifier = resources2.getIdentifier("config_showMenuShortcutsWhenKeyboardPresent", "bool", "android");
+                z = identifier != 0 && resources2.getBoolean(identifier);
+            }
+            if (z) {
+                z2 = true;
             }
         }
-        int i = x87Var.n;
-        return i != 1 ? i != 2 ? x87Var.e() ? this.n : this.e : this.h : this.f;
+        this.d = z2;
     }
 
-    public final void F() {
-        n87 n87Var;
-        l87 l87Var = this.x;
-        ArrayList arrayList = l87Var.y;
-        arrayList.clear();
-        ArrayList arrayList2 = l87Var.w;
-        ArrayList arrayList3 = new ArrayList();
-        w87 w87Var = l87Var.r.a;
-        z87.b();
-        for (x87 x87Var : DesugarCollections.unmodifiableList(w87Var.b)) {
-            al3 b = l87Var.r.b(x87Var);
-            if (b != null && (n87Var = (n87) b.b) != null && n87Var.d) {
-                arrayList3.add(x87Var);
+    public final n87 a(int i, int i2, int i3, CharSequence charSequence) {
+        int i4;
+        int i5 = ((-65536) & i3) >> 16;
+        if (i5 < 0 || i5 >= 6) {
+            ji6.l("order does not contain a valid category.");
+            return null;
+        }
+        int i6 = (y[i5] << 16) | (65535 & i3);
+        n87 n87Var = new n87(this, i, i2, i3, i6, charSequence, this.l ? 1 : 0);
+        ArrayList arrayList = this.f;
+        int size = arrayList.size() - 1;
+        while (true) {
+            if (size < 0) {
+                i4 = 0;
+                break;
+            }
+            if (((n87) arrayList.get(size)).d <= i6) {
+                i4 = size + 1;
+                break;
+            }
+            size--;
+        }
+        arrayList.add(i4, n87Var);
+        p(true);
+        return n87Var;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i) {
+        return a(0, 0, 0, this.b.getString(i));
+    }
+
+    @Override // android.view.Menu
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        int i5;
+        PackageManager packageManager = this.a.getPackageManager();
+        List<ResolveInfo> queryIntentActivityOptions = packageManager.queryIntentActivityOptions(componentName, intentArr, intent, 0);
+        int size = queryIntentActivityOptions != null ? queryIntentActivityOptions.size() : 0;
+        if ((i4 & 1) == 0) {
+            removeGroup(i);
+        }
+        for (int i6 = 0; i6 < size; i6++) {
+            ResolveInfo resolveInfo = queryIntentActivityOptions.get(i6);
+            int i7 = resolveInfo.specificIndex;
+            Intent intent2 = new Intent(i7 < 0 ? intent : intentArr[i7]);
+            ActivityInfo activityInfo = resolveInfo.activityInfo;
+            intent2.setComponent(new ComponentName(activityInfo.applicationInfo.packageName, activityInfo.name));
+            n87 a = a(i, i2, i3, resolveInfo.loadLabel(packageManager));
+            a.setIcon(resolveInfo.loadIcon(packageManager));
+            a.g = intent2;
+            if (menuItemArr != null && (i5 = resolveInfo.specificIndex) >= 0) {
+                menuItemArr[i5] = a;
             }
         }
-        HashSet hashSet = new HashSet(arrayList2);
-        hashSet.removeAll(arrayList3);
-        arrayList.addAll(hashSet);
-        f();
+        return size;
     }
 
-    public final void G() {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        l87 l87Var = this.x;
-        ArrayList arrayList2 = l87Var.x;
-        Context context = l87Var.H;
-        ArrayList arrayList3 = l87Var.w;
-        this.r = new h87(l87Var.r, 1);
-        ArrayList arrayList4 = l87Var.s;
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        n87 a = a(i, i2, i3, charSequence);
+        fmb fmbVar = new fmb(this.a, this, a);
+        a.o = fmbVar;
+        fmbVar.setHeaderTitle(a.e);
+        return fmbVar;
+    }
+
+    public final void b(d97 d97Var, Context context) {
+        this.u.add(new WeakReference(d97Var));
+        d97Var.k(context, this);
+        this.k = true;
+    }
+
+    public final void c(boolean z) {
+        if (this.s) {
+            return;
+        }
+        this.s = true;
+        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            WeakReference weakReference = (WeakReference) it.next();
+            d97 d97Var = (d97) weakReference.get();
+            if (d97Var == null) {
+                copyOnWriteArrayList.remove(weakReference);
+            } else {
+                d97Var.e(this, z);
+            }
+        }
+        this.s = false;
+    }
+
+    @Override // android.view.Menu
+    public final void clear() {
+        n87 n87Var = this.v;
+        if (n87Var != null) {
+            d(n87Var);
+        }
+        this.f.clear();
+        p(true);
+    }
+
+    public final void clearHeader() {
+        this.n = null;
+        this.m = null;
+        this.o = null;
+        p(false);
+    }
+
+    @Override // android.view.Menu
+    public final void close() {
+        c(true);
+    }
+
+    public boolean d(n87 n87Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
         boolean z = false;
-        if (arrayList4.isEmpty()) {
-            arrayList.add(new h87(l87Var.r, 3));
-        } else {
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                arrayList.add(new h87((x87) obj, 3));
+        if (!copyOnWriteArrayList.isEmpty() && this.v == n87Var) {
+            w();
+            Iterator it = copyOnWriteArrayList.iterator();
+            while (it.hasNext()) {
+                WeakReference weakReference = (WeakReference) it.next();
+                d97 d97Var = (d97) weakReference.get();
+                if (d97Var == null) {
+                    copyOnWriteArrayList.remove(weakReference);
+                } else {
+                    z = d97Var.d(n87Var);
+                    if (z) {
+                        break;
+                    }
+                }
+            }
+            v();
+            if (z) {
+                this.v = null;
             }
         }
-        if (!arrayList3.isEmpty()) {
-            int size2 = arrayList3.size();
-            boolean z2 = false;
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList3.get(i2);
-                i2++;
-                x87 x87Var = (x87) obj2;
-                if (!arrayList4.contains(x87Var)) {
-                    if (!z2) {
-                        l87Var.r.getClass();
-                        o87 a = x87.a();
-                        String j = a != null ? a.j() : null;
-                        if (TextUtils.isEmpty(j)) {
-                            j = context.getString(R.string.mr_dialog_groupable_header);
-                        }
-                        arrayList.add(new h87(j, 2));
-                        z2 = true;
-                    }
-                    arrayList.add(new h87(x87Var, 3));
+        return z;
+    }
+
+    public boolean e(j87 j87Var, MenuItem menuItem) {
+        h87 h87Var = this.e;
+        return h87Var != null && h87Var.j(j87Var, menuItem);
+    }
+
+    public boolean f(n87 n87Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+        boolean z = false;
+        if (copyOnWriteArrayList.isEmpty()) {
+            return false;
+        }
+        w();
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            WeakReference weakReference = (WeakReference) it.next();
+            d97 d97Var = (d97) weakReference.get();
+            if (d97Var == null) {
+                copyOnWriteArrayList.remove(weakReference);
+            } else {
+                z = d97Var.i(n87Var);
+                if (z) {
+                    break;
                 }
             }
         }
-        if (!arrayList2.isEmpty()) {
-            int size3 = arrayList2.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList2.get(i3);
-                i3++;
-                x87 x87Var2 = (x87) obj3;
-                x87 x87Var3 = l87Var.r;
-                if (x87Var3 != x87Var2) {
-                    if (!z) {
-                        x87Var3.getClass();
-                        o87 a2 = x87.a();
-                        String k = a2 != null ? a2.k() : null;
-                        if (TextUtils.isEmpty(k)) {
-                            k = context.getString(R.string.mr_dialog_transferable_header);
-                        }
-                        arrayList.add(new h87(k, 2));
-                        z = true;
+        v();
+        if (z) {
+            this.v = n87Var;
+        }
+        return z;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem findItem(int i) {
+        MenuItem findItem;
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            n87 n87Var = (n87) arrayList.get(i2);
+            if (n87Var.a == i) {
+                return n87Var;
+            }
+            if (n87Var.hasSubMenu() && (findItem = n87Var.o.findItem(i)) != null) {
+                return findItem;
+            }
+        }
+        return null;
+    }
+
+    public final n87 g(int i, KeyEvent keyEvent) {
+        ArrayList arrayList = this.t;
+        arrayList.clear();
+        h(arrayList, i, keyEvent);
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        int metaState = keyEvent.getMetaState();
+        KeyCharacterMap.KeyData keyData = new KeyCharacterMap.KeyData();
+        keyEvent.getKeyData(keyData);
+        int size = arrayList.size();
+        if (size == 1) {
+            return (n87) arrayList.get(0);
+        }
+        boolean n = n();
+        for (int i2 = 0; i2 < size; i2++) {
+            n87 n87Var = (n87) arrayList.get(i2);
+            char c = n ? n87Var.j : n87Var.h;
+            char[] cArr = keyData.meta;
+            if ((c == cArr[0] && (metaState & 2) == 0) || ((c == cArr[2] && (metaState & 2) != 0) || (n && c == '\b' && i == 67))) {
+                return n87Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem getItem(int i) {
+        return (MenuItem) this.f.get(i);
+    }
+
+    public final void h(ArrayList arrayList, int i, KeyEvent keyEvent) {
+        char c;
+        int i2;
+        boolean n = n();
+        int modifiers = keyEvent.getModifiers();
+        KeyCharacterMap.KeyData keyData = new KeyCharacterMap.KeyData();
+        if (keyEvent.getKeyData(keyData) || i == 67) {
+            ArrayList arrayList2 = this.f;
+            int size = arrayList2.size();
+            for (int i3 = 0; i3 < size; i3++) {
+                n87 n87Var = (n87) arrayList2.get(i3);
+                if (n87Var.hasSubMenu()) {
+                    n87Var.o.h(arrayList, i, keyEvent);
+                }
+                if (n) {
+                    c = n87Var.j;
+                    i2 = n87Var.k;
+                } else {
+                    c = n87Var.h;
+                    i2 = n87Var.i;
+                }
+                if ((modifiers & 69647) == (i2 & 69647) && c != 0) {
+                    char[] cArr = keyData.meta;
+                    if ((c == cArr[0] || c == cArr[2] || (n && c == '\b' && i == 67)) && n87Var.isEnabled()) {
+                        arrayList.add(n87Var);
                     }
-                    arrayList.add(new h87(x87Var2, 4));
                 }
             }
         }
-        F();
     }
 
-    @Override // un9
-    public final int b() {
-        return this.c.size() + 1;
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        h87 h87Var;
-        if (i == 0) {
-            h87Var = this.r;
-        } else {
-            h87Var = (h87) this.c.get(i - 1);
+    @Override // android.view.Menu
+    public final boolean hasVisibleItems() {
+        if (this.x) {
+            return true;
         }
-        return h87Var.b;
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        al3 b;
-        n87 n87Var;
-        ArrayList arrayList = this.c;
-        byte b2 = (i == 0 ? this.r : (h87) arrayList.get(i - 1)).b;
-        boolean z = true;
-        h87 h87Var = i == 0 ? this.r : (h87) arrayList.get(i - 1);
-        l87 l87Var = this.x;
-        int i2 = 0;
-        if (b2 == 1) {
-            l87Var.P.put(((x87) h87Var.a).c, (d87) qo9Var);
-            f87 f87Var = (f87) qo9Var;
-            View view = f87Var.a;
-            l87 l87Var2 = f87Var.B.x;
-            if (l87Var2.m0 && DesugarCollections.unmodifiableList(l87Var2.r.v).size() > 1) {
-                i2 = f87Var.A;
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((n87) arrayList.get(i)).isVisible()) {
+                return true;
             }
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            layoutParams.height = i2;
-            view.setLayoutParams(layoutParams);
-            x87 x87Var = (x87) h87Var.a;
-            f87Var.t(x87Var);
-            f87Var.z.setText(x87Var.d);
-            return;
         }
-        if (b2 == 2) {
-            ((g87) qo9Var).v.setText(h87Var.a.toString());
-            return;
+        return false;
+    }
+
+    public final void i() {
+        ArrayList l = l();
+        if (this.k) {
+            CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+            Iterator it = copyOnWriteArrayList.iterator();
+            boolean z = false;
+            while (it.hasNext()) {
+                WeakReference weakReference = (WeakReference) it.next();
+                d97 d97Var = (d97) weakReference.get();
+                if (d97Var == null) {
+                    copyOnWriteArrayList.remove(weakReference);
+                } else {
+                    z |= d97Var.c();
+                }
+            }
+            ArrayList arrayList = this.i;
+            ArrayList arrayList2 = this.j;
+            if (z) {
+                arrayList.clear();
+                arrayList2.clear();
+                int size = l.size();
+                for (int i = 0; i < size; i++) {
+                    n87 n87Var = (n87) l.get(i);
+                    if ((n87Var.x & 32) == 32) {
+                        arrayList.add(n87Var);
+                    } else {
+                        arrayList2.add(n87Var);
+                    }
+                }
+            } else {
+                arrayList.clear();
+                arrayList2.clear();
+                arrayList2.addAll(l());
+            }
+            this.k = false;
         }
-        if (b2 != 3) {
-            if (b2 != 4) {
-                ujd.a();
+    }
+
+    @Override // android.view.Menu
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return g(i, keyEvent) != null;
+    }
+
+    public String j() {
+        return "android:menu:actionviewstates";
+    }
+
+    public final ArrayList l() {
+        boolean z = this.h;
+        ArrayList arrayList = this.g;
+        if (!z) {
+            return arrayList;
+        }
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        int size = arrayList2.size();
+        for (int i = 0; i < size; i++) {
+            n87 n87Var = (n87) arrayList2.get(i);
+            if (n87Var.isVisible()) {
+                arrayList.add(n87Var);
+            }
+        }
+        this.h = false;
+        this.k = true;
+        return arrayList;
+    }
+
+    public boolean m() {
+        return this.w;
+    }
+
+    public boolean n() {
+        return this.c;
+    }
+
+    public boolean o() {
+        return this.d;
+    }
+
+    public final void p(boolean z) {
+        if (this.p) {
+            this.q = true;
+            if (z) {
+                this.r = true;
                 return;
             }
-            e87 e87Var = (e87) qo9Var;
-            View view2 = e87Var.v;
-            x87 x87Var2 = (x87) h87Var.a;
-            e87Var.A = x87Var2;
-            ImageView imageView = e87Var.w;
-            imageView.setVisibility(0);
-            e87Var.x.setVisibility(4);
-            j87 j87Var = e87Var.B;
-            List unmodifiableList = DesugarCollections.unmodifiableList(j87Var.x.r.v);
-            view2.setAlpha((unmodifiableList.size() == 1 && unmodifiableList.get(0) == x87Var2) ? e87Var.z : 1.0f);
-            view2.setOnClickListener(new h6(e87Var, (byte) 11));
-            imageView.setImageDrawable(j87Var.E(x87Var2));
-            e87Var.y.setText(x87Var2.d);
             return;
         }
-        l87Var.P.put(((x87) h87Var.a).c, (d87) qo9Var);
-        i87 i87Var = (i87) qo9Var;
-        float f = i87Var.F;
-        h6 h6Var = i87Var.H;
-        ImageView imageView2 = i87Var.A;
-        View view3 = i87Var.z;
-        CheckBox checkBox = i87Var.E;
-        x87 x87Var3 = (x87) h87Var.a;
-        j87 j87Var2 = i87Var.I;
-        l87 l87Var3 = j87Var2.x;
-        if (x87Var3 == l87Var3.r && DesugarCollections.unmodifiableList(x87Var3.v).size() > 0) {
-            Iterator it = DesugarCollections.unmodifiableList(x87Var3.v).iterator();
+        if (z) {
+            this.h = true;
+            this.k = true;
+        }
+        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+        if (copyOnWriteArrayList.isEmpty()) {
+            return;
+        }
+        w();
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            WeakReference weakReference = (WeakReference) it.next();
+            d97 d97Var = (d97) weakReference.get();
+            if (d97Var == null) {
+                copyOnWriteArrayList.remove(weakReference);
+            } else {
+                d97Var.j();
+            }
+        }
+        v();
+    }
+
+    @Override // android.view.Menu
+    public final boolean performIdentifierAction(int i, int i2) {
+        return q(findItem(i), null, i2);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        n87 g = g(i, keyEvent);
+        boolean q = g != null ? q(g, null, i2) : false;
+        if ((i2 & 2) != 0) {
+            c(true);
+        }
+        return q;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x005f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean q(MenuItem menuItem, d97 d97Var, int i) {
+        boolean z;
+        n87 n87Var = (n87) menuItem;
+        if (n87Var == null || !n87Var.isEnabled()) {
+            return false;
+        }
+        j87 j87Var = n87Var.n;
+        MenuItem.OnMenuItemClickListener onMenuItemClickListener = n87Var.p;
+        if ((onMenuItemClickListener == null || !onMenuItemClickListener.onMenuItemClick(n87Var)) && !j87Var.e(j87Var, n87Var)) {
+            Intent intent = n87Var.g;
+            if (intent != null) {
+                try {
+                    j87Var.a.startActivity(intent);
+                } catch (ActivityNotFoundException e) {
+                    Log.e("MenuItemImpl", "Can't find activity to handle intent; ignoring", e);
+                }
+            }
+            o87 o87Var = n87Var.A;
+            if (o87Var == null || !o87Var.a.onPerformDefaultAction()) {
+                z = false;
+                o87 o87Var2 = n87Var.A;
+                boolean z2 = o87Var2 == null && o87Var2.a.hasSubMenu();
+                if (!n87Var.e()) {
+                    z |= n87Var.expandActionView();
+                    if (z) {
+                        c(true);
+                    }
+                } else if (n87Var.hasSubMenu() || z2) {
+                    if ((i & 4) == 0) {
+                        c(false);
+                    }
+                    if (!n87Var.hasSubMenu()) {
+                        fmb fmbVar = new fmb(this.a, this, n87Var);
+                        n87Var.o = fmbVar;
+                        fmbVar.setHeaderTitle(n87Var.e);
+                    }
+                    fmb fmbVar2 = n87Var.o;
+                    if (z2) {
+                        o87Var2.a.onPrepareSubMenu(fmbVar2);
+                    }
+                    CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+                    if (!copyOnWriteArrayList.isEmpty()) {
+                        r0 = d97Var != null ? d97Var.b(fmbVar2) : false;
+                        Iterator it = copyOnWriteArrayList.iterator();
+                        while (it.hasNext()) {
+                            WeakReference weakReference = (WeakReference) it.next();
+                            d97 d97Var2 = (d97) weakReference.get();
+                            if (d97Var2 == null) {
+                                copyOnWriteArrayList.remove(weakReference);
+                            } else if (!r0) {
+                                r0 = d97Var2.b(fmbVar2);
+                            }
+                        }
+                    }
+                    z |= r0;
+                    if (!z) {
+                        c(true);
+                    }
+                } else if ((i & 1) == 0) {
+                    c(true);
+                }
+                return z;
+            }
+        }
+        z = true;
+        o87 o87Var22 = n87Var.A;
+        if (o87Var22 == null) {
+        }
+        if (!n87Var.e()) {
+        }
+        return z;
+    }
+
+    public final void r(d97 d97Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            WeakReference weakReference = (WeakReference) it.next();
+            d97 d97Var2 = (d97) weakReference.get();
+            if (d97Var2 == null || d97Var2 == d97Var) {
+                copyOnWriteArrayList.remove(weakReference);
+            }
+        }
+    }
+
+    @Override // android.view.Menu
+    public final void removeGroup(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= size) {
+                i3 = -1;
+                break;
+            } else if (((n87) arrayList.get(i3)).b == i) {
+                break;
+            } else {
+                i3++;
+            }
+        }
+        if (i3 >= 0) {
+            int size2 = arrayList.size() - i3;
             while (true) {
-                if (!it.hasNext()) {
+                int i4 = i2 + 1;
+                if (i2 >= size2 || ((n87) arrayList.get(i3)).b != i) {
                     break;
                 }
-                x87 x87Var4 = (x87) it.next();
-                if (!l87Var3.w.contains(x87Var4)) {
-                    x87Var3 = x87Var4;
-                    break;
+                if (i3 >= 0 && i3 < arrayList.size()) {
+                    arrayList.remove(i3);
+                }
+                i2 = i4;
+            }
+            p(true);
+        }
+    }
+
+    @Override // android.view.Menu
+    public final void removeItem(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size) {
+                i2 = -1;
+                break;
+            } else if (((n87) arrayList.get(i2)).a == i) {
+                break;
+            } else {
+                i2++;
+            }
+        }
+        if (i2 < 0 || i2 >= arrayList.size()) {
+            return;
+        }
+        arrayList.remove(i2);
+        p(true);
+    }
+
+    public final void s(Bundle bundle) {
+        MenuItem findItem;
+        if (bundle != null) {
+            SparseArray<Parcelable> sparseParcelableArray = bundle.getSparseParcelableArray(j());
+            int size = this.f.size();
+            for (int i = 0; i < size; i++) {
+                MenuItem item = getItem(i);
+                View actionView = item.getActionView();
+                if (actionView != null && actionView.getId() != -1) {
+                    actionView.restoreHierarchyState(sparseParcelableArray);
+                }
+                if (item.hasSubMenu()) {
+                    ((fmb) item.getSubMenu()).s(bundle);
+                }
+            }
+            int i2 = bundle.getInt("android:menu:expandedactionview");
+            if (i2 <= 0 || (findItem = findItem(i2)) == null) {
+                return;
+            }
+            findItem.expandActionView();
+        }
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            n87 n87Var = (n87) arrayList.get(i2);
+            if (n87Var.b == i) {
+                n87Var.x = (n87Var.x & (-5)) | (z2 ? 4 : 0);
+                n87Var.setCheckable(z);
+            }
+        }
+    }
+
+    @Override // android.view.Menu
+    public void setGroupDividerEnabled(boolean z) {
+        this.w = z;
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupEnabled(int i, boolean z) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            n87 n87Var = (n87) arrayList.get(i2);
+            if (n87Var.b == i) {
+                n87Var.setEnabled(z);
+            }
+        }
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupVisible(int i, boolean z) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        boolean z2 = false;
+        for (int i2 = 0; i2 < size; i2++) {
+            n87 n87Var = (n87) arrayList.get(i2);
+            if (n87Var.b == i) {
+                int i3 = n87Var.x;
+                int i4 = (i3 & (-9)) | (z ? 0 : 8);
+                n87Var.x = i4;
+                if (i3 != i4) {
+                    z2 = true;
                 }
             }
         }
-        i87Var.t(x87Var3);
-        imageView2.setImageDrawable(j87Var2.E(x87Var3));
-        i87Var.C.setText(x87Var3.d);
-        checkBox.setVisibility(0);
-        boolean v = i87Var.v(x87Var3);
-        boolean z2 = !l87Var3.y.contains(x87Var3) && (!i87Var.v(x87Var3) || DesugarCollections.unmodifiableList(l87Var3.r.v).size() >= 2) && (!i87Var.v(x87Var3) || ((b = l87Var3.r.b(x87Var3)) != null && ((n87Var = (n87) b.b) == null || n87Var.c)));
-        checkBox.setChecked(v);
-        i87Var.B.setVisibility(4);
-        imageView2.setVisibility(0);
-        view3.setEnabled(z2);
-        checkBox.setEnabled(z2);
-        i87Var.w.setEnabled(z2 || v);
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = i87Var.x;
-        if (!z2 && !v) {
-            z = false;
+        if (z2) {
+            p(true);
         }
-        mediaRouteVolumeSlider.setEnabled(z);
-        view3.setOnClickListener(h6Var);
-        checkBox.setOnClickListener(h6Var);
-        RelativeLayout relativeLayout = i87Var.D;
-        if (v && !i87Var.v.e()) {
-            i2 = i87Var.G;
-        }
-        ViewGroup.LayoutParams layoutParams2 = relativeLayout.getLayoutParams();
-        layoutParams2.height = i2;
-        relativeLayout.setLayoutParams(layoutParams2);
-        view3.setAlpha((z2 || v) ? 1.0f : f);
-        checkBox.setAlpha((z2 || !v) ? 1.0f : f);
     }
 
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i == 1) {
-            return new f87(this, layoutInflater.inflate(R.layout.mr_cast_group_volume_item, viewGroup, false));
+    @Override // android.view.Menu
+    public void setQwertyMode(boolean z) {
+        this.c = z;
+        p(false);
+    }
+
+    @Override // android.view.Menu
+    public final int size() {
+        return this.f.size();
+    }
+
+    public final void t(Bundle bundle) {
+        int size = this.f.size();
+        SparseArray<? extends Parcelable> sparseArray = null;
+        for (int i = 0; i < size; i++) {
+            MenuItem item = getItem(i);
+            View actionView = item.getActionView();
+            if (actionView != null && actionView.getId() != -1) {
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray<>();
+                }
+                actionView.saveHierarchyState(sparseArray);
+                if (item.isActionViewExpanded()) {
+                    bundle.putInt("android:menu:expandedactionview", item.getItemId());
+                }
+            }
+            if (item.hasSubMenu()) {
+                ((fmb) item.getSubMenu()).t(bundle);
+            }
         }
-        if (i == 2) {
-            return new g87(layoutInflater.inflate(R.layout.mr_cast_header_item, viewGroup, false));
+        if (sparseArray != null) {
+            bundle.putSparseParcelableArray(j(), sparseArray);
         }
-        if (i == 3) {
-            return new i87(this, layoutInflater.inflate(R.layout.mr_cast_route_item, viewGroup, false));
+    }
+
+    public final void u(int i, CharSequence charSequence, int i2, Drawable drawable, View view) {
+        if (view != null) {
+            this.o = view;
+            this.m = null;
+            this.n = null;
+        } else {
+            if (i > 0) {
+                this.m = this.b.getText(i);
+            } else if (charSequence != null) {
+                this.m = charSequence;
+            }
+            if (i2 > 0) {
+                this.n = this.a.getDrawable(i2);
+            } else if (drawable != null) {
+                this.n = drawable;
+            }
+            this.o = null;
         }
-        if (i == 4) {
-            return new e87(this, layoutInflater.inflate(R.layout.mr_cast_group_item, viewGroup, false));
+        p(false);
+    }
+
+    public final void v() {
+        this.p = false;
+        if (this.q) {
+            this.q = false;
+            p(this.r);
         }
-        ujd.a();
-        return null;
+    }
+
+    public final void w() {
+        if (this.p) {
+            return;
+        }
+        this.p = true;
+        this.q = false;
+        this.r = false;
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(CharSequence charSequence) {
+        return a(0, 0, 0, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        return a(i, i2, i3, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        return a(i, i2, i3, this.b.getString(i4));
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i) {
+        return addSubMenu(0, 0, 0, this.b.getString(i));
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return addSubMenu(0, 0, 0, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return addSubMenu(i, i2, i3, this.b.getString(i4));
+    }
+
+    public j87 k() {
+        return this;
     }
 }

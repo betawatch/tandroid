@@ -1,49 +1,25 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b32 implements bge {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class b32 extends FragmentContextView {
+    public final /* synthetic */ FrameLayout a1;
+    public final /* synthetic */ f32 b1;
 
-    public /* synthetic */ b32(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b32(f32 f32Var, Context context, e eVar, FrameLayout frameLayout, wie wieVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, wieVar);
+        this.b1 = f32Var;
+        this.a1 = frameLayout2;
     }
 
-    @Override // bge
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                s42 s42Var = (s42) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                s32 s32Var = s42Var.b2;
-                s32Var.setText(charSequence);
-                s32Var.A(charSequence.length(), charSequence.length());
-                s42Var.H0();
-                break;
-            case 1:
-                s42 s42Var2 = (s42) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                p32 p32Var = s42Var2.Q1;
-                p32Var.setText(charSequence2);
-                p32Var.A(charSequence2.length(), charSequence2.length());
-                s42Var2.H0();
-                break;
-            default:
-                qe1 qe1Var = (qe1) callback;
-                ge1 ge1Var = qe1Var.f;
-                ge1Var.setText((CharSequence) obj);
-                ge1Var.l();
-                ge1Var.m(true);
-                ee1 ee1Var = qe1Var.g0;
-                an.r(ee1Var);
-                ee1Var.run();
-                break;
-        }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        this.b1.R.j(this.a1, i == 0, true);
     }
 }

@@ -1,16 +1,16 @@
 // default package
 
-import java.nio.ShortBuffer;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface z50 {
-    public static final jgg i = new jgg();
-    public static final vt7 j = new vt7();
-    public static final yn2 k = new yn2(24);
-    public static final gph l = new gph(27);
+public final class z50 extends Exception {
+    public final int a;
+    public final boolean b;
+    public final dt4 c;
 
-    void h(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
-
-    int k(int i2, int i3, int i4);
+    public z50(int i, dt4 dt4Var, boolean z) {
+        super(emb.j(i, "AudioTrack write failed: "));
+        this.b = z;
+        this.a = i;
+        this.c = dt4Var;
+    }
 }

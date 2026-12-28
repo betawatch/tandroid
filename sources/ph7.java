@@ -1,103 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ph7 extends FrameLayout implements ypd {
-    public final bqd a;
-    public final hp b;
-    public final hp c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ph7 implements Runnable {
+    public final /* synthetic */ int H;
+    public final /* synthetic */ int I;
+    public final /* synthetic */ int J;
+    public final /* synthetic */ gj7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ boolean w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ int y;
 
-    public ph7(Context context, bqd bqdVar) {
-        super(context);
-        this.a = bqdVar;
-        hp hpVar = new hp(true, true, true);
-        this.b = hpVar;
-        c93 c93Var = c93.h;
-        hpVar.n(0.3f, 430L, c93Var);
-        hpVar.x(an.o());
-        hpVar.u(fqd.u0(fqd.u8, bqdVar));
-        hpVar.w(an.M(18.0f));
-        hpVar.q(!oo6.a0);
-        hpVar.setCallback(this);
-        Point point = an.q;
-        hpVar.N = point.x;
-        hp hpVar2 = new hp(true, true, true);
-        this.c = hpVar2;
-        hpVar2.n(0.3f, 430L, c93Var);
-        hpVar2.u(fqd.u0(fqd.v8, bqdVar));
-        hpVar2.w(an.M(14.0f));
-        hpVar2.q(!oo6.a0);
-        hpVar2.setCallback(this);
-        hpVar2.N = point.x;
+    public /* synthetic */ ph7(gj7 gj7Var, long j, int i, ArrayList arrayList, boolean z, int i2, int i3, int i4, int i5, int i6, boolean z2, int i7, int i8, int i9, int i10, int i11) {
+        this.a = gj7Var;
+        this.b = j;
+        this.c = i;
+        this.d = arrayList;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = z2;
+        this.x = i7;
+        this.y = i8;
+        this.H = i9;
+        this.I = i10;
+        this.J = i11;
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        this.c.t(charSequence, z && !oo6.a0, true);
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.u8));
-        hashSet.add(Integer.valueOf(fqd.v8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.b.t(charSequence, z && !oo6.a0, true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = an.M(29.0f);
-        int M2 = an.M(18.83f);
-        hp hpVar = this.c;
-        float Y1 = an.Y1(hpVar.i(), M, M2);
-        int paddingLeft = getPaddingLeft();
-        int i = (int) Y1;
-        int M3 = i - an.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = an.M(32.0f) + i;
-        hp hpVar2 = this.b;
-        hpVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        hpVar2.draw(canvas);
-        hpVar.setBounds(getPaddingLeft(), r0 - an.M(32.0f), getMeasuredWidth() - getPaddingRight(), an.M(32.0f) + r0);
-        hpVar.draw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
-        setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            hp hpVar = this.b;
-            bqd bqdVar = this.a;
-            if (hpVar != null) {
-                hpVar.u(fqd.u0(fqd.u8, bqdVar));
-            }
-            hp hpVar2 = this.c;
-            if (hpVar2 != null) {
-                hpVar2.u(fqd.u0(fqd.v8, bqdVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.a.getNotificationCenter().k(yv7.C, Long.valueOf(this.b), Integer.valueOf(this.c), this.d, Boolean.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), Integer.valueOf(this.r), Integer.valueOf(this.s), Boolean.valueOf(this.w), Integer.valueOf(this.x), Integer.valueOf(this.y), Integer.valueOf(this.H), Integer.valueOf(this.I), Integer.valueOf(this.J));
     }
 }

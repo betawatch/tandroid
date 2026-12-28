@@ -1,443 +1,205 @@
 // default package
 
 import android.content.Context;
-import android.content.res.Resources;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
 import android.util.AttributeSet;
-import android.util.TypedValue;
-import android.view.ActionMode;
-import android.view.KeyCharacterMap;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.MotionEvent;
-import android.view.SearchEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.PopupWindow;
-import androidx.appcompat.widget.ActionBarContextView;
-import androidx.appcompat.widget.ViewStubCompat;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vq implements Window.Callback {
-    public final Window.Callback a;
-    public boolean b;
+public class vq extends ImageButton {
+    public final sz4 a;
+    public final wq b;
     public boolean c;
-    public boolean d;
-    public final /* synthetic */ ar e;
 
-    public vq(ar arVar, Window.Callback callback) {
-        this.e = arVar;
-        if (callback != null) {
-            this.a = callback;
-        } else {
-            no6.j("Window callback may not be null");
-            throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vq(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        doe.a(context);
+        this.c = false;
+        dme.a(getContext(), this);
+        sz4 sz4Var = new sz4(this);
+        this.a = sz4Var;
+        sz4Var.h(attributeSet, i);
+        wq wqVar = new wq(this);
+        this.b = wqVar;
+        wqVar.u(attributeSet, i);
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.b();
+        }
+        wq wqVar = this.b;
+        if (wqVar != null) {
+            wqVar.c();
         }
     }
 
-    public final void a(Window.Callback callback) {
-        try {
-            this.b = true;
-            callback.onContentChanged();
-        } finally {
-            this.b = false;
+    public ColorStateList getSupportBackgroundTintList() {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            return sz4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            return sz4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportImageTintList() {
+        h64 h64Var;
+        wq wqVar = this.b;
+        if (wqVar == null || (h64Var = (h64) wqVar.d) == null) {
+            return null;
+        }
+        return (ColorStateList) h64Var.d;
+    }
+
+    public PorterDuff.Mode getSupportImageTintMode() {
+        h64 h64Var;
+        wq wqVar = this.b;
+        if (wqVar == null || (h64Var = (h64) wqVar.d) == null) {
+            return null;
+        }
+        return (PorterDuff.Mode) h64Var.e;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final boolean hasOverlappingRendering() {
+        return !(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering();
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.i();
         }
     }
 
-    public final boolean b(int i, Menu menu) {
-        return this.a.onMenuOpened(i, menu);
-    }
-
-    public final void c(int i, Menu menu) {
-        this.a.onPanelClosed(i, menu);
-    }
-
-    public final void d(List list, Menu menu, int i) {
-        h7f.a(this.a, list, menu, i);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        return this.a.dispatchGenericMotionEvent(motionEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        boolean z = this.c;
-        Window.Callback callback = this.a;
-        return z ? callback.dispatchKeyEvent(keyEvent) : this.e.i(keyEvent) || callback.dispatchKeyEvent(keyEvent);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0038, code lost:
-    
-        if (r0 == false) goto L17;
-     */
-    @Override // android.view.Window.Callback
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        boolean z;
-        te7 te7Var;
-        if (!this.a.dispatchKeyShortcutEvent(keyEvent)) {
-            int keyCode = keyEvent.getKeyCode();
-            ar arVar = this.e;
-            l7f p = arVar.p();
-            if (p != null) {
-                k7f k7fVar = p.i;
-                if (k7fVar == null || (te7Var = k7fVar.d) == null) {
-                    z = false;
-                } else {
-                    te7Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
-                    z = te7Var.performShortcut(keyCode, keyEvent, 0);
-                }
-            }
-            zq zqVar = arVar.Z;
-            if (zqVar == null || !arVar.u(zqVar, keyEvent.getKeyCode(), keyEvent)) {
-                if (arVar.Z == null) {
-                    zq o = arVar.o(0);
-                    arVar.v(o, keyEvent);
-                    boolean u = arVar.u(o, keyEvent.getKeyCode(), keyEvent);
-                    o.k = false;
-                    if (!u) {
-                    }
-                }
-                return false;
-            }
-            zq zqVar2 = arVar.Z;
-            if (zqVar2 != null) {
-                zqVar2.l = true;
-                return true;
-            }
-        }
-        return true;
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTrackballEvent(motionEvent);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onActionModeFinished(ActionMode actionMode) {
-        this.a.onActionModeFinished(actionMode);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onActionModeStarted(ActionMode actionMode) {
-        this.a.onActionModeStarted(actionMode);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        this.a.onAttachedToWindow();
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onContentChanged() {
-        if (this.b) {
-            this.a.onContentChanged();
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.j(i);
         }
     }
 
-    @Override // android.view.Window.Callback
-    public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i != 0 || (menu instanceof te7)) {
-            return this.a.onCreatePanelMenu(i, menu);
+    @Override // android.widget.ImageView
+    public void setImageBitmap(Bitmap bitmap) {
+        super.setImageBitmap(bitmap);
+        wq wqVar = this.b;
+        if (wqVar != null) {
+            wqVar.c();
         }
-        return false;
     }
 
-    @Override // android.view.Window.Callback
-    public final View onCreatePanelView(int i) {
-        return this.a.onCreatePanelView(i);
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        this.a.onDetachedFromWindow();
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        return this.a.onMenuItemSelected(i, menuItem);
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onMenuOpened(int i, Menu menu) {
-        l7f p;
-        b(i, menu);
-        if (i == 108 && (p = this.e.p()) != null) {
-            ArrayList arrayList = p.m;
-            if (true != p.l) {
-                p.l = true;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    mvd.f();
-                    return false;
-                }
-            }
+    @Override // android.widget.ImageView
+    public void setImageDrawable(Drawable drawable) {
+        wq wqVar = this.b;
+        if (wqVar != null && drawable != null && !this.c) {
+            wqVar.b = drawable.getLevel();
         }
-        return true;
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onPanelClosed(int i, Menu menu) {
-        if (this.d) {
-            this.a.onPanelClosed(i, menu);
-            return;
-        }
-        c(i, menu);
-        ar arVar = this.e;
-        if (i != 108) {
-            if (i == 0) {
-                zq o = arVar.o(i);
-                if (o.m) {
-                    arVar.h(o, false);
-                    return;
-                }
+        super.setImageDrawable(drawable);
+        if (wqVar != null) {
+            wqVar.c();
+            if (this.c) {
                 return;
             }
-            return;
-        }
-        l7f p = arVar.p();
-        if (p != null) {
-            ArrayList arrayList = p.m;
-            if (p.l) {
-                p.l = false;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    mvd.f();
-                }
+            ImageView imageView = (ImageView) wqVar.c;
+            if (imageView.getDrawable() != null) {
+                imageView.getDrawable().setLevel(wqVar.b);
             }
         }
     }
 
-    @Override // android.view.Window.Callback
-    public final void onPointerCaptureChanged(boolean z) {
-        i7f.a(this.a, z);
+    @Override // android.widget.ImageView
+    public void setImageLevel(int i) {
+        super.setImageLevel(i);
+        this.c = true;
     }
 
-    @Override // android.view.Window.Callback
-    public final boolean onPreparePanel(int i, View view, Menu menu) {
-        te7 te7Var = menu instanceof te7 ? (te7) menu : null;
-        if (i == 0 && te7Var == null) {
-            return false;
-        }
-        if (te7Var != null) {
-            te7Var.x = true;
-        }
-        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (te7Var != null) {
-            te7Var.x = false;
-        }
-        return onPreparePanel;
-    }
-
-    @Override // android.view.Window.Callback
-    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        te7 te7Var = this.e.o(0).h;
-        if (te7Var != null) {
-            d(list, te7Var, i);
+    @Override // android.widget.ImageView
+    public void setImageResource(int i) {
+        wq wqVar = this.b;
+        ImageView imageView = (ImageView) wqVar.c;
+        if (i != 0) {
+            Drawable a = ypg.a(imageView.getContext(), i);
+            if (a != null) {
+                su3.a(a);
+            }
+            imageView.setImageDrawable(a);
         } else {
-            d(list, menu, i);
+            imageView.setImageDrawable(null);
+        }
+        wqVar.c();
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageURI(Uri uri) {
+        super.setImageURI(uri);
+        wq wqVar = this.b;
+        if (wqVar != null) {
+            wqVar.c();
         }
     }
 
-    @Override // android.view.Window.Callback
-    public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return g7f.a(this.a, searchEvent);
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.p(colorStateList);
+        }
     }
 
-    @Override // android.view.Window.Callback
-    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
-        this.a.onWindowAttributesChanged(layoutParams);
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.q(mode);
+        }
     }
 
-    @Override // android.view.Window.Callback
-    public final void onWindowFocusChanged(boolean z) {
-        this.a.onWindowFocusChanged(z);
+    public void setSupportImageTintList(ColorStateList colorStateList) {
+        wq wqVar = this.b;
+        if (wqVar != null) {
+            h64 h64Var = (h64) wqVar.d;
+            if (h64Var == null) {
+                h64Var = new h64();
+                wqVar.d = h64Var;
+            }
+            h64Var.d = colorStateList;
+            h64Var.c = true;
+            wqVar.c();
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:60:0x017e  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0196  */
-    @Override // android.view.Window.Callback
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int i) {
-        boolean z;
-        ViewGroup viewGroup;
-        ar arVar = this.e;
-        Context context = arVar.e;
-        if (!arVar.L || i != 0) {
-            return g7f.b(this.a, callback, i);
+    public void setSupportImageTintMode(PorterDuff.Mode mode) {
+        wq wqVar = this.b;
+        if (wqVar != null) {
+            h64 h64Var = (h64) wqVar.d;
+            if (h64Var == null) {
+                h64Var = new h64();
+                wqVar.d = h64Var;
+            }
+            h64Var.e = mode;
+            h64Var.b = true;
+            wqVar.c();
         }
-        e4f e4fVar = new e4f(context, callback);
-        i9 i9Var = arVar.y;
-        if (i9Var != null) {
-            i9Var.b();
-        }
-        ea7 ea7Var = new ea7(arVar, e4fVar, false, (byte) 4);
-        l7f p = arVar.p();
-        byte b = 1;
-        if (p != null) {
-            k7f k7fVar = p.i;
-            if (k7fVar != null) {
-                k7fVar.b();
-            }
-            p.c.setHideOnContentScrollEnabled(false);
-            p.f.e();
-            k7f k7fVar2 = new k7f(p, p.f.getContext(), ea7Var);
-            te7 te7Var = k7fVar2.d;
-            te7Var.w();
-            try {
-                if (((e4f) k7fVar2.e.b).E(k7fVar2, te7Var)) {
-                    p.i = k7fVar2;
-                    k7fVar2.h();
-                    p.f.c(k7fVar2);
-                    p.a(true);
-                } else {
-                    k7fVar2 = null;
-                }
-                arVar.y = k7fVar2;
-            } finally {
-                te7Var.v();
-            }
-        }
-        if (arVar.y == null) {
-            une uneVar = arVar.K;
-            if (uneVar != null) {
-                uneVar.b();
-            }
-            i9 i9Var2 = arVar.y;
-            if (i9Var2 != null) {
-                i9Var2.b();
-            }
-            if (arVar.H == null) {
-                if (arVar.V) {
-                    TypedValue typedValue = new TypedValue();
-                    Resources.Theme theme = context.getTheme();
-                    theme.resolveAttribute(R.attr.actionBarTheme, typedValue, true);
-                    if (typedValue.resourceId != 0) {
-                        Resources.Theme newTheme = context.getResources().newTheme();
-                        newTheme.setTo(theme);
-                        newTheme.applyStyle(typedValue.resourceId, true);
-                        n13 n13Var = new n13(context, 0);
-                        n13Var.getTheme().setTo(newTheme);
-                        context = n13Var;
-                    }
-                    arVar.H = new ActionBarContextView(context);
-                    PopupWindow popupWindow = new PopupWindow(context, (AttributeSet) null, R.attr.actionModePopupWindowStyle);
-                    arVar.I = popupWindow;
-                    popupWindow.setWindowLayoutType(2);
-                    arVar.I.setContentView(arVar.H);
-                    arVar.I.setWidth(-1);
-                    context.getTheme().resolveAttribute(R.attr.actionBarSize, typedValue, true);
-                    arVar.H.setContentHeight(TypedValue.complexToDimensionPixelSize(typedValue.data, context.getResources().getDisplayMetrics()));
-                    arVar.I.setHeight(-2);
-                    arVar.J = new pq(arVar, b);
-                } else {
-                    ViewStubCompat viewStubCompat = (ViewStubCompat) arVar.N.findViewById(R.id.action_mode_bar_stub);
-                    if (viewStubCompat != null) {
-                        viewStubCompat.setLayoutInflater(LayoutInflater.from(arVar.m()));
-                        arVar.H = (ActionBarContextView) viewStubCompat.a();
-                    }
-                }
-            }
-            if (arVar.H != null) {
-                une uneVar2 = arVar.K;
-                if (uneVar2 != null) {
-                    uneVar2.b();
-                }
-                arVar.H.e();
-                Context context2 = arVar.H.getContext();
-                ActionBarContextView actionBarContextView = arVar.H;
-                w8b w8bVar = new w8b();
-                w8bVar.c = context2;
-                w8bVar.d = actionBarContextView;
-                w8bVar.e = ea7Var;
-                te7 te7Var2 = new te7(actionBarContextView.getContext());
-                te7Var2.l = true;
-                w8bVar.n = te7Var2;
-                te7Var2.e = w8bVar;
-                if (e4fVar.E(w8bVar, te7Var2)) {
-                    w8bVar.h();
-                    arVar.H.c(w8bVar);
-                    arVar.y = w8bVar;
-                    if (arVar.M && (viewGroup = arVar.N) != null) {
-                        WeakHashMap weakHashMap = dme.a;
-                        if (viewGroup.isLaidOut()) {
-                            z = true;
-                            ActionBarContextView actionBarContextView2 = arVar.H;
-                            if (z) {
-                                actionBarContextView2.setAlpha(1.0f);
-                                arVar.H.setVisibility(0);
-                                if (arVar.H.getParent() instanceof View) {
-                                    View view = (View) arVar.H.getParent();
-                                    WeakHashMap weakHashMap2 = dme.a;
-                                    tle.c(view);
-                                }
-                            } else {
-                                actionBarContextView2.setAlpha(0.0f);
-                                une a = dme.a(arVar.H);
-                                a.a(1.0f);
-                                arVar.K = a;
-                                a.d(new qq(arVar, b));
-                            }
-                            if (arVar.I != null) {
-                                arVar.f.getDecorView().post(arVar.J);
-                            }
-                        }
-                    }
-                    z = false;
-                    ActionBarContextView actionBarContextView22 = arVar.H;
-                    if (z) {
-                    }
-                    if (arVar.I != null) {
-                    }
-                } else {
-                    arVar.y = null;
-                }
-            }
-            arVar.x();
-            arVar.y = arVar.y;
-        }
-        arVar.x();
-        i9 i9Var3 = arVar.y;
-        if (i9Var3 != null) {
-            return e4fVar.n(i9Var3);
-        }
-        return null;
-    }
-
-    @Override // android.view.Window.Callback
-    public final boolean onSearchRequested() {
-        return this.a.onSearchRequested();
-    }
-
-    @Override // android.view.Window.Callback
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-        return null;
     }
 }

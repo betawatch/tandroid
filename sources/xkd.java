@@ -1,41 +1,28 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class xkd {
-    public int a;
-    public int b;
-    public int c;
+public final class xkd extends TLMethod {
+    public w2c password;
 
-    public xkd() {
-        c();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (r3d) TLObject.TLdeserialize("account.passwordSettings", -1705233435 != i ? null : new r3d(), inputSerializedData, i, z);
     }
 
-    public int a(gld gldVar, zkd zkdVar, skd skdVar, int i, boolean z) {
-        return this.a - skdVar.a(zkdVar, i);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getPasswordSettings";
     }
 
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            skd skdVar = gld.a0;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
-        }
-        return this.a + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1663767815);
+        this.password.serializeToStream(outputSerializedData);
     }
 }

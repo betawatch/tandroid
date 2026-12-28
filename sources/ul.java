@@ -1,83 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ul {
-    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
-    public final Context a;
-    public final na7 b;
-    public final Executor c;
-    public final tl d;
-    public final AtomicBoolean e;
-    public final AtomicBoolean f;
+public final /* synthetic */ class ul implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public ul(Context context, na7 na7Var) {
-        this.a = context.getApplicationContext();
-        this.b = na7Var;
-        Executor a = ig0.a();
-        this.c = a;
-        this.d = new tl(this, (byte) 0);
-        this.e = new AtomicBoolean();
-        this.f = new AtomicBoolean();
-        a.execute(new sl(this, (byte) 1));
+    public /* synthetic */ ul(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public final /* synthetic */ void a() {
-        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
-        int i = Build.VERSION.SDK_INT;
-        tl tlVar = this.d;
-        Context context = this.a;
-        if (i >= 33) {
-            context.registerReceiver(tlVar, intentFilter, 2);
-        } else {
-            te.w(context, tlVar, intentFilter, 2);
-        }
-        b();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x001e, code lost:
-    
-        if (r4 != null) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        Cursor query;
-        AtomicBoolean atomicBoolean = this.e;
-        boolean z = atomicBoolean.get();
-        boolean z2 = false;
-        try {
-            query = this.a.getContentResolver().query(g, new String[]{"CarConnectionState"}, null, null, null);
-        } catch (Exception unused) {
-        }
-        if (query != null) {
-            try {
-                int columnIndex = query.getColumnIndex("CarConnectionState");
-                if (columnIndex != -1 && query.moveToNext()) {
-                    boolean z3 = query.getInt(columnIndex) != 0;
-                    query.close();
-                    z2 = z3;
-                    atomicBoolean.set(z2);
-                    if (z != z2 || this.f.get()) {
-                    }
-                    this.b.run();
-                    return;
-                }
-            } finally {
-            }
-        }
-        query.close();
-        atomicBoolean.set(z2);
-        if (z != z2) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                view.setTranslationX((float) (Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d * 4.0d) * (1.0f - r8) * r8 * 4.0f * nm.M(4.0f)));
+                break;
+            case 1:
+                float f = ChatActivityEnterView.s9;
+                view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float sin = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin);
+                view.setScaleY(sin);
+                break;
         }
     }
 }

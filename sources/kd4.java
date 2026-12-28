@@ -1,38 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kd4 implements zk6, cc7 {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kd4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ xd4 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ kd4(int i, yv8 yv8Var, yv8 yv8Var2) {
-        this.a = i;
-        this.b = yv8Var;
-        this.c = yv8Var2;
+    public /* synthetic */ kd4(xd4 xd4Var, byte b) {
+        this.a = b;
+        this.b = xd4Var;
     }
 
-    @Override // cc7
-    public final void a(l97 l97Var, int i) {
-        ((gc7) this.b).S(l97Var, i, this.a, (dc7) this.c);
-    }
-
-    @Override // zk6
-    public final void invoke(Object obj) {
-        yv8 yv8Var = (yv8) this.b;
-        yv8 yv8Var2 = (yv8) this.c;
-        xv8 xv8Var = (xv8) obj;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        xv8Var.f(b);
-        xv8Var.B(b, yv8Var, yv8Var2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ kd4(gc7 gc7Var, int i, dc7 dc7Var) {
-        this.b = gc7Var;
-        this.a = i;
-        this.c = dc7Var;
+        xd4 xd4Var = this.b;
+        switch (b) {
+            case 0:
+                xd4Var.C();
+                break;
+            default:
+                xd4Var.requestLayout();
+                break;
+        }
     }
 }

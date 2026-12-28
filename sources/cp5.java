@@ -1,118 +1,113 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cp5 extends on9 {
-    public final Context c;
-    public final /* synthetic */ dp5 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cp5 {
+    public final /* synthetic */ byte a;
+    public int b;
+    public String c;
 
-    public cp5(dp5 dp5Var, Context context) {
-        this.d = dp5Var;
-        this.c = context;
-    }
-
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        int b = qo9Var.b();
-        dp5 dp5Var = this.d;
-        return b == dp5Var.r || b == dp5Var.n || b == dp5Var.s || b == 0;
-    }
-
-    @Override // un9
-    public final int b() {
-        dp5 dp5Var = this.d;
-        if (dp5Var.e) {
-            return 0;
-        }
-        return dp5Var.x;
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        dp5 dp5Var = this.d;
-        if (i == dp5Var.n || i == dp5Var.s || i == dp5Var.r) {
-            return 0;
-        }
-        if (i == dp5Var.w || i == dp5Var.h) {
-            return 1;
-        }
-        return i == 0 ? 2 : 0;
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        int i2 = qo9Var.f;
-        View view = qo9Var.a;
-        dp5 dp5Var = this.d;
-        if (i2 == 0) {
-            wod wodVar = (wod) view;
-            if (i == dp5Var.n) {
-                wodVar.b(oo6.M0(2131751685, null), true);
+    public cp5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 4:
+                this.c = str;
+                this.b = 0;
                 return;
-            } else if (i == dp5Var.s) {
-                wodVar.b(oo6.M0(2131745014, null), false);
-                return;
-            } else {
-                if (i == dp5Var.r) {
-                    wodVar.b(oo6.M0(2131745584, null), true);
-                    return;
+            default:
+                String[] split = str.split(" +", 3);
+                if (split.length < 2) {
+                    q78.d();
+                    throw null;
                 }
+                String str2 = split[0];
+                this.b = Integer.parseInt(split[1]);
+                if (split.length == 3) {
+                    String str3 = split[2];
+                }
+                this.c = str;
                 return;
-            }
-        }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                xmd xmdVar = (xmd) view;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = dp5Var.f;
-                xmdVar.a.setText(tL_chatInviteExported != null ? tL_chatInviteExported.link : "error");
-                xmdVar.setWillNotDraw(true);
-                return;
-            }
-            return;
-        }
-        ond ondVar = (ond) view;
-        if (i == dp5Var.w) {
-            ondVar.setText("");
-            return;
-        }
-        if (i == dp5Var.h) {
-            TLRPC.Chat O0 = dp5Var.getMessagesController().O0(Long.valueOf(dp5Var.d));
-            if (!xg2.T(O0) || O0.megagroup) {
-                ondVar.setText(oo6.M0(2131748550, null));
-            } else {
-                ondVar.setText(oo6.M0(2131752317, null));
-            }
         }
     }
 
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = this.c;
-        if (i == 0) {
-            FrameLayout wodVar = new wod(context);
-            hrd.h(fqd.X5, null, wodVar);
-            frameLayout = wodVar;
-        } else if (i != 1) {
-            xmd xmdVar = new xmd(context);
-            TextView textView = new TextView(context);
-            xmdVar.a = textView;
-            hrd.X(textView, fqd.A6, null);
-            textView.setTextSize(1, 16.0f);
-            textView.setGravity((oo6.a0 ? 5 : 3) | 16);
-            xmdVar.addView(textView, hyg.d(-1, -2.0f, (oo6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
-            hrd.h(fqd.X5, null, xmdVar);
-            frameLayout = xmdVar;
-        } else {
-            frameLayout = new ond(context);
+    public static cp5 c(String str) {
+        ConcurrentHashMap concurrentHashMap = etf.a;
+        Point point = nm.q;
+        int min = Math.min(1440, Math.min(point.x, point.y));
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return new cp5("r-default_pattern", min);
         }
-        return new zm9(frameLayout);
+        StringBuilder sb = new StringBuilder("s-");
+        StringBuilder sb2 = new StringBuilder(str.length());
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
+                charAt = '.';
+            }
+            sb2.append(charAt);
+        }
+        sb.append(sb2.toString());
+        return new cp5(sb.toString(), min);
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append("_w");
+        return emb.k(sb, this.b, "_v1.pgm.gz");
+    }
+
+    public final int b() {
+        String str = this.c;
+        int i = this.b;
+        this.b = i + 1;
+        char charAt = str.charAt(i);
+        if (charAt < 55296) {
+            return charAt;
+        }
+        int i2 = charAt & 8191;
+        int i3 = 13;
+        while (true) {
+            int i4 = this.b;
+            this.b = i4 + 1;
+            char charAt2 = str.charAt(i4);
+            if (charAt2 < 55296) {
+                return i2 | (charAt2 << i3);
+            }
+            i2 |= (charAt2 & 8191) << i3;
+            i3 += 13;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b + ": " + this.c;
+            case 2:
+                return this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public cp5(int i, String str, Object[] objArr) {
+        this.a = (byte) 1;
+        this.c = String.format(str, objArr);
+        this.b = i;
+    }
+
+    public cp5(int i, String str) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = str;
+    }
+
+    public cp5(String str, int i) {
+        this.a = (byte) 3;
+        this.c = str;
+        this.b = i;
     }
 }

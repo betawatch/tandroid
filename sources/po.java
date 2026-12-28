@@ -1,177 +1,75 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.Components.PollVotesAlert$UserCell;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class po extends rp {
-    public final /* synthetic */ byte b;
+public final /* synthetic */ class po implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ po(String str, byte b) {
-        super(str, (byte) 0);
-        this.b = b;
+    public /* synthetic */ po(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // rp
-    public final void c(Object obj, float f) {
-        switch (this.b) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
+        switch (b) {
             case 0:
-                qo qoVar = (qo) obj;
-                if (qoVar.e != f) {
-                    qoVar.e = f;
-                    qoVar.g.invalidate();
+                uo uoVar = (uo) obj;
+                uoVar.getClass();
+                uoVar.u(ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                uoVar.invalidateSelf();
+                break;
+            case 1:
+                int U0 = nm.U0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
+                sa9 sa9Var = ((si5) obj).f;
+                sa9Var.setColorFilter(new PorterDuffColorFilter(U0, PorterDuff.Mode.SRC_IN));
+                aje.G1(sa9Var.getDrawable(), U0 & 620756991, true);
+                break;
+            case 2:
+                t56 t56Var = (t56) obj;
+                t56Var.p1.a = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                t56Var.G0.invalidate();
+                break;
+            case 3:
+                y58 y58Var = (y58) obj;
+                y58Var.g1.a = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                y58Var.x0.invalidate();
+                break;
+            case 4:
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
+                int i3 = ScrollSlidingTextTabStrip.t0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                scrollSlidingTextTabStrip.d0 = i2 * floatValue;
+                scrollSlidingTextTabStrip.e0 = i * floatValue;
+                scrollSlidingTextTabStrip.a.invalidate();
+                scrollSlidingTextTabStrip.invalidate();
+                break;
+            default:
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                tcb tcbVar = (tcb) ((vk8) obj).b;
+                tcbVar.l1.setAlpha(animatedFraction);
+                tcbVar.p1.setAlpha(animatedFraction);
+                if (i2 != 0) {
+                    int i4 = (int) ((1.0f - animatedFraction) * i2);
+                    tcbVar.M0(i + i4);
+                    tcbVar.l1.setTranslationY(i4);
                     break;
                 }
                 break;
-            case 1:
-                ((ImageReceiver) obj).l1 = f;
-                break;
-            case 2:
-                ((ClippingImageView) obj).setAnimationProgress(f);
-                break;
-            case 3:
-                ((PhotoViewer) obj).setAnimationValue(f);
-                break;
-            case 4:
-                ((ul3) obj).setClipProgress(f);
-                break;
-            case 5:
-                ((t41) obj).setInOutOffset(f);
-                break;
-            case 6:
-                qx1.Yd = (int) f;
-                break;
-            case 7:
-                ((vf2) obj).setTimeAlpha(f);
-                break;
-            case 8:
-                ((dh7) obj).d = f;
-                break;
-            case 9:
-                ((m72) obj).b(f);
-                break;
-            case 10:
-                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
-                break;
-            case 11:
-                ((n79) obj).setCrossfadeProgress(f);
-                break;
-            case 12:
-                xh9 xh9Var = (xh9) obj;
-                xh9Var.K = f;
-                xh9Var.c();
-                xh9Var.invalidateSelf();
-                break;
-            case 13:
-                xh9 xh9Var2 = (xh9) obj;
-                xh9Var2.L = f;
-                xh9Var2.invalidateSelf();
-                break;
-            case 14:
-                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
-                break;
-            case 15:
-                ((SecretMediaViewer) obj).setAnimationValue(f);
-                break;
-            case 16:
-                cfa cfaVar = (cfa) obj;
-                if (cfaVar.a != f) {
-                    cfaVar.a = f;
-                    SecretMediaViewer secretMediaViewer = cfaVar.r;
-                    secretMediaViewer.U.setAlpha(f);
-                    if (!cfaVar.b) {
-                        if (cfaVar.c) {
-                            cfaVar.setTranslationY((1.0f - f) * an.O(24.0f));
-                        }
-                        secretMediaViewer.T.setAlpha(f);
-                        break;
-                    } else {
-                        secretMediaViewer.U.setPivotX(r3.getWidth());
-                        secretMediaViewer.U.setPivotY(r3.getHeight());
-                        float f2 = 1.0f - f;
-                        float f3 = 1.0f - (0.1f * f2);
-                        secretMediaViewer.U.setScaleX(f3);
-                        secretMediaViewer.U.setScaleY(f3);
-                        kke kkeVar = secretMediaViewer.S;
-                        if (kkeVar.y != f2) {
-                            kkeVar.y = f2;
-                            kkeVar.v.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 17:
-                cnd cndVar = (cnd) obj;
-                cndVar.setAnimationProgress(f);
-                cndVar.invalidate();
-                break;
-            case 18:
-                dnd dndVar = (dnd) obj;
-                dndVar.setAnimationProgress(f);
-                dndVar.invalidate();
-                break;
-            case 19:
-                bod bodVar = (bod) obj;
-                bodVar.setAnimationProgress(f);
-                bodVar.invalidate();
-                break;
-            default:
-                ((lfe) obj).D0(f);
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((qo) obj).e);
-            case 1:
-                return Float.valueOf(((ImageReceiver) obj).l1);
-            case 2:
-                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
-            case 3:
-                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
-            case 4:
-                return Float.valueOf(((ul3) obj).getClipProgress());
-            case 5:
-                return Float.valueOf(((t41) obj).inOutOffset);
-            case 6:
-                return Float.valueOf(qx1.Yd);
-            case 7:
-                return Float.valueOf(((vf2) obj).getTimeAlpha());
-            case 8:
-                return Float.valueOf(((dh7) obj).d);
-            case 9:
-                return Float.valueOf(((m72) obj).d);
-            case 10:
-                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
-            case 11:
-                return Float.valueOf(((n79) obj).W);
-            case 12:
-                return Float.valueOf(((xh9) obj).K);
-            case 13:
-                return Float.valueOf(((xh9) obj).L);
-            case 14:
-                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
-            case 15:
-                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
-            case 16:
-                return Float.valueOf(((cfa) obj).a);
-            case 17:
-                return Float.valueOf(((cnd) obj).s);
-            case 18:
-                return Float.valueOf(((dnd) obj).h);
-            case 19:
-                return Float.valueOf(((bod) obj).f);
-            default:
-                return Float.valueOf(((lfe) obj).x1);
         }
     }
 }

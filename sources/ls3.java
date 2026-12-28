@@ -1,35 +1,35 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ls3 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float[] b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ls3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final /* synthetic */ ny2 a;
 
-    public /* synthetic */ ls3(float[] fArr, byte b) {
-        this.a = b;
-        this.b = fArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ls3(ny2 ny2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = ny2Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        float[] fArr = this.b;
-        Integer num = (Integer) obj;
-        Integer num2 = (Integer) obj2;
-        switch (b) {
-            case 0:
-                xs3[] xs3VarArr = DictationAsr.a;
-                break;
-            case 3:
-                float f = fArr[num.intValue()];
-                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
-                float f2 = fArr[num2.intValue()];
-                break;
+    @Override // java.util.concurrent.ThreadPoolExecutor
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                tg4.g(e, true);
+            }
         }
-        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.d(this);
     }
 }

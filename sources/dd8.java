@@ -1,32 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RtpCapabilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class dd8 extends b14 {
-    public final /* synthetic */ byte l2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dd8 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStreamTrack.MediaType b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dd8(Context context, byte b) {
-        super(context);
-        this.l2 = b;
+    public /* synthetic */ dd8(MediaStreamTrack.MediaType mediaType, byte b) {
+        this.a = b;
+        this.b = mediaType;
     }
 
-    @Override // r04, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.l2;
-        return false;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.l2) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
+        RtpCapabilities lambda$getRtpSenderCapabilities$9;
+        byte b = this.a;
+        MediaStreamTrack.MediaType mediaType = this.b;
+        switch (b) {
             case 0:
-                return false;
+                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
+                return lambda$getRtpReceiverCapabilities$8;
             default:
-                return super.onTouchEvent(motionEvent);
+                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
+                return lambda$getRtpSenderCapabilities$9;
         }
     }
 }

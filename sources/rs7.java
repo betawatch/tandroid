@@ -1,32 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rs7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final ps7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rs7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st7 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rs7(long j, String str, String str2, ps7 ps7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = ps7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+    public /* synthetic */ rs7(st7 st7Var, int i, byte b) {
+        this.a = b;
+        this.b = st7Var;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        nt7 nt7Var;
+        byte b = this.a;
+        int i = this.c;
+        st7 st7Var = this.b;
+        switch (b) {
+            case 0:
+                st7Var.e2(i);
+                break;
+            case 1:
+                if (!st7Var.h && (nt7Var = st7Var.b[i].h) != null) {
+                    nt7Var.post(new rs7(st7Var, i, (byte) 2));
+                    break;
+                }
+                break;
+            case 2:
+                st7Var.H1(i);
+                break;
+            case 3:
+                st7Var.J1(i);
+                st7Var.H1(i);
+                st7Var.e2(i);
+                break;
+            default:
+                st7Var.J1(i);
+                st7Var.H1(i);
+                st7Var.m2();
+                st7Var.j2(i, false);
+                break;
+        }
     }
 }

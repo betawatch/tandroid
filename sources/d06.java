@@ -1,124 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class d06 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final hte f;
-    public final hte g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+public final class d06 extends i7f {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public wa7 s;
+    public final /* synthetic */ k06 w;
 
-    public d06(int i, int i2, int i3, int i4) {
-        hte hteVar = new hte(i4 - 1);
-        this.f = hteVar;
-        hte hteVar2 = new hte(i4);
-        this.g = hteVar2;
-        hteVar.a = i;
-        hteVar.b = i2;
-        hteVar2.a = i - i3;
-        hteVar2.b = i2 - i3;
-        hteVar.b();
-        hteVar2.b();
-        hteVar.d.setColor(-1);
-        hteVar.d.setAlpha(20);
-        hteVar2.d.setColor(-1);
-        hteVar2.d.setAlpha(36);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d06(k06 k06Var, Context context) {
+        super(k06Var, context);
+        this.w = k06Var;
+        this.n = new Paint();
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        hte hteVar = this.f;
-        Paint paint = hteVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = c93.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            hteVar.g(this.a, this.i);
-            hteVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            hte hteVar2 = this.g;
-            hteVar2.g(f4, f5);
-            hteVar2.a(f, f2, canvas, paint);
-            canvas.restore();
+    @Override // i7f, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        k06 k06Var = this.w;
+        k06Var.O1.setTranslationY(nm.M(64.0f) + nm.M(6.0f) + (k06Var.w1 - k06Var.u0));
+        float f = k06Var.h2 + k06Var.n2;
+        zab zabVar = k06Var.s1;
+        if (zabVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
+        } else {
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
+            }
         }
-        if (this.h && this.k == 0) {
-            return;
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 >= 0.0f || f5 >= f) {
+                invalidate();
+            } else {
+                this.f = f;
+            }
         }
-        int i = this.k;
-        if (i != 0) {
-            this.k = i - 1;
+        zabVar.setTranslationY(k06Var.w1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        k06 k06Var = this.w;
+        if (view != k06Var.O1) {
+            return super.drawChild(canvas, view, j);
         }
-        if (this.d != 0.0f) {
-            view.invalidate();
+        canvas.save();
+        canvas.clipRect(0.0f, view.getY() - nm.M(4.0f), getMeasuredWidth(), view.getY() + k06Var.d2 + 1.0f);
+        canvas.drawColor(ro2.p(aje.v0(null, aje.X5, false), (int) (k06Var.a2 * 255.0f)));
+        int p = ro2.p(aje.v0(null, aje.X6, false), (int) (k06Var.a2 * 255.0f));
+        Paint paint = this.n;
+        paint.setColor(p);
+        canvas.drawRect(0.0f, view.getY() + k06Var.d2, getMeasuredWidth(), view.getY() + k06Var.d2 + 1.0f, paint);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wa7 wa7Var = this.s;
+        if (wa7Var != null) {
+            ((p9f) wa7Var.b).b = true;
         }
     }
 
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
-            }
-        }
-        if (z) {
-            return;
-        }
-        float f7 = this.d;
-        if (f7 != 0.0f) {
-            float f8 = f7 - 0.045714285f;
-            this.d = f8;
-            if (f8 < 0.0f) {
-                this.d = 0.0f;
-            }
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        if (view == this.w.m2 && this.s == null) {
+            this.s = new wa7(view);
         }
     }
 }

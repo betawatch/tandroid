@@ -1,39 +1,43 @@
 // default package
 
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m5 implements dn9 {
-    public final /* synthetic */ byte a;
+public final class m5 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ m5(byte b) {
-        this.a = b;
+    static {
+        c3f.h(new m5());
     }
 
-    @Override // dn9
-    public final void e(int i, View view) {
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                if (view instanceof z40) {
-                    ((z40) view).a();
-                    break;
-                }
-                break;
-            default:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (view instanceof un8) {
-                    un8 un8Var = (un8) view;
-                    un8Var.y.c(un8Var);
-                    break;
-                }
-                break;
-        }
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        n5 n5Var = (n5) view;
+        c15 c15Var = (c15) d3fVar.I;
+        zpc zpcVar = (zpc) d3fVar.H;
+        View.OnClickListener onClickListener = d3fVar.E;
+        int i = n5.c;
+        n5Var.removeAllViews();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
+        spannableStringBuilder.setSpan(new nn(c15Var.c, aje.m2.getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append(' ');
+        spannableStringBuilder.append((CharSequence) ki6.a0(null, null, 2131750189, c15Var.d.title, Integer.valueOf(zpcVar.gift_num), Integer.valueOf(zpcVar.round)));
+        spannableStringBuilder.setSpan(new a3f(nm.o()), 0, spannableStringBuilder.length(), 33);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) s7b.j1(false, "⭐️".concat(ki6.E(zpcVar.bid_amount, ',')), 0.75f, null));
+        String a0 = ki6.a0(null, null, 2131750188, Integer.valueOf(zpcVar.pos));
+        nee neeVar = new nee(n5Var.getContext(), n5Var.a);
+        neeVar.b(spannableStringBuilder).setFilled(true);
+        neeVar.o(ki6.M0(2131750191, null), n5Var.b, fj3.n(zpcVar.peer), new og2(n5Var, onClickListener, (byte) 17));
+        neeVar.h(zpcVar.date, ki6.M0(2131750195, null));
+        neeVar.f(ki6.M0(2131750196, null), spannableStringBuilder2, a0, null, null);
+        n5Var.addView(neeVar, nqh.c(-2.0f, -1));
     }
 
-    private final void a(int i, View view) {
+    @Override // c3f
+    public final boolean f() {
+        return false;
     }
 }

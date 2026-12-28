@@ -1,38 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class s1d extends TLMethod {
-    public String referer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class s1d extends TLObject {
+    public long access_hash;
+    public boolean creator;
+    public boolean dark;
+    public TLRPC.Document document;
+    public int flags;
+    public long id;
+    public boolean isDefault;
+    public boolean pattern;
+    public t1d settings;
+    public String slug;
+    public Bitmap stripedThumb;
+    public Drawable thumbDrawable;
+    public String uploadingImage;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        gjc gjcVar;
-        if (235081943 != i) {
-            gjcVar = null;
-        } else {
-            gjcVar = new gjc();
-            gjcVar.urls = new ArrayList<>();
-            gjcVar.chats = new ArrayList<>();
-            gjcVar.users = new ArrayList<>();
+    public static s1d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_wallPaperNoFile_layer128;
+        switch (i) {
+            case TLRPC.TL_wallPaperNoFile_layer128.constructor /* -1963717851 */:
+                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaperNoFile_layer128();
+                break;
+            case w1d.constructor /* -1539849235 */:
+                tL_wallPaperNoFile_layer128 = new w1d();
+                break;
+            case x1d.constructor /* -528465642 */:
+                tL_wallPaperNoFile_layer128 = new x1d();
+                break;
+            case TLRPC.TL_wallPaper_layer94.constructor /* -263220756 */:
+                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaper_layer94();
+                break;
+            default:
+                tL_wallPaperNoFile_layer128 = null;
+                break;
         }
-        return (gjc) TLObject.TLdeserialize("help.recentMeUrls", gjcVar, inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "help.getRecentMeUrls";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1036054804);
-        outputSerializedData.writeString(this.referer);
+        return (s1d) TLObject.TLdeserialize("WallPaper", tL_wallPaperNoFile_layer128, inputSerializedData, i, z);
     }
 }

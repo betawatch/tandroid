@@ -1,18 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class f5a {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final byte d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class f5a extends qe3 {
+    public final /* synthetic */ hm3 F;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public f5a(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public f5a(hm3 hm3Var) {
+        this.F = hm3Var;
+    }
+
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        this.F.invalidate();
     }
 }

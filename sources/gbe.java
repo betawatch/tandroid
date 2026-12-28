@@ -1,37 +1,32 @@
 // default package
 
-import android.text.TextPaint;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class gbe extends dbe {
-    public final int e;
-    public final xod f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class gbe extends TLMethod {
+    public byte[] file_token;
+    public int limit;
+    public long offset;
 
-    public gbe(String str, int i, xod xodVar) {
-        super(str, (xod) null);
-        this.e = i;
-        this.f = xodVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (lid) TLObject.TLdeserialize("upload.CdnFile", i != -1449145777 ? i != -290921362 ? null : new nid() : new mid(), inputSerializedData, i, z);
     }
 
-    @Override // dbe, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(fqd.v0(null, fqd.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(fqd.v0(null, fqd.Sc, false));
-        } else {
-            textPaint.setColor(fqd.v0(null, fqd.Rc, false));
-        }
-        xod xodVar = this.f;
-        if (xodVar != null) {
-            xodVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.getCdnFile";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(962554330);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeInt64(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

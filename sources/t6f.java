@@ -1,271 +1,151 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.Map;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t6f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t6f implements ze9, bf9 {
+    public final /* synthetic */ u6f a;
 
-    public /* synthetic */ t6f(z zVar, byte b) {
-        this.a = b;
-        this.b = zVar;
+    public /* synthetic */ t6f(u6f u6fVar) {
+        this.a = u6fVar;
     }
 
-    private final void a() {
-        v6f v6fVar;
-        JSONObject jSONObject;
-        m6f m6fVar;
-        m6f m6fVar2;
-        r6f r6fVar;
-        z zVar;
-        boolean z;
-        String str;
-        c6f g;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        z zVar2 = this.b;
-        synchronized (zVar2.s) {
-            v6fVar = zVar2.O;
-            zVar2.O = null;
-            jSONObject = zVar2.P;
-            zVar2.P = null;
-            zVar2.Q = false;
-        }
-        if (zVar2.A) {
-            if (v6fVar != null) {
-                v6fVar.a.b();
+    @Override // ze9
+    public final void e(float f, float f2, int i, View view) {
+        long j;
+        u6f u6fVar = this.a;
+        ys0 ys0Var = u6fVar.X1;
+        zo7 zo7Var = u6fVar.T1;
+        HashSet hashSet = u6fVar.a2;
+        if (view instanceof tfe) {
+            ae5 ae5Var = u6fVar.q2;
+            if (ae5Var != null) {
+                ae5Var.run();
+                u6fVar.dismiss();
                 return;
             }
             return;
         }
-        if (v6fVar != null && (i3 = zVar2.M) != 0 && Math.abs(v6fVar.d - i3) > 1) {
-            v6fVar.a.b();
-            zVar2.K = false;
-            v6fVar = null;
-        }
-        if (v6fVar != null) {
-            zVar2.N = v6fVar;
-            zVar2.K = false;
-            m6f m6fVar3 = zVar2.R;
-            if (m6fVar3 != null) {
-                m6fVar3.h(zVar2);
-            }
-        }
-        if (jSONObject == null || (m6fVar = zVar2.R) == null) {
-            return;
-        }
-        String str2 = m6fVar.a;
-        if (m6fVar.d != null) {
-            c6f g2 = g6f.g(m6fVar);
-            if (!z31.a || g2 == null) {
-                m6fVar2 = m6fVar;
-                z = true;
-                str = str2;
+        if (view instanceof hba) {
+            hba hbaVar = (hba) view;
+            qzc user = hbaVar.getUser();
+            tub chat = hbaVar.getChat();
+            if (user != null) {
+                j = user.id;
+            } else if (chat == null) {
+                return;
             } else {
-                int optInt = jSONObject.optInt("throttled");
-                double optDouble = jSONObject.optDouble("jsMs", 0.0d);
-                double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
-                z = true;
-                str = str2;
-                double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                int i4 = g2.F;
-                int i5 = m6fVar.p;
-                if (i4 != i5 || optInt < (i2 = g2.G)) {
-                    g2.F = i5;
-                    i = 0;
-                    g2.G = 0;
-                    m6fVar2 = m6fVar;
-                    d = optDouble3;
-                    g2.J = 0.0d;
-                    g2.I = 0.0d;
-                    g2.H = 0.0d;
-                    g2.K = elapsedRealtime;
-                } else {
-                    d = optDouble3;
-                    i = i2;
-                    m6fVar2 = m6fVar;
-                }
-                if (optInt > i) {
-                    if (elapsedRealtime - g2.K >= 5000) {
-                        StringBuilder p = g09.p("widget ", str, " held by the CPU quota: ");
-                        p.append(optInt - g2.G);
-                        p.append(" tasks deferred in ");
-                        p.append(elapsedRealtime - g2.K);
-                        p.append(" ms (JavaScript ");
-                        p.append(Math.round(optDouble - g2.H));
-                        p.append(" ms, validator ");
-                        p.append(Math.round(optDouble2 - g2.I));
-                        p.append(" ms, layout queries ");
-                        p.append(Math.round(d - g2.J));
-                        p.append(" ms; ");
-                        p.append(optInt);
-                        p.append(" deferred in all); last: ");
-                        p.append(jSONObject.optString("throttle"));
-                        lk4.b(p.toString());
-                        g2.G = optInt;
+                j = -chat.id;
+            }
+            boolean z = false;
+            byte b = 1;
+            if (hashSet.isEmpty()) {
+                hashSet.add(Long.valueOf(j));
+                w7f w7fVar = u6fVar.s2;
+                if (w7fVar != null) {
+                    ji2 ji2Var = u6fVar.W1;
+                    if (ji2Var != null && ji2Var.a.q) {
+                        z = true;
                     }
+                    w7fVar.a(Boolean.valueOf(z), hashSet);
+                    u6fVar.s2 = null;
                 }
-                g2.H = optDouble;
-                g2.I = optDouble2;
-                g2.J = d;
-                g2.K = elapsedRealtime;
-            }
-            String optString = jSONObject.optString("dead");
-            if (!TextUtils.isEmpty(optString) && (g = g6f.g(m6fVar2)) != null) {
-                int i6 = g.E;
-                int i7 = m6fVar2.p;
-                if (i6 != i7) {
-                    g.E = i7;
-                    g.D++;
-                    g.L = z;
-                    StringBuilder p2 = g09.p("widget ", str, " stopped (");
-                    p2.append(g.D);
-                    p2.append("): ");
-                    p2.append(optString);
-                    lk4.b(p2.toString());
-                    g6f.s(g);
-                    g6f.b();
-                }
-            }
-        } else {
-            m6fVar2 = m6fVar;
-        }
-        if (jSONObject.optBoolean("loaded") && m6fVar2.f != null && (zVar = m6fVar2.e) != null) {
-            m6fVar2.h(zVar);
-        } else {
-            if (!m6fVar2.f() || (r6fVar = m6fVar2.g) == null) {
+                u6fVar.dismiss();
                 return;
             }
-            q6f q6fVar = r6fVar.a;
-            q6fVar.k();
-            q6fVar.h();
+            boolean z2 = !hashSet.isEmpty();
+            if (hashSet.contains(Long.valueOf(j))) {
+                hashSet.remove(Long.valueOf(j));
+            } else {
+                hashSet.add(Long.valueOf(j));
+                u6fVar.g2.put(Long.valueOf(j), user);
+            }
+            if (hashSet.size() == u6fVar.X0() + 1) {
+                hashSet.remove(Long.valueOf(j));
+                u6fVar.Z0();
+                return;
+            }
+            boolean isEmpty = hashSet.isEmpty();
+            boolean z3 = !isEmpty;
+            if (z2 != z3) {
+                ys0Var.setVisibility(0);
+                ys0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? nm.M(12.0f) : 0.0f).setInterpolator(h63.h).setDuration(320L).withEndAction(isEmpty ? new o6f(u6fVar, b) : null).start();
+                oaa oaaVar = u6fVar.i2;
+                boolean z4 = !z3;
+                if (oaaVar.H != z4) {
+                    oaaVar.H = z4;
+                    nm.e0(oaaVar.f, new maa(z4));
+                }
+            }
+            u6fVar.U0();
+            zo7Var.b(true, hashSet, new o6f(u6fVar, (byte) 2), null);
+            u6fVar.c1(true, true);
+            u6fVar.V0();
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        HashMap hashMap;
-        c6f g;
-        String str;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                this.b.e();
-                return;
-            case 2:
-                z zVar = this.b;
-                zVar.r.set(true);
-                zVar.e();
-                return;
-            case 3:
-                z zVar2 = this.b;
-                zVar2.a0 = false;
-                long j = zVar2.v;
-                if (zVar2.A || j == 0 || !zVar2.o.get()) {
-                    return;
-                }
-                if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
-                    zVar2.c.f(j);
-                    return;
-                } else {
-                    zVar2.a0 = true;
-                    zVar2.a.postDelayed(zVar2.b0, 5000L);
-                    return;
-                }
-            case 4:
-                z zVar3 = this.b;
-                long j2 = zVar3.v;
-                long nanoTime = System.nanoTime();
-                long max = (long) (1.0E9d / Math.max(30.0f, an.r));
-                if (zVar3.A || j2 == 0 || !zVar3.L || !zVar3.p.get() || nanoTime - zVar3.c0 < (max * 9) / 10 || !zVar3.o.compareAndSet(false, true)) {
-                    zVar3.e();
-                    return;
-                }
-                zVar3.p.set(false);
-                zVar3.c0 = nanoTime;
-                zVar3.Z = SystemClock.uptimeMillis();
-                if (!zVar3.a0) {
-                    zVar3.a0 = true;
-                    zVar3.a.postDelayed(zVar3.b0, 5000L);
-                }
-                zVar3.c.j(j2, (nanoTime - zVar3.m) / 1000000.0f, true, false, false);
-                return;
-            case 5:
-                z zVar4 = this.b;
-                zVar4.y.set(false);
-                float f = zVar4.x;
-                if (zVar4.A) {
-                    return;
-                }
-                zVar4.a.removeCallbacks(zVar4.X);
-                if (f > 0.0f) {
-                    zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
-                    return;
-                } else {
-                    if (f == 0.0f) {
-                        zVar4.e();
-                        return;
-                    }
-                    return;
-                }
-            default:
-                z zVar5 = this.b;
-                synchronized (zVar5.w) {
-                    hashMap = new HashMap(zVar5.w);
-                    zVar5.w.clear();
-                }
-                if (zVar5.T != null) {
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        m6f m6fVar = zVar5.T;
-                        String str2 = (String) entry.getKey();
-                        JSONObject jSONObject = (JSONObject) entry.getValue();
-                        if (m6fVar.d != null && (g = g6f.g(m6fVar)) != null) {
-                            String a = g.a();
-                            JSONObject jSONObject2 = (JSONObject) g6f.c.get(a);
-                            if (jSONObject2 == null) {
-                                jSONObject2 = new JSONObject();
-                            }
-                            try {
-                                jSONObject2.put(str2, jSONObject);
-                            } catch (Exception unused) {
-                            }
-                            g6f.c.put(a, jSONObject2);
-                            for (c6f c6fVar : g6f.a.values()) {
-                                if (c6fVar.v != null && a.equals(c6fVar.a())) {
-                                    m6f m6fVar2 = c6fVar.v;
-                                    try {
-                                        str = oo6.D0().y.toLanguageTag();
-                                    } catch (Exception unused2) {
-                                        str = null;
-                                    }
-                                    String jSONObject3 = jSONObject2.toString();
-                                    m6fVar2.s = str;
-                                    m6fVar2.t = jSONObject3;
-                                }
-                            }
-                            if ("local".equals(str2)) {
-                                g6f.d.put(a, g);
-                                xab xabVar = g6f.e;
-                                an.r(xabVar);
-                                an.i3(xabVar, 1000L);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
+    @Override // ze9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    public /* synthetic */ t6f(u6f u6fVar, w73 w73Var, int i) {
+        this.a = u6fVar;
+    }
+
+    @Override // bf9
+    public final void j() {
+    }
+
+    @Override // bf9
+    public final void p(float f) {
+    }
+
+    @Override // ze9
+    public final void r(View view, float f, float f2) {
+    }
+
+    @Override // bf9
+    public final boolean e(float f, float f2, int i, View view) {
+        u6f u6fVar = this.a;
+        ys0 ys0Var = u6fVar.X1;
+        HashSet hashSet = u6fVar.a2;
+        if (!(view instanceof hba)) {
+            return false;
         }
+        hba hbaVar = (hba) view;
+        qzc user = hbaVar.getUser();
+        long j = user != null ? user.id : -hbaVar.getChat().id;
+        boolean z = !hashSet.isEmpty();
+        if (hashSet.contains(Long.valueOf(j))) {
+            hashSet.remove(Long.valueOf(j));
+        } else {
+            hashSet.add(Long.valueOf(j));
+            u6fVar.g2.put(Long.valueOf(j), user);
+        }
+        if (hashSet.size() == u6fVar.X0() + 1) {
+            hashSet.remove(Long.valueOf(j));
+            u6fVar.Z0();
+            return true;
+        }
+        boolean isEmpty = hashSet.isEmpty();
+        boolean z2 = !isEmpty;
+        if (z != z2) {
+            ys0Var.setVisibility(0);
+            ys0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? nm.M(12.0f) : 0.0f).setInterpolator(h63.h).setDuration(320L).withEndAction(isEmpty ? new o6f(u6fVar, (byte) 6) : null).start();
+            oaa oaaVar = u6fVar.i2;
+            boolean z3 = !z2;
+            if (oaaVar.H != z3) {
+                oaaVar.H = z3;
+                nm.e0(oaaVar.f, new maa(z3));
+            }
+        }
+        u6fVar.U0();
+        u6fVar.T1.b(true, hashSet, new o6f(u6fVar, (byte) 8), null);
+        u6fVar.c1(true, true);
+        u6fVar.V0();
+        return true;
     }
 }

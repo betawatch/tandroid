@@ -1,251 +1,42 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class u2b extends wh0 {
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public byte[] n;
-    public int o;
-    public int p;
-    public byte[] q;
+public final /* synthetic */ class u2b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y2b b;
 
-    @Override // wh0
-    public final void b() {
-        if (isActive()) {
-            int i = this.b.b << 1;
-            this.i = i;
-            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
-            if (this.n.length != i2) {
-                this.n = new byte[i2];
-                this.q = new byte[i2];
-            }
-        }
-        this.k = false;
-        this.l = 0L;
-        this.m = 0;
-        this.o = 0;
-        this.p = 0;
+    public /* synthetic */ u2b(y2b y2bVar, byte b) {
+        this.a = b;
+        this.b = y2bVar;
     }
 
-    @Override // f50
-    public final void f(ByteBuffer byteBuffer) {
-        int limit;
-        int position;
-        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
-            boolean z = this.k;
-            if (!z) {
-                int limit2 = byteBuffer.limit();
-                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
-                int limit3 = byteBuffer.limit() - 1;
-                while (true) {
-                    if (limit3 < byteBuffer.position()) {
-                        position = byteBuffer.position();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
+        byte b = this.a;
+        y2b y2bVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence text = y2bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
                         break;
                     }
-                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
-                        int i = this.i;
-                        position = ((limit3 / i) * i) + i;
-                        break;
-                    }
-                    limit3 -= 2;
                 }
-                if (position == byteBuffer.position()) {
-                    this.k = true;
-                } else {
-                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
-                    l(byteBuffer.remaining()).put(byteBuffer).flip();
+                break;
+            default:
+                if (y2bVar.T.getVisibility() == 0 && (onClickListener = y2bVar.e0) != null) {
+                    onClickListener.onClick(view);
+                    break;
                 }
-                byteBuffer.limit(limit2);
-            } else {
-                if (!z) {
-                    ujd.a();
-                    return;
-                }
-                v2h.q(this.o < this.n.length);
-                int limit4 = byteBuffer.limit();
-                int position2 = byteBuffer.position() + 1;
-                while (true) {
-                    if (position2 >= byteBuffer.limit()) {
-                        limit = byteBuffer.limit();
-                        break;
-                    }
-                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
-                        int i2 = this.i;
-                        limit = (position2 / i2) * i2;
-                        break;
-                    }
-                    position2 += 2;
-                }
-                int position3 = limit - byteBuffer.position();
-                int i3 = this.o;
-                int i4 = this.p;
-                int i5 = i3 + i4;
-                byte[] bArr = this.n;
-                if (i5 < bArr.length) {
-                    i3 = bArr.length;
-                } else {
-                    i5 = i4 - (bArr.length - i3);
-                }
-                int i6 = i3 - i5;
-                boolean z2 = limit < limit4;
-                int min = Math.min(position3, i6);
-                byteBuffer.limit(byteBuffer.position() + min);
-                byteBuffer.get(this.n, i5, min);
-                int i7 = this.p + min;
-                this.p = i7;
-                v2h.q(i7 <= this.n.length);
-                boolean z3 = z2 && position3 < i6;
-                n(z3);
-                if (z3) {
-                    this.k = false;
-                    this.m = 0;
-                }
-                byteBuffer.limit(limit4);
-            }
+                break;
         }
-    }
-
-    @Override // wh0, f50
-    public final boolean isActive() {
-        return super.isActive() && this.j;
-    }
-
-    @Override // wh0
-    public final void j() {
-        if (this.p > 0) {
-            n(true);
-            this.m = 0;
-        }
-    }
-
-    @Override // wh0
-    public final void k() {
-        this.j = false;
-        byte[] bArr = ufe.b;
-        this.n = bArr;
-        this.q = bArr;
-    }
-
-    public final int m(int i) {
-        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
-        v2h.q(length >= 0);
-        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
-        int i2 = this.i;
-        return (min / i2) * i2;
-    }
-
-    public final void n(boolean z) {
-        int length;
-        int m;
-        int i = this.p;
-        byte[] bArr = this.n;
-        if (i == bArr.length || z) {
-            if (this.m == 0) {
-                if (z) {
-                    o(i, 3);
-                    length = i;
-                } else {
-                    v2h.q(i >= bArr.length / 2);
-                    length = this.n.length / 2;
-                    o(length, 0);
-                }
-                m = length;
-            } else if (z) {
-                int length2 = i - (bArr.length / 2);
-                int length3 = (bArr.length / 2) + length2;
-                int m2 = m(length2) + (this.n.length / 2);
-                o(m2, 2);
-                m = m2;
-                length = length3;
-            } else {
-                length = i - (bArr.length / 2);
-                m = m(length);
-                o(m, 1);
-            }
-            v2h.o(length, "bytesConsumed is not aligned to frame size: %s", length % this.i == 0);
-            v2h.q(i >= m);
-            this.p -= length;
-            int i2 = this.o + length;
-            this.o = i2;
-            this.o = i2 % this.n.length;
-            this.m = (m / this.i) + this.m;
-            this.l += (length - m) / r2;
-        }
-    }
-
-    public final void o(int i, int i2) {
-        if (i == 0) {
-            return;
-        }
-        v2h.f(this.p >= i);
-        int i3 = this.o;
-        if (i2 == 2) {
-            int i4 = this.p;
-            int i5 = i3 + i4;
-            byte[] bArr = this.n;
-            if (i5 <= bArr.length) {
-                System.arraycopy(bArr, i5 - i, this.q, 0, i);
-            } else {
-                int length = i4 - (bArr.length - i3);
-                byte[] bArr2 = this.q;
-                if (length >= i) {
-                    System.arraycopy(bArr, length - i, bArr2, 0, i);
-                } else {
-                    int i6 = i - length;
-                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
-                    System.arraycopy(this.n, 0, this.q, i6, length);
-                }
-            }
-        } else {
-            int i7 = i3 + i;
-            byte[] bArr3 = this.n;
-            int length2 = bArr3.length;
-            byte[] bArr4 = this.q;
-            if (i7 <= length2) {
-                System.arraycopy(bArr3, i3, bArr4, 0, i);
-            } else {
-                int length3 = bArr3.length - i3;
-                System.arraycopy(bArr3, i3, bArr4, 0, length3);
-                System.arraycopy(this.n, 0, this.q, length3, i - length3);
-            }
-        }
-        v2h.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
-        v2h.q(this.o < this.n.length);
-        byte[] bArr5 = this.q;
-        v2h.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
-        if (i2 != 3) {
-            int i8 = (i / this.i) - 1;
-            for (int i9 = 0; i9 < i; i9 += 2) {
-                int i10 = i9 + 1;
-                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
-                int i12 = 10;
-                if (i2 == 0) {
-                    int i13 = i9 / this.i;
-                    if (i8 != 0) {
-                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
-                    }
-                } else if (i2 == 2) {
-                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
-                }
-                int i14 = (i11 * i12) / 100;
-                if (i14 >= 32767) {
-                    bArr5[i9] = -1;
-                    bArr5[i10] = Byte.MAX_VALUE;
-                } else if (i14 <= -32768) {
-                    bArr5[i9] = 0;
-                    bArr5[i10] = Byte.MIN_VALUE;
-                } else {
-                    bArr5[i9] = (byte) (i14 & q28.d4);
-                    bArr5[i10] = (byte) (i14 >> 8);
-                }
-            }
-        }
-        l(i).put(bArr5, 0, i).flip();
     }
 }

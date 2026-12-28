@@ -1,59 +1,87 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mq8 implements ao8 {
-    public final /* synthetic */ PhotoViewer a;
+public final class mq8 extends xp8 {
+    public final uo d;
+    public final ua9 e;
+    public final fo0 f;
+    public float h;
 
-    public /* synthetic */ mq8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
-    }
-
-    public final void a() {
-        kqb kqbVar;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.s7 == null) {
-            return;
-        }
-        eke ekeVar = photoViewer.o7;
-        boolean z = false;
-        boolean z2 = (ekeVar == null || (kqbVar = ekeVar.b) == null || kqbVar.f == null) ? false : true;
-        if (z2 && ekeVar.d) {
-            z = true;
-        }
-        photoViewer.s0.Q(q28.J1, z2);
-        photoViewer.t7.a(z, true);
-        photoViewer.s7.setSubtext(oo6.M0(z ? 2131743035 : 2131743036, null));
-    }
-
-    public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.Z0.isClickable() != z2) {
-            photoViewer.Z0.setClickable(z2);
-            photoViewer.Z0.setVisibility(0);
-            photoViewer.Z0.clearAnimation();
-            photoViewer.Z0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(c93.f).setDuration(150L).withEndAction(new hj8((byte) 1, (Object) photoViewer, z2));
+    public mq8(View view, wie wieVar) {
+        super(wieVar);
+        ua9 ua9Var = new ua9(view);
+        this.e = ua9Var;
+        ua9Var.d(null, true, false);
+        ua9Var.t = 650.0f;
+        ua9Var.e(false, 0.69f);
+        ua9Var.p.setStrokeWidth(nm.M(1.5f));
+        this.f = new fo0(260L, view, h63.h);
+        uo uoVar = new uo(true, false, false);
+        this.d = uoVar;
+        uoVar.x(nm.o());
+        uoVar.w(nm.M(13.0f));
+        uoVar.b = 17;
+        int u0 = aje.u0(aje.c6, wieVar);
+        if (this.b != u0) {
+            aje.G1(this.a, u0, false);
+            this.b = u0;
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        cke ckeVar = photoViewer.J2;
-        if (ckeVar == null) {
-            return;
+    @Override // xp8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        this.d.C = i;
+    }
+
+    public final float b() {
+        return this.f.e;
+    }
+
+    public final void c(int i) {
+        this.d.u(i);
+        this.e.o = i;
+    }
+
+    public final void d(float f) {
+        if (this.h != f) {
+            this.h = f;
+            Rect bounds = getBounds();
+            int i = (int) this.h;
+            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
         }
-        ckeVar.o0((long) (ckeVar.U() * photoViewer.G8));
-        photoViewer.J2.f0();
-        photoViewer.c8.setProgress(photoViewer.G8);
-        photoViewer.n();
-        vo8 vo8Var = new vo8(this, (byte) 6);
-        photoViewer.L2 = vo8Var;
-        an.i3(vo8Var, 860L);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = this.f.e;
+        if (f < 1.0f) {
+            ru3.b(canvas, this.d, 1.0f - f);
+        }
+        if (f > 0.0f) {
+            float exactCenterX = getBounds().exactCenterX();
+            float exactCenterY = getBounds().exactCenterY();
+            canvas.save();
+            canvas.scale(f, f, exactCenterX, exactCenterY);
+            this.e.a(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // xp8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        Rect bounds = getBounds();
+        int i = (int) this.h;
+        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+        int M = nm.M(11.0f);
+        int centerX = rect.centerX();
+        int centerY = rect.centerY();
+        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
     }
 }

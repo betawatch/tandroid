@@ -1,44 +1,126 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class g6a {
-    public static final HashMap a = new HashMap();
-    public static final HashSet b = new HashSet();
-    public static final HashMap c = new HashMap();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class g6a extends FrameLayout {
+    public float a;
+    public final boolean b;
+    public final boolean c;
+    public boolean d;
+    public int e;
+    public final op4 f;
+    public final xxa h;
+    public final bo n;
+    public final /* synthetic */ SecretMediaViewer r;
 
-    public static int a(long j) {
-        long[] jArr = (long[]) a.get(Long.valueOf(j));
-        if (jArr != null) {
-            return (int) jArr[0];
-        }
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g6a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.r = secretMediaViewer;
+        this.a = 1.0f;
+        this.b = true;
+        this.c = true;
+        op4 op4Var = new op4(0.0f);
+        this.f = op4Var;
+        xxa xxaVar = new xxa(op4Var);
+        xxaVar.m = mq1.k(0.0f, 750.0f, 1.0f);
+        xxaVar.b(new j30(this, (byte) 15));
+        this.h = xxaVar;
+        this.n = new bo("progress", (byte) 16);
+        setWillNotDraw(false);
     }
 
-    public static void b(long j, File file, Runnable runnable) {
-        if (a.containsKey(Long.valueOf(j))) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a = 0.0f;
+        this.e = 0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        SecretMediaViewer secretMediaViewer = this.r;
+        secretMediaViewer.S.h(false, secretMediaViewer.H != null ? r1.S() / secretMediaViewer.H.U() : 0.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        Locale locale;
+        String format;
+        this.d = true;
+        SecretMediaViewer secretMediaViewer = this.r;
+        ((FrameLayout.LayoutParams) secretMediaViewer.U.getLayoutParams()).rightMargin = nm.M(12.0f);
+        this.d = false;
+        super.onMeasure(i, i2);
+        kk8 kk8Var = secretMediaViewer.H;
+        long j = 0;
+        if (kk8Var != null) {
+            long U = kk8Var.U();
+            if (U != -9223372036854775807L) {
+                j = U;
+            }
+        }
+        long j2 = j / 1000;
+        long j3 = j2 / 60;
+        if (j3 > 60) {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
+        } else {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
+        }
+        int ceil = (int) Math.ceil(secretMediaViewer.U.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
+        xxa xxaVar = this.h;
+        xxaVar.d();
+        int i3 = this.e;
+        op4 op4Var = this.f;
+        if (i3 != 0) {
+            float f = ceil;
+            if (op4Var.a != f) {
+                xxaVar.m.i = f;
+                xxaVar.h();
+                this.e = ceil;
+            }
+        }
+        lcf lcfVar = secretMediaViewer.S;
+        int A = ss6.A(16.0f, getMeasuredWidth(), ceil);
+        int measuredHeight = getMeasuredHeight();
+        lcfVar.h = A;
+        lcfVar.i = measuredHeight;
+        View view = lcfVar.v;
+        if (view != null) {
+            view.invalidate();
+        }
+        op4Var.a = ceil;
+        this.e = ceil;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.a < 1.0f) {
+            return false;
+        }
+        SecretMediaViewer secretMediaViewer = this.r;
+        if (secretMediaViewer.S.e(motionEvent.getX() - nm.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            secretMediaViewer.T.invalidate();
+        }
+        return true;
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
             return;
         }
-        HashMap hashMap = c;
-        ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-        if (arrayList == null) {
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList2 = new ArrayList();
-            hashMap.put(valueOf, arrayList2);
-            arrayList = arrayList2;
-        }
-        if (!arrayList.contains(runnable)) {
-            arrayList.add(runnable);
-        }
-        if (file == null || !b.add(Long.valueOf(j))) {
-            return;
-        }
-        Utilities.e.b(new f6a(file, j, (byte) 0));
+        super.requestLayout();
     }
 }

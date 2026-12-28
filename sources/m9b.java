@@ -1,46 +1,39 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m9b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hdb b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class m9b {
+    public boolean a;
+    public String b;
+    public long c;
+    public dm1 d;
+    public dm1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    public /* synthetic */ m9b(hdb hdbVar, int i, byte b) {
-        this.a = b;
-        this.b = hdbVar;
-        this.c = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public m9b(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.c;
-        hdb hdbVar = this.b;
-        switch (b) {
-            case 0:
-                hdbVar.T2 = i;
-                mbb mbbVar = hdbVar.T1;
-                mbbVar.E(mbbVar.getCurrentPosition() + (i > hdbVar.v1() ? 1 : -1));
-                break;
-            case 1:
-                hdbVar.T2 = i;
-                mbb mbbVar2 = hdbVar.T1;
-                mbbVar2.E(mbbVar2.getCurrentPosition() + (i > hdbVar.v1() ? 1 : -1));
-                break;
-            case 2:
-                hdbVar.T2 = i;
-                mbb mbbVar3 = hdbVar.T1;
-                mbbVar3.E(mbbVar3.getCurrentPosition() + (i > hdbVar.v1() ? 1 : -1));
-                break;
-            default:
-                hdbVar.T2 = i;
-                mbb mbbVar4 = hdbVar.T1;
-                mbbVar4.E(mbbVar4.getCurrentPosition() + (i > hdbVar.v1() ? 1 : -1));
-                break;
+    public final void a(int i, int i2, int i3, v7f v7fVar) {
+        if (this.k) {
+            return;
         }
+        this.k = true;
+        p9e p9eVar = new p9e();
+        p9eVar.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(p9eVar, new ata(this, v7fVar, (byte) 7), null, null, 0, i3, 1, true), i2);
     }
 }

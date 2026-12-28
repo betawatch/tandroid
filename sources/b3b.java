@@ -1,56 +1,103 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b3b implements ege {
-    public final /* synthetic */ d3b a;
-    public final /* synthetic */ ege b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
+public final class b3b extends View implements tie {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public /* synthetic */ b3b(d3b d3bVar, ege egeVar, long j, boolean z) {
-        this.a = d3bVar;
-        this.b = egeVar;
-        this.c = j;
-        this.d = z;
+    public b3b(Context context, TLObject tLObject, TLObject tLObject2) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        bke bkeVar = cke.a;
+        sd0 sd0Var = new sd0((wie) null);
+        sd0Var.n(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.o0(nm.M(30.0f));
+        imageReceiver.S(tLObject, sd0Var, null);
+        sd0 sd0Var2 = new sd0((wie) null);
+        sd0Var2.n(tLObject2);
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.b = imageReceiver2;
+        imageReceiver2.o0(nm.M(30.0f));
+        imageReceiver2.S(tLObject2, sd0Var2, null);
+        paint.setColor(aje.v0(null, aje.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(nm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -nm.M(8.0f));
+        path.lineTo(nm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, nm.M(8.0f));
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        n7c n7cVar;
-        d3b d3bVar = this.a;
-        ege egeVar = this.b;
-        long j = this.c;
-        boolean z = this.d;
-        int i = 2;
-        if (!((Boolean) obj).booleanValue()) {
-            d3bVar.l(2, egeVar);
-            return;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (nm.M(156.0f) / 2);
+        float height = (getHeight() / 2) - nm.M(30.0f);
+        float M = nm.M(60.0f);
+        float M2 = nm.M(60.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(width, height, M, M2);
+        imageReceiver.g(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (nm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = nm.M(96.0f) + width;
+        float M4 = nm.M(60.0f);
+        float M5 = nm.M(60.0f);
+        ImageReceiver imageReceiver2 = this.b;
+        imageReceiver2.g0(M3, height, M4, M5);
+        imageReceiver2.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        try {
+            this.d.setColor(aje.v0(null, aje.y6, false));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        TL_account.simBindState simbindstate = d3bVar.c;
-        if (!d3bVar.a && !d3bVar.p() && (simbindstate == null || ((n7cVar = simbindstate.prompt) != n7c.a && n7cVar != n7c.b))) {
-            d3bVar.l(0, egeVar);
-            return;
-        }
-        boolean z2 = true;
-        if (simbindstate != null && simbindstate.last_seq >= j) {
-            i = 1;
-        } else if (!z) {
-            StringBuilder o = g09.o(j, "verify: report ", " not taken, last_seq ");
-            o.append(simbindstate != null ? simbindstate.last_seq : 0L);
-            d3bVar.v(o.toString());
-            long d = d3bVar.d("recovery", true);
-            if (d == 0) {
-                d3bVar.l(2, egeVar);
-                return;
-            } else {
-                d3bVar.K = d;
-                d3bVar.L = new b3b(d3bVar, egeVar, d, z2);
-                return;
-            }
-        }
-        d3bVar.l(i, egeVar);
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

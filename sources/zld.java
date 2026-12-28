@@ -1,68 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zld {
-    public static final zld d;
-    public static final zld e;
-    public static final zld f;
-    public static final zld g;
-    public static final zld h;
-    public static final zld i;
-    public final float[] a = {0.0f, 0.5f, 1.0f};
-    public final float[] b = {0.0f, 0.5f, 1.0f};
-    public final float[] c = {0.24f, 0.52f, 0.24f};
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        zld zldVar = new zld();
-        d = zldVar;
-        float[] fArr = zldVar.b;
-        fArr[0] = 0.55f;
-        fArr[1] = 0.74f;
-        float[] fArr2 = zldVar.a;
-        fArr2[0] = 0.35f;
-        fArr2[1] = 1.0f;
-        zld zldVar2 = new zld();
-        e = zldVar2;
-        float[] fArr3 = zldVar2.b;
-        fArr3[0] = 0.3f;
-        fArr3[1] = 0.5f;
-        fArr3[2] = 0.7f;
-        float[] fArr4 = zldVar2.a;
-        fArr4[0] = 0.35f;
-        fArr4[1] = 1.0f;
-        zld zldVar3 = new zld();
-        f = zldVar3;
-        float[] fArr5 = zldVar3.b;
-        fArr5[1] = 0.26f;
-        fArr5[2] = 0.45f;
-        float[] fArr6 = zldVar3.a;
-        fArr6[0] = 0.35f;
-        fArr6[1] = 1.0f;
-        zld zldVar4 = new zld();
-        g = zldVar4;
-        float[] fArr7 = zldVar4.b;
-        fArr7[0] = 0.55f;
-        fArr7[1] = 0.74f;
-        float[] fArr8 = zldVar4.a;
-        fArr8[1] = 0.3f;
-        fArr8[2] = 0.4f;
-        zld zldVar5 = new zld();
-        h = zldVar5;
-        float[] fArr9 = zldVar5.b;
-        fArr9[0] = 0.3f;
-        fArr9[1] = 0.5f;
-        fArr9[2] = 0.7f;
-        float[] fArr10 = zldVar5.a;
-        fArr10[1] = 0.3f;
-        fArr10[2] = 0.4f;
-        zld zldVar6 = new zld();
-        i = zldVar6;
-        float[] fArr11 = zldVar6.b;
-        fArr11[1] = 0.26f;
-        fArr11[2] = 0.45f;
-        float[] fArr12 = zldVar6.a;
-        fArr12[1] = 0.3f;
-        fArr12[2] = 0.4f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zld extends TLMethod {
+    public String slug;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        z3d z3dVar;
+        if (-1708937439 != i) {
+            z3dVar = null;
+        } else {
+            z3dVar = new z3d();
+            z3dVar.entities = new ArrayList<>();
+            z3dVar.chats = new ArrayList<>();
+            z3dVar.users = new ArrayList<>();
+        }
+        return (z3d) TLObject.TLdeserialize("account.resolvedBusinessChatLinks", z3dVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.resolveBusinessChatLink";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1418913262);
+        outputSerializedData.writeString(this.slug);
     }
 }

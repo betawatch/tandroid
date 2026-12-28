@@ -1,67 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class p81 implements Parcelable {
-    public static final Parcelable.Creator<p81> CREATOR = new gah((byte) 15);
-    public final el a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class p81 extends s71 {
+    public final /* synthetic */ q81 i0;
 
-    public p81(el elVar) {
-        this.a = elVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p81(q81 q81Var, Context context) {
+        super(context, 11, s71.d0, 0, s71.e0);
+        this.i0 = q81Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static p81 a(int i) {
-        ui9 ui9Var;
-        if (i == -262) {
-            ui9Var = ui9.b;
-        } else {
-            ui9[] values = ui9.values();
-            int length = values.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    for (lz3 lz3Var : lz3.values()) {
-                        if (lz3Var.a == i) {
-                            ui9Var = lz3Var;
-                        }
-                    }
-                    throw new o81(jl4.p(i, "Algorithm with COSE value ", " not supported"));
-                }
-                ui9 ui9Var2 = values[i2];
-                if (ui9Var2.a == i) {
-                    ui9Var = ui9Var2;
+    @Override // s71
+    public final void c(int i, boolean z) {
+        s81 s81Var = (s81) this.i0.f;
+        if (!z) {
+            s81Var.b.u1();
+            return;
+        }
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 < s81Var.j0.size()) {
+                n81 n81Var = (n81) s81Var.j0.get(i3);
+                if (n81Var != null && n81Var.a == 11 && n81Var.f == i) {
+                    i2 = i3;
                     break;
                 }
-                i2++;
+                i3++;
+            } else {
+                break;
             }
         }
-        return new p81(ui9Var);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof p81) && this.a.a() == ((p81) obj).a.a();
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return cz6.n("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+        if (i2 >= 0) {
+            s81Var.b.l1(new xf(i2, (byte) 3), 0, true);
+        } else {
+            s81Var.b.u1();
+        }
     }
 }

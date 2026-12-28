@@ -1,71 +1,40 @@
 // default package
 
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class tf2 {
-    public StaticLayout A;
-    public wn B;
-    public int C;
-    public int D;
-    public final /* synthetic */ vf2 E;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public int f;
-    public float g;
-    public float h;
-    public boolean i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public boolean o;
-    public StaticLayout p;
-    public vmd q;
-    public wn r;
-    public TLRPC.PollAnswer s;
-    public i8c t;
-    public boolean u;
-    public int v;
-    public f3a w;
-    public gx8 x;
-    public je0 y;
-    public ImageReceiver z;
+public final /* synthetic */ class tf2 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hg2 b;
 
-    public tf2(vf2 vf2Var) {
-        this.E = vf2Var;
+    public /* synthetic */ tf2(hg2 hg2Var, byte b) {
+        this.a = b;
+        this.b = hg2Var;
     }
 
-    public final void a() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
-        gx8 gx8Var = this.x;
-        if (gx8Var != null) {
-            gx8Var.b.a();
-            gx8Var.c.H();
-            gx8Var.I.d();
-        }
-    }
-
-    public final void b() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
-        gx8 gx8Var = this.x;
-        if (gx8Var != null) {
-            gx8Var.b.b();
-            gx8Var.c.J();
-            gx8Var.I.e();
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        hg2 hg2Var = this.b;
+        switch (b) {
+            case 0:
+                hg2Var.X1 = (ahd) obj;
+                hg2Var.W1 = true;
+                hg2Var.Q0(true);
+                hg2Var.V1 = false;
+                break;
+            default:
+                ji1 ji1Var = (ji1) obj;
+                if (hg2Var.getContext() != null) {
+                    yv1 yv1Var = hg2Var.t1;
+                    gb6 gb6Var = new gb6(22, hg2Var.a, hg2Var.K0, hg2Var.getContext(), yv1Var);
+                    gb6Var.n1(ji1Var);
+                    gb6Var.m1(hg2Var.X1, true);
+                    gb6Var.o1(hg2Var.t1.a());
+                    gb6Var.K2 = new sf2(hg2Var, (byte) 2);
+                    gb6Var.show();
+                    break;
+                }
+                break;
         }
     }
 }

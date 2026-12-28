@@ -1,32 +1,33 @@
 // default package
 
-import java.util.concurrent.Executor;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class kvf implements Executor {
-    public static final kvf a;
-    public static final /* synthetic */ kvf[] b;
+public final class kvf implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    static {
-        kvf kvfVar = new kvf("INSTANCE", 0);
-        a = kvfVar;
-        b = new kvf[]{kvfVar};
+    public kvf(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static kvf[] values() {
-        return (kvf[]) b.clone();
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final int getType() {
+        return 1;
     }
 }

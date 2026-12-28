@@ -1,61 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class nef extends rb5 {
-    public final mef F;
+public final class nef extends pef {
+    public static nef d;
+    public static final mef e = new mef();
+    public final Application c;
 
-    public nef(Context context, Looper looper, sl4 sl4Var, mef mefVar, xb5 xb5Var, yb5 yb5Var) {
-        super(68, sl4Var, xb5Var, yb5Var, context, looper);
-        mefVar = mefVar == null ? mef.c : mefVar;
-        m7b m7bVar = new m7b((byte) 14, false);
-        m7bVar.b = Boolean.FALSE;
-        mef mefVar2 = mef.c;
-        mefVar.getClass();
-        m7bVar.b = Boolean.valueOf(mefVar.a);
-        m7bVar.c = mefVar.b;
-        m7bVar.c = hef.a();
-        this.F = new mef(m7bVar);
+    public nef(Application application) {
+        super((byte) 0);
+        this.c = application;
     }
 
-    @Override // aj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    @Override // pef, oef
+    public final kef L0(Class cls, z33 z33Var) {
+        z33Var.getClass();
+        if (this.c != null) {
+            return a(cls);
+        }
+        Application application = (Application) z33Var.b(e);
+        if (application != null) {
+            return b(cls, application);
+        }
+        if (!om.class.isAssignableFrom(cls)) {
+            return zph.a(cls);
+        }
+        ji6.l("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override // pef
+    public final kef a(Class cls) {
+        Application application = this.c;
+        if (application != null) {
+            return b(cls, application);
+        }
+        qwf.c("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final kef b(Class cls, Application application) {
+        if (!om.class.isAssignableFrom(cls)) {
+            return zph.a(cls);
+        }
+        try {
+            kef kefVar = (kef) cls.getConstructor(Application.class).newInstance(application);
+            kefVar.getClass();
+            return kefVar;
+        } catch (IllegalAccessException e2) {
+            dm9.d("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (InstantiationException e3) {
+            dm9.d("Cannot create an instance of ", cls, e3);
+            return null;
+        } catch (NoSuchMethodException e4) {
+            dm9.d("Cannot create an instance of ", cls, e4);
+            return null;
+        } catch (InvocationTargetException e5) {
+            dm9.d("Cannot create an instance of ", cls, e5);
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        return queryLocalInterface instanceof pef ? (pef) queryLocalInterface : new pef(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
-    }
-
-    @Override // aj0
-    public final Bundle h() {
-        mef mefVar = this.F;
-        mefVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", mefVar.a);
-        bundle.putString("log_session_id", mefVar.b);
-        return bundle;
-    }
-
-    @Override // aj0
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

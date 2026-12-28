@@ -1,69 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.os.Build;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class oe extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
+public final class oe extends ye {
+    public float k;
+    public ValueAnimator l;
+    public boolean m;
+    public final b1 n;
+    public final /* synthetic */ ze o;
 
-    public oe(Context context, bqd bqdVar) {
-        super(context);
-        int i = fqd.C5;
-        Drawable d0 = fqd.d0(fqd.u0(i, bqdVar), 2, -1);
-        drd M = hrd.M(i);
-        setBackground(d0);
-        hrd.j(this, d0, null, M, bqdVar);
-        setPadding(an.M(23.0f), 0, an.M(23.0f), 0);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        hrd.s(imageView, fqd.D5, bqdVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, hyg.e(-2, 40, (oo6.a0 ? 5 : 3) | 16));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        hrd.X(textView, fqd.d5, bqdVar);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, hyg.e(-2, -2, (oo6.a0 ? 5 : 3) | 16));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oe(ze zeVar) {
+        super(zeVar);
+        this.o = zeVar;
+        this.n = new b1(this, (byte) 11);
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        ImageView imageView = this.b;
-        if (i == 0) {
-            imageView.setVisibility(4);
-            textView.setPadding(0, 0, 0, 0);
-        } else {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-            textView.setPadding(oo6.a0 ? 0 : an.M(56.0f), 0, oo6.a0 ? an.M(56.0f) : 0, 0);
+    @Override // ye
+    public final void c() {
+        this.m = false;
+        nm.r(this.n);
+        ValueAnimator valueAnimator = this.l;
+        if (valueAnimator != null) {
+            this.l = null;
+            valueAnimator.cancel();
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(48.0f), TLObject.FLAG_30));
+    @Override // ye
+    public final ValueAnimator e() {
+        return r(0.0f);
     }
 
-    public void setGravity(int i) {
-        this.a.setGravity(i);
+    @Override // ye
+    public final View f() {
+        return this.o.b1;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    @Override // ye
+    public final float h() {
+        ze zeVar = this.o;
+        Window window = zeVar.getWindow();
+        return (!this.i || window == null) ? zeVar.R0 : window.getAttributes().dimAmount;
+    }
+
+    @Override // ye
+    public final View i() {
+        return this.o.b1;
+    }
+
+    @Override // ye
+    public final void k(boolean z) {
+        if (z && this.m) {
+            b1 b1Var = this.n;
+            nm.r(b1Var);
+            nm.h3(b1Var);
+        }
+    }
+
+    @Override // ye
+    public final void n(int i) {
+        Window window = this.o.getWindow();
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.copyFrom(window.getAttributes());
+        layoutParams.width = i;
+        try {
+            window.setAttributes(layoutParams);
+        } catch (Throwable th) {
+            tg4.g(th, true);
+        }
+    }
+
+    @Override // ye
+    public final void o(View view) {
+        ze zeVar = this.o;
+        if (zeVar.a <= 0) {
+            zeVar.setContentView(view);
+            return;
+        }
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
+        layoutParams.gravity = 17;
+        zeVar.setContentView(view, layoutParams);
+    }
+
+    @Override // ye
+    public final void p(WindowManager.LayoutParams layoutParams, boolean z) {
+        ze zeVar = this.o;
+        if (zeVar.j0 == 3) {
+            layoutParams.width = -1;
+        } else {
+            if (zeVar.Q0) {
+                layoutParams.dimAmount = zeVar.R0;
+                layoutParams.flags |= 2;
+            } else {
+                layoutParams.dimAmount = 0.0f;
+                layoutParams.flags &= -3;
+            }
+            layoutParams.width = zeVar.e();
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            layoutParams.layoutInDisplayCutoutMode = 0;
+        }
+        if (!z || i < 30) {
+            return;
+        }
+        this.i = true;
+        layoutParams.windowAnimations = R.style.DialogNoAnimation;
+        float f = (layoutParams.flags & 2) != 0 ? layoutParams.dimAmount : 0.0f;
+        this.k = f;
+        if (f > 0.0f) {
+            layoutParams.dimAmount = 0.0f;
+        }
+    }
+
+    @Override // ye
+    public final void q() {
+        Window window = this.o.getWindow();
+        View peekDecorView = window != null ? window.peekDecorView() : null;
+        this.m = true;
+        b1 b1Var = this.n;
+        if (window != null && (window.getAttributes().flags & 131072) == 0 && (peekDecorView == null || !peekDecorView.hasWindowFocus())) {
+            nm.i3(b1Var, 500L);
+            return;
+        }
+        if (this.m) {
+            this.m = false;
+            nm.r(b1Var);
+            ValueAnimator r = r(this.k);
+            if (r != null) {
+                r.start();
+            }
+        }
+    }
+
+    public final ValueAnimator r(float f) {
+        Window window = this.o.getWindow();
+        if (window == null || this.k <= 0.0f) {
+            return null;
+        }
+        ValueAnimator valueAnimator = this.l;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = window.getAttributes().dimAmount;
+        sh7 sh7Var = new sh7(this, new ValueAnimator[]{r7}, window, (byte) 1);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        ofFloat.addUpdateListener(new f0(sh7Var, (byte) 6));
+        ofFloat.setDuration(220L).setInterpolator(h63.g);
+        this.l = ofFloat;
+        return ofFloat;
     }
 }

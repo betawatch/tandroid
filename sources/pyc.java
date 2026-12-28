@@ -1,31 +1,49 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class pyc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public boolean enabled;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class pyc extends zsc {
+    private int flags;
+    public boolean pending;
+    public String text;
+    public ArrayList<ysc> timestamps;
+    public long transcription_id;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateTranscribedAudioFile";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.toggleViewForumAsMessages";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pending = TLObject.hasFlag(readInt32, 1);
+        this.transcription_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.timestamps = Vector.deserialize(inputSerializedData, new wbe((byte) 17), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1757889771);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(-913720527);
+        int flag = TLObject.setFlag(this.flags, 1, this.pending);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.timestamps != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeString(this.text);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.timestamps);
+        }
     }
 }

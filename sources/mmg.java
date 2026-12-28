@@ -1,19 +1,30 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mmg implements IInterface {
-    public final IBinder a;
+public final class mmg extends b5f {
+    public static final Object c = new Object();
+    public Object b;
 
-    public mmg(IBinder iBinder) {
-        this.a = iBinder;
+    public mmg(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        ua5.n();
+        return null;
     }
 }

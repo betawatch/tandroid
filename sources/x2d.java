@@ -2,47 +2,47 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class x2d extends TLMethod {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class x2d extends TLObject {
     private int flags;
-    public ArrayList<Integer> id = new ArrayList<>();
-    public boolean revoke;
+    public String privacy_policy_url;
+    public ArrayList<bnc> required_types = new ArrayList<>();
+    public ArrayList<fnc> values = new ArrayList<>();
+    public ArrayList<gnc> errors = new ArrayList<>();
+    public ArrayList<qzc> users = new ArrayList<>();
 
-    public static x2d a(int i, NativeByteBuffer nativeByteBuffer) {
-        return (x2d) TLObject.TLdeserialize("messages.deleteMessages", -443640366 != i ? null : new x2d(), (InputSerializedData) nativeByteBuffer, i, false);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mjc.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.deleteMessages";
+        return "account.authorizationForm";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.revoke = TLObject.hasFlag(readInt32, 1);
-        this.id = Vector.deserializeInt(inputSerializedData, z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.required_types = Vector.deserialize(inputSerializedData, new dpb((byte) 24), z);
+        this.values = Vector.deserialize(inputSerializedData, new vsc((byte) 9), z);
+        this.errors = Vector.deserialize(inputSerializedData, new vsc((byte) 10), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.privacy_policy_url = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-443640366);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-1389486888);
+        outputSerializedData.writeInt32(this.flags);
+        Vector.serialize(outputSerializedData, this.required_types);
+        Vector.serialize(outputSerializedData, this.values);
+        Vector.serialize(outputSerializedData, this.errors);
+        Vector.serialize(outputSerializedData, this.users);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.privacy_policy_url);
+        }
     }
 }

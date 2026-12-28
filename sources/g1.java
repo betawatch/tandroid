@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class g1 {
     public int a;
     public int b;
     public String c;
 
-    public final yk0 a() {
-        yk0 yk0Var = new yk0();
-        yk0Var.a = this.a;
-        yk0Var.b = this.b;
-        yk0Var.c = this.c;
-        return yk0Var;
+    public final fk0 a() {
+        fk0 fk0Var = new fk0();
+        fk0Var.a = this.a;
+        fk0Var.b = this.b;
+        fk0Var.c = this.c;
+        return fk0Var;
     }
 }

@@ -1,120 +1,55 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f3h extends LinkedHashMap {
-    public static final f3h b;
-    public boolean a = true;
+public final class f3h extends oph {
+    private static final f3h zzg;
+    private static volatile eyh zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
         f3h f3hVar = new f3h();
-        b = f3hVar;
-        f3hVar.a = false;
+        zzg = f3hVar;
+        oph.g(f3h.class, f3hVar);
     }
 
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof gyg)) {
-                return obj.hashCode();
-            }
-            j9f.a();
-            return 0;
+    /* JADX WARN: Type inference failed for: r2v12, types: [eyh, java.lang.Object] */
+    @Override // oph
+    public final Object d(int i) {
+        eyh eyhVar;
+        switch (p4h.a[i - 1]) {
+            case 1:
+                return new f3h();
+            case 2:
+                return new d3h(zzg);
+            case 3:
+                return new tyh(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", f5h.h, "zze", f5h.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                eyh eyhVar2 = zzh;
+                if (eyhVar2 != null) {
+                    return eyhVar2;
+                }
+                synchronized (f3h.class) {
+                    eyh eyhVar3 = zzh;
+                    eyhVar = eyhVar3;
+                    if (eyhVar3 == null) {
+                        ?? jphVar = new jph();
+                        zzh = jphVar;
+                        eyhVar = jphVar;
+                    }
+                }
+                return eyhVar;
+            case 6:
+                return (byte) 1;
+            default:
+                i1g.a();
+            case 7:
+                return null;
         }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = lyg.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        j9f.a();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = lyg.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = lyg.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
     }
 }

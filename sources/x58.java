@@ -1,88 +1,48 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x58 implements ege {
-    public final /* synthetic */ int[] a;
-    public final /* synthetic */ y71 b;
-    public final /* synthetic */ y71 c;
-    public final /* synthetic */ z8d d;
-    public final /* synthetic */ d01 e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ String g;
-    public final /* synthetic */ TLRPC.UrlAuthResult h;
-    public final /* synthetic */ String[] i;
-    public final /* synthetic */ boolean j;
-    public final /* synthetic */ hy0 k;
-    public final /* synthetic */ String l;
-    public final /* synthetic */ bqd m;
+public final class x58 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float a0;
+    public float b0;
+    public final l61 c0;
+    public boolean d0;
 
-    public /* synthetic */ x58(int[] iArr, y71 y71Var, y71 y71Var2, z8d z8dVar, d01 d01Var, boolean z, String str, TLRPC.UrlAuthResult urlAuthResult, String[] strArr, boolean z2, hy0 hy0Var, String str2, bqd bqdVar) {
-        this.a = iArr;
-        this.b = y71Var;
-        this.c = y71Var2;
-        this.d = z8dVar;
-        this.e = d01Var;
-        this.f = z;
-        this.g = str;
-        this.h = urlAuthResult;
-        this.i = strArr;
-        this.j = z2;
-        this.k = hy0Var;
-        this.l = str2;
-        this.m = bqdVar;
+    public x58(y58 y58Var, Context context) {
+        super(context, y58Var.m1);
+        this.c0 = new l61(this);
+        this.d0 = true;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        int[] iArr = this.a;
-        y71 y71Var = this.b;
-        y71 y71Var2 = this.c;
-        final z8d z8dVar = this.d;
-        final d01 d01Var = this.e;
-        final boolean z = this.f;
-        final String str = this.g;
-        final TLRPC.UrlAuthResult urlAuthResult = this.h;
-        final String[] strArr = this.i;
-        final boolean z2 = this.j;
-        final hy0 hy0Var = this.k;
-        final String str2 = this.l;
-        final bqd bqdVar = this.m;
-        final Integer num = (Integer) obj;
-        byte b = 0;
-        if (iArr[0] == num.intValue() || y71Var.U || y71Var2.U) {
-            return;
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.c0.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.a0, this.b0);
         }
-        final df dfVar = new df(3, null, a.b);
-        dfVar.r(200L);
-        ConnectionsManager.getInstance(num.intValue()).sendRequestTyped(z8dVar, new oc(b), new xfe() { // from class: t58
-            @Override // xfe
-            public final void a(Object obj2, Object obj3) {
-                TLRPC.UrlAuthResult urlAuthResult2 = (TLRPC.UrlAuthResult) obj2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
-                df.this.dismiss();
-                d01 d01Var2 = d01Var;
-                if (urlAuthResult2 != null) {
-                    d01Var2.dismiss();
-                    a68.b(z, num.intValue(), z8dVar, urlAuthResult2, str, urlAuthResult, strArr[0], z2, hy0Var);
-                } else if (tL_error != null) {
-                    if (!"URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        g09.v(d01Var2.H, d01Var2.K0, tL_error, false);
-                        return;
-                    }
-                    d01Var2.dismiss();
-                    w51 a = a68.a();
-                    String M0 = oo6.M0(2131753083, null);
-                    String str3 = str2;
-                    a.I(R.raw.error, M0, TextUtils.isEmpty(str3) ? oo6.M0(2131753084, null) : an.Q2(fqd.u0(fqd.pj, bqdVar), oo6.a0(null, null, 2131753085, str3))).j();
-                }
-            }
-        });
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        l61 l61Var = this.c0;
+        if (action == 0) {
+            this.a0 = motionEvent.getX();
+            this.b0 = motionEvent.getY();
+            l61Var.c(this.d0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            l61Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

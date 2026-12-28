@@ -1,36 +1,34 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class pob implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ TextView a;
-    public final /* synthetic */ uub b;
-    public final /* synthetic */ TextView c;
-    public final /* synthetic */ av9 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pob extends wy7 {
+    public final /* synthetic */ qob C0;
 
-    public pob(av9 av9Var, TextView textView, uub uubVar, TextView textView2) {
-        this.d = av9Var;
-        this.a = textView;
-        this.b = uubVar;
-        this.c = textView2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pob(qob qobVar, Context context) {
+        super(13, null, context);
+        this.C0 = qobVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = an.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        av9 av9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(hyg.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(hyg.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            av9Var.requestLayout();
+    @Override // wy7, android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = aje.v0(null, aje.d5, false);
+        qob qobVar = this.C0;
+        Paint paint = qobVar.e;
+        if (v0 != qobVar.a) {
+            qobVar.a = v0;
+            setTextColor(v0);
         }
-        av9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        super.onDraw(canvas);
+        float M = nm.M(31.0f);
+        paint.setColor(aje.v0(null, aje.b7, false));
+        canvas.drawLine(nm.M(2.0f), M, getMeasuredWidth() - nm.M(2.0f), M, paint);
+        float measuredHeight = getMeasuredHeight() - nm.M(31.0f);
+        canvas.drawLine(nm.M(2.0f), measuredHeight, getMeasuredWidth() - nm.M(2.0f), measuredHeight, paint);
     }
 }

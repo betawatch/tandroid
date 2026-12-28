@@ -1,41 +1,19 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class m8h {
-    public static p9e a(p9e p9eVar, String[] strArr, Map map) {
-        int i = 0;
-        if (p9eVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (p9e) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                p9e p9eVar2 = new p9e();
-                int length = strArr.length;
-                while (i < length) {
-                    p9eVar2.a((p9e) map.get(strArr[i]));
-                    i++;
-                }
-                return p9eVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                p9eVar.a((p9e) map.get(strArr[0]));
-                return p9eVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    p9eVar.a((p9e) map.get(strArr[i]));
-                    i++;
-                }
-            }
+public final class m8h implements mz7 {
+    public static final m8h a = new m8h();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return p9eVar;
+        throw null;
     }
 }

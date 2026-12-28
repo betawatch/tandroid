@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class r4 {
     public static final View.AccessibilityDelegate c = new View.AccessibilityDelegate();
@@ -25,10 +25,10 @@ public class r4 {
         this.b = new q4(this);
     }
 
-    public vv6 a(View view) {
+    public pp6 a(View view) {
         AccessibilityNodeProvider accessibilityNodeProvider = this.a.getAccessibilityNodeProvider(view);
         if (accessibilityNodeProvider != null) {
-            return new vv6(accessibilityNodeProvider);
+            return new pp6(accessibilityNodeProvider, (byte) 2);
         }
         return null;
     }
@@ -58,8 +58,8 @@ public class r4 {
             s4 s4Var = (s4) list.get(i2);
             if (s4Var.a() == i) {
                 Class cls = s4Var.c;
-                i04 i04Var = s4Var.d;
-                if (i04Var != null) {
+                ix3 ix3Var = s4Var.d;
+                if (ix3Var != null) {
                     if (cls != null) {
                         try {
                             if (cls.getDeclaredConstructor(null).newInstance(null) == null) {
@@ -70,11 +70,11 @@ public class r4 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    zz7 zz7Var = (zz7) i04Var.b;
-                    jr7 jr7Var = (jr7) i04Var.c;
-                    if (!zz7Var.y) {
-                        zz7Var.setRefreshing(true);
-                        jr7Var.run();
+                    ht7 ht7Var = (ht7) ix3Var.b;
+                    sk7 sk7Var = (sk7) ix3Var.c;
+                    if (!ht7Var.y) {
+                        ht7Var.setRefreshing(true);
+                        sk7Var.run();
                     }
                     z = true;
                 }

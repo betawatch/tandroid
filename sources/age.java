@@ -1,9 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface age {
-    void g(Object obj, TLRPC.Document document, Boolean bool);
+public final class age extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
+
+    public age(Context context) {
+        super(context);
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity((ki6.a0 ? 5 : 3) | 16);
+        textView.setPadding(0, 0, 0, nm.M(3.0f));
+        boolean z = ki6.a0;
+        addView(textView, nqh.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
+    }
+
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.b;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            canvas.drawCircle(!ki6.a0 ? nm.M(28.0f) : getMeasuredWidth() - nm.M(28.0f), getMeasuredHeight() / 2, nm.M(10.0f), d);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
+    }
 }

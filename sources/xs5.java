@@ -1,47 +1,31 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xs5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+public final class xs5 extends c4 {
+    public static final Parcelable.Creator<xs5> CREATOR = new u0h((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xs5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
-        }
-        v2h.q(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
+    public xs5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xs5)) {
-            return false;
-        }
-        xs5 xs5Var = (xs5) obj;
-        return this.b == xs5Var.b && Double.compare(this.c, xs5Var.c) == 0 && this.a.equals(xs5Var.a) && Objects.equals(this.d, xs5Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
-    }
-
-    public xs5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        wwh.s(parcel, r);
     }
 }

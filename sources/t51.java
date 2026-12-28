@@ -1,184 +1,161 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t51 extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class t51 extends FrameLayout {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public final Object c;
+    public final Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ t51(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t51(bd4 bd4Var, Context context) {
+        super(context);
+        this.e = bd4Var;
+        a95 a95Var = new a95();
+        this.d = a95Var;
+        boolean z = bd4Var.f;
+        wie wieVar = bd4Var.a;
+        if (!z) {
+            this.b = nm.M(150.0f);
+            cg0 cg0Var = new cg0(context);
+            this.c = cg0Var;
+            cg0Var.setRoundRadius((int) (nm.M(65.0f) / 2.0f));
+            addView(cg0Var, nqh.d(65, 65.0f, 1, 0.0f, 32.0f, 0.0f, 0.0f));
+            qzc f = b6f.h(b6f.w0).f();
+            sd0 sd0Var = new sd0((wie) null);
+            sd0Var.p(f);
+            cg0Var.getImageReceiver().S(f, sd0Var, null);
+            TextView textView = new TextView(context);
+            du2.t(textView, 1, 20.0f);
+            vs8.y(textView, aje.A6, wieVar, null, 2131743254);
+            addView(textView, nqh.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
+            a95Var.m = true;
+            a95Var.a = true;
+            a95Var.d(aje.v0(null, aje.vk, false), aje.v0(null, aje.uk, false), 0, 0);
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = a95Var.c;
+            paint.setStyle(style);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(nm.O(3.3f));
+            return;
+        }
+        if (z) {
+            wb wbVar = new wb(context, (byte) 2);
+            addView(wbVar, nqh.e(-1, yv7.T2, 55));
+            yc4 yc4Var = new yc4(context, 1, 1, (byte) 0);
+            yc4Var.setStarParticlesView(wbVar);
+            Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            int i = aje.vk;
+            canvas.drawColor(ro2.f(0.5f, aje.u0(i, wieVar), aje.u0(aje.b5, wieVar)));
+            yc4Var.setBackgroundBitmap(createBitmap);
+            ay4 ay4Var = yc4Var.b;
+            ay4Var.z = i;
+            ay4Var.A = aje.uk;
+            ay4Var.b();
+            addView(yc4Var, nqh.e(yv7.p2, yv7.p2, 1));
+            yc4Var.m(100L);
+            TextView k = g59.k(context, 1, 20.0f);
+            k.setTypeface(nm.o());
+            vs8.y(k, aje.A6, wieVar, null, 2131743701);
+            k.setGravity(17);
+            addView(k, nqh.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
+            TextView textView2 = new TextView(context);
+            textView2.setTextSize(1, 14.0f);
+            vs8.y(textView2, aje.t6, wieVar, null, 2131743697);
+            textView2.setGravity(17);
+            addView(textView2, nqh.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
+        }
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        hh7 hh7Var;
-        GroupCallMessage groupCallMessage;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((w51) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                rh1 rh1Var = (rh1) obj;
-                f31.u(rh1Var.getContext(), "https://fragment.com/username/" + ((sh1) rh1Var.Q).e.r);
-                break;
-            case 2:
-                ((ti1) obj).finishFragment();
-                break;
-            case 3:
-                ((fy0) obj).run();
-                break;
-            case 4:
-                l72 l72Var = (l72) obj;
-                bwe.Y0(l72Var.M, l72Var.c, l72Var.getContext());
-                break;
-            case 5:
-                ph4 ph4Var = (ph4) obj;
-                lh4 lh4Var = ph4Var.T;
-                if (lh4Var != null && (hh7Var = ph4Var.U) != null) {
-                    f08 f08Var = (f08) lh4Var;
-                    if (f08Var.q3 == 0) {
-                        q18 q18Var = f08Var.F3.u0;
-                        TLRPC.Message message = hh7Var.k;
-                        q18Var.getClass();
-                        String g = q18.g(message);
-                        HashSet hashSet = q18Var.h;
-                        if (!hashSet.remove(g)) {
-                            hashSet.add(g);
-                        }
-                        q18Var.b.a(message);
-                        break;
+                a95 a95Var = (a95) this.d;
+                if (!((bd4) this.e).f) {
+                    cg0 cg0Var = (cg0) this.c;
+                    Rect rect = nm.Q;
+                    cg0Var.getHitRect(rect);
+                    RectF rectF = nm.P;
+                    rectF.set(rect);
+                    rectF.inset(-nm.M(5.0f), -nm.M(5.0f));
+                    a95Var.c(rectF);
+                    for (int i = 0; i < 7; i++) {
+                        float f = (i * 51.42857f) - 90.0f;
+                        float f2 = f + 5.0f;
+                        canvas.drawArc(nm.P, f2, ((51.42857f + f) - 5.0f) - f2, false, a95Var.c);
                     }
                 }
-                break;
-            case 6:
-                zl5 zl5Var = (zl5) obj;
-                wl5 wl5Var = zl5Var.M;
-                if (wl5Var != null && (groupCallMessage = zl5Var.L) != null) {
-                    ((qj5) wl5Var).a(groupCallMessage);
-                    break;
-                }
-                break;
-            case 7:
-                ((ActionBarLayout) ((LaunchActivity) obj).O()).S(new PremiumPreviewFragment(0, "gift"));
-                break;
-            case 8:
-                ih6 ih6Var = ((ah6) obj).c;
-                yp0.z0(ih6Var.q1, ih6Var.K0, ih6Var.U1, null);
-                break;
-            case 9:
-                ((ht6) obj).p(false);
-                break;
-            case 10:
-                break;
-            case 11:
-                ((dub) obj).V1.T();
-                break;
-            case 12:
-                nze nzeVar = (nze) obj;
-                Activity parentActivity = nzeVar.getParentActivity();
-                i = ((e) nzeVar).currentAccount;
-                bwe.Y0(i, nzeVar.getResourceProvider(), parentActivity);
+                super.dispatchDraw(canvas);
                 break;
             default:
-                c0f c0fVar = (c0f) obj;
-                Activity parentActivity2 = c0fVar.getParentActivity();
-                i2 = ((e) c0fVar).currentAccount;
-                bwe.Y0(i2, c0fVar.getResourceProvider(), parentActivity2);
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
             case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setColor(fqd.u0(fqd.xi, ((l72) obj).c));
-                textPaint.setUnderlineText(false);
-                break;
-            case 5:
-                textPaint.setColor(fqd.u0(fqd.D6, ((ph4) obj).b));
-                textPaint.setUnderlineText(false);
-                break;
-            case 6:
-                break;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = fqd.Rc;
-                ih6 ih6Var = ((ah6) obj).c;
-                int i2 = ih6.Q2;
-                textPaint.setColor(fqd.u0(i, ih6Var.K0));
-                break;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 10:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((j19) obj).o2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
+                float width = getWidth() / 2.0f;
+                sn snVar = (sn) this.d;
+                x51 x51Var = (x51) this.e;
+                float f = snVar.f(false, x51Var.n.getWidth());
+                Rect rect = (Rect) this.c;
+                float f2 = f / 2.0f;
+                rect.set((int) (width - (x51Var.n.getScaleX() * f2)), (int) (((1.0f - x51Var.n.getScaleY()) * x51Var.n.getHeight()) + x51Var.n.getY()), (int) ((x51Var.n.getScaleX() * f2) + width), (int) (x51Var.n.getY() + x51Var.n.getHeight()));
+                x51Var.r.setBounds(rect);
+                x51Var.r.draw(canvas);
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                x51 x51Var = (x51) this.e;
+                x51Var.n.measure(i, i2);
+                invalidate();
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.b, nm.M(36.0f) + x51Var.n.getMeasuredHeight()), TLObject.FLAG_30));
+                if (this.b < 0) {
+                    this.b = getMeasuredHeight();
                     break;
                 }
                 break;
-            case 11:
-                textPaint.setUnderlineText(false);
-                break;
-            case 12:
-                textPaint.setColor(((nze) obj).getThemedColor(fqd.xi));
-                textPaint.setUnderlineText(false);
-                break;
             default:
-                textPaint.setColor(((c0f) obj).getThemedColor(fqd.xi));
-                textPaint.setUnderlineText(false);
+                int i3 = this.b;
+                if (i3 > 0) {
+                    i2 = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+                }
+                super.onMeasure(i, i2);
                 break;
         }
     }
 
-    private final void a(View view) {
-    }
-
-    private final void b(TextPaint textPaint) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t51(x51 x51Var, Context context) {
+        super(context);
+        this.e = x51Var;
+        this.b = -1;
+        this.c = new Rect();
+        this.d = new sn(220L, this, h63.h);
     }
 }

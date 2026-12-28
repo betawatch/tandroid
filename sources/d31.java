@@ -1,6 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class d31 {
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d31 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n41 b;
+
+    public /* synthetic */ d31(n41 n41Var, byte b) {
+        this.a = b;
+        this.b = n41Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n41 n41Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = n41Var.h;
+                s31 s31Var = n41Var.e;
+                k31 k31Var = n41Var.q;
+                if (k31Var != null && !s31Var.top) {
+                    k31Var.b(0.0f);
+                    n41Var.q.c(n41Var);
+                }
+                s31Var.transitionRunningExit = false;
+                s31Var.onExitTransitionEnd();
+                s31Var.onHide();
+                frameLayout.removeView(n41Var.f);
+                frameLayout.removeOnLayoutChangeListener(n41Var.c);
+                s31Var.onDetach();
+                Runnable runnable = n41Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                FrameLayout frameLayout2 = n41Var.h;
+                frameLayout2.removeView(n41Var.f);
+                frameLayout2.removeOnLayoutChangeListener(n41Var.c);
+                break;
+            default:
+                n41Var.b();
+                break;
+        }
+    }
 }

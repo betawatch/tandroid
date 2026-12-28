@@ -1,16 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xda extends kh3 {
-    public final /* synthetic */ fp3 F;
+import java.util.ArrayList;
 
-    public xda(fp3 fp3Var) {
-        this.F = fp3Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xda implements Runnable {
+    public final /* synthetic */ hd7 H;
+    public final /* synthetic */ wq8 I;
+    public final /* synthetic */ ArrayList J;
+    public final /* synthetic */ ArrayList K;
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ j5 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ xa7 f;
+    public final /* synthetic */ xa7 h;
+    public final /* synthetic */ pv1 n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ fda w;
+    public final /* synthetic */ long x;
+    public final /* synthetic */ long y;
+
+    public /* synthetic */ xda(ArrayList arrayList, ArrayList arrayList2, j5 j5Var, ArrayList arrayList3, long j, xa7 xa7Var, xa7 xa7Var2, pv1 pv1Var, boolean z, int i, fda fdaVar, long j2, long j3, hd7 hd7Var, wq8 wq8Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = j5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = xa7Var;
+        this.h = xa7Var2;
+        this.n = pv1Var;
+        this.r = z;
+        this.s = i;
+        this.w = fdaVar;
+        this.x = j2;
+        this.y = j3;
+        this.H = hd7Var;
+        this.I = wq8Var;
+        this.J = arrayList4;
+        this.K = arrayList5;
     }
 
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        this.F.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
+        }
+        vfa.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.H, this.I, this.w, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, null, this.r, false);
     }
 }

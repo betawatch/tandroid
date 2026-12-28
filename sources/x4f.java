@@ -1,13 +1,23 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x4f {
-    public final WebViewProviderBoundaryInterface a;
+public final class x4f extends kz2 {
+    public static final x4f c = new x4f();
 
-    public x4f(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
-        this.a = webViewProviderBoundaryInterface;
+    @Override // kz2
+    public final void d(hz2 hz2Var, Runnable runnable) {
+        jf3.d.c.b(runnable, true);
+    }
+
+    @Override // kz2
+    public final kz2 f(int i) {
+        xqh.a(i);
+        return i >= bfe.d ? this : super.f(i);
+    }
+
+    @Override // kz2
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

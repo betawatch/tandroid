@@ -1,51 +1,89 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class a01 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b01 b;
+public final class a01 extends a {
+    public final /* synthetic */ byte L1;
+    public final /* synthetic */ Object M1;
+    public final /* synthetic */ dz0 N1;
 
-    public /* synthetic */ a01(b01 b01Var, byte b) {
-        this.a = b;
-        this.b = b01Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ a01(dz0 dz0Var, Context context, Object obj, byte b) {
+        super(context, null);
+        this.L1 = b;
+        this.N1 = dz0Var;
+        this.M1 = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        b01 b01Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = b01Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    b01Var.h = null;
-                }
-                q28.e().k(q28.m1, 512);
-                break;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.L1) {
             case 1:
-                b01Var.H = 0.0f;
-                d01 d01Var = b01Var.K;
-                d01Var.b.setTranslationX(0.0f);
-                d01Var.c.invalidate();
-                break;
-            case 2:
-                d01 d01Var2 = b01Var.K;
-                d01Var2.P0 = true;
-                d01Var2.b.setTranslationX(b01Var.getMeasuredWidth());
-                d01Var2.dismiss();
-                d01Var2.c.invalidate();
+                bj2 bj2Var = (bj2) this.M1;
+                super.dispatchDraw(canvas);
+                if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+                    canvas.save();
+                    canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - nm.M(1.0f));
+                    bj2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+                    bj2Var.draw(canvas);
+                    canvas.restore();
+                    invalidate();
+                    break;
+                }
                 break;
             default:
-                d01 d01Var3 = b01Var.K;
-                d01Var3.b.setTranslationY(0.0f);
-                d01Var3.b0();
-                d01Var3.k0(d01Var3.b.getTranslationY());
-                b01Var.invalidate();
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 0:
+                d01 d01Var = (d01) this.N1;
+                if (!d01Var.E1 || !d01Var.F1) {
+                    break;
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.L1) {
+            case 0:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((zua) this.M1).invalidate();
+                    break;
+                }
+                break;
+            default:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((mg5) this.N1).b.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTag(Object obj) {
+        switch (this.L1) {
+            case 0:
+                super.setTag(obj);
+                ((d01) this.N1).R0();
+                break;
+            default:
+                super.setTag(obj);
                 break;
         }
     }

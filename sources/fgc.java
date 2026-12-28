@@ -2,26 +2,31 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fgc extends dgc {
-    public TLRPC.Document document;
+public final class fgc extends agc {
+    private int flags;
+    public boolean missed;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.savedRingtoneConverted";
+        return "inputMessagesFilterPhoneCalls";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.missed = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(523271863);
-        this.document.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2134272152);
+        int flag = TLObject.setFlag(this.flags, 1, this.missed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

@@ -1,264 +1,162 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ho3 implements s12, eub {
-    public final /* synthetic */ yp3 a;
+public abstract class ho3 extends LinearLayout implements uv7 {
+    public final int a;
+    public final cg0 b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
 
-    public /* synthetic */ ho3(yp3 yp3Var) {
-        this.a = yp3Var;
-    }
-
-    @Override // s12
-    public final fx1 D() {
-        return null;
-    }
-
-    @Override // s12
-    public final boolean D0() {
-        return false;
-    }
-
-    @Override // s12
-    public final boolean N() {
-        return true;
-    }
-
-    @Override // s12
-    public final boolean U0() {
-        return false;
-    }
-
-    @Override // eub
-    public final iub b(long j) {
-        no3 no3Var = this.a.I0;
-        return iub.c(no3Var != null ? no3Var.e(j) : null);
-    }
-
-    @Override // s12
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // s12
-    public final int e() {
-        return 0;
-    }
-
-    @Override // s12
-    public final TLRPC.Peer f() {
-        return null;
-    }
-
-    @Override // eub
-    public final void i(long j, f6a f6aVar) {
-        yp3 yp3Var = this.a;
-        if (yp3Var.I0 == null) {
-            f6aVar.run();
-            return;
-        }
-        yp3Var.Z4(false, true);
-        yp3Var.U = true;
-        yp3Var.fragmentView.invalidate();
-        if (j == 0 || j == yp3Var.getUserConfig().e()) {
-            yp3Var.I0.W.g1(0, 0);
-        } else {
-            yp3Var.I0.k(j);
-        }
-        yp3Var.i0[0].a.getViewTreeObserver().addOnPreDrawListener(new y(this, f6aVar, (byte) 2));
-    }
-
-    @Override // s12
-    public final void o(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        yp3 yp3Var = this.a;
-        ArrayList arrayList = yp3Var.N2;
-        if (yp3Var.H2 == null || arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(ls7.a(((Long) yp3Var.N2.get(i3)).longValue(), 0L));
-        }
-        yp3Var.H2.s(yp3Var, arrayList2, charSequence, false, z, i, i2, null);
-    }
-
-    @Override // s12
-    public final TLRPC.TL_channels_sendAsPeers p() {
-        return null;
-    }
-
-    @Override // s12
-    public final int r0() {
-        return 0;
-    }
-
-    @Override // s12
-    public final TL_stories.StoryItem v0() {
-        return null;
-    }
-
-    @Override // s12
-    public final boolean w0(long j) {
-        return false;
-    }
-
-    @Override // s12
-    public final boolean y0() {
-        return false;
-    }
-
-    @Override // s12
-    public final void z0(CharSequence charSequence, boolean z, boolean z2) {
-        yp3 yp3Var = this.a;
-        an.i3(new jn3(yp3Var, (byte) 18), 100L);
-        kwa kwaVar = yp3Var.L2;
-        if (kwaVar != null) {
-            if (z) {
-                if (kwaVar.h) {
-                    kwaVar.e(charSequence, true);
+    public ho3(Context context) {
+        super(context);
+        this.a = b6f.w0;
+        final byte b = 1;
+        setOrientation(1);
+        cke.h(aje.U6, null, this);
+        go3 go3Var = new go3(context);
+        go3Var.a = new Path();
+        Paint paint = new Paint(1);
+        go3Var.b = paint;
+        final byte b2 = 0;
+        paint.setColor(aje.v0(null, aje.X5, false));
+        paint.setShadowLayer(nm.M(1.33f), 0.0f, nm.M(0.33f), 503316480);
+        go3Var.setWillNotDraw(false);
+        go3Var.setOrientation(1);
+        go3Var.setPadding(nm.M(32.0f), nm.M(16.0f), nm.M(32.0f), nm.M(32.0f));
+        cg0 cg0Var = new cg0(context);
+        this.b = cg0Var;
+        final fn3 fn3Var = (fn3) this;
+        cg0Var.setOnClickListener(new View.OnClickListener() { // from class: fo3
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                fn3 fn3Var2 = fn3Var;
+                switch (b3) {
+                    case 0:
+                        fn3Var2.b.getImageReceiver().u0(false);
+                        break;
+                    default:
+                        fn3Var2.f.L();
+                        break;
                 }
-            } else {
-                tj3 tj3Var = yp3Var.M2;
-                if (tj3Var != null) {
-                    an.r(tj3Var);
-                }
-                tj3 tj3Var2 = new tj3(this, charSequence, (byte) 5);
-                yp3Var.M2 = tj3Var2;
-                an.i3(tj3Var2, 1000L);
             }
+        });
+        a();
+        go3Var.addView(cg0Var, nqh.r(yv7.N1, yv7.N1, 49));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 18.0f);
+        cke.X(textView, aje.A6, null);
+        textView.setTypeface(nm.o());
+        go3Var.addView(textView, nqh.t(-1, -2, 49, 0, 6, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        cke.X(textView2, aje.s6, null);
+        go3Var.addView(textView2, nqh.t(-1, -2, 49, 0, 7, 0, 0));
+        TextView textView3 = new TextView(context);
+        this.e = textView3;
+        textView3.setGravity(17);
+        textView3.setBackground(sie.f(aje.xi, 8.0f));
+        textView3.setTextSize(1, 14.0f);
+        cke.X(textView3, aje.Bi, null);
+        textView3.setTypeface(nm.o());
+        textView3.setPadding(nm.M(14.0f), nm.M(14.0f), nm.M(14.0f), nm.M(14.0f));
+        textView3.setOnClickListener(new View.OnClickListener() { // from class: fo3
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                fn3 fn3Var2 = fn3Var;
+                switch (b3) {
+                    case 0:
+                        fn3Var2.b.getImageReceiver().u0(false);
+                        break;
+                    default:
+                        fn3Var2.f.L();
+                        break;
+                }
+            }
+        });
+        go3Var.addView(textView3, nqh.t(-1, -2, 49, 0, 18, 0, 0));
+        addView(go3Var, nqh.o(-1, -2));
+        set(null);
+    }
+
+    public final void a() {
+        int i = this.a;
+        TLRPC.TL_messages_stickerSet r0 = sy6.e0(i).r0("tg_placeholders_android");
+        if (r0 == null) {
+            r0 = sy6.e0(i).p0("tg_placeholders_android");
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
+        TLRPC.Document document = (tL_messages_stickerSet == null || 1 >= tL_messages_stickerSet.documents.size()) ? null : tL_messages_stickerSet.documents.get(1);
+        cg0 cg0Var = this.b;
+        if (document == null) {
+            sy6.e0(i).f1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+            cg0Var.getImageReceiver().f();
+            return;
+        }
+        lob d = at3.d(document.thumbs, aje.U6, 0.2f, false);
+        if (d != null) {
+            d.d = 512;
+            d.e = 512;
+        }
+        this.b.o(yt5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+        cg0Var.getImageReceiver().L(2);
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.A0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
+            a();
         }
     }
 
-    @Override // s12
-    public final void B0() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yv7.f(this.a).b(this, yv7.A0);
     }
 
-    @Override // s12
-    public final void E0() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yv7.f(this.a).n(this, yv7.A0);
     }
 
-    @Override // s12
-    public final void F0() {
-    }
-
-    @Override // s12
-    public final void G0() {
-    }
-
-    @Override // s12
-    public final void I() {
-    }
-
-    @Override // s12
-    public final void S() {
-    }
-
-    @Override // s12
-    public final void W0() {
-    }
-
-    @Override // s12
-    public final void X() {
-    }
-
-    @Override // s12
-    public final void Z0() {
-    }
-
-    @Override // s12
-    public final void a() {
-    }
-
-    @Override // s12
-    public final void b0() {
-    }
-
-    @Override // s12
-    public final void c() {
-    }
-
-    @Override // s12
-    public final void c1() {
-    }
-
-    @Override // s12
-    public final void g() {
-    }
-
-    @Override // s12
-    public final void l() {
-    }
-
-    @Override // s12
-    public final void m() {
-    }
-
-    @Override // s12
-    public final void m1() {
-    }
-
-    @Override // s12
-    public final void p1() {
-    }
-
-    @Override // s12
-    public final void s1() {
-    }
-
-    @Override // s12
-    public final void v() {
-    }
-
-    @Override // s12
-    public final void y1() {
-    }
-
-    @Override // s12
-    public final void z() {
-    }
-
-    @Override // s12
-    public final void J0(CharSequence charSequence) {
-    }
-
-    @Override // s12
-    public final void d1(int i) {
-    }
-
-    @Override // s12
-    public final void h(float f) {
-    }
-
-    @Override // s12
-    public final void k(boolean z) {
-    }
-
-    @Override // s12
-    public final void l0(int i) {
-    }
-
-    @Override // s12
-    public final void n1(boolean z) {
-    }
-
-    @Override // s12
-    public final void x(boolean z) {
-    }
-
-    @Override // s12
-    public final void s(float f, int i) {
-    }
-
-    @Override // s12
-    public final void I0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // s12
-    public final void o1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public void set(TLRPC.RequestPeerType requestPeerType) {
+        boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
+        TextView textView = this.c;
+        TextView textView2 = this.d;
+        TextView textView3 = this.e;
+        if (z) {
+            textView.setText(ki6.M0(2131747713, null));
+            textView2.setText(ki6.M0(2131747712, null));
+            textView3.setVisibility(0);
+            textView3.setText(ki6.M0(2131751675, null));
+            return;
+        }
+        if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeChat)) {
+            textView.setText(ki6.M0(2131747709, null));
+            textView2.setText(ki6.M0(2131747708, null));
+            textView3.setVisibility(8);
+        } else {
+            textView.setText(ki6.M0(2131747711, null));
+            textView2.setText(ki6.M0(2131747710, null));
+            textView3.setVisibility(0);
+            textView3.setText(ki6.M0(2131751669, null));
+        }
     }
 }

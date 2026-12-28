@@ -1,30 +1,45 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum m8c implements TLEnum {
-    a(-39945236),
-    b(1814361053),
-    c(344356834),
-    d(-1419371685),
-    e(371037736),
-    f(104314861),
-    h(-68239120),
-    n(-1472172887),
-    r(-1122524854),
-    s(511092620);
-
-    private final int constructor;
-
-    m8c(int i) {
-        this.constructor = i;
-    }
-
-    @Override // org.telegram.tgnet.TLEnum
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+public abstract class m8c extends TLObject {
+    public static m8c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject r8cVar;
+        switch (i) {
+            case -1502273946:
+                r8cVar = new r8c();
+                break;
+            case -572715178:
+                r8cVar = new v8c();
+                break;
+            case -106780981:
+                r8cVar = new u8c();
+                break;
+            case -75955309:
+                r8cVar = new p8c();
+                break;
+            case 369444042:
+                r8cVar = new q8c();
+                break;
+            case 494149367:
+                r8cVar = new s8c();
+                break;
+            case 1069645911:
+                r8cVar = new n8c();
+                break;
+            case 1634697192:
+                r8cVar = new o8c();
+                break;
+            case 1964968186:
+                r8cVar = new t8c();
+                break;
+            default:
+                r8cVar = null;
+                break;
+        }
+        return (m8c) TLObject.TLdeserialize("InputStorePaymentPurpose", r8cVar, inputSerializedData, i, z);
     }
 }

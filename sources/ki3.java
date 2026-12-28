@@ -1,41 +1,22 @@
 // default package
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ki3 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class ki3 extends RuntimeException {
+    public final transient hz2 a;
 
-    public ki3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
+    public ki3(hz2 hz2Var) {
+        this.a = hz2Var;
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new lc4(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new i9a(runnable, (byte) 4));
-        }
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 
-    public /* synthetic */ ki3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // java.lang.Throwable
+    public final String getLocalizedMessage() {
+        return this.a.toString();
     }
 }

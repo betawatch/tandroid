@@ -1,49 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.LinearLayout;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class k51 extends k41 {
-    public final vg0 a;
-    public final nj6 b;
-    public final nj6 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class k51 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
 
-    public k51(Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        int i = fqd.qj;
-        getThemedColor(i);
-        setBackground(getThemedColor(fqd.oj));
-        vg0 vg0Var = new vg0(context);
-        this.a = vg0Var;
-        addView(vg0Var, hyg.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
-        getThemedColor(i);
-        int i2 = fqd.pj;
-        getThemedColor(i2);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, hyg.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        nj6 nj6Var = new nj6(context, null);
-        this.b = nj6Var;
-        nj6Var.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        hrd.X(nj6Var, i, bqdVar);
-        nj6Var.setTextSize(1, 14.0f);
-        nj6Var.setTypeface(an.o());
-        linearLayout.addView(nj6Var);
-        nj6 nj6Var2 = new nj6(context, null);
-        this.c = nj6Var2;
-        nj6Var2.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        hrd.X(nj6Var2, i, bqdVar);
-        hrd.G(nj6Var2, i2, bqdVar);
-        nj6Var2.setTypeface(Typeface.SANS_SERIF);
-        nj6Var2.setTextSize(1, 13.0f);
-        linearLayout.addView(nj6Var2);
+    public k51(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new j51(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
+                }
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    str2 = min == 11 ? str3.concat("...") : str3;
+                    this.a[min] = str2;
+                }
+                Log.v("CarApp.Bun", str2.concat(m51.i(obj.getClass()) + " " + str));
+            }
+        }
     }
 
-    @Override // t41
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
+                break;
+            }
+            sb.append(((j51) descendingIterator.next()).a());
+            min = i;
+        }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.b.removeFirst();
     }
 }

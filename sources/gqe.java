@@ -1,13 +1,58 @@
 // default package
 
-import android.media.MediaPlayer;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gqe implements MediaPlayer.OnPreparedListener {
-    @Override // android.media.MediaPlayer.OnPreparedListener
-    public final void onPrepared(MediaPlayer mediaPlayer) {
-        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+public enum gqe extends vre {
+    public gqe() {
+        super("BeforeAttributeName", 33);
+    }
+
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        hqe hqeVar = vre.b0;
+        if (d == 0) {
+            fpeVar.m(this);
+            fpeVar.i.A();
+            xl1Var.q();
+            fpeVar.c = hqeVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    fpeVar.c = vre.i0;
+                    return;
+                }
+                qpe qpeVar = vre.a;
+                if (d == 65535) {
+                    fpeVar.l(this);
+                    fpeVar.c = qpeVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case yv7.w0 /* 60 */:
+                    case yv7.x0 /* 61 */:
+                        break;
+                    case yv7.y0 /* 62 */:
+                        fpeVar.k();
+                        fpeVar.c = qpeVar;
+                        break;
+                    default:
+                        fpeVar.i.A();
+                        xl1Var.q();
+                        fpeVar.c = hqeVar;
+                        break;
+                }
+                return;
+            }
+            fpeVar.m(this);
+            fpeVar.i.A();
+            fpeVar.i.u(d);
+            fpeVar.c = hqeVar;
+        }
     }
 }

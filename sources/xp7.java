@@ -1,42 +1,270 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xp7 implements ql3 {
-    public final /* synthetic */ aq7 a;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.util.SparseArray;
+import android.view.Surface;
+import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
+import java.util.ArrayDeque;
+import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-    public xp7(aq7 aq7Var) {
-        this.a = aq7Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xp7 implements ebf {
+    public final Context a;
+    public final wn2 b;
+    public final jf4 c;
+    public final dbf d;
+    public final Executor e;
+    public final SparseArray f;
+    public final ScheduledExecutorService g;
+    public final ug3 h;
+    public final ArrayDeque i;
+    public final SparseArray j;
+    public final boolean k;
+    public List l;
+    public k4i m;
+    public wg3 n;
+    public ng3 o;
+    public vua p;
+    public boolean q;
+    public boolean r;
+    public long s;
+    public volatile boolean t;
+
+    public xp7(Context context, ug3 ug3Var, wn2 wn2Var, dbf dbfVar, Executor executor, boolean z) {
+        evh.f(vs8.B(ug3Var));
+        this.a = context;
+        this.b = wn2Var;
+        this.d = dbfVar;
+        this.e = executor;
+        this.k = z;
+        this.s = -9223372036854775807L;
+        this.f = new SparseArray();
+        String str = t7f.a;
+        ScheduledExecutorService newSingleThreadScheduledExecutor = Executors.newSingleThreadScheduledExecutor(new nt2("Effect:MultipleInputVideoGraph:Thread", (byte) 2));
+        this.g = newSingleThreadScheduledExecutor;
+        jf4 jf4Var = new jf4((byte) 18);
+        this.c = jf4Var;
+        DefaultVideoFrameProcessor$Factory$Builder b = ug3Var.b();
+        b.b = jf4Var;
+        b.a = newSingleThreadScheduledExecutor;
+        this.h = b.build();
+        this.i = new ArrayDeque();
+        this.j = new SparseArray();
+        this.p = vua.c;
+        xr4 xr4Var = dv5.b;
+        this.l = oh9.e;
+        this.m = k4i.e;
     }
 
-    @Override // ql3
-    public final void k(ul3 ul3Var) {
-        aq7 aq7Var = this.a;
-        qx1 qx1Var = aq7Var.f;
-        if (wp7.w1(aq7Var.r).S1().J(ul3Var.getDialogId())) {
-            qx1Var.getOrCreateStoryViewer().getClass();
-            qx1Var.getOrCreateStoryViewer().H(aq7Var.c, ul3Var.getDialogId(), vob.a((pn9) ul3Var.getParent()));
+    public final uaf a(int i) {
+        String str = t7f.a;
+        SparseArray sparseArray = this.f;
+        evh.q(sparseArray.indexOfKey(i) >= 0);
+        return (uaf) sparseArray.get(i);
+    }
+
+    public final void b() {
+        boolean z;
+        xme xmeVar = (xme) this.i.peek();
+        if (xmeVar != null) {
+            wg3 wg3Var = this.n;
+            wg3Var.getClass();
+            m55 m55Var = xmeVar.a;
+            int i = m55Var.c;
+            int i2 = m55Var.d;
+            vua vuaVar = this.p;
+            if (i != vuaVar.a || i2 != vuaVar.b) {
+                ct4 ct4Var = new ct4();
+                ct4Var.K = this.b;
+                ct4Var.z = i;
+                ct4Var.A = i2;
+                wg3Var.h(3, 0L, new dt4(ct4Var), this.l);
+                this.p = new vua(i, i2);
+            }
+            int i3 = xmeVar.a.a;
+            long j = xmeVar.b;
+            evh.q(!wg3Var.x);
+            qt2 qt2Var = wg3Var.m;
+            synchronized (qt2Var) {
+                z = qt2Var.b;
+            }
+            if (!z || wg3Var.y) {
+                return;
+            }
+            vs2 vs2Var = (vs2) wg3Var.f.j;
+            vs2Var.getClass();
+            vs2Var.j(i3, j);
+            this.i.remove();
+            if (this.q && this.i.isEmpty()) {
+                wg3Var.k();
+            }
         }
     }
 
-    @Override // ql3
-    public final boolean l() {
-        return false;
+    @Override // ebf
+    public final void d() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // ql3
-    public final void r() {
+    @Override // ebf
+    public final void e() {
+        evh.q(this.f.size() == 0 && this.o == null && this.n == null && !this.r);
+        wg3 c = this.h.c(this.a, this.b, this.k, bs3.a, new mk4(this));
+        this.n = c;
+        up7 up7Var = new up7(this);
+        SparseArray sparseArray = (SparseArray) c.f.h;
+        evh.q(sparseArray.indexOfKey(3) >= 0);
+        ((bx5) sparseArray.get(3)).a.p(up7Var);
+        ng3 ng3Var = new ng3(this.a, this.c, this.g, new bf3(this, (byte) 25), new up7(this));
+        this.o = ng3Var;
+        ng3Var.k = this.m;
     }
 
-    @Override // ql3
-    public final void o(ul3 ul3Var) {
+    @Override // ebf
+    public final boolean f(int i) {
+        return ((wg3) a(i)).g();
     }
 
-    @Override // ql3
-    public final void u(ul3 ul3Var) {
+    @Override // ebf
+    public final void flush() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.f;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            ((wg3) ((uaf) sparseArray.get(sparseArray.keyAt(i)))).e();
+            i++;
+        }
     }
 
-    @Override // ql3
-    public final void v(ul3 ul3Var) {
+    @Override // ebf
+    public final int g(int i) {
+        vs2 vs2Var = (vs2) ((wg3) a(i)).f.j;
+        if (vs2Var != null) {
+            return vs2Var.g();
+        }
+        return 0;
+    }
+
+    @Override // ebf
+    public final void h(List list) {
+        this.l = list;
+    }
+
+    @Override // ebf
+    public final void i(int i) {
+        SparseArray sparseArray = this.f;
+        String str = t7f.a;
+        evh.q(!(sparseArray.indexOfKey(i) >= 0));
+        ng3 ng3Var = this.o;
+        ng3Var.getClass();
+        synchronized (ng3Var) {
+            evh.q(!t7f.l(ng3Var.f, i));
+            ng3Var.f.put(i, new mg3());
+            if (ng3Var.o == -1) {
+                ng3Var.o = i;
+            }
+        }
+        DefaultVideoFrameProcessor$Factory$Builder b = this.h.b();
+        b.c = new oi((Object) this, i, (byte) 16);
+        b.d = (byte) 2;
+        this.f.put(i, b.build().c(this.a, this.b, true, this.e, new ne(this, i, (byte) 10)));
+    }
+
+    @Override // ebf
+    public final Surface j(int i) {
+        SparseArray sparseArray = (SparseArray) ((wg3) a(i)).f.h;
+        String str = t7f.a;
+        evh.q(sparseArray.indexOfKey(1) >= 0);
+        return ((bx5) sparseArray.get(1)).a.f();
+    }
+
+    @Override // ebf
+    public final void k(long j) {
+        wg3 wg3Var = this.n;
+        wg3Var.getClass();
+        evh.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !wg3Var.j);
+        wg3Var.g.g(new ig3(wg3Var, j, (byte) 1));
+    }
+
+    @Override // ebf
+    public final void l(int i, int i2, dt4 dt4Var, List list, long j) {
+        ((wg3) a(i)).h(i2, j, dt4Var, list);
+    }
+
+    @Override // ebf
+    public final void m(k4i k4iVar) {
+        this.m = k4iVar;
+        ng3 ng3Var = this.o;
+        if (ng3Var != null) {
+            ng3Var.k = k4iVar;
+        }
+    }
+
+    @Override // ebf
+    public final boolean n(int i, Bitmap bitmap, jv2 jv2Var) {
+        return ((wg3) a(i)).f(bitmap, jv2Var);
+    }
+
+    @Override // ebf
+    public final boolean o() {
+        return this.t;
+    }
+
+    @Override // ebf
+    public final void p(aob aobVar) {
+        wg3 wg3Var = this.n;
+        wg3Var.getClass();
+        wg3Var.j(aobVar);
+    }
+
+    @Override // ebf
+    public final void q(int i) {
+        ((wg3) a(i)).k();
+    }
+
+    @Override // ebf
+    public final void release() {
+        if (this.r) {
+            return;
+        }
+        byte b = 0;
+        for (int i = 0; i < this.f.size(); i++) {
+            SparseArray sparseArray = this.f;
+            ((wg3) ((uaf) sparseArray.get(sparseArray.keyAt(i)))).i();
+        }
+        ng3 ng3Var = this.o;
+        if (ng3Var != null) {
+            synchronized (ng3Var) {
+                try {
+                    ng3Var.e.e(new jg3(ng3Var, b));
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(e);
+                }
+            }
+            this.o = null;
+        }
+        wg3 wg3Var = this.n;
+        if (wg3Var != null) {
+            wg3Var.i();
+            this.n = null;
+        }
+        this.g.submit(new av6(this, (byte) 16));
+        this.g.shutdown();
+        try {
+            this.g.awaitTermination(1000L, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
+            cdg.d("MultiInputVG", "Thread interrupted while waiting for executor service termination");
+        }
+        this.r = true;
     }
 }

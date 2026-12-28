@@ -1,25 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface fb3 {
-    long B0(long j, long j2);
+import androidx.car.app.model.DateTimeWithZone;
+import j$.time.LocalDateTime;
+import j$.time.ZoneId;
+import j$.time.ZoneOffset;
+import j$.time.ZonedDateTime;
+import j$.time.format.TextStyle;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-    long C(long j, long j2);
-
-    dj9 N(long j);
-
-    long R1();
-
-    long Z1(long j);
-
-    long b2(long j, long j2);
-
-    long f(long j);
-
-    boolean s1();
-
-    long t(long j, long j2);
-
-    long y(long j, long j2);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class fb3 {
+    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
+        Objects.requireNonNull(zonedDateTime);
+        LocalDateTime p = zonedDateTime.p();
+        ZoneId zone = zonedDateTime.getZone();
+        ZoneOffset offset = zone.getRules().getOffset(p);
+        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
+    }
 }

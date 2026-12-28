@@ -1,18 +1,38 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayDeque;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class t38 {
-    public final ComponentName a;
-    public zw5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v38 b;
 
-    public t38(ComponentName componentName) {
-        this.a = componentName;
+    public /* synthetic */ t38(v38 v38Var, byte b) {
+        this.a = b;
+        this.b = v38Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        v38 v38Var = this.b;
+        switch (b) {
+            case 0:
+                v38Var.invalidate();
+                v38Var.b();
+                break;
+            default:
+                ArrayList arrayList = v38Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((pa9) obj).y(true);
+                }
+                arrayList.clear();
+                break;
+        }
     }
 }

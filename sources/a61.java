@@ -1,52 +1,41 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.ArrayMap;
-import android.util.Log;
-import java.util.ArrayDeque;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a61 implements Parcelable {
-    public static final Parcelable.Creator<a61> CREATOR = new z51(0);
-    public final Bundle a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a61 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object c;
 
-    public a61(Object obj) {
-        ArrayMap arrayMap = o61.a;
-        String i = o61.i(obj.getClass());
-        if (Log.isLoggable("CarApp.Bun", 3)) {
-            Log.d("CarApp.Bun", "Bundling ".concat(i));
+    public /* synthetic */ a61(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.c = obj;
+    }
+
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.c;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                View view = (View) callback;
+                b61 b61Var = (b61) obj;
+                if (view != null) {
+                    view.clearFocus();
+                }
+                b61Var.requestFocus();
+                nm.J3(b61Var);
+                break;
+            default:
+                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((dz0) callback, (Integer) obj, dialogInterface);
+                break;
         }
-        this.a = o61.o(obj, i, new m61(null, "", new ArrayDeque()));
-    }
-
-    public final Object a() {
-        ArrayMap arrayMap = o61.a;
-        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
-        Bundle bundle = this.a;
-        if (isLoggable) {
-            String str = (String) o61.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-            if (str == null) {
-                str = "unknown";
-            }
-            Log.d("CarApp.Bun", "Unbundling ".concat(str));
-        }
-        return o61.f(bundle, new m61(null, "", new ArrayDeque()));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public a61(Bundle bundle) {
-        this.a = bundle;
     }
 }

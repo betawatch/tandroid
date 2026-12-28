@@ -1,24 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class q40 extends wfa {
-    public final /* synthetic */ y40 q0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public interface q40 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q40(y40 y40Var, Activity activity, bqd bqdVar) {
-        super(bqdVar, activity, false);
-        this.q0 = y40Var;
-    }
+    boolean c();
 
-    @Override // wfa
-    public final boolean d(MotionEvent motionEvent) {
-        if (this.q0.z2 != 0) {
-            return false;
-        }
-        return super.d(motionEvent);
-    }
+    ByteBuffer d();
+
+    void e(o40 o40Var);
+
+    void f(ByteBuffer byteBuffer);
+
+    m40 g(m40 m40Var);
+
+    void h();
+
+    long i(long j);
+
+    boolean isActive();
+
+    void reset();
 }

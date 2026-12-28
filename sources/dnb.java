@@ -1,42 +1,92 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class dnb extends on9 {
-    public final Activity c;
-    public final /* synthetic */ enb d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class dnb extends View {
+    public static final /* synthetic */ int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final sn e;
+    public final /* synthetic */ enb f;
 
-    public dnb(enb enbVar, Activity activity) {
-        this.d = enbVar;
-        this.c = activity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dnb(enb enbVar, Context context) {
+        super(context);
+        this.f = enbVar;
+        this.d = 0;
+        this.e = new sn(350L, this, new OvershootInterpolator(5.0f));
     }
 
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return false;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = ((1.0f - this.e.f(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int width = getWidth() / 2;
+            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(f, f, width, paddingTop);
+            Drawable drawable = this.b;
+            if (drawable instanceof cn) {
+                ((cn) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
+        }
     }
 
-    @Override // un9
-    public final int b() {
-        return this.d.c.size();
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof cn) {
+            ((cn) drawable).b(this);
+        }
+        this.c = true;
     }
 
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        du duVar = (du) qo9Var.a;
-        ArrayList arrayList = this.d.c;
-        duVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof cn) {
+            ((cn) drawable).o(this);
+        }
+        this.c = false;
     }
 
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        du duVar = new du(this.c, false);
-        duVar.setLayoutParams(new co9(-1, an.M(82.0f)));
-        return new zm9(duVar);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(nm.M(3.0f), nm.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), nm.M(3.0f), nm.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), TLObject.FLAG_30));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof cn) {
+            ((cn) drawable2).o(this);
+        }
+        this.b = drawable;
+        if ((drawable instanceof cn) && this.c) {
+            ((cn) drawable).b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

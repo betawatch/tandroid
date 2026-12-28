@@ -1,51 +1,50 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xp6 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fj0 extends c4 {
+    public static final Parcelable.Creator<fj0> CREATOR = new l3g((byte) 21);
+    public final boolean a;
+    public final byte[] b;
+    public final String c;
 
-    public /* synthetic */ fj0(xp6 xp6Var, String str, byte b) {
-        this.a = b;
-        this.b = xp6Var;
+    public fj0(boolean z, byte[] bArr, String str) {
+        if (z) {
+            dvh.h(bArr);
+            dvh.h(str);
+        }
+        this.a = z;
+        this.b = bArr;
         this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Locale locale;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                xp6 xp6Var = this.b;
-                String str = this.c;
-                xp6Var.getClass();
-                an.h3(new fj0(xp6Var, str, b));
-                break;
-            default:
-                xp6 xp6Var2 = this.b;
-                String str2 = this.c;
-                Locale locale2 = null;
-                xp6Var2.r = null;
-                int i = xp6Var2.s + 1;
-                xp6Var2.s = i;
-                Locale locale3 = oo6.D0().y;
-                if (xp6Var2.d) {
-                    if (locale3.getLanguage().contains("en")) {
-                        locale = locale3;
-                        Utilities.e.b(new ek7((Object) xp6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
-                        break;
-                    } else {
-                        locale2 = Locale.US;
-                    }
-                }
-                locale = locale2;
-                Utilities.e.b(new ek7((Object) xp6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fj0)) {
+            return false;
+        }
+        fj0 fj0Var = (fj0) obj;
+        return this.a == fj0Var.a && Arrays.equals(this.b, fj0Var.b) && Objects.equals(this.c, fj0Var.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.c(parcel, 2, this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.s(parcel, r);
     }
 }

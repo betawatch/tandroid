@@ -1,35 +1,32 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class fic extends eic {
-    public ArrayList<n8c> categories;
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.User> users;
+    public int distance;
+    public int expires;
+    public cic peer;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.topPeers";
+        return "peerLocated";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.categories = Vector.deserialize(inputSerializedData, new xhc((byte) 2), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires = inputSerializedData.readInt32(z);
+        this.distance = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1891070632);
-        Vector.serialize(outputSerializedData, this.categories);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-901375139);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(this.distance);
     }
 }

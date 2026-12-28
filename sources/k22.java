@@ -1,63 +1,67 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class k22 extends bf0 {
-    public final /* synthetic */ byte e;
+public final class k22 extends m22 {
+    public qzc b;
+    public ppb c;
+    public final /* synthetic */ v22 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k22(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public k22(v22 v22Var, Context context) {
+        super(context);
+        this.d = v22Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        wie wieVar = v22Var.a;
+        g75 g75Var = new g75(context);
+        g75Var.d = wieVar;
+        g75Var.a0 = true;
+        TextView textView = g75Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
+        g75Var.b.setVisibility(8);
+        g75Var.b(false);
+        cg0 cg0Var = new cg0(context);
+        g75Var.c = cg0Var;
+        g75Var.addView(cg0Var, nqh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        g75Var.x = aje.u0(aje.Ll, wieVar);
+        g75Var.s = aje.u0(aje.Jl, wieVar);
+        g75Var.w = aje.u0(aje.Kl, wieVar);
+        g75Var.a();
+        this.a = g75Var;
+        g75Var.getBackupImageView().a.k1 = new zx1((byte) 2);
+        addView(this.a, nqh.c(-1.0f, -1));
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (!su5.c) {
-                    super.invalidate();
-                    break;
-                } else {
-                    su5.b.add(this);
-                    break;
-                }
-            default:
-                super.invalidate();
-                break;
+    public final void a(boolean z) {
+        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
+        this.a.f(z2, z);
+        pa9 x = this.a.getBackupImageView().getImageReceiver().x();
+        if (!z) {
+            if (x != null) {
+                x.stop();
+                x.P(false, 0.0f);
+                return;
+            }
+            return;
         }
+        if (!z2 || x == null) {
+            return;
+        }
+        x.G(0);
+        x.L(-1);
+        x.P(false, 0.0f);
+        x.start();
     }
 
-    @Override // bf0, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.e) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(this.a.n == 0 ? 0 : wr1.i(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (su5.c) {
-                    su5.b.add(this);
-                    break;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

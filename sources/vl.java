@@ -1,6 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class vl {
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vl implements PixelCopy.OnPixelCopyFinishedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ vl(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        switch (this.a) {
+            case 0:
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                zArr[0] = i == 0;
+                countDownLatch.countDown();
+                break;
+            case 1:
+                kt0 kt0Var = (kt0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                kt0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += nm.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - kt0Var.r) >= 0.02f) {
+                        kt0Var.r = f2;
+                        kt0Var.checkSystemBarColors();
+                        break;
+                    }
+                }
+                break;
+            default:
+                er6 er6Var = (er6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                er6Var.h = false;
+                if (!er6Var.i && i == 0) {
+                    er6Var.f = er6Var.e;
+                    er6Var.e = bitmap2;
+                    er6Var.a.run();
+                    break;
+                }
+                break;
+        }
+    }
 }

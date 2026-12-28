@@ -1,145 +1,39 @@
 // default package
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kf5 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kf5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lh5 b;
+    public final /* synthetic */ mg5 c;
 
-    public final void a() {
-        if (this.f || !f()) {
-            return;
-        }
-        this.f = true;
-        e();
-        try {
-            KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-            Intent createConfirmDeviceCredentialIntent = keyguardManager != null ? keyguardManager.createConfirmDeviceCredentialIntent(oo6.M0(2131742330, null), null) : null;
-            if (createConfirmDeviceCredentialIntent == null) {
-                c("AUTH_UNAVAILABLE");
-                return;
-            }
-            int i = lug.a;
-            int i2 = i + 1;
-            lug.a = i2;
-            this.g = i;
-            if (i2 > 22399) {
-                lug.a = 22336;
-            }
-            this.e.startActivityForResult(createConfirmDeviceCredentialIntent, i);
-        } catch (Exception e) {
-            lk4.g(e, true);
-            c("AUTH_UNAVAILABLE");
-        }
+    public /* synthetic */ kf5(mg5 mg5Var, lh5 lh5Var, byte b) {
+        this.a = b;
+        this.c = mg5Var;
+        this.b = lh5Var;
     }
 
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager == null || !fingerprintManager.isHardwareDetected() || !fingerprintManager.hasEnrolledFingerprints()) {
-            a();
-            return;
-        }
-        this.h = new CancellationSignal();
-        final byte b = 0;
-        final byte b2 = 1;
-        this.i = new AlertDialog.Builder(this.e).setTitle(oo6.M0(2131742330, null)).setMessage(oo6.M0(2131742349, null)).setNegativeButton(oo6.M0(2131752532, null), new DialogInterface.OnClickListener(this) { // from class: hf5
-            public final /* synthetic */ kf5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i) {
-                byte b3 = b;
-                kf5 kf5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        kf5Var.c("AUTH_CANCELED");
-                        break;
-                    default:
-                        kf5Var.a();
-                        break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mg5 mg5Var = this.c;
+        lh5 lh5Var = this.b;
+        switch (b) {
+            case 0:
+                if (lh5Var.getParent() != null) {
+                    mg5Var.b.removeView(lh5Var);
+                    break;
                 }
-            }
-        }).setPositiveButton(oo6.M0(2131742311, null), new DialogInterface.OnClickListener(this) { // from class: hf5
-            public final /* synthetic */ kf5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i) {
-                byte b3 = b2;
-                kf5 kf5Var = this.b;
-                switch (b3) {
-                    case 0:
-                        kf5Var.c("AUTH_CANCELED");
-                        break;
-                    default:
-                        kf5Var.a();
-                        break;
+                break;
+            default:
+                if (lh5Var.getParent() != null) {
+                    mg5Var.b.removeView(lh5Var);
+                    break;
                 }
-            }
-        }).setOnCancelListener(new tu0(this, (byte) 10)).show();
-        fingerprintManager.authenticate(null, this.h, 0, new jf5(this), new Handler(Looper.getMainLooper()));
-    }
-
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
+                break;
         }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(oo6.M0(2131742330, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new if5(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            lk4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        return (this.b || this.a.getCount() == 0) ? false : true;
     }
 }

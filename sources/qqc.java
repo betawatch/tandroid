@@ -1,29 +1,27 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qqc extends TLMethod {
-    public TLRPC.InputPeer peer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class qqc extends TLObject {
+    public boolean bot_canceled;
+    public boolean can_refulfill;
+    public boolean canceled;
+    public String chat_invite_hash;
+    public int flags;
+    public String id;
+    public String invoice_slug;
+    public boolean missing_balance;
+    public cic peer;
+    public f2d photo;
+    public rqc pricing;
+    public String title;
+    public int until_date;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.disablePeerConnectedBot";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1581481689);
-        this.peer.serializeToStream(outputSerializedData);
+    public static qqc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (qqc) TLObject.TLdeserialize("StarsSubscription", i != -797707802 ? i != 779004698 ? i != 1401868056 ? null : new tqc() : new sqc() : new TL_stars.TL_starsSubscription_old(), inputSerializedData, i, z);
     }
 }

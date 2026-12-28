@@ -1,132 +1,270 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 import java.util.ArrayList;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iu3 implements xt3, oo5 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+public final class iu3 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final byte d;
+    public boolean e;
+    public final RenderNode[] f;
+    public long g;
+    public final RectF h = new RectF();
+    public final wmb i = new wmb();
+    public final ArrayList j = new ArrayList();
+    public int k;
+    public int l;
+    public Rect m;
 
-    public /* synthetic */ iu3(int i, Object obj, boolean z) {
-        this.c = obj;
-        this.a = i;
+    public iu3(boolean z) {
+        boolean e = crh.e(262144);
+        this.a = e;
+        this.c = true;
+        this.d = (e || z) ? (byte) 1 : (byte) 8;
         this.b = z;
-    }
-
-    @Override // oo5
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) this.c;
-        boolean[] zArr = privacyControlActivity.J;
-        int i = privacyControlActivity.Y;
-        int i2 = this.a;
-        boolean z3 = this.b;
-        int i3 = 0;
-        if (i2 == i) {
-            privacyControlActivity.M = arrayList;
-            zArr[privacyControlActivity.N] = z3 && z2;
-            while (i3 < privacyControlActivity.M.size()) {
-                privacyControlActivity.L.remove(privacyControlActivity.M.get(i3));
-                i3++;
-            }
-        } else {
-            boolean[] zArr2 = privacyControlActivity.I;
-            byte b = privacyControlActivity.N;
-            zArr2[b == 2 ? (char) 0 : (char) 1] = z;
-            zArr[b] = z3 && z2;
-            privacyControlActivity.L = arrayList;
-            while (i3 < privacyControlActivity.L.size()) {
-                privacyControlActivity.M.remove(privacyControlActivity.L.get(i3));
-                i3++;
-            }
-        }
-        privacyControlActivity.W0();
-        privacyControlActivity.a.f();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x012a, code lost:
-    
-        if (r10 >= 1000) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0145, code lost:
-    
-        if (((java.lang.String) r3.c).equals((java.lang.String) r10.c) != false) goto L71;
-     */
-    @Override // xt3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void f(int i, long j, float[] fArr) {
-        String str;
-        qu3 qu3Var = (qu3) this.c;
-        int i2 = this.a;
-        boolean z = this.b;
-        if (qu3Var.i || i2 != qu3Var.s) {
-            return;
-        }
-        if (fArr != null && DictationAsr.Y()) {
-            qu3Var.d.f(DictationLid.d, fArr, i);
-        }
-        yt3 n = DictationLid.n(Math.min(0.6f, DictationLid.i(i)), fArr);
-        s63 s63Var = null;
-        boolean z2 = false;
-        if (n != null && n.c) {
-            boolean z3 = qu3Var.u;
-            String str2 = n.a;
-            s63 s63Var2 = qu3Var.m;
-            s63 z0 = z3 ? DictationAsr.z0(str2, s63Var2) : DictationAsr.A0(str2, s63Var2, false);
-            if (z0 != null) {
-                if (n.b >= 0.6f && (str = n.a) != null && !str.equals(wp7.g1().getString("tinylid_lang", null))) {
-                    wp7.g1().edit().putString("tinylid_lang", str).apply();
-                }
-                qu3Var.n(n.a);
-            }
-            s63Var = z0;
-        } else if (!z && n != null && (!"other".equals(n.a) || n.b < 0.6f)) {
-            s63 x0 = DictationAsr.x0(qu3Var.m, fArr, DictationLid.d);
-            s63Var = (x0 == null || DictationAsr.P() || ((String) x0.c).indexOf(44) < 0) ? x0 : new s63(x0.b, (Object) x0.o(), x0.d, (byte) 5);
-            if (s63Var != null) {
-                qu3Var.n(s63Var.o());
-            }
-        }
-        StringBuilder sb = new StringBuilder("Dictation: tinyasr stop");
-        sb.append(z ? w50.k(new StringBuilder(" (recheck of "), qu3Var.H, ")") : "");
-        sb.append(": tinylid ");
-        sb.append(i);
-        sb.append(" ms speech in ");
-        sb.append(j);
-        sb.append(" ms: ");
-        sb.append(n);
-        sb.append(" → ");
-        sb.append(s63Var != null ? s63Var : "-");
-        lk4.b(sb.toString());
-        if (n != null && "other".equals(n.a) && n.b >= 0.6f) {
-            z2 = true;
-        }
-        if (s63Var != null) {
-            if (qu3Var.u) {
-                xs3 xs3Var = (xs3) s63Var.b;
-                s63 s63Var3 = qu3Var.m;
-                if (xs3Var == ((xs3) s63Var3.b)) {
-                }
-                qu3Var.j(s63Var);
+        this.f = new RenderNode[e ? 2 : 1];
+        int i = 0;
+        while (true) {
+            RenderNode[] renderNodeArr = this.f;
+            if (i >= renderNodeArr.length) {
                 return;
             }
+            renderNodeArr[i] = aw1.k();
+            i++;
         }
-        if (qu3Var.u || z2) {
-            qu3Var.e();
+    }
+
+    public static float a(float f, float f2) {
+        float f3 = (f > 0.0f ? (f * 0.57735f) + 0.5f : 0.0f) / f2;
+        return Math.max(1.0f, f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f);
+    }
+
+    public final void b(Canvas canvas, int i) {
+        if (!canvas.isHardwareAccelerated()) {
+            vce.a();
             return;
         }
-        s63 h = qu3Var.h();
-        if (h == null) {
-            qu3Var.e();
+        boolean z = this.a;
+        if (!z && this.c) {
+            canvas.drawRenderNode(this.f[0]);
+            return;
+        }
+        if (i == -2) {
+            canvas.drawRenderNode(this.f[!z ? 1 : 0]);
+        } else if (i == -4) {
+            canvas.drawRenderNode(this.f[0]);
+        } else if (i == -3) {
+            canvas.drawRenderNode(this.f[1]);
+        }
+    }
+
+    public final void c(Canvas canvas, int i) {
+        int i2;
+        boolean z = this.a;
+        if (!z && this.c) {
+            i2 = 0;
+        } else if (i == -2) {
+            i2 = !z ? 1 : 0;
+        } else if (i == -4) {
+            i2 = 3;
+        } else if (i != -3) {
+            return;
         } else {
-            qu3Var.n(h.o());
-            qu3Var.j(h);
+            i2 = 1;
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            hu3 hu3Var = (hu3) this.j.get(i3);
+            Rect rect = hu3Var.d;
+            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
+                canvas.save();
+                Rect rect2 = hu3Var.d;
+                canvas.translate(rect2.left, rect2.top);
+                RenderNode d = d(i2, i3);
+                if (!d.hasDisplayList()) {
+                    this.e = true;
+                }
+                canvas.drawRenderNode(d);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final RenderNode d(int i, int i2) {
+        gu3 gu3Var;
+        hu3 hu3Var = (hu3) this.j.get(i2);
+        if (!this.a || (gu3Var = hu3Var.c) == null) {
+            return hu3Var.b.c[Math.min(i, r2.length - 1)];
+        }
+        if (i == 3) {
+            return gu3Var.c[0];
+        }
+        if (i != 0) {
+            return hu3Var.b.c[0];
+        }
+        return gu3Var.c[r2.length - 1];
+    }
+
+    public final void e(lp5 lp5Var, int i, int i2) {
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            int i5 = this.k;
+            ArrayList arrayList = this.j;
+            if (i3 < i5) {
+                hu3 hu3Var = (hu3) arrayList.get(i3);
+                Rect rect = hu3Var.d;
+                RectF rectF = this.h;
+                rectF.set(rect);
+                wmb wmbVar = this.i;
+                wmbVar.a = 0L;
+                wmbVar.b = false;
+                lp5Var.a(wmbVar, rectF);
+                boolean z = wmbVar.b;
+                long j = z ? -1L : wmbVar.a;
+                if (z || hu3Var.e != j || !hu3Var.a.hasDisplayList()) {
+                    hu3Var.e = j;
+                    if (this.m != null) {
+                        vce.a();
+                        return;
+                    }
+                    hu3 hu3Var2 = (hu3) arrayList.get(i3);
+                    Rect rect2 = hu3Var2.d;
+                    this.m = rect2;
+                    this.l = i3;
+                    int width = rect2.width();
+                    byte b = this.d;
+                    int i6 = width / b;
+                    int height = rect2.height() / b;
+                    hu3Var2.a.setPosition(0, 0, i6, height);
+                    RecordingCanvas beginRecording = hu3Var2.a.beginRecording(i6, height);
+                    float f = 1.0f / b;
+                    beginRecording.scale(f, f);
+                    beginRecording.save();
+                    beginRecording.translate(-rect.left, -rect.top);
+                    lp5Var.e(beginRecording, rectF);
+                    beginRecording.restore();
+                    if (this.m == null) {
+                        vce.a();
+                        return;
+                    }
+                    hu3 hu3Var3 = (hu3) arrayList.get(this.l);
+                    hu3Var3.a.endRecording();
+                    gu3 gu3Var = hu3Var3.b;
+                    gu3 gu3Var2 = hu3Var3.c;
+                    RenderNode renderNode = hu3Var3.a;
+                    if (gu3Var2 != null) {
+                        gu3Var2.a(renderNode);
+                        gu3Var.a(gu3Var2.c[0]);
+                    } else {
+                        gu3Var.a(renderNode);
+                    }
+                    this.m = null;
+                    i4++;
+                }
+                i3++;
+            } else {
+                if (i4 <= 0) {
+                    return;
+                }
+                long s = sy6.s(sy6.s(0L, i), i2);
+                int i7 = 0;
+                boolean z2 = false;
+                while (true) {
+                    RenderNode[] renderNodeArr = this.f;
+                    if (i7 >= renderNodeArr.length) {
+                        break;
+                    }
+                    RenderNode renderNode2 = renderNodeArr[i7];
+                    s = sy6.s(s, renderNode2.getUniqueId());
+                    for (int i8 = 0; i8 < this.k; i8++) {
+                        hu3 hu3Var4 = (hu3) arrayList.get(i8);
+                        RenderNode d = d(i7, i8);
+                        Rect rect3 = hu3Var4.d;
+                        s = sy6.s(sy6.s(sy6.s(sy6.s(sy6.s(s, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                    }
+                    if (!renderNode2.hasDisplayList()) {
+                        z2 = true;
+                    }
+                    i7++;
+                }
+                if (s == this.g && !z2) {
+                    return;
+                }
+                this.g = s;
+                int i9 = 0;
+                while (true) {
+                    RenderNode[] renderNodeArr2 = this.f;
+                    if (i9 >= renderNodeArr2.length) {
+                        return;
+                    }
+                    RenderNode renderNode3 = renderNodeArr2[i9];
+                    renderNode3.setPosition(0, 0, i, i2);
+                    RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
+                    for (int i10 = 0; i10 < this.k; i10++) {
+                        hu3 hu3Var5 = (hu3) arrayList.get(i10);
+                        beginRecording2.save();
+                        Rect rect4 = hu3Var5.d;
+                        beginRecording2.translate(rect4.left, rect4.top);
+                        beginRecording2.drawRenderNode(d(i9, i10));
+                        beginRecording2.restore();
+                    }
+                    renderNode3.endRecording();
+                    i9++;
+                }
+            }
+        }
+    }
+
+    public final void f(float f, float f2) {
+        for (int i = 0; i < this.k; i++) {
+            hu3 hu3Var = (hu3) this.j.get(i);
+            hu3Var.b.b(f, f2);
+            gu3 gu3Var = hu3Var.c;
+            if (gu3Var != null) {
+                gu3Var.b(f, f2);
+            }
+        }
+    }
+
+    public final void g(int i, ArrayList arrayList) {
+        ArrayList arrayList2;
+        this.k = i;
+        while (true) {
+            int i2 = this.k;
+            arrayList2 = this.j;
+            if (i2 <= arrayList2.size()) {
+                break;
+            } else {
+                arrayList2.add(new hu3(this));
+            }
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            ((hu3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
+        }
+    }
+
+    public final void h(m65 m65Var) {
+        ArrayList arrayList;
+        this.k = m65Var.b;
+        while (true) {
+            int i = this.k;
+            arrayList = this.j;
+            if (i <= arrayList.size()) {
+                break;
+            } else {
+                arrayList.add(new hu3(this));
+            }
+        }
+        for (int i2 = 0; i2 < this.k; i2++) {
+            ((hu3) arrayList.get(i2)).a(m65Var.c(i2));
         }
     }
 }

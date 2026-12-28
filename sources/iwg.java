@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class iwg implements f68 {
-    public static final iwg a = new iwg();
+public final class iwg extends dxg {
+    public final int d;
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
+    public iwg(int i, byte[] bArr) {
+        super(bArr);
+        dxg.k(0, i, bArr.length);
+        this.d = i;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // dxg
+    public final byte c(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[i];
         }
-        throw null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // dxg
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override // dxg
+    public final int h() {
+        return this.d;
     }
 }

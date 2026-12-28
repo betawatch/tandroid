@@ -1,36 +1,53 @@
 // default package
 
-import java.util.Arrays;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class il0 {
-    public final int a;
-    public final CharSequence b;
+public final class il0 extends w60 {
+    public final WeakReference a;
 
-    public il0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+    public il0(kl0 kl0Var) {
+        this.a = new WeakReference(kl0Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof il0)) {
-            return false;
+    @Override // w60
+    public final void a(int i, CharSequence charSequence) {
+        WeakReference weakReference = this.a;
+        if (weakReference.get() == null || ((kl0) weakReference.get()).m || !((kl0) weakReference.get()).l) {
+            return;
         }
-        il0 il0Var = (il0) obj;
-        if (this.a != il0Var.a) {
-            return false;
+        kl0 kl0Var = (kl0) weakReference.get();
+        ok0 ok0Var = new ok0(i, charSequence);
+        hq7 hq7Var = kl0Var.q;
+        if (hq7Var == null) {
+            hq7Var = new hq7();
+            kl0Var.q = hq7Var;
         }
-        CharSequence charSequence = il0Var.b;
-        CharSequence charSequence2 = this.b;
-        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
-        String charSequence4 = charSequence != null ? charSequence.toString() : null;
-        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
+        kl0.f(hq7Var, ok0Var);
     }
 
-    public final int hashCode() {
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
+    @Override // w60
+    public final void b(el0 el0Var) {
+        WeakReference weakReference = this.a;
+        if (weakReference.get() == null || !((kl0) weakReference.get()).l) {
+            return;
+        }
+        int i = -1;
+        if (el0Var.b == -1) {
+            fl0 fl0Var = el0Var.a;
+            int c = ((kl0) weakReference.get()).c();
+            if ((c & 32767) != 0 && !rqg.b(c)) {
+                i = 2;
+            }
+            el0Var = new el0(fl0Var, i);
+        }
+        kl0 kl0Var = (kl0) weakReference.get();
+        hq7 hq7Var = kl0Var.p;
+        if (hq7Var == null) {
+            hq7Var = new hq7();
+            kl0Var.p = hq7Var;
+        }
+        kl0.f(hq7Var, el0Var);
     }
 }

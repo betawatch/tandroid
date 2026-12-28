@@ -1,30 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum hyd extends izd {
-    public hyd() {
-        super("Comment", 46);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hyd extends TLMethod {
+    public int hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return nbd.a(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        iwd iwdVar = swdVar.n;
-        char i = hn1Var.i();
-        if (i == 0) {
-            swdVar.m(this);
-            hn1Var.a();
-            iwdVar.e.append((char) 65533);
-        } else if (i == '-') {
-            swdVar.a(izd.o0);
-        } else {
-            if (i != 65535) {
-                iwdVar.e.append(hn1Var.g('-', 0));
-                return;
-            }
-            swdVar.l(this);
-            swdVar.i();
-            swdVar.c = izd.a;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getEmojiStickerGroups";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(500711669);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

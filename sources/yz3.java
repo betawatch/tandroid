@@ -1,30 +1,60 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class yz3 {
-    public static final yz3 a;
-    public static final yz3 b;
-    public static final yz3 c;
-    public static final /* synthetic */ yz3[] d;
+public final class yz3 extends vb6 {
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ Object r;
 
-    static {
-        yz3 yz3Var = new yz3("NONE", 0);
-        a = yz3Var;
-        yz3 yz3Var2 = new yz3("VERTICAL", 1);
-        b = yz3Var2;
-        yz3 yz3Var3 = new yz3("FULL", 2);
-        c = yz3Var3;
-        d = new yz3[]{yz3Var, yz3Var2, yz3Var3};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yz3(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
-    public static yz3 valueOf(String str) {
-        return (yz3) Enum.valueOf(yz3.class, str);
+    @Override // vb6, gg9
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((a04) obj).m3 = true;
+                break;
+            case 1:
+                ((t54) obj).j0 = true;
+                break;
+            case 4:
+                ((v9a) obj).B1 = true;
+                break;
+        }
     }
 
-    public static yz3[] values() {
-        return (yz3[]) d.clone();
+    @Override // vb6
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((a04) obj).m3 = false;
+                break;
+            case 1:
+                ((t54) obj).j0 = false;
+                break;
+            case 2:
+                ((m34) obj).R.j0 = false;
+                break;
+            case 3:
+                ((k8a) obj).R.B1 = false;
+                break;
+            case 4:
+                ((v9a) obj).B1 = false;
+                break;
+            default:
+                ((k8a) obj).R.B1 = false;
+                break;
+        }
     }
 }

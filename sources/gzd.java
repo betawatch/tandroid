@@ -1,34 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum gzd extends izd {
-    public gzd() {
-        super("TagOpen", 7);
+public final class gzd extends TLMethod {
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (kwb) TLObject.TLdeserialize("chatOnlines", -264117680 != i ? null : new kwb(), inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char i = hn1Var.i();
-        if (i == '!') {
-            swdVar.a(izd.k0);
-            return;
-        }
-        if (i == '/') {
-            swdVar.a(izd.n);
-            return;
-        }
-        if (i == '?') {
-            swdVar.a(izd.j0);
-            return;
-        }
-        if (hn1Var.o()) {
-            swdVar.d(true);
-            swdVar.c = izd.r;
-        } else {
-            swdVar.m(this);
-            swdVar.f('<');
-            swdVar.c = izd.a;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getOnlines";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1848369232);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

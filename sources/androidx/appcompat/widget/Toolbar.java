@@ -27,7 +27,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class Toolbar extends ViewGroup {
     public final int H;
@@ -36,7 +36,7 @@ public class Toolbar extends ViewGroup {
     public int K;
     public int L;
     public int M;
-    public z6a N;
+    public oy9 N;
     public int O;
     public int P;
     public final int Q;
@@ -48,26 +48,26 @@ public class Toolbar extends ViewGroup {
     public boolean W;
     public ActionMenuView a;
     public final ArrayList a0;
-    public rs b;
+    public es b;
     public final ArrayList b0;
-    public rs c;
+    public es c;
     public final int[] c0;
-    public ir d;
-    public final s63 d0;
-    public kr e;
+    public vq d;
+    public final bl2 d0;
+    public xq e;
     public ArrayList e0;
     public final Drawable f;
-    public final d79 f0;
-    public a0e g0;
+    public final x6b f0;
+    public mse g0;
     public final CharSequence h;
-    public e9 h0;
-    public vzd i0;
+    public c9 h0;
+    public hse i0;
     public boolean j0;
     public OnBackInvokedCallback k0;
     public OnBackInvokedDispatcher l0;
     public boolean m0;
-    public ir n;
-    public final e2b n0;
+    public vq n;
+    public final uaa n0;
     public View r;
     public Context s;
     public int w;
@@ -80,15 +80,15 @@ public class Toolbar extends ViewGroup {
         this.a0 = new ArrayList();
         this.b0 = new ArrayList();
         this.c0 = new int[2];
-        this.d0 = new s63(new tzd(this, (byte) 1));
+        this.d0 = new bl2(new fse(this, (byte) 1));
         this.e0 = new ArrayList();
-        this.f0 = new d79(this, (byte) 24);
-        this.n0 = new e2b((Object) this, (byte) 11);
+        this.f0 = new x6b((Object) this, (byte) 6);
+        this.n0 = new uaa((Object) this, (byte) 15);
         Context context2 = getContext();
-        int[] iArr = li9.x;
-        sg8 T = sg8.T(context2, attributeSet, iArr, R.attr.toolbarStyle);
-        dme.k(this, context, iArr, attributeSet, (TypedArray) T.c, R.attr.toolbarStyle);
-        TypedArray typedArray = (TypedArray) T.c;
+        int[] iArr = ka9.x;
+        wa7 L = wa7.L(context2, attributeSet, iArr, R.attr.toolbarStyle);
+        fef.k(this, context, iArr, attributeSet, (TypedArray) L.c, R.attr.toolbarStyle);
+        TypedArray typedArray = (TypedArray) L.c;
         this.x = typedArray.getResourceId(28, 0);
         this.y = typedArray.getResourceId(19, 0);
         this.Q = typedArray.getInteger(0, 8388627);
@@ -121,22 +121,22 @@ public class Toolbar extends ViewGroup {
         int dimensionPixelSize = typedArray.getDimensionPixelSize(7, 0);
         int dimensionPixelSize2 = typedArray.getDimensionPixelSize(8, 0);
         d();
-        z6a z6aVar = this.N;
-        z6aVar.h = false;
+        oy9 oy9Var = this.N;
+        oy9Var.h = false;
         if (dimensionPixelSize != Integer.MIN_VALUE) {
-            z6aVar.e = dimensionPixelSize;
-            z6aVar.a = dimensionPixelSize;
+            oy9Var.e = dimensionPixelSize;
+            oy9Var.a = dimensionPixelSize;
         }
         if (dimensionPixelSize2 != Integer.MIN_VALUE) {
-            z6aVar.f = dimensionPixelSize2;
-            z6aVar.b = dimensionPixelSize2;
+            oy9Var.f = dimensionPixelSize2;
+            oy9Var.b = dimensionPixelSize2;
         }
         if (dimensionPixelOffset6 != Integer.MIN_VALUE || dimensionPixelOffset7 != Integer.MIN_VALUE) {
-            z6aVar.a(dimensionPixelOffset6, dimensionPixelOffset7);
+            oy9Var.a(dimensionPixelOffset6, dimensionPixelOffset7);
         }
         this.O = typedArray.getDimensionPixelOffset(10, TLObject.FLAG_31);
         this.P = typedArray.getDimensionPixelOffset(6, TLObject.FLAG_31);
-        this.f = T.J(4);
+        this.f = L.z(4);
         this.h = typedArray.getText(3);
         CharSequence text = typedArray.getText(21);
         if (!TextUtils.isEmpty(text)) {
@@ -148,32 +148,32 @@ public class Toolbar extends ViewGroup {
         }
         this.s = getContext();
         setPopupTheme(typedArray.getResourceId(17, 0));
-        Drawable J = T.J(16);
-        if (J != null) {
-            setNavigationIcon(J);
+        Drawable z = L.z(16);
+        if (z != null) {
+            setNavigationIcon(z);
         }
         CharSequence text3 = typedArray.getText(15);
         if (!TextUtils.isEmpty(text3)) {
             setNavigationContentDescription(text3);
         }
-        Drawable J2 = T.J(11);
-        if (J2 != null) {
-            setLogo(J2);
+        Drawable z2 = L.z(11);
+        if (z2 != null) {
+            setLogo(z2);
         }
         CharSequence text4 = typedArray.getText(12);
         if (!TextUtils.isEmpty(text4)) {
             setLogoDescription(text4);
         }
         if (typedArray.hasValue(29)) {
-            setTitleTextColor(T.H(29));
+            setTitleTextColor(L.x(29));
         }
         if (typedArray.hasValue(20)) {
-            setSubtitleTextColor(T.H(20));
+            setSubtitleTextColor(L.x(20));
         }
         if (typedArray.hasValue(14)) {
             getMenuInflater().inflate(typedArray.getResourceId(14, 0), getMenu());
         }
-        T.X();
+        L.Q();
     }
 
     private ArrayList<MenuItem> getCurrentMenuItems() {
@@ -186,43 +186,43 @@ public class Toolbar extends ViewGroup {
     }
 
     private MenuInflater getMenuInflater() {
-        return new oyb(getContext());
+        return new xnb(getContext());
     }
 
-    public static wzd h() {
-        wzd wzdVar = new wzd(-2, -2);
-        wzdVar.b = (byte) 0;
-        wzdVar.a = 8388627;
-        return wzdVar;
+    public static ise h() {
+        ise iseVar = new ise(-2, -2);
+        iseVar.b = (byte) 0;
+        iseVar.a = 8388627;
+        return iseVar;
     }
 
-    public static wzd i(ViewGroup.LayoutParams layoutParams) {
-        boolean z = layoutParams instanceof wzd;
+    public static ise i(ViewGroup.LayoutParams layoutParams) {
+        boolean z = layoutParams instanceof ise;
         if (z) {
-            wzd wzdVar = (wzd) layoutParams;
-            wzd wzdVar2 = new wzd(wzdVar);
-            wzdVar2.b = (byte) 0;
-            wzdVar2.b = wzdVar.b;
-            return wzdVar2;
+            ise iseVar = (ise) layoutParams;
+            ise iseVar2 = new ise(iseVar);
+            iseVar2.b = (byte) 0;
+            iseVar2.b = iseVar.b;
+            return iseVar2;
         }
         if (z) {
-            wzd wzdVar3 = new wzd((wzd) layoutParams);
-            wzdVar3.b = (byte) 0;
-            return wzdVar3;
+            ise iseVar3 = new ise((ise) layoutParams);
+            iseVar3.b = (byte) 0;
+            return iseVar3;
         }
         if (!(layoutParams instanceof ViewGroup.MarginLayoutParams)) {
-            wzd wzdVar4 = new wzd(layoutParams);
-            wzdVar4.b = (byte) 0;
-            return wzdVar4;
+            ise iseVar4 = new ise(layoutParams);
+            iseVar4.b = (byte) 0;
+            return iseVar4;
         }
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
-        wzd wzdVar5 = new wzd(marginLayoutParams);
-        wzdVar5.b = (byte) 0;
-        ((ViewGroup.MarginLayoutParams) wzdVar5).leftMargin = marginLayoutParams.leftMargin;
-        ((ViewGroup.MarginLayoutParams) wzdVar5).topMargin = marginLayoutParams.topMargin;
-        ((ViewGroup.MarginLayoutParams) wzdVar5).rightMargin = marginLayoutParams.rightMargin;
-        ((ViewGroup.MarginLayoutParams) wzdVar5).bottomMargin = marginLayoutParams.bottomMargin;
-        return wzdVar5;
+        ise iseVar5 = new ise(marginLayoutParams);
+        iseVar5.b = (byte) 0;
+        ((ViewGroup.MarginLayoutParams) iseVar5).leftMargin = marginLayoutParams.leftMargin;
+        ((ViewGroup.MarginLayoutParams) iseVar5).topMargin = marginLayoutParams.topMargin;
+        ((ViewGroup.MarginLayoutParams) iseVar5).rightMargin = marginLayoutParams.rightMargin;
+        ((ViewGroup.MarginLayoutParams) iseVar5).bottomMargin = marginLayoutParams.bottomMargin;
+        return iseVar5;
     }
 
     public static int k(View view) {
@@ -236,7 +236,7 @@ public class Toolbar extends ViewGroup {
     }
 
     public final void a(int i, ArrayList arrayList) {
-        WeakHashMap weakHashMap = dme.a;
+        WeakHashMap weakHashMap = fef.a;
         boolean z = getLayoutDirection() == 1;
         int childCount = getChildCount();
         int absoluteGravity = Gravity.getAbsoluteGravity(i, getLayoutDirection());
@@ -244,10 +244,10 @@ public class Toolbar extends ViewGroup {
         if (!z) {
             for (int i2 = 0; i2 < childCount; i2++) {
                 View childAt = getChildAt(i2);
-                wzd wzdVar = (wzd) childAt.getLayoutParams();
-                if (wzdVar.b == 0 && s(childAt)) {
-                    int i3 = wzdVar.a;
-                    WeakHashMap weakHashMap2 = dme.a;
+                ise iseVar = (ise) childAt.getLayoutParams();
+                if (iseVar.b == 0 && s(childAt)) {
+                    int i3 = iseVar.a;
+                    WeakHashMap weakHashMap2 = fef.a;
                     int layoutDirection = getLayoutDirection();
                     int absoluteGravity2 = Gravity.getAbsoluteGravity(i3, layoutDirection) & 7;
                     if (absoluteGravity2 != 1 && absoluteGravity2 != 3 && absoluteGravity2 != 5) {
@@ -262,10 +262,10 @@ public class Toolbar extends ViewGroup {
         }
         for (int i4 = childCount - 1; i4 >= 0; i4--) {
             View childAt2 = getChildAt(i4);
-            wzd wzdVar2 = (wzd) childAt2.getLayoutParams();
-            if (wzdVar2.b == 0 && s(childAt2)) {
-                int i5 = wzdVar2.a;
-                WeakHashMap weakHashMap3 = dme.a;
+            ise iseVar2 = (ise) childAt2.getLayoutParams();
+            if (iseVar2.b == 0 && s(childAt2)) {
+                int i5 = iseVar2.a;
+                WeakHashMap weakHashMap3 = fef.a;
                 int layoutDirection2 = getLayoutDirection();
                 int absoluteGravity3 = Gravity.getAbsoluteGravity(i5, layoutDirection2) & 7;
                 if (absoluteGravity3 != 1 && absoluteGravity3 != 3 && absoluteGravity3 != 5) {
@@ -280,7 +280,7 @@ public class Toolbar extends ViewGroup {
 
     public final void b(View view, boolean z) {
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        wzd h = layoutParams == null ? h() : !checkLayoutParams(layoutParams) ? i(layoutParams) : (wzd) layoutParams;
+        ise h = layoutParams == null ? h() : !checkLayoutParams(layoutParams) ? i(layoutParams) : (ise) layoutParams;
         h.b = (byte) 1;
         if (!z || this.r == null) {
             addView(view, h);
@@ -292,35 +292,35 @@ public class Toolbar extends ViewGroup {
 
     public final void c() {
         if (this.n == null) {
-            ir irVar = new ir(getContext(), null, R.attr.toolbarNavigationButtonStyle);
-            this.n = irVar;
-            irVar.setImageDrawable(this.f);
+            vq vqVar = new vq(getContext(), null, R.attr.toolbarNavigationButtonStyle);
+            this.n = vqVar;
+            vqVar.setImageDrawable(this.f);
             this.n.setContentDescription(this.h);
-            wzd h = h();
-            h.a = (this.H & q28.w1) | 8388611;
+            ise h = h();
+            h.a = (this.H & yv7.w1) | 8388611;
             h.b = (byte) 2;
             this.n.setLayoutParams(h);
-            this.n.setOnClickListener(new h6(this, (byte) 16));
+            this.n.setOnClickListener(new g6(this, (byte) 18));
         }
     }
 
     @Override // android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return super.checkLayoutParams(layoutParams) && (layoutParams instanceof wzd);
+        return super.checkLayoutParams(layoutParams) && (layoutParams instanceof ise);
     }
 
     public final void d() {
         if (this.N == null) {
-            z6a z6aVar = new z6a();
-            z6aVar.a = 0;
-            z6aVar.b = 0;
-            z6aVar.c = TLObject.FLAG_31;
-            z6aVar.d = TLObject.FLAG_31;
-            z6aVar.e = 0;
-            z6aVar.f = 0;
-            z6aVar.g = false;
-            z6aVar.h = false;
-            this.N = z6aVar;
+            oy9 oy9Var = new oy9();
+            oy9Var.a = 0;
+            oy9Var.b = 0;
+            oy9Var.c = TLObject.FLAG_31;
+            oy9Var.d = TLObject.FLAG_31;
+            oy9Var.e = 0;
+            oy9Var.f = 0;
+            oy9Var.g = false;
+            oy9Var.h = false;
+            this.N = oy9Var;
         }
     }
 
@@ -328,12 +328,12 @@ public class Toolbar extends ViewGroup {
         f();
         ActionMenuView actionMenuView = this.a;
         if (actionMenuView.J == null) {
-            te7 te7Var = (te7) actionMenuView.getMenu();
+            j87 j87Var = (j87) actionMenuView.getMenu();
             if (this.i0 == null) {
-                this.i0 = new vzd(this);
+                this.i0 = new hse(this);
             }
             this.a.setExpandedActionViewsExclusive(true);
-            te7Var.b(this.i0, this.s);
+            j87Var.b(this.i0, this.s);
             t();
         }
     }
@@ -345,11 +345,11 @@ public class Toolbar extends ViewGroup {
             actionMenuView.setPopupTheme(this.w);
             this.a.setOnMenuItemClickListener(this.f0);
             ActionMenuView actionMenuView2 = this.a;
-            h8a h8aVar = new h8a((Object) this, (byte) 13);
+            afe afeVar = new afe(this, (byte) 3);
             actionMenuView2.getClass();
-            actionMenuView2.O = h8aVar;
-            wzd h = h();
-            h.a = (this.H & q28.w1) | 8388613;
+            actionMenuView2.O = afeVar;
+            ise h = h();
+            h.a = (this.H & yv7.w1) | 8388613;
             this.a.setLayoutParams(h);
             b(this.a, false);
         }
@@ -357,9 +357,9 @@ public class Toolbar extends ViewGroup {
 
     public final void g() {
         if (this.d == null) {
-            this.d = new ir(getContext(), null, R.attr.toolbarNavigationButtonStyle);
-            wzd h = h();
-            h.a = (this.H & q28.w1) | 8388611;
+            this.d = new vq(getContext(), null, R.attr.toolbarNavigationButtonStyle);
+            ise h = h();
+            h.a = (this.H & yv7.w1) | 8388611;
             this.d.setLayoutParams(h);
         }
     }
@@ -372,35 +372,35 @@ public class Toolbar extends ViewGroup {
     @Override // android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         Context context = getContext();
-        wzd wzdVar = new wzd(context, attributeSet);
-        wzdVar.a = 0;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, li9.b);
-        wzdVar.a = obtainStyledAttributes.getInt(0, 0);
+        ise iseVar = new ise(context, attributeSet);
+        iseVar.a = 0;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, ka9.b);
+        iseVar.a = obtainStyledAttributes.getInt(0, 0);
         obtainStyledAttributes.recycle();
-        wzdVar.b = (byte) 0;
-        return wzdVar;
+        iseVar.b = (byte) 0;
+        return iseVar;
     }
 
     public CharSequence getCollapseContentDescription() {
-        ir irVar = this.n;
-        if (irVar != null) {
-            return irVar.getContentDescription();
+        vq vqVar = this.n;
+        if (vqVar != null) {
+            return vqVar.getContentDescription();
         }
         return null;
     }
 
     public Drawable getCollapseIcon() {
-        ir irVar = this.n;
-        if (irVar != null) {
-            return irVar.getDrawable();
+        vq vqVar = this.n;
+        if (vqVar != null) {
+            return vqVar.getDrawable();
         }
         return null;
     }
 
     public int getContentInsetEnd() {
-        z6a z6aVar = this.N;
-        if (z6aVar != null) {
-            return z6aVar.g ? z6aVar.a : z6aVar.b;
+        oy9 oy9Var = this.N;
+        if (oy9Var != null) {
+            return oy9Var.g ? oy9Var.a : oy9Var.b;
         }
         return 0;
     }
@@ -411,25 +411,25 @@ public class Toolbar extends ViewGroup {
     }
 
     public int getContentInsetLeft() {
-        z6a z6aVar = this.N;
-        if (z6aVar != null) {
-            return z6aVar.a;
+        oy9 oy9Var = this.N;
+        if (oy9Var != null) {
+            return oy9Var.a;
         }
         return 0;
     }
 
     public int getContentInsetRight() {
-        z6a z6aVar = this.N;
-        if (z6aVar != null) {
-            return z6aVar.b;
+        oy9 oy9Var = this.N;
+        if (oy9Var != null) {
+            return oy9Var.b;
         }
         return 0;
     }
 
     public int getContentInsetStart() {
-        z6a z6aVar = this.N;
-        if (z6aVar != null) {
-            return z6aVar.g ? z6aVar.b : z6aVar.a;
+        oy9 oy9Var = this.N;
+        if (oy9Var != null) {
+            return oy9Var.g ? oy9Var.b : oy9Var.a;
         }
         return 0;
     }
@@ -440,18 +440,18 @@ public class Toolbar extends ViewGroup {
     }
 
     public int getCurrentContentInsetEnd() {
-        te7 te7Var;
+        j87 j87Var;
         ActionMenuView actionMenuView = this.a;
-        return (actionMenuView == null || (te7Var = actionMenuView.J) == null || !te7Var.hasVisibleItems()) ? getContentInsetEnd() : Math.max(getContentInsetEnd(), Math.max(this.P, 0));
+        return (actionMenuView == null || (j87Var = actionMenuView.J) == null || !j87Var.hasVisibleItems()) ? getContentInsetEnd() : Math.max(getContentInsetEnd(), Math.max(this.P, 0));
     }
 
     public int getCurrentContentInsetLeft() {
-        WeakHashMap weakHashMap = dme.a;
+        WeakHashMap weakHashMap = fef.a;
         return getLayoutDirection() == 1 ? getCurrentContentInsetEnd() : getCurrentContentInsetStart();
     }
 
     public int getCurrentContentInsetRight() {
-        WeakHashMap weakHashMap = dme.a;
+        WeakHashMap weakHashMap = fef.a;
         return getLayoutDirection() == 1 ? getCurrentContentInsetStart() : getCurrentContentInsetEnd();
     }
 
@@ -460,17 +460,17 @@ public class Toolbar extends ViewGroup {
     }
 
     public Drawable getLogo() {
-        kr krVar = this.e;
-        if (krVar != null) {
-            return krVar.getDrawable();
+        xq xqVar = this.e;
+        if (xqVar != null) {
+            return xqVar.getDrawable();
         }
         return null;
     }
 
     public CharSequence getLogoDescription() {
-        kr krVar = this.e;
-        if (krVar != null) {
-            return krVar.getContentDescription();
+        xq xqVar = this.e;
+        if (xqVar != null) {
+            return xqVar.getContentDescription();
         }
         return null;
     }
@@ -485,22 +485,22 @@ public class Toolbar extends ViewGroup {
     }
 
     public CharSequence getNavigationContentDescription() {
-        ir irVar = this.d;
-        if (irVar != null) {
-            return irVar.getContentDescription();
+        vq vqVar = this.d;
+        if (vqVar != null) {
+            return vqVar.getContentDescription();
         }
         return null;
     }
 
     public Drawable getNavigationIcon() {
-        ir irVar = this.d;
-        if (irVar != null) {
-            return irVar.getDrawable();
+        vq vqVar = this.d;
+        if (vqVar != null) {
+            return vqVar.getDrawable();
         }
         return null;
     }
 
-    public e9 getOuterActionMenuPresenter() {
+    public c9 getOuterActionMenuPresenter() {
         return this.h0;
     }
 
@@ -549,69 +549,69 @@ public class Toolbar extends ViewGroup {
         return this.b;
     }
 
-    public ze3 getWrapper() {
+    public dc3 getWrapper() {
         Drawable drawable;
-        a0e a0eVar = this.g0;
-        if (a0eVar == null) {
-            a0eVar = new a0e();
-            a0eVar.n = 0;
-            a0eVar.a = this;
-            a0eVar.h = getTitle();
-            a0eVar.i = getSubtitle();
-            a0eVar.g = a0eVar.h != null;
-            a0eVar.f = getNavigationIcon();
-            sg8 T = sg8.T(getContext(), null, li9.a, R.attr.actionBarStyle);
-            TypedArray typedArray = (TypedArray) T.c;
-            a0eVar.o = T.J(15);
+        mse mseVar = this.g0;
+        if (mseVar == null) {
+            mseVar = new mse();
+            mseVar.n = 0;
+            mseVar.a = this;
+            mseVar.h = getTitle();
+            mseVar.i = getSubtitle();
+            mseVar.g = mseVar.h != null;
+            mseVar.f = getNavigationIcon();
+            wa7 L = wa7.L(getContext(), null, ka9.a, R.attr.actionBarStyle);
+            TypedArray typedArray = (TypedArray) L.c;
+            mseVar.o = L.z(15);
             CharSequence text = typedArray.getText(27);
             if (!TextUtils.isEmpty(text)) {
-                a0eVar.g = true;
-                a0eVar.h = text;
-                if ((a0eVar.b & 8) != 0) {
+                mseVar.g = true;
+                mseVar.h = text;
+                if ((mseVar.b & 8) != 0) {
                     setTitle(text);
-                    if (a0eVar.g) {
-                        dme.m(getRootView(), text);
+                    if (mseVar.g) {
+                        fef.m(getRootView(), text);
                     }
                 }
             }
             CharSequence text2 = typedArray.getText(25);
             if (!TextUtils.isEmpty(text2)) {
-                a0eVar.i = text2;
-                if ((a0eVar.b & 8) != 0) {
+                mseVar.i = text2;
+                if ((mseVar.b & 8) != 0) {
                     setSubtitle(text2);
                 }
             }
-            Drawable J = T.J(20);
-            if (J != null) {
-                a0eVar.e = J;
-                a0eVar.c();
+            Drawable z = L.z(20);
+            if (z != null) {
+                mseVar.e = z;
+                mseVar.c();
             }
-            Drawable J2 = T.J(17);
-            if (J2 != null) {
-                a0eVar.d = J2;
-                a0eVar.c();
+            Drawable z2 = L.z(17);
+            if (z2 != null) {
+                mseVar.d = z2;
+                mseVar.c();
             }
-            if (a0eVar.f == null && (drawable = a0eVar.o) != null) {
-                a0eVar.f = drawable;
-                if ((a0eVar.b & 4) != 0) {
+            if (mseVar.f == null && (drawable = mseVar.o) != null) {
+                mseVar.f = drawable;
+                if ((mseVar.b & 4) != 0) {
                     setNavigationIcon(drawable);
                 } else {
                     setNavigationIcon((Drawable) null);
                 }
             }
-            a0eVar.a(typedArray.getInt(10, 0));
+            mseVar.a(typedArray.getInt(10, 0));
             int resourceId = typedArray.getResourceId(9, 0);
             if (resourceId != 0) {
                 View inflate = LayoutInflater.from(getContext()).inflate(resourceId, (ViewGroup) this, false);
-                View view = a0eVar.c;
-                if (view != null && (a0eVar.b & 16) != 0) {
+                View view = mseVar.c;
+                if (view != null && (mseVar.b & 16) != 0) {
                     removeView(view);
                 }
-                a0eVar.c = inflate;
-                if (inflate != null && (a0eVar.b & 16) != 0) {
+                mseVar.c = inflate;
+                if (inflate != null && (mseVar.b & 16) != 0) {
                     addView(inflate);
                 }
-                a0eVar.a(a0eVar.b | 16);
+                mseVar.a(mseVar.b | 16);
             }
             int layoutDimension = typedArray.getLayoutDimension(13, 0);
             if (layoutDimension > 0) {
@@ -631,64 +631,64 @@ public class Toolbar extends ViewGroup {
             if (resourceId2 != 0) {
                 Context context = getContext();
                 this.x = resourceId2;
-                rs rsVar = this.b;
-                if (rsVar != null) {
-                    rsVar.setTextAppearance(context, resourceId2);
+                es esVar = this.b;
+                if (esVar != null) {
+                    esVar.setTextAppearance(context, resourceId2);
                 }
             }
             int resourceId3 = typedArray.getResourceId(26, 0);
             if (resourceId3 != 0) {
                 Context context2 = getContext();
                 this.y = resourceId3;
-                rs rsVar2 = this.c;
-                if (rsVar2 != null) {
-                    rsVar2.setTextAppearance(context2, resourceId3);
+                es esVar2 = this.c;
+                if (esVar2 != null) {
+                    esVar2.setTextAppearance(context2, resourceId3);
                 }
             }
             int resourceId4 = typedArray.getResourceId(22, 0);
             if (resourceId4 != 0) {
                 setPopupTheme(resourceId4);
             }
-            T.X();
-            if (R.string.abc_action_bar_up_description != a0eVar.n) {
-                a0eVar.n = R.string.abc_action_bar_up_description;
+            L.Q();
+            if (R.string.abc_action_bar_up_description != mseVar.n) {
+                mseVar.n = R.string.abc_action_bar_up_description;
                 if (TextUtils.isEmpty(getNavigationContentDescription())) {
-                    int i = a0eVar.n;
-                    a0eVar.j = i != 0 ? getContext().getString(i) : null;
-                    a0eVar.b();
+                    int i = mseVar.n;
+                    mseVar.j = i != 0 ? getContext().getString(i) : null;
+                    mseVar.b();
                 }
             }
-            a0eVar.j = getNavigationContentDescription();
-            setNavigationOnClickListener(new mi3(a0eVar));
-            this.g0 = a0eVar;
+            mseVar.j = getNavigationContentDescription();
+            setNavigationOnClickListener(new sf3(mseVar));
+            this.g0 = mseVar;
         }
-        return a0eVar;
+        return mseVar;
     }
 
     public final int j(int i, View view) {
-        wzd wzdVar = (wzd) view.getLayoutParams();
+        ise iseVar = (ise) view.getLayoutParams();
         int measuredHeight = view.getMeasuredHeight();
         int i2 = i > 0 ? (measuredHeight - i) / 2 : 0;
-        int i3 = wzdVar.a & q28.w1;
+        int i3 = iseVar.a & yv7.w1;
         if (i3 != 16 && i3 != 48 && i3 != 80) {
-            i3 = this.Q & q28.w1;
+            i3 = this.Q & yv7.w1;
         }
         if (i3 == 48) {
             return getPaddingTop() - i2;
         }
         if (i3 == 80) {
-            return (((getHeight() - getPaddingBottom()) - measuredHeight) - ((ViewGroup.MarginLayoutParams) wzdVar).bottomMargin) - i2;
+            return (((getHeight() - getPaddingBottom()) - measuredHeight) - ((ViewGroup.MarginLayoutParams) iseVar).bottomMargin) - i2;
         }
         int paddingTop = getPaddingTop();
         int paddingBottom = getPaddingBottom();
         int height = getHeight();
         int i4 = (((height - paddingTop) - paddingBottom) - measuredHeight) / 2;
-        int i5 = ((ViewGroup.MarginLayoutParams) wzdVar).topMargin;
+        int i5 = ((ViewGroup.MarginLayoutParams) iseVar).topMargin;
         if (i4 < i5) {
             i4 = i5;
         } else {
             int i6 = (((height - paddingBottom) - measuredHeight) - i4) - paddingTop;
-            int i7 = ((ViewGroup.MarginLayoutParams) wzdVar).bottomMargin;
+            int i7 = ((ViewGroup.MarginLayoutParams) iseVar).bottomMargin;
             if (i6 < i7) {
                 i4 = Math.max(0, i4 - (i7 - i6));
             }
@@ -710,7 +710,7 @@ public class Toolbar extends ViewGroup {
         getMenuInflater();
         Iterator it = ((CopyOnWriteArrayList) this.d0.c).iterator();
         while (it.hasNext()) {
-            ((ty4) it.next()).a.k();
+            ((uu4) it.next()).a.k();
         }
         ArrayList<MenuItem> currentMenuItems2 = getCurrentMenuItems();
         currentMenuItems2.removeAll(currentMenuItems);
@@ -722,14 +722,14 @@ public class Toolbar extends ViewGroup {
     }
 
     public final int o(View view, int i, int i2, int[] iArr) {
-        wzd wzdVar = (wzd) view.getLayoutParams();
-        int i3 = ((ViewGroup.MarginLayoutParams) wzdVar).leftMargin - iArr[0];
+        ise iseVar = (ise) view.getLayoutParams();
+        int i3 = ((ViewGroup.MarginLayoutParams) iseVar).leftMargin - iArr[0];
         int max = Math.max(0, i3) + i;
         iArr[0] = Math.max(0, -i3);
         int j = j(i2, view);
         int measuredWidth = view.getMeasuredWidth();
         view.layout(max, j, max + measuredWidth, view.getMeasuredHeight() + j);
-        return measuredWidth + ((ViewGroup.MarginLayoutParams) wzdVar).rightMargin + max;
+        return measuredWidth + ((ViewGroup.MarginLayoutParams) iseVar).rightMargin + max;
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -795,7 +795,7 @@ public class Toolbar extends ViewGroup {
         boolean s2;
         boolean z2;
         int i7;
-        rs rsVar;
+        es esVar;
         int size;
         int i8;
         int i9;
@@ -812,7 +812,7 @@ public class Toolbar extends ViewGroup {
         int i16;
         int i17;
         int i18;
-        WeakHashMap weakHashMap = dme.a;
+        WeakHashMap weakHashMap = fef.a;
         boolean z3 = getLayoutDirection() == 1;
         int width = getWidth();
         int height = getHeight();
@@ -827,16 +827,16 @@ public class Toolbar extends ViewGroup {
         int minimumHeight = getMinimumHeight();
         int min = minimumHeight >= 0 ? Math.min(minimumHeight, i4 - i2) : 0;
         if (s(this.d)) {
-            ir irVar = this.d;
+            vq vqVar = this.d;
             if (z3) {
-                i6 = p(irVar, i19, min, iArr);
+                i6 = p(vqVar, i19, min, iArr);
                 i5 = paddingLeft;
                 if (s(this.n)) {
-                    ir irVar2 = this.n;
+                    vq vqVar2 = this.n;
                     if (z3) {
-                        i6 = p(irVar2, i6, min, iArr);
+                        i6 = p(vqVar2, i6, min, iArr);
                     } else {
-                        i5 = o(irVar2, i5, min, iArr);
+                        i5 = o(vqVar2, i5, min, iArr);
                     }
                 }
                 if (s(this.a)) {
@@ -862,11 +862,11 @@ public class Toolbar extends ViewGroup {
                     }
                 }
                 if (s(this.e)) {
-                    kr krVar = this.e;
+                    xq xqVar = this.e;
                     if (z3) {
-                        min2 = p(krVar, min2, min, iArr);
+                        min2 = p(xqVar, min2, min, iArr);
                     } else {
-                        max = o(krVar, max, min, iArr);
+                        max = o(xqVar, max, min, iArr);
                     }
                 }
                 s = s(this.b);
@@ -875,17 +875,17 @@ public class Toolbar extends ViewGroup {
                     z2 = z3;
                     i7 = 0;
                 } else {
-                    wzd wzdVar = (wzd) this.b.getLayoutParams();
+                    ise iseVar = (ise) this.b.getLayoutParams();
                     z2 = z3;
-                    i7 = this.b.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) wzdVar).topMargin + ((ViewGroup.MarginLayoutParams) wzdVar).bottomMargin;
+                    i7 = this.b.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) iseVar).topMargin + ((ViewGroup.MarginLayoutParams) iseVar).bottomMargin;
                 }
                 if (s2) {
-                    wzd wzdVar2 = (wzd) this.c.getLayoutParams();
-                    i7 = this.c.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) wzdVar2).topMargin + ((ViewGroup.MarginLayoutParams) wzdVar2).bottomMargin + i7;
+                    ise iseVar2 = (ise) this.c.getLayoutParams();
+                    i7 = this.c.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) iseVar2).topMargin + ((ViewGroup.MarginLayoutParams) iseVar2).bottomMargin + i7;
                 }
                 if (s) {
                     if (s2) {
-                        rsVar = this.c;
+                        esVar = this.c;
                     }
                     ArrayList arrayList = this.a0;
                     a(3, arrayList);
@@ -908,10 +908,10 @@ public class Toolbar extends ViewGroup {
                     int i23 = 0;
                     while (i11 < size3) {
                         View view2 = (View) arrayList.get(i11);
-                        wzd wzdVar3 = (wzd) view2.getLayoutParams();
+                        ise iseVar3 = (ise) view2.getLayoutParams();
                         int i24 = i21;
-                        int i25 = ((ViewGroup.MarginLayoutParams) wzdVar3).leftMargin - i22;
-                        int i26 = ((ViewGroup.MarginLayoutParams) wzdVar3).rightMargin - i24;
+                        int i25 = ((ViewGroup.MarginLayoutParams) iseVar3).leftMargin - i22;
+                        int i26 = ((ViewGroup.MarginLayoutParams) iseVar3).rightMargin - i24;
                         int max2 = Math.max(0, i25);
                         int max3 = Math.max(0, i26);
                         int max4 = Math.max(0, -i25);
@@ -932,49 +932,49 @@ public class Toolbar extends ViewGroup {
                     }
                     arrayList.clear();
                 }
-                rsVar = this.b;
-                rs rsVar2 = !s2 ? this.c : this.b;
-                wzd wzdVar4 = (wzd) rsVar.getLayoutParams();
-                wzd wzdVar5 = (wzd) rsVar2.getLayoutParams();
+                esVar = this.b;
+                es esVar2 = !s2 ? this.c : this.b;
+                ise iseVar4 = (ise) esVar.getLayoutParams();
+                ise iseVar5 = (ise) esVar2.getLayoutParams();
                 int i28 = i7;
                 boolean z4 = (!s && this.b.getMeasuredWidth() > 0) || (s2 && this.c.getMeasuredWidth() > 0);
-                i14 = this.Q & q28.w1;
+                i14 = this.Q & yv7.w1;
                 int i29 = max;
                 if (i14 != 48) {
-                    paddingTop = getPaddingTop() + ((ViewGroup.MarginLayoutParams) wzdVar4).topMargin + this.L;
+                    paddingTop = getPaddingTop() + ((ViewGroup.MarginLayoutParams) iseVar4).topMargin + this.L;
                 } else if (i14 != 80) {
                     int i30 = (((height - paddingTop2) - paddingBottom) - i28) / 2;
-                    int i31 = ((ViewGroup.MarginLayoutParams) wzdVar4).topMargin + this.L;
+                    int i31 = ((ViewGroup.MarginLayoutParams) iseVar4).topMargin + this.L;
                     if (i30 < i31) {
                         i30 = i31;
                     } else {
                         int i32 = (((height - paddingBottom) - i28) - i30) - paddingTop2;
-                        int i33 = ((ViewGroup.MarginLayoutParams) wzdVar4).bottomMargin;
+                        int i33 = ((ViewGroup.MarginLayoutParams) iseVar4).bottomMargin;
                         int i34 = this.M;
                         if (i32 < i33 + i34) {
-                            i30 = Math.max(0, i30 - ((((ViewGroup.MarginLayoutParams) wzdVar5).bottomMargin + i34) - i32));
+                            i30 = Math.max(0, i30 - ((((ViewGroup.MarginLayoutParams) iseVar5).bottomMargin + i34) - i32));
                         }
                     }
                     paddingTop = paddingTop2 + i30;
                 } else {
-                    paddingTop = (((height - paddingBottom) - ((ViewGroup.MarginLayoutParams) wzdVar5).bottomMargin) - this.M) - i28;
+                    paddingTop = (((height - paddingBottom) - ((ViewGroup.MarginLayoutParams) iseVar5).bottomMargin) - this.M) - i28;
                 }
                 if (z2) {
                     int i35 = (z4 ? this.J : 0) - iArr[0];
                     max = Math.max(0, i35) + i29;
                     iArr[0] = Math.max(0, -i35);
                     if (s) {
-                        wzd wzdVar6 = (wzd) this.b.getLayoutParams();
+                        ise iseVar6 = (ise) this.b.getLayoutParams();
                         int measuredWidth = this.b.getMeasuredWidth() + max;
                         int measuredHeight = this.b.getMeasuredHeight() + paddingTop;
                         this.b.layout(max, paddingTop, measuredWidth, measuredHeight);
                         i15 = measuredWidth + this.K;
-                        paddingTop = measuredHeight + ((ViewGroup.MarginLayoutParams) wzdVar6).bottomMargin;
+                        paddingTop = measuredHeight + ((ViewGroup.MarginLayoutParams) iseVar6).bottomMargin;
                     } else {
                         i15 = max;
                     }
                     if (s2) {
-                        int i36 = paddingTop + ((ViewGroup.MarginLayoutParams) ((wzd) this.c.getLayoutParams())).topMargin;
+                        int i36 = paddingTop + ((ViewGroup.MarginLayoutParams) ((ise) this.c.getLayoutParams())).topMargin;
                         int measuredWidth2 = this.c.getMeasuredWidth() + max;
                         this.c.layout(max, i36, measuredWidth2, this.c.getMeasuredHeight() + i36);
                         i16 = measuredWidth2 + this.K;
@@ -989,17 +989,17 @@ public class Toolbar extends ViewGroup {
                     min2 -= Math.max(0, i37);
                     iArr[1] = Math.max(0, -i37);
                     if (s) {
-                        wzd wzdVar7 = (wzd) this.b.getLayoutParams();
+                        ise iseVar7 = (ise) this.b.getLayoutParams();
                         int measuredWidth3 = min2 - this.b.getMeasuredWidth();
                         int measuredHeight2 = this.b.getMeasuredHeight() + paddingTop;
                         this.b.layout(measuredWidth3, paddingTop, min2, measuredHeight2);
                         i17 = measuredWidth3 - this.K;
-                        paddingTop = measuredHeight2 + ((ViewGroup.MarginLayoutParams) wzdVar7).bottomMargin;
+                        paddingTop = measuredHeight2 + ((ViewGroup.MarginLayoutParams) iseVar7).bottomMargin;
                     } else {
                         i17 = min2;
                     }
                     if (s2) {
-                        int i38 = paddingTop + ((ViewGroup.MarginLayoutParams) ((wzd) this.c.getLayoutParams())).topMargin;
+                        int i38 = paddingTop + ((ViewGroup.MarginLayoutParams) ((ise) this.c.getLayoutParams())).topMargin;
                         this.c.layout(min2 - this.c.getMeasuredWidth(), i38, min2, this.c.getMeasuredHeight() + i38);
                         i18 = min2 - this.K;
                     } else {
@@ -1038,7 +1038,7 @@ public class Toolbar extends ViewGroup {
                 }
                 arrayList2.clear();
             }
-            i5 = o(irVar, paddingLeft, min, iArr);
+            i5 = o(vqVar, paddingLeft, min, iArr);
         } else {
             i5 = paddingLeft;
         }
@@ -1067,12 +1067,12 @@ public class Toolbar extends ViewGroup {
         }
         if (!s2) {
         }
-        wzd wzdVar42 = (wzd) rsVar.getLayoutParams();
-        wzd wzdVar52 = (wzd) rsVar2.getLayoutParams();
+        ise iseVar42 = (ise) esVar.getLayoutParams();
+        ise iseVar52 = (ise) esVar2.getLayoutParams();
         int i282 = i7;
         if (s) {
         }
-        i14 = this.Q & q28.w1;
+        i14 = this.Q & yv7.w1;
         int i292 = max6;
         if (i14 != 48) {
         }
@@ -1116,7 +1116,7 @@ public class Toolbar extends ViewGroup {
         int i7;
         int i8;
         int i9;
-        boolean a = aoe.a(this);
+        boolean a = dgf.a(this);
         int i10 = !a ? 1 : 0;
         int i11 = 0;
         if (s(this.d)) {
@@ -1164,7 +1164,7 @@ public class Toolbar extends ViewGroup {
         int childCount = getChildCount();
         for (int i12 = 0; i12 < childCount; i12++) {
             View childAt = getChildAt(i12);
-            if (((wzd) childAt.getLayoutParams()).b == 0 && s(childAt)) {
+            if (((ise) childAt.getLayoutParams()).b == 0 && s(childAt)) {
                 max3 += q(childAt, i, max3, i2, 0, iArr);
                 int max4 = Math.max(i4, l(childAt) + childAt.getMeasuredHeight());
                 i5 = View.combineMeasuredStates(i5, childAt.getMeasuredState());
@@ -1213,22 +1213,22 @@ public class Toolbar extends ViewGroup {
     @Override // android.view.View
     public final void onRestoreInstanceState(Parcelable parcelable) {
         MenuItem findItem;
-        if (!(parcelable instanceof yzd)) {
+        if (!(parcelable instanceof kse)) {
             super.onRestoreInstanceState(parcelable);
             return;
         }
-        yzd yzdVar = (yzd) parcelable;
-        super.onRestoreInstanceState(yzdVar.a);
+        kse kseVar = (kse) parcelable;
+        super.onRestoreInstanceState(kseVar.a);
         ActionMenuView actionMenuView = this.a;
-        te7 te7Var = actionMenuView != null ? actionMenuView.J : null;
-        int i = yzdVar.c;
-        if (i != 0 && this.i0 != null && te7Var != null && (findItem = te7Var.findItem(i)) != null) {
+        j87 j87Var = actionMenuView != null ? actionMenuView.J : null;
+        int i = kseVar.c;
+        if (i != 0 && this.i0 != null && j87Var != null && (findItem = j87Var.findItem(i)) != null) {
             findItem.expandActionView();
         }
-        if (yzdVar.d) {
-            e2b e2bVar = this.n0;
-            removeCallbacks(e2bVar);
-            post(e2bVar);
+        if (kseVar.d) {
+            uaa uaaVar = this.n0;
+            removeCallbacks(uaaVar);
+            post(uaaVar);
         }
     }
 
@@ -1236,54 +1236,54 @@ public class Toolbar extends ViewGroup {
     public final void onRtlPropertiesChanged(int i) {
         super.onRtlPropertiesChanged(i);
         d();
-        z6a z6aVar = this.N;
+        oy9 oy9Var = this.N;
         boolean z = i == 1;
-        if (z == z6aVar.g) {
+        if (z == oy9Var.g) {
             return;
         }
-        z6aVar.g = z;
-        if (!z6aVar.h) {
-            z6aVar.a = z6aVar.e;
-            z6aVar.b = z6aVar.f;
+        oy9Var.g = z;
+        if (!oy9Var.h) {
+            oy9Var.a = oy9Var.e;
+            oy9Var.b = oy9Var.f;
             return;
         }
         if (z) {
-            int i2 = z6aVar.d;
+            int i2 = oy9Var.d;
             if (i2 == Integer.MIN_VALUE) {
-                i2 = z6aVar.e;
+                i2 = oy9Var.e;
             }
-            z6aVar.a = i2;
-            int i3 = z6aVar.c;
+            oy9Var.a = i2;
+            int i3 = oy9Var.c;
             if (i3 == Integer.MIN_VALUE) {
-                i3 = z6aVar.f;
+                i3 = oy9Var.f;
             }
-            z6aVar.b = i3;
+            oy9Var.b = i3;
             return;
         }
-        int i4 = z6aVar.c;
+        int i4 = oy9Var.c;
         if (i4 == Integer.MIN_VALUE) {
-            i4 = z6aVar.e;
+            i4 = oy9Var.e;
         }
-        z6aVar.a = i4;
-        int i5 = z6aVar.d;
+        oy9Var.a = i4;
+        int i5 = oy9Var.d;
         if (i5 == Integer.MIN_VALUE) {
-            i5 = z6aVar.f;
+            i5 = oy9Var.f;
         }
-        z6aVar.b = i5;
+        oy9Var.b = i5;
     }
 
     @Override // android.view.View
     public final Parcelable onSaveInstanceState() {
-        e9 e9Var;
-        xe7 xe7Var;
-        yzd yzdVar = new yzd(super.onSaveInstanceState());
-        vzd vzdVar = this.i0;
-        if (vzdVar != null && (xe7Var = vzdVar.b) != null) {
-            yzdVar.c = xe7Var.a;
+        c9 c9Var;
+        n87 n87Var;
+        kse kseVar = new kse(super.onSaveInstanceState());
+        hse hseVar = this.i0;
+        if (hseVar != null && (n87Var = hseVar.b) != null) {
+            kseVar.c = n87Var.a;
         }
         ActionMenuView actionMenuView = this.a;
-        yzdVar.d = (actionMenuView == null || (e9Var = actionMenuView.N) == null || !e9Var.f()) ? false : true;
-        return yzdVar;
+        kseVar.d = (actionMenuView == null || (c9Var = actionMenuView.N) == null || !c9Var.g()) ? false : true;
+        return kseVar;
     }
 
     @Override // android.view.View
@@ -1306,14 +1306,14 @@ public class Toolbar extends ViewGroup {
     }
 
     public final int p(View view, int i, int i2, int[] iArr) {
-        wzd wzdVar = (wzd) view.getLayoutParams();
-        int i3 = ((ViewGroup.MarginLayoutParams) wzdVar).rightMargin - iArr[1];
+        ise iseVar = (ise) view.getLayoutParams();
+        int i3 = ((ViewGroup.MarginLayoutParams) iseVar).rightMargin - iArr[1];
         int max = i - Math.max(0, i3);
         iArr[1] = Math.max(0, -i3);
         int j = j(i2, view);
         int measuredWidth = view.getMeasuredWidth();
         view.layout(max - measuredWidth, j, max, view.getMeasuredHeight() + j);
-        return max - (measuredWidth + ((ViewGroup.MarginLayoutParams) wzdVar).leftMargin);
+        return max - (measuredWidth + ((ViewGroup.MarginLayoutParams) iseVar).leftMargin);
     }
 
     public final int q(View view, int i, int i2, int i3, int i4, int[] iArr) {
@@ -1356,9 +1356,9 @@ public class Toolbar extends ViewGroup {
         if (!TextUtils.isEmpty(charSequence)) {
             c();
         }
-        ir irVar = this.n;
-        if (irVar != null) {
-            irVar.setContentDescription(charSequence);
+        vq vqVar = this.n;
+        if (vqVar != null) {
+            vqVar.setContentDescription(charSequence);
         }
     }
 
@@ -1367,9 +1367,9 @@ public class Toolbar extends ViewGroup {
             c();
             this.n.setImageDrawable(drawable);
         } else {
-            ir irVar = this.n;
-            if (irVar != null) {
-                irVar.setImageDrawable(this.f);
+            vq vqVar = this.n;
+            if (vqVar != null) {
+                vqVar.setImageDrawable(this.f);
             }
         }
     }
@@ -1404,32 +1404,32 @@ public class Toolbar extends ViewGroup {
     }
 
     public void setLogo(Drawable drawable) {
-        kr krVar = this.e;
+        xq xqVar = this.e;
         if (drawable != null) {
-            if (krVar == null) {
-                krVar = new kr(getContext(), null, 0);
-                this.e = krVar;
+            if (xqVar == null) {
+                xqVar = new xq(getContext(), null, 0);
+                this.e = xqVar;
             }
-            if (!n(krVar)) {
+            if (!n(xqVar)) {
                 b(this.e, true);
             }
-        } else if (krVar != null && n(krVar)) {
+        } else if (xqVar != null && n(xqVar)) {
             removeView(this.e);
             this.b0.remove(this.e);
         }
-        kr krVar2 = this.e;
-        if (krVar2 != null) {
-            krVar2.setImageDrawable(drawable);
+        xq xqVar2 = this.e;
+        if (xqVar2 != null) {
+            xqVar2.setImageDrawable(drawable);
         }
     }
 
     public void setLogoDescription(CharSequence charSequence) {
         if (!TextUtils.isEmpty(charSequence) && this.e == null) {
-            this.e = new kr(getContext(), null, 0);
+            this.e = new xq(getContext(), null, 0);
         }
-        kr krVar = this.e;
-        if (krVar != null) {
-            krVar.setContentDescription(charSequence);
+        xq xqVar = this.e;
+        if (xqVar != null) {
+            xqVar.setContentDescription(charSequence);
         }
     }
 
@@ -1437,10 +1437,10 @@ public class Toolbar extends ViewGroup {
         if (!TextUtils.isEmpty(charSequence)) {
             g();
         }
-        ir irVar = this.d;
-        if (irVar != null) {
-            irVar.setContentDescription(charSequence);
-            f8h.a(this.d, charSequence);
+        vq vqVar = this.d;
+        if (vqVar != null) {
+            vqVar.setContentDescription(charSequence);
+            p0i.a(this.d, charSequence);
         }
     }
 
@@ -1451,15 +1451,15 @@ public class Toolbar extends ViewGroup {
                 b(this.d, true);
             }
         } else {
-            ir irVar = this.d;
-            if (irVar != null && n(irVar)) {
+            vq vqVar = this.d;
+            if (vqVar != null && n(vqVar)) {
                 removeView(this.d);
                 this.b0.remove(this.d);
             }
         }
-        ir irVar2 = this.d;
-        if (irVar2 != null) {
-            irVar2.setImageDrawable(drawable);
+        vq vqVar2 = this.d;
+        if (vqVar2 != null) {
+            vqVar2.setImageDrawable(drawable);
         }
     }
 
@@ -1486,13 +1486,13 @@ public class Toolbar extends ViewGroup {
 
     public void setSubtitle(CharSequence charSequence) {
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        rs rsVar = this.c;
+        es esVar = this.c;
         if (!isEmpty) {
-            if (rsVar == null) {
+            if (esVar == null) {
                 Context context = getContext();
-                rs rsVar2 = new rs(context, null);
-                this.c = rsVar2;
-                rsVar2.setSingleLine();
+                es esVar2 = new es(context, null);
+                this.c = esVar2;
+                esVar2.setSingleLine();
                 this.c.setEllipsize(TextUtils.TruncateAt.END);
                 int i = this.y;
                 if (i != 0) {
@@ -1506,34 +1506,34 @@ public class Toolbar extends ViewGroup {
             if (!n(this.c)) {
                 b(this.c, true);
             }
-        } else if (rsVar != null && n(rsVar)) {
+        } else if (esVar != null && n(esVar)) {
             removeView(this.c);
             this.b0.remove(this.c);
         }
-        rs rsVar3 = this.c;
-        if (rsVar3 != null) {
-            rsVar3.setText(charSequence);
+        es esVar3 = this.c;
+        if (esVar3 != null) {
+            esVar3.setText(charSequence);
         }
         this.S = charSequence;
     }
 
     public void setSubtitleTextColor(ColorStateList colorStateList) {
         this.U = colorStateList;
-        rs rsVar = this.c;
-        if (rsVar != null) {
-            rsVar.setTextColor(colorStateList);
+        es esVar = this.c;
+        if (esVar != null) {
+            esVar.setTextColor(colorStateList);
         }
     }
 
     public void setTitle(CharSequence charSequence) {
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        rs rsVar = this.b;
+        es esVar = this.b;
         if (!isEmpty) {
-            if (rsVar == null) {
+            if (esVar == null) {
                 Context context = getContext();
-                rs rsVar2 = new rs(context, null);
-                this.b = rsVar2;
-                rsVar2.setSingleLine();
+                es esVar2 = new es(context, null);
+                this.b = esVar2;
+                esVar2.setSingleLine();
                 this.b.setEllipsize(TextUtils.TruncateAt.END);
                 int i = this.x;
                 if (i != 0) {
@@ -1547,13 +1547,13 @@ public class Toolbar extends ViewGroup {
             if (!n(this.b)) {
                 b(this.b, true);
             }
-        } else if (rsVar != null && n(rsVar)) {
+        } else if (esVar != null && n(esVar)) {
             removeView(this.b);
             this.b0.remove(this.b);
         }
-        rs rsVar3 = this.b;
-        if (rsVar3 != null) {
-            rsVar3.setText(charSequence);
+        es esVar3 = this.b;
+        if (esVar3 != null) {
+            esVar3.setText(charSequence);
         }
         this.R = charSequence;
     }
@@ -1580,9 +1580,9 @@ public class Toolbar extends ViewGroup {
 
     public void setTitleTextColor(ColorStateList colorStateList) {
         this.T = colorStateList;
-        rs rsVar = this.b;
-        if (rsVar != null) {
-            rsVar.setTextColor(colorStateList);
+        es esVar = this.b;
+        if (esVar != null) {
+            esVar.setTextColor(colorStateList);
         }
     }
 
@@ -1596,17 +1596,17 @@ public class Toolbar extends ViewGroup {
         if (Build.VERSION.SDK_INT < 33) {
             return;
         }
-        OnBackInvokedDispatcher a = uzd.a(this);
-        vzd vzdVar = this.i0;
+        OnBackInvokedDispatcher a = gse.a(this);
+        hse hseVar = this.i0;
         byte b = 0;
-        if (vzdVar != null && vzdVar.b != null && a != null) {
-            WeakHashMap weakHashMap = dme.a;
+        if (hseVar != null && hseVar.b != null && a != null) {
+            WeakHashMap weakHashMap = fef.a;
             if (isAttachedToWindow() && this.m0) {
                 z = true;
                 OnBackInvokedDispatcher onBackInvokedDispatcher = this.l0;
                 if (z) {
                     if (onBackInvokedDispatcher != null) {
-                        uzd.d(onBackInvokedDispatcher, this.k0);
+                        gse.d(onBackInvokedDispatcher, this.k0);
                         this.l0 = null;
                         return;
                     }
@@ -1615,10 +1615,10 @@ public class Toolbar extends ViewGroup {
                 if (onBackInvokedDispatcher == null) {
                     OnBackInvokedCallback onBackInvokedCallback = this.k0;
                     if (onBackInvokedCallback == null) {
-                        onBackInvokedCallback = uzd.b(new tzd(this, b));
+                        onBackInvokedCallback = gse.b(new fse(this, b));
                         this.k0 = onBackInvokedCallback;
                     }
-                    uzd.c(a, onBackInvokedCallback);
+                    gse.c(a, onBackInvokedCallback);
                     this.l0 = a;
                     return;
                 }
@@ -1644,14 +1644,14 @@ public class Toolbar extends ViewGroup {
     }
 
     public void setCollapseIcon(int i) {
-        setCollapseIcon(gxf.a(getContext(), i));
+        setCollapseIcon(ypg.a(getContext(), i));
     }
 
     public void setNavigationContentDescription(int i) {
         setNavigationContentDescription(i != 0 ? getContext().getText(i) : null);
     }
 
-    public void setOnMenuItemClickListener(xzd xzdVar) {
+    public void setOnMenuItemClickListener(jse jseVar) {
     }
 
     @Override // android.view.ViewGroup
@@ -1664,11 +1664,11 @@ public class Toolbar extends ViewGroup {
     }
 
     public void setNavigationIcon(int i) {
-        setNavigationIcon(gxf.a(getContext(), i));
+        setNavigationIcon(ypg.a(getContext(), i));
     }
 
     public void setLogo(int i) {
-        setLogo(gxf.a(getContext(), i));
+        setLogo(ypg.a(getContext(), i));
     }
 
     public void setSubtitle(int i) {

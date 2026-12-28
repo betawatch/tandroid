@@ -1,42 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class bk1 {
+    public final int a;
+    public final int b;
+    public final float[] c;
+    public final boolean d;
+    public final boolean e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class bk1 extends pia {
-    public final /* synthetic */ wj1 i2;
-    public final /* synthetic */ gia[] j2;
-    public final /* synthetic */ tk1 k2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bk1(tk1 tk1Var, tk1 tk1Var2, Activity activity, Integer num, int i, bqd bqdVar, int i2, int i3, wj1 wj1Var, gia[] giaVarArr) {
-        super(tk1Var2, activity, true, num, i, true, bqdVar, i2, i3);
-        this.k2 = tk1Var;
-        this.i2 = wj1Var;
-        this.j2 = giaVarArr;
-    }
-
-    @Override // pia
-    public final long getDialogId() {
-        return this.k2.a;
-    }
-
-    @Override // pia
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // pia
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
-        gia giaVar = this.j2[0];
-        if (giaVar != null) {
-            this.k2.U = null;
-            giaVar.dismiss();
+    public bk1(int i, int i2, float[] fArr) {
+        boolean z = false;
+        evh.e("Input channel count must be positive.", i > 0);
+        evh.e("Output channel count must be positive.", i2 > 0);
+        evh.e("Coefficient array length is invalid.", fArr.length == i * i2);
+        this.a = i;
+        this.b = i2;
+        for (int i3 = 0; i3 < fArr.length; i3++) {
+            if (fArr[i3] < 0.0f) {
+                ji6.l(rh4.p(i3, "Coefficient at index ", " is negative."));
+                throw null;
+            }
         }
+        this.c = fArr;
+        int i4 = 0;
+        boolean z2 = true;
+        boolean z3 = true;
+        boolean z4 = true;
+        while (i4 < i) {
+            int i5 = 0;
+            while (i5 < i2) {
+                float f = this.c[(this.b * i4) + i5];
+                boolean z5 = i4 == i5;
+                if (f != 1.0f && z5) {
+                    z4 = false;
+                }
+                if (f != 0.0f) {
+                    z2 = false;
+                    if (!z5) {
+                        z3 = false;
+                    }
+                }
+                i5++;
+            }
+            i4++;
+        }
+        this.d = z2;
+        if (this.a == this.b && z3 && z4) {
+            z = true;
+        }
+        this.e = z;
+    }
+
+    public static bk1 a(int i, int i2) {
+        float[] fArr;
+        if (i == i2) {
+            fArr = new float[i2 * i2];
+            for (int i3 = 0; i3 < i2; i3++) {
+                fArr[(i2 * i3) + i3] = 1.0f;
+            }
+        } else if (i == 1 && i2 == 2) {
+            fArr = new float[]{1.0f, 1.0f};
+        } else {
+            if (i != 2 || i2 != 1) {
+                throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+            }
+            fArr = new float[]{0.5f, 0.5f};
+        }
+        return new bk1(i, i2, fArr);
     }
 }

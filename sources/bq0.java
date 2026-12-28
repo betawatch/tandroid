@@ -1,45 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bq0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Chat b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ ege e;
+public final class bq0 extends gq6 {
+    public final /* synthetic */ byte n;
 
-    public /* synthetic */ bq0(TLRPC.Chat chat, int i, ArrayList arrayList, ege egeVar, byte b) {
-        this.a = b;
-        this.b = chat;
-        this.c = i;
-        this.d = arrayList;
-        this.e = egeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bq0(Context context, wie wieVar, byte b) {
+        super(context, wieVar);
+        this.n = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ege egeVar = this.e;
-        ArrayList arrayList = this.d;
-        int i = this.c;
-        TLRPC.Chat chat = this.b;
-        switch (b) {
-            case 0:
-                if (chat == null) {
-                    jq0.o(i, arrayList);
-                }
-                egeVar.a(arrayList);
-                break;
-            default:
-                if (chat == null) {
-                    jq0.o(i, arrayList);
-                }
-                egeVar.a(arrayList);
-                break;
+    @Override // gq6
+    public final int getFullHeight() {
+        switch (this.n) {
         }
+        return nm.M(50.0f);
     }
 }

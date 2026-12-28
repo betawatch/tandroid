@@ -20,7 +20,7 @@ import android.view.accessibility.AccessibilityNodeProvider;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.voip.FabBackgroundDrawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class o4 extends View {
     public boolean H;
@@ -38,22 +38,22 @@ public final class o4 extends View {
     public ValueAnimator T;
     public n4 U;
     public boolean V;
-    public f3a W;
+    public wu9 W;
     public final FabBackgroundDrawable a;
     public final Paint a0;
     public final FabBackgroundDrawable b;
-    public final qi9 b0;
+    public final pa9 b0;
     public final Drawable c;
     public final Drawable c0;
     public final Drawable d;
-    public final d06 d0;
+    public final pu5 d0;
     public final StaticLayout e;
     public final Paint e0;
     public final StaticLayout f;
     public ValueAnimator f0;
     public final StaticLayout h;
-    public final o71 n;
-    public final o71 r;
+    public final l61 n;
+    public final l61 r;
     public l4 s;
     public final int w;
     public float x;
@@ -62,8 +62,8 @@ public final class o4 extends View {
     public o4(Activity activity) {
         super(activity);
         Paint paint = new Paint(1);
-        this.n = new o71(this);
-        this.r = new o71(this);
+        this.n = new l61(this);
+        this.r = new l61(this);
         this.H = true;
         this.I = true;
         this.Q = new Rect();
@@ -71,16 +71,16 @@ public final class o4 extends View {
         this.a0 = new Paint(1);
         Paint paint2 = new Paint(1);
         this.e0 = paint2;
-        d06 d06Var = new d06(an.M(45.0f), an.M(50.0f), an.M(8.0f), 4);
-        this.d0 = d06Var;
-        d06Var.h = true;
-        d06Var.i = 0.0f;
-        d06Var.d = 0.0f;
-        d06Var.b(0.0d);
+        pu5 pu5Var = new pu5(nm.M(45.0f), nm.M(50.0f), nm.M(8.0f), 4);
+        this.d0 = pu5Var;
+        pu5Var.h = true;
+        pu5Var.i = 0.0f;
+        pu5Var.d = 0.0f;
+        pu5Var.b(0.0d);
         paint2.setColor(-16777216);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         this.M = ViewConfiguration.get(activity).getScaledTouchSlop();
-        int M = an.M(60.0f);
+        int M = nm.M(60.0f);
         this.w = M;
         FabBackgroundDrawable fabBackgroundDrawable = new FabBackgroundDrawable();
         this.a = fabBackgroundDrawable;
@@ -91,11 +91,11 @@ public final class o4 extends View {
         fabBackgroundDrawable2.setBounds(0, 0, M, M);
         fabBackgroundDrawable.setBounds(0, 0, M, M);
         TextPaint textPaint = new TextPaint(1);
-        textPaint.setTextSize(an.M(11.0f));
+        textPaint.setTextSize(nm.M(11.0f));
         textPaint.setColor(-1);
-        String M0 = oo6.M0(2131754711, null);
-        String M02 = oo6.M0(2131751526, null);
-        String M03 = oo6.M0(2131745612, null);
+        String M0 = ki6.M0(2131754711, null);
+        String M02 = ki6.M0(2131751526, null);
+        String M03 = ki6.M0(2131745612, null);
         int measureText = (int) textPaint.measureText(M0);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
         this.e = new StaticLayout(M0, textPaint, measureText, alignment, 1.0f, 0.0f, false);
@@ -105,15 +105,15 @@ public final class o4 extends View {
         Drawable mutate = activity.getDrawable(R.drawable.ic_close_white).mutate();
         this.d = mutate;
         mutate.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-        qi9 qi9Var = new qi9(R.raw.call_accept, an.M(48.0f), an.M(48.0f), true, null);
-        this.b0 = qi9Var;
-        qi9Var.G(1);
-        qi9Var.L(90);
-        qi9Var.N(this);
+        pa9 pa9Var = new pa9(R.raw.call_accept, nm.M(48.0f), nm.M(48.0f), true, null);
+        this.b0 = pa9Var;
+        pa9Var.G(1);
+        pa9Var.L(90);
+        pa9Var.N(this);
         this.c0 = activity.getDrawable(R.drawable.calls_video).mutate();
         paint.setColor(-1);
         paint.setAlpha(20);
-        f3a g0 = fqd.g0(an.M(52.0f), 0, fr2.p(-1, 76));
+        wu9 g0 = aje.g0(nm.M(52.0f), 0, ro2.p(-1, 76));
         this.W = g0;
         g0.setCallback(this);
     }
@@ -138,9 +138,9 @@ public final class o4 extends View {
     @Override // android.view.View
     public final void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
-        f3a f3aVar = this.W;
-        if (f3aVar != null) {
-            f3aVar.jumpToCurrentState();
+        wu9 wu9Var = this.W;
+        if (wu9Var != null) {
+            wu9Var.jumpToCurrentState();
         }
     }
 
@@ -162,14 +162,14 @@ public final class o4 extends View {
             boolean z = this.H;
             float f2 = this.x;
             if (z) {
-                float M = (an.M(2.0f) * 0.04f) + f2;
+                float M = (nm.M(2.0f) * 0.04f) + f2;
                 this.x = M;
-                if (M > an.M(4.0f)) {
-                    this.x = an.M(4.0f);
+                if (M > nm.M(4.0f)) {
+                    this.x = nm.M(4.0f);
                     this.H = false;
                 }
             } else {
-                float M2 = f2 - (an.M(2.0f) * 0.04f);
+                float M2 = f2 - (nm.M(2.0f) * 0.04f);
                 this.x = M2;
                 if (M2 < 0.0f) {
                     this.x = 0.0f;
@@ -179,41 +179,41 @@ public final class o4 extends View {
             boolean z2 = this.I;
             float f3 = this.y;
             if (z2) {
-                float M3 = (an.M(4.0f) * 0.03f) + f3;
+                float M3 = (nm.M(4.0f) * 0.03f) + f3;
                 this.y = M3;
-                if (M3 > an.M(10.0f)) {
-                    this.y = an.M(10.0f);
+                if (M3 > nm.M(10.0f)) {
+                    this.y = nm.M(10.0f);
                     this.I = false;
                 }
             } else {
-                float M4 = f3 - (an.M(5.0f) * 0.03f);
+                float M4 = f3 - (nm.M(5.0f) * 0.03f);
                 this.y = M4;
-                if (M4 < an.M(5.0f)) {
-                    this.y = an.M(5.0f);
+                if (M4 < nm.M(5.0f)) {
+                    this.y = nm.M(5.0f);
                     this.I = true;
                 }
             }
             invalidate();
         }
-        this.y = (an.M(8.0f) * 0.005f) + this.y;
+        this.y = (nm.M(8.0f) * 0.005f) + this.y;
         int measuredWidth = getMeasuredWidth();
         int i = this.w;
-        int z3 = cz6.z(46.0f, measuredWidth, i);
-        int M5 = an.M(40.0f);
-        int measuredWidth2 = getMeasuredWidth() - an.M(46.0f);
-        int M6 = an.M(40.0f) + i;
-        this.R.set(z3, M5, measuredWidth2, M6);
+        int A = ss6.A(46.0f, measuredWidth, i);
+        int M5 = nm.M(40.0f);
+        int measuredWidth2 = getMeasuredWidth() - nm.M(46.0f);
+        int M6 = nm.M(40.0f) + i;
+        this.R.set(A, M5, measuredWidth2, M6);
         canvas.save();
-        canvas.translate(0.0f, an.M(40.0f));
+        canvas.translate(0.0f, nm.M(40.0f));
         canvas.save();
         float a = this.r.a(0.1f);
         float f4 = i;
         float f5 = f4 / 2.0f;
         canvas.scale(a, a, r6.centerX(), r6.top + f5);
-        canvas.translate(((this.O + getMeasuredWidth()) - an.M(46.0f)) - f4, 0.0f);
-        boolean z4 = this.V;
+        canvas.translate(((this.O + getMeasuredWidth()) - nm.M(46.0f)) - f4, 0.0f);
+        boolean z3 = this.V;
         FabBackgroundDrawable fabBackgroundDrawable = this.b;
-        if (z4) {
+        if (z3) {
             f = 2.0f;
             canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a0, 31);
             fabBackgroundDrawable.draw(canvas);
@@ -232,49 +232,49 @@ public final class o4 extends View {
         }
         canvas.save();
         StaticLayout staticLayout = this.f;
-        canvas.translate(f5 - (staticLayout.getWidth() / f), an.M(4.0f) + i);
+        canvas.translate(f5 - (staticLayout.getWidth() / f), nm.M(4.0f) + i);
         staticLayout.draw(canvas);
         canvas.restore();
         if (this.K) {
-            this.W.setBounds(an.M(4.0f), an.M(4.0f), i - an.M(4.0f), i - an.M(4.0f));
+            this.W.setBounds(nm.M(4.0f), nm.M(4.0f), i - nm.M(4.0f), i - nm.M(4.0f));
             this.W.draw(canvas);
         }
         canvas.restore();
-        int M7 = an.M(46.0f);
-        int M8 = an.M(40.0f);
-        int M9 = an.M(46.0f) + i;
-        int M10 = an.M(40.0f) + i;
+        int M7 = nm.M(46.0f);
+        int M8 = nm.M(40.0f);
+        int M9 = nm.M(46.0f) + i;
+        int M10 = nm.M(40.0f) + i;
         this.Q.set(M7, M8, M9, M10);
         canvas.save();
         float a2 = this.n.a(0.1f);
         canvas.scale(a2, a2, r6.centerX(), r6.top + f5);
-        canvas.translate(this.N + an.M(46.0f), 0.0f);
+        canvas.translate(this.N + nm.M(46.0f), 0.0f);
         if (!this.V) {
-            d06 d06Var = this.d0;
-            d06Var.c();
+            pu5 pu5Var = this.d0;
+            pu5Var.c();
             float f6 = (int) f5;
-            d06Var.a(canvas, f6, f6, this);
+            pu5Var.a(canvas, f6, f6, this);
         }
         this.a.draw(canvas);
         if (this.V) {
             canvas.save();
             StaticLayout staticLayout2 = this.h;
-            canvas.translate(f5 - (staticLayout2.getWidth() / f), an.M(4.0f) + i);
+            canvas.translate(f5 - (staticLayout2.getWidth() / f), nm.M(4.0f) + i);
             staticLayout2.draw(canvas);
             canvas.restore();
         } else {
             canvas.save();
             StaticLayout staticLayout3 = this.e;
-            canvas.translate(f5 - (staticLayout3.getWidth() / f), an.M(4.0f) + i);
+            canvas.translate(f5 - (staticLayout3.getWidth() / f), nm.M(4.0f) + i);
             staticLayout3.draw(canvas);
             canvas.restore();
         }
         canvas.save();
-        canvas.translate(an.M(6.0f), an.M(6.0f));
+        canvas.translate(nm.M(6.0f), nm.M(6.0f));
         this.b0.draw(canvas);
         canvas.restore();
         if (!this.K) {
-            this.W.setBounds(an.M(4.0f), an.M(4.0f), i - an.M(4.0f), i - an.M(4.0f));
+            this.W.setBounds(nm.M(4.0f), nm.M(4.0f), i - nm.M(4.0f), i - nm.M(4.0f));
             this.W.draw(canvas);
         }
         canvas.restore();
@@ -321,11 +321,11 @@ public final class o4 extends View {
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         int i3 = this.w;
-        this.P = (getMeasuredWidth() / 2.0f) - ((i3 / 2.0f) + an.M(46.0f));
-        int E = g09.E(28.0f, i3, 2);
-        this.c.setBounds(E, E, an.M(28.0f) + E, an.M(28.0f) + E);
-        this.d.setBounds(E, E, an.M(28.0f) + E, an.M(28.0f) + E);
-        float M = an.M(3.0f);
+        this.P = (getMeasuredWidth() / 2.0f) - ((i3 / 2.0f) + nm.M(46.0f));
+        int E = vs8.E(28.0f, i3, 2);
+        this.c.setBounds(E, E, nm.M(28.0f) + E, nm.M(28.0f) + E);
+        this.d.setBounds(E, E, nm.M(28.0f) + E, nm.M(28.0f) + E);
+        float M = nm.M(3.0f);
         Paint paint = this.a0;
         paint.setStrokeWidth(M);
         paint.setColor(-1);
@@ -342,8 +342,8 @@ public final class o4 extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             int action = motionEvent.getAction();
-            o71 o71Var = this.n;
-            o71 o71Var2 = this.r;
+            l61 l61Var = this.n;
+            l61 l61Var2 = this.r;
             if (action != 0) {
                 if (action != 1) {
                     if (action == 2) {
@@ -362,7 +362,7 @@ public final class o4 extends View {
                         ofFloat.start();
                         this.S = ofFloat;
                         if (this.U != null && (Math.abs(y) < f || this.N > this.P * 0.8f)) {
-                            ((hpe) this.U).b();
+                            ((afe) this.U).e();
                         }
                     } else {
                         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.O, 0.0f);
@@ -370,35 +370,35 @@ public final class o4 extends View {
                         ofFloat2.start();
                         this.T = ofFloat2;
                         if (this.U != null && (Math.abs(y) < f || (-this.O) > this.P * 0.8f)) {
-                            ((hpe) this.U).a();
+                            ((afe) this.U).d();
                         }
                     }
                 }
                 getParent().requestDisallowInterceptTouchEvent(false);
                 this.J = false;
-                o71Var2.c(false);
-                o71Var.c(false);
+                l61Var2.c(false);
+                l61Var.c(false);
                 setPressed(false);
                 return false;
             }
             motionEvent.getX();
             this.L = motionEvent.getY();
             if (this.S == null && this.R.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                this.W = fqd.g0(an.M(52.0f), 0, this.V ? fqd.v0(null, fqd.c6, false) : -51130);
+                this.W = aje.g0(nm.M(52.0f), 0, this.V ? aje.v0(null, aje.c6, false) : -51130);
                 this.J = true;
                 this.K = true;
-                o71Var2.c(true);
-                o71Var.c(false);
+                l61Var2.c(true);
+                l61Var.c(false);
                 setPressed(true);
                 invalidate();
                 return true;
             }
             if (this.T == null && this.Q.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                this.W = fqd.g0(an.M(52.0f), 0, -11677354);
+                this.W = aje.g0(nm.M(52.0f), 0, -11677354);
                 this.J = true;
                 this.K = false;
-                o71Var2.c(false);
-                o71Var.c(true);
+                l61Var2.c(false);
+                l61Var.c(true);
                 setPressed(true);
                 ValueAnimator valueAnimator = this.T;
                 if (valueAnimator != null) {
@@ -423,11 +423,11 @@ public final class o4 extends View {
             return;
         }
         this.b0.start();
-        d06 d06Var = this.d0;
-        if (!d06Var.e) {
+        pu5 pu5Var = this.d0;
+        if (!pu5Var.e) {
             invalidate();
         }
-        d06Var.e = true;
+        pu5Var.e = true;
         fabBackgroundDrawable.setColor(-1041108);
         ValueAnimator ofInt = ValueAnimator.ofInt(0, 60, 0, 0, 60, 0, 0, 0, 0);
         this.f0 = ofInt;

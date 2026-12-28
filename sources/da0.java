@@ -1,17 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class da0 implements f68 {
-    public static final da0 a = new da0();
-    public static final bj4 b = new bj4("currentCacheSizeBytes", w50.o(w50.n(bd9.class, new wz(1))));
-    public static final bj4 c = new bj4("maxCacheSizeBytes", w50.o(w50.n(bd9.class, new wz(2))));
+public final class da0 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public pa0 j;
+    public ka0 k;
+    public ha0 l;
+    public byte m;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        nnb nnbVar = (nnb) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.g(b, nnbVar.a);
-        g68Var.g(c, nnbVar.b);
+    public final ea0 a() {
+        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
+            return new ea0(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" sdkVersion");
+        }
+        if (this.b == null) {
+            sb.append(" gmpAppId");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" platform");
+        }
+        if (this.d == null) {
+            sb.append(" installationUuid");
+        }
+        if (this.h == null) {
+            sb.append(" buildVersion");
+        }
+        if (this.i == null) {
+            sb.append(" displayVersion");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 }

@@ -1,161 +1,111 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Gainmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.util.LinkedHashMap;
-import java.util.concurrent.LinkedBlockingQueue;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vm0 extends jv2 {
-    public final LinkedBlockingQueue d;
-    public final g95 e;
-    public final boolean f;
-    public gi3 h;
-    public n95 n;
-    public int r;
-    public boolean s;
-    public boolean w;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class vm0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    public vm0(g95 g95Var, qie qieVar, boolean z) {
-        super(qieVar);
-        this.e = g95Var;
-        this.d = new LinkedBlockingQueue();
-        this.f = z;
+    public static void a(lp5 lp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(lp5Var, canvas, rectF, view, viewGroup, yv7.d4);
     }
 
-    @Override // k95
-    public final void C() {
-        ((qie) this.a).f(new tm0(this, (byte) 1), true);
-    }
-
-    @Override // jv2
-    public final void e() {
-        this.d.clear();
-        this.w = false;
-        this.s = false;
-        this.r = 0;
-        n95 n95Var = this.n;
-        if (n95Var != null) {
-            try {
-                n95Var.a();
-                this.n = null;
-            } catch (p95 e) {
-                throw lie.a(e, -9223372036854775807L);
-            }
-        }
-        super.e();
-    }
-
-    @Override // jv2
-    public final void i(final Bitmap bitmap, final i05 i05Var, final ay2 ay2Var) {
-        ((qie) this.a).f(new pie() { // from class: sm0
-            @Override // pie
-            public final void run() {
-                ay2 ay2Var2 = ay2Var;
-                v2h.e("Bitmap queued but no timestamps provided.", ay2Var2.b());
-                vm0 vm0Var = vm0.this;
-                vm0Var.d.add(new um0(bitmap, i05Var, ay2Var2));
-                vm0Var.u();
-                vm0Var.s = false;
-            }
-        }, true);
-    }
-
-    @Override // jv2
-    public final void l() {
-        ((qie) this.a).f(new tm0(this, (byte) 2), true);
-    }
-
-    @Override // jv2
-    public final void q(gi3 gi3Var) {
-        this.r = 0;
-        this.h = gi3Var;
-    }
-
-    @Override // jv2
-    public final void s() {
-        ((qie) this.a).f(new tm0(this, (byte) 0), true);
-    }
-
-    public final void u() {
-        if (this.d.isEmpty() || this.r == 0) {
+    public static void b(lp5 lp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        if (i <= 0 || lp5Var == null) {
             return;
         }
-        um0 um0Var = (um0) this.d.element();
-        i05 i05Var = um0Var.b;
-        ay2 ay2Var = um0Var.c;
-        v2h.q(ay2Var.b());
-        long j = um0Var.b.b;
-        v2h.q(ay2Var.b());
-        int i = ay2Var.e;
-        ay2Var.e = i + 1;
-        long round = Math.round(ay2Var.b * i);
-        v2h.q(round >= 0);
-        long j2 = round + j;
-        if (!this.w) {
-            this.w = true;
-            Bitmap bitmap = um0Var.a;
-            try {
-                n95 n95Var = this.n;
-                if (n95Var != null) {
-                    n95Var.a();
-                }
-                int[] iArr = new int[1];
-                GLES20.glGenTextures(1, iArr, 0);
-                qkf.d();
-                int i2 = iArr[0];
-                qkf.a(bitmap.getWidth(), bitmap.getHeight());
-                qkf.b(3553, i2, 9729);
-                GLUtils.texImage2D(3553, 0, bitmap, 0);
-                qkf.d();
-                bx4 bx4Var = i05Var.a;
-                this.n = new n95(i2, -1, bx4Var.A, bx4Var.B);
-                if (Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-                    gi3 gi3Var = this.h;
-                    gi3Var.getClass();
-                    Gainmap gainmap = bitmap.getGainmap();
-                    gainmap.getClass();
-                    gi3Var.m(gainmap);
-                }
-                if (this.f) {
-                    gi3 gi3Var2 = this.h;
-                    gi3Var2.getClass();
-                    v2h.q(gi3Var2.a.c == 1);
-                    gi3Var2.u = true;
-                    gi3Var2.v = false;
-                }
-            } catch (p95 e) {
-                throw lie.a(e, -9223372036854775807L);
+        RectF rectF2 = c;
+        if (wff.c(view, viewGroup, rectF2)) {
+            float f2 = rectF2.left;
+            float f3 = rectF2.top;
+            RectF rectF3 = b;
+            rectF3.set(rectF);
+            rectF3.offset(-f2, -f3);
+            boolean z = (f2 == 0.0f && f3 == 0.0f) ? false : true;
+            boolean z2 = i != 255;
+            if (z) {
+                canvas.save();
+                canvas.translate(f2, f3);
+            }
+            if (z2) {
+                canvas.saveLayerAlpha(rectF3, i);
+            }
+            lp5Var.e(canvas, rectF3);
+            if (z2) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
             }
         }
-        this.r--;
-        gi3 gi3Var3 = this.h;
-        gi3Var3.getClass();
-        g95 g95Var = this.e;
-        n95 n95Var2 = this.n;
-        n95Var2.getClass();
-        gi3Var3.c(g95Var, n95Var2, j2);
-        bx4 bx4Var2 = i05Var.a;
-        int i3 = bx4Var2.A;
-        int i4 = bx4Var2.B;
-        LinkedHashMap linkedHashMap = ie3.a;
-        synchronized (ie3.class) {
-        }
-        if (um0Var.c.b()) {
+    }
+
+    public static void c(Canvas canvas, RectF rectF, View view, i22 i22Var) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
             return;
         }
-        this.w = false;
-        ((um0) this.d.remove()).a.recycle();
-        if (this.d.isEmpty() && this.s) {
-            gi3 gi3Var4 = this.h;
-            gi3Var4.getClass();
-            gi3Var4.b();
-            ie3.c();
-            this.s = false;
+        int i = f;
+        ArrayList arrayList = d;
+        if (i == arrayList.size()) {
+            arrayList.add(new RectF());
         }
+        int i2 = f;
+        f = i2 + 1;
+        RectF rectF2 = (RectF) arrayList.get(i2);
+        int save = canvas.save();
+        try {
+            canvas.translate(view.getLeft(), view.getTop());
+            rectF2.set(rectF);
+            rectF2.offset(-view.getLeft(), -view.getTop());
+            Matrix matrix = view.getMatrix();
+            if (!matrix.isIdentity()) {
+                canvas.concat(matrix);
+                Matrix matrix2 = e;
+                if (matrix.invert(matrix2)) {
+                    matrix2.mapRect(rectF2);
+                }
+            }
+            int scrollX = view.getScrollX();
+            int scrollY = view.getScrollY();
+            if (scrollX != 0 || scrollY != 0) {
+                canvas.translate(-scrollX, -scrollY);
+                rectF2.offset(scrollX, scrollY);
+            }
+            float alpha = view.getAlpha();
+            if (alpha < 1.0f) {
+                canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
+            }
+            i22Var.a(canvas, rectF2);
+        } finally {
+            canvas.restoreToCount(save);
+            f--;
+        }
+    }
+
+    public static void d(y65 y65Var, View view) {
+        Bitmap bitmap;
+        if (y65Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = y65Var.f) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
+            return;
+        }
+        Matrix matrix = a;
+        matrix.reset();
+        matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+        y65Var.c(matrix);
+    }
+
+    public static um0 e(in0 in0Var, int i, int i2) {
+        return new um0(i, i2, in0Var);
     }
 }

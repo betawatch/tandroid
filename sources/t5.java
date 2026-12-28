@@ -1,36 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class t5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ a c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class t5 extends r6 {
+    public final /* synthetic */ a h;
 
-    public /* synthetic */ t5(a aVar, boolean z, byte b) {
-        this.a = b;
-        this.c = aVar;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t5(a aVar, Context context, a aVar2) {
+        super(context, aVar2);
+        this.h = aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        a aVar = this.c;
-        switch (b) {
-            case 0:
-                aVar.J1 = z ? 1.0f : 0.0f;
-                aVar.o();
-                break;
-            default:
-                aVar.J1 = z ? 1.0f : 0.0f;
-                aVar.o();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar = this.h;
+        Paint paint = aVar.Q0;
+        Rect rect = aVar.R0;
+        if (aVar.P0 && this.a && aVar.x != 0) {
+            rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            paint.setColor(aVar.x);
+            aVar.O0.l(canvas, 0.0f, rect, paint);
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        a aVar = this.h;
+        aVar.invalidate();
+        Runnable runnable = aVar.h1;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setBackgroundColor(int i) {
+        a aVar = this.h;
+        aVar.x = i;
+        if (aVar.P0) {
+            return;
+        }
+        super.setBackgroundColor(i);
     }
 }

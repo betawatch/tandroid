@@ -2,109 +2,77 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Path;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class g10 extends LinearLayout implements m28 {
-    public final vg0 a;
-    public final ip b;
-    public final ip c;
-    public final ip d;
-    public final gr2[] e;
-    public boolean f;
+public final class g10 extends y2b {
+    Path L0;
+    public final float[] M0;
+    public final /* synthetic */ short N0;
+    public final /* synthetic */ l10 O0;
 
-    public g10(Context context, bqd bqdVar) {
-        super(context);
-        this.e = new gr2[1];
-        setOrientation(0);
-        ip ipVar = new ip(context, false, false, false);
-        this.c = ipVar;
-        int i = fqd.A6;
-        hrd.U(ipVar, i, bqdVar);
-        ipVar.setTextSize(an.M(15.0f));
-        ipVar.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
-        ipVar.setEllipsizeByGradient(true);
-        ip ipVar2 = new ip(context, false, false, false);
-        this.d = ipVar2;
-        hrd.U(ipVar2, fqd.s6, bqdVar);
-        ipVar2.setTextSize(an.M(15.0f));
-        vg0 vg0Var = new vg0(context);
-        this.a = vg0Var;
-        ip ipVar3 = new ip(context, false, false, false);
-        this.b = ipVar3;
-        ipVar3.setTextSize(an.M(15.0f));
-        ipVar3.setPadding(an.M(20.0f), 0, 0, 0);
-        hrd.U(ipVar3, i, bqdVar);
-        ipVar3.setTypeface(an.o());
-        ipVar3.setGravity(17);
-        addView(ipVar3, hyg.p(66, -2, 0.0f, 16));
-        addView(vg0Var, hyg.p(32, 32, 0.0f, 16));
-        addView(ipVar, hyg.p(0, -2, 1.0f, 16));
-        addView(ipVar2, hyg.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public g10(l10 l10Var, Context context, wie wieVar, qz qzVar, z20 z20Var, z20 z20Var2, z20 z20Var3, z20 z20Var4, z20 z20Var5, z20 z20Var6, int i) {
+        super(context, wieVar, qzVar, z20Var, null, z20Var2, z20Var3, z20Var4, z20Var5, z20Var6);
+        this.O0 = l10Var;
+        this.N0 = i;
+        this.L0 = new Path();
+        this.M0 = new float[8];
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        ip ipVar = this.b;
-        if (!z || i > 3) {
-            if (i >= 10000) {
-                ipVar.setTextSize(an.M(12.0f));
-            } else if (i >= 1000) {
-                ipVar.setTextSize(an.M(14.0f));
-            } else {
-                ipVar.setTextSize(an.M(15.0f));
-            }
-            ipVar.c(Integer.toString(i), z2, true);
-            return;
-        }
-        if (i == 1) {
-            ipVar.c(o24.p("🥇", ipVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
-        } else if (i == 2) {
-            ipVar.c(o24.p("🥈", ipVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
-        } else if (i == 3) {
-            ipVar.c(o24.p("🥉", ipVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
-        }
-    }
-
-    public final void b(TLRPC.User user) {
-        je0 je0Var = new je0((bqd) null);
-        je0Var.q(user);
-        vg0 vg0Var = this.a;
-        vg0Var.g(user, je0Var);
-        vg0Var.setRoundRadius(an.M(16.0f));
-        this.c.setText(nee.r(user));
-    }
-
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        this.b.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // y2b, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.L0);
         super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawLine(an.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - an.M(16.0f), getMeasuredHeight(), fqd.h0);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // y2b
+    public final int getFinalHeight() {
+        return nm.M(this.N0);
+    }
+
+    @Override // y2b
+    public final float getRealHeight() {
+        return nm.M(this.N0);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        i10 i10Var = this.O0.W1;
+        if (i10Var != null) {
+            i10Var.invalidate();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        q28.e().b(this, q28.r4);
+    @Override // y2b
+    public final void k(int i) {
+        this.O0.W1.setRibbonColor(i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        q28.e().n(this, q28.r4);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(52.0f), TLObject.FLAG_30));
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = nm.M(12.0f);
+        float[] fArr = this.M0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.L0.rewind();
+        this.L0.addRoundRect(0.0f, 0.0f, i, i2, this.M0, Path.Direction.CW);
     }
 }

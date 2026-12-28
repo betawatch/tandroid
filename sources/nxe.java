@@ -1,40 +1,53 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class nxe implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ ege c;
-    public final /* synthetic */ String d;
+public final class nxe {
+    public final HashSet a = new HashSet();
+    public final HashMap b = new HashMap();
 
-    public /* synthetic */ nxe(WalletEngine2 walletEngine2, ege egeVar, String str) {
-        this.b = walletEngine2;
-        this.c = egeVar;
-        this.d = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        ege egeVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, egeVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(egeVar, str);
-                break;
+    public static String c(int i, String str) {
+        if (str.length() <= (i << 1) + 1) {
+            return str;
         }
+        return str.substring(0, i) + "…" + str.substring(str.length() - i);
     }
 
-    public /* synthetic */ nxe(WalletEngine2 walletEngine2, String str, ege egeVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = egeVar;
+    public final String a(String str) {
+        if (str == null) {
+            return null;
+        }
+        String str2 = (String) this.b.get(str);
+        return str2 == null ? str : str2;
+    }
+
+    public final void b(int i, ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            String str = (String) obj;
+            String c = c(i, str);
+            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap.put(c, arrayList2);
+            }
+            arrayList2.add(str);
+        }
+        for (ArrayList arrayList3 : hashMap.values()) {
+            if (arrayList3.size() == 1) {
+                String str2 = (String) arrayList3.get(0);
+                this.b.put(str2, c(i, str2));
+            } else {
+                b(i + 1, arrayList3);
+            }
+        }
     }
 }

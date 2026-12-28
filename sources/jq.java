@@ -1,203 +1,153 @@
 // default package
 
-import android.R;
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.method.KeyListener;
-import android.text.method.NumberKeyListener;
-import android.util.AttributeSet;
-import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.AutoCompleteTextView;
+import android.content.IntentFilter;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.PowerManager;
+import android.util.Log;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class jq extends AutoCompleteTextView implements rvd {
-    public static final int[] d = {R.attr.popupBackground};
-    public final s35 a;
-    public final os b;
-    public final rl2 c;
+public final class jq extends kq {
+    public final /* synthetic */ byte c = 0;
+    public final /* synthetic */ nq d;
+    public final Object e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        pvd.a(context);
-        otd.a(getContext(), this);
-        sg8 T = sg8.T(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        if (((TypedArray) T.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(T.J(0));
-        }
-        T.X();
-        s35 s35Var = new s35(this);
-        this.a = s35Var;
-        s35Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        os osVar = new os(this);
-        this.b = osVar;
-        osVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        osVar.b();
-        rl2 rl2Var = new rl2(this);
-        this.c = rl2Var;
-        rl2Var.W(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        KeyListener keyListener = getKeyListener();
-        if (keyListener instanceof NumberKeyListener) {
-            return;
-        }
-        boolean isFocusable = super.isFocusable();
-        boolean isClickable = super.isClickable();
-        boolean isLongClickable = super.isLongClickable();
-        int inputType = super.getInputType();
-        KeyListener U = rl2Var.U(keyListener);
-        if (U != keyListener) {
-            super.setKeyListener(U);
-            super.setRawInputType(inputType);
-            super.setFocusable(isFocusable);
-            super.setClickable(isClickable);
-            super.setLongClickable(isLongClickable);
+    public jq(nq nqVar, Context context) {
+        super(nqVar);
+        this.d = nqVar;
+        this.e = (PowerManager) context.getApplicationContext().getSystemService("power");
+    }
+
+    @Override // kq
+    public final IntentFilter d() {
+        switch (this.c) {
+            case 0:
+                IntentFilter intentFilter = new IntentFilter();
+                intentFilter.addAction("android.os.action.POWER_SAVE_MODE_CHANGED");
+                return intentFilter;
+            default:
+                IntentFilter intentFilter2 = new IntentFilter();
+                intentFilter2.addAction("android.intent.action.TIME_SET");
+                intentFilter2.addAction("android.intent.action.TIMEZONE_CHANGED");
+                intentFilter2.addAction("android.intent.action.TIME_TICK");
+                return intentFilter2;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            s35Var.b();
+    @Override // kq
+    public final int e() {
+        Location location;
+        boolean z;
+        long j;
+        Location location2;
+        byte b = this.c;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                if (!((PowerManager) obj).isPowerSaveMode()) {
+                    break;
+                }
+                break;
+            default:
+                wa7 wa7Var = (wa7) obj;
+                wmb wmbVar = (wmb) wa7Var.d;
+                LocationManager locationManager = (LocationManager) wa7Var.c;
+                if (wmbVar.a > System.currentTimeMillis()) {
+                    z = wmbVar.b;
+                } else {
+                    Context context = (Context) wa7Var.b;
+                    Location location3 = null;
+                    if (muh.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                        try {
+                        } catch (Exception e) {
+                            Log.d("TwilightManager", "Failed to get last known location", e);
+                        }
+                        if (locationManager.isProviderEnabled("network")) {
+                            location2 = locationManager.getLastKnownLocation("network");
+                            location = location2;
+                        }
+                        location2 = null;
+                        location = location2;
+                    } else {
+                        location = null;
+                    }
+                    if (muh.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                        try {
+                            if (locationManager.isProviderEnabled("gps")) {
+                                location3 = locationManager.getLastKnownLocation("gps");
+                            }
+                        } catch (Exception e2) {
+                            Log.d("TwilightManager", "Failed to get last known location", e2);
+                        }
+                    }
+                    if (location3 != null && (location == null || location3.getTime() > location.getTime())) {
+                        location = location3;
+                    }
+                    if (location != null) {
+                        long currentTimeMillis = System.currentTimeMillis();
+                        v1f v1fVar = v1f.d;
+                        if (v1fVar == null) {
+                            v1fVar = new v1f();
+                            v1f.d = v1fVar;
+                        }
+                        v1f v1fVar2 = v1fVar;
+                        v1fVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        v1fVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        z = v1fVar2.c;
+                        long j2 = v1fVar2.b;
+                        long j3 = v1fVar2.a;
+                        v1fVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = v1fVar2.b;
+                        if (j2 == -1 || j3 == -1) {
+                            j = currentTimeMillis + 43200000;
+                        } else {
+                            if (currentTimeMillis > j3) {
+                                j2 = j4;
+                            } else if (currentTimeMillis > j2) {
+                                j2 = j3;
+                            }
+                            j = j2 + 60000;
+                        }
+                        wmbVar.b = z;
+                        wmbVar.a = j;
+                    } else {
+                        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
+                        int i = Calendar.getInstance().get(11);
+                        if (i < 6 || i >= 22) {
+                            z = true;
+                        }
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+                break;
         }
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.b();
-        }
+        return 1;
     }
 
-    @Override // android.widget.TextView
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return u7h.d(super.getCustomSelectionActionModeCallback());
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            return s35Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            return s35Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        fxf.a(editorInfo, onCreateInputConnection, this);
-        return this.c.X(onCreateInputConnection, editorInfo);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            s35Var.i();
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            s35Var.j(i);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(u7h.e(callback, this));
-    }
-
-    @Override // android.widget.AutoCompleteTextView
-    public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(gxf.a(getContext(), i));
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        this.c.b0(z);
-    }
-
-    @Override // android.widget.TextView
-    public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.U(keyListener));
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            s35Var.p(colorStateList);
+    @Override // kq
+    public final void k() {
+        byte b = this.c;
+        nq nqVar = this.d;
+        switch (b) {
+            case 0:
+                nqVar.d(true);
+                break;
+            default:
+                nqVar.d(true);
+                break;
         }
     }
 
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        s35 s35Var = this.a;
-        if (s35Var != null) {
-            s35Var.q(mode);
-        }
-    }
-
-    @Override // rvd
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        os osVar = this.b;
-        osVar.l(colorStateList);
-        osVar.b();
-    }
-
-    @Override // rvd
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        os osVar = this.b;
-        osVar.m(mode);
-        osVar.b();
-    }
-
-    @Override // android.widget.TextView
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.g(context, i);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jq(nq nqVar, wa7 wa7Var) {
+        super(nqVar);
+        this.d = nqVar;
+        this.e = wa7Var;
     }
 }

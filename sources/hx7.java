@@ -1,6 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hx7 extends Exception {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hx7 extends View implements tie {
+    public final Paint a;
+    public final Paint b;
+    public final sn c;
+    public final uo d;
+    public int e;
+    public float f;
+    public ValueAnimator h;
+
+    public hx7(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        h63 h63Var = h63.h;
+        this.c = new sn(this, 0L, 320L, h63Var);
+        uo uoVar = new uo(false, true, true);
+        this.d = uoVar;
+        this.f = 1.0f;
+        paint.setColor(aje.v0(null, aje.xi, false));
+        paint2.setColor(aje.v0(null, aje.b5, false));
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(nm.M(4.0f));
+        uoVar.setCallback(this);
+        uoVar.n(0.35f, 200L, h63Var);
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = uoVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(nm.M(0.24f));
+        textPaint.setStrokeJoin(Paint.Join.ROUND);
+        uoVar.w(nm.M(13.3f));
+        uoVar.u(aje.v0(null, aje.Bi, false));
+        uoVar.N = nm.M(64.0f);
+        uoVar.b = 1;
+    }
+
+    public final boolean a(int i) {
+        int i2 = this.e;
+        if (i2 == i) {
+            return false;
+        }
+        boolean z = i2 < i;
+        this.e = i;
+        this.d.t(i > 0 ? String.valueOf(i) : "", true, true);
+        if (z) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new ja6(this, (byte) 10));
+            this.h.addListener(new gx7(this, (byte) 0));
+            h50.p(2.0f, this.h);
+            this.h.setDuration(200L);
+            this.h.start();
+        }
+        return z;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.c.f(false, this.e > 0 ? 1.0f : 0.0f);
+        canvas.save();
+        float f2 = this.f;
+        canvas.scale(f2 * f, f2 * f, getWidth() / 2.0f, getHeight() / 2.0f);
+        uo uoVar = this.d;
+        float O = nm.O(12.66f) + uoVar.c();
+        float O2 = nm.O(20.3f);
+        RectF rectF = nm.P;
+        rectF.set((getWidth() - O) / 2.0f, (getHeight() - O2) / 2.0f, (getWidth() + O) / 2.0f, (getHeight() + O2) / 2.0f);
+        int i = (int) (f * 255.0f);
+        Paint paint = this.b;
+        paint.setAlpha(i);
+        canvas.drawRoundRect(rectF, nm.M(30.0f), nm.M(30.0f), paint);
+        Paint paint2 = this.a;
+        paint2.setAlpha(i);
+        canvas.drawRoundRect(rectF, nm.M(30.0f), nm.M(30.0f), paint2);
+        canvas.save();
+        canvas.translate(0.0f, -nm.M(1.0f));
+        uoVar.setBounds(0, 0, getWidth(), getHeight());
+        uoVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        try {
+            this.a.setColor(aje.v0(null, aje.xi, false));
+            this.b.setColor(aje.v0(null, aje.b5, false));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.d || super.verifyDrawable(drawable);
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

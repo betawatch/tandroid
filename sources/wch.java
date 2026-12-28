@@ -1,38 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class wch {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = zdh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+public final class wch {
+    public final vtg a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
+
+    public wch(vtg vtgVar, String str, Object[] objArr) {
+        this.a = vtgVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i3);
+                return;
             } else {
-                if (i2 < 0) {
-                    no6.j(uwb.i(i2, "negative size: "));
-                    return;
-                }
-                a = zdh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
             }
-            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : zdh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return zdh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return zdh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        no6.j(uwb.i(i2, "negative size: "));
-        return null;
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

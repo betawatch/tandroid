@@ -1,65 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ju6 extends AnimatorListenerAdapter {
+public final /* synthetic */ class ju6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ku6 b;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ ju6(ku6 ku6Var, byte b) {
+    public /* synthetic */ ju6(String str, float f, byte b) {
         this.a = b;
-        this.b = ku6Var;
+        this.b = str;
+        this.c = f;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ku6 ku6Var = this.b;
-        switch (b) {
-            case 0:
-                if (an.E1()) {
-                    ku6Var.h.requestFocus();
-                    break;
-                }
-                break;
-            default:
-                if (ku6Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) ku6Var.getParent()).removeView(ku6Var);
-                }
-                ku6Var.c.setVisibility(0);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                ku6 ku6Var = this.b;
-                ku6Var.c.setVisibility(8);
-                int measuredWidth = (int) (ku6Var.b.getMeasuredWidth() / 10.0f);
-                int measuredHeight = (int) (ku6Var.b.getMeasuredHeight() / 10.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(fqd.v0(null, fqd.X5, false));
-                ku6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / q28.f2));
-                ku6Var.d.setBackground(new BitmapDrawable(ku6Var.getContext().getResources(), createBitmap));
-                ku6Var.d.setAlpha(0.0f);
-                ku6Var.d.setVisibility(0);
-                ku6Var.b.addView(ku6Var);
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 break;
             default:
-                super.onAnimationStart(animator);
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 break;
         }
     }

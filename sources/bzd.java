@@ -1,29 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum bzd extends izd {
-    public bzd() {
-        super("AfterDoctypeSystemIdentifier", 64);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bzd extends TLMethod {
+    public ArrayList<b5c> id = new ArrayList<>();
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char d = hn1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        dxd dxdVar = izd.a;
-        if (d == '>') {
-            swdVar.j();
-            swdVar.c = dxdVar;
-        } else if (d != 65535) {
-            swdVar.m(this);
-            swdVar.c = izd.G0;
-        } else {
-            swdVar.l(this);
-            swdVar.j();
-            swdVar.c = dxdVar;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getMessages";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1673946374);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

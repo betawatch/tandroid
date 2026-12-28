@@ -1,95 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lk3 implements Runnable {
+public final /* synthetic */ class lk3 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sk3 b;
+    public final /* synthetic */ zm3 b;
 
-    public /* synthetic */ lk3(sk3 sk3Var, byte b) {
+    public /* synthetic */ lk3(zm3 zm3Var, byte b) {
         this.a = b;
-        this.b = sk3Var;
+        this.b = zm3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context;
-        boolean z;
-        CharSequence charSequence;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        sk3 sk3Var = this.b;
-        boolean z2 = false;
+        zm3 zm3Var = this.b;
         switch (b) {
             case 0:
-                sk3Var.Z0(false);
+                ArrayList arrayList = zm3Var.N2;
+                if (zm3Var.getParentActivity() == null) {
+                    break;
+                } else {
+                    boolean z = !arrayList.isEmpty();
+                    boolean z2 = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        long longValue = ((Long) arrayList.get(i)).longValue();
+                        if (z && longValue != zm3Var.getUserConfig().e()) {
+                            z = false;
+                        }
+                        if (fj3.B(longValue)) {
+                            z2 = false;
+                        }
+                        tub O0 = zm3Var.getMessagesController().O0(Long.valueOf(-longValue));
+                        if (O0 != null && !pe2.B(O0)) {
+                            z2 = false;
+                        }
+                    }
+                    boolean z3 = zm3Var.G3() && zm3Var.N2();
+                    if (z3) {
+                        ArrayList arrayList2 = zm3Var.I2;
+                        int size = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                Object obj = arrayList2.get(i2);
+                                i2++;
+                                if (((uu6) obj).b()) {
+                                    z3 = false;
+                                }
+                            }
+                        }
+                    }
+                    ArrayList arrayList3 = zm3Var.I2;
+                    boolean z4 = arrayList3 != null && arrayList3.size() > 1;
+                    g16 K = g16.K(zm3Var, view);
+                    K.l(R.drawable.msg_sendfile, ki6.M0(z4 ? 2131745191 : 2131745192, null), new bk3(zm3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, ki6.M0(2131745139, null), new bk3(zm3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, ki6.M0(z ? 2131745070 : 2131745421, null), new a6f(zm3Var, z, (byte) 15), z2);
+                    K.c0();
+                    break;
+                }
+                break;
+            case 1:
+                zm3 zm3Var2 = this.b;
+                zm3Var2.S4(zm3Var2.N2, yv7.o1, true, true, null);
+                break;
+            case 2:
+                zm3Var.M4(view);
                 break;
             default:
-                Context context2 = sk3Var.getContext();
-                bqd bqdVar = sk3Var.K0;
-                int i = sk3Var.a;
-                long j = sk3Var.k2;
-                ArrayList<Long> arrayList = sk3Var.l2.joined_chat_ids;
-                mk3 mk3Var = new mk3(sk3Var, (byte) 5);
-                Pattern pattern = dl.a;
-                LinearLayout j2 = dd9.j(context2, 1);
-                df[] dfVarArr = new df[1];
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bqdVar, context2);
-                String M0 = oo6.M0(2131751882, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.V = M0;
-                dfVar.X = an.X2(oo6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", cm3.r(i, j)));
-                alertDialog$Builder.j(oo6.M0(2131747396, null), null);
-                alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-                alertDialog$Builder.n(j2);
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Long l = arrayList.get(i2);
-                    i2++;
-                    Long l2 = l;
-                    df dfVar2 = dfVar;
-                    long longValue = l2.longValue();
-                    TLRPC.Chat O0 = wp7.w1(i).O0(l2);
-                    TLRPC.ChatFull P0 = wp7.w1(i).P0(longValue);
-                    if (O0 == null) {
-                        dfVar = dfVar2;
-                    } else {
-                        ya1 ya1Var = new ya1(bqdVar, context2, z2);
-                        int i3 = size;
-                        ((TextView) ya1Var.c).setText(cm3.l(O0));
-                        TextView textView = (TextView) ya1Var.d;
-                        if (P0 != null) {
-                            context = context2;
-                            z = false;
-                            charSequence = oo6.G(P0.participants_count, "Members", new Object[0]);
-                        } else {
-                            context = context2;
-                            z = false;
-                            charSequence = null;
-                        }
-                        textView.setText(charSequence);
-                        ((vg0) ya1Var.b).g(O0, new je0(O0));
-                        ya1Var.setBackground(fqd.L0(z));
-                        ya1Var.setOnClickListener(new xh(dfVarArr, mk3Var, longValue, (byte) 1));
-                        j2.addView(ya1Var, hyg.o(-1, -2));
-                        dfVar = dfVar2;
-                        z2 = z;
-                        context2 = context;
-                        size = i3;
-                    }
-                }
-                df dfVar3 = dfVar;
-                dfVarArr[z2 ? 1 : 0] = dfVar3;
-                dfVar3.show();
+                zm3Var.getContactsController().B();
+                zm3Var.n5();
                 break;
         }
+        return true;
     }
 }

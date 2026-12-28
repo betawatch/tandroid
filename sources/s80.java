@@ -1,32 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class s80 implements f68 {
+public final class s80 implements mz7 {
     public static final s80 a = new s80();
-    public static final bj4 b = bj4.c("arch");
-    public static final bj4 c = bj4.c("model");
-    public static final bj4 d = bj4.c("cores");
-    public static final bj4 e = bj4.c("ram");
-    public static final bj4 f = bj4.c("diskSpace");
-    public static final bj4 g = bj4.c("simulator");
-    public static final bj4 h = bj4.c("state");
-    public static final bj4 i = bj4.c("manufacturer");
-    public static final bj4 j = bj4.c("modelClass");
+    public static final kf4 b = kf4.c("platform");
+    public static final kf4 c = kf4.c("version");
+    public static final kf4 d = kf4.c("buildVersion");
+    public static final kf4 e = kf4.c("jailbroken");
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        z33 z33Var = (z33) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.e(b, ((jb0) z33Var).a);
-        jb0 jb0Var = (jb0) z33Var;
-        g68Var.a(c, jb0Var.b);
-        g68Var.e(d, jb0Var.c);
-        g68Var.g(e, jb0Var.d);
-        g68Var.g(f, jb0Var.e);
-        g68Var.d(g, jb0Var.f);
-        g68Var.e(h, jb0Var.g);
-        g68Var.a(i, jb0Var.h);
-        g68Var.a(j, jb0Var.i);
+        u13 u13Var = (u13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.e(b, ((ob0) u13Var).a);
+        ob0 ob0Var = (ob0) u13Var;
+        nz7Var.a(c, ob0Var.b);
+        nz7Var.a(d, ob0Var.c);
+        nz7Var.d(e, ob0Var.d);
     }
 }

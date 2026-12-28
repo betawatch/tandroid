@@ -1,267 +1,125 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zx7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final d22 e = new d22(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zx7 implements tm3, re, q39 {
+    public final /* synthetic */ NotificationsCustomSettingsActivity a;
 
-    public zx7(int i, String str, InputStream inputStream, long j) {
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        this.n = j < 0;
-        this.s = true;
+    public /* synthetic */ zx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
     }
 
-    public static void d(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
+    @Override // tm3
+    public final boolean K() {
+        return false;
     }
 
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
+    @Override // q39
+    public final void i(ky7 ky7Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, ky7Var);
+        notificationsCustomSettingsActivity.y0(true);
     }
 
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
+    @Override // tm3
+    public final boolean t(zm3 zm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, uue uueVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.getClass();
+        int i3 = 0;
+        long j = ((wl7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s != 3) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("dialog_id", j);
+            bundle.putBoolean("exception", true);
+            r39 r39Var = new r39(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+            r39Var.s = new zx7(notificationsCustomSettingsActivity);
+            notificationsCustomSettingsActivity.presentFragment(r39Var, true);
+            return true;
         }
-    }
-
-    public final void e(OutputStream outputStream) {
-        int i;
-        String str = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 == 0) {
-                throw new Error("sendResponse(): Status can't be null.");
-            }
-            String str2 = new ux7(str).b;
-            if (str2 == null) {
-                str2 = "US-ASCII";
-            }
-            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
-            PrintWriter append = printWriter.append("HTTP/1.1 ");
-            StringBuilder sb = new StringBuilder("");
-            switch (i2) {
-                case 1:
-                    i = 101;
-                    break;
-                case 2:
-                    i = q28.d3;
-                    break;
-                case 3:
-                    i = q28.e3;
-                    break;
-                case 4:
-                    i = q28.f3;
-                    break;
-                case 5:
-                    i = q28.h3;
-                    break;
-                case 6:
-                    i = q28.j3;
-                    break;
-                case 7:
-                    i = q28.k3;
-                    break;
-                case 8:
-                    i = q28.X4;
-                    break;
-                case 9:
-                    i = q28.Y4;
-                    break;
-                case 10:
-                    i = q28.Z4;
-                    break;
-                case 11:
-                    i = q28.a5;
-                    break;
-                case 12:
-                    i = q28.d5;
-                    break;
-                case 13:
-                    i = 400;
-                    break;
-                case 14:
-                    i = 401;
-                    break;
-                case 15:
-                    i = 403;
-                    break;
-                case 16:
-                    i = 404;
-                    break;
-                case 17:
-                    i = 405;
-                    break;
-                case 18:
-                    i = 406;
-                    break;
-                case 19:
-                    i = 408;
-                    break;
-                case 20:
-                    i = 409;
-                    break;
-                case 21:
-                    i = 410;
-                    break;
-                case 22:
-                    i = 411;
-                    break;
-                case 23:
-                    i = 412;
-                    break;
-                case 24:
-                    i = 413;
-                    break;
-                case 25:
-                    i = 415;
-                    break;
-                case 26:
-                    i = 416;
-                    break;
-                case 27:
-                    i = 417;
-                    break;
-                case 28:
-                    i = 429;
-                    break;
-                case 29:
-                    i = 500;
-                    break;
-                case q28.S /* 30 */:
-                    i = 501;
-                    break;
-                case 31:
-                    i = 503;
-                    break;
-                case 32:
-                    i = 505;
-                    break;
-                default:
-                    throw null;
-            }
-            sb.append(i);
-            sb.append(" ");
-            sb.append(cz6.b(i2));
-            append.append(sb.toString()).append(" \r\n");
-            if (str != null) {
-                d(printWriter, "Content-Type", str);
-            }
-            if (a("date") == null) {
-                d(printWriter, "Date", simpleDateFormat.format(new Date()));
-            }
-            for (Map.Entry entry : this.e.entrySet()) {
-                d(printWriter, (String) entry.getKey(), (String) entry.getValue());
-            }
-            if (a("connection") == null) {
-                d(printWriter, "Connection", this.s ? "keep-alive" : "close");
-            }
-            if (a("content-length") != null) {
-                this.r = false;
-            }
-            if (this.r) {
-                d(printWriter, "Content-Encoding", "gzip");
-                this.n = true;
-            }
-            InputStream inputStream = this.c;
-            long j = inputStream != null ? this.d : 0L;
-            if (this.h != 5 && this.n) {
-                d(printWriter, "Transfer-Encoding", "chunked");
-            } else if (!this.r) {
-                j = i(printWriter, j);
-            }
-            printWriter.append("\r\n");
-            printWriter.flush();
-            if (this.h != 5 && this.n) {
-                yx7 yx7Var = new yx7(outputStream);
-                if (this.r) {
-                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(yx7Var);
-                    f(gZIPOutputStream, -1L);
-                    gZIPOutputStream.finish();
-                } else {
-                    f(yx7Var, -1L);
+        ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                if (((ky7) it.next()).d == j) {
+                    it.remove();
                 }
-                yx7Var.a();
-            } else if (this.r) {
-                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                f(gZIPOutputStream2, -1L);
-                gZIPOutputStream2.finish();
+            }
+        }
+        ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+        if (arrayList3 != null) {
+            Iterator it2 = arrayList3.iterator();
+            while (it2.hasNext()) {
+                if (((ky7) it2.next()).d == j) {
+                    it2.remove();
+                }
+            }
+        }
+        ky7 ky7Var = new ky7();
+        ky7Var.d = j;
+        ky7Var.e = true;
+        Boolean bool = notificationsCustomSettingsActivity.n;
+        if (bool != null && bool.booleanValue()) {
+            i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        ky7Var.c = i3;
+        ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            notificationsCustomSettingsActivity.x = arrayList4;
+        }
+        arrayList4.add(ky7Var);
+        notificationsCustomSettingsActivity.y0(true);
+        return true;
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ky7 ky7Var = (ky7) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + ky7Var.d);
             } else {
-                f(outputStream, j);
+                edit.remove("notify2_" + ky7Var.d).remove("custom_" + ky7Var.d);
             }
-            outputStream.flush();
-            by7.c(inputStream);
-        } catch (IOException e) {
-            by7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
+            notificationsCustomSettingsActivity.getMessagesStorage().K1(ky7Var.d, 0L);
+            yxb yxbVar = (yxb) notificationsCustomSettingsActivity.getMessagesController().W.f(ky7Var.d);
+            if (yxbVar != null) {
+                yxbVar.notify_settings = new iic();
+            }
         }
-    }
-
-    public final void f(OutputStream outputStream, long j) {
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        boolean z = j == -1;
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
         while (true) {
-            if (j <= 0 && !z) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 >= size2) {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.y0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(yv7.h0, new Object[0]);
                 return;
             }
-            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
-            if (read <= 0) {
-                return;
-            }
-            outputStream.write(bArr, 0, read);
-            if (!z) {
-                j -= read;
-            }
+            notificationsCustomSettingsActivity.getNotificationsController().c0(((ky7) arrayList.get(i3)).d, 0L, false);
+            i3++;
         }
     }
 
-    public final long i(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                by7.d.severe("content-length was no number ".concat(a));
-            }
-        }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+    @Override // tm3
+    public final boolean w(zm3 zm3Var) {
+        return false;
+    }
+
+    @Override // q39
+    public final void k() {
     }
 }

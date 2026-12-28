@@ -1,30 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class u4c extends TLObject {
-    public static u4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject w4cVar;
-        switch (i) {
-            case -2096391452:
-                w4cVar = new w4c();
-                break;
-            case -1746354498:
-                w4cVar = new v4c();
-                break;
-            case -9666487:
-                w4cVar = new y4c();
-                break;
-            case 1863070943:
-                w4cVar = new x4c();
-                break;
-            default:
-                w4cVar = null;
-                break;
-        }
-        return (u4c) TLObject.TLdeserialize("NotificationSound", w4cVar, inputSerializedData, i, z);
+public final class u4c extends l4c {
+    public f7c stargift;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputInvoiceStarGiftDropOriginalDetails";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stargift = f7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(153344209);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

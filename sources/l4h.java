@@ -1,228 +1,223 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class l4h {
-    public static gf3 a(File file, r4a r4aVar, long j, long j2, boolean z, f5a f5aVar) {
-        long j3;
-        long j4;
-        String str;
-        String str2;
-        r4a r4aVar2 = r4aVar;
-        long max = Math.max(0L, j * 1000);
-        long max2 = Math.max(max, j2 * 1000);
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        try {
-            mediaExtractor.setDataSource(file.getAbsolutePath());
-            int d = d(mediaExtractor, true);
-            int d2 = d(mediaExtractor, false);
-            if (d < 0 || (z && d2 < 0)) {
-                throw new IOException("Source file has no required tracks");
-            }
-            MediaFormat trackFormat = mediaExtractor.getTrackFormat(d);
-            MediaFormat trackFormat2 = z ? mediaExtractor.getTrackFormat(d2) : null;
-            mediaExtractor.release();
-            byte b = f5aVar.d;
-            synchronized (r4aVar) {
-                r4aVar2.u = b;
-            }
-            if (trackFormat2 != null) {
-                r4aVar2.o(trackFormat2, false);
-            }
-            mediaExtractor = new MediaExtractor();
-            try {
-                mediaExtractor.setDataSource(file.getAbsolutePath());
-                int d3 = d(mediaExtractor, true);
-                long j5 = Long.MAX_VALUE;
-                if (d3 >= 0) {
-                    mediaExtractor.selectTrack(d3);
-                    j3 = Long.MIN_VALUE;
-                    while (true) {
-                        if (mediaExtractor.getSampleTime() < 0) {
-                            break;
-                        }
-                        long sampleTime = mediaExtractor.getSampleTime();
-                        boolean z2 = (mediaExtractor.getSampleFlags() & 1) != 0;
-                        if (sampleTime >= max2) {
-                            break;
-                        }
-                        if (z2) {
-                            if (sampleTime > max) {
-                                j5 = sampleTime;
-                                break;
-                            }
-                            j3 = sampleTime;
-                        }
-                        mediaExtractor.advance();
-                    }
-                } else {
-                    j3 = Long.MIN_VALUE;
-                }
-                mediaExtractor.release();
-                long[] jArr = {j3, j5};
-                long j6 = jArr[0];
-                long j7 = jArr[1];
-                if (j6 == Long.MIN_VALUE) {
-                    av3.d("Trim range has no video sync sample");
-                    return null;
-                }
-                if (j6 == max) {
-                    r4aVar2.o(trackFormat, true);
-                    b(file, r4aVar2, max, max, max2);
-                    str2 = "copy";
-                    j4 = 0;
-                } else {
-                    long min = Math.min(j7, max2);
-                    sg8 sg8Var = new sg8();
-                    j4 = 0;
-                    n4h.c(file, j6, max, min, f5aVar.a, f5aVar.b, f5aVar.c, f5aVar.d, sg8Var);
-                    if (((MediaFormat) sg8Var.d) == null || ((ArrayList) sg8Var.b).isEmpty()) {
-                        av3.d("Re-encoded trim start produced no frames");
-                        return null;
-                    }
-                    boolean n = r4a.n(trackFormat, (MediaFormat) sg8Var.d, "csd-0", "csd-1");
-                    if (min >= max2) {
-                        r4aVar2.o(n ? trackFormat : (MediaFormat) sg8Var.d, true);
-                        e(r4aVar2, sg8Var, max);
-                        str2 = "reencode-range-in-gop";
-                        max = max;
-                    } else {
-                        if (n) {
-                            r4aVar2.o(trackFormat, true);
-                            e(r4aVar2, sg8Var, max);
-                            b(file, r4aVar2, j7, max, max2);
-                            max = max;
-                            str = "reencode-head";
-                        } else {
-                            max = max;
-                            n4h.c(file, j6, max, max2, f5aVar.a, f5aVar.b, f5aVar.c, f5aVar.d, new fl2(r4aVar2, max, (byte) 7));
-                            str = "reencode-all";
-                        }
-                        str2 = str;
-                    }
-                }
-                if (z) {
-                    mediaExtractor = new MediaExtractor();
-                    MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
-                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_21);
-                    try {
-                        mediaExtractor.setDataSource(file.getAbsolutePath());
-                        int d4 = d(mediaExtractor, false);
-                        if (d4 < 0) {
-                            throw new IOException("Source track disappeared");
-                        }
-                        mediaExtractor.selectTrack(d4);
-                        mediaExtractor.seekTo(max, 2);
-                        while (mediaExtractor.getSampleTime() >= j4 && mediaExtractor.getSampleTime() < max) {
-                            mediaExtractor.advance();
-                        }
-                        while (mediaExtractor.getSampleTime() >= j4 && mediaExtractor.getSampleTime() < max2) {
-                            allocateDirect.clear();
-                            int readSampleData = mediaExtractor.readSampleData(allocateDirect, 0);
-                            if (readSampleData < 0) {
-                                break;
-                            }
-                            bufferInfo.set(0, readSampleData, mediaExtractor.getSampleTime(), mediaExtractor.getSampleFlags());
-                            r4aVar2.r(false, allocateDirect, bufferInfo, -max);
-                            mediaExtractor.advance();
-                            r4aVar2 = r4aVar;
-                        }
-                    } finally {
-                    }
-                }
-                return new gf3(max / 1000, r4aVar.h(), str2);
-            } finally {
-            }
-        } finally {
-        }
+public final class l4h extends fug implements RandomAccess, a5h {
+    public static final int[] d;
+    public static final l4h e;
+    public int[] b;
+    public int c;
+
+    static {
+        int[] iArr = new int[0];
+        d = iArr;
+        e = new l4h(iArr, 0, false);
     }
 
-    public static void b(File file, r4a r4aVar, long j, long j2, long j3) {
-        ByteBuffer byteBuffer;
-        MediaCodec.BufferInfo bufferInfo;
-        r4a r4aVar2;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_21);
-        try {
-            mediaExtractor.setDataSource(file.getAbsolutePath());
-            int d = d(mediaExtractor, true);
-            if (d < 0) {
-                throw new IOException("Source track disappeared");
-            }
-            mediaExtractor.selectTrack(d);
-            mediaExtractor.seekTo(j, 0);
-            while (mediaExtractor.getSampleTime() >= 0) {
-                long sampleTime = mediaExtractor.getSampleTime();
-                if (sampleTime >= j3) {
-                    break;
-                }
-                if (sampleTime >= j) {
-                    allocateDirect.clear();
-                    int readSampleData = mediaExtractor.readSampleData(allocateDirect, 0);
-                    if (readSampleData < 0) {
-                        break;
-                    }
-                    bufferInfo2.set(0, readSampleData, sampleTime, mediaExtractor.getSampleFlags());
-                    byteBuffer = allocateDirect;
-                    bufferInfo = bufferInfo2;
-                    r4aVar2 = r4aVar;
-                    r4aVar2.r(true, byteBuffer, bufferInfo, -j2);
-                } else {
-                    byteBuffer = allocateDirect;
-                    bufferInfo = bufferInfo2;
-                    r4aVar2 = r4aVar;
-                }
-                mediaExtractor.advance();
-                r4aVar = r4aVar2;
-                allocateDirect = byteBuffer;
-                bufferInfo2 = bufferInfo;
-            }
-        } finally {
-            mediaExtractor.release();
-        }
+    public l4h(int[] iArr, int i, boolean z) {
+        super(z);
+        this.b = iArr;
+        this.c = i;
     }
 
-    public static void c(File file) {
-        try {
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "rw");
-            try {
-                randomAccessFile.setLength(0L);
-                randomAccessFile.close();
-            } finally {
-            }
-        } catch (IOException unused) {
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        int intValue = ((Integer) obj).intValue();
+        c();
+        if (i < 0 || i > (i2 = this.c)) {
+            as3.f(h50.h(i, this.c, "Index:", ", Size:"));
+            return;
         }
-        if (file.exists()) {
-            file.delete();
+        int i3 = i + 1;
+        int[] iArr = this.b;
+        int length = iArr.length;
+        if (i2 < length) {
+            System.arraycopy(iArr, i, iArr, i3, i2 - i);
+        } else {
+            int[] iArr2 = new int[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, iArr2, 0, i);
+            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
+            this.b = iArr2;
         }
+        this.b[i] = intValue;
+        this.c++;
+        ((AbstractList) this).modCount++;
     }
 
-    public static int d(MediaExtractor mediaExtractor, boolean z) {
-        String str = z ? "video/" : "audio/";
-        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
-            String string = mediaExtractor.getTrackFormat(i).getString("mime");
-            if (string != null && string.startsWith(str)) {
-                return i;
+    @Override // fug, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        c();
+        Charset charset = l5h.a;
+        collection.getClass();
+        if (!(collection instanceof l4h)) {
+            return super.addAll(collection);
+        }
+        l4h l4hVar = (l4h) collection;
+        int i = l4hVar.c;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.c;
+        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        int[] iArr = this.b;
+        if (i3 > iArr.length) {
+            iArr = Arrays.copyOf(iArr, i3);
+            this.b = iArr;
+        }
+        System.arraycopy(l4hVar.b, 0, iArr, this.c, l4hVar.c);
+        this.c = i3;
+        ((AbstractList) this).modCount++;
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) != -1;
+    }
+
+    @Override // fug, java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof l4h)) {
+            return super.equals(obj);
+        }
+        l4h l4hVar = (l4h) obj;
+        if (this.c != l4hVar.c) {
+            return false;
+        }
+        int[] iArr = l4hVar.b;
+        for (int i = 0; i < this.c; i++) {
+            if (this.b[i] != iArr[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final int g(int i) {
+        k(i);
+        return this.b[i];
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        k(i);
+        return Integer.valueOf(this.b[i]);
+    }
+
+    public final void h(int i) {
+        c();
+        int i2 = this.c;
+        int[] iArr = this.b;
+        int length = iArr.length;
+        if (i2 == length) {
+            iArr = new int[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, iArr, 0, this.c);
+            this.b = iArr;
+        }
+        int i3 = this.c;
+        this.c = i3 + 1;
+        iArr[i3] = i;
+    }
+
+    @Override // fug, java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            i = (i * 31) + this.b[i2];
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return -1;
+        }
+        int intValue = ((Integer) obj).intValue();
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (this.b[i2] == intValue) {
+                return i2;
             }
         }
         return -1;
     }
 
-    public static void e(r4a r4aVar, sg8 sg8Var, long j) {
-        ArrayList arrayList = (ArrayList) sg8Var.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            r4aVar.r(true, (ByteBuffer) arrayList.get(i), (MediaCodec.BufferInfo) ((ArrayList) sg8Var.c).get(i), -j);
+    public final void k(int i) {
+        if (i < 0 || i >= this.c) {
+            as3.f(h50.h(i, this.c, "Index:", ", Size:"));
         }
+    }
+
+    @Override // fug, java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object remove(int i) {
+        c();
+        k(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        c();
+        if (i2 < i) {
+            as3.f("toIndex < fromIndex");
+            return;
+        }
+        int[] iArr = this.b;
+        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
+        this.c -= i2 - i;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+        int intValue = ((Integer) obj).intValue();
+        c();
+        k(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        iArr[i] = intValue;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // e5h
+    public final /* bridge */ /* synthetic */ e5h zzd(int i) {
+        if (i >= this.c) {
+            return new l4h(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
+        }
+        q78.d();
+        return null;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        h(((Integer) obj).intValue());
+        return true;
     }
 }

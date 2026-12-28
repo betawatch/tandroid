@@ -1,88 +1,125 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class u15 extends pc1 implements t15, w96 {
-    private final int arity;
-    private final int flags;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.view.View;
 
-    public u15(int i, Object obj, Class cls, String str, String str2, int i2) {
-        super(obj, cls, str, str2, (i2 & 1) == 1);
-        this.arity = i;
-        this.flags = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class u15 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    private final Path e;
+    private final Path f;
+    public final PathMeasure h;
+    public float n;
+    public boolean r;
+    public float s;
+    public ValueAnimator w;
+
+    public u15(Context context, wie wieVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        this.e = new Path();
+        this.f = new Path();
+        this.h = new PathMeasure();
+        this.n = -1.0f;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(nm.M(1.4f));
+        paint.setColor(ro2.f(0.15f, aje.u0(aje.u6, wieVar), aje.u0(aje.X5, wieVar)));
+        paint2.setColor(aje.u0(aje.xi, wieVar));
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(nm.M(1.6f));
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setStrokeJoin(Paint.Join.ROUND);
+        paint3.setColor(aje.u0(aje.Bi, wieVar));
     }
 
-    @Override // pc1
-    public u96 computeReflected() {
-        dp9.a.getClass();
-        return this;
-    }
-
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(boolean z, boolean z2) {
+        if (this.r == z && (z2 || this.w == null)) {
+            return;
         }
-        if (obj instanceof u15) {
-            u15 u15Var = (u15) obj;
-            return getName().equals(u15Var.getName()) && getSignature().equals(u15Var.getSignature()) && this.flags == u15Var.flags && this.arity == u15Var.arity && g46.a(getBoundReceiver(), u15Var.getBoundReceiver()) && g46.a(getOwner(), u15Var.getOwner());
+        this.r = z;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.w = null;
         }
-        if (obj instanceof w96) {
-            return obj.equals(compute());
+        if (!z2 || !isAttachedToWindow()) {
+            this.s = z ? 1.0f : 0.0f;
+            invalidate();
+            return;
         }
-        return false;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new nd4(this, (byte) 14));
+        this.w.addListener(new ti4(this, (byte) 5));
+        this.w.setDuration(200L);
+        this.w.setInterpolator(h63.g);
+        this.w.start();
     }
 
-    @Override // t15
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override // pc1
-    public w96 getReflected() {
-        u96 compute = compute();
-        if (compute != this) {
-            return (w96) compute;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float width = getWidth();
+        float height = getHeight();
+        float min = Math.min(1.0f, this.s / 0.6f);
+        float j = du2.j(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
+        RectF rectF = this.d;
+        if (min < 1.0f) {
+            Paint paint = this.a;
+            float strokeWidth = paint.getStrokeWidth() / 2.0f;
+            f = 0.6f;
+            rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
+            paint.setAlpha((int) ((1.0f - min) * 255.0f));
+            canvas.drawRoundRect(rectF, nm.M(5.0f) - strokeWidth, nm.M(5.0f) - strokeWidth, paint);
+        } else {
+            f = 0.6f;
         }
-        throw new n23("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
-    }
-
-    public int hashCode() {
-        return getSignature().hashCode() + ((getName().hashCode() + (getOwner() == null ? 0 : getOwner().hashCode() * 31)) * 31);
-    }
-
-    @Override // w96
-    public boolean isExternal() {
-        return getReflected().isExternal();
-    }
-
-    @Override // w96
-    public boolean isInfix() {
-        return getReflected().isInfix();
-    }
-
-    @Override // w96
-    public boolean isInline() {
-        return getReflected().isInline();
-    }
-
-    @Override // w96
-    public boolean isOperator() {
-        return getReflected().isOperator();
-    }
-
-    @Override // w96
-    public boolean isSuspend() {
-        return getReflected().isSuspend();
-    }
-
-    public String toString() {
-        u96 compute = compute();
-        if (compute != this) {
-            return compute.toString();
+        if (min > 0.0f) {
+            float interpolation = (h63.k.getInterpolation(min) * 0.4f) + f;
+            canvas.save();
+            canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
+            Paint paint2 = this.b;
+            paint2.setAlpha((int) (min * 255.0f));
+            rectF.set(0.0f, 0.0f, width, height);
+            canvas.drawRoundRect(rectF, nm.M(5.0f), nm.M(5.0f), paint2);
+            canvas.restore();
         }
-        if ("<init>".equals(getName())) {
-            return "constructor (Kotlin reflection is not available)";
+        if (j > 0.0f) {
+            float f2 = this.n;
+            PathMeasure pathMeasure = this.h;
+            if (f2 != width) {
+                this.n = width;
+                float f3 = width / 18.0f;
+                this.e.rewind();
+                this.e.moveTo(4.5f * f3, 9.3f * f3);
+                this.e.lineTo(7.6f * f3, 12.3f * f3);
+                this.e.lineTo(13.6f * f3, f3 * 6.2f);
+                pathMeasure.setPath(this.e, false);
+            }
+            this.f.rewind();
+            pathMeasure.getSegment(0.0f, pathMeasure.getLength() * j, this.f, true);
+            canvas.drawPath(this.f, this.c);
         }
-        return "function " + getName() + " (Kotlin reflection is not available)";
+    }
+
+    public void setChecked(boolean z) {
+        a(z, false);
     }
 }

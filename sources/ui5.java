@@ -1,18 +1,28 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ui5 extends go9 {
-    public final /* synthetic */ nl5 a;
+public final class ui5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ FrameLayout a;
+    public final /* synthetic */ wi5 b;
 
-    public ui5(nl5 nl5Var) {
-        this.a = nl5Var;
+    public ui5(wi5 wi5Var, FrameLayout frameLayout) {
+        this.b = wi5Var;
+        this.a = frameLayout;
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        wi5 wi5Var = this.b;
+        cj1 cj1Var = wi5Var.D0;
+        if (cj1Var == null) {
+            cj1Var = (cj1) wi5Var.K0(wi5Var.d0);
+            wi5Var.D0 = cj1Var;
+        }
+        cj1Var.f.setOnClickListener(new s35(this, (byte) 9));
     }
 }

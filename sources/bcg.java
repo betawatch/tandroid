@@ -1,54 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class bcg extends sxg {
-    private static final bcg zzf;
-    private static volatile i6h zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+public final class bcg extends c4 {
+    public static final Parcelable.Creator<bcg> CREATOR = new sbg((byte) 4);
+    public String a;
+    public Bundle b;
 
-    static {
-        bcg bcgVar = new bcg();
-        zzf = bcgVar;
-        sxg.g(bcg.class, bcgVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [i6h, java.lang.Object] */
-    @Override // sxg
-    public final Object d(int i) {
-        i6h i6hVar;
-        switch (scg.a[i - 1]) {
-            case 1:
-                return new bcg();
-            case 2:
-                return new gbg(zzf);
-            case 3:
-                return new x6h(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                i6h i6hVar2 = zzg;
-                if (i6hVar2 != null) {
-                    return i6hVar2;
-                }
-                synchronized (bcg.class) {
-                    i6h i6hVar3 = zzg;
-                    i6hVar = i6hVar3;
-                    if (i6hVar3 == null) {
-                        ?? nxgVar = new nxg();
-                        zzg = nxgVar;
-                        i6hVar = nxgVar;
-                    }
-                }
-                return i6hVar;
-            case 6:
-                return (byte) 1;
-            default:
-                j9f.a();
-            case 7:
-                return null;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.b(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

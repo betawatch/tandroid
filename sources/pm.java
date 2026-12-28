@@ -1,70 +1,48 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class pm extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+public final class pm extends FrameLayout {
+    public boolean a;
+    public int b;
+    public vo c;
+    public vo d;
 
-    public /* synthetic */ pm(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public vo getSubtitleTextView() {
+        return this.d;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            case 3:
-                runnable.run();
-                break;
-            case 4:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
-        }
+    public vo getTitle() {
+        return this.c;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setUnderlineText(false);
-                break;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        vo voVar = this.d;
+        vo voVar2 = this.c;
+        int E = vs8.E(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? nm.m : 0);
+        int i5 = this.b;
+        if (voVar.getVisibility() != 8) {
+            voVar2.layout(i5, (nm.M(1.0f) + E) - voVar2.getPaddingTop(), voVar2.getMeasuredWidth() + i5, voVar2.getPaddingBottom() + ((nm.M(1.3f) + (voVar2.getTextHeight() + E)) - voVar2.getPaddingTop()));
+        } else {
+            voVar2.layout(i5, (nm.M(11.0f) + E) - voVar2.getPaddingTop(), voVar2.getMeasuredWidth() + i5, voVar2.getPaddingBottom() + ((nm.M(11.0f) + (voVar2.getTextHeight() + E)) - voVar2.getPaddingTop()));
         }
+        voVar.layout(i5, nm.M(20.0f) + E, voVar.getMeasuredWidth() + i5, nm.M(24.0f) + voVar.getTextHeight() + E);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        vo voVar = this.c;
+        int paddingRight = voVar.getPaddingRight() + size;
+        int M = paddingRight - nm.M(16.0f);
+        voVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(voVar.getPaddingRight() + nm.M(32.0f), TLObject.FLAG_31));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_31));
+        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
     }
 }

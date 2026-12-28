@@ -1,47 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ne8 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ne8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oe8 b;
+    public final /* synthetic */ we8 b;
 
-    public /* synthetic */ ne8(oe8 oe8Var, byte b) {
+    public /* synthetic */ ne8(we8 we8Var, byte b) {
         this.a = b;
-        this.b = oe8Var;
+        this.b = we8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        oe8 oe8Var = this.b;
+        we8 we8Var = this.b;
         switch (b) {
             case 0:
-                ve8 ve8Var = oe8Var.d;
-                if (!ve8Var.T) {
-                    ve8Var.e0 = 1.0f;
-                    ve8Var.h(1.0f);
-                    break;
+                bf8 bf8Var = we8Var.x;
+                xe8 xe8Var = bf8Var.u1;
+                if (xe8Var != null) {
+                    qkb qkbVar = ((hkb) xe8Var).d;
+                    qkbVar.c1 = false;
+                    qkbVar.U();
                 }
+                bf8Var.W0(false);
+                bf8Var.L2 = true;
+                bf8Var.o0.E(true);
+                break;
+            case 1:
+                bf8 bf8Var2 = we8Var.x;
+                bf8Var2.x3 = true;
+                bf8Var2.setActive(false);
+                break;
+            case 2:
+                bf8 bf8Var3 = we8Var.x;
+                bf8Var3.x3 = true;
+                bf8Var3.setActive(false);
                 break;
             default:
-                ve8 ve8Var2 = oe8Var.d;
-                if (!ve8Var2.T) {
-                    fc6 fc6Var = oe8Var.c;
-                    if (fc6Var != null) {
-                        fc6Var.run();
-                    }
-                    if (pwa.p == 1 && ve8Var2.y.getVisibility() != 0 && (editTextBoldCursor = ve8Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        an.J3(ve8Var2.r);
-                        break;
-                    }
-                }
+                ((hkb) we8Var.x.u1).g(false);
                 break;
         }
     }

@@ -1,100 +1,71 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.View;
-import java.util.HashSet;
-import java.util.Random;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vwa extends View implements ypd {
-    public Random a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public float f;
-    public float h;
-    public float n;
+public final /* synthetic */ class vwa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xwa b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        super.onDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), q28.d4, 31);
-        float f2 = 3.0f;
-        int measuredWidth = (getMeasuredWidth() / 2) - an.M(3.0f);
-        int M = an.M(1.0f) + ((an.M(1.0f) + measuredWidth) * 7);
-        c93 c93Var = c93.g;
-        float f3 = this.f;
-        float interpolation = c93Var.getInterpolation(f3 > 0.4f ? (f3 - 0.4f) / 0.6f : 0.0f);
-        float f4 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
-        canvas.save();
-        canvas.translate(0.0f, (-dd9.f(4.0f, getMeasuredHeight(), M)) * f4);
-        int i = 0;
-        for (int i2 = 7; i < i2; i2 = 7) {
-            int M2 = ((an.M(1.0f) + measuredWidth) * i) + an.M(f2);
-            RectF rectF = an.P;
-            float f5 = M2;
-            float f6 = M2 + measuredWidth;
-            rectF.set(0.0f, f5, measuredWidth, f6);
-            canvas.drawRoundRect(rectF, an.M(2.0f), an.M(2.0f), paint2);
-            rectF.set(an.M(1.0f) + measuredWidth, f5, dd9.v(1.0f, measuredWidth, measuredWidth), f6);
-            canvas.drawRoundRect(rectF, an.M(2.0f), an.M(2.0f), paint2);
-            i++;
-            f2 = f2;
-        }
-        float f7 = f2;
-        canvas.restore();
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), an.M(4.0f), this.d);
-        canvas.translate(0.0f, getMeasuredHeight() - an.M(4.0f));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), an.M(4.0f), this.e);
-        canvas.restore();
-        float measuredHeight = ((getMeasuredHeight() - an.M(21.0f)) * f4) + an.M(f7);
-        RectF rectF2 = an.P;
-        rectF2.set(getMeasuredWidth() - an.M(f7), measuredHeight, getMeasuredWidth(), an.M(15.0f) + measuredHeight);
-        canvas.drawRoundRect(rectF2, an.M(1.5f), an.M(1.5f), paint);
-        float centerY = rectF2.centerY();
-        float M3 = an.M(0.5f) + measuredWidth;
-        rectF2.set(M3 - an.M(8.0f), centerY - an.M(f7), M3 + an.M(8.0f), centerY + an.M(f7));
-        canvas.drawRoundRect(rectF2, an.M(f7), an.M(f7), paint);
-        float f8 = this.f + 0.016f;
-        this.f = f8;
-        if (f8 > 1.0f) {
-            this.h = this.n;
-            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
-            this.n = abs;
-            if (abs > this.h) {
-                f = abs + 0.3f;
-                this.n = f;
-            } else {
-                f = abs - 0.3f;
-                this.n = f;
-            }
-            this.n = Math.max(0.0f, Math.min(1.0f, f));
-            this.f = 0.0f;
-        }
-        invalidate();
+    public /* synthetic */ vwa(xwa xwaVar, byte b) {
+        this.a = b;
+        this.b = xwaVar;
     }
 
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            Paint paint = this.b;
-            int i = fqd.ag;
-            paint.setColor(fr2.p(fqd.v0(null, i, false), 76));
-            this.c.setColor(fqd.v0(null, i, false));
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        xwa xwaVar = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.D0(!DictationAsr.M());
+                xwaVar.r0();
+                break;
+            default:
+                Activity parentActivity = xwaVar.getParentActivity();
+                wie resourceProvider = xwaVar.getResourceProvider();
+                int i = aje.H6;
+                t1 t1Var = new t1((byte) 13, parentActivity, false);
+                t1Var.setOrientation(1);
+                t1Var.addView(new swa(i, resourceProvider, parentActivity), nqh.t(-1, yv7.E1, 1, 0, 16, 0, 10));
+                TextView textView = new TextView(parentActivity);
+                textView.setTextSize(1, 20.0f);
+                int i2 = aje.d5;
+                textView.setTextColor(aje.u0(i2, resourceProvider));
+                textView.setTypeface(nm.o());
+                textView.setGravity(1);
+                textView.setText(ki6.M0(2131744739, null));
+                t1Var.addView(textView, nqh.t(-1, -2, 1, 32, 0, 32, 9));
+                TextView textView2 = new TextView(parentActivity);
+                textView2.setTextSize(1, 14.0f);
+                textView2.setTextColor(aje.u0(aje.t6, resourceProvider));
+                textView2.setGravity(1);
+                textView2.setText(ki6.M0(2131744740, null));
+                t1Var.addView(textView2, nqh.t(-1, -2, 1, 32, 0, 32, 25));
+                int u0 = aje.u0(i2, resourceProvider);
+                t1Var.addView(wxh.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, u0, ki6.M0(2131744750, null), ki6.M0(2131744749, null)), nqh.t(-1, -2, 7, 32, 0, 32, 16));
+                t1Var.addView(wxh.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, u0, ki6.M0(2131744746, null), ki6.M0(2131744745, null)), nqh.t(-1, -2, 7, 32, 0, 32, 16));
+                t1Var.addView(wxh.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, u0, ki6.M0(2131744748, null), ki6.M0(2131744747, null)), nqh.t(-1, -2, 7, 32, 0, 32, 16));
+                v61 v61Var = new v61(resourceProvider, parentActivity, true);
+                v61Var.setRoundRadius(24);
+                v61Var.i(c3b.k2(ki6.M0(2131743337, null)), false, true);
+                v61Var.setOnClickListener(new g5(r1, (byte) 3));
+                t1Var.addView(v61Var, nqh.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+                FrameLayout frameLayout = new FrameLayout(parentActivity);
+                frameLayout.addView(t1Var, nqh.e(-1, -2, 1));
+                dz0 j = vs8.j(parentActivity, false, 1, resourceProvider);
+                j.Q = frameLayout;
+                j.V0 = (byte) 49;
+                j.show();
+                dz0[] dz0VarArr = {j};
+                j.F(aje.b5);
+                break;
         }
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,311 +1,145 @@
 // default package
 
-import java.util.logging.Logger;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qtg {
-    public static final Logger e = Logger.getLogger(qtg.class.getName());
-    public static final boolean f = nah.e;
-    public eff a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+public abstract class qtg extends dtg implements List, RandomAccess {
+    public static final itg b = new itg(wtg.e, 0);
 
-    public qtg(int i, byte[] bArr) {
-        if (((bArr.length - i) | i) < 0) {
-            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(bArr.length), 0, Integer.valueOf(i)));
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // dtg
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
-        this.b = bArr;
-        this.d = 0;
-        this.c = i;
+        return size;
     }
 
-    public static int f(String str) {
-        int length;
-        try {
-            length = vah.a(str);
-        } catch (ebh unused) {
-            length = str.getBytes(lyg.a).length;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return t(length) + length;
-    }
-
-    public static int h(int i, vng vngVar, c7h c7hVar) {
-        int t = t(i << 3) << 1;
-        int c = vngVar.c();
-        if (c == -1) {
-            c = c7hVar.zzb(vngVar);
-            vngVar.b(c);
-        }
-        return t + c;
-    }
-
-    public static int i(int i, xsg xsgVar) {
-        int t = t(i << 3);
-        int g = xsgVar.g();
-        return vsf.l(g, g, t);
-    }
-
-    public static int m(int i) {
-        return t(i << 3);
-    }
-
-    public static int n(int i, long j) {
-        return o(j) + t(i << 3);
-    }
-
-    public static int o(long j) {
-        int i;
-        if (((-128) & j) == 0) {
-            return 1;
-        }
-        if (j < 0) {
-            return 10;
-        }
-        if (((-34359738368L) & j) != 0) {
-            j >>>= 28;
-            i = 6;
-        } else {
-            i = 2;
-        }
-        if (((-2097152) & j) != 0) {
-            i += 2;
-            j >>>= 14;
-        }
-        return (j & (-16384)) != 0 ? i + 1 : i;
-    }
-
-    public static int p(int i) {
-        if (i >= 0) {
-            return t(i);
-        }
-        return 10;
-    }
-
-    public static int q(int i, long j) {
-        return o((j << 1) ^ (j >> 63)) + t(i << 3);
-    }
-
-    public static int r(int i) {
-        return t(i << 3) + 8;
-    }
-
-    public static int s(int i, int i2) {
-        return t(i2) + t(i << 3);
-    }
-
-    public static int t(int i) {
-        if ((i & (-128)) == 0) {
-            return 1;
-        }
-        if ((i & (-16384)) == 0) {
-            return 2;
-        }
-        if (((-2097152) & i) == 0) {
-            return 3;
-        }
-        return (i & (-268435456)) == 0 ? 4 : 5;
-    }
-
-    public static int u(int i, int i2) {
-        return t((i2 << 1) ^ (i2 >> 31)) + t(i << 3);
-    }
-
-    public static int v(int i) {
-        return t(i << 3) + 4;
-    }
-
-    public final void a(byte b) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            this.d = i + 1;
-            bArr[i] = b;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new rtg(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void b(int i) {
-        if (i >= 0) {
-            g(i);
-        } else {
-            d(i);
-        }
-    }
-
-    public final void c(int i, int i2) {
-        g((i << 3) | i2);
-    }
-
-    public final void d(long j) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        if (!z || e() < 10) {
-            while (true) {
-                long j2 = j & (-128);
-                try {
-                    int i = this.d;
-                    if (j2 == 0) {
-                        this.d = i + 1;
-                        bArr[i] = (byte) j;
-                        return;
-                    } else {
-                        this.d = i + 1;
-                        bArr[i] = (byte) ((((int) j) & q28.K1) | 128);
-                        j >>>= 7;
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (t4i.a(get(i), list.get(i))) {
+                        }
                     }
-                } catch (IndexOutOfBoundsException e2) {
-                    throw new rtg(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+                    return true;
                 }
-            }
-        } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i2 = this.d;
-                if (j3 == 0) {
-                    this.d = i2 + 1;
-                    nah.e(bArr, i2, (byte) j);
-                    return;
-                } else {
-                    this.d = i2 + 1;
-                    nah.e(bArr, i2, (byte) ((((int) j) & q28.K1) | 128));
-                    j >>>= 7;
+                itg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !t4i.a(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
                 }
             }
         }
+        return false;
     }
 
-    public final int e() {
-        return this.c - this.d;
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
     }
 
-    public final void g(int i) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        if (z && !oog.a() && e() >= 5) {
-            int i2 = i & (-128);
-            int i3 = this.d;
-            if (i2 == 0) {
-                this.d = i3 + 1;
-                nah.e(bArr, i3, (byte) i);
-                return;
-            }
-            this.d = i3 + 1;
-            nah.e(bArr, i3, (byte) (i | 128));
-            int i4 = i >>> 7;
-            int i5 = i4 & (-128);
-            int i6 = this.d;
-            if (i5 == 0) {
-                this.d = i6 + 1;
-                nah.e(bArr, i6, (byte) i4);
-                return;
-            }
-            this.d = i6 + 1;
-            nah.e(bArr, i6, (byte) (i4 | 128));
-            int i7 = i >>> 14;
-            int i8 = i7 & (-128);
-            int i9 = this.d;
-            if (i8 == 0) {
-                this.d = i9 + 1;
-                nah.e(bArr, i9, (byte) i7);
-                return;
-            }
-            this.d = i9 + 1;
-            nah.e(bArr, i9, (byte) (i7 | 128));
-            int i10 = i >>> 21;
-            int i11 = i10 & (-128);
-            int i12 = this.d;
-            if (i11 == 0) {
-                this.d = i12 + 1;
-                nah.e(bArr, i12, (byte) i10);
-                return;
-            }
-            this.d = i12 + 1;
-            nah.e(bArr, i12, (byte) (i10 | 128));
-            int i13 = this.d;
-            this.d = i13 + 1;
-            nah.e(bArr, i13, (byte) (i >>> 28));
-            return;
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        while (true) {
-            int i14 = i & (-128);
-            try {
-                int i15 = this.d;
-                if (i14 == 0) {
-                    this.d = i15 + 1;
-                    bArr[i15] = (byte) i;
-                    return;
-                } else {
-                    this.d = i15 + 1;
-                    bArr[i15] = (byte) ((i & q28.K1) | 128);
-                    i >>>= 7;
-                }
-            } catch (IndexOutOfBoundsException e2) {
-                throw new rtg(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
+        return -1;
     }
 
-    public final void j(long j) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            int i2 = i + 1;
-            this.d = i2;
-            bArr[i] = (byte) j;
-            int i3 = i + 2;
-            this.d = i3;
-            bArr[i2] = (byte) (j >> 8);
-            int i4 = i + 3;
-            this.d = i4;
-            bArr[i3] = (byte) (j >> 16);
-            int i5 = i + 4;
-            this.d = i5;
-            bArr[i4] = (byte) (j >> 24);
-            int i6 = i + 5;
-            this.d = i6;
-            bArr[i5] = (byte) (j >> 32);
-            int i7 = i + 6;
-            this.d = i7;
-            bArr[i6] = (byte) (j >> 40);
-            int i8 = i + 7;
-            this.d = i8;
-            bArr[i7] = (byte) (j >> 48);
-            this.d = i + 8;
-            bArr[i8] = (byte) (j >> 56);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new rtg(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
     }
 
-    public final void k(byte[] bArr, int i, int i2) {
-        try {
-            System.arraycopy(bArr, i, this.b, this.d, i2);
-            this.d += i2;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new rtg(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i2)), e2);
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
     }
 
-    public final void l(int i) {
-        try {
-            byte[] bArr = this.b;
-            int i2 = this.d;
-            int i3 = i2 + 1;
-            this.d = i3;
-            bArr[i2] = (byte) i;
-            int i4 = i2 + 2;
-            this.d = i4;
-            bArr[i3] = (byte) (i >> 8);
-            int i5 = i2 + 3;
-            this.d = i5;
-            bArr[i4] = (byte) (i >> 16);
-            this.d = i2 + 4;
-            bArr[i5] = (byte) (i >>> 24);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new rtg(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m */
+    public qtg subList(int i, int i2) {
+        u4i.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? wtg.e : new jtg(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final itg listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? b : new itg(this, i);
         }
+        as3.f(u4i.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

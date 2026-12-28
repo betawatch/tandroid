@@ -1,38 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yz4 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class yz4 implements ja7 {
+    public static final yz4 b = new yz4(0);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zz4 b;
 
-    public /* synthetic */ yz4(zz4 zz4Var, byte b) {
-        this.a = b;
-        this.b = zz4Var;
+    public /* synthetic */ yz4(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zz4 zz4Var = this.b;
-        switch (b) {
+    @Override // ja7
+    public final kb9 a(Class cls) {
+        switch (this.a) {
             case 0:
-                int[] iArr = zz4Var.Q;
-                zz4Var.P = iArr;
-                zz4Var.R = 0.0f;
-                zz4Var.c(iArr, 0);
-                if (zz4Var.isAttachedToWindow()) {
-                    an.i3(zz4Var.U, 2000L);
-                    break;
+                if (!b05.class.isAssignableFrom(cls)) {
+                    ji6.l("Unsupported message type: ".concat(cls.getName()));
+                    return null;
                 }
-                break;
+                try {
+                    return (kb9) b05.d(cls.asSubclass(b05.class)).c(3);
+                } catch (Exception e) {
+                    wte.i("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
             default:
-                zz4Var.c0 = 1.0f;
-                zz4Var.invalidate();
-                break;
+                throw new IllegalStateException("This should never be called.");
+        }
+    }
+
+    @Override // ja7
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return b05.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
     }
 }

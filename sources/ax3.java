@@ -1,183 +1,85 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ax3 {
-    public final int[] a;
-    public final long[] b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public int h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ax3 extends zx3 {
+    public final /* synthetic */ wie g0;
+    public final /* synthetic */ boolean h0;
+    public final /* synthetic */ dx3 i0;
 
-    public ax3(String str, String str2) {
-        String[] split;
-        int[] iArr = new int[4];
-        this.a = iArr;
-        long[] jArr = new long[4];
-        this.b = jArr;
-        String[] split2 = str.split("_");
-        if (split2.length >= 11) {
-            iArr[0] = Utilities.z(split2[0]).intValue();
-            iArr[1] = Utilities.z(split2[1]).intValue();
-            iArr[2] = Utilities.z(split2[2]).intValue();
-            iArr[3] = Utilities.z(split2[3]).intValue();
-            jArr[0] = Utilities.z(split2[4]).intValue();
-            jArr[1] = Utilities.z(split2[5]).intValue();
-            jArr[2] = Utilities.z(split2[6]).intValue();
-            jArr[3] = Utilities.z(split2[7]).intValue();
-            this.c = Utilities.z(split2[8]).intValue() == 1;
-            this.d = Utilities.z(split2[9]).intValue() == 1;
-            this.g = Utilities.z(split2[10]).intValue() == 1;
-            if (split2.length >= 12) {
-                this.f = Utilities.z(split2[11]).intValue() == 1;
-                split = null;
-            } else {
-                split = str2.split("_");
-                this.f = Utilities.z(split[11]).intValue() == 1;
-            }
-            if (split2.length >= 13) {
-                this.h = Utilities.z(split2[12]).intValue();
-            } else {
-                split = split == null ? str2.split("_") : split;
-                this.h = Utilities.z(split[12]).intValue();
-            }
-            if (split2.length >= 14) {
-                this.e = Utilities.z(split2[13]).intValue() == 1;
-            } else {
-                this.e = Utilities.z((split == null ? str2.split("_") : split)[13]).intValue() == 1;
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax3(dx3 dx3Var, Context context, zua zuaVar, wie wieVar, boolean z) {
+        super(context, zuaVar, null, 4, true, null);
+        this.i0 = dx3Var;
+        this.g0 = wieVar;
+        this.h0 = z;
     }
 
-    public final boolean a(ax3 ax3Var) {
-        int[] iArr = this.a;
-        int i = iArr[0];
-        int[] iArr2 = ax3Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            long[] jArr = this.b;
-            long j = jArr[0];
-            long[] jArr2 = ax3Var.b;
-            if (j == jArr2[0] && jArr[1] == jArr2[1] && jArr[2] == jArr2[2] && jArr[3] == jArr2[3] && this.c == ax3Var.c && this.d == ax3Var.d && this.h == ax3Var.h && this.e == ax3Var.e) {
-                return true;
-            }
-        }
-        return false;
+    @Override // zx3
+    public final boolean a() {
+        return this.i0.r && super.a();
     }
 
+    @Override // zx3
     public final boolean b() {
-        int i = 0;
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                return false;
-            }
-            if (iArr[i] != 0) {
-                return true;
-            }
-            i++;
+        return this.i0.s;
+    }
+
+    @Override // zx3
+    public final int i() {
+        return this.i0.a();
+    }
+
+    @Override // zx3
+    public final void j(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
+            return;
         }
+        menu.removeItem(android.R.id.shareText);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, ki6.M0(2131744715, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131753626, null));
+        spannableStringBuilder.setSpan(new a3f(nm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131748729, null));
+        spannableStringBuilder2.setSpan(new a3f(nm.r1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ki6.M0(2131743886, null));
+        she sheVar = new she();
+        sheVar.a |= 8;
+        spannableStringBuilder3.setSpan(new the(sheVar, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, ki6.M0(2131745901, null));
     }
 
-    public final void c(ax3 ax3Var) {
-        int[] iArr = ax3Var.a;
-        int[] iArr2 = this.a;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr2.length);
-        long[] jArr = ax3Var.b;
-        long[] jArr2 = this.b;
-        System.arraycopy(jArr, 0, jArr2, 0, jArr2.length);
-        this.c = ax3Var.c;
-        this.d = ax3Var.d;
-        this.f = ax3Var.f;
-        this.h = ax3Var.h;
-        this.e = ax3Var.e;
-    }
-
-    public final void d(TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings) {
-        this.d = tL_autoDownloadSettings.audio_preload_next;
-        this.c = tL_autoDownloadSettings.video_preload_large;
-        this.f = tL_autoDownloadSettings.phonecalls_less_data;
-        this.h = tL_autoDownloadSettings.video_upload_maxbitrate;
-        long max = Math.max(512000, tL_autoDownloadSettings.photo_size_max);
-        long[] jArr = this.b;
-        int i = 0;
-        jArr[0] = max;
-        jArr[1] = Math.max(512000L, tL_autoDownloadSettings.video_size_max);
-        jArr[2] = Math.max(512000L, tL_autoDownloadSettings.file_size_max);
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                this.e = true;
-                return;
-            }
-            if (tL_autoDownloadSettings.photo_size_max == 0 || tL_autoDownloadSettings.disabled) {
-                iArr[i] = iArr[i] & (-2);
-            } else {
-                iArr[i] = iArr[i] | 1;
-            }
-            if (tL_autoDownloadSettings.video_size_max == 0 || tL_autoDownloadSettings.disabled) {
-                iArr[i] = iArr[i] & (-5);
-            } else {
-                iArr[i] = iArr[i] | 4;
-            }
-            if (tL_autoDownloadSettings.file_size_max == 0 || tL_autoDownloadSettings.disabled) {
-                iArr[i] = iArr[i] & (-9);
-            } else {
-                iArr[i] = iArr[i] | 8;
-            }
-            i++;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
+        dx3 dx3Var = this.i0;
+        uo uoVar = dx3Var.y;
+        rm rmVar = dx3Var.w;
+        if (rmVar != null) {
+            uoVar.u(rmVar.a(aje.u0(dx3Var.x <= 0 ? aje.j7 : aje.J5, this.g0), false));
         }
+        int min = Math.min(nm.M(48.0f), getHeight());
+        boolean z = this.h0;
+        float f = z ? 0.0f : -nm.M(1.0f);
+        uoVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - nm.M((z ? 0 : 44) + 12), f + getHeight());
+        uoVar.draw(canvas);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        sb.append("_");
-        sb.append(iArr[1]);
-        sb.append("_");
-        sb.append(iArr[2]);
-        sb.append("_");
-        sb.append(iArr[3]);
-        sb.append("_");
-        long[] jArr = this.b;
-        sb.append(jArr[0]);
-        sb.append("_");
-        sb.append(jArr[1]);
-        sb.append("_");
-        sb.append(jArr[2]);
-        sb.append("_");
-        sb.append(jArr[3]);
-        sb.append("_");
-        sb.append(this.c ? 1 : 0);
-        sb.append("_");
-        sb.append(this.d ? 1 : 0);
-        sb.append("_");
-        sb.append(this.g ? 1 : 0);
-        sb.append("_");
-        sb.append(this.f ? 1 : 0);
-        sb.append("_");
-        sb.append(this.h);
-        sb.append("_");
-        sb.append(this.e ? 1 : 0);
-        return sb.toString();
-    }
-
-    public ax3(int[] iArr, long j, long j2, long j3, boolean z, boolean z2, boolean z3, boolean z4, int i, boolean z5) {
-        int[] iArr2 = new int[4];
-        this.a = iArr2;
-        this.b = new long[]{j, j2, j3, 524288};
-        System.arraycopy(iArr, 0, iArr2, 0, Math.max(iArr.length, 4));
-        this.c = z;
-        this.d = z2;
-        this.f = z4;
-        this.h = i;
-        this.g = z3;
-        this.e = z5;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.i0.y || super.verifyDrawable(drawable);
     }
 }

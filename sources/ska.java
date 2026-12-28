@@ -1,29 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ska implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tka b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ska {
-    public boolean a = true;
-    public boolean b;
-    public String c;
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ska.class == obj.getClass()) {
-                ska skaVar = (ska) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(skaVar.c)) || Objects.equals(this.c, skaVar.c);
-                if (this.a != skaVar.a || this.b != skaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public /* synthetic */ ska(tka tkaVar, byte b) {
+        this.a = b;
+        this.b = tkaVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tka tkaVar = this.b;
+        switch (b) {
+            case 0:
+                if (tkaVar.x) {
+                    tkaVar.d();
+                    break;
+                }
+                break;
+            default:
+                tkaVar.invalidateSelf();
+                break;
+        }
     }
 }

@@ -1,14 +1,34 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rzb {
-    public static final rzb a = new rzb();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rzb extends qzb {
+    public long random_id;
 
-    public final tzb a(Looper looper, Handler.Callback callback) {
-        return new tzb(new Handler(looper, callback));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "encryptedMessage";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.random_id = inputSerializedData.readInt64(z);
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteArray(z);
+        this.file = mzb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-317144808);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeByteArray(this.bytes);
+        this.file.serializeToStream(outputSerializedData);
     }
 }

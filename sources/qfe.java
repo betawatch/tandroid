@@ -1,214 +1,255 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.util.Property;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qfe extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public ap5 d;
-    public ap5 e;
-    public final /* synthetic */ UsersSelectActivity f;
+public final class qfe {
+    public final TextPaint a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public int f;
+    public Layout.Alignment g;
+    public float h;
+    public boolean i;
+    public View j;
+    public jn k;
+    public byte l;
+    public PorterDuffColorFilter m;
+    public int n;
+    public boolean o;
+    public float p;
+    public LinearGradient q;
+    public Matrix r;
+    public Paint s;
+    public int t;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qfe(UsersSelectActivity usersSelectActivity, Context context) {
-        super(context);
-        this.f = usersSelectActivity;
-        this.c = new ArrayList();
+    public qfe(CharSequence charSequence, float f, Typeface typeface) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(nm.M(f));
+        textPaint.setTypeface(typeface);
+        p(charSequence);
     }
 
-    public final void a(ap5 ap5Var, boolean z) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.T.add(ap5Var);
-        long uid = ap5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x++;
-        }
-        usersSelectActivity.S.k(uid, ap5Var);
-        n7 n7Var = usersSelectActivity.c;
-        n7Var.u(false, TextUtils.isEmpty(n7Var.getText()));
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        if (z) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.a = animatorSet2;
-            animatorSet2.addListener(new xbb(this, (byte) 26));
-            this.a.setDuration(150L);
-            this.d = ap5Var;
-            ArrayList arrayList = this.c;
-            arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ap5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ap5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ap5, Float>) View.ALPHA, 0.0f, 1.0f));
-        }
-        addView(ap5Var);
-    }
-
-    public final void b(ap5 ap5Var) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.w = true;
-        long uid = ap5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x--;
-        }
-        usersSelectActivity.S.l(uid);
-        usersSelectActivity.T.remove(ap5Var);
-        ap5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new ag8((Object) this, (Object) ap5Var, (byte) 22));
-        this.a.setDuration(150L);
-        this.e = ap5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ap5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ap5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ap5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final void a() {
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        if (this.g != alignment) {
+            this.g = alignment;
+            p(this.b.getText());
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        Property property;
-        Property property2;
-        ArrayList arrayList;
-        int E;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - an.M(26.0f);
-        int M2 = an.M(10.0f);
-        int M3 = an.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            property = View.TRANSLATION_Y;
-            property2 = View.TRANSLATION_X;
-            arrayList = this.c;
-            if (i4 >= childCount) {
-                break;
+    public final float b() {
+        float f = 0.0f;
+        for (int i = 0; i < this.b.getLineCount(); i++) {
+            f = Math.max(f, this.b.getLineWidth(i));
+        }
+        return f;
+    }
+
+    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
+        if (this.b == null) {
+            return;
+        }
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        int alpha = textPaint.getAlpha();
+        if (f3 != 1.0f) {
+            textPaint.setAlpha((int) (alpha * f3));
+        }
+        canvas.save();
+        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
+        d(canvas);
+        canvas.restore();
+        textPaint.setAlpha(alpha);
+    }
+
+    public final void d(Canvas canvas) {
+        if (this.b != null) {
+            float f = this.p;
+            if (f >= 0.0f && this.c > f) {
+                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, r1.getHeight() + this.t, yv7.d4, 31);
             }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof ap5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = dd9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = dd9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = an.M(13.0f) + i5;
-                if (!this.b) {
-                    ap5 ap5Var = this.e;
-                    if (childAt == ap5Var) {
-                        childAt.setTranslationX(an.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (ap5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                    }
-                }
-                if (childAt != this.e) {
-                    i5 = dd9.v(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = dd9.v(9.0f, childAt.getMeasuredWidth(), i6);
-            }
-            i4++;
-        }
-        if (an.S1()) {
-            E = an.M(372.0f) / 3;
-        } else {
-            Point point = an.q;
-            E = g09.E(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i5 < E) {
-            M2 += an.M(40.0f);
-            i5 = 0;
-        }
-        if (M - i6 < E) {
-            M3 += an.M(40.0f);
-        }
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), TLObject.FLAG_30));
-        if (!this.b) {
-            int M5 = an.M(42.0f) + M3;
-            int M6 = an.M(16.0f) + i5;
-            usersSelectActivity.V = M2;
-            if (this.a != null) {
-                int M7 = an.M(42.0f) + M2;
-                if (usersSelectActivity.H != M7) {
-                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
-                }
-                float f3 = M6;
-                if (usersSelectActivity.c.getTranslationX() != f3) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<n7, Float>) property2, f3));
-                }
-                float translationY = usersSelectActivity.c.getTranslationY();
-                float f4 = usersSelectActivity.V;
-                if (translationY != f4) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<n7, Float>) property, f4));
-                }
-                usersSelectActivity.c.setAllowDrawCursor(false);
-                this.a.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
+            canvas.save();
+            canvas.translate(-this.d, 0.0f);
+            boolean z = this.o;
+            StaticLayout staticLayout = this.b;
+            TextPaint textPaint = this.a;
+            if (z) {
+                canvas.drawText(staticLayout.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
             } else {
-                usersSelectActivity.H = M5;
-                usersSelectActivity.c.setTranslationX(M6);
-                usersSelectActivity.c.setTranslationY(usersSelectActivity.V);
+                staticLayout.draw(canvas);
             }
-        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
-            n7 n7Var = usersSelectActivity.c;
-            n7Var.bringPointIntoView(n7Var.getSelectionStart());
+            if (this.i) {
+                if (this.m == null || textPaint.getColor() != this.n) {
+                    int color = textPaint.getColor();
+                    this.n = color;
+                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+                }
+                nn.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
+            }
+            canvas.restore();
+            float f2 = this.p;
+            if (f2 < 0.0f || this.c <= f2) {
+                return;
+            }
+            if (this.q == null) {
+                this.q = new LinearGradient(0.0f, 0.0f, nm.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.r = new Matrix();
+                Paint paint = new Paint(1);
+                this.s = paint;
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.s.setShader(this.q);
+            }
+            canvas.save();
+            this.r.reset();
+            this.r.postTranslate(this.p - nm.M(8.0f), 0.0f);
+            this.q.setLocalMatrix(this.r);
+            canvas.drawRect(this.p - nm.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
+            canvas.restore();
+            canvas.restore();
         }
-        setMeasuredDimension(size, usersSelectActivity.H);
+    }
+
+    public final void e(Canvas canvas, float f, float f2) {
+        f(canvas, f, f2, 1.0f);
+    }
+
+    public final void f(Canvas canvas, float f, float f2, float f3) {
+        if (this.b == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
+        TextPaint textPaint = this.a;
+        int alpha = textPaint.getAlpha();
+        textPaint.setAlpha((int) (alpha * f3));
+        d(canvas);
+        textPaint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    public final Paint.FontMetricsInt g() {
+        return this.a.getFontMetricsInt();
+    }
+
+    public final float h() {
+        return this.b.getHeight();
+    }
+
+    public final CharSequence i() {
+        StaticLayout staticLayout = this.b;
+        return (staticLayout == null || staticLayout.getText() == null) ? "" : this.b.getText();
+    }
+
+    public final float j() {
+        float f = this.p;
+        float f2 = this.c;
+        return f >= 0.0f ? Math.min(f, f2) : f2;
+    }
+
+    public final void k(float f) {
+        if (this.h != f) {
+            this.h = f;
+            p(this.b.getText());
+        }
+    }
+
+    public final void l(int i) {
+        this.f = i;
+        p(this.b.getText());
+    }
+
+    public final void m(int i) {
+        this.a.setColor(i);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void n(int i) {
+        if (this.l != i) {
+            this.l = i;
+            if (this.i) {
+                nn.release(this.j, this.k);
+                this.k = nn.update(this.l, this.j, this.k, this.b);
+            }
+        }
+    }
+
+    public final void o(float f) {
+        this.e = f;
+        p(this.b.getText());
+    }
+
+    public final void p(CharSequence charSequence) {
+        StaticLayout staticLayout;
+        if (this.f > 1) {
+            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
+            this.b = staticLayout;
+        } else {
+            StaticLayout staticLayout2 = new StaticLayout(nm.O2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
+            this.b = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        if (this.g == Layout.Alignment.ALIGN_CENTER) {
+            this.c = staticLayout.getWidth();
+            this.d = 0.0f;
+        } else {
+            this.c = 0.0f;
+            this.d = staticLayout.getWidth();
+            for (int i = 0; i < this.b.getLineCount(); i++) {
+                this.c = Math.max(this.c, this.b.getLineWidth(i));
+                this.d = Math.min(this.d, this.b.getLineLeft(i));
+            }
+        }
+        View view = this.j;
+        if (view == null || !view.isAttachedToWindow()) {
+            return;
+        }
+        this.k = nn.update(this.l, this.j, this.k, this.b);
+    }
+
+    public final void q(View view) {
+        byte b = 1;
+        this.i = true;
+        this.j = view;
+        if (view.isAttachedToWindow()) {
+            this.k = nn.update(this.l, view, this.k, this.b);
+        }
+        view.addOnAttachStateChangeListener(new vn0(this, view, b));
+    }
+
+    public qfe(String str, float f) {
+        this(str, f, null);
+    }
+
+    public qfe(CharSequence charSequence, TextPaint textPaint) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        this.a = textPaint;
+        p(charSequence);
     }
 }

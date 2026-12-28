@@ -1,9 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface r65 {
-    void b(Canvas canvas);
+public final class r65 {
+    public byte a;
+    public final int[] b = new int[8];
+    public float c;
+    public float d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+
+    public static long b(int i, long j) {
+        return (j ^ i) * 1099511628211L;
+    }
+
+    public final long a() {
+        long b = b(this.a, -3750763034362895579L);
+        for (int i : this.b) {
+            b = b(i, b);
+        }
+        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
+    }
 }

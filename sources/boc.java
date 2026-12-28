@@ -1,36 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class boc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.Peer> peers;
-    public ArrayList<TLRPC.User> users;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class boc extends tnc {
+    public int progress;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.joinAsPeers";
+        return "sendMessageHistoryImportAction";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peers = Vector.deserialize(inputSerializedData, new sb7((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1343921601);
-        Vector.serialize(outputSerializedData, this.peers);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-606432698);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

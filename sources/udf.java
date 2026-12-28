@@ -1,58 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class udf implements jm8, anf, dph, dq9 {
-    public static final whg a(Object obj, Object obj2) {
-        whg whgVar = (whg) obj;
-        whg whgVar2 = (whg) obj2;
-        if (!whgVar2.isEmpty()) {
-            if (!whgVar.a) {
-                if (whgVar.isEmpty()) {
-                    whgVar = new whg();
-                } else {
-                    whg whgVar3 = new whg(whgVar);
-                    whgVar3.a = true;
-                    whgVar = whgVar3;
+public final class udf implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
+
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                boolean z = view.isShown() && view.getWindowVisibility() == 0;
+                if (booleanValue != z) {
+                    fef.h(z ? 16 : 32, view);
+                    entry.setValue(Boolean.valueOf(z));
                 }
             }
-            whgVar.c();
-            if (!whgVar2.isEmpty()) {
-                whgVar.putAll(whgVar2);
-            }
-        }
-        return whgVar;
-    }
-
-    @Override // dq9
-    public final void accept(Object obj, Object obj2) {
-        rmg rmgVar = (rmg) ((erh) obj).k();
-        d9g d9gVar = new d9g((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = srf.a;
-        obtain.writeStrongBinder(d9gVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            rmgVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
         }
     }
 
-    @Override // anf
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
     }
 
-    @Override // jm8
-    public final /* bridge */ /* synthetic */ Object e(ru9 ru9Var) {
-        return null;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

@@ -1,33 +1,13 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class hlb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ilb b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class hlb {
+    public static final /* synthetic */ int a = 0;
 
-    public /* synthetic */ hlb(ilb ilbVar, byte b) {
-        this.a = b;
-        this.b = ilbVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ilb ilbVar = this.b;
-        switch (b) {
-            case 0:
-                ilbVar.s.setVisibility(8);
-                break;
-            case 1:
-                ilbVar.s.setVisibility(8);
-                break;
-            default:
-                ilbVar.s.setVisibility(8);
-                break;
-        }
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
     }
 }

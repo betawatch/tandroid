@@ -3,37 +3,49 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t8d extends TLMethod {
-    public byte[] option;
-    public byte[] random_id;
+public final class t8d extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public ArrayList<u8d> country_codes;
+    public String default_name;
+    private int flags;
+    public boolean hidden;
+    public String iso2;
+    public String name;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        jhc jhcVar;
-        if (i != -2073059774) {
-            jhcVar = i != -1384544183 ? i != 1044107055 ? null : new khc() : new mhc();
-        } else {
-            lhc lhcVar = new lhc();
-            lhcVar.options = new ArrayList<>();
-            jhcVar = lhcVar;
-        }
-        return (jhc) TLObject.TLdeserialize("channels.SponsoredMessageReportResult", jhcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.country";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.reportSponsoredMessage";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.hidden = TLObject.hasFlag(readInt32, 1);
+        this.iso2 = inputSerializedData.readString(z);
+        this.default_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.name = inputSerializedData.readString(z);
+        }
+        this.country_codes = Vector.deserialize(inputSerializedData, new y6d((byte) 13), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(315355332);
-        outputSerializedData.writeByteArray(this.random_id);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(-1014526429);
+        int flag = TLObject.setFlag(this.flags, 1, this.hidden);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.iso2);
+        outputSerializedData.writeString(this.default_name);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.name);
+        }
+        Vector.serialize(outputSerializedData, this.country_codes);
     }
 }

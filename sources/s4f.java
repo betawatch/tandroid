@@ -1,48 +1,45 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class s4f extends qe3 {
+    public final /* synthetic */ t4f F;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class s4f {
-    public static final boolean a;
-    public static final WeakHashMap b;
-
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public s4f(t4f t4fVar) {
+        this.F = t4fVar;
     }
 
-    public static void a(WebView webView, String str, Set set, r4f r4fVar) {
-        if (!v4f.c.b()) {
-            j4f.c("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
+    @Override // qe3
+    public final void M() {
+        t4f t4fVar = this.F;
+        if (t4fVar.h1()) {
+            t4fVar.invalidate();
         }
-        x4f c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new f11(new d79(r4fVar, (byte) 27)));
+        t4fVar.O1();
     }
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    @Override // qe3
+    public final void O() {
+        t4f t4fVar = this.F;
+        if (t4fVar.h1()) {
+            t4fVar.invalidate();
+        }
+        t4fVar.O1();
     }
 
-    public static x4f c(WebView webView) {
-        if (!v4f.e.b() || !a) {
-            return new x4f(w4f.a.createWebView(webView));
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        t4f t4fVar = this.F;
+        t4fVar.invalidate();
+        t4fVar.O1();
+    }
+
+    @Override // qe3
+    public final void Q() {
+        t4f t4fVar = this.F;
+        if (t4fVar.h1()) {
+            t4fVar.invalidate();
         }
-        WeakHashMap weakHashMap = b;
-        x4f x4fVar = (x4f) weakHashMap.get(webView);
-        if (x4fVar != null) {
-            return x4fVar;
-        }
-        x4f x4fVar2 = new x4f(w4f.a.createWebView(webView));
-        weakHashMap.put(webView, x4fVar2);
-        return x4fVar2;
+        t4fVar.O1();
     }
 }

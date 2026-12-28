@@ -1,24 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class tf3 extends jj0 {
-    public final sf3 d;
+public final class tf3 extends kq {
+    public final /* synthetic */ byte c;
 
-    public tf3(sf3 sf3Var, long j, long j2) {
-        super(j, j2);
-        this.d = sf3Var;
+    @Override // kq
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
+        }
     }
 
-    @Override // lz6
-    public final long i0() {
-        a();
-        return this.d.d(this.c);
-    }
-
-    @Override // lz6
-    public final long y() {
-        a();
-        return this.d.e(this.c);
+    @Override // kq
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

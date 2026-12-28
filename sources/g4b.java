@@ -1,24 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class g4b extends jt4 {
-    public final e4b a;
-    public final f4b b;
-    public float c = 1.0f;
+import android.content.DialogInterface;
 
-    public g4b(e4b e4bVar, f4b f4bVar) {
-        this.a = e4bVar;
-        this.b = f4bVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class g4b implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w7f b;
+    public final /* synthetic */ boolean[] c;
+
+    public /* synthetic */ g4b(byte b, w7f w7fVar, boolean[] zArr) {
+        this.a = b;
+        this.b = w7fVar;
+        this.c = zArr;
     }
 
-    @Override // jt4
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override // jt4
-    public final void b(Object obj, float f) {
-        this.b.b(obj, f / this.c);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    w7fVar.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0]) {
+                    w7fVar.a(0L, Boolean.FALSE);
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    w7fVar.a(Boolean.FALSE, null);
+                    break;
+                }
+                break;
+        }
     }
 }

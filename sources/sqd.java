@@ -1,40 +1,40 @@
 // default package
 
-import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.f0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class sqd extends u11 implements ypd {
-    public int e;
-    public final /* synthetic */ f0 f;
+public final class sqd extends TLMethod {
+    public boolean by_location;
+    public boolean check_limit;
+    private int flags;
+    public boolean for_community_peer;
+    public boolean for_personal;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sqd(f0 f0Var, Context context) {
-        super(context);
-        this.f = f0Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uad.a(inputSerializedData, i, z);
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.Ej));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.getAdminedPublicChannels";
     }
 
-    @Override // ypd
-    public final void updateColors() {
-        t11 t11Var = this.d;
-        if (t11Var != null) {
-            try {
-                int v0 = fqd.v0(null, fqd.Ej, false);
-                if (v0 != this.e) {
-                    this.e = v0;
-                    t11Var.setOuterColor(v0);
-                    t11Var.invalidate();
-                }
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-122669393);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_location);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.check_limit);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.for_personal);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.for_community_peer);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
     }
 }

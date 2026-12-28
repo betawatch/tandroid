@@ -1,60 +1,63 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zl2 {
-    public final LinkedHashMap a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public class zl2 extends SpannableString {
+    public static final /* synthetic */ int b = 0;
+    public volatile boolean a;
 
-    public zl2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new LinkedHashMap(0, 0.75f, true);
-                break;
-            default:
-                this.a = new LinkedHashMap();
-                break;
-        }
+    public zl2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    public final void a(yl2 yl2Var) {
-        long[] jArr = yl2Var.e;
-        if (jArr.length > 0) {
-            Long valueOf = Long.valueOf(jArr[0]);
-            LinkedHashMap linkedHashMap = this.a;
-            if (linkedHashMap.containsKey(valueOf)) {
-                return;
-            }
-            linkedHashMap.put(Long.valueOf(yl2Var.e[0]), yl2Var);
-        }
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
     }
 
-    public final yl2 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        for (yl2 yl2Var : this.a.values()) {
-            arrayList.add(yl2Var.b);
-            arrayList2.add(yl2Var.c);
-            arrayList3.add(yl2Var.d);
-            arrayList4.add(yl2Var.e);
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanEnd(Object obj) {
+        if (this.a) {
+            return super.getSpanEnd(obj);
         }
-        int[][] iArr = (int[][]) arrayList.toArray(new int[arrayList.size()][]);
-        long j = 0;
-        for (int[] iArr2 : iArr) {
-            j += iArr2.length;
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanFlags(Object obj) {
+        if (this.a) {
+            return super.getSpanFlags(obj);
         }
-        int i = (int) j;
-        v2h.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
-        int[] iArr3 = new int[i];
-        int i2 = 0;
-        for (int[] iArr4 : iArr) {
-            System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
-            i2 += iArr4.length;
+        return 0;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanStart(Object obj) {
+        if (this.a) {
+            return super.getSpanStart(obj);
         }
-        return new yl2(iArr3, czg.a((long[][]) arrayList2.toArray(new long[arrayList2.size()][])), czg.a((long[][]) arrayList3.toArray(new long[arrayList3.size()][])), czg.a((long[][]) arrayList4.toArray(new long[arrayList4.size()][])));
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public Object[] getSpans(int i, int i2, Class cls) {
+        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

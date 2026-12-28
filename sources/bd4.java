@@ -1,118 +1,79 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bd4 extends Exception {
-    public static final String H;
-    public static final String I;
-    public static final String J;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public final int a;
-    public final long b;
-    public final Bundle c;
-    public final byte d;
-    public final String e;
-    public final int f;
-    public final bx4 h;
-    public final int n;
-    public final jc7 r;
-    public final boolean s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bd4 extends li0 {
+    public final ArrayList d;
+    public final Bitmap e;
+    public final boolean f;
 
-    static {
-        String str = ufe.a;
-        w = "0";
-        x = "1";
-        y = "2";
-        H = "3";
-        I = "4";
-        J = "5";
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public bd4(int i, Throwable th, int i2, String str, int i3, bx4 bx4Var, int i4, jc7 jc7Var, boolean z) {
-        this(r0, th, i2, i, r5, r6, r7, i4, jc7Var, SystemClock.elapsedRealtime(), z);
-        String str2;
-        int i5;
-        bx4 bx4Var2;
-        String str3;
-        String str4;
+    public bd4(int i, wie wieVar, Context context) {
+        super(context, wieVar);
+        SparseIntArray sparseIntArray;
+        ArrayList arrayList = new ArrayList();
+        this.d = arrayList;
+        this.f = i;
+        ArrayList arrayList2 = new ArrayList();
+        gj7 w1 = gj7.w1(b6f.w0);
         if (i == 0) {
-            str2 = str;
-            i5 = i3;
-            bx4Var2 = bx4Var;
-            str3 = "Source error";
-        } else if (i != 1) {
-            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
-            str2 = str;
-            i5 = i3;
-            bx4Var2 = bx4Var;
-        } else {
-            StringBuilder sb = new StringBuilder();
-            str2 = str;
-            sb.append(str2);
-            sb.append(" error, index=");
-            i5 = i3;
-            sb.append(i5);
-            sb.append(", format=");
-            bx4Var2 = bx4Var;
-            sb.append(bx4Var2);
-            sb.append(", format_supported=");
-            String str5 = ufe.a;
-            if (i4 == 0) {
-                str4 = "NO";
-            } else if (i4 == 1) {
-                str4 = "NO_UNSUPPORTED_SUBTYPE";
-            } else if (i4 == 2) {
-                str4 = "NO_UNSUPPORTED_DRM";
-            } else if (i4 == 3) {
-                str4 = "NO_EXCEEDS_CAPABILITIES";
-            } else {
-                if (i4 != 4) {
-                    ujd.a();
-                    throw null;
-                }
-                str4 = "YES";
+            arrayList2.add(new zc4(R.drawable.msg_stories_order, 20, ki6.M0(2131746505, null), ki6.M0(2131746504, null)));
+            arrayList2.add(new zc4(R.drawable.msg_stories_stealth, 15, ki6.M0(2131746499, null), ki6.M0(2131746498, null)));
+            arrayList2.add(new zc4(R.drawable.menu_quality_hd, 25, ki6.M0(2131746503, null), ki6.M0(2131746502, null)));
+            arrayList2.add(new zc4(R.drawable.msg_stories_views, 16, ki6.M0(2131746497, null), ki6.M0(2131746496, null)));
+            arrayList2.add(new zc4(R.drawable.msg_stories_timer, 17, ki6.M0(2131746509, null), ki6.M0(2131746508, null)));
+            arrayList2.add(new zc4(R.drawable.msg_stories_save, 18, ki6.M0(2131746501, null), ki6.M0(2131746500, null)));
+            arrayList2.add(new zc4(R.drawable.msg_stories_caption, 21, ki6.M0(2131746511, null), ki6.M0(2131746510, null)));
+            arrayList2.add(new zc4(R.drawable.msg_stories_link, 19, ki6.M0(2131746507, null), ki6.M0(2131746506, null)));
+        } else if (i == 1) {
+            sparseIntArray = w1.K0;
+            arrayList2.add(new zc4(R.drawable.menu_premium_location, 29, ki6.M0(2131746619, null), ki6.M0(2131746618, null)));
+            arrayList2.add(new zc4(R.drawable.menu_premium_clock, 30, ki6.M0(2131746617, null), ki6.M0(2131746616, null)));
+            arrayList2.add(new zc4(R.drawable.menu_quickreply, 31, ki6.M0(2131746615, null), ki6.M0(2131746614, null)));
+            arrayList2.add(new zc4(R.drawable.menu_feature_status, 32, ki6.M0(2131746623, null), ki6.M0(2131746622, null)));
+            arrayList2.add(new zc4(R.drawable.menu_premium_away, 33, ki6.M0(2131746630, null), ki6.M0(2131746629, null)));
+            arrayList2.add(new zc4(R.drawable.menu_premium_chatbot, 34, ki6.M0(2131746625, null), ki6.M0(2131746624, null)));
+            arrayList2.add(new zc4(R.drawable.menu_feature_intro, 36, ki6.M0(2131746621, null), ki6.M0(2131746620, null)));
+            arrayList2.add(new zc4(R.drawable.menu_premium_chatlink, 37, ki6.M0(2131746628, null), ki6.M0(2131746627, null)));
+            if (sparseIntArray != null) {
+                Collections.sort(arrayList2, new a11(sparseIntArray, (byte) 5));
             }
-            sb.append(str4);
-            str3 = sb.toString();
+            arrayList.add(new zc4(0));
+            arrayList.addAll(arrayList2);
+            arrayList.add(new zc4(2));
+            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
+            this.e = createBitmap;
+            Canvas canvas = new Canvas(createBitmap);
+            Paint paint = new Paint();
+            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{aje.v0(null, aje.uk, false), aje.v0(null, aje.vk, false), aje.v0(null, aje.wk, false), aje.v0(null, aje.xk, false)}, (float[]) null, Shader.TileMode.CLAMP));
+            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
         }
-    }
-
-    public final bd4 a(jc7 jc7Var) {
-        String message = getMessage();
-        String str = ufe.a;
-        return new bd4(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, jc7Var, this.b, this.s);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public bd4(String str, Throwable th, int i, int i2, String str2, int i3, bx4 bx4Var, int i4, jc7 jc7Var, long j, boolean z) {
-        super(str, th);
-        Bundle bundle = Bundle.EMPTY;
-        Bundle bundle2 = Bundle.EMPTY;
-        this.a = i;
-        this.c = bundle2;
-        this.b = j;
-        v2h.f(!z || i2 == 1);
-        v2h.f(th != null || i2 == 3);
-        this.d = i2;
-        this.e = str2;
-        this.f = i3;
-        this.h = bx4Var;
-        this.n = i4;
-        this.r = jc7Var;
-        this.s = z;
-    }
-
-    public bd4(int i, Exception exc, int i2) {
-        this(i, exc, i2, null, -1, null, 4, null, false);
+        sparseIntArray = null;
+        if (sparseIntArray != null) {
+        }
+        arrayList.add(new zc4(0));
+        arrayList.addAll(arrayList2);
+        arrayList.add(new zc4(2));
+        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
+        this.e = createBitmap2;
+        Canvas canvas2 = new Canvas(createBitmap2);
+        Paint paint2 = new Paint();
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{aje.v0(null, aje.uk, false), aje.v0(null, aje.vk, false), aje.v0(null, aje.wk, false), aje.v0(null, aje.xk, false)}, (float[]) null, Shader.TileMode.CLAMP));
+        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
     }
 }

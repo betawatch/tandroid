@@ -1,343 +1,294 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.SparseIntArray;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.view.View;
-import java.lang.reflect.Field;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tj3 implements Runnable {
+public final class tj3 extends uf9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ tj3(Object obj, Object obj2, byte b) {
+    public /* synthetic */ tj3(byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
+    @Override // uf9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, hg9 hg9Var) {
+        od2 od2Var;
+        ra7 currentMessagesGroup;
+        od2 od2Var2;
+        ra7 currentMessagesGroup2;
+        od2 od2Var3;
+        ra7 currentMessagesGroup3;
         switch (this.a) {
             case 0:
-                ((uj3) ((ea7) this.b).c).i.b((cle) this.c);
+                int V = RecyclerView.V(view);
+                rect.setEmpty();
+                if (V != 1) {
+                    if (V == 2) {
+                        rect.left = nm.M(31.0f) + (-nm.M(85.0f));
+                        break;
+                    }
+                } else {
+                    rect.left = nm.M(31.0f) + (-nm.M(85.0f));
+                    break;
+                }
                 break;
             case 1:
-                Callable callable = (Callable) this.b;
-                ik3 ik3Var = (ik3) ((gk3) this.c).b;
-                try {
-                    ik3Var.k(callable.call());
-                    break;
-                } catch (Exception e) {
-                    ik3Var.l(e);
-                    return;
-                }
+                rect.right = nm.M(2.0f);
+                break;
             case 2:
-                ((yp3) this.b).m4((TLRPC.TL_attachMenuBot) this.c);
+                rect.right = nm.M(2.0f);
                 break;
             case 3:
-                yp3 yp3Var = (yp3) this.b;
-                d01[] d01VarArr = (d01[]) this.c;
-                d01 d01Var = d01VarArr[0];
-                if (d01Var != null) {
-                    d01Var.dismiss();
-                    d01VarArr[0] = null;
+                super.d(rect, view, recyclerView, hg9Var);
+                int U = RecyclerView.U(view);
+                rect.left = nm.M(8.0f);
+                if (U == hg9Var.b() - 1) {
+                    rect.right = nm.M(10.0f);
                 }
-                an.i3(new ym3(yp3Var, (byte) 27), 300L);
+                if (U == 0) {
+                    rect.left = nm.M(10.0f);
+                    break;
+                }
                 break;
             case 4:
-                yp3 yp3Var2 = (yp3) this.b;
-                yp3Var2.getMessagesController().c((ArrayList) this.c, (yp3Var2.b3 == 0 && yp3Var2.d3 == 0) ? 0 : 1, -1, null, 0L);
-                break;
-            case 5:
-                ho3 ho3Var = (ho3) this.b;
-                CharSequence charSequence = (CharSequence) this.c;
-                yp3 yp3Var3 = ho3Var.a;
-                yp3Var3.M2 = null;
-                kwa kwaVar = yp3Var3.L2;
-                if (kwaVar != null && kwaVar.h) {
-                    kwaVar.e(charSequence, false);
+                int M = nm.M(4.0f);
+                rect.top = 0;
+                rect.bottom = M;
+                rect.right = M;
+                rect.left = M;
+                if (RecyclerView.U(view) % 3 != 2) {
+                    rect.right = 0;
                     break;
                 }
                 break;
+            case 5:
+                int M2 = nm.M(5.0f);
+                rect.right = M2;
+                rect.bottom = M2;
+                break;
             case 6:
-                vo3 vo3Var = (vo3) this.b;
-                e[] eVarArr = (e[]) this.c;
-                vo3Var.b.removeSelfFromStack();
-                if (eVarArr[1] != null) {
-                    eVarArr[0].removeSelfFromStack();
-                    eVarArr[1].finishFragment();
+                RecyclerView.U(view);
+                if (!mg5.t5) {
+                    rect.set(nm.M(4.0f), 0, nm.M(4.0f), 0);
                     break;
                 } else {
-                    eVarArr[0].finishFragment();
+                    rect.set(0, nm.M(4.0f), 0, nm.M(4.0f));
                     break;
                 }
             case 7:
-                pp3 pp3Var = (pp3) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                yp3 yp3Var4 = pp3Var.b;
-                boolean z = yp3Var4.Q4(yp3Var4.i0[0]) && !yp3Var4.X1;
-                yp3Var4.c5(true, true);
-                yp3Var4.P2();
-                if (z && yp3Var4.W1 != null) {
-                    HashSet hashSet = new HashSet();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        hashSet.add(Long.valueOf(((TLRPC.Dialog) arrayList.get(i)).id));
-                    }
-                    boolean z2 = false;
-                    for (int size = yp3Var4.W1.size() - 1; size >= 0; size--) {
-                        TLRPC.Dialog dialog = (TLRPC.Dialog) yp3Var4.W1.get(size);
-                        if (!(dialog instanceof TLRPC.TL_dialogFolder) && hashSet.contains(Long.valueOf(dialog.id)) && yp3Var4.P4(yp3Var4.i0[0], dialog)) {
-                            yp3Var4.W1.remove(size);
-                            z2 = true;
-                        }
-                    }
-                    if (z2) {
-                        yp3Var4.i0[0].b(false);
-                    }
-                }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    long j2 = ((TLRPC.Dialog) arrayList.get(i2)).id;
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList.get(i2);
-                    if (yp3Var4.getMessagesController().z2(j2) || yp3Var4.getMessagesController().G2(j2)) {
-                        wp7 messagesController = yp3Var4.getMessagesController();
-                        ms7 messagesStorage = messagesController.getMessagesStorage();
-                        j = j2;
-                        messagesStorage.a.b(new yi2((Object) messagesStorage, j, (Object) new ym7(messagesController, j2), (byte) 5));
-                    } else {
-                        j = j2;
-                    }
-                    yp3Var4.getMessagesController().B3(j, 0L);
-                    int i3 = dialog2.top_message;
-                    yp3Var4.getMessagesController().w3(j, i3, i3, dialog2.last_message_date, false, 0L, 0, true, 0);
-                }
+                rect.top = nm.M(6.0f);
                 break;
             case 8:
-                ((pp3) this.b).c((cp7) this.c);
+                rect.bottom = 0;
+                if ((view instanceof od2) && (currentMessagesGroup = (od2Var = (od2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList = currentMessagesGroup.e;
+                    oa7 currentPosition = od2Var.getCurrentPosition();
+                    if (currentPosition != null && currentPosition.m != null) {
+                        Point point = nm.q;
+                        float max = Math.max(point.x, point.y) * 0.5f;
+                        int extraInsetHeight = od2Var.getExtraInsetHeight();
+                        int i = 0;
+                        while (true) {
+                            if (i >= currentPosition.m.length) {
+                                int round = (Math.round(nm.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
+                                int size = arrayList.size();
+                                while (true) {
+                                    if (r8 < size) {
+                                        oa7 oa7Var = (oa7) arrayList.get(r8);
+                                        byte b = oa7Var.c;
+                                        byte b2 = currentPosition.c;
+                                        if (b != b2 || ((oa7Var.a == currentPosition.a && oa7Var.b == currentPosition.b && b == b2 && oa7Var.d == currentPosition.d) || b != b2)) {
+                                            r8++;
+                                        } else {
+                                            round = g59.f(4.0f, (int) Math.ceil(max * oa7Var.f), round);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round;
+                                break;
+                            } else {
+                                extraInsetHeight += (int) Math.ceil(r1[i] * max);
+                                i++;
+                            }
+                        }
+                    }
+                }
                 break;
             case 9:
-                pq3 pq3Var = (pq3) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                mq3 mq3Var = pq3Var.b;
-                ArrayList arrayList2 = pq3Var.h;
-                int i4 = pq3Var.a;
-                if (tLObject instanceof dhc) {
-                    dhc dhcVar = (dhc) tLObject;
-                    wp7.w1(i4).q4(dhcVar.users, false);
-                    ms7.b0(i4).r1(dhcVar.users, null, false, true);
-                    arrayList2.addAll(dhcVar.users);
-                    String str = dhcVar.next_offset;
-                    pq3Var.g = str;
-                    pq3Var.e = str == null;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    pq3Var.f = currentTimeMillis;
-                    if (!pq3Var.i) {
-                        pq3Var.i = true;
-                        String str2 = pq3Var.g;
-                        if (str2 == null) {
-                            str2 = "";
+                rect.bottom = 0;
+                if ((view instanceof od2) && (currentMessagesGroup2 = (od2Var2 = (od2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList2 = currentMessagesGroup2.e;
+                    oa7 currentPosition2 = od2Var2.getCurrentPosition();
+                    if (currentPosition2 != null && currentPosition2.m != null) {
+                        Point point2 = nm.q;
+                        float max2 = Math.max(point2.x, point2.y) * 0.5f;
+                        int extraInsetHeight2 = od2Var2.getExtraInsetHeight();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= currentPosition2.m.length) {
+                                int round2 = (Math.round(nm.p * 7.0f) * (currentPosition2.d - currentPosition2.c)) + extraInsetHeight2;
+                                int size2 = arrayList2.size();
+                                while (true) {
+                                    if (r8 < size2) {
+                                        oa7 oa7Var2 = (oa7) arrayList2.get(r8);
+                                        byte b3 = oa7Var2.c;
+                                        byte b4 = currentPosition2.c;
+                                        if (b3 != b4 || ((oa7Var2.a == currentPosition2.a && oa7Var2.b == currentPosition2.b && b3 == b4 && oa7Var2.d == currentPosition2.d) || b3 != b4)) {
+                                            r8++;
+                                        } else {
+                                            round2 = g59.f(4.0f, (int) Math.ceil(max2 * oa7Var2.f), round2);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round2;
+                                break;
+                            } else {
+                                extraInsetHeight2 += (int) Math.ceil(r1[i2] * max2);
+                                i2++;
+                            }
                         }
-                        String str3 = str2;
-                        ArrayList arrayList3 = new ArrayList();
-                        for (int i5 = 0; i5 < arrayList2.size(); i5 = vsf.f(i5, 1, ((TLRPC.User) arrayList2.get(i5)).id, arrayList3)) {
-                        }
-                        ms7 b0 = ms7.b0(i4);
-                        b0.a.b(new fn7((Object) pq3Var, (Object) b0, (Object) arrayList3, currentTimeMillis, (Object) str3, (byte) 5));
                     }
-                    pq3Var.c = false;
-                    mq3Var.run();
-                    break;
-                } else {
-                    pq3Var.g = null;
-                    pq3Var.e = true;
-                    pq3Var.c = false;
-                    mq3Var.run();
-                    break;
                 }
+                break;
             case 10:
-                xr3 xr3Var = (xr3) this.b;
-                View view = (View) this.c;
-                xr3Var.q0 = false;
-                xr3Var.s0 = null;
-                if (view != null) {
-                    view.invalidate();
-                    break;
+                rect.bottom = 0;
+                if ((view instanceof od2) && (currentMessagesGroup3 = (od2Var3 = (od2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList3 = currentMessagesGroup3.e;
+                    oa7 currentPosition3 = od2Var3.getCurrentPosition();
+                    if (currentPosition3 != null && currentPosition3.m != null) {
+                        Point point3 = nm.q;
+                        float max3 = Math.max(point3.x, point3.y) * 0.5f;
+                        int extraInsetHeight3 = od2Var3.getExtraInsetHeight();
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= currentPosition3.m.length) {
+                                int round3 = (Math.round(nm.p * 7.0f) * (currentPosition3.d - currentPosition3.c)) + extraInsetHeight3;
+                                int size3 = arrayList3.size();
+                                while (true) {
+                                    if (r8 < size3) {
+                                        oa7 oa7Var3 = (oa7) arrayList3.get(r8);
+                                        byte b5 = oa7Var3.c;
+                                        byte b6 = currentPosition3.c;
+                                        if (b5 != b6 || ((oa7Var3.a == currentPosition3.a && oa7Var3.b == currentPosition3.b && b5 == b6 && oa7Var3.d == currentPosition3.d) || b5 != b6)) {
+                                            r8++;
+                                        } else {
+                                            round3 = g59.f(4.0f, (int) Math.ceil(max3 * oa7Var3.f), round3);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round3;
+                                break;
+                            } else {
+                                extraInsetHeight3 += (int) Math.ceil(r1[i3] * max3);
+                                i3++;
+                            }
+                        }
+                    }
                 }
                 break;
             case 11:
-                xr3 xr3Var2 = (xr3) this.b;
-                TLObject tLObject2 = (TLObject) this.c;
-                int i6 = xr3Var2.w0;
-                ArrayList arrayList4 = xr3Var2.O;
-                xr3Var2.W = 0;
-                if (tLObject2 instanceof dic) {
-                    if (!arrayList4.isEmpty()) {
-                        arrayList4.clear();
-                        xr3Var2.f();
+                if (view.getLayoutParams() instanceof md5) {
+                    md5 md5Var = (md5) view.getLayoutParams();
+                    if (md5Var.f == 1) {
+                        int M3 = nm.M(2.3400002f);
+                        int i4 = md5Var.e;
+                        rect.left = (i4 * M3) / 3;
+                        rect.right = M3 - (((i4 + 1) * M3) / 3);
                         break;
                     }
-                } else if (tLObject2 instanceof cic) {
-                    cic cicVar = (cic) tLObject2;
-                    wp7.w1(i6).q4(cicVar.users, true);
-                    wp7.w1(i6).j4(cicVar.chats, true);
-                    arrayList4.addAll(cicVar.peers);
-                    xr3Var2.f();
-                    break;
                 }
                 break;
             case 12:
-                eea eeaVar = (eea) this.b;
-                StringBuilder sb = (StringBuilder) this.c;
-                eeaVar.getClass();
-                try {
-                    sb.insert(0, "DELETE FROM search_recent WHERE ");
-                    ms7.b0(eeaVar.w0).b.executeFast(sb.toString()).stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                    return;
-                }
-            case 13:
-                ((ds3) this.b).b((ArrayList) this.c);
-                break;
-            case 14:
-                ((fs3) this.b).d(null, ((ckc) this.c).result_text.text);
-                break;
-            case 15:
-                boolean[] zArr = (boolean[]) this.b;
-                tpb tpbVar = (tpb) this.c;
-                xs3[] xs3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    tpbVar.a(null, null, true);
-                    break;
-                }
-                break;
-            case 16:
-                boolean[] zArr2 = (boolean[]) this.b;
-                ws3 ws3Var = (ws3) this.c;
-                xs3[] xs3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    ws3Var.a(null, null, true);
-                    break;
-                }
-                break;
-            case 17:
-                dt3 dt3Var = (dt3) this.b;
-                lu3 lu3Var = (lu3) this.c;
-                byte[] bArr = new byte[3200];
-                while (!dt3Var.d) {
-                    int read = dt3Var.e.read(bArr, 0, 3200);
-                    if (read <= 0) {
-                        if (read < 0) {
-                            lk4.b("Dictation: audio read " + read);
-                            break;
-                        }
-                    } else {
-                        dt3Var.a(read, bArr);
-                        int i7 = read / 2;
-                        double d = 0.0d;
-                        for (int i8 = 0; i8 < i7; i8++) {
-                            int i9 = i8 << 1;
-                            double d2 = (short) ((bArr[i9] & 255) | (bArr[i9 + 1] << 8));
-                            d += d2 * d2;
-                        }
-                        lu3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, Math.sqrt(d / Math.max(1, i7)))) * 20.0d) - 42.0d) / 30.0d)));
-                    }
-                }
-                break;
-            case 18:
-                ((mt3) this.b).b((gs3) this.c);
-                break;
-            case 19:
-                mt3 mt3Var = (mt3) this.b;
-                qu3 qu3Var = (qu3) this.c;
-                if (mt3Var.J == qu3Var && mt3Var.r == 1) {
-                    qu3Var.o();
-                    break;
-                }
-                break;
-            case 20:
-                ((xi2) this.b).a((gs3) this.c);
-                break;
-            case 21:
-                an.h3(new e53(this.c, Math.min(DictationLid.k(DictationLid.c, (byte[]) this.b, false).length, 960000) / 32, (byte) 4));
-                break;
-            case 22:
-                qu3 qu3Var2 = (qu3) this.b;
-                Runnable runnable = (Runnable) this.c;
-                if (!qu3Var2.i) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 23:
-                kv3 kv3Var = (kv3) this.b;
-                jv3 jv3Var = (jv3) this.c;
-                kv3Var.g--;
-                SparseIntArray sparseIntArray = kv3Var.b;
-                int i10 = sparseIntArray.get(jv3Var.index) - 1;
-                int i11 = jv3Var.index;
-                if (i10 == 0) {
-                    sparseIntArray.delete(i11);
-                    kv3Var.c.remove(jv3Var);
-                    kv3Var.a.add(jv3Var);
+                ue9 ue9Var = (ue9) recyclerView.W(view);
+                if (ue9Var == null) {
+                    rect.left = nm.M(4.0f);
+                    rect.right = nm.M(4.0f);
                     break;
                 } else {
-                    sparseIntArray.put(i11, i10);
+                    int b7 = ue9Var.b() % 4;
+                    rect.left = b7 == 0 ? 0 : nm.M(4.0f);
+                    rect.right = b7 != 3 ? nm.M(4.0f) : 0;
                     break;
                 }
-            case 24:
-                zz3 zz3Var = (zz3) this.b;
-                Bitmap decodeFile = BitmapFactory.decodeFile((String) this.c);
-                Canvas canvas = new Canvas(Bitmap.createBitmap(an.M(26.0f), an.M(26.0f), Bitmap.Config.ARGB_8888));
-                Paint paint = new Paint(3);
-                canvas.translate(r2.getWidth() / 2.0f, r2.getHeight() / 2.0f);
-                float max = Math.max(r2.getWidth() / decodeFile.getWidth(), r2.getHeight() / decodeFile.getHeight());
-                canvas.scale(max, max);
-                canvas.drawBitmap(decodeFile, (-decodeFile.getWidth()) / 2.0f, (-decodeFile.getHeight()) / 2.0f, paint);
-                an.h3(new tj3(zz3Var, decodeFile, (byte) 25));
+            case 13:
+                ue9 ue9Var2 = (ue9) recyclerView.W(view);
+                if (ue9Var2 == null) {
+                    rect.left = nm.M(4.0f);
+                    rect.right = nm.M(4.0f);
+                    break;
+                } else {
+                    int b8 = ue9Var2.b() % 4;
+                    rect.left = b8 == 0 ? 0 : nm.M(4.0f);
+                    rect.right = b8 != 3 ? nm.M(4.0f) : 0;
+                    break;
+                }
+            case 14:
+                ue9 ue9Var3 = (ue9) recyclerView.W(view);
+                if (ue9Var3 == null) {
+                    rect.left = nm.M(4.0f);
+                    rect.right = nm.M(4.0f);
+                    break;
+                } else if (ue9Var3.f == 5) {
+                    int b9 = ue9Var3.b() % 4;
+                    rect.left = b9 == 0 ? 0 : nm.M(4.0f);
+                    rect.right = b9 != 3 ? nm.M(4.0f) : 0;
+                    break;
+                } else {
+                    rect.right = 0;
+                    rect.left = 0;
+                    break;
+                }
+            case 15:
+                rect.left = 0;
+                rect.right = 0;
+                rect.bottom = 0;
+                rect.top = 0;
                 break;
-            case 25:
-                ((zz3) this.b).setImage((Bitmap) this.c);
-                break;
-            case 26:
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.b;
-                Canvas canvas2 = (Canvas) this.c;
-                Field field = EditTextBoldCursor.I1;
-                editTextBoldCursor.s0.draw(canvas2);
-                break;
-            case 27:
-                ((EglRenderer) this.b).lambda$releaseEglSurface$4((Runnable) this.c);
-                break;
-            case 28:
-                ((EglRenderer) this.b).lambda$release$0((CountDownLatch) this.c);
+            case 16:
+                int U2 = RecyclerView.U(view);
+                rect.left = nm.M(12.0f);
+                rect.top = 0;
+                rect.bottom = 0;
+                if (U2 == hg9Var.b() - 1) {
+                    rect.right = nm.M(12.0f);
+                    break;
+                }
                 break;
             default:
-                s24 s24Var = (s24) this.b;
-                hh7 hh7Var = (hh7) this.c;
-                qx1 qx1Var = s24Var.a;
-                cnb cnbVar = new cnb(qx1Var.getParentActivity(), s24Var.a, hh7.n1(hh7Var.k), null, qx1Var.e0, qx1Var.getResourceProvider());
-                boolean g8 = qx1Var.g8();
-                cnbVar.j0 = g8;
-                cnbVar.h = g8;
-                qx1Var.showDialog(cnbVar);
+                super.d(rect, view, recyclerView, hg9Var);
+                rect.top = 1;
+                break;
+        }
+    }
+
+    @Override // uf9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        Canvas canvas2;
+        switch (this.a) {
+            case 17:
+                int width = recyclerView.getWidth();
+                int childCount = recyclerView.getChildCount();
+                int i = childCount - 1;
+                int i2 = 0;
+                while (i2 < i) {
+                    View childAt = recyclerView.getChildAt(i2);
+                    View childAt2 = i2 < childCount + (-2) ? recyclerView.getChildAt(i2 + 1) : null;
+                    if (RecyclerView.U(childAt) < 0 || (childAt instanceof id5) || (childAt2 instanceof id5)) {
+                        canvas2 = canvas;
+                    } else {
+                        float bottom = childAt.getBottom();
+                        canvas2 = canvas;
+                        canvas2.drawLine(ki6.a0 ? 0.0f : nm.M(72.0f), bottom, width - (ki6.a0 ? nm.M(72.0f) : 0), bottom, aje.h0);
+                    }
+                    i2++;
+                    canvas = canvas2;
+                }
                 break;
         }
     }

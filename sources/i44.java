@@ -1,17 +1,19 @@
 // default package
 
-import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class i44 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile i44 b;
-    public static Class c;
-
-    @Override // android.text.Editable.Factory
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        return cls != null ? new o6b(cls, charSequence) : super.newEditable(charSequence);
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class i44 {
+    public Long a;
+    public TLRPC.StickerSet b;
+    public ArrayList c = new ArrayList();
+    public f8c d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public int j;
 }

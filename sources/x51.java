@@ -1,120 +1,542 @@
 // default package
 
-import android.os.Bundle;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class x51 {
-    public static String[] a = {"Rosewood", "Carmine", "Fire Engine", "Seal Brown", "Chestnut", "Coral Red", "Strawberry", "Chocolate", "Mystic Pearl", "Burnt Sienna", "Tomato", "Cappuccino", "Copper", "Carrot Juice", "Persimmon", "Desert Sand", "Orange", "Caramel", "Old Gold", "Mustard", "Satin Gold", "Amber", "Pure Gold", "Light Olive", "Khaki Green", "Lemongrass", "Malachite", "Camo Green", "Pistachio", "Shamrock Green", "Dark Green", "Ranger Green", "Hunter Green", "Mint Green", "Emerald", "Pine Green", "Gunship Green", "Pacific Green", "Tactical Pine", "Jade Green", "Aquamarine", "Pacific Cyan", "Deep Cyan", "Turquoise", "Moonstone", "Sky Blue", "Azure Blue", "Gunmetal", "Celtic Blue", "Sapphire", "Silver Blue", "Indigo Dye", "French Blue", "Navy Blue", "Cobalt Blue", "Marine Blue", "Midnight Blue", "Neon Blue", "Cyberpunk", "Electric Indigo", "Lavender", "Grape", "French Violet", "English Violet", "Purple", "Electric Purple", "Dark Lilac", "Fandango", "Mexican Pink", "Burgundy", "Raspberry", "Black", "Onyx Black", "Rifle Green", "Battleship Grey", "Feldgrau", "Steel Grey", "Roman Silver", "Platinum", "Ivory White"};
-    public static int[] b = {-4752777, -2074806, -1024177, -10072763, -4296876, -2455189, -2257297, -6001064, -3110035, -2724036, -1672898, -5140354, -3111338, -2385817, -1595558, -5005438, -3040710, -3106510, -4879048, -2844659, -4220089, -2444475, -3364031, -4018332, -5394320, -5326758, -6966185, -9071539, -6836100, -7687837, -11443391, -10520503, -7360904, -8467582, -8862331, -9721476, -11171227, -9451629, -12287381, -11156324, -10440299, -10830170, -13519446, -10567496, -8474188, -10963768, -10636853, -11772573, -12207891, -10968120, -8346440, -11306607, -10708028, -9658659, -10450737, -11638628, -10720891, -9070855, -8024077, -5668621, -4748828, -6458175, -4038426, -5142853, -5346130, -3510074, -5145179, -1930570, -1874286, -6070682, -2065531, -13224136, -12170675, -10196644, -7566203, -7761272, -6839636, -6051659, -5067097, -4540751};
-    public static int[] c = {-8303534, -5752773, -3917495, -12110290, -6731720, -3906225, -4760992, -9157573, -5220496, -4895955, -2863553, -8625322, -6462159, -3707057, -3840161, -8490149, -4165817, -4754383, -7050971, -3901678, -7506119, -5144534, -6784206, -7831995, -9732780, -11168955, -12740779, -11242687, -10714804, -11168955, -13941457, -12824773, -11828645, -12214694, -12410511, -12682896, -12753321, -12870524, -13671575, -12871305, -12145740, -12741190, -15166055, -12742002, -10976368, -11301950, -12285013, -13681854, -13072679, -11306558, -10453871, -12491655, -13143142, -10719543, -11443528, -12891270, -13287337, -9936156, -7970861, -10788136, -7710020, -8827488, -7254311, -7906671, -8108156, -6921516, -7579782, -6006645, -3585668, -9617078, -4826752, -15855857, -14144466, -11840959, -9671578, -10589341, -10259844, -8617846, -7830402, -6185577};
-    public static int[] d = {-11199454, -11599616, -9895927, -16120315, -10480376, -7794176, -5698548, -12711422, -6617818, -9762558, -8385792, -1321784, -10475263, -7462656, -5435904, -11516887, -6473465, -8571392, -11586814, -8772352, -10667264, -8769280, -9421824, -10925052, -13021157, -12162553, -16487674, -15321343, -14137573, -15570176, -16775935, -15719927, -14923489, -16618718, -16751310, -16037837, -16308707, -16752311, -16767452, -16496335, -16556185, -16620403, -16756913, -15641780, -15317678, -16293733, -16625548, -16513014, -16761211, -15907402, -15386805, -16573655, -16303268, -15582814, -15522692, -16709599, -16578024, -14145348, -12379994, -13163861, -10809173, -12711317, -11927158, -11263393, -12121017, -10350668, -10147758, -7469746, -9108944, -13368569, -7797192, -9672600, -16777216, -15789557, -13948384, -14932449, -13417134, -12630704, -12765139, -10068142};
-    public static int[] e = {-1193267, -18515, -18522, -2835275, -80199, -9774, -11309, -1788244, -74272, -13136, -13123, -11914714, -730946, -10294, -6953, -858675, -7741, -9805, -8820, -8548, -72535, -4665, -6741, -660548, -2890053, -2559294, -4001858, -3151687, -2493751, -2753592, -4206167, -4733771, -2558498, -4325428, -4589095, -2558491, -4857644, -3735568, -4725037, -4260121, -3670530, -4788225, -3014659, -4327182, -2427395, -3282691, -4854529, -4799028, -4003841, -4071681, -3545868, -4006674, -4070407, -2891265, -4008971, -4469774, -4207392, -3154433, -2041345, -2565889, -1519105, -2048514, -1325057, -1652755, -799757, -1323265, -998174, -14357, -10522, -1590080, -10522, -7565423, -6381150, -3946563, -3158332, -2168351, -2104088, -2433054, -1447966, -658190};
-    public static final String[] f = {"Black", "Onyx Black", "Gunmetal", "Midnight Blue", "Steel Grey", "Roman Silver", "Raspberry", "Carmine", "Fire Engine", "Burnt Sienna", "Tomato", "Copper", "Persimmon", "Orange", "Caramel", "Mustard", "Old Gold", "Satin Gold", "Amber", "Pure Gold", "Lemongrass", "Malachite", "Shamrock Green", "Mint Green", "Emerald", "Pacific Green", "Jade Green", "Deep Cyan", "Celtic Blue", "Cobalt Blue", "Neon Blue", "Cyberpunk", "Electric Indigo", "Lavender", "Grape", "French Violet", "Purple", "Electric Purple", "Fandango", "Mexican Pink", "Burgundy", "Rosewood", "Chestnut", "Coral Red", "Strawberry", "Mystic Pearl", "Carrot Juice", "Light Olive", "Khaki Green", "Camo Green", "Pistachio", "Hunter Green", "Pine Green", "Gunship Green", "Tactical Pine", "Aquamarine", "Pacific Cyan", "Turquoise", "Moonstone", "Sky Blue", "Azure Blue", "Sapphire", "Silver Blue", "Indigo Dye", "French Blue", "Navy Blue", "English Violet", "Dark Lilac", "Seal Brown", "Chocolate", "Cappuccino", "Desert Sand", "Dark Green", "Ranger Green", "Marine Blue", "Ivory White", "Platinum", "Battleship Grey", "Rifle Green", "Feldgrau"};
-    public static int[] g;
-    public static int[] h;
+public final class x51 extends q4f implements uv7 {
+    public String H;
+    public h3c I;
+    public boolean J;
+    public String K;
+    public String L;
+    public long M;
+    public boolean N;
+    public boolean O;
+    public w51 P;
+    public pta f;
+    public t51 h;
+    public s51 n;
+    public o2a r;
+    public v51 s;
+    public v51 w;
+    public TLRPC.Document y;
+    public final q51 e = new q51(this, 1);
+    public boolean x = true;
 
-    public static boolean a(ArrayList arrayList) {
-        if (arrayList != null && !arrayList.isEmpty()) {
-            int i = -1;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if ("Black".equals(((l7c) arrayList.get(i2)).name)) {
-                    i = i2;
+    public x51() {
+        sy6 mediaDataController = getMediaDataController();
+        TLRPC.Document document = mediaDataController.C0;
+        mediaDataController.q1();
+        this.y = document;
+        this.O = q0();
+    }
+
+    @Override // q4f, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 1;
+        setHasOwnBackground(true);
+        nm.a3(getParentActivity(), this.classGuid);
+        getUserConfig().f();
+        this.n = new s51(context, this.currentAccount, this.y, getResourceProvider());
+        t51 t51Var = new t51(this, context);
+        this.h = t51Var;
+        t51Var.setWillNotDraw(false);
+        this.r = aje.f0(nm.M(16.0f), this.n, this.h, getResourceProvider());
+        u51 u51Var = new u51(context, (byte) 0);
+        u51Var.setScaleType(ImageView.ScaleType.MATRIX);
+        u51Var.setImageDrawable(av8.d(null, this.currentAccount, getUserConfig().e(), aje.I.o()));
+        this.h.addView(u51Var, nqh.e(-1, -1, yv7.D1));
+        this.h.addView(this.n, nqh.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
+        v51 v51Var = new v51(this, context, ki6.M0(2131752661, null), getMessagesController().r4.A2.f(), this.resourceProvider, (byte) 0);
+        this.s = v51Var;
+        v51Var.r = true;
+        v51Var.setShowLimitOnFocus(true);
+        v51 v51Var2 = this.s;
+        int i = aje.X5;
+        cke.h(i, getResourceProvider(), v51Var2);
+        this.s.setDivider(true);
+        v51 v51Var3 = this.s;
+        v51Var3.getClass();
+        v51Var3.d(new x82(v51Var3, b));
+        v51 v51Var4 = new v51(this, context, ki6.M0(2131752665, null), getMessagesController().r4.B2.f(), this.resourceProvider, (byte) 1);
+        this.w = v51Var4;
+        v51Var4.setShowLimitOnFocus(true);
+        cke.h(i, getResourceProvider(), this.w);
+        this.w.setDivider(true);
+        v51 v51Var5 = this.w;
+        v51Var5.getClass();
+        v51Var5.d(new x82(v51Var5, b));
+        this.n.c("", "");
+        super.createView(context);
+        this.b.setBackground(null);
+        this.a.z1();
+        this.a.setSectionsDrawBackground(true);
+        this.a.j3.r = false;
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 13));
+        this.f = this.simpleActionBar.D(1, ki6.M0(2131745508, null), null, null);
+        o0(false);
+        this.a.addOnLayoutChangeListener(new zx0(this, b));
+        this.a.l(new x(this, (byte) 11));
+        xa xaVar = this.a;
+        xaVar.l3 = true;
+        xaVar.setClipChildren(false);
+        View view = this.fragmentView;
+        if (view instanceof ViewGroup) {
+            ((ViewGroup) view).setClipChildren(false);
+        }
+        t0();
+        new n46(this.fragmentView, false, new mg2(this, (byte) 9));
+        return this.fragmentView;
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.G0) {
+            t0();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final kf9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // q4f
+    public final void h0(ArrayList arrayList, o4f o4fVar) {
+        arrayList.add(d3f.k(this.h));
+        arrayList.add(d3f.v(ki6.M0(2131752667, null)));
+        arrayList.add(d3f.k(this.s));
+        arrayList.add(d3f.k(this.w));
+        if (this.x) {
+            arrayList.add(d3f.f(ki6.M0(2131752663, null), ki6.M0(2131752662, null), 1));
+        } else if (this.H != null) {
+            String M0 = ki6.M0(2131752663, null);
+            String str = this.H;
+            d3f d3fVar = new d3f(3);
+            d3fVar.d = 1;
+            d3fVar.m = M0;
+            d3fVar.H = str;
+            arrayList.add(d3fVar);
+        } else {
+            String M02 = ki6.M0(2131752663, null);
+            TLRPC.Document document = this.y;
+            d3f d3fVar2 = new d3f(3);
+            d3fVar2.d = 1;
+            d3fVar2.m = M02;
+            d3fVar2.H = document;
+            arrayList.add(d3fVar2);
+        }
+        arrayList.add(d3f.E(ki6.M0(2131752666, null)));
+        boolean q0 = q0();
+        this.O = !q0;
+        if (!q0) {
+            arrayList.add(d3f.E(null));
+            d3f e = d3f.e(2, ki6.M0(2131752664, null));
+            e.s = true;
+            arrayList.add(e);
+        }
+        d3f d3fVar3 = new d3f(8);
+        d3fVar3.m = null;
+        arrayList.add(d3fVar3);
+    }
+
+    @Override // q4f
+    public final CharSequence i0() {
+        return ki6.M0(2131752668, null);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // q4f
+    public final void j0(d3f d3fVar, View view) {
+        int i = d3fVar.d;
+        byte b = 1;
+        if (i == 1) {
+            v04 v04Var = new v04(getResourceProvider(), getParentActivity(), true, true);
+            v04Var.x1 = new y11(this, view, b);
+            v04Var.y1 = new q51(this, 0 == true ? 1 : 0);
+            for (View view2 : v04Var.o1.getViewPages()) {
+                if (view2 instanceof k04) {
+                    j04 j04Var = ((k04) view2).c;
+                    if (j04Var.L == null) {
+                        j04Var.D(null);
+                    }
                 }
             }
-            if (i >= 0) {
-                int size = arrayList.size();
-                a = new String[size];
-                b = new int[size];
-                c = new int[size];
-                d = new int[size];
-                e = new int[size];
-                h = new int[size];
-                for (int i3 = 0; i3 < size; i3++) {
-                    l7c l7cVar = (l7c) arrayList.get(i3);
-                    a[i3] = l7cVar.name;
-                    b[i3] = l7cVar.center_color | (-16777216);
-                    c[i3] = l7cVar.edge_color | (-16777216);
-                    d[i3] = l7cVar.pattern_color | (-16777216);
-                    e[i3] = l7cVar.text_color | (-16777216);
-                    h[i3] = l7cVar.backdrop_id;
-                }
-                g = null;
-                int c2 = c("Neon Blue");
-                wg9.J9 = i;
-                wg9.K9 = c2;
-                wg9.I9 = null;
-                wg9.H9 = null;
-                wg9.G9 = null;
-                return true;
+            showDialog(v04Var);
+            return;
+        }
+        if (i == 2) {
+            this.s.setText("");
+            this.w.setText("");
+            nm.x1(this.s.d);
+            nm.x1(this.w.d);
+            this.x = true;
+            this.n.c("", "");
+            s51 s51Var = this.n;
+            sy6 e0 = sy6.e0(this.currentAccount);
+            TLRPC.Document document = e0.C0;
+            e0.q1();
+            this.y = document;
+            s51Var.setSticker(document);
+            q51 q51Var = this.e;
+            nm.r(q51Var);
+            nm.i3(q51Var, 5000L);
+            o0(true);
+        }
+    }
+
+    public final void o0(boolean z) {
+        if (this.f != null) {
+            this.f.a(p0(), z);
+            xa xaVar = this.a;
+            if (xaVar == null || xaVar.j3 == null || this.O == (!q0())) {
+                return;
             }
+            xa xaVar2 = this.a;
+            if (xaVar2 != null && xaVar2.getChildCount() > 0) {
+                View view = null;
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                int i2 = -1;
+                for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+                    int U = RecyclerView.U(this.a.getChildAt(i3));
+                    View childAt = this.a.getChildAt(i3);
+                    if (U != -1 && childAt.getTop() < i) {
+                        i = childAt.getTop();
+                        i2 = U;
+                        view = childAt;
+                    }
+                }
+                if (view != null) {
+                    this.c = i2;
+                    int top = view.getTop();
+                    this.d = top;
+                    if (this.c == 0 && top > nm.M(88.0f)) {
+                        this.d = nm.M(88.0f);
+                    }
+                    this.a.i3.g1(i2, view.getTop() - this.a.getPaddingTop());
+                }
+            }
+            this.a.j3.O(true);
+            int i4 = this.c;
+            if (i4 >= 0) {
+                xa xaVar3 = this.a;
+                xaVar3.i3.g1(i4, this.d - xaVar3.getPaddingTop());
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        if (!p0()) {
+            return super.onBackPressed(z);
+        }
+        final byte b = 0;
+        if (z) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = ki6.M0(2131743284, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            zeVar.X = ki6.M0(2131752660, null);
+            alertDialog$Builder.j(ki6.M0(2131754169, null), new re(this) { // from class: r51
+                public final /* synthetic */ x51 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // re
+                public final void u(ze zeVar2, int i) {
+                    byte b2 = b;
+                    x51 x51Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            x51Var.s0();
+                            break;
+                        default:
+                            x51Var.finishFragment();
+                            break;
+                    }
+                }
+            });
+            final byte b2 = 1;
+            alertDialog$Builder.g(ki6.M0(2131747145, null), new re(this) { // from class: r51
+                public final /* synthetic */ x51 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // re
+                public final void u(ze zeVar2, int i) {
+                    byte b22 = b2;
+                    x51 x51Var = this.b;
+                    switch (b22) {
+                        case 0:
+                            x51Var.s0();
+                            break;
+                        default:
+                            x51Var.finishFragment();
+                            break;
+                    }
+                }
+            });
+            showDialog(zeVar);
         }
         return false;
     }
 
-    public static up9 b(f15 f15Var, ArrayList arrayList) {
-        p06 p = r06.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(f15Var.apply(bundle));
-        }
-        return p.g();
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, yv7.G0);
+        sy6.e0(this.currentAccount).E(0);
+        sy6.e0(this.currentAccount).Z0(false, true, false, 0);
+        sy6.e0(this.currentAccount).Z0(false, true, false, 2);
+        return super.onFragmentCreate();
     }
 
-    public static int c(String str) {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= strArr.length) {
-                return -1;
-            }
-            if (str.equals(strArr[i])) {
-                return i;
-            }
-            i++;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, yv7.G0);
+        super.onFragmentDestroy();
+    }
+
+    public final boolean p0() {
+        TLRPC.Document document;
+        String charSequence = this.s.getText().toString();
+        String str = this.K;
+        if (str == null) {
+            str = "";
+        }
+        if (!TextUtils.equals(charSequence, str)) {
+            return true;
+        }
+        String charSequence2 = this.w.getText().toString();
+        String str2 = this.L;
+        if (!TextUtils.equals(charSequence2, str2 != null ? str2 : "")) {
+            return true;
+        }
+        boolean z = this.x;
+        if (((z || (document = this.y) == null) ? 0L : document.id) == this.M) {
+            return (z || this.I == null) ? false : true;
+        }
+        return true;
+    }
+
+    public final boolean q0() {
+        v51 v51Var = this.s;
+        if (v51Var == null || this.w == null) {
+            return true;
+        }
+        return TextUtils.isEmpty(v51Var.getText()) && TextUtils.isEmpty(this.w.getText()) && this.x;
+    }
+
+    public final void r0() {
+        x51 x51Var;
+        my2.e().T = null;
+        if (getParentActivity() == null) {
+            return;
+        }
+        if (getParentActivity() == null || getParentActivity() == null || this.P != null) {
+            x51Var = this;
+        } else {
+            x51Var = this;
+            w51 w51Var = new w51(x51Var, getParentActivity(), this, this.resourceProvider, (byte) 0);
+            x51Var.P = w51Var;
+            w51Var.g3 = new i75((Object) x51Var, (byte) 15);
+        }
+        x51Var.P.s1.getClass();
+        ChatAttachAlertPhotoLayout.D0();
+        x51Var.P.X0(1, false);
+        w51 w51Var2 = x51Var.P;
+        w51Var2.b3 = true;
+        w51Var2.b0(new d(x51Var, (byte) 20));
+        x51Var.P.v0();
+        w51 w51Var3 = x51Var.P;
+        w51Var3.C0 = null;
+        if (x51Var.visibleDialog != null) {
+            w51Var3.show();
+        } else {
+            x51Var.showDialog(w51Var3);
         }
     }
 
-    public static int d(int i) {
-        if (h != null) {
-            return i;
+    public final void s0() {
+        TLRPC.Document document;
+        pta ptaVar = this.f;
+        if (ptaVar.y.f) {
+            return;
         }
-        int[] iArr = g;
-        if (iArr == null) {
-            int length = a.length;
-            int[] iArr2 = new int[length];
-            boolean[] zArr = new boolean[length];
-            int i2 = 0;
-            for (int i3 = 0; i3 < 80; i3++) {
-                int c2 = c(f[i3]);
-                if (c2 >= 0 && !zArr[c2]) {
-                    zArr[c2] = true;
-                    iArr2[i2] = c2;
-                    i2++;
+        ptaVar.b(true);
+        rzc c2 = getMessagesController().c2(getUserConfig().e());
+        bnd bndVar = new bnd();
+        byte b = 0;
+        i3c i3cVar = null;
+        if (!q0()) {
+            f2c f2cVar = new f2c();
+            bndVar.intro = f2cVar;
+            f2cVar.title = this.s.getText().toString();
+            bndVar.intro.description = this.w.getText().toString();
+            if (!this.x && (this.y != null || this.I != null)) {
+                f2c f2cVar2 = bndVar.intro;
+                f2cVar2.flags |= 1;
+                h3c h3cVar = this.I;
+                if (h3cVar != null) {
+                    f2cVar2.sticker = h3cVar;
+                } else {
+                    gj7 messagesController = getMessagesController();
+                    TLRPC.Document document2 = this.y;
+                    messagesController.getClass();
+                    if (document2 != null) {
+                        i3cVar = new i3c(b);
+                        i3cVar.id = document2.id;
+                        i3cVar.access_hash = document2.access_hash;
+                        byte[] bArr = document2.file_reference;
+                        i3cVar.file_reference = bArr;
+                        if (bArr == null) {
+                            i3cVar.file_reference = new byte[0];
+                        }
+                    }
+                    f2cVar2.sticker = i3cVar;
                 }
             }
-            for (int i4 = 0; i4 < length; i4++) {
-                if (!zArr[i4]) {
-                    iArr2[i2] = i4;
-                    i2++;
+            if (c2 != null) {
+                c2.flags2 |= 16;
+                yrb yrbVar = new yrb();
+                c2.business_intro = yrbVar;
+                f2c f2cVar3 = bndVar.intro;
+                yrbVar.title = f2cVar3.title;
+                yrbVar.description = f2cVar3.description;
+                if (!this.x && (document = this.y) != null) {
+                    yrbVar.flags |= 1;
+                    yrbVar.sticker = document;
                 }
             }
-            g = iArr2;
-            iArr = iArr2;
+        } else if (c2 != null) {
+            c2.flags2 &= -17;
+            c2.business_intro = null;
         }
-        return iArr[i];
+        getConnectionsManager().sendRequest(bndVar, new fg(this, (byte) 9));
+        getMessagesStorage().q2(c2, false);
     }
 
-    public static ArrayList e(Collection collection, f15 f15Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            arrayList.add((Bundle) f15Var.apply(it.next()));
+    public final void t0() {
+        TLRPC.Document document;
+        o4f o4fVar;
+        if (this.N) {
+            return;
         }
-        return arrayList;
+        rzc c2 = getMessagesController().c2(getUserConfig().e());
+        if (c2 == null) {
+            getMessagesController().t3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        yrb yrbVar = c2.business_intro;
+        v51 v51Var = this.s;
+        if (yrbVar != null) {
+            String str = yrbVar.title;
+            this.K = str;
+            v51Var.setText(str);
+            v51 v51Var2 = this.w;
+            String str2 = c2.business_intro.description;
+            this.L = str2;
+            v51Var2.setText(str2);
+            document = c2.business_intro.sticker;
+            this.y = document;
+        } else {
+            this.K = "";
+            v51Var.setText("");
+            v51 v51Var3 = this.w;
+            this.L = "";
+            v51Var3.setText("");
+            document = null;
+            this.I = null;
+            this.y = null;
+        }
+        this.M = document == null ? 0L : document.id;
+        this.x = document == null;
+        s51 s51Var = this.n;
+        if (s51Var != null) {
+            s51Var.c(this.s.getText().toString(), this.w.getText().toString());
+            s51 s51Var2 = this.n;
+            TLRPC.Document document2 = this.y;
+            if (document2 == null || this.x) {
+                sy6 e0 = sy6.e0(this.currentAccount);
+                TLRPC.Document document3 = e0.C0;
+                e0.q1();
+                document2 = document3;
+            }
+            s51Var2.setSticker(document2);
+        }
+        if (this.x) {
+            q51 q51Var = this.e;
+            nm.r(q51Var);
+            nm.i3(q51Var, 5000L);
+        }
+        xa xaVar = this.a;
+        if (xaVar != null && (o4fVar = xaVar.j3) != null) {
+            o4fVar.O(true);
+        }
+        this.N = true;
+    }
+
+    public final void u0() {
+        if (this.h.getParent() instanceof View) {
+            int top = ((View) this.h.getParent()).getTop();
+            float i = Utilities.i((top + r1) / (this.h.getMeasuredHeight() - nm.M(36.0f)), 1.0f, 0.65f);
+            this.n.setScaleX(i);
+            this.n.setScaleY(i);
+            this.n.setAlpha(Utilities.i(i * 2.0f, 1.0f, 0.0f));
+            this.h.invalidate();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    public final void v0() {
+        s51 s51Var = this.n;
+        if (s51Var != null && s51Var.isAttachedToWindow() && this.x) {
+            s51 s51Var2 = this.n;
+            sy6 e0 = sy6.e0(this.currentAccount);
+            TLRPC.Document document = e0.C0;
+            e0.q1();
+            q51 q51Var = new q51(this, (byte) 2);
+            if (document == null) {
+                s51Var2.getClass();
+                return;
+            }
+            AnimatorSet animatorSet = s51Var2.J;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            s51Var2.n.getImageReceiver().k1 = new qb2(s51Var2, q51Var);
+            lob f = at3.f(document, aje.Wc, 1.0f, null);
+            if (f != null) {
+                s51Var2.n.q(yt5.b(document), sb2.a(document), f, document);
+            } else {
+                s51Var2.n.i(yt5.b(document), sb2.a(document), yt5.c(og4.y(document.thumbs, 90, false, null, false), document), null, 0, document);
+            }
+            s51Var2.n.setOnClickListener(new gd1((Object) s51Var2, (Object) document, (byte) 18));
+        }
     }
 }

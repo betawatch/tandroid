@@ -1,35 +1,34 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class o3e extends go9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z3e b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class o3e extends TLMethod {
+    public b9c bot;
+    public p5c peer;
+    public long random_id;
+    public String start_param;
 
-    public /* synthetic */ o3e(z3e z3eVar, byte b) {
-        this.a = b;
-        this.b = z3eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        z3e z3eVar = this.b;
-        switch (b) {
-            case 0:
-                if (z3eVar.i()) {
-                    z3eVar.j();
-                    break;
-                }
-                break;
-            default:
-                if (z3eVar.i()) {
-                    z3eVar.j();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.startBot";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-421563528);
+        this.bot.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeString(this.start_param);
     }
 }

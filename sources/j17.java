@@ -1,68 +1,93 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class j17 extends y07 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class j17 {
+    public final Bundle a;
 
-    @Override // y07
-    public final String a() {
-        if (this.L != null) {
-            gk4.I(aee.w0);
-            return gk4.M(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return lz5.w(this.C).getAbsolutePath();
-        }
-        gk4.I(aee.w0);
-        return gk4.M(this.J, null, true, true).getAbsolutePath();
+    public j17(Bundle bundle) {
+        this.a = bundle;
     }
 
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final j17 clone() {
-        j17 j17Var = new j17();
-        j17Var.B = this.B;
-        j17Var.C = this.C;
-        j17Var.D = this.D;
-        j17Var.E = this.E;
-        j17Var.F = this.F;
-        j17Var.G = this.G;
-        j17Var.H = this.H;
-        j17Var.I = this.I;
-        j17Var.J = this.J;
-        j17Var.K = this.K;
-        j17Var.L = this.L;
-        j17Var.M = this.M;
-        j17Var.N = this.N;
-        j17Var.O = this.O;
-        return j17Var;
+    public final HashSet a() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
     }
 
-    public final String g() {
-        if (this.L != null) {
-            gk4.I(aee.w0);
-            return gk4.M(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return this.C;
-        }
-        gk4.I(aee.w0);
-        return gk4.M(this.J, null, true, true).getAbsolutePath();
+    public final ArrayList b() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
+    }
+
+    public final ArrayList c() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
+    }
+
+    public final String d() {
+        return this.a.getString("id");
+    }
+
+    public final boolean e() {
+        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
+        sb.append(d());
+        sb.append(", groupMemberIds=");
+        sb.append(c());
+        sb.append(", name=");
+        Bundle bundle = this.a;
+        sb.append(bundle.getString("name"));
+        sb.append(", description=");
+        sb.append(bundle.getString("status"));
+        sb.append(", iconUri=");
+        String string = bundle.getString("iconUri");
+        sb.append(string == null ? null : Uri.parse(string));
+        sb.append(", isEnabled=");
+        sb.append(bundle.getBoolean("enabled", true));
+        sb.append(", isSystemRoute=");
+        sb.append(bundle.getBoolean("isSystemRoute", false));
+        sb.append(", connectionState=");
+        sb.append(bundle.getInt("connectionState", 0));
+        sb.append(", controlFilters=");
+        sb.append(Arrays.toString(b().toArray()));
+        sb.append(", playbackType=");
+        sb.append(bundle.getInt("playbackType", 1));
+        sb.append(", playbackStream=");
+        sb.append(bundle.getInt("playbackStream", -1));
+        sb.append(", deviceType=");
+        sb.append(bundle.getInt("deviceType"));
+        sb.append(", volume=");
+        sb.append(bundle.getInt("volume"));
+        sb.append(", volumeMax=");
+        sb.append(bundle.getInt("volumeMax"));
+        sb.append(", volumeHandling=");
+        sb.append(bundle.getInt("volumeHandling", 0));
+        sb.append(", presentationDisplayId=");
+        sb.append(bundle.getInt("presentationDisplayId", -1));
+        sb.append(", extras=");
+        sb.append(bundle.getBundle("extras"));
+        sb.append(", isValid=");
+        sb.append(e());
+        sb.append(", minClientVersion=");
+        sb.append(bundle.getInt("minClientVersion", 1));
+        sb.append(", maxClientVersion=");
+        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
+        sb.append(", isVisibilityPublic=");
+        sb.append(bundle.getBoolean("isVisibilityPublic", true));
+        sb.append(", allowedPackages=");
+        sb.append(Arrays.toString(a().toArray()));
+        sb.append(" }");
+        return sb.toString();
     }
 }

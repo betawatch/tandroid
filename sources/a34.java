@@ -1,175 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class a34 extends View {
-    public jr2 a;
-    public boolean b;
-    public final int c;
-    public pn d;
-    public final b34 e;
-    public ImageReceiver f;
-    public long h;
-    public ImageReceiver n;
-    public final o71 r;
-    public boolean s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a34 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t54 b;
 
-    public a34(Context context, b34 b34Var) {
-        super(context);
-        this.c = aee.w0;
-        this.r = new o71(this);
-        setPadding(an.M(2.0f), an.M(2.0f), an.M(2.0f), an.M(2.0f));
-        this.e = b34Var;
+    public /* synthetic */ a34(t54 t54Var, byte b) {
+        this.a = b;
+        this.b = t54Var;
     }
 
-    public final void a(TLRPC.Document document, boolean z) {
-        if (this.h != (document == null ? 0L : document.id)) {
-            pn pnVar = this.d;
-            if (pnVar != null) {
-                pnVar.o(this);
-            }
-            if (document == null) {
-                this.b = false;
-                this.h = 0L;
-                this.d = null;
-                return;
-            }
-            this.b = true;
-            this.h = document.id;
-            int i = x34.B1;
-            pn l = pn.l(this.c, gl6.e(z ? 1 : 16388) ? 3 : 13, document);
-            this.d = l;
-            if (this.s) {
-                l.b(this);
-            }
-        }
-    }
-
-    public float getScale() {
-        return this.r.a(0.15f);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        this.e.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.s = true;
-        pn pnVar = this.d;
-        if (pnVar != null) {
-            pnVar.b(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.s = false;
-        pn pnVar = this.d;
-        if (pnVar != null) {
-            pnVar.o(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.h0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.f.g(canvas);
-            return;
-        }
-        pn pnVar = this.d;
-        if (pnVar != null) {
-            pnVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.d.draw(canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    public void setDrawable(Drawable drawable) {
-        pn pnVar = this.d;
-        if (pnVar != null) {
-            pnVar.o(this);
-        }
-        this.d = null;
-        this.h = 0L;
-        this.b = false;
-        if (this.f == null) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            this.f = imageReceiver;
-            imageReceiver.l0(7);
-            ImageReceiver imageReceiver2 = this.f;
-            imageReceiver2.V0 = true;
-            if (this.s) {
-                imageReceiver2.H();
-            }
-        }
-        this.f.f0(drawable);
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
-    }
-
-    public void setSticker(TLRPC.Document document) {
-        this.b = false;
-        if (document == null) {
-            ImageReceiver imageReceiver = this.f;
-            if (imageReceiver != null) {
-                this.h = 0L;
-                imageReceiver.f();
-                return;
-            }
-            return;
-        }
-        long j = this.h;
-        long j2 = document.id;
-        if (j != j2) {
-            this.h = j2;
-            if (this.f == null) {
-                ImageReceiver imageReceiver2 = new ImageReceiver(null);
-                this.f = imageReceiver2;
-                imageReceiver2.l0(7);
-                ImageReceiver imageReceiver3 = this.f;
-                imageReceiver3.V0 = true;
-                if (this.s) {
-                    imageReceiver3.H();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t54 t54Var = this.b;
+        switch (b) {
+            case 0:
+                f44 f44Var = t54Var.V;
+                if (f44Var != null) {
+                    f44Var.F(true);
+                    break;
                 }
-            }
-            this.f.o0(!this.b ? this : this.e);
-            TLRPC.PhotoSize y = gk4.y(document.thumbs, 90, false, null, false);
-            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
-            if (!gl6.e(1)) {
-                str = str.concat("_firstframe");
-            }
-            this.f.Y(mz5.b(document), str, mz5.c(y, document), "80_80", null, 0L, null, document, 0);
+                break;
+            case 1:
+                v44 v44Var = t54Var.x1;
+                if (v44Var != null) {
+                    v44Var.r(t54Var.V.h);
+                    break;
+                }
+                break;
+            case 2:
+                t54Var.X(false);
+                t54Var.B();
+                break;
+            case 3:
+                ArrayList<i44> emojipacks = t54Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = t54Var.V.s;
+                        char[] cArr = f14.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        t54Var.T.I0();
+                        t54Var.U(i2);
+                        t54Var.D(i2, nm.M(-9.0f));
+                        t54Var.j(0, null);
+                    }
+                }
+                break;
+            case 4:
+                v44 v44Var2 = t54Var.x1;
+                if (v44Var2 != null) {
+                    v44Var2.p();
+                    break;
+                }
+                break;
+            default:
+                t54Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", b6f.h(t54Var.g1).e());
+                t54Var.c2.presentFragment(new y34(bundle));
+                break;
         }
     }
 }

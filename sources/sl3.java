@@ -1,34 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class sl3 extends ReplacementSpan {
-    public final int a;
+public final class sl3 extends tb6 {
+    public final /* synthetic */ ym3 I;
+    public final /* synthetic */ tl3 J;
 
-    public sl3(int i) {
-        this.a = i;
+    public sl3(tl3 tl3Var, ym3 ym3Var) {
+        this.J = tl3Var;
+        this.I = ym3Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
-        }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // tb6
+    public final int Q0() {
+        ym3 ym3Var = this.I;
+        return (ym3Var.s == 0 && this.J.d0.F3() && ym3Var.w == 2) ? 1 : 0;
     }
 }

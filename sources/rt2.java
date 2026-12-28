@@ -1,29 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rt2 extends tt2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ vt2 h;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rt2(vt2 vt2Var, byte b) {
-        super(vt2Var);
-        this.f = b;
-        this.h = vt2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
+
+    public /* synthetic */ rt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    @Override // tt2
-    public final Object a(int i) {
-        byte b = this.f;
-        vt2 vt2Var = this.h;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
         switch (b) {
             case 0:
-                return vt2Var.g(i);
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                break;
             case 1:
-                return new ut2(vt2Var, i);
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                break;
             default:
-                return vt2Var.l(i);
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                break;
         }
     }
 }

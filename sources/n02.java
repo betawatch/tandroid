@@ -1,34 +1,229 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class n02 implements dn9 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class n02 extends View implements tie {
+    public LinearGradient H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public rn0 a;
+    public rn0 b;
+    public int c;
+    public int d;
+    public z65 e;
+    public int f;
+    public int h;
+    public final Paint n;
+    public LinearGradient r;
+    public LinearGradient s;
+    public wie w;
+    public final Paint x;
+    public LinearGradient y;
 
-    public n02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public n02(Context context) {
+        super(context);
+        this.n = new Paint();
+        this.x = new Paint();
     }
 
-    @Override // dn9
-    public final void e(int i, View view) {
-        if (view instanceof wr0) {
-            String command = ((wr0) view).getCommand();
-            if (TextUtils.isEmpty(command)) {
-                return;
+    public final void a() {
+        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
+        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
+        this.s = null;
+        this.r = null;
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final LinearGradient b(boolean z) {
+        int i = this.h;
+        int p = ro2.p(i, (Color.alpha(i) << 1) / 3);
+        int p2 = ro2.p(this.h, 0);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, p, p2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{p2, p, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
+    }
+
+    public final void c(kn0 kn0Var, nn0 nn0Var) {
+        in0 c = kn0Var.c(this, null, false);
+        c.q(nn0Var);
+        rn0 rn0Var = new rn0(c);
+        this.a = rn0Var;
+        rn0Var.b(-nm.M(30.0f), true);
+        in0 c2 = kn0Var.c(this, null, false);
+        c2.q(nn0Var);
+        rn0 rn0Var2 = new rn0(c2);
+        this.b = rn0Var2;
+        rn0Var2.b(nm.M(30.0f), true);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Paint paint;
+        super.onDraw(canvas);
+        if (aje.h1(this.w)) {
+            int u0 = aje.u0(aje.wa, this.w);
+            int u02 = aje.u0(aje.xa, this.w);
+            int measuredHeight = getMeasuredHeight();
+            if (this.y == null || this.J != u0 || this.I != u02 || this.K != this.c || this.L != this.d || this.M != measuredHeight) {
+                this.J = u0;
+                this.I = u02;
+                this.K = this.c;
+                this.L = this.d;
+                this.M = measuredHeight;
+                wie wieVar = this.w;
+                if (wieVar != null) {
+                    wieVar.a();
+                } else {
+                    aje.I.o();
+                }
+                int[] iArr = {ro2.p(ro2.f(0.04f, ro2.p(u0, yv7.d4), -16777216), Color.alpha(u0)), ro2.p(ro2.f(0.0224f, ro2.p(u02, yv7.d4), -16777216), Color.alpha(u02)), ro2.p(u02, 0)};
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
+                this.H = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
             }
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            if (chatActivityEnterView.d()) {
-                dl.I(chatActivityEnterView.G3, chatActivityEnterView.I3, new z21(this, command, (byte) 21), chatActivityEnterView.N4);
-                return;
+            int i = this.c;
+            Paint paint2 = this.x;
+            if (i > 0 && this.a.K > 0) {
+                paint2.setShader(this.y);
+                paint2.setAlpha(this.a.K);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
             }
-            qx1 qx1Var = chatActivityEnterView.H3;
-            if (qx1Var == null || !qx1Var.x5(view)) {
-                dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new ow1(this, command, (byte) 2));
+            if (this.d > 0) {
+                paint2.setShader(this.H);
+                paint2.setAlpha(yv7.d4);
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
+            } else {
+                canvas2 = canvas;
+            }
+        } else {
+            canvas2 = canvas;
+            this.a.draw(canvas2);
+            this.b.draw(canvas2);
+        }
+        if (Color.alpha(this.h) != 0) {
+            int i2 = this.c;
+            Paint paint3 = this.n;
+            if (i2 <= 0 || this.a.K <= 0) {
+                paint = paint3;
+            } else {
+                LinearGradient linearGradient = this.r;
+                if (linearGradient == null) {
+                    linearGradient = b(true);
+                    this.r = linearGradient;
+                }
+                paint3.setShader(linearGradient);
+                paint3.setAlpha(this.a.K);
+                paint = paint3;
+                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
+            }
+            if (this.d > 0) {
+                LinearGradient linearGradient2 = this.s;
+                if (linearGradient2 == null) {
+                    linearGradient2 = b(false);
+                    this.s = linearGradient2;
+                }
+                paint.setShader(linearGradient2);
+                paint.setAlpha(yv7.d4);
+                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
             }
         }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    public void setFadeHeightBottom(int i) {
+        this.b.b(i, true);
+    }
+
+    public void setFadeHeightTop(int i) {
+        this.a.b(-i, true);
+    }
+
+    public void setFadeTopAlpha(int i) {
+        rn0 rn0Var = this.a;
+        if (rn0Var.K != i) {
+            rn0Var.K = i;
+            invalidate();
+        }
+    }
+
+    public void setFadeZoneBottom(int i) {
+        if (this.d != i) {
+            this.d = i;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setFadeZoneTop(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setIgnoreFastWay(boolean z) {
+        this.a.J = z;
+        this.b.J = z;
+    }
+
+    public void setOverlayColor(int i) {
+        if (this.h != i) {
+            this.h = i;
+            this.s = null;
+            this.r = null;
+            invalidate();
+        }
+    }
+
+    public void setResourcesProvider(wie wieVar) {
+        this.w = wieVar;
+    }
+
+    public void setup(kn0 kn0Var) {
+        c(kn0Var, null);
+    }
+
+    public void setupColorKey(int i) {
+        this.f = i;
+        if (this.e == null) {
+            z65 z65Var = new z65();
+            this.e = z65Var;
+            z65Var.a(aje.v0(null, i, false));
+            z65 z65Var2 = this.e;
+            setup(new kn0(z65Var2, z65Var2, z65Var2));
+        }
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        int i;
+        z65 z65Var = this.e;
+        if (z65Var == null || (i = this.f) == -1) {
+            return;
+        }
+        z65Var.a(aje.v0(null, i, false));
+        invalidate();
     }
 }

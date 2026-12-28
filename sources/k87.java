@@ -1,39 +1,68 @@
 // default package
 
-import android.widget.SeekBar;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class k87 implements SeekBar.OnSeekBarChangeListener {
-    public final /* synthetic */ l87 a;
+public final class k87 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, c97 {
+    public j87 a;
+    public af b;
+    public he6 c;
 
-    public k87(l87 l87Var) {
-        this.a = l87Var;
+    @Override // c97
+    public final boolean A0(j87 j87Var) {
+        return false;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            x87 x87Var = (x87) seekBar.getTag();
-            d87 d87Var = (d87) this.a.P.get(x87Var.c);
-            if (d87Var != null) {
-                d87Var.u(i == 0);
+    @Override // c97
+    public final void e(j87 j87Var, boolean z) {
+        af afVar;
+        if ((z || j87Var == this.a) && (afVar = this.b) != null) {
+            afVar.dismiss();
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        j87 j87Var = this.a;
+        he6 he6Var = this.c;
+        ge6 ge6Var = he6Var.f;
+        if (ge6Var == null) {
+            ge6Var = new ge6(he6Var);
+            he6Var.f = ge6Var;
+        }
+        j87Var.q(ge6Var.getItem(i), null, 0);
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.e(this.a, true);
+    }
+
+    @Override // android.content.DialogInterface.OnKeyListener
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        j87 j87Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
+                }
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                j87Var.c(true);
+                dialogInterface.dismiss();
+                return true;
             }
-            x87Var.j(i);
         }
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        l87 l87Var = this.a;
-        if (l87Var.Q != null) {
-            l87Var.L.removeMessages(2);
-        }
-        l87Var.Q = (x87) seekBar.getTag();
-    }
-
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.L.sendEmptyMessageDelayed(2, 500L);
+        return j87Var.performShortcut(i, keyEvent, 0);
     }
 }

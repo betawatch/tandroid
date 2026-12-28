@@ -1,21 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ung implements f68 {
-    public static final ung a = new ung();
-    public static final bj4 b = new bj4("imageFormat", w50.o(vsf.h(psf.class, new kqf(1))));
-    public static final bj4 c = new bj4("originalImageSize", w50.o(vsf.h(psf.class, new kqf(2))));
-    public static final bj4 d = new bj4("compressedImageSize", w50.o(vsf.h(psf.class, new kqf(3))));
-    public static final bj4 e = new bj4("isOdmlImage", w50.o(vsf.h(psf.class, new kqf(4))));
+import j$.util.Objects;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        udh udhVar = (udh) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, udhVar.a);
-        g68Var.a(c, udhVar.b);
-        g68Var.a(d, null);
-        g68Var.a(e, null);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ung extends dkg {
+    public static final ung w = new ung(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public ung(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        y3i.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // dkg, u1g
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // u1g
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // u1g
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // u1g
+    public final Object[] v() {
+        return this.r;
     }
 }

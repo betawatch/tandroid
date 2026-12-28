@@ -1,43 +1,31 @@
 // default package
 
-import java.util.Comparator;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class yt2 extends xt2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yt2 extends zt2 {
-    public final int d;
-
-    public yt2(int i) {
-        this.d = i;
+    public final zt2 u(bl2 bl2Var) {
+        double d = this.d;
+        r(d >= this.e && d <= this.f, Double.valueOf(d));
+        zt2 zt2Var = new zt2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(bl2Var, zt2Var);
+        return zt2Var;
     }
 
-    @Override // zt2
-    public final int f() {
-        return this.d;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+        } else {
+            throw new IllegalArgumentException("precision " + d);
+        }
     }
 
-    @Override // zt2
-    public final zt2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override // zt2
-    public final zt2 b(long j, long j2) {
-        return this;
-    }
-
-    @Override // zt2
-    public final zt2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // zt2
-    public final zt2 e(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // zt2
-    public final zt2 c(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

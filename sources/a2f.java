@@ -1,60 +1,264 @@
 // default package
 
-import java.math.RoundingMode;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a2f implements bga {
-    public final jq2 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a2f implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    public a2f(jq2 jq2Var, int i, long j, long j2) {
-        this.a = jq2Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / jq2Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public /* synthetic */ a2f(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // bga
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // bga
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // bga
-    public final aga e(long j) {
-        jq2 jq2Var = this.a;
-        long j2 = this.d - 1;
-        long k = ufe.k((jq2Var.b * j) / (this.b * 1000000), 0L, j2);
-        int i = jq2Var.c;
-        long j3 = this.c;
-        long i2 = i(k);
-        dga dgaVar = new dga(i2, (i * k) + j3);
-        if (i2 >= j || k == j2) {
-            return new aga(dgaVar, dgaVar);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new Runnable() { // from class: y1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b4) {
+                            case 0:
+                                twoStepVerificationActivity2.B0();
+                                if (!(tLObject2 instanceof x3d)) {
+                                    if (!(tLObject2 instanceof y3d)) {
+                                        if (tLObject2 instanceof w3d) {
+                                            int currentTime = ((w3d) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                            twoStepVerificationActivity2.J0(ki6.M0(2131745654, null), ki6.a0("ResetPasswordWait", null, 2131745653, currentTime > 86400 ? ki6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? ki6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? ki6.G(currentTime / 60, "Minutes", new Object[0]) : ki6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
+                                            break;
+                                        }
+                                    } else {
+                                        twoStepVerificationActivity2.H.pending_reset_date = ((y3d) tLObject2).until_date;
+                                        twoStepVerificationActivity2.L0();
+                                        break;
+                                    }
+                                } else {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(ki6.M0(2131747396, null), null);
+                                    String M0 = ki6.M0(2131745654, null);
+                                    ze zeVar = alertDialog$Builder.a;
+                                    zeVar.V = M0;
+                                    zeVar.X = ki6.M0(2131745628, null);
+                                    twoStepVerificationActivity2.showDialog(zeVar, new ri8(twoStepVerificationActivity2, (byte) 14));
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (emb.d(hqb.b, tLObject2)) {
+                                    twoStepVerificationActivity2.H.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.L0();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                nm.h3(new Runnable() { // from class: z1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b4) {
+                            case 0:
+                                twoStepVerificationActivity2.u0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                twoStepVerificationActivity2.q0(tLObject2, tL_error2);
+                                break;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                break;
+                            case 3:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 2:
+                twoStepVerificationActivity.getClass();
+                final byte b4 = 2;
+                nm.h3(new Runnable() { // from class: z1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b42) {
+                            case 0:
+                                twoStepVerificationActivity2.u0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                twoStepVerificationActivity2.q0(tLObject2, tL_error2);
+                                break;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                break;
+                            case 3:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 3:
+                twoStepVerificationActivity.getClass();
+                final byte b5 = 3;
+                nm.h3(new Runnable() { // from class: z1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b5;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b42) {
+                            case 0:
+                                twoStepVerificationActivity2.u0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                twoStepVerificationActivity2.q0(tLObject2, tL_error2);
+                                break;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                break;
+                            case 3:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 4:
+                twoStepVerificationActivity.getClass();
+                nm.h3(new Runnable() { // from class: z1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b42) {
+                            case 0:
+                                twoStepVerificationActivity2.u0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                twoStepVerificationActivity2.q0(tLObject2, tL_error2);
+                                break;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                break;
+                            case 3:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 5:
+                twoStepVerificationActivity.getClass();
+                final byte b6 = 4;
+                nm.h3(new Runnable() { // from class: z1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b6;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b42) {
+                            case 0:
+                                twoStepVerificationActivity2.u0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                twoStepVerificationActivity2.q0(tLObject2, tL_error2);
+                                break;
+                            case 2:
+                                twoStepVerificationActivity2.x0(tLObject2, tL_error2);
+                                break;
+                            case 3:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                nm.h3(new Runnable() { // from class: y1f
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b42) {
+                            case 0:
+                                twoStepVerificationActivity2.B0();
+                                if (!(tLObject2 instanceof x3d)) {
+                                    if (!(tLObject2 instanceof y3d)) {
+                                        if (tLObject2 instanceof w3d) {
+                                            int currentTime = ((w3d) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                            twoStepVerificationActivity2.J0(ki6.M0(2131745654, null), ki6.a0("ResetPasswordWait", null, 2131745653, currentTime > 86400 ? ki6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? ki6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? ki6.G(currentTime / 60, "Minutes", new Object[0]) : ki6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
+                                            break;
+                                        }
+                                    } else {
+                                        twoStepVerificationActivity2.H.pending_reset_date = ((y3d) tLObject2).until_date;
+                                        twoStepVerificationActivity2.L0();
+                                        break;
+                                    }
+                                } else {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(ki6.M0(2131747396, null), null);
+                                    String M0 = ki6.M0(2131745654, null);
+                                    ze zeVar = alertDialog$Builder.a;
+                                    zeVar.V = M0;
+                                    zeVar.X = ki6.M0(2131745628, null);
+                                    twoStepVerificationActivity2.showDialog(zeVar, new ri8(twoStepVerificationActivity2, (byte) 14));
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (emb.d(hqb.b, tLObject2)) {
+                                    twoStepVerificationActivity2.H.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.L0();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        long j4 = k + 1;
-        return new aga(dgaVar, new dga(i(j4), (i * j4) + j3));
-    }
-
-    @Override // bga
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = j * this.b;
-        long j3 = this.a.b;
-        String str = ufe.a;
-        return ufe.g0(j2, 1000000L, j3, RoundingMode.DOWN);
     }
 }

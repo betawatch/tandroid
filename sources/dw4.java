@@ -1,70 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class dw4 extends FrameLayout {
-    public final ip a;
-    public final ip b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dw4 implements gx4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public dw4(Context context) {
-        super(context);
-        ip ipVar = new ip(context, true, true, false);
-        this.a = ipVar;
-        ipVar.setTextSize(an.M(15.0f));
-        ipVar.setTypeface(an.o());
-        int i = fqd.F6;
-        hrd.U(ipVar, i, null);
-        ipVar.setGravity(oo6.a0 ? 5 : 3);
-        addView(ipVar, hyg.d(-1, 20.0f, (oo6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        ip ipVar2 = new ip(context, true, true, true);
-        this.b = ipVar2;
-        ipVar2.b(0.45f, 250L, c93.h);
-        ipVar2.setTextSize(an.M(15.0f));
-        hrd.U(ipVar2, i, null);
-        ipVar2.setGravity(oo6.a0 ? 3 : 5);
-        addView(ipVar2, hyg.d(-2, 20.0f, (oo6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = dme.a;
-        new rle(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public /* synthetic */ dw4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(String str, Runnable runnable) {
-        boolean z = !oo6.a0;
-        ip ipVar = this.b;
-        ipVar.c(str, z, true);
-        ipVar.setOnClickListener(new ir3(runnable, (byte) 3));
-    }
-
-    public final void b(String str, boolean z) {
-        boolean z2;
-        ip ipVar = this.a;
-        if (z) {
-            ipVar.a();
-            if (!oo6.a0) {
-                z2 = true;
-                ipVar.c(str, z2, true);
-            }
+    @Override // gx4
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                hw4 hw4Var = (hw4) obj2;
+                swe sweVar = (swe) obj;
+                if (sweVar == null) {
+                    return null;
+                }
+                if ((hw4Var.b & 2048) == 0 || !lm2.f(sweVar.g)) {
+                    return sweVar;
+                }
+                return null;
+            case 1:
+                ko7 ko7Var = (ko7) obj2;
+                swe sweVar2 = (swe) obj;
+                if (sweVar2 == null) {
+                    return null;
+                }
+                if ((ko7Var.b & 1024) == 0 || !lm2.f(sweVar2.g)) {
+                    return sweVar2;
+                }
+                return null;
+            case 2:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                av5 av5Var = (av5) ((cj9) obj2).c;
+                if (!av5Var.a(Math.max(height, width))) {
+                    return bitmap;
+                }
+                if (av5Var.a(height)) {
+                    height--;
+                }
+                if (av5Var.a(width)) {
+                    width--;
+                }
+                return vz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+            default:
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((ne) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return vz.r(bitmap2);
         }
-        z2 = false;
-        ipVar.c(str, z2, true);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setText(this.a.getText());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

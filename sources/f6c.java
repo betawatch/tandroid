@@ -1,23 +1,53 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class f6c extends TLObject {
-    public static f6c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        f6c f6cVar;
-        if (i == -1917633461) {
-            f6cVar = new i6c();
-        } else if (i != -253435722) {
-            f6cVar = i != 1862904881 ? null : new g6c();
-        } else {
-            h6c h6cVar = new h6c();
-            h6cVar.options = new ArrayList<>();
-            f6cVar = h6cVar;
+public final class f6c extends e6c {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ f6c(byte b) {
+        this.a = b;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputPhoto";
+            default:
+                return "inputPhotoEmpty";
         }
-        return (f6c) TLObject.TLdeserialize("ReportResult", f6cVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.id = inputSerializedData.readInt64(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.file_reference = inputSerializedData.readByteArray(z);
+                break;
+            default:
+                super.readParams(inputSerializedData, z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1001634122);
+                outputSerializedData.writeInt64(this.id);
+                outputSerializedData.writeInt64(this.access_hash);
+                outputSerializedData.writeByteArray(this.file_reference);
+                break;
+            default:
+                outputSerializedData.writeInt32(483901197);
+                break;
+        }
     }
 }

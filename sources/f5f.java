@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f5f {
-    public final e93 a;
-    public final long b;
-    public final long c;
+public final class f5f extends c78 {
+    public final dv5 c;
 
-    public f5f(e93 e93Var, long j, long j2) {
-        this.a = e93Var;
-        this.b = j;
-        this.c = j2;
+    public f5f(String str, oh9 oh9Var) {
+        super(str, null, false, 1);
+        this.c = dv5.q(oh9Var);
+    }
+
+    @Override // c78, java.lang.Throwable
+    public final String getMessage() {
+        String message = super.getMessage();
+        dv5 dv5Var = this.c;
+        if (dv5Var.isEmpty()) {
+            return message;
+        }
+        return message + "\nsniff failures: " + dv5Var;
     }
 }

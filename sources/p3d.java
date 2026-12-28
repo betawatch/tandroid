@@ -1,54 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class p3d extends TLMethod {
-    public int expire_date;
-    public int flags;
-    public String link;
-    public TLRPC.InputPeer peer;
-    public boolean request_needed;
-    public boolean revoked;
-    public String title;
-    public int usage_limit;
+public abstract class p3d extends TLObject {
+    public vhc current_algo;
+    public String email_unconfirmed_pattern;
+    public boolean has_password;
+    public boolean has_recovery;
+    public boolean has_secure_values;
+    public String hint;
+    public String login_email_pattern;
+    public vhc new_algo;
+    public umc new_secure_algo;
+    public int pending_reset_date;
+    public byte[] secure_random;
+    public byte[] srp_B;
+    public long srp_id;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return jkc.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.editExportedChatInvite";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1110823051);
-        int flag = TLObject.setFlag(this.flags, 4, this.revoked);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.title != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.link);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.expire_date);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.usage_limit);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeBool(this.request_needed);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeString(this.title);
-        }
+    public static p3d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (p3d) TLObject.TLdeserialize("account.Password", i != -1787080453 ? i != 408623183 ? null : new t3d() : new s3d(), inputSerializedData, i, z);
     }
 }

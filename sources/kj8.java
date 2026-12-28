@@ -1,35 +1,30 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kj8 extends go9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ qj8 b;
+public final /* synthetic */ class kj8 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj8 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kj8(qj8 qj8Var, int i) {
-        this.b = qj8Var;
-        this.a = i;
+    public /* synthetic */ kj8(pj8 pj8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = pj8Var;
+        this.c = z;
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        qj8 qj8Var = this.b;
-        qj8Var.h();
-        if (qj8Var.O != null) {
-            if (qj8Var.N == null || !qj8Var.b()) {
-                return;
-            }
-            qj8Var.N.q(false);
-            return;
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        pj8 pj8Var = this.b;
+        switch (b) {
+            case 0:
+                u41.F(pj8Var.b.i0, z).j();
+                break;
+            default:
+                u41.F(pj8Var.b.i0, z).j();
+                break;
         }
-        xj8 xj8Var = qj8Var.t0;
-        kfb kfbVar = this.a ? xj8Var.c : xj8Var.b;
-        if (kfbVar == null || !qj8Var.b()) {
-            return;
-        }
-        kfbVar.a();
     }
 }

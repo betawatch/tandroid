@@ -1,40 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class goa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xoa b;
-    public final /* synthetic */ TLRPC.Updates c;
-    public final /* synthetic */ TLRPC.Message d;
-    public final /* synthetic */ boolean e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class goa implements re, vl7 {
+    public final /* synthetic */ uqa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public /* synthetic */ goa(xoa xoaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = xoaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public /* synthetic */ goa(uqa uqaVar, TL_stories.StoryItem storyItem) {
+        this.a = uqaVar;
+        this.b = storyItem;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        xoa xoaVar = this.b;
-        switch (b) {
-            case 0:
-                xoaVar.getMessagesController().f4(updates, false);
-                an.h3(new bna(xoaVar, message, z, (byte) 1));
-                break;
-            default:
-                xoaVar.getMessagesController().f4(updates, false);
-                an.h3(new bna(xoaVar, message, z, (byte) 0));
-                break;
-        }
+    @Override // vl7
+    public final void a(String str) {
+        this.a.F0(this.b, str);
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        uqa uqaVar = this.a;
+        e eVar = uqaVar.k1;
+        eVar.getMessagesController().S1().r(arrayList, uqaVar.c1);
+        u41.b0(eVar).Q(R.raw.ic_delete, 36, ki6.G(1, "StoriesDeleted", new Object[0])).j();
+        uqaVar.E(false);
     }
 }

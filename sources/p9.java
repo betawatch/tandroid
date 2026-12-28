@@ -2,83 +2,70 @@
 
 import android.app.Activity;
 import android.app.Application;
-import android.os.Build;
-import android.os.Handler;
-import java.lang.reflect.Method;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.Bundle;
+import android.util.Log;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+public final class p9 implements Application.ActivityLifecycleCallbacks {
+    public Object a;
+    public Activity b;
+    public final int c;
+    public boolean d = false;
+    public boolean e = false;
+    public boolean f = false;
 
-    public /* synthetic */ p9(Activity activity, byte b) {
-        this.a = b;
+    public p9(Activity activity) {
         this.b = activity;
+        this.c = activity.hashCode();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Object obj;
-        byte b = this.a;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    Handler handler = s9.g;
-                    Method method = s9.f;
-                    int i = Build.VERSION.SDK_INT;
-                    if (i < 28) {
-                        if (((i != 26 && i != 27) || method != null) && (s9.e != null || s9.d != null)) {
-                            try {
-                                Object obj2 = s9.c.get(activity);
-                                if (obj2 != null && (obj = s9.b.get(activity)) != null) {
-                                    Application application = activity.getApplication();
-                                    r9 r9Var = new r9(activity);
-                                    application.registerActivityLifecycleCallbacks(r9Var);
-                                    handler.post(new dwf(r9Var, obj2, (byte) 1));
-                                    try {
-                                        if (i == 26 || i == 27) {
-                                            Boolean bool = Boolean.FALSE;
-                                            method.invoke(obj, obj2, null, null, 0, bool, null, null, bool, bool);
-                                        } else {
-                                            activity.recreate();
-                                        }
-                                        handler.post(new y15(application, r9Var, (byte) 2));
-                                        break;
-                                    } catch (Throwable th) {
-                                        handler.post(new y15(application, r9Var, (byte) 2));
-                                        throw th;
-                                    }
-                                }
-                            } catch (Throwable unused) {
-                            }
-                        }
-                        activity.recreate();
-                        break;
-                    } else {
-                        activity.recreate();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                float f = ChatActivityEnterView.s9;
-                an.P3(activity);
-                break;
-            case 2:
-                f31.u(activity, "https://promote.telegram.org/guidelines");
-                break;
-            case 3:
-                f31.u(activity, "https://promote.telegram.org/guidelines");
-                break;
-            case 4:
-                f31.u(activity, "https://promote.telegram.org/guidelines");
-                break;
-            default:
-                f31.u(activity, oo6.M0(2131744419, null));
-                break;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        if (this.b == activity) {
+            this.b = null;
+            this.e = true;
         }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        if (!this.e || this.f || this.d) {
+            return;
+        }
+        Object obj = this.a;
+        try {
+            Object obj2 = q9.c.get(activity);
+            if (obj2 == obj && activity.hashCode() == this.c) {
+                q9.g.postAtFrontOfQueue(new zng(q9.b.get(activity), obj2, (byte) 2));
+                this.f = true;
+                this.a = null;
+            }
+        } catch (Throwable th) {
+            Log.e("ActivityRecreator", "Exception while fetching field values", th);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        if (this.b == activity) {
+            this.d = true;
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

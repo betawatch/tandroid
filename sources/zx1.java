@@ -1,72 +1,196 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class zx1 extends FrameLayout {
-    public final yx1 a;
-    public final ww5 b;
-    public View c;
-    public int d;
-    public boolean e;
+public final /* synthetic */ class zx1 implements ok, mn0, du5, cua, dua, f05, fz4, re, x7f, f93 {
+    public final /* synthetic */ byte a;
 
-    public zx1(Context context, ww5 ww5Var, Bundle bundle) {
-        super(context);
-        this.e = true;
-        this.b = ww5Var;
-        yx1 yx1Var = new yx1(this, bundle);
-        this.a = yx1Var;
-        yx1Var.yb = true;
+    public /* synthetic */ zx1(byte b) {
+        this.a = b;
     }
 
-    public void a() {
-        int i;
-        yx1 yx1Var = this.a;
-        if (yx1Var.onFragmentCreate()) {
-            this.c = yx1Var.fragmentView;
-            yx1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = yx1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    yx1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
+    public static wl2 a() {
+        InputStream open = a.b.getAssets().open("grammars.dat");
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                byte[] bArr = new byte[TLObject.FLAG_13];
+                while (true) {
+                    int read = open.read(bArr);
+                    if (read == -1) {
+                        byte[] byteArray = byteArrayOutputStream.toByteArray();
+                        byteArrayOutputStream.close();
+                        open.close();
+                        return new wl2(new PrismaHighlighter(byteArray));
+                    }
+                    byteArrayOutputStream.write(bArr, 0, read);
+                }
+            } finally {
+            }
+        } catch (Throwable th) {
+            if (open != null) {
+                try {
+                    open.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
             }
-            ot1 ot1Var = yx1Var.E0;
-            if (ot1Var != null && (i = this.d) != 0) {
-                ot1Var.setPadding(0, i, 0, 0);
-            }
-            yx1Var.Ra();
-            addView(this.c, hyg.c(-1.0f, -1));
-            if (this.e) {
-                yx1Var.onResume();
-            }
+            throw th;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public static /* synthetic */ void d(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+    public static /* synthetic */ void f(String str, Object obj, Object obj2, Object obj3) {
+        throw new IllegalArgumentException(str + obj + obj2 + obj3);
     }
 
-    public void setTopPadding(int i) {
-        this.d = i;
+    @Override // du5
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        Drawable s = imageReceiver.s();
+        if (s instanceof pa9) {
+            pa9 pa9Var = (pa9) s;
+            pa9Var.L(0);
+            pa9Var.stop();
+            pa9Var.P(false, 0.0f);
+        }
     }
 
-    public void b(boolean z) {
+    @Override // ok
+    public final void C(int i, int i2, boolean z) {
+        MediaController.x().A0(1, i, z, false);
+    }
+
+    @Override // fz4
+    public final boolean b(uu6 uu6Var) {
+        switch (this.a) {
+            case 8:
+                return false;
+            default:
+                return ChatAttachAlertPhotoLayout.V1.containsValue(uu6Var);
+        }
+    }
+
+    @Override // dua
+    public final void c(Object obj, float f) {
+        switch (this.a) {
+            case 4:
+                ((j32) obj).setLoadProgress(f);
+                break;
+            case 6:
+                ((o32) obj).setSwipeOffsetY(f);
+                break;
+            case 21:
+                hm2 hm2Var = (hm2) obj;
+                hm2Var.Q1 = f;
+                if (hm2Var.getParent() != null) {
+                    ((View) hm2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            case 23:
+                hm2 hm2Var2 = (hm2) obj;
+                hm2Var2.R1 = f;
+                if (hm2Var2.getParent() != null) {
+                    ((View) hm2Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
+            case 25:
+                hm2 hm2Var3 = (hm2) obj;
+                hm2Var3.S1 = f;
+                if (hm2Var3.getParent() != null) {
+                    ((View) hm2Var3.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                hm2 hm2Var4 = (hm2) obj;
+                hm2Var4.T1 = f;
+                if (hm2Var4.getParent() != null) {
+                    ((View) hm2Var4.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // f93
+    public final h93 createDataSource() {
+        return new ty(a.b);
+    }
+
+    @Override // mn0
+    public final int e(wie wieVar, boolean z) {
+        return aje.q1(0.94f, aje.u0(aje.A8, wieVar));
+    }
+
+    @Override // cua
+    public final float get(Object obj) {
+        switch (this.a) {
+            case 3:
+                return ((j32) obj).c;
+            case 5:
+                return ((o32) obj).getSwipeOffsetY();
+            case 20:
+                return ((hm2) obj).Q1;
+            case 22:
+                return ((hm2) obj).R1;
+            case 24:
+                return ((hm2) obj).S1;
+            default:
+                return ((hm2) obj).T1;
+        }
+    }
+
+    @Override // x7f
+    public final Object h(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        return num.intValue() == 0 ? ki6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
+    }
+
+    @Override // f05
+    public final Object k(Object obj) {
+        switch (this.a) {
+            case 7:
+                eua euaVar = o32.f0;
+                return Boolean.FALSE;
+            default:
+                return CheckBoxBase.K;
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 9:
+                zeVar.dismiss();
+                break;
+            default:
+                zeVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // du5
+    public final void p(ImageReceiver imageReceiver) {
+    }
+
+    @Override // du5
+    public final void J(int i, Drawable drawable) {
     }
 }

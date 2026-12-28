@@ -1,55 +1,82 @@
 // default package
 
-import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class p52 extends u0f {
-    public final /* synthetic */ byte x;
-    public final /* synthetic */ on9 y;
+public final /* synthetic */ class p52 implements m7, mq5, oq5, re, ni0 {
+    public final /* synthetic */ a62 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p52(c11 c11Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = c11Var;
+    public /* synthetic */ p52(a62 a62Var) {
+        this.a = a62Var;
     }
 
-    @Override // u0f
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        on9 on9Var = this.y;
-        switch (b) {
-            case 0:
-                fy2 fy2Var = ((q52) ((c11) on9Var).f).R;
-                if (fy2Var != null) {
-                    fy2Var.accept(obj);
-                    break;
-                }
-                break;
-            case 1:
-                ((t1f) on9Var).d.N0(this, obj, i);
-                break;
-            default:
-                ((u1f) on9Var).I.presentFragment(new atd(obj, null, true));
-                break;
+    @Override // mq5
+    public final boolean a(MotionEvent motionEvent, m85 m85Var) {
+        MotionEvent motionEvent2;
+        a62 a62Var = this.a;
+        if (a62Var.e0 != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-a62Var.e0) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
+        }
+        boolean booleanValue = m85Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override // ni0
+    public final void b() {
+        a62 a62Var = this.a;
+        a62Var.z0 = false;
+        a62Var.y0();
+    }
+
+    @Override // oq5
+    public final void c(int i) {
+        View childAt;
+        a62 a62Var = this.a;
+        ov ovVar = a62Var.j0;
+        a62Var.s0();
+        if (i != 1 || a62Var.f0 || ovVar.getChildCount() <= 0 || (childAt = ovVar.getChildAt(0)) == null) {
+            return;
+        }
+        View I = ovVar.I(childAt);
+        kg9 W = I == null ? null : ovVar.W(I);
+        if (W == null || W.b() != 0) {
+            return;
+        }
+        int M = a62Var.J0 == 0 ? 0 : nm.M(66.0f);
+        int top = childAt.getTop();
+        if (top < (-M)) {
+            l25 d = a62Var.b0.d();
+            a62Var.d0 = ((q7i) a.j()).newCameraUpdateLatLngZoom((nq5) d.b, d.a);
+            ovVar.C0(0, top + M, null);
         }
     }
 
-    @Override // u0f
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((t1f) this.y).d.O0(this, obj, i);
-            default:
-                return super.b(obj, i);
+    @Override // m7
+    public final void h(int i) {
+        j85 j85Var = this.a.b0;
+        if (j85Var != null) {
+            if (i == 2) {
+                j85Var.j(0);
+            } else if (i == 3) {
+                j85Var.j(1);
+            } else if (i == 4) {
+                j85Var.j(2);
+            }
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p52(on9 on9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = on9Var;
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        this.a.q0();
     }
 }

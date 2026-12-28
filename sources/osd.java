@@ -1,49 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class osd extends ss8 {
-    public final /* synthetic */ f17 a;
-    public final /* synthetic */ psd b;
+public final class osd extends TLMethod {
+    public v2c chatlist;
+    public ArrayList<p5c> peers;
 
-    public osd(psd psdVar, f17 f17Var) {
-        this.b = psdVar;
-        this.a = f17Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // ss8, ys8
-    public final void L(int i, die dieVar, boolean z, int i2, int i3, boolean z2) {
-        atd atdVar = this.b.a;
-        f17 f17Var = this.a;
-        if (f17Var.h != null) {
-            File file = new File(gk4.B(4), Utilities.b.nextInt() + ".jpg");
-            Point f1 = an.f1();
-            Bitmap H = lz5.H(f17Var.h, null, (float) f1.x, (float) f1.y, true);
-            try {
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-            File file2 = new File(f17Var.h);
-            atdVar.G1 = new s1f(file2, file2, "");
-            atdVar.H1 = H;
-            atdVar.g2 = 0;
-            atdVar.C0.requestLayout();
-            atdVar.o1(false);
-            atdVar.B1 = null;
-            atdVar.v1();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.joinChatlistUpdates";
     }
 
-    @Override // ss8, ys8
-    public final boolean y() {
-        return false;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-527828747);
+        this.chatlist.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

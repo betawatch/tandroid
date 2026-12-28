@@ -1,102 +1,146 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lg2 implements View.OnClickListener {
+public final /* synthetic */ class lg2 implements w7f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
 
-    public /* synthetic */ lg2(Object obj, Object obj2, Object obj3, int i, Object obj4, byte b) {
+    public /* synthetic */ lg2(Object obj, Object obj2, boolean z, byte b) {
         this.a = b;
         this.c = obj;
         this.d = obj2;
-        this.e = obj3;
-        this.b = i;
-        this.f = obj4;
+        this.b = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
+    /* JADX WARN: Removed duplicated region for block: B:66:0x01b3  */
+    @Override // w7f
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj, Object obj2) {
+        ArrayList arrayList;
+        switch (this.a) {
             case 0:
-                ((og2) obj4).a();
-                dl.D((Context) obj3, (bqd) obj2, new qi(this.b, (ng2) obj, (byte) 4));
+                sg2 sg2Var = (sg2) this.c;
+                ResultCallback resultCallback = (ResultCallback) this.d;
+                boolean z = this.b;
+                m4d m4dVar = (m4d) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (m4dVar instanceof n4d) {
+                    n4d n4dVar = (n4d) m4dVar;
+                    sg2Var.c = n4dVar.hash;
+                    sg2Var.d = System.currentTimeMillis();
+                    SharedPreferences.Editor edit = sg2Var.f().edit();
+                    edit.clear();
+                    edit.putLong("userId", sg2Var.getUserConfig().e());
+                    edit.putLong("hash", sg2Var.c);
+                    edit.putLong("lastReload", sg2Var.d);
+                    edit.putInt("count", n4dVar.themes.size());
+                    ArrayList arrayList2 = new ArrayList(n4dVar.themes.size());
+                    for (int i = 0; i < n4dVar.themes.size(); i++) {
+                        TLRPC.TL_theme tL_theme = n4dVar.themes.get(i);
+                        nz3.k(tL_theme.emoticon);
+                        SerializedData serializedData = new SerializedData(tL_theme.getObjectSize());
+                        tL_theme.serializeToStream(serializedData);
+                        edit.putString("theme_" + i, Utilities.f(serializedData.toByteArray()));
+                        x24 x24Var = new x24(sg2Var.currentAccount, tL_theme);
+                        x24Var.q(0, null);
+                        x24Var.q(1, null);
+                        x24Var.o(0, null);
+                        x24Var.o(1, null);
+                        arrayList2.add(x24Var);
+                    }
+                    edit.apply();
+                    arrayList = arrayList2;
+                } else if (!(m4dVar instanceof o4d)) {
+                    nm.h3(new zb2(resultCallback, tL_error, (byte) 11));
+                    arrayList = null;
+                    if (r2) {
+                        nm.h3(new di((Object) sg2Var, (Object) arrayList, (Object) resultCallback, z, (byte) 13));
+                        break;
+                    }
+                } else {
+                    arrayList = sg2Var.b();
+                }
+                r2 = false;
+                if (r2) {
+                }
                 break;
             case 1:
-                mt3 mt3Var = (mt3) obj4;
-                String str = (String) obj3;
-                gs3 gs3Var = (gs3) obj2;
-                s65 s65Var = (s65) obj;
-                mt3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                HashSet hashSet = new HashSet();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                if (!TextUtils.isEmpty(str)) {
-                    hashSet.add(str);
-                    arrayList3.add(str);
-                    arrayList4.add(gs3Var.a());
-                }
-                ArrayList o = z7e.o(null);
-                int size = o.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj5 = o.get(i);
-                    i++;
-                    r7e r7eVar = (r7e) obj5;
-                    if (r7eVar != null && hashSet.add(r7eVar.a)) {
-                        arrayList3.add(r7eVar.a);
-                        arrayList4.add(r7eVar.b);
+                uh2 uh2Var = (uh2) this.c;
+                tfe tfeVar = (tfe) this.d;
+                boolean z2 = this.b;
+                ezc ezcVar = (ezc) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (ezcVar != null) {
+                    uh2Var.getMessagesController().f4(ezcVar, false);
+                    break;
+                } else {
+                    uh2Var.getClass();
+                    if (tL_error2 != null) {
+                        tfeVar.setChecked(z2);
+                        u41.b0(uh2Var).g0(tL_error2, false);
+                        break;
                     }
                 }
-                ArrayList n = z7e.n();
-                int size2 = n.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj6 = n.get(i2);
-                    i2++;
-                    r7e r7eVar2 = (r7e) obj6;
-                    if (r7eVar2 != null && hashSet.add(r7eVar2.a)) {
-                        arrayList3.add(r7eVar2.a);
-                        arrayList4.add(r7eVar2.b);
-                    }
-                }
-                gs3 gs3Var2 = mt3Var.N;
-                boolean z = (gs3Var2 == null || gs3Var2.e == null || mt3Var.M == null) ? false : true;
-                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    String str2 = (String) arrayList3.get(i3);
-                    arrayList.add(new m7(mt3Var.h, (CharSequence) arrayList4.get(i3), null, this.b, z && str2.equals(mt3Var.N.e)));
-                    arrayList2.add(new ht3(mt3Var, str2, (byte) 1));
-                }
-                s65Var.h(arrayList, arrayList2);
                 break;
             default:
-                vk2 vk2Var = (vk2) obj2;
-                TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = (TLRPC.TL_inputGroupCallSlug) obj;
-                ((d01) obj4).dismiss();
-                Activity X = an.X((Activity) obj3);
-                if (X != null) {
-                    wp7.g1().edit().putBoolean("callmiconstart", vk2Var.a.q).apply();
-                    wpe.g(X, this.b, tL_inputGroupCallSlug, false, null, null);
-                    break;
+                m89 m89Var = (m89) this.c;
+                int[] iArr = (int[]) this.d;
+                boolean z3 = this.b;
+                d0c d0cVar = (d0c) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                w89 w89Var = m89Var.b;
+                if (m89Var.n == iArr[0] && !m89Var.I) {
+                    m89Var.n = 0;
+                    if (d0cVar == null) {
+                        String str = tL_error3 != null ? tL_error3.text : null;
+                        tg4.d("QrShare: exportNoPaidMessagesToken " + str);
+                        d0c d0cVar2 = m89Var.f;
+                        if (d0cVar2 != null) {
+                            if ((d0cVar2.expires != 0) == z3) {
+                                if (str != null) {
+                                    w89Var.getClass();
+                                    w89Var.d1(R.drawable.msg_warning, ki6.M0(2131751028, null), null);
+                                    break;
+                                }
+                            }
+                        }
+                        m89Var.d = (byte) 0;
+                        m89Var.f().edit().putBoolean("qrNoPaidPermanent", false).apply();
+                        if (w89Var.z0) {
+                            w89Var.U0(str != null ? ki6.M0(2131751028, null) : null);
+                            break;
+                        } else if (str != null) {
+                            w89Var.d1(R.drawable.msg_warning, ki6.M0(2131751028, null), null);
+                            break;
+                        }
+                    } else {
+                        byte b = m89Var.d;
+                        if (b != 0) {
+                            if (z3 == (b == 1)) {
+                                if (d0cVar.expires == 0) {
+                                    m89Var.f().edit().putString("qrNoPaidToken", d0cVar.token).putString("qrNoPaidUrl", d0cVar.url).apply();
+                                }
+                                m89Var.f = d0cVar;
+                                m89Var.h = SystemClock.elapsedRealtime();
+                                w89Var.setFreeLink(m89Var.d(d0cVar));
+                                break;
+                            }
+                        }
+                    }
                 }
                 break;
         }

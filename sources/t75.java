@@ -1,58 +1,116 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.os.Build;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Collections;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class t75 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class t75 {
+    public final Context a;
+    public final String b;
+    public final g00 c;
+    public final mp d;
+    public final jp e;
+    public final tp f;
+    public final Looper g;
+    public final int h;
+    public final h4g i;
+    public final kl2 j;
+    public final z75 k;
 
-    public t75(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(an.r1("fonts/rmono.ttf"));
-        textPaint.setTextSize(an.M(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(fqd.q1(0.08f, i));
+    public t75(Context context, mp mpVar, jp jpVar, s75 s75Var) {
+        dvh.i(context, "Null context is not permitted.");
+        dvh.i(mpVar, "Api must not be null.");
+        dvh.i(s75Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
+        Context applicationContext = context.getApplicationContext();
+        dvh.i(applicationContext, "The provided context did not have an application context.");
+        this.a = applicationContext;
+        int i = Build.VERSION.SDK_INT;
+        String attributionTag = (i < 30 || i < 30) ? null : context.getAttributionTag();
+        this.b = attributionTag;
+        this.c = i >= 31 ? new g00(context.getAttributionSource()) : null;
+        this.d = mpVar;
+        this.e = jpVar;
+        this.g = s75Var.b;
+        this.f = new tp(mpVar, jpVar, attributionTag);
+        this.i = new h4g(this);
+        z75 e = z75.e(applicationContext);
+        this.k = e;
+        this.h = e.n.getAndIncrement();
+        this.j = s75Var.a;
+        gh9 gh9Var = e.y;
+        gh9Var.sendMessage(gh9Var.obtainMessage(7, this));
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - an.M(9.5f), f + measureText + an.M(8.0f), an.M(9.5f) + f2);
-        canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int q1 = fqd.q1(0.0f, color);
-            float M = f + an.M(4.0f);
-            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, q1, q1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
+    /* JADX WARN: Multi-variable type inference failed */
+    public final bl2 a() {
+        bl2 bl2Var = new bl2((byte) 0, (boolean) (0 == true ? 1 : 0));
+        Set set = Collections.EMPTY_SET;
+        du duVar = (du) bl2Var.b;
+        if (duVar == null) {
+            duVar = new du(0);
+            bl2Var.b = duVar;
         }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + an.M(4.0f), rw2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
-        textPaint.setShader(null);
+        duVar.addAll(set);
+        Context context = this.a;
+        bl2Var.d = context.getClass().getName();
+        bl2Var.c = context.getPackageName();
+        return bl2Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return an.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
+    public final Task b(dy3 dy3Var) {
+        dvh.i(((r4g) dy3Var.b).a.b, "Listener has already been released.");
+        ck9 ck9Var = (ck9) dy3Var.c;
+        dvh.i((te6) ck9Var.b, "Listener has already been released.");
+        r4g r4gVar = (r4g) dy3Var.b;
+        z75 z75Var = this.k;
+        z75Var.getClass();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        z75Var.c(taskCompletionSource, r4gVar.d, this);
+        p4g p4gVar = new p4g(new c5g(new q4g(r4gVar, ck9Var), taskCompletionSource), z75Var.r.get(), this);
+        gh9 gh9Var = z75Var.y;
+        gh9Var.sendMessage(gh9Var.obtainMessage(8, p4gVar));
+        return taskCompletionSource.getTask();
+    }
+
+    public final Task c(te6 te6Var, int i) {
+        dvh.i(te6Var, "Listener key cannot be null.");
+        z75 z75Var = this.k;
+        z75Var.getClass();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        z75Var.c(taskCompletionSource, i, this);
+        p4g p4gVar = new p4g(new c5g(te6Var, taskCompletionSource), z75Var.r.get(), this);
+        gh9 gh9Var = z75Var.y;
+        gh9Var.sendMessage(gh9Var.obtainMessage(13, p4gVar));
+        return taskCompletionSource.getTask();
+    }
+
+    public final void d(int i, ji0 ji0Var) {
+        ji0Var.l();
+        z75 z75Var = this.k;
+        z75Var.getClass();
+        p4g p4gVar = new p4g(new y4g(i, ji0Var), z75Var.r.get(), this);
+        gh9 gh9Var = z75Var.y;
+        gh9Var.sendMessage(gh9Var.obtainMessage(4, p4gVar));
+    }
+
+    public final Task e(int i, yee yeeVar) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        z75 z75Var = this.k;
+        z75Var.getClass();
+        z75Var.c(taskCompletionSource, yeeVar.c, this);
+        p4g p4gVar = new p4g(new f5g(i, yeeVar, taskCompletionSource, this.j), z75Var.r.get(), this);
+        gh9 gh9Var = z75Var.y;
+        gh9Var.sendMessage(gh9Var.obtainMessage(4, p4gVar));
+        return taskCompletionSource.getTask();
+    }
+
+    public t75(Context context, mp mpVar, jp jpVar, kl2 kl2Var) {
+        this(context, mpVar, jpVar, new s75(kl2Var, Looper.getMainLooper()));
     }
 }

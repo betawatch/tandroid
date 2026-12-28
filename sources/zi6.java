@@ -1,82 +1,172 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.LaunchActivity;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Intent;
+import android.graphics.PorterDuff;
+import android.location.Location;
+import android.net.Uri;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zi6 extends to5 {
-    public zi6(cj6 cj6Var, Bundle bundle) {
-        super(bundle);
+public final /* synthetic */ class zi6 implements mq5, cq5, re, oq5, ni0 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qj6 b;
+
+    public /* synthetic */ zi6(qj6 qj6Var, byte b) {
+        this.a = b;
+        this.b = qj6Var;
     }
 
-    public final void H0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        int i = 0;
-        if (!(tLObject instanceof TLRPC.Updates)) {
-            if (!(tLObject instanceof TL_phone.groupCall)) {
-                if (tL_error != null) {
-                    cj6.d().g0(tL_error, false);
+    @Override // mq5
+    public final boolean a(MotionEvent motionEvent, m85 m85Var) {
+        MotionEvent motionEvent2;
+        Location location;
+        byte b = this.a;
+        qj6 qj6Var = this.b;
+        switch (b) {
+            case 0:
+                qj6Var.L0();
+                if (qj6Var.N != 0.0f) {
+                    motionEvent = MotionEvent.obtain(motionEvent);
+                    motionEvent.offsetLocation(0.0f, (-qj6Var.N) / 2.0f);
+                    motionEvent2 = motionEvent;
+                } else {
+                    motionEvent2 = null;
+                }
+                boolean booleanValue = m85Var.a(motionEvent).booleanValue();
+                if (motionEvent2 != null) {
+                    motionEvent2.recycle();
+                }
+                return booleanValue;
+            default:
+                if (qj6Var.M0 == null && qj6Var.K0 == null) {
+                    if (motionEvent.getAction() == 0) {
+                        AnimatorSet animatorSet = qj6Var.v0;
+                        if (animatorSet != null) {
+                            animatorSet.cancel();
+                        }
+                        AnimatorSet animatorSet2 = new AnimatorSet();
+                        qj6Var.v0 = animatorSet2;
+                        animatorSet2.setDuration(200L);
+                        qj6Var.v0.playTogether(ObjectAnimator.ofFloat(qj6Var.X, (Property<View, Float>) View.TRANSLATION_Y, qj6Var.E0 - nm.M(10.0f)));
+                        qj6Var.v0.start();
+                    } else if (motionEvent.getAction() == 1) {
+                        AnimatorSet animatorSet3 = qj6Var.v0;
+                        if (animatorSet3 != null) {
+                            animatorSet3.cancel();
+                        }
+                        qj6Var.N = 0.0f;
+                        AnimatorSet animatorSet4 = new AnimatorSet();
+                        qj6Var.v0 = animatorSet4;
+                        animatorSet4.setDuration(200L);
+                        qj6Var.v0.playTogether(ObjectAnimator.ofFloat(qj6Var.X, (Property<View, Float>) View.TRANSLATION_Y, qj6Var.E0));
+                        qj6Var.v0.start();
+                        qj6Var.T.H();
+                    }
+                    if (motionEvent.getAction() == 2) {
+                        if (!qj6Var.N0) {
+                            ImageView imageView = qj6Var.a;
+                            int i = aje.dj;
+                            cke.s(imageView, i, qj6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+                            qj6Var.a.setTag(Integer.valueOf(i));
+                            qj6Var.N0 = true;
+                        }
+                        j85 j85Var = qj6Var.I;
+                        if (j85Var != null && (location = qj6Var.D0) != null) {
+                            location.setLatitude(((nq5) j85Var.d().b).a);
+                            qj6Var.D0.setLongitude(((nq5) qj6Var.I.d().b).b);
+                        }
+                        qj6Var.T.L(qj6Var.D0);
+                    }
+                }
+                return m85Var.a(motionEvent).booleanValue();
+        }
+    }
+
+    @Override // ni0
+    public final void b() {
+        qj6 qj6Var = this.b;
+        qj6Var.z0 = false;
+        qj6Var.W0();
+    }
+
+    @Override // oq5
+    public final void c(int i) {
+        View childAt;
+        qj6 qj6Var = this.b;
+        byte b = qj6Var.Q0;
+        if (i == 1) {
+            qj6Var.t0 = -1L;
+            if (qj6Var.u0) {
+                qj6Var.u0 = false;
+                qj6Var.Z0();
+            }
+            if (qj6Var.Q) {
+                return;
+            }
+            if ((b == 0 || b == 1) && qj6Var.U.getChildCount() > 0 && (childAt = qj6Var.U.getChildAt(0)) != null) {
+                ov ovVar = qj6Var.U;
+                View I = ovVar.I(childAt);
+                kg9 W = I == null ? null : ovVar.W(I);
+                if (W == null || W.b() != 0) {
                     return;
                 }
-                return;
+                int M = b == 0 ? 0 : nm.M(66.0f);
+                int top = childAt.getTop();
+                if (top < (-M)) {
+                    l25 d = qj6Var.I.d();
+                    qj6Var.L = ((q7i) a.j()).newCameraUpdateLatLngZoom((nq5) d.b, d.a);
+                    qj6Var.U.C0(0, top + M, null);
+                }
             }
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            wp7.w1(this.currentAccount).q4(groupcall.users, false);
-            wp7.w1(this.currentAccount).j4(groupcall.chats, false);
-            if (LaunchActivity.N1 != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
-                TLRPC.GroupCall groupCall = groupcall.call;
-                tL_inputGroupCall.id = groupCall.id;
-                tL_inputGroupCall.access_hash = groupCall.access_hash;
-                wpe.g(LaunchActivity.N1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
-                return;
-            }
-            return;
         }
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-        wp7.w1(this.currentAccount).q4(updates.users, false);
-        wp7.w1(this.currentAccount).j4(updates.chats, false);
-        ArrayList A0 = wp7.A0(updates, xac.class);
-        int size = A0.size();
-        TLRPC.GroupCall groupCall2 = null;
-        while (i < size) {
-            Object obj = A0.get(i);
-            i++;
-            groupCall2 = ((xac) obj).call;
-        }
-        if (LaunchActivity.N1 == null || groupCall2 == null) {
-            return;
-        }
-        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
-        tL_inputGroupCall2.id = groupCall2.id;
-        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
-        wpe.g(LaunchActivity.N1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
     }
 
-    @Override // to5
-    public final void z0(HashSet hashSet) {
-        if (hashSet.size() == 1) {
-            TLRPC.User b2 = getMessagesController().b2((Long) hashSet.iterator().next());
-            TLRPC.UserFull c2 = getMessagesController().c2(b2.id);
-            if (c2 == null) {
-                hid hidVar = new hid();
-                hidVar.id = getMessagesController().s1(b2.id);
-                getConnectionsManager().sendRequest(hidVar, new k34(this, b2, (byte) 18));
-                return;
-            }
-            wpe.m(b2, false, c2.video_calls_available, getParentActivity(), c2, getAccountInstance());
-        } else {
-            fed fedVar = new fed();
-            fedVar.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(fedVar, new k34(this, hashSet, (byte) 19));
+    @Override // cq5
+    public final void onLocationChanged(Location location) {
+        if (location == null) {
+            return;
         }
-        finishFragment();
+        qj6 qj6Var = this.b;
+        qj6Var.M0(location);
+        qj6Var.getLocationController().n(location, qj6Var.o0);
+        qj6Var.o0 = false;
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        qj6 qj6Var = this.b;
+        switch (b) {
+            case 4:
+                if (qj6Var.getParentActivity() != null) {
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        qj6Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception e) {
+                        tg4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                if (qj6Var.getParentActivity() != null) {
+                    try {
+                        qj6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+        }
     }
 }

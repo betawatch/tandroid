@@ -1,82 +1,105 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class oye implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rye b;
-    public final /* synthetic */ e31 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class oye extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ w7f d;
 
-    public /* synthetic */ oye(rye ryeVar, e31 e31Var, byte b) {
-        this.a = b;
-        this.b = ryeVar;
-        this.c = e31Var;
+    public oye(String str, String str2, String str3, w7f w7fVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = w7fVar;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        e31 e31Var = this.c;
-        rye ryeVar = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                e31Var.c(false);
-                if (str == null) {
-                    ww5 parentLayout = ryeVar.getParentLayout();
-                    if (parentLayout != null) {
-                        ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = arrayList.get(i);
-                            i++;
-                            e eVar = (e) obj2;
-                            if ((eVar instanceof vze) || (eVar instanceof yye) || (eVar instanceof i0f) || (eVar instanceof rye)) {
-                                ((ActionBarLayout) parentLayout).c0(eVar, false);
-                            }
-                        }
-                        ryeVar.finishFragment();
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        w7f w7fVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
+        }
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", yye.Q1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), am1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
                         break;
                     } else {
-                        ryeVar.finishFragment();
-                        break;
+                        sb.append((char) read);
                     }
-                } else {
-                    w51.b0(ryeVar).f0(str, false);
-                    break;
+                } finally {
                 }
-                break;
-            default:
-                e31Var.c(false);
-                ww5 parentLayout2 = ryeVar.getParentLayout();
-                if (parentLayout2 != null) {
-                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj3 = arrayList2.get(i2);
-                        i2++;
-                        e eVar2 = (e) obj3;
-                        if ((eVar2 instanceof vze) || (eVar2 instanceof yye) || (eVar2 instanceof i0f)) {
-                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
-                        }
+            }
+            bufferedReader.close();
+            JSONArray b = twh.b(sb.toString());
+            JSONArray jSONArray = b.getJSONArray(0);
+            try {
+                str = b.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray.length(); i++) {
+                String string = jSONArray.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            nm.h3(new nye(w7fVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
                     }
+                } catch (Exception unused2) {
+                    nm.h3(new q95(w7fVar, (byte) 7));
+                    return;
                 }
-                if (str == null) {
-                    p51 I = w51.b0(ryeVar).I(R.raw.contact_check, oo6.M0(2131742635, null), oo6.M0(2131742633, null));
-                    I.j = 5000;
-                    I.j();
-                    break;
-                } else {
-                    w51.b0(ryeVar).f0(str, false);
-                    break;
-                }
+            }
+            nm.h3(new dc8((Object) w7fVar, z, (byte) 19));
         }
     }
 }

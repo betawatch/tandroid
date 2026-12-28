@@ -1,23 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class evd extends gba implements Runnable {
-    public final long f;
+public final class evd extends TLMethod {
+    public p5c peer;
 
-    public evd(long j, o13 o13Var) {
-        super(o13Var, o13Var.getContext());
-        this.f = j;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // b2, l86
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.hidePromoData";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        qog.b(this.d);
-        i(new dvd("Timed out waiting for " + this.f + " ms", this));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(505748629);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

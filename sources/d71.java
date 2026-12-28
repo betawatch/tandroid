@@ -1,61 +1,149 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class d71 extends EditTextBoldCursor {
-    public final en Q1;
-    public int R1;
-    public final hp S1;
-    public final /* synthetic */ bqd T1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class d71 implements Iterator {
+    public final /* synthetic */ byte a = 2;
+    public int b = 0;
+    public final int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d71(Activity activity, bqd bqdVar) {
-        super(activity);
-        this.T1 = bqdVar;
-        this.Q1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.S1 = hpVar;
-        hpVar.n(0.2f, 160L, c93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.setCallback(this);
-        hpVar.b = 5;
+    public d71(ifg ifgVar) {
+        this.d = ifgVar;
+        this.c = ifgVar.size();
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.Q1.a(fqd.u0(this.R1 < 0 ? fqd.j7 : fqd.J5, this.T1), false);
-        hp hpVar = this.S1;
-        hpVar.u(a);
-        hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hpVar.draw(canvas);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.b < this.c) {
+                }
+                break;
+            case 1:
+                if (this.b < this.c) {
+                }
+                break;
+            case 2:
+                if (this.b < this.c) {
+                }
+                break;
+            case 3:
+                if (this.b < this.c) {
+                }
+                break;
+            case 4:
+                if (this.b < this.c) {
+                }
+                break;
+            default:
+                if (this.b < this.c) {
+                }
+                break;
+        }
+        return false;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, r04, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        hp hpVar = this.S1;
-        if (hpVar != null) {
-            this.R1 = 32 - charSequence.length();
-            hpVar.a();
-            hpVar.t(this.R1 > 4 ? "" : String.valueOf(this.R1), true, true);
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        int i = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i2 = this.b;
+                if (i2 < i) {
+                    this.b = i2 + 1;
+                    return Byte.valueOf(((g71) obj).m(i2));
+                }
+                ua5.n();
+                return null;
+            case 1:
+                try {
+                    int i3 = this.b;
+                    this.b = i3 + 1;
+                    return Byte.valueOf(((ifg) obj).h(i3));
+                } catch (IndexOutOfBoundsException e) {
+                    throw new NoSuchElementException(e.getMessage());
+                }
+            case 2:
+                int i4 = this.b;
+                if (i4 < i) {
+                    this.b = i4 + 1;
+                    return Byte.valueOf(((dxg) obj).g(i4));
+                }
+                ua5.n();
+                return null;
+            case 3:
+                int i5 = this.b;
+                if (i5 < i) {
+                    this.b = i5 + 1;
+                    return Byte.valueOf(((rch) obj).g(i5));
+                }
+                ua5.n();
+                return null;
+            case 4:
+                int i6 = this.b;
+                if (i6 < i) {
+                    this.b = i6 + 1;
+                    return Byte.valueOf(((tkh) obj).k(i6));
+                }
+                ua5.n();
+                return null;
+            default:
+                int i7 = this.b;
+                if (i7 < i) {
+                    this.b = i7 + 1;
+                    return Byte.valueOf(((xfi) obj).g(i7));
+                }
+                ua5.n();
+                return null;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.S1 || super.verifyDrawable(drawable);
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public d71(dxg dxgVar) {
+        this.d = dxgVar;
+        this.c = dxgVar.h();
+    }
+
+    public d71(rch rchVar) {
+        this.d = rchVar;
+        this.c = rchVar.k();
+    }
+
+    public d71(xfi xfiVar) {
+        this.d = xfiVar;
+        this.c = xfiVar.h();
+    }
+
+    public d71(tkh tkhVar) {
+        this.d = tkhVar;
+        this.c = tkhVar.g();
+    }
+
+    public d71(g71 g71Var) {
+        this.d = g71Var;
+        this.c = g71Var.size();
     }
 }

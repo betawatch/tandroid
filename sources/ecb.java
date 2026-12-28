@@ -2,251 +2,271 @@
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ecb extends FrameLayout {
-    public final n85 a;
-    public final FrameLayout b;
-    public final vg0 c;
-    public final TextView d;
-    public final FrameLayout e;
-    public final ImageView f;
-    public final RadialProgressView h;
-    public boolean n;
-    public TL_stars.StarGift r;
-    public boolean s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ecb implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tcb b;
 
-    public ecb(Context context) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, hyg.d(-1, -1.0f, q28.D1, 6.0f, 6.0f, 6.0f, 6.0f));
-        frameLayout.setBackground(fqd.Z(an.M(18.0f), fqd.q1(0.12f, -4530177)));
-        frameLayout.setForeground(new ucb(an.M(18.0f), 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.filled_add_album);
-        imageView.setScaleX(1.25f);
-        imageView.setScaleY(1.25f);
-        frameLayout.addView(imageView, hyg.e(24, 24, 17));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.b = frameLayout2;
-        n85 n85Var = new n85(null, frameLayout2, false);
-        this.a = n85Var;
-        frameLayout2.setBackground(n85Var);
-        n85Var.t = an.M(18.0f);
-        n85Var.w = false;
-        frameLayout.addView(frameLayout2, hyg.e(-1, -1, q28.D1));
-        frameLayout2.setAlpha(0.0f);
-        frameLayout2.setScaleX(0.6f);
-        frameLayout2.setScaleY(0.6f);
-        vg0 vg0Var = new vg0(context);
-        this.c = vg0Var;
-        frameLayout2.addView(vg0Var, hyg.e(52, 52, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setPadding(an.M(5.0f), 0, an.M(5.0f), 0);
-        textView.setGravity(17);
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 10.0f);
-        textView.setTextColor(-1);
-        textView.setAlpha(0.0f);
-        addView(textView, hyg.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.e = frameLayout3;
-        frameLayout3.setAlpha(0.0f);
-        addView(frameLayout3, hyg.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setImageResource(R.drawable.msg_close);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        frameLayout3.addView(imageView2, hyg.e(12, 12, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.h = radialProgressView;
-        radialProgressView.setSize(an.M(13.0f));
-        radialProgressView.setStrokeWidth(2.0f);
-        radialProgressView.setProgressColor(-1);
-        radialProgressView.setVisibility(8);
-        frameLayout3.addView(radialProgressView, hyg.e(16, 16, 17));
-        b(false, false);
+    public /* synthetic */ ecb(tcb tcbVar, byte b) {
+        this.a = b;
+        this.b = tcbVar;
     }
 
-    public final void a(TL_stars.StarGift starGift, boolean z) {
-        boolean z2 = false;
-        c(false);
-        this.r = starGift;
-        if (starGift != null) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) tfb.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) tfb.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) tfb.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
-            n85 n85Var = this.a;
-            n85Var.d(stargiftattributebackdrop);
-            n85Var.e(stargiftattributepattern);
-            xhb.m1(this.c.getImageReceiver(), stargiftattributemodel.document, 52);
-            int a = fqd.a(-0.05f, -0.15f, fqd.q1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
-            String R0 = fc.R0(starGift.craft_chance_permille);
-            TextView textView = this.d;
-            textView.setText(R0);
-            textView.setBackground(new ucb(an.M(10.0f), a));
-            this.e.setBackground(new ucb(an.M(10.0f), a));
-            z2 = true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        TLRPC.StickerSet stickerSet;
+        mta mtaVar;
+        byte b = this.a;
+        byte b2 = 6;
+        byte b3 = 4;
+        tcb tcbVar = this.b;
+        switch (b) {
+            case 0:
+                tcbVar.dismiss();
+                break;
+            case 1:
+                sy6 e0 = sy6.e0(tcbVar.a);
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = tcbVar.L1;
+                boolean z = tL_messages_stickerSet == null || !e0.E0(tL_messages_stickerSet.set.id, true);
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = tcbVar.L1;
+                if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && tcbVar.r1 == null) {
+                    tcbVar.q1.e(3, R.drawable.tabs_reorder, ki6.M0(2131744304, null));
+                    tcbVar.q1.e(4, R.drawable.msg_edit, ki6.M0(2131751187, null));
+                    if (z) {
+                        tcbVar.r1 = tcbVar.q1.e(5, R.drawable.msg_delete, ki6.M0(2131751521, null));
+                    } else {
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, tcbVar.K0, tcbVar.getContext());
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, ki6.M0(2131753710, null), false, tcbVar.K0).setOnClickListener(new ecb(tcbVar, b3));
+                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ki6.M0(2131744314, null), false, tcbVar.K0);
+                        int i = aje.k7;
+                        tcbVar.P(i);
+                        c.c(i, i);
+                        c.i(0.1f, i);
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ki6.M0(2131744307, null), false, tcbVar.K0).setOnClickListener(new ecb(tcbVar, (byte) 5));
+                        c.setOnClickListener(new ecb(tcbVar, b2));
+                        tcbVar.r1 = tcbVar.q1.i(R.drawable.msg_delete, null, ki6.M0(2131751521, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
+                    }
+                    tcbVar.q1.a(-1);
+                    t97 t97Var = new t97(tcbVar.a, 4, tcbVar.K0, tcbVar.getContext(), new ArrayList());
+                    t97Var.setOnClickListener(new ecb(tcbVar, (byte) 7));
+                    t97Var.setTag(R.id.fit_width_tag, 1);
+                    r7 r7Var = tcbVar.q1;
+                    r7Var.q();
+                    r7Var.b.a(t97Var, new LinearLayout.LayoutParams(-1, -2));
+                    int u0 = aje.u0(aje.k7, tcbVar.K0);
+                    tcbVar.r1.d(u0, u0);
+                    tcbVar.r1.setSelectorColor(aje.q1(0.1f, u0));
+                    if (tcbVar.r1.getRightIcon() != null) {
+                        tcbVar.r1.getRightIcon().setColorFilter(u0);
+                    }
+                }
+                if (tcbVar.q1.getPopupLayout() != null) {
+                    tcbVar.q1.getPopupLayout().requestLayout();
+                }
+                tcbVar.q1.U(null, null);
+                break;
+            case 2:
+                tcbVar.E0();
+                break;
+            case 3:
+                if (tcbVar.R1 != null) {
+                    tcbVar.I0(tcbVar.N1);
+                    tcbVar.E0();
+                    tcbVar.N1 = null;
+                    break;
+                } else {
+                    tcbVar.U1.d(tcbVar.M1, null, tcbVar.L1, null, tcbVar.b2, true, 0, 0);
+                    tcbVar.dismiss();
+                    break;
+                }
+            case 4:
+                tcbVar.q1.getPopupLayout().getSwipeBack().b(true);
+                break;
+            case 5:
+                tcbVar.q1.p();
+                tcbVar.dismiss();
+                sy6.e0(tcbVar.a).j2(tcbVar.getContext(), tcbVar.L1, 1, tcbVar.E1, true, true);
+                break;
+            case 6:
+                tcbVar.q1.p();
+                xcb.b(tcbVar.L1.set, tcbVar.K0, tcbVar.getContext(), new gcb(tcbVar, b3));
+                break;
+            case 7:
+                tcbVar.q1.p();
+                tcbVar.dismiss();
+                nm.i3(new gcb(tcbVar, (byte) 3), 200L);
+                break;
+            case 8:
+                e eVar = tcbVar.E1;
+                if (eVar != null) {
+                    new lt8(eVar, 11, false).show();
+                    break;
+                } else if (tcbVar.getContext() instanceof LaunchActivity) {
+                    ((LaunchActivity) tcbVar.getContext()).u0(new PremiumPreviewFragment(0, null));
+                    break;
+                }
+                break;
+            case 9:
+                xj5 xj5Var = tcbVar.W1;
+                ck5 ck5Var = xj5Var.c;
+                tb6 tb6Var = ck5Var.h;
+                boolean z2 = ck5Var.R;
+                int K0 = tb6Var.K0();
+                ue9 ue9Var = (ue9) ck5Var.d.N(K0);
+                int top = ue9Var != null ? ue9Var.a.getTop() : Integer.MAX_VALUE;
+                int i2 = ck5Var.n;
+                if (xj5Var.a) {
+                    ck5Var.r = null;
+                    ck5Var.s = true;
+                } else {
+                    ck5Var.r = xj5Var.b;
+                    ck5Var.s = false;
+                }
+                if (z2) {
+                    nm.i3(new r45(xj5Var, (byte) 20), 350L);
+                }
+                ck5Var.u0();
+                ck5Var.s0(ck5Var.r, true);
+                if (i2 != -1) {
+                    if (!ck5Var.Q) {
+                        for (int i3 = 0; i3 < ck5Var.d.getChildCount(); i3++) {
+                            View childAt = ck5Var.d.getChildAt(i3);
+                            if (ck5Var.d.W(childAt).b() == ck5Var.I + i2) {
+                                ((rbb) childAt).b(false, true);
+                            }
+                        }
+                    }
+                    ck5Var.e.g(i2);
+                }
+                if (ck5Var.n != -1) {
+                    if (!ck5Var.Q) {
+                        for (int i4 = 0; i4 < ck5Var.d.getChildCount(); i4++) {
+                            View childAt2 = ck5Var.d.getChildAt(i4);
+                            if (ck5Var.d.W(childAt2).b() == ck5Var.I + ck5Var.n) {
+                                ((rbb) childAt2).b(true, true);
+                            }
+                        }
+                    }
+                    ck5Var.e.g(ck5Var.n);
+                }
+                if (top != Integer.MAX_VALUE && !z2) {
+                    ck5Var.h.g1(K0 + 1, top);
+                }
+                if (ck5Var.Q) {
+                    ck5Var.P.P("", false);
+                    mtaVar = ((e) ck5Var).simpleActionBar;
+                    mtaVar.y(true);
+                }
+                tcbVar.dismiss();
+                break;
+            case 10:
+                tcbVar.dismiss();
+                rcb rcbVar = tcbVar.V1;
+                if (rcbVar != null) {
+                    rcbVar.a();
+                }
+                if (tcbVar.O1 != null) {
+                    Runnable runnable = (Runnable) sy6.e0(tcbVar.a).X.f(tcbVar.O1.id);
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    } else {
+                        x0e x0eVar = new x0e();
+                        x0eVar.stickerset = tcbVar.O1;
+                        ConnectionsManager.getInstance(tcbVar.a).sendRequest(x0eVar, new kpa(tcbVar, (byte) 5));
+                        break;
+                    }
+                }
+                break;
+            case 11:
+                if (tcbVar.K1) {
+                    tcbVar.B0();
+                    break;
+                } else {
+                    tcbVar.D0();
+                    break;
+                }
+            case 12:
+                tcbVar.dismiss();
+                sy6.e0(tcbVar.a).j2(tcbVar.getContext(), tcbVar.L1, 1, tcbVar.E1, true, tcbVar.c2);
+                break;
+            case 13:
+                tcbVar.dismiss();
+                sy6.e0(tcbVar.a).j2(tcbVar.getContext(), tcbVar.L1, 0, tcbVar.E1, true, tcbVar.c2);
+                break;
+            default:
+                tcb tcbVar2 = this.b;
+                Context context = tcbVar2.getContext();
+                int[] iArr = {0};
+                FrameLayout frameLayout = new FrameLayout(context);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                String M0 = ki6.M0(2131748881, null);
+                ze zeVar = alertDialog$Builder.a;
+                zeVar.V = M0;
+                alertDialog$Builder.j(ki6.M0(2131747819, null), new t6a((byte) 8));
+                LinearLayout linearLayout = new LinearLayout(context);
+                linearLayout.setOrientation(1);
+                alertDialog$Builder.n(linearLayout);
+                linearLayout.addView(frameLayout, nqh.t(-1, 36, 51, 24, 6, 24, 0));
+                TextView textView = new TextView(context);
+                TextView k = g59.k(context, 1, 16.0f);
+                cke.X(k, aje.n5, tcbVar2.K0);
+                k.setMaxLines(1);
+                k.setLines(1);
+                k.setText("t.me/addstickers/");
+                k.setInputType(16385);
+                k.setGravity(51);
+                k.setSingleLine(true);
+                k.setVisibility(4);
+                k.setImeOptions(6);
+                k.setPadding(0, nm.M(4.0f), 0, 0);
+                frameLayout.addView(k, nqh.e(-2, 36, 51));
+                EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+                editTextBoldCursor.setBackground(null);
+                cke.F(editTextBoldCursor, aje.o5, aje.p5, aje.k7, null);
+                editTextBoldCursor.setTextSize(1, 16.0f);
+                cke.X(editTextBoldCursor, aje.d5, tcbVar2.K0);
+                editTextBoldCursor.setMaxLines(1);
+                editTextBoldCursor.setLines(1);
+                editTextBoldCursor.setInputType(16385);
+                editTextBoldCursor.setGravity(51);
+                editTextBoldCursor.setSingleLine(true);
+                editTextBoldCursor.setImeOptions(5);
+                cke.l(editTextBoldCursor, 30, aje.A6, tcbVar2.K0);
+                editTextBoldCursor.setCursorSize(nm.M(20.0f));
+                editTextBoldCursor.setCursorWidth(1.5f);
+                editTextBoldCursor.setPadding(0, nm.M(4.0f), 0, 0);
+                editTextBoldCursor.addTextChangedListener(new y88(tcbVar2, iArr, textView, editTextBoldCursor));
+                frameLayout.addView(editTextBoldCursor, nqh.e(-1, 36, 51));
+                editTextBoldCursor.setOnEditorActionListener(new yi4(alertDialog$Builder, (byte) 3));
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                alertDialog$Builder.g(ki6.M0(2131752532, null), new xi4(editTextBoldCursor, (byte) 5));
+                textView.setText(nm.X2(ki6.M0(2131748880, null)));
+                textView.setTextSize(1, 14.0f);
+                textView.setPadding(nm.M(23.0f), nm.M(12.0f), nm.M(23.0f), nm.M(6.0f));
+                cke.X(textView, aje.k5, tcbVar2.K0);
+                linearLayout.addView(textView, nqh.o(-1, -2));
+                zeVar.setOnShowListener(new zi4(editTextBoldCursor, (byte) 3));
+                zeVar.show();
+                editTextBoldCursor.requestFocus();
+                zeVar.d(-1).setOnClickListener(new oh(tcbVar2, iArr, editTextBoldCursor, textView, k, alertDialog$Builder, (byte) 4));
+                break;
         }
-        b(z2, z);
-    }
-
-    public final void b(final boolean z, boolean z2) {
-        FrameLayout frameLayout = this.b;
-        frameLayout.animate().cancel();
-        TextView textView = this.d;
-        textView.animate().cancel();
-        FrameLayout frameLayout2 = this.e;
-        frameLayout2.animate().cancel();
-        if (!z2) {
-            frameLayout.setVisibility(z ? 0 : 8);
-            frameLayout.setScaleX(z ? 1.0f : 0.6f);
-            frameLayout.setScaleY(z ? 1.0f : 0.6f);
-            frameLayout.setAlpha(z ? 1.0f : 0.0f);
-            textView.setVisibility(z ? 0 : 8);
-            textView.setAlpha(z ? 1.0f : 0.0f);
-            frameLayout2.setVisibility(z ? (byte) 0 : (byte) 8);
-            frameLayout2.setAlpha(z ? 1.0f : 0.0f);
-            return;
-        }
-        frameLayout.setVisibility(0);
-        ViewPropertyAnimator alpha = frameLayout.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).alpha(z ? 1.0f : 0.0f);
-        c93 c93Var = c93.h;
-        alpha.setInterpolator(c93Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: dcb
-            public final /* synthetic */ ecb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b = r3;
-                boolean z3 = z;
-                ecb ecbVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        textView.setVisibility(0);
-        final byte b = 1;
-        textView.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(c93Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: dcb
-            public final /* synthetic */ ecb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                boolean z3 = z;
-                ecb ecbVar = this.b;
-                switch (b2) {
-                    case 0:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        frameLayout2.setVisibility(0);
-        final byte b2 = 2;
-        frameLayout2.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(c93Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: dcb
-            public final /* synthetic */ ecb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                boolean z3 = z;
-                ecb ecbVar = this.b;
-                switch (b22) {
-                    case 0:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            ecbVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-    }
-
-    public final void c(boolean z) {
-        this.n = z;
-        this.f.setVisibility(z ? 8 : 0);
-        this.h.setVisibility(z ? 0 : 8);
-    }
-
-    public final void d(boolean z) {
-        ImageView imageView = this.f;
-        imageView.setScaleX(0.8f);
-        imageView.setScaleY(0.8f);
-        imageView.setScaleType(z ? ImageView.ScaleType.FIT_CENTER : ImageView.ScaleType.CENTER);
-        this.s = z;
-        imageView.setImageResource(z ? R.drawable.mini_replace2 : R.drawable.msg_close);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(76.0f), TLObject.FLAG_30));
     }
 }

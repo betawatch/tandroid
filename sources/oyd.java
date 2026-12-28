@@ -1,41 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum oyd extends izd {
-    public oyd() {
-        super("DoctypeName", 52);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class oyd extends TLMethod {
+    public long hash;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        wbd wbdVar;
+        if (i == -1634752813) {
+            wbdVar = new wbd();
+        } else if (i != 750063767) {
+            wbdVar = null;
+        } else {
+            vbd vbdVar = new vbd();
+            vbdVar.packs = new ArrayList<>();
+            vbdVar.stickers = new ArrayList<>();
+            wbdVar = vbdVar;
+        }
+        return (ubd) TLObject.TLdeserialize("messages.FavedStickers", wbdVar, inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        jwd jwdVar = swdVar.m;
-        if (hn1Var.o()) {
-            jwdVar.e.append(hn1Var.e());
-            return;
-        }
-        char d = hn1Var.d();
-        if (d == 0) {
-            swdVar.m(this);
-            jwdVar.e.append((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            dxd dxdVar = izd.a;
-            if (d == '>') {
-                swdVar.j();
-                swdVar.c = dxdVar;
-                return;
-            } else if (d == 65535) {
-                swdVar.l(this);
-                swdVar.j();
-                swdVar.c = dxdVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                jwdVar.e.append(d);
-                return;
-            }
-        }
-        swdVar.c = izd.u0;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getFavedStickers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(82946729);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

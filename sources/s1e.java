@@ -1,50 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class s1e extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ h2e c;
+public final class s1e extends TLMethod {
+    public ArrayList<Integer> id = new ArrayList<>();
+    public String message;
+    public byte[] option;
+    public p5c peer;
 
-    public /* synthetic */ s1e(h2e h2eVar, boolean z, byte b) {
-        this.a = b;
-        this.c = h2eVar;
-        this.b = z;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return olc.a(inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        h2e h2eVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                h2eVar.e1(z ? 1.0f : 0.0f);
-                if (!z) {
-                    Activity parentActivity = h2eVar.getParentActivity();
-                    i = ((e) h2eVar).classGuid;
-                    an.l3(parentActivity, i);
-                    h2eVar.v0.setVisibility(8);
-                    h2eVar.c1(true);
-                    break;
-                } else {
-                    h2eVar.u0.setVisibility(8);
-                    break;
-                }
-            default:
-                if (!z) {
-                    h2eVar.s0.setVisibility(8);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.report";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-59199589);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

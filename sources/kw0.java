@@ -1,88 +1,63 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kw0 implements ve {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public interface kw0 {
+    qt0 F0();
 
-    public /* synthetic */ kw0(long j, ege egeVar, int i, long j2, k88 k88Var) {
-        this.b = j;
-        this.e = egeVar;
-        this.c = i;
-        this.d = j2;
-        this.f = k88Var;
-    }
+    void H();
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj2;
-                hw0 hw0Var = (hw0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    lwc lwcVar = new lwc();
-                    lwcVar.enabled = false;
-                    int i2 = this.c;
-                    lwcVar.bot = wp7.w1(i2).s1(this.b);
-                    lwcVar.peer = wp7.w1(i2).n1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(lwcVar, new jn(zArr, hw0Var, (byte) 7));
-                    break;
-                }
-                break;
-            default:
-                final ege egeVar = (ege) obj2;
-                final k88 k88Var = (k88) obj;
-                final e T = LaunchActivity.T();
-                if (T != null) {
-                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    final long j = this.b;
-                    final int i3 = this.c;
-                    final long j2 = this.d;
-                    bae baeVar = new bae() { // from class: kd5
-                        @Override // bae
-                        public final void e(w2c w2cVar) {
-                            ege egeVar2 = egeVar;
-                            int i4 = i3;
-                            long j3 = j2;
-                            e eVar = e.this;
-                            k10 k10Var = new k10(egeVar2, i4, j3, eVar, k88Var, (byte) 4);
-                            int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = md5.a;
-                            if (zArr2[currentAccount]) {
-                                return;
-                            }
-                            zArr2[currentAccount] = true;
-                            md5.b(eVar, j, w2cVar, twoStepVerificationActivity, null, k10Var);
-                        }
-                    };
-                    twoStepVerificationActivity.c0 = (byte) 1;
-                    twoStepVerificationActivity.e0 = baeVar;
-                    twoStepVerificationActivity.F0(new ed5(T, twoStepVerificationActivity, (byte) 1));
-                    break;
-                }
-                break;
-        }
-    }
+    void N(boolean z);
 
-    public /* synthetic */ kw0(boolean[] zArr, int i, long j, long j2, hw0 hw0Var) {
-        this.e = zArr;
-        this.c = i;
-        this.b = j;
-        this.d = j2;
-        this.f = hw0Var;
-    }
+    void P(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
+
+    void Q(int i);
+
+    void W(int i, boolean z);
+
+    void Y(boolean z);
+
+    void g();
+
+    void h0(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
+
+    void i0(int i);
+
+    void j();
+
+    void j0();
+
+    void k(l4c l4cVar, String str, TLObject tLObject);
+
+    void k0(boolean z);
+
+    void l();
+
+    void m(TLRPC.Document document);
+
+    void m0(int i, int i2, boolean z);
+
+    void p(String str);
+
+    void p0(boolean z);
+
+    void s(ArrayList arrayList);
+
+    void u(qzc qzcVar, String str, ArrayList arrayList);
+
+    void u0(int i);
+
+    String v(boolean z, boolean z2);
+
+    void v0(boolean z);
+
+    boolean x();
+
+    void x0();
+
+    void z(boolean z);
 }

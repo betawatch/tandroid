@@ -1,186 +1,120 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Map;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cj4 {
-    public static final /* synthetic */ int c = 0;
-    public final t5b a = t5b.g();
-    public boolean b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cj4 extends wi4 {
+    public final /* synthetic */ dj4 I;
 
-    static {
-        new cj4(0);
-    }
-
-    public cj4(int i) {
-        a();
-        a();
-    }
-
-    public static void b(fp2 fp2Var, u8f u8fVar, int i, Object obj) {
-        if (u8fVar == u8f.d) {
-            fp2Var.A(i, 3);
-            ((p3) obj).b(fp2Var);
-            fp2Var.A(i, 4);
-        }
-        fp2Var.A(i, u8fVar.b);
-        switch (u8fVar.ordinal()) {
-            case 0:
-                fp2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
-                break;
-            case 1:
-                fp2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
-                break;
-            case 2:
-                fp2Var.E(((Long) obj).longValue());
-                break;
-            case 3:
-                fp2Var.E(((Long) obj).longValue());
-                break;
-            case 4:
-                fp2Var.v(((Integer) obj).intValue());
-                break;
-            case 5:
-                fp2Var.t(((Long) obj).longValue());
-                break;
-            case 6:
-                fp2Var.r(((Integer) obj).intValue());
-                break;
-            case 7:
-                fp2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
-                break;
-            case 8:
-                if (!(obj instanceof j81)) {
-                    fp2Var.z((String) obj);
-                    break;
-                } else {
-                    fp2Var.p((j81) obj);
-                    break;
-                }
-            case 9:
-                ((p3) obj).b(fp2Var);
-                break;
-            case 10:
-                p3 p3Var = (p3) obj;
-                fp2Var.C(((b45) p3Var).a(null));
-                p3Var.b(fp2Var);
-                break;
-            case 11:
-                if (!(obj instanceof j81)) {
-                    byte[] bArr = (byte[]) obj;
-                    int length = bArr.length;
-                    fp2Var.C(length);
-                    fp2Var.m(bArr, 0, length);
-                    break;
-                } else {
-                    fp2Var.p((j81) obj);
-                    break;
-                }
-            case 12:
-                fp2Var.C(((Integer) obj).intValue());
-                break;
-            case 13:
-                fp2Var.v(((Integer) obj).intValue());
-                break;
-            case 14:
-                fp2Var.r(((Integer) obj).intValue());
-                break;
-            case 15:
-                fp2Var.t(((Long) obj).longValue());
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                fp2Var.C((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                fp2Var.E((longValue << 1) ^ (longValue >> 63));
-                break;
-        }
-    }
-
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        t5b t5bVar = this.a;
-        int size = t5bVar.a.size();
-        for (int i = 0; i < size; i++) {
-            Map.Entry d = t5bVar.d(i);
-            if (d.getValue() instanceof b45) {
-                b45 b45Var = (b45) d.getValue();
-                b45Var.getClass();
-                cd9 cd9Var = cd9.c;
-                cd9Var.getClass();
-                cd9Var.a(b45Var.getClass()).c(b45Var);
-                b45Var.h();
-            }
-        }
-        if (!t5bVar.c) {
-            if (t5bVar.a.size() > 0) {
-                t5bVar.d(0).getKey().getClass();
-                mvd.f();
-                return;
-            } else {
-                Iterator it = t5bVar.e().iterator();
-                if (it.hasNext()) {
-                    ((Map.Entry) it.next()).getKey().getClass();
-                    mvd.f();
-                    return;
-                }
-            }
-        }
-        if (!t5bVar.c) {
-            t5bVar.b = t5bVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(t5bVar.b);
-            t5bVar.e = t5bVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(t5bVar.e);
-            t5bVar.c = true;
-        }
-        this.b = true;
-    }
-
-    public final Object clone() {
-        cj4 cj4Var = new cj4();
-        t5b t5bVar = this.a;
-        if (t5bVar.a.size() > 0) {
-            Map.Entry d = t5bVar.d(0);
-            if (d.getKey() != null) {
-                mvd.f();
-                return null;
-            }
-            d.getValue();
-            throw null;
-        }
-        Iterator it = t5bVar.e().iterator();
-        if (!it.hasNext()) {
-            return cj4Var;
-        }
-        Map.Entry entry = (Map.Entry) it.next();
-        if (entry.getKey() != null) {
-            mvd.f();
-            return null;
-        }
-        entry.getValue();
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof cj4) {
-            return this.a.equals(((cj4) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public cj4() {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cj4(dj4 dj4Var, Activity activity, e eVar) {
+        super(activity);
+        this.I = dj4Var;
+        this.H = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = nm.M(8.0f);
+        int i = aje.Y6;
+        int v0 = aje.v0(null, i, false);
+        int v02 = aje.v0(null, i, false);
+        int i2 = aje.c6;
+        int s = aje.s(v02, aje.v0(null, i2, false));
+        Drawable h0 = aje.h0(M, M, M, M, v0, s, s);
+        yje M2 = cke.M(i);
+        yje p = cke.p(i, i2);
+        frameLayout.setBackground(h0);
+        cke.j(frameLayout, h0, M2, p, null);
+        frameLayout.setOnClickListener(new si4(this, (byte) 0));
+        addView(frameLayout, nqh.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        hua huaVar = new hua(activity);
+        this.b = huaVar;
+        huaVar.setTextSize(16);
+        int i3 = aje.A6;
+        cke.W(huaVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        she sheVar = new she();
+        sheVar.a |= 256;
+        spannableString.setSpan(new the(sheVar, 0), 0, spannableString.length(), 33);
+        huaVar.l(spannableString, false);
+        huaVar.setAlpha(1.0f);
+        frameLayout.addView(huaVar, nqh.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        hua huaVar2 = new hua(activity);
+        this.c = huaVar2;
+        huaVar2.setTextSize(16);
+        cke.W(huaVar2, i3, null);
+        huaVar2.l(spannableString, false);
+        huaVar2.setAlpha(0.0f);
+        frameLayout.addView(huaVar2, nqh.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        cke.s(imageView, aje.l5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(ki6.M0(2131754834, null));
+        imageView.setOnClickListener(new si4(this, (byte) 1));
+        frameLayout.addView(imageView, nqh.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        vi4 vi4Var = new vi4(activity);
+        this.e = vi4Var;
+        addView(vi4Var, nqh.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        yb ybVar = new yb(activity, (byte) 23);
+        this.f = ybVar;
+        ybVar.setGravity(17);
+        int i4 = aje.Bi;
+        cke.X(ybVar, i4, null);
+        ybVar.setBackground(aje.W(822083583, 8, 8));
+        ybVar.setTypeface(nm.o());
+        ybVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new so2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new vi3(nm.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) ki6.M0(2131748565, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new vi3(nm.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        ybVar.setText(spannableStringBuilder);
+        ybVar.setOnClickListener(new si4(this, (byte) 2));
+        ybVar.setAlpha(0.0f);
+        ybVar.setVisibility(8);
+        vi4Var.addView(ybVar, nqh.e(-1, -1, 3));
+        yb ybVar2 = new yb(activity, (byte) 24);
+        this.h = ybVar2;
+        ybVar2.setGravity(17);
+        cke.X(ybVar2, i4, null);
+        ybVar2.setBackground(aje.W(822083583, 8, 8));
+        ybVar2.setTypeface(nm.o());
+        ybVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new so2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new vi3(nm.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) ki6.M0(2131748564, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new vi3(nm.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        ybVar2.setText(spannableStringBuilder2);
+        ybVar2.setOnClickListener(new si4(this, (byte) 3));
+        ybVar2.setAlpha(0.0f);
+        ybVar2.setVisibility(8);
+        vi4Var.addView(ybVar2, nqh.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        cke.X(textView, i4, null);
+        textView.setBackground(aje.W(822083583, 8, 8));
+        textView.setTypeface(nm.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new z20(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        vi4Var.addView(textView, nqh.c(-1.0f, -1));
     }
 }

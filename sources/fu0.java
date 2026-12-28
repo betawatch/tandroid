@@ -1,29 +1,61 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fu0 {
-    public final /* synthetic */ iu0 a;
+public final /* synthetic */ class fu0 implements kc4, isa, ksa, re, b8f {
+    public final /* synthetic */ ru0 a;
 
-    public fu0(iu0 iu0Var) {
-        this.a = iu0Var;
+    public /* synthetic */ fu0(ru0 ru0Var) {
+        this.a = ru0Var;
     }
 
-    public final void a() {
-        da5 da5Var;
-        iu0 iu0Var = this.a;
-        du0 du0Var = iu0Var.n;
-        da5Var = ((e) iu0Var).glassEngine;
-        da5Var.g();
-        qfa qfaVar = iu0Var.c;
-        if (qfaVar != null) {
-            qfaVar.invalidate();
+    @Override // kc4
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        this.a.G0();
+    }
+
+    @Override // isa
+    public final int b() {
+        return this.a.n;
+    }
+
+    @Override // ksa
+    public final float g(RecyclerView recyclerView) {
+        return msa.j(recyclerView);
+    }
+
+    @Override // ksa
+    public final RecyclerView i(View view) {
+        ru0 ru0Var = this.a;
+        if (ru0Var.a) {
+            return ((qu0) view).c;
         }
-        if (iu0Var.s == null) {
-            an.r(du0Var);
-            an.i3(du0Var, 300L);
-        }
+        ru0Var.O.getClass();
+        return ((p7b) view).a;
+    }
+
+    @Override // b8f
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.D0((d3f) obj);
+    }
+
+    @Override // ksa
+    public final /* synthetic */ void n(RecyclerView recyclerView) {
+        g59.a(recyclerView);
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        ru0 ru0Var = this.a;
+        ru0Var.getClass();
+        ru0Var.presentFragment(new q2f(6, null));
+    }
+
+    @Override // kc4
+    public final void a0(float f, int i) {
     }
 }

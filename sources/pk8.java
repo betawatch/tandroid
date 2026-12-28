@@ -1,34 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pk8 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pk8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fm8 b;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public /* synthetic */ pk8(fm8 fm8Var, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ pk8(PhotoViewer photoViewer, int i, byte b) {
         this.a = b;
-        this.b = fm8Var;
+        this.c = photoViewer;
+        this.b = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        fm8 fm8Var = this.b;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
         switch (b) {
             case 0:
-                fm8Var.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fm8Var.invalidate();
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fm8Var.X2 = floatValue;
-                fm8Var.V2.setTransitionProgress(floatValue);
+                qk8 qk8Var = photoViewer.R1;
+                qk8Var.e.setVisibility(0);
+                FrameLayout frameLayout = qk8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(nm.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                h63 h63Var = h63.h;
+                vs8.u(translationY, h63Var, 320L);
+                qk8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(h63Var).setDuration(320L).start();
+                photoViewer.w4 = b2;
+                photoViewer.s6 = null;
+                photoViewer.q6 = -1;
                 break;
             default:
-                fm8Var.x0(valueAnimator);
+                photoViewer.w4 = b2;
+                photoViewer.s6 = null;
+                photoViewer.q6 = -1;
                 break;
         }
     }

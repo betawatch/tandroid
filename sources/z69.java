@@ -1,111 +1,172 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class z69 implements qh2 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TLRPC.ChatParticipant b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ ProfileActivity e;
+public class z69 extends dz0 {
+    public final Bitmap k1;
+    public final TextView l1;
+    public final TextView m1;
+    public final TextView n1;
+    public final int o1;
+    public final sa9 p1;
+    public boolean q1;
+    public int r1;
 
-    public z69(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
-        this.e = profileActivity;
-        this.a = i;
-        this.b = chatParticipant;
-        this.c = z;
-        this.d = zArr;
+    public z69(Context context, String str, String str2, String str3, boolean z) {
+        super(1, (wie) null, context, false);
+        Bitmap bitmap;
+        D();
+        this.R = str;
+        this.S = true;
+        byte b = 5;
+        u51 u51Var = new u51(context, b);
+        u51Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        u51Var.setOutlineProvider(new hk((byte) 11));
+        u51Var.setClipToOutline(true);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, nm.M(16.0f), 0, 0);
+        Bitmap bitmap2 = this.k1;
+        try {
+            HashMap hashMap = new HashMap();
+            hashMap.put(n64.a, x74.c);
+            hashMap.put(n64.c, 0);
+            efe efeVar = new efe((byte) 0);
+            bitmap = efeVar.a(str2, 768, 768, hashMap, bitmap2, 1.0f, -1, -16777216);
+            this.o1 = efeVar.e;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            bitmap = null;
+        }
+        this.k1 = bitmap;
+        u51Var.setImageBitmap(bitmap);
+        sa9 sa9Var = new sa9(context);
+        this.p1 = sa9Var;
+        sa9Var.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        sa9Var.setBackgroundColor(-1);
+        y69 y69Var = new y69(this, context, u51Var);
+        y69Var.addView(u51Var, nqh.c(-1.0f, -1));
+        y69Var.addView(sa9Var, nqh.e(60, 60, 17));
+        linearLayout.addView(y69Var, nqh.t(yv7.w3, yv7.w3, 1, 30, 0, 30, 0));
+        TextView textView = new TextView(context);
+        this.l1 = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setText(str3);
+        textView.setGravity(1);
+        linearLayout.addView(textView, nqh.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
+        TextView textView2 = new TextView(context);
+        this.m1 = textView2;
+        textView2.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(nm.o());
+        textView2.setText(ki6.M0(2131745004, null));
+        textView2.setOnClickListener(new zx8(this, context, (byte) 4));
+        linearLayout.addView(textView2, nqh.t(-1, 48, 80, 16, 15, 16, 3));
+        if (z) {
+            TextView textView3 = new TextView(context);
+            this.n1 = textView3;
+            textView3.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
+            textView3.setGravity(17);
+            textView3.setTextSize(1, 14.0f);
+            textView3.setText(ki6.M0(2131745014, null));
+            textView3.setOnClickListener(new zx8(str2, context, b));
+            linearLayout.addView(textView3, nqh.t(-1, 48, 80, 16, 3, 16, 16));
+        }
+        updateColors();
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.addView(linearLayout);
+        this.Q = scrollView;
     }
 
-    @Override // qh2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.e;
-        profileActivity.P.m(-profileActivity.i1, user, profileActivity.I2.megagroup ? 10 : 9);
-    }
-
-    @Override // qh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatFull chatFull;
-        boolean z;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        int i2 = 0;
-        TLRPC.ChatParticipant chatParticipant = this.b;
-        ProfileActivity profileActivity = this.e;
-        int i3 = this.a;
-        if (i3 == 0) {
-            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                if (i == 1) {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                    tL_channelParticipant.flags |= 4;
-                } else {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                }
-                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
-                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
-                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-                channelParticipant.peer.user_id = chatParticipant.user_id;
-                channelParticipant.date = chatParticipant.date;
-                channelParticipant.banned_rights = tL_chatBannedRights;
-                channelParticipant.admin_rights = tL_chatAdminRights;
-                channelParticipant.rank = str;
-            } else if (chatParticipant != null) {
-                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
-                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
-                tL_chatParticipantAdmin.date = chatParticipant.date;
-                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
-                int indexOf = profileActivity.y2.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    profileActivity.y2.participants.participants.set(indexOf, tL_chatParticipantAdmin);
-                }
-            }
-            if (i != 1 || this.c) {
+    @Override // dz0
+    public final void m0() {
+        super.m0();
+        try {
+            int i = aje.Bi;
+            int u0 = aje.u0(i, this.K0) * 31;
+            int i2 = aje.xi;
+            int u02 = (aje.u0(i2, this.K0) * 17) + u0;
+            int i3 = aje.zi;
+            int u03 = (aje.u0(i3, this.K0) * 13) + u02;
+            int i4 = aje.c6;
+            int u04 = (aje.u0(i4, this.K0) * 7) + u03;
+            int i5 = aje.s6;
+            int u05 = (aje.u0(i5, this.K0) * 5) + u04;
+            int i6 = aje.A6;
+            int u06 = (aje.u0(i6, this.K0) * 3) + u05;
+            int i7 = aje.b5;
+            int u07 = u06 + aje.u0(i7, this.K0);
+            if (this.q1 && u07 == this.r1) {
                 return;
             }
-            this.d[0] = true;
-            return;
+            this.q1 = true;
+            this.r1 = u07;
+            TextView textView = this.m1;
+            if (textView != null) {
+                textView.setTextColor(aje.u0(i, this.K0));
+                aje.G1(textView.getBackground(), aje.u0(i2, this.K0), false);
+                aje.G1(textView.getBackground(), aje.u0(i3, this.K0), true);
+            }
+            TextView textView2 = this.n1;
+            if (textView2 != null) {
+                textView2.setTextColor(aje.u0(i2, this.K0));
+                aje.G1(textView2.getBackground(), ro2.p(aje.u0(i2, this.K0), Math.min(yv7.d4, Color.alpha(aje.u0(i4, this.K0)) << 1)), true);
+            }
+            TextView textView3 = this.l1;
+            if (textView3 != null) {
+                textView3.setTextColor(aje.u0(i5, this.K0));
+            }
+            vy0 vy0Var = this.n0;
+            if (vy0Var != null) {
+                vy0Var.setTextColor(aje.u0(i6, this.K0));
+            }
+            p0(aje.u0(i7, this.K0));
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        if (i3 == 1 && i == 0 && profileActivity.I2.megagroup && (chatFull = profileActivity.y2) != null && chatFull.participants != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= profileActivity.y2.participants.participants.size()) {
-                    z = false;
-                    break;
-                } else {
-                    if (hh7.F1(((TLRPC.TL_chatChannelParticipant) profileActivity.y2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
-                        TLRPC.ChatFull chatFull2 = profileActivity.y2;
-                        chatFull2.participants_count--;
-                        chatFull2.participants.participants.remove(i4);
-                        z = true;
-                        break;
-                    }
-                    i4++;
-                }
-            }
-            TLRPC.ChatFull chatFull3 = profileActivity.y2;
-            if (chatFull3 != null && chatFull3.participants != null) {
-                while (true) {
-                    if (i2 >= profileActivity.y2.participants.participants.size()) {
-                        break;
-                    }
-                    if (profileActivity.y2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
-                        profileActivity.y2.participants.participants.remove(i2);
-                        z = true;
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            if (z) {
-                profileActivity.z4(true);
-                profileActivity.C4();
-                profileActivity.d.f();
-            }
+    }
+
+    public final void updateColors() {
+        int u0 = aje.u0(aje.Bi, this.K0);
+        TextView textView = this.m1;
+        textView.setTextColor(u0);
+        int M = nm.M(24.0f);
+        int i = aje.xi;
+        int u02 = aje.u0(i, this.K0);
+        int u03 = aje.u0(aje.zi, this.K0);
+        textView.setBackground(aje.h0(M, M, M, M, u02, u03, u03));
+        TextView textView2 = this.n1;
+        if (textView2 != null) {
+            textView2.setTextColor(aje.u0(i, this.K0));
+            textView2.setBackground(aje.d0(ro2.p(aje.u0(i, this.K0), Math.min(yv7.d4, Color.alpha(aje.u0(aje.c6, this.K0)) << 1)), 7, -1));
         }
+        int i2 = aje.s6;
+        int u04 = aje.u0(i2, this.K0);
+        TextView textView3 = this.l1;
+        textView3.setTextColor(u04);
+        textView3.setTextColor(aje.u0(i2, this.K0));
+        vy0 vy0Var = this.n0;
+        if (vy0Var != null) {
+            vy0Var.setTextColor(aje.u0(aje.A6, this.K0));
+        }
+        p0(aje.u0(aje.b5, this.K0));
+    }
+
+    public final void z0() {
+        sa9 sa9Var = this.p1;
+        sa9Var.setAutoRepeat(true);
+        sa9Var.f(R.raw.qr_code_logo, 60, 60, null);
+        sa9Var.d();
     }
 }

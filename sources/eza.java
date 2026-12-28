@@ -1,148 +1,141 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class eza extends z66 {
-    public cya e;
-    public final /* synthetic */ t0b f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class eza extends FrameLayout implements kc4, tie {
+    public final wie a;
+    public final FrameLayout b;
+    public final m45 c;
+    public final cg0 d;
+    public final TextView e;
+    public final TextView f;
+    public Integer h;
+    public TLRPC.Document n;
+    public final fo0 r;
+    public boolean s;
+    public cza w;
 
-    public eza(t0b t0bVar) {
-        this.f = t0bVar;
+    public eza(Context context, wie wieVar) {
+        super(context);
+        this.r = new fo0(0, this, h63.h, 320L, false);
+        this.a = wieVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        m45 m45Var = new m45(wieVar, frameLayout, true);
+        this.c = m45Var;
+        frameLayout.setBackground(m45Var);
+        m45Var.x = true;
+        addView(frameLayout, nqh.e(-1, -1, yv7.D1));
+        cg0 cg0Var = new cg0(context);
+        this.d = cg0Var;
+        cg0Var.getImageReceiver().L(0);
+        addView(cg0Var, nqh.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 13.0f);
+        textView.setGravity(17);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextColor(-1);
+        addView(textView, nqh.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setClickable(false);
+        textView2.setTypeface(nm.o());
+        textView2.setTextSize(1, 11.0f);
+        textView2.setPadding(nm.M(5.0f), nm.M(1.0f), nm.M(5.0f), nm.M(1.0f));
+        textView2.setBackground(aje.Z(nm.M(10.0f), 285212671));
+        addView(textView2, nqh.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
     }
 
-    @Override // z66
-    public final void a(RecyclerView recyclerView, qo9 qo9Var) {
-        super.a(recyclerView, qo9Var);
-        qo9Var.a.setPressed(false);
+    @Override // kc4
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        a();
     }
 
-    @Override // z66
-    public final int f(RecyclerView recyclerView, qo9 qo9Var) {
-        un9 adapter = recyclerView.getAdapter();
-        q0b q0bVar = adapter instanceof q0b ? (q0b) adapter : null;
-        if (!l() || q0bVar == null || !q0bVar.M(qo9Var.b())) {
-            return z66.m(0, 0);
+    public final void a() {
+        int f;
+        m45 m45Var = this.c;
+        m45Var.B = null;
+        Integer num = this.h;
+        fo0 fo0Var = this.r;
+        TextView textView = this.f;
+        if (num != null) {
+            f = aje.s(aje.v0(null, aje.X5, false), aje.q1(nm.V1(0.15f, 1.0f, fo0Var.e), this.h.intValue()));
+            m45Var.B = this.h;
+            this.b.invalidate();
+            textView.setTextColor(ro2.f(fo0Var.e, this.h.intValue(), -1));
+        } else if (this.s) {
+            int i = aje.X5;
+            int v0 = aje.v0(null, i, false);
+            int i2 = aje.A6;
+            int f2 = ro2.f(fo0Var.e, ro2.f(0.05f, v0, aje.v0(null, i2, false)), aje.v0(null, aje.xi, false));
+            textView.setTextColor(ro2.f(fo0Var.e, ro2.f(0.5f, aje.v0(null, i, false), aje.v0(null, i2, false)), -1));
+            f = f2;
+        } else {
+            f = ro2.f(0.5f, ro2.p(this.w.a.center_color, yv7.d4), ro2.p(this.w.a.pattern_color, yv7.d4));
+            textView.setTextColor(-1);
         }
-        pza pzaVar = this.f.b0[0];
-        cya cyaVar = pzaVar != null ? pzaVar.h : null;
-        this.e = cyaVar;
-        if (cyaVar != null) {
-            cyaVar.setItemAnimator(pzaVar.d);
+        if (textView.getBackground() instanceof ShapeDrawable) {
+            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
+            textView.invalidate();
+        } else if (aje.G1(textView.getBackground(), f, false)) {
+            textView.invalidate();
         }
-        return z66.m(15, 0);
     }
 
-    @Override // z66
-    public final boolean l() {
-        t0b t0bVar = this.f;
-        if (t0bVar.r1) {
-            return true;
-        }
-        yxa yxaVar = t0bVar.P;
-        return yxaVar != null && yxaVar.f;
-    }
-
-    @Override // z66
-    public final boolean o(RecyclerView recyclerView, qo9 qo9Var, qo9 qo9Var2) {
-        gob gobVar;
-        ArrayList arrayList;
-        un9 adapter = recyclerView.getAdapter();
-        q0b q0bVar = adapter instanceof q0b ? (q0b) adapter : null;
-        if (q0bVar == null || !q0bVar.M(qo9Var.b()) || !q0bVar.M(qo9Var2.b())) {
-            return false;
-        }
-        int b = qo9Var.b();
-        int b2 = qo9Var2.b();
-        ArrayList arrayList2 = q0bVar.H;
-        if (!q0bVar.h && (gobVar = q0bVar.s) != null && b >= 0 && b < gobVar.i.size() && b2 >= 0 && b2 < q0bVar.s.i.size()) {
-            if ((q0bVar.s instanceof aob) || q0bVar.n > 0) {
-                arrayList = new ArrayList();
-                for (int i = 0; i < q0bVar.s.i.size(); i++) {
-                    arrayList.add(Integer.valueOf(((hh7) q0bVar.s.i.get(i)).i1()));
-                }
-            } else {
-                arrayList = new ArrayList(q0bVar.s.g);
-            }
-            if (!q0bVar.I) {
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-                q0bVar.I = true;
-            }
-            hh7 hh7Var = (hh7) q0bVar.s.i.get(b);
-            arrayList.remove(Integer.valueOf(hh7Var.i1()));
-            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(hh7Var.i1()));
-            q0bVar.s.C(arrayList, false);
-            q0bVar.j(b, b2);
-        }
-        return true;
-    }
-
-    @Override // z66
-    public final void q(qo9 qo9Var, int i) {
-        gob gobVar;
-        ArrayList arrayList;
-        cya cyaVar = this.e;
-        if (cyaVar != null && qo9Var != null) {
-            cyaVar.j1(false);
-        }
-        cya cyaVar2 = this.e;
-        if (i != 0) {
-            if (cyaVar2 != null) {
-                cyaVar2.P0(false);
-            }
-            if (qo9Var != null) {
-                qo9Var.a.setPressed(true);
-                return;
-            }
+    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
+        cg0 cg0Var = this.d;
+        if (document == null) {
+            cg0Var.c();
+            this.n = null;
             return;
         }
-        if (cyaVar2 != null && (cyaVar2.getAdapter() instanceof q0b)) {
-            q0b q0bVar = (q0b) this.e.getAdapter();
-            ArrayList arrayList2 = q0bVar.H;
-            if (!q0bVar.h && (gobVar = q0bVar.s) != null && q0bVar.I) {
-                if (q0bVar.y) {
-                    q0bVar.I = false;
-                } else {
-                    if ((gobVar instanceof aob) || q0bVar.n > 0) {
-                        arrayList = new ArrayList();
-                        for (int i2 = 0; i2 < q0bVar.s.i.size(); i2++) {
-                            arrayList.add(Integer.valueOf(((hh7) q0bVar.s.i.get(i2)).i1()));
-                        }
-                    } else {
-                        arrayList = gobVar.g;
-                    }
-                    boolean z = arrayList2.size() != arrayList.size();
-                    if (!z) {
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= arrayList2.size()) {
-                                break;
-                            }
-                            if (arrayList2.get(i3) != arrayList.get(i3)) {
-                                z = true;
-                                break;
-                            }
-                            i3++;
-                        }
-                    }
-                    if (z) {
-                        q0bVar.s.C(arrayList, true);
-                    }
-                    q0bVar.I = false;
-                }
-            }
+        if (this.n == document) {
+            return;
         }
-        cya cyaVar3 = this.e;
-        if (cyaVar3 != null) {
-            cyaVar3.setItemAnimator(null);
+        this.n = document;
+        TLRPC.PhotoSize y = og4.y(document.thumbs, nm.M(100.0f), false, null, false);
+        lob f = at3.f(document, aje.U6, 0.3f, null);
+        StringBuilder sb = new StringBuilder();
+        sb.append(i);
+        sb.append("_");
+        sb.append(i);
+        sb.append(z ? "_nolimit_pcache" : "");
+        String sb2 = sb.toString();
+        cg0Var.setLayoutParams(nqh.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
+        cg0Var.k(yt5.b(document), sb2, yt5.c(y, document), sb2, f, obj);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        cza czaVar;
+        try {
+            if (this.f == null || this.b == null || this.c == null) {
+                return;
+            }
+            if (this.h == null && !this.s && ((czaVar = this.w) == null || czaVar.a == null)) {
+                return;
+            }
+            a();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    @Override // z66
-    public final void r(qo9 qo9Var) {
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // kc4
+    public final void a0(float f, int i) {
     }
 }

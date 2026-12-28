@@ -1,34 +1,35 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class hg9 {
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class hg9 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ig9 b;
-
-    public /* synthetic */ hg9(ig9 ig9Var, byte b) {
-        this.a = b;
-        this.b = ig9Var;
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        ig9 ig9Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(ig9Var.n - translationX), Math.round(ig9Var.r - translationY), Math.round(ig9Var.s - translationX), Math.round(ig9Var.w - translationY), ig9Var.x);
-                break;
-            default:
-                int height = view.getHeight();
-                outline.setRoundRect(ig9Var.e0, ig9Var.f0, view.getWidth() - ig9Var.e0, view.getHeight() - ig9Var.g0, ((height - r3) - ig9Var.g0) / 2.0f);
-                break;
-        }
+    public final int b() {
+        return this.g ? this.b - this.c : this.e;
+    }
+
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

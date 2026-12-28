@@ -1,17 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class nmh {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof nmh);
-    }
-
-    public final int hashCode() {
-        return -228219804;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
-    }
+public abstract class nmh extends pgh implements ayh, RandomAccess {
 }

@@ -1,44 +1,35 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class kxb extends ue3 implements dxb {
-    public dxb a;
-    public long b;
-
-    @Override // dxb
-    public final List C(long j) {
-        dxb dxbVar = this.a;
-        dxbVar.getClass();
-        return dxbVar.C(j - this.b);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kxb extends tub {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "communityForbidden";
     }
 
-    @Override // dxb
-    public final int Q() {
-        dxb dxbVar = this.a;
-        dxbVar.getClass();
-        return dxbVar.Q();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.access_hash = inputSerializedData.readInt64(z);
+        }
+        this.title = inputSerializedData.readString(z);
     }
 
-    @Override // ue3, p31
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override // dxb
-    public final int d(long j) {
-        dxb dxbVar = this.a;
-        dxbVar.getClass();
-        return dxbVar.d(j - this.b);
-    }
-
-    @Override // dxb
-    public final long u(int i) {
-        dxb dxbVar = this.a;
-        dxbVar.getClass();
-        return dxbVar.u(i) + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-46343496);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.id);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            outputSerializedData.writeInt64(this.access_hash);
+        }
+        outputSerializedData.writeString(this.title);
     }
 }

@@ -1,68 +1,152 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pd3 implements an9, ve {
-    public final /* synthetic */ td3 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class pd3 extends k84 implements Runnable {
+    private static volatile Thread _thread;
+    private static volatile int debugStatus;
+    public static final pd3 w;
+    public static final long x;
 
-    public /* synthetic */ pd3(td3 td3Var) {
-        this.a = td3Var;
+    static {
+        Long l;
+        pd3 pd3Var = new pd3();
+        w = pd3Var;
+        pd3Var.j(false);
+        try {
+            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
+        } catch (SecurityException unused) {
+            l = 1000L;
+        }
+        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        td3 td3Var = this.a;
-        wd3 wd3Var = td3Var.z3;
-        ArrayList arrayList = td3Var.q3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            sd3[] sd3VarArr = td3Var.r3;
-            if (i5 >= sd3VarArr.length) {
-                i2 = ((e) wd3Var).currentAccount;
-                jkb.c(i2).l(0);
-                i3 = ((e) wd3Var).currentAccount;
-                jkb.c(i3).l(1);
-                i4 = ((e) wd3Var).currentAccount;
-                jkb.c(i4).l(2);
-                td3Var.i3 = true;
-                td3Var.L1();
-                td3Var.M1(true);
-                return;
+    @Override // k84, gh3
+    public final ts3 a(long j, tne tneVar, hz2 hz2Var) {
+        long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
+        if (j2 >= 4611686018427387903L) {
+            return fv7.a;
+        }
+        long nanoTime = System.nanoTime();
+        h84 h84Var = new h84(j2 + nanoTime, tneVar);
+        t(nanoTime, h84Var);
+        return h84Var;
+    }
+
+    @Override // k84
+    public final void n(Runnable runnable) {
+        if (debugStatus == 4) {
+            throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+        }
+        super.n(runnable);
+    }
+
+    @Override // k84
+    public final Thread q() {
+        Thread thread;
+        Thread thread2 = _thread;
+        if (thread2 != null) {
+            return thread2;
+        }
+        synchronized (this) {
+            thread = _thread;
+            if (thread == null) {
+                thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
+                _thread = thread;
+                thread.setContextClassLoader(w.getClass().getClassLoader());
+                thread.setDaemon(true);
+                thread.start();
             }
-            sd3 sd3Var = sd3VarArr[i5];
-            if (sd3Var.c > 0) {
-                arrayList.add(Integer.valueOf(sd3Var.d));
+        }
+        return thread;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean r;
+        eme.a.set(this);
+        try {
+            synchronized (this) {
+                int i = debugStatus;
+                if (i == 2 || i == 3) {
+                    _thread = null;
+                    u();
+                    if (r()) {
+                    }
+                } else {
+                    debugStatus = 1;
+                    notifyAll();
+                    long j = Long.MAX_VALUE;
+                    while (true) {
+                        Thread.interrupted();
+                        long l = l();
+                        if (l == Long.MAX_VALUE) {
+                            long nanoTime = System.nanoTime();
+                            if (j == Long.MAX_VALUE) {
+                                j = x + nanoTime;
+                            }
+                            long j2 = j - nanoTime;
+                            if (j2 <= 0) {
+                                _thread = null;
+                                u();
+                                if (r()) {
+                                    return;
+                                }
+                            } else if (l > j2) {
+                                l = j2;
+                            }
+                        } else {
+                            j = Long.MAX_VALUE;
+                        }
+                        if (l > 0) {
+                            int i2 = debugStatus;
+                            if (!(i2 == 2 || i2 == 3)) {
+                                LockSupport.parkNanos(this, l);
+                            } else if (r) {
+                                return;
+                            }
+                        }
+                    }
+                }
             }
-            i5++;
+        } finally {
+            _thread = null;
+            u();
+            if (!r()) {
+                q();
+            }
         }
     }
 
-    @Override // an9
-    public final int run() {
-        td3 td3Var = this.a;
-        ArrayList arrayList = td3Var.n3;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
-                break;
-            }
-            if (((od3) arrayList.get(i)).a == 5) {
-                break;
-            }
-            i++;
+    @Override // k84
+    public final void s(long j, i84 i84Var) {
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override // k84, f84
+    public final void shutdown() {
+        debugStatus = 4;
+        super.shutdown();
+    }
+
+    @Override // kz2
+    public final String toString() {
+        return "DefaultExecutor";
+    }
+
+    public final synchronized void u() {
+        int i = debugStatus;
+        if (i == 2 || i == 3) {
+            debugStatus = 3;
+            Unsafe unsafe = ny.a;
+            unsafe.putObjectVolatile(this, k84.r, (Object) null);
+            unsafe.putObjectVolatile(this, k84.h, (Object) null);
+            notifyAll();
         }
-        if (i < 0) {
-            return -1;
-        }
-        td3Var.k3.g1(i, an.M(60.0f));
-        return i;
     }
 }

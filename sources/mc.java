@@ -1,84 +1,85 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mc extends FrameLayout {
-    public View[] a;
-    public boolean b;
-    public float c;
-    public ValueAnimator d;
+public final /* synthetic */ class mc implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nc b;
 
-    public final void a() {
-        View[] viewArr = this.a;
-        float measuredWidth = getMeasuredWidth() > 0 ? getMeasuredWidth() : an.q.x;
-        float f = oo6.a0 ? -1.0f : 1.0f;
-        View view = viewArr[0];
-        if (view != null) {
-            view.setTranslationX((-this.c) * measuredWidth * f);
-            viewArr[0].setVisibility(this.c < 1.0f ? 0 : 8);
-        }
-        View view2 = viewArr[1];
-        if (view2 != null) {
-            view2.setTranslationX((1.0f - this.c) * measuredWidth * f);
-            viewArr[1].setVisibility(this.c <= 0.0f ? 8 : 0);
-        }
+    public /* synthetic */ mc(nc ncVar, byte b) {
+        this.a = b;
+        this.b = ncVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i, boolean z) {
-        this.b = i;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.d = null;
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        nc ncVar = this.b;
+        switch (b) {
+            case 0:
+                e5d e5dVar = (e5d) obj;
+                ncVar.h = -1;
+                if (e5dVar != null) {
+                    ncVar.e = true;
+                    ncVar.a(e5dVar);
+                    break;
+                }
+                break;
+            case 1:
+                b5d b5dVar = (b5d) obj;
+                ArrayList arrayList = ncVar.b;
+                ncVar.f = -1;
+                if (!(b5dVar instanceof c5d)) {
+                    if (b5dVar instanceof d5d) {
+                        ncVar.g = System.currentTimeMillis();
+                        break;
+                    }
+                } else {
+                    ncVar.g = System.currentTimeMillis();
+                    c5d c5dVar = (c5d) b5dVar;
+                    ncVar.c = c5dVar.hash;
+                    arrayList.clear();
+                    arrayList.addAll(c5dVar.providers);
+                    ncVar.i();
+                    break;
+                }
+                break;
+            case 2:
+                e5d e5dVar2 = (e5d) obj;
+                if (e5dVar2 == null) {
+                    ncVar.h();
+                    break;
+                } else {
+                    ncVar.a(e5dVar2);
+                    break;
+                }
+            case 3:
+                e5d e5dVar3 = (e5d) obj;
+                if (e5dVar3 == null) {
+                    ncVar.h();
+                    break;
+                } else {
+                    ncVar.a(e5dVar3);
+                    break;
+                }
+            case 4:
+                e5d e5dVar4 = (e5d) obj;
+                if (e5dVar4 != null) {
+                    ncVar.a(e5dVar4);
+                    break;
+                }
+                break;
+            default:
+                e5d e5dVar5 = (e5d) obj;
+                if (e5dVar5 == null) {
+                    ncVar.h();
+                    break;
+                } else {
+                    ncVar.a(e5dVar5);
+                    break;
+                }
         }
-        if (!z) {
-            this.c = i;
-            a();
-            requestLayout();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, i);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new f0(this, (byte) 5));
-        this.d.addListener(new g0(this, (byte) 6));
-        this.d.setDuration(320L);
-        this.d.setInterpolator(c93.h);
-        this.d.start();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        View[] viewArr = this.a;
-        int i4 = 0;
-        View view = viewArr[0];
-        if (view == null || view.getVisibility() != 0) {
-            i3 = 0;
-        } else {
-            viewArr[0].measure(i, 0);
-            i3 = viewArr[0].getMeasuredHeight();
-        }
-        View view2 = viewArr[1];
-        if (view2 != null && view2.getVisibility() == 0) {
-            viewArr[1].measure(i, 0);
-            i4 = viewArr[1].getMeasuredHeight();
-        }
-        float f = this.c;
-        if (f > 0.0f) {
-            i3 = f >= 1.0f ? i4 : an.Y1(f, i3, i4);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
     }
 }

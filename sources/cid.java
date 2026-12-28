@@ -1,41 +1,58 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cid extends TLMethod {
-    public boolean cdn_supported;
-    private int flags;
-    public int limit;
-    public TLRPC.InputFileLocation location;
-    public long offset;
-    public boolean precise;
+public final class cid extends bid {
+    public ArrayList<TLRPC.ForumTopic> topics;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.upload_File.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updates.channelDifference";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "upload.getFile";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.isFinal = TLObject.hasFlag(readInt32, 1);
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.timeout = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.topics = Vector.deserialize(inputSerializedData, new y6d((byte) 24), z);
+        }
+        this.new_messages = Vector.deserialize(inputSerializedData, new wbe((byte) 23), z);
+        this.other_updates = Vector.deserialize(inputSerializedData, new vsc((byte) 6), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1101843010);
-        int flag = TLObject.setFlag(this.flags, 1, this.precise);
+        outputSerializedData.writeInt32(-761405123);
+        int flag = TLObject.setFlag(this.flags, 1, this.isFinal);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.cdn_supported);
+        int flag2 = TLObject.setFlag(flag, 4, this.topics != null);
         this.flags = flag2;
         outputSerializedData.writeInt32(flag2);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.timeout);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.topics);
+        }
+        Vector.serialize(outputSerializedData, this.new_messages);
+        Vector.serialize(outputSerializedData, this.other_updates);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

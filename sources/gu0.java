@@ -1,146 +1,34 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.utils.twidget.z;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gu0 implements Runnable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gu0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final /* synthetic */ ru0 b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    public gu0(FirebaseMessaging firebaseMessaging, long j) {
-        this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new r58("firebase-iid-executor"));
-        this.d = firebaseMessaging;
-        this.b = j;
-        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
-        this.c = newWakeLock;
-        newWakeLock.setReferenceCounted(false);
-    }
-
-    public final boolean a() {
-        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        return activeNetworkInfo != null && activeNetworkInfo.isConnected();
-    }
-
-    public final boolean b() {
-        try {
-            if (((FirebaseMessaging) this.d).a() == null) {
-                Log.e("FirebaseMessaging", "Token retrieval failed: null");
-                return false;
-            }
-            if (!Log.isLoggable("FirebaseMessaging", 3)) {
-                return true;
-            }
-            Log.d("FirebaseMessaging", "Token successfully retrieved");
-            return true;
-        } catch (IOException e) {
-            String message = e.getMessage();
-            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
-                if (e.getMessage() != null) {
-                    throw e;
-                }
-                Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
-                return false;
-            }
-            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
-            return false;
-        } catch (SecurityException unused) {
-            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
-            return false;
-        }
+    public /* synthetic */ gu0(ru0 ru0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = ru0Var;
+        this.c = twoStepVerificationActivity;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        ru0 ru0Var = this.b;
+        switch (b) {
             case 0:
-                iu0 iu0Var = (iu0) this.e;
-                if (iu0Var.y == ((AnimatorSet) this.c)) {
-                    ju0 ju0Var = iu0Var.d;
-                    m6f m6fVar = ju0Var.w;
-                    if (m6fVar != null && !m6fVar.e()) {
-                        z zVar = ju0Var.w.e;
-                        if ((zVar == null ? null : zVar.U) == null && System.currentTimeMillis() - this.b < 250) {
-                            an.i3(this, 16L);
-                            return;
-                        }
-                    }
-                    ((t47) this.d).run();
-                    return;
-                }
-                return;
+                ru0Var.l0.setLoading(false);
+                ru0Var.presentFragment(twoStepVerificationActivity);
+                break;
             default:
-                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                jqa u = jqa.u();
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
-                if (u.x(firebaseMessaging.b)) {
-                    wakeLock.acquire();
-                }
-                try {
-                    try {
-                        synchronized (firebaseMessaging) {
-                            firebaseMessaging.k = true;
-                        }
-                        if (!firebaseMessaging.i.e()) {
-                            firebaseMessaging.f(false);
-                            if (!jqa.u().x(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else if (!jqa.u().w(firebaseMessaging.b) || a()) {
-                            if (b()) {
-                                firebaseMessaging.f(false);
-                            } else {
-                                firebaseMessaging.i(this.b);
-                            }
-                            if (!jqa.u().x(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else {
-                            mzb mzbVar = new mzb();
-                            mzbVar.c = this;
-                            mzbVar.a();
-                            if (!jqa.u().x(firebaseMessaging.b)) {
-                                return;
-                            }
-                        }
-                    } catch (IOException e) {
-                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
-                        firebaseMessaging.f(false);
-                        if (!jqa.u().x(firebaseMessaging.b)) {
-                            return;
-                        }
-                    }
-                    wakeLock.release();
-                    return;
-                } catch (Throwable th) {
-                    if (jqa.u().x(firebaseMessaging.b)) {
-                        wakeLock.release();
-                    }
-                    throw th;
-                }
+                ru0Var.e0.setLoading(false);
+                ru0Var.presentFragment(twoStepVerificationActivity);
+                break;
         }
-    }
-
-    public gu0(iu0 iu0Var, AnimatorSet animatorSet, long j, t47 t47Var) {
-        this.a = (byte) 0;
-        this.e = iu0Var;
-        this.c = animatorSet;
-        this.b = j;
-        this.d = t47Var;
     }
 }

@@ -1,30 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class m2e extends na {
-    public final TLRPC.TL_forumTopic c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class m2e extends TLMethod {
+    public boolean attached;
+    private int flags;
+    public h3c id;
+    public boolean unsave;
 
-    public m2e(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || m2e.class != obj.getClass()) {
-            return false;
-        }
-        m2e m2eVar = (m2e) obj;
-        if (this.a != m2eVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        return tL_forumTopic2 == null || (tL_forumTopic = m2eVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.saveRecentSticker";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(958863608);
+        int flag = TLObject.setFlag(this.flags, 1, this.attached);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
     }
 }

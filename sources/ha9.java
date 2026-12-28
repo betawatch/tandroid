@@ -1,31 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ha9 extends kh3 {
-    public final /* synthetic */ vxa F;
+import android.R;
 
-    public ha9(vxa vxaVar) {
-        this.F = vxaVar;
-    }
-
-    @Override // kh3
-    public final void M() {
-        this.F.s();
-    }
-
-    @Override // kh3
-    public final void O() {
-        this.F.s();
-    }
-
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        this.F.s();
-    }
-
-    @Override // kh3
-    public final void Q() {
-        this.F.s();
-    }
+/* loaded from: classes.dex */
+public abstract class ha9 {
+    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
+    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
+    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
+    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
+    public static final int[] e = {R.attr.color, R.attr.offset};
 }

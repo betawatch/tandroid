@@ -1,66 +1,137 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class th8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+public final class th8 extends FrameLayout {
+    public final /* synthetic */ byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ th8(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = pVar;
-        this.c = tL_error;
-        this.d = tLObject;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public th8(vh8 vh8Var, Context context) {
+        super(context);
+        this.f = vh8Var;
+        View cg0Var = new cg0(context);
+        this.b = cg0Var;
+        addView(cg0Var, nqh.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(R.drawable.album_shadow);
+        addView(linearLayout, nqh.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView l = g59.l(linearLayout, textView, nqh.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.d = l;
+        l.setTextSize(1, 13.0f);
+        l.setTextColor(-1);
+        l.setSingleLine(true);
+        l.setEllipsize(truncateAt);
+        l.setMaxLines(1);
+        l.setGravity(80);
+        linearLayout.addView(l, nqh.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.e = view;
+        view.setBackgroundDrawable(aje.L0(false));
+        addView(view, nqh.c(-1.0f, -1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.i0 = false;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    pVar.e0 = password;
-                    byte b2 = 1;
-                    if (!TwoStepVerificationActivity.j0(password, false)) {
-                        dl.u0(pVar.getParentActivity(), oo6.M0(2131743269, null), true);
-                        break;
-                    } else {
-                        TLRPC.PaymentForm paymentForm = pVar.G0;
-                        if (paymentForm != null && pVar.e0.has_password) {
-                            paymentForm.password_missing = false;
-                            paymentForm.can_save_credentials = true;
-                            pVar.Y0();
-                        }
-                        TwoStepVerificationActivity.n0(pVar.e0);
-                        p pVar2 = pVar.j0;
-                        if (pVar2 != null) {
-                            pVar2.Q0(pVar.e0);
-                        }
-                        if (!pVar.e0.has_password && pVar.h0 == null) {
-                            oh8 oh8Var = new oh8(pVar, b2);
-                            pVar.h0 = oh8Var;
-                            an.i3(oh8Var, 5000L);
-                            break;
-                        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                Paint paint = (Paint) this.e;
+                Paint paint2 = (Paint) this.d;
+                RectF rectF = nm.P;
+                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+                float M = nm.M(8.0f);
+                Paint paint3 = (Paint) this.c;
+                paint3.setColor(0);
+                float O = nm.O(1.0f);
+                float O2 = nm.O(0.33f);
+                ple pleVar = (ple) this.f;
+                paint3.setShadowLayer(O, 0.0f, O2, ro2.p(-16777216, (int) (pleVar.W1.getAlpha() * 27.0f)));
+                canvas.drawRoundRect(rectF, M, M, paint3);
+                gle gleVar = pleVar.C0;
+                dha dhaVar = (dha) this.b;
+                aje.H1(this, gleVar, dhaVar);
+                canvas.drawRoundRect(rectF, M, M, dhaVar.b(pleVar.W1.getAlpha(), 1));
+                if (pleVar.R1) {
+                    float f = pleVar.s1;
+                    if (f > 0.0f) {
+                        paint.setColor(ro2.p(-16777216, (int) (f * 255.0f * pleVar.t1)));
+                        canvas.drawRoundRect(rectF, M, M, paint);
                     }
+                }
+                paint2.setColor(520093695);
+                paint2.setAlpha((int) (pleVar.W1.getAlpha() * 30.0f));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Paint paint = ((vh8) this.f).e;
+                cg0 cg0Var = (cg0) this.b;
+                if (!cg0Var.getImageReceiver().D() || cg0Var.getImageReceiver().l1 != 1.0f) {
+                    paint.setColor(aje.v0(null, aje.R9, false));
+                    canvas.drawRect(0.0f, 0.0f, cg0Var.getMeasuredWidth(), cg0Var.getMeasuredHeight(), paint);
+                    break;
                 }
                 break;
             default:
-                pVar.E0(tLObject, tL_error);
+                super.onDraw(canvas);
                 break;
         }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public th8(ple pleVar, Activity activity) {
+        super(activity);
+        this.f = pleVar;
+        this.b = new dha(pleVar.a);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
     }
 }

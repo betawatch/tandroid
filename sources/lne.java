@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class lne extends kh3 {
-    public final /* synthetic */ pne F;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lne implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ one b;
 
-    public lne(pne pneVar) {
-        this.F = pneVar;
+    public /* synthetic */ lne(one oneVar, byte b) {
+        this.a = b;
+        this.b = oneVar;
     }
 
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        this.F.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.c();
     }
 }

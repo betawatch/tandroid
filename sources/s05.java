@@ -1,62 +1,39 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class s05 extends LinkedHashMap {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ byte a;
+public final class s05 {
+    public final List a;
+    public final boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s05(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher != null) {
-            matcher.reset(str);
-            return matcher;
+    public s05(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (list.isEmpty()) {
+            ji6.l("credentialOptions should not be empty");
+            throw null;
         }
-        Matcher matcher2 = pattern.matcher(str);
-        put(pattern, matcher2);
-        return matcher2;
-    }
-
-    @Override // java.util.LinkedHashMap
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
-            case 0:
-                if (size() > 4) {
+        if (list.size() > 1) {
+            List list2 = list;
+            int i = 0;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator it = list2.iterator();
+                while (it.hasNext()) {
+                    if ((((f43) it.next()) instanceof u05) && (i = i + 1) < 0) {
+                        throw new ArithmeticException("Count overflow has happened.");
+                    }
                 }
-                break;
-            case 1:
-                if (size() > 32) {
-                }
-                break;
-            case 2:
-                if (size() > 600) {
-                }
-                break;
-            case 3:
-                if (size() > 512) {
-                }
-                break;
-            case 4:
-                if (size() > 100) {
-                }
-                break;
-            default:
-                if (size() > 8192) {
-                }
-                break;
+            }
+            if (i > 0 && i != this.a.size()) {
+                ji6.l("Digital Credential Option cannot be used with other credential option.");
+                throw null;
+            }
+            for (f43 f43Var : this.a) {
+            }
         }
-        return false;
     }
 }

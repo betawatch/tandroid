@@ -1,46 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xwg extends o9f {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class xwg implements mz7 {
+    public static final xwg a = new xwg();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xwg(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
-    @Override // o9f
-    public final void P(Status status, u16 u16Var) {
-        switch (this.b) {
-            case 0:
-                break;
-            default:
-                status.getClass();
-                h7h.a(status, u16Var, this.c);
-                break;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // o9f
-    public final void f(Status status, hc4 hc4Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                h7h.a(status, hc4Var, this.c);
-                break;
-        }
-    }
-
-    private final void T(Status status, hc4 hc4Var) {
-    }
-
-    private final void U(Status status, u16 u16Var) {
+        throw null;
     }
 }

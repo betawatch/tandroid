@@ -1,341 +1,159 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.TextPaint;
-import android.view.MotionEvent;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.DataAutoDownloadActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l83 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-    public String f;
-    public final TextPaint h;
-    public float n;
-    public final RectF r;
-    public float s;
-    public k83 w;
+public final /* synthetic */ class l83 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public l83(Context context) {
-        super(context);
-        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint.Style style = Paint.Style.FILL;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint.setAlpha(q28.d4);
-        final byte b = 1;
-        paint.setAntiAlias(true);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setStyle(style);
-        paint2.setColor(-11420173);
-        paint2.setAlpha(q28.d4);
-        paint2.setAntiAlias(true);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.msg_photo_flip);
-        imageView.setBackgroundDrawable(fqd.d0(1090519039, 1, -1));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        final byte b2 = 0;
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: j83
-            public final /* synthetic */ l83 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                l83 l83Var = this.b;
-                switch (b3) {
-                    case 0:
-                        k83 k83Var = l83Var.w;
-                        if (k83Var != null) {
-                            l83Var.setMirrored(k83Var.a());
-                            break;
-                        }
-                        break;
-                    case 1:
-                        k83 k83Var2 = l83Var.w;
-                        if (k83Var2 != null) {
-                            k83Var2.b();
-                            break;
-                        }
-                        break;
-                    default:
-                        k83 k83Var3 = l83Var.w;
-                        if (k83Var3 != null) {
-                            l83Var.setRotated(k83Var3.d());
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        imageView.setOnLongClickListener(new yu(this, (byte) 3));
-        imageView.setContentDescription(oo6.M0(2131754835, null));
-        addView(imageView, hyg.e(70, 64, 19));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(R.drawable.msg_photo_cropfix);
-        imageView2.setBackgroundDrawable(fqd.d0(1090519039, 1, -1));
-        imageView2.setScaleType(scaleType);
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: j83
-            public final /* synthetic */ l83 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                l83 l83Var = this.b;
-                switch (b3) {
-                    case 0:
-                        k83 k83Var = l83Var.w;
-                        if (k83Var != null) {
-                            l83Var.setMirrored(k83Var.a());
-                            break;
-                        }
-                        break;
-                    case 1:
-                        k83 k83Var2 = l83Var.w;
-                        if (k83Var2 != null) {
-                            k83Var2.b();
-                            break;
-                        }
-                        break;
-                    default:
-                        k83 k83Var3 = l83Var.w;
-                        if (k83Var3 != null) {
-                            l83Var.setRotated(k83Var3.d());
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        imageView2.setVisibility(8);
-        imageView2.setContentDescription(oo6.M0(2131754918, null));
-        addView(imageView2, hyg.e(70, 64, 19));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(R.drawable.msg_photo_rotate);
-        imageView3.setBackgroundDrawable(fqd.d0(1090519039, 1, -1));
-        imageView3.setScaleType(scaleType);
-        final byte b3 = 2;
-        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: j83
-            public final /* synthetic */ l83 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                l83 l83Var = this.b;
-                switch (b32) {
-                    case 0:
-                        k83 k83Var = l83Var.w;
-                        if (k83Var != null) {
-                            l83Var.setMirrored(k83Var.a());
-                            break;
-                        }
-                        break;
-                    case 1:
-                        k83 k83Var2 = l83Var.w;
-                        if (k83Var2 != null) {
-                            k83Var2.b();
-                            break;
-                        }
-                        break;
-                    default:
-                        k83 k83Var3 = l83Var.w;
-                        if (k83Var3 != null) {
-                            l83Var.setRotated(k83Var3.d());
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        imageView3.setContentDescription(oo6.M0(2131754778, null));
-        addView(imageView3, hyg.e(70, 64, 21));
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(an.M(14.0f));
-        setWillNotDraw(false);
-        b(0.0f);
+    public /* synthetic */ l83(v61 v61Var, qqc qqcVar, int i, dz0[] dz0VarArr, wie wieVar, boolean[] zArr, Activity activity) {
+        this.c = v61Var;
+        this.d = qqcVar;
+        this.b = i;
+        this.e = dz0VarArr;
+        this.f = wieVar;
+        this.h = zArr;
+        this.n = activity;
     }
 
-    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
-        int M;
-        int i4;
-        int M2 = (int) ((i2 / 2.0f) - an.M(70.0f));
-        int cos = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
-        float abs = Math.abs(r8) / M2;
-        int min = Math.min(q28.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
-        if (z) {
-            paint = this.b;
-        }
-        Paint paint2 = paint;
-        paint2.setAlpha(min);
-        if (z) {
-            M = an.M(16.0f);
-            i4 = 4;
-        } else {
-            M = an.M(12.0f);
-            i4 = 2;
-        }
-        int i5 = i4 / 2;
-        canvas.drawRect(cos - i5, (i3 - M) / 2, cos + i5, (i3 + M) / 2, paint2);
-    }
-
-    public final void b(float f) {
-        this.n = f;
-        if (Math.abs(f) < 0.099d) {
-            f = Math.abs(f);
-        }
-        this.f = String.format("%.1fº", Float.valueOf(f));
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public float getRotation() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        float f = ((-this.n) * 2.0f) % 5.0f;
-        int floor = (int) Math.floor(r0 / 5.0f);
-        int i = 0;
-        while (true) {
-            Paint paint = this.b;
-            if (i >= 16) {
-                l83 l83Var = this;
-                Canvas canvas2 = canvas;
-                paint.setAlpha(q28.d4);
-                float M = (width - an.M(2.5f)) / 2;
-                RectF rectF = l83Var.r;
-                rectF.left = M;
-                rectF.top = g09.E(22.0f, height, 2);
-                rectF.right = (an.M(2.5f) + width) / 2;
-                rectF.bottom = (an.M(22.0f) + height) / 2;
-                canvas2.drawRoundRect(rectF, an.M(2.0f), an.M(2.0f), paint);
-                String str = l83Var.f;
-                TextPaint textPaint = l83Var.h;
-                canvas2.drawText(l83Var.f, (width - textPaint.measureText(str)) / 2.0f, an.M(14.0f), textPaint);
-                return;
-            }
-            Paint paint2 = this.a;
-            l83 l83Var2 = this;
-            Canvas canvas3 = canvas;
-            l83Var2.a(canvas3, i, f, width, height, i == floor || (i == 0 && floor == -1), (i < floor || (i == 0 && f < 0.0f)) ? paint : paint2);
-            int i2 = i;
-            if (i2 != 0) {
-                int i3 = -i2;
-                l83Var2.a(canvas3, i3, f, width, height, i3 == floor + 1, i3 > floor ? paint : paint2);
-            }
-            i = i2 + 1;
-            this = l83Var2;
-            canvas = canvas3;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), an.M(400.0f)), TLObject.FLAG_30), i2);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        if (actionMasked == 0) {
-            this.s = x;
-            k83 k83Var = this.w;
-            if (k83Var != null) {
-                k83Var.e();
-                return true;
-            }
-        } else {
-            if (actionMasked == 1 || actionMasked == 3) {
-                k83 k83Var2 = this.w;
-                if (k83Var2 != null) {
-                    k83Var2.c();
-                }
-                an.k2(String.format("%.1f°", Float.valueOf(this.n)));
-                return true;
-            }
-            if (actionMasked == 2) {
-                float y = uwb.y(this.n, (float) ((((this.s - x) / an.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
-                if (Build.VERSION.SDK_INT >= 27) {
-                    try {
-                        if ((Math.abs(y - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(y - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
-                            performHapticFeedback(3, 1);
-                        } else if (Math.floor(this.n / 2.5f) != Math.floor(y / 2.5f)) {
-                            an.c4(this);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        JSONObject jSONObject = null;
+        int i = this.b;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                ((DataAutoDownloadActivity) obj6).w0((ufe) obj5, (ufe[]) obj4, this.b, (rs6[]) obj3, (xfe[]) obj2, (AnimatorSet[]) obj, view);
+                break;
+            case 1:
+                h2e h2eVar = (h2e) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                dz0 dz0Var = (dz0) obj3;
+                v61 v61Var = (v61) obj2;
+                hx0 hx0Var = (hx0) obj;
+                if (!((v61) obj6).U) {
+                    if (h2eVar != null && !TextUtils.isEmpty(h2eVar.url)) {
+                        if (!v61Var.U) {
+                            v61Var.setLoading(true);
+                            if (hx0Var != null) {
+                                boolean z = hx0.U0;
+                                try {
+                                    jSONObject = new JSONObject();
+                                } catch (Exception unused) {
+                                }
+                                hx0Var.v("oauth_result_failed", jSONObject);
+                            }
+                            bwd bwdVar = new bwd();
+                            bwdVar.url = h2eVar.url;
+                            ConnectionsManager.getInstance(i).sendRequestTyped(bwdVar, new lc((byte) 0), new yf7(zArr, dz0Var, (byte) 5));
+                            break;
                         }
-                    } catch (Exception unused) {
+                    } else {
+                        zArr[0] = true;
+                        dz0Var.dismiss();
+                        break;
                     }
                 }
-                if (Math.abs(y - this.n) > 0.001d) {
-                    if (Math.abs(y) < 0.05d) {
-                        y = 0.0f;
+                break;
+            case 2:
+                v61 v61Var2 = (v61) obj6;
+                qqc qqcVar = (qqc) obj5;
+                dz0[] dz0VarArr = (dz0[]) obj4;
+                wie wieVar = (wie) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                Activity activity = (Activity) obj;
+                if (!v61Var2.U) {
+                    v61Var2.setLoading(true);
+                    if (qqcVar.chat_invite_hash == null) {
+                        if (qqcVar.invoice_slug != null) {
+                            zArr2[0] = true;
+                            e21.t(activity, Uri.parse("https://t.me/$" + qqcVar.invoice_slug), true, false, false, new u6b(v61Var2), null, false, true, false, false);
+                            break;
+                        }
+                    } else {
+                        qvd qvdVar = new qvd();
+                        qvdVar.hash = qqcVar.chat_invite_hash;
+                        int i2 = this.b;
+                        ConnectionsManager.getInstance(i2).sendRequest(qvdVar, new vv0(v61Var2, dz0VarArr, wieVar, i2, qvdVar));
+                        break;
                     }
-                    b(y);
-                    k83 k83Var3 = this.w;
-                    if (k83Var3 != null) {
-                        k83Var3.f(this.n);
-                    }
-                    this.s = x;
                 }
-            }
+                break;
+            default:
+                boolean[] zArr3 = (boolean[]) obj6;
+                fs7[] fs7VarArr = (fs7[]) obj5;
+                wie wieVar2 = (wie) obj4;
+                vxa vxaVar = (vxa) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
+                String str = (String) obj;
+                if (!zArr3[0]) {
+                    zArr3[0] = true;
+                    ew0 ew0Var = new ew0(zArr3, fs7VarArr, wieVar2, vxaVar, (byte) 17);
+                    if (!wallettransaction.comment_encrypted_preparing) {
+                        c F = c.F(i);
+                        String str2 = wallettransaction.comment;
+                        c.V("decrypting transaction comment");
+                        F.H(true, false, false, new p(F, ew0Var, str, str2));
+                        break;
+                    } else {
+                        ew0Var.a(wallettransaction.comment, null);
+                        break;
+                    }
+                }
+                break;
         }
-        return true;
     }
 
-    public void setAspectLock(boolean z) {
-        this.c.setColorFilter(z ? new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY) : null);
+    public /* synthetic */ l83(v61 v61Var, h2e h2eVar, boolean[] zArr, dz0 dz0Var, v61 v61Var2, hx0 hx0Var, int i) {
+        this.c = v61Var;
+        this.d = h2eVar;
+        this.e = zArr;
+        this.f = dz0Var;
+        this.h = v61Var2;
+        this.n = hx0Var;
+        this.b = i;
     }
 
-    public void setListener(k83 k83Var) {
-        this.w = k83Var;
+    public /* synthetic */ l83(DataAutoDownloadActivity dataAutoDownloadActivity, ufe ufeVar, ufe[] ufeVarArr, int i, rs6[] rs6VarArr, xfe[] xfeVarArr, AnimatorSet[] animatorSetArr) {
+        this.c = dataAutoDownloadActivity;
+        this.d = ufeVar;
+        this.e = ufeVarArr;
+        this.b = i;
+        this.f = rs6VarArr;
+        this.h = xfeVarArr;
+        this.n = animatorSetArr;
     }
 
-    public void setMirrored(boolean z) {
-        this.e.setColorFilter(z ? new PorterDuffColorFilter(fqd.v0(null, fqd.ig, false), PorterDuff.Mode.MULTIPLY) : null);
-    }
-
-    public void setRotated(boolean z) {
-        this.d.setColorFilter(z ? new PorterDuffColorFilter(fqd.v0(null, fqd.ig, false), PorterDuff.Mode.MULTIPLY) : null);
-    }
-
-    public void setFreeform(boolean z) {
+    public /* synthetic */ l83(boolean[] zArr, fs7[] fs7VarArr, wie wieVar, vxa vxaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
+        this.c = zArr;
+        this.d = fs7VarArr;
+        this.e = wieVar;
+        this.f = vxaVar;
+        this.h = wallettransaction;
+        this.b = i;
+        this.n = str;
     }
 }

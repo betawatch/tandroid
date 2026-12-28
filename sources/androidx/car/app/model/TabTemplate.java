@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class TabTemplate implements omd {
+public class TabTemplate implements jfe {
     private final String mActiveTabContentId;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
-    private final bkd mTabCallbackDelegate;
+    private final cde mTabCallbackDelegate;
     private final TabContents mTabContents;
     private final List<Tab> mTabs;
 
@@ -46,10 +46,10 @@ public class TabTemplate implements omd {
         return action;
     }
 
-    public bkd getTabCallbackDelegate() {
-        bkd bkdVar = this.mTabCallbackDelegate;
-        Objects.requireNonNull(bkdVar);
-        return bkdVar;
+    public cde getTabCallbackDelegate() {
+        cde cdeVar = this.mTabCallbackDelegate;
+        Objects.requireNonNull(cdeVar);
+        return cdeVar;
     }
 
     public TabContents getTabContents() {
@@ -75,7 +75,7 @@ public class TabTemplate implements omd {
         return "TabTemplate";
     }
 
-    public TabTemplate(dkd dkdVar) {
+    public TabTemplate(ede edeVar) {
         throw null;
     }
 }

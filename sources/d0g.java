@@ -1,277 +1,115 @@
 // default package
 
-import android.graphics.Color;
-import org.telegram.tgnet.TLObject;
+import android.os.Build;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class d0g {
-    public static jo0 a(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 28);
-        jo0Var.f(385875968, 402653183);
-        jo0Var.e(385875968, 402653183);
-        jo0Var.d(285212672, 83886079);
-        float O = an.O(2.0f);
-        float O2 = an.O(0.33333334f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(0.4f);
-        float O4 = an.O(0.4f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class d0g {
+    public static final g0g b;
+    public final g0g a;
+
+    static {
+        int i = Build.VERSION.SDK_INT;
+        b = (i >= 34 ? new vzf() : i >= 30 ? new uzf() : i >= 29 ? new tzf() : new szf()).b().a.a().a.b().a.c();
     }
 
-    public static jo0 b(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new ko0(bqdVar, (byte) 0);
-        jo0Var.f(-1, 687865855);
-        jo0Var.e(-1, 352321535);
-        jo0Var.d(TLObject.FLAG_29, 0);
-        float O = an.O(0.5f);
-        float O2 = an.O(0.5f);
-        jo0Var.f = O;
-        jo0Var.h = O2;
-        return jo0Var;
+    public d0g(g0g g0gVar) {
+        this.a = g0gVar;
     }
 
-    public static jo0 c(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 25);
-        float O = an.O(0.5f);
-        float O2 = an.O(0.5f);
-        jo0Var.f = O;
-        jo0Var.h = O2;
-        return jo0Var;
+    public g0g a() {
+        return this.a;
     }
 
-    public static boolean d(int i, bqd bqdVar) {
-        boolean a = bqdVar != null ? bqdVar.a() : fqd.I.o();
-        boolean f = pwa.f();
-        if (f && !a && wp7.w1(i).r4.S.f) {
-            f = false;
+    public g0g b() {
+        return this.a;
+    }
+
+    public g0g c() {
+        return this.a;
+    }
+
+    public rs3 e() {
+        return null;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (f && a && wp7.w1(i).r4.T.f) {
+        if (!(obj instanceof d0g)) {
             return false;
         }
-        return f;
+        d0g d0gVar = (d0g) obj;
+        return o() == d0gVar.o() && n() == d0gVar.n() && Objects.equals(k(), d0gVar.k()) && Objects.equals(i(), d0gVar.i()) && Objects.equals(e(), d0gVar.e());
     }
 
-    public static jo0 e(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 15);
-        jo0Var.f(-1, 687865855);
-        jo0Var.e(-1, 352321535);
-        jo0Var.d(TLObject.FLAG_30, 0);
-        float O = an.O(3.6666667f);
-        float O2 = an.O(0.6666667f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(0.5f);
-        float O4 = an.O(0.5f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
+    public dx5 f(int i) {
+        return dx5.e;
     }
 
-    public static jo0 f(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 17);
-        jo0Var.f(687865855, 687865855);
-        jo0Var.e(352321535, 352321535);
-        jo0Var.d(TLObject.FLAG_29, 0);
-        float O = an.O(3.3333333f);
-        float O2 = an.O(0.6666667f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(1.0f);
-        float O4 = an.O(0.6666667f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
-    }
-
-    public static jo0 g(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 27);
-        jo0Var.f(285212672, 117440511);
-        jo0Var.e(TLObject.FLAG_29, 301989887);
-        jo0Var.d(TLObject.FLAG_29, 83886079);
-        float O = an.O(2.667f);
-        float O2 = an.O(0.85f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(0.4f);
-        float O4 = an.O(0.4f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
-    }
-
-    public static jo0 h(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 16);
-        jo0Var.f(1157627903, 0);
-        jo0Var.e(587202559, 0);
-        jo0Var.d(939524096, 0);
-        jo0Var.n = an.O(3.5f);
-        jo0Var.r = 0.0f;
-        float O = an.O(0.6666667f);
-        float O2 = an.O(0.6666667f);
-        jo0Var.f = O;
-        jo0Var.h = O2;
-        return jo0Var;
-    }
-
-    public static jo0 i(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 14);
-        jo0Var.f(687865855, 687865855);
-        jo0Var.e(352321535, 352321535);
-        float O = an.O(0.6666667f);
-        float O2 = an.O(0.6666667f);
-        jo0Var.f = O;
-        jo0Var.h = O2;
-        return jo0Var;
-    }
-
-    public static jo0 j(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 29);
-        jo0Var.f(-1, 553648127);
-        jo0Var.e(0, 553648127);
-        jo0Var.d(1207959552, 83886079);
-        jo0Var.n = an.O(0.6666667f);
-        jo0Var.r = 0.0f;
-        float O = an.O(0.67f);
-        float O2 = an.O(0.67f);
-        jo0Var.f = O;
-        jo0Var.h = O2;
-        return jo0Var;
-    }
-
-    public static jo0 k(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 26);
-        jo0Var.f(1157627903, 0);
-        jo0Var.e(587202559, 0);
-        jo0Var.d(637534208, 0);
-        jo0Var.n = an.O(4.0f);
-        jo0Var.r = 0.0f;
-        float O = an.O(0.6666667f);
-        float O2 = an.O(0.6666667f);
-        jo0Var.f = O;
-        jo0Var.h = O2;
-        return jo0Var;
-    }
-
-    public static jo0 l(int i, int i2, bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new uf(i, (byte) 2);
-        jo0Var.f(-1, 553648127);
-        jo0Var.e(-1, 352321535);
-        jo0Var.d(i2, 0);
-        float O = an.O(8.0f);
-        float O2 = an.O(2.3333333f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(0.55f);
-        float O4 = an.O(0.55f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
-    }
-
-    public static jo0 m(bqd bqdVar) {
-        return l(fqd.U6, 372454195, bqdVar);
-    }
-
-    public static int n(float f, int i, int i2) {
-        float a = lzg.a(f, 0.0f, 1.0f);
-        if (a <= 0.0f) {
-            return 0;
+    public dx5 g(int i) {
+        if ((i & 8) == 0) {
+            return dx5.e;
         }
-        if (a >= 1.0f) {
-            return Color.argb(q28.d4, Color.red(i2), Color.green(i2), Color.blue(i2));
-        }
-        int red = Color.red(i);
-        int green = Color.green(i);
-        int blue = Color.blue(i);
-        float f2 = 1.0f - a;
-        return Color.argb(lzg.b(Math.round(a * 255.0f), 0, q28.d4), lzg.b(Math.round((Color.red(i2) - (red * f2)) / a), 0, q28.d4), lzg.b(Math.round((Color.green(i2) - (green * f2)) / a), 0, q28.d4), lzg.b(Math.round((Color.blue(i2) - (blue * f2)) / a), 0, q28.d4));
+        ji6.l("Unable to query the maximum insets for IME");
+        return null;
     }
 
-    public static jo0 o(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 18);
-        jo0Var.f(285212672, 117440511);
-        jo0Var.e(TLObject.FLAG_29, 301989887);
-        jo0Var.d(TLObject.FLAG_29, 83886079);
-        float O = an.O(2.667f);
-        float O2 = an.O(0.85f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(0.4f);
-        float O4 = an.O(0.4f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
+    public dx5 h() {
+        return k();
     }
 
-    public static mo0 p(bqd bqdVar) {
-        mo0 mo0Var = new mo0(bqdVar, bqdVar);
-        mo0Var.e = new ko0(bqdVar, (byte) 2);
-        mo0Var.f(-1, 553648127);
-        mo0Var.e(-1, 352321535);
-        mo0Var.d(TLObject.FLAG_29, 0);
-        float O = an.O(0.55f);
-        float O2 = an.O(0.55f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
     }
 
-    public static jo0 q(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new lo0((byte) 0);
-        jo0Var.f(0, 0);
-        jo0Var.e(0, 0);
-        jo0Var.d(0, 0);
-        jo0Var.n = 0.0f;
-        jo0Var.r = 0.0f;
-        jo0Var.f = 0.0f;
-        jo0Var.h = 0.0f;
-        return jo0Var;
+    public dx5 i() {
+        return dx5.e;
     }
 
-    public static jo0 r(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new ko0(bqdVar, (byte) 1);
-        jo0Var.f(0, 0);
-        jo0Var.e(0, 0);
-        jo0Var.d(0, 0);
-        jo0Var.n = 0.0f;
-        jo0Var.r = 0.0f;
-        jo0Var.f = 0.0f;
-        jo0Var.h = 0.0f;
-        return jo0Var;
+    public dx5 j() {
+        return k();
     }
 
-    public static jo0 s(bqd bqdVar) {
-        jo0 jo0Var = new jo0(bqdVar);
-        jo0Var.e = new yz((byte) 19);
-        jo0Var.f(285212672, 117440511);
-        jo0Var.e(TLObject.FLAG_29, 301989887);
-        jo0Var.d(TLObject.FLAG_29, 83886079);
-        float O = an.O(1.75f);
-        float O2 = an.O(0.6f);
-        jo0Var.n = O;
-        jo0Var.r = O2;
-        float O3 = an.O(0.4f);
-        float O4 = an.O(0.4f);
-        jo0Var.f = O3;
-        jo0Var.h = O4;
-        return jo0Var;
+    public dx5 k() {
+        return dx5.e;
+    }
+
+    public dx5 l() {
+        return k();
+    }
+
+    public g0g m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
+        return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(dx5[] dx5VarArr) {
+    }
+
+    public void r(g0g g0gVar) {
+    }
+
+    public void s(dx5 dx5Var) {
+    }
+
+    public void t(int i) {
     }
 }

@@ -1,71 +1,39 @@
 // default package
 
-import java.util.Iterator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class d9a extends g9a implements Iterator {
-    public e9a a;
-    public e9a b;
-    public final /* synthetic */ byte c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class d9a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f9a b;
 
-    public d9a(e9a e9aVar, e9a e9aVar2, byte b) {
-        this.c = b;
-        this.a = e9aVar2;
-        this.b = e9aVar;
+    public /* synthetic */ d9a(f9a f9aVar, byte b) {
+        this.a = b;
+        this.b = f9aVar;
     }
 
-    @Override // g9a
-    public final void a(e9a e9aVar) {
-        e9a e9aVar2;
-        e9a e9aVar3 = this.a;
-        e9a e9aVar4 = null;
-        if (e9aVar3 == e9aVar && e9aVar == this.b) {
-            this.b = null;
-            this.a = null;
-            e9aVar3 = null;
-        }
-        e9a e9aVar5 = e9aVar3;
-        if (e9aVar3 == e9aVar) {
-            switch (this.c) {
-                case 0:
-                    e9aVar2 = e9aVar3.d;
-                    break;
-                default:
-                    e9aVar2 = e9aVar3.c;
-                    break;
-            }
-            e9aVar5 = e9aVar2;
-            this.a = e9aVar5;
-        }
-        e9a e9aVar6 = this.b;
-        if (e9aVar6 == e9aVar) {
-            if (e9aVar6 != e9aVar5 && e9aVar5 != null) {
-                e9aVar4 = b(e9aVar6);
-            }
-            this.b = e9aVar4;
-        }
-    }
-
-    public final e9a b(e9a e9aVar) {
-        switch (this.c) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        f9a f9aVar = this.b;
+        switch (b) {
             case 0:
-                return e9aVar.c;
+                super.onAnimationEnd(animator);
+                f9aVar.K = null;
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                f9aVar.K = null;
+                break;
             default:
-                return e9aVar.d;
+                super.onAnimationEnd(animator);
+                f9aVar.P = 0.0f;
+                f9aVar.K = null;
+                f9aVar.O = false;
+                f9aVar.d(true, false);
+                break;
         }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != null;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        e9a e9aVar = this.b;
-        e9a e9aVar2 = this.a;
-        this.b = (e9aVar == e9aVar2 || e9aVar2 == null) ? null : b(e9aVar);
-        return e9aVar;
     }
 }

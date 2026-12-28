@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class pc0 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public pc0(String str, String str2, String str3) {
-        if (str == null) {
-            j9f.i("Null crashlyticsInstallId");
-            throw null;
-        }
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public pc0(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     public final boolean equals(Object obj) {
@@ -23,35 +19,27 @@ public final class pc0 {
         }
         if (obj instanceof pc0) {
             pc0 pc0Var = (pc0) obj;
-            if (this.a.equals(pc0Var.a)) {
-                String str = pc0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = pc0Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
-                }
+            if (this.a == pc0Var.a && this.b == pc0Var.b && this.c == pc0Var.c) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        String str2 = this.c;
-        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
+        long j = this.a;
+        long j2 = this.b;
+        int i = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        long j3 = this.c;
+        return i ^ ((int) ((j3 >>> 32) ^ j3));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
         sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
+        sb.append(", elapsedRealtime=");
         sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return w50.k(sb, this.c, "}");
+        sb.append(", uptimeMillis=");
+        return ss6.r(sb, this.c, "}");
     }
 }

@@ -1,26 +1,95 @@
 // default package
 
-import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class i9h {
-    public static c9h a;
+public final class i9h extends u6h {
+    public static final Object[] I;
+    public static final i9h J;
+    public final transient int H;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(an.M(f), an.M(f2), an.M(f3), an.M(f4));
+    static {
+        Object[] objArr = new Object[0];
+        I = objArr;
+        J = new i9h(0, 0, 0, objArr, objArr);
     }
 
-    public static synchronized x7h b(m6h m6hVar) {
-        x7h x7hVar;
-        synchronized (i9h.class) {
-            c9h c9hVar = a;
-            if (c9hVar == null) {
-                c9hVar = new c9h((byte) 0);
-                a = c9hVar;
+    public i9h(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 5);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.H = i3;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int a = m6i.a(obj.hashCode());
+                while (true) {
+                    int i = a & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    a = i + 1;
+                }
             }
-            x7hVar = (x7h) c9hVar.c(m6hVar);
         }
-        return x7hVar;
+        return false;
+    }
+
+    @Override // u6h, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.w;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        y5h y5hVar = this.n;
+        if (y5hVar == null) {
+            y5hVar = y5h.z(this.H, this.s);
+            this.n = y5hVar;
+        }
+        return y5hVar.listIterator(0);
+    }
+
+    @Override // u1g
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.H;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // u1g
+    public final int q() {
+        return this.H;
+    }
+
+    @Override // u1g
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.H;
+    }
+
+    @Override // u1g
+    public final Object[] x() {
+        return this.s;
     }
 }

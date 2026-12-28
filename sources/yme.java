@@ -1,11 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface yme {
-    void a(int i);
+public final class yme extends cne {
+    @Override // cne
+    public final int b(Object obj) {
+        return -1;
+    }
 
-    void b(float f, int i, int i2);
+    @Override // cne
+    public final zme f(int i, zme zmeVar, boolean z) {
+        throw new IndexOutOfBoundsException();
+    }
 
-    void c(int i);
+    @Override // cne
+    public final int h() {
+        return 0;
+    }
+
+    @Override // cne
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override // cne
+    public final int o() {
+        return 0;
+    }
 }

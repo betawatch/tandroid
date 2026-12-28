@@ -1,164 +1,271 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qi7 extends FrameLayout implements m28, ypd {
-    public static final ni7 n;
-    public static final ni7 r;
-    public final int a;
-    public final vg0 b;
-    public final j4b c;
-    public final TextView d;
-    public final je0 e;
-    public final lkb f;
-    public TLObject h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qi7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ gj7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    static {
-        int i = fqd.s6;
-        n = new ni7(R.drawable.msg_mini_checks, i);
-        r = new ni7(R.drawable.mini_checklist_done_outline, i);
+    public qi7(gj7 gj7Var, long j) {
+        this.h = gj7Var;
+        this.a = j;
     }
 
-    public qi7(Context context) {
-        super(context);
-        this.a = aee.w0;
-        this.e = new je0((bqd) null);
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        vg0Var.setRoundRadius(an.M(18.0f));
-        j4b j4bVar = new j4b(context);
-        this.c = j4bVar;
-        j4bVar.setTextSize(16);
-        j4bVar.setEllipsizeByGradient(!oo6.a0);
-        j4bVar.setImportantForAccessibility(2);
-        hrd.W(j4bVar, fqd.y8, null);
-        j4bVar.setGravity(oo6.a0 ? 5 : 3);
-        this.f = new lkb(this);
-        j4bVar.setDrawablePadding(an.M(3.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setImportantForAccessibility(2);
-        hrd.X(textView, fqd.s6, null);
-        textView.setGravity(oo6.a0 ? 5 : 3);
-        if (oo6.a0) {
-            addView(vg0Var, hyg.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-            addView(j4bVar, hyg.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
-            addView(textView, hyg.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
-        } else {
-            addView(vg0Var, hyg.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
-            addView(j4bVar, hyg.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
-            addView(textView, hyg.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
         }
-    }
-
-    public final void a(TLObject tLObject, int i, boolean z) {
-        this.h = tLObject;
-        nn a = this.f.a(tLObject, fqd.v0(null, fqd.t9, false), false);
-        j4b j4bVar = this.c;
-        j4bVar.i(a);
-        if (tLObject != null) {
-            je0 je0Var = this.e;
-            je0Var.o(tLObject);
-            this.b.m(mz5.m(this.a, 1, tLObject), "50_50", je0Var, tLObject);
-            j4bVar.l(a03.o(tLObject), false);
+        if (i2 == this.g && i == this.f) {
+            return;
         }
-        TextView textView = this.d;
-        if (i <= 0) {
-            textView.setVisibility(8);
-            j4bVar.setTranslationY(an.M(9.0f));
-        } else {
-            textView.setText(TextUtils.concat((z ? r : n).a(getContext(), null), oo6.O(i)));
-            textView.setVisibility(0);
-            j4bVar.setTranslationY(0.0f);
-        }
-    }
+        final byte b = 1;
+        this.e = true;
+        this.f = i;
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        gj7 gj7Var = this.h;
+        if (j < 0) {
+            n2e n2eVar = new n2e();
+            n2eVar.filter = new bgc((byte) 0);
+            n2eVar.add_offset = i;
+            n2eVar.limit = i2;
+            n2eVar.offset_id = 0;
+            n2eVar.q = "";
+            n2eVar.peer = gj7Var.n1(j);
+            gj7Var.getConnectionsManager().sendRequest(n2eVar, new RequestDelegate(this) { // from class: pi7
+                public final /* synthetic */ qi7 b;
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.t9));
-    }
+                {
+                    this.b = this;
+                }
 
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == q28.v5) {
-            TLRPC.User user = (TLRPC.User) objArr[0];
-            TLObject tLObject = this.h;
-            TLRPC.User user2 = tLObject instanceof TLRPC.User ? (TLRPC.User) tLObject : null;
-            if (user2 == null || user == null || user2.id != user.id) {
-                return;
-            }
-            this.h = user;
-            this.c.i(this.f.a(user, fqd.v0(null, fqd.t9, false), true));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.a.a();
-        q28.f(this.a).b(this, q28.v5);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a.b();
-        q28.f(this.a).n(this, q28.v5);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        String a0 = oo6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
-        TextView textView = this.d;
-        if (textView.getVisibility() == 0) {
-            StringBuilder l = w50.l(a0, " ");
-            l.append((Object) textView.getText());
-            a0 = l.toString();
-        }
-        accessibilityNodeInfo.setText(a0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(48.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        lkb lkbVar = this.f;
-        if (lkbVar != null) {
-            try {
-                nn nnVar = lkbVar.a;
-                if (nnVar != null) {
-                    int v0 = fqd.v0(null, fqd.t9, false);
-                    Integer num = nnVar.J;
-                    if (num == null || num.intValue() == v0) {
-                        return;
-                    }
-                    nnVar.k(Integer.valueOf(v0));
-                    j4b j4bVar = this.c;
-                    if (j4bVar != null) {
-                        j4bVar.invalidate();
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                wgd wgdVar = (wgd) tLObject;
+                                qi7 qi7Var = this.b;
+                                qi7Var.h.getMessagesStorage().r1(wgdVar.users, null, true, true);
+                                nm.h3(new ir1(qi7Var, wgdVar, i, i2, (byte) 8));
+                                break;
+                            }
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                pcd pcdVar = (pcd) tLObject;
+                                qi7 qi7Var2 = this.b;
+                                qi7Var2.h.getMessagesStorage().r1(pcdVar.users, pcdVar.chats, true, true);
+                                nm.h3(new ir1(qi7Var2, pcdVar, i, i2, (byte) 9));
+                                break;
+                            }
+                            break;
                     }
                 }
-            } catch (Exception e) {
-                lk4.g(e, true);
+            });
+            return;
+        }
+        qzc b22 = gj7Var.b2(Long.valueOf(j));
+        if (b22 == null) {
+            this.e = false;
+            return;
+        }
+        b9e b9eVar = new b9e();
+        b9eVar.offset = i;
+        b9eVar.limit = i2;
+        b9eVar.max_id = 0L;
+        b9eVar.user_id = gj7Var.u1(b22);
+        gj7Var.getConnectionsManager().sendRequest(b9eVar, new RequestDelegate(this) { // from class: pi7
+            public final /* synthetic */ qi7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            wgd wgdVar = (wgd) tLObject;
+                            qi7 qi7Var = this.b;
+                            qi7Var.h.getMessagesStorage().r1(wgdVar.users, null, true, true);
+                            nm.h3(new ir1(qi7Var, wgdVar, i, i2, (byte) 8));
+                            break;
+                        }
+                        break;
+                    default:
+                        if (tL_error == null) {
+                            pcd pcdVar = (pcd) tLObject;
+                            qi7 qi7Var2 = this.b;
+                            qi7Var2.h.getMessagesStorage().r1(pcdVar.users, pcdVar.chats, true, true);
+                            nm.h3(new ir1(qi7Var2, pcdVar, i, i2, (byte) 9));
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 > 0) {
+                        a(i, i2);
+                        return;
+                    }
+                    return;
+                }
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
+                }
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
+                return;
             }
         }
+    }
+
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(yv7.k3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, wgd wgdVar) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(wgdVar.count, wgdVar.photos.size());
+        wgdVar.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= wgdVar.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != wgdVar.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < wgdVar.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= wgdVar.photos.size()) ? null : wgdVar.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < wgdVar.photos.size(); i7++) {
+                arrayList.set(i + i7, wgdVar.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(yv7.k3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(yv7.k3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.b(new oi7(this, (byte) 1));
     }
 }

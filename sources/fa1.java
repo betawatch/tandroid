@@ -1,27 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class fa1 extends oa {
-    public final byte d;
-    public final ArrayList e = new ArrayList();
+public final /* synthetic */ class fa1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ za1 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fa1(int i) {
-        this.d = i;
+    public /* synthetic */ fa1(za1 za1Var, byte b) {
+        this.a = b;
+        this.b = za1Var;
     }
 
-    public abstract void F();
-
-    @Override // un9
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        return ((ma1) this.e.get(i)).a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        za1 za1Var = this.b;
+        switch (b) {
+            case 0:
+                za1Var.t0(false);
+                break;
+            default:
+                za1Var.k0();
+                break;
+        }
     }
 }

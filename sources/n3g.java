@@ -1,13 +1,80 @@
 // default package
 
-import java.util.logging.Logger;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class n3g {
-    public static final /* synthetic */ int a = 0;
+public final class n3g implements z3g {
+    public final b4g a;
 
-    static {
-        Logger.getLogger(n3g.class.getName());
+    public n3g(b4g b4gVar) {
+        this.a = b4gVar;
+    }
+
+    @Override // z3g
+    public final void M(int i) {
+        b4g b4gVar = this.a;
+        b4gVar.h();
+        b4gVar.p.I(i);
+    }
+
+    @Override // z3g
+    public final ji0 e(ji0 ji0Var) {
+        b4g b4gVar = this.a;
+        try {
+            w3g w3gVar = b4gVar.o;
+            v37 v37Var = w3gVar.Q;
+            ((Set) v37Var.b).add(ji0Var);
+            ji0Var.g.set((u4g) v37Var.c);
+            kp kpVar = ji0Var.o;
+            p75 p75Var = (p75) w3gVar.I.get(kpVar);
+            dvh.i(p75Var, "Appropriate Api was not requested.");
+            if (!p75Var.q() && b4gVar.i.containsKey(kpVar)) {
+                ji0Var.o(new Status(17, null, null, null));
+                return ji0Var;
+            }
+            try {
+                ji0Var.n(p75Var);
+            } catch (DeadObjectException e) {
+                ji0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                ji0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return ji0Var;
+        } catch (DeadObjectException unused) {
+            m3g m3gVar = new m3g(this, this);
+            u3g u3gVar = b4gVar.e;
+            u3gVar.sendMessage(u3gVar.obtainMessage(1, m3gVar));
+            return ji0Var;
+        }
+    }
+
+    @Override // z3g
+    public final boolean j0() {
+        b4g b4gVar = this.a;
+        b4gVar.o.getClass();
+        b4gVar.h();
+        return true;
+    }
+
+    @Override // z3g
+    public final void d() {
+    }
+
+    @Override // z3g
+    public final void q0() {
+    }
+
+    @Override // z3g
+    public final void i(Bundle bundle) {
+    }
+
+    @Override // z3g
+    public final void p0(vu2 vu2Var, mp mpVar, boolean z) {
     }
 }

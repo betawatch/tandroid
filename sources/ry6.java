@@ -1,63 +1,10 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class ry6 extends ReplacementSpan {
-    public static final /* synthetic */ int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
-
-    public ry6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
-    }
-
-    public static ry6 a(String str, int i, float f) {
-        kc6 a;
-        if (str == null || str.isEmpty() || (a = kc6.a(str, f, true)) == null) {
-            return null;
-        }
-        return new ry6(str, a.a, a.b, a.c, i, a.d);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
-        }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
-        }
-        return this.c;
-    }
+public final class ry6 {
+    public final ArrayList a = new ArrayList();
+    public Integer b;
 }

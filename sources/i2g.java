@@ -1,30 +1,31 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class i2g {
-    public static t31 a(int i, r31 r31Var, int i2) {
-        int i3 = i2 & 2;
-        r31 r31Var2 = r31.a;
-        if (i3 != 0) {
-            r31Var = r31Var2;
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        i2g.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (i == -2) {
-            if (r31Var != r31Var2) {
-                return new fx2(1, r31Var);
-            }
-            vh1.p.getClass();
-            return new t31(uh1.b);
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(emb.j(dataAvail, "Parcel data not fully consumed, unread size: "));
         }
-        if (i != -1) {
-            return i != 0 ? i != Integer.MAX_VALUE ? r31Var == r31Var2 ? new t31(i) : new fx2(i, r31Var) : new t31(ConnectionsManager.DEFAULT_DATACENTER_ID) : r31Var == r31Var2 ? new t31(0) : new fx2(1, r31Var);
-        }
-        if (r31Var == r31Var2) {
-            return new fx2(1, r31.b);
-        }
-        no6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-        return null;
     }
 }

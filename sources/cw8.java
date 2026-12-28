@@ -1,48 +1,43 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cw8 implements Handler.Callback {
-    public final s63 a;
-    public final vv6 b;
-    public va3 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = ufe.r(this);
-    public final qt c = new qt((byte) 1);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cw8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public cw8(va3 va3Var, vv6 vv6Var, s63 s63Var) {
-        this.f = va3Var;
-        this.b = vv6Var;
-        this.a = s63Var;
+    public /* synthetic */ cw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            aw8 aw8Var = (aw8) message.obj;
-            long j = aw8Var.a;
-            long j2 = aw8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            }
-            if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.V = true;
+                break;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                break;
+            default:
+                privacySettingsActivity.getClass();
+                u31 u31Var = new u31(privacySettingsActivity.getParentActivity(), null);
+                u31Var.h(R.raw.email_check_inbox, new String[0]);
+                u31Var.b.setText(ki6.M0(2131742157, null));
+                n41.g(privacySettingsActivity, u31Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.M0();
+                break;
         }
-        return true;
     }
 }

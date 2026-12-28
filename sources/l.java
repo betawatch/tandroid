@@ -1,10 +1,8 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_aicompose;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l implements ege {
+public final /* synthetic */ class l implements d8f {
     public final /* synthetic */ byte a;
     public final /* synthetic */ a1 b;
     public final /* synthetic */ z0 c;
@@ -15,7 +13,7 @@ public final /* synthetic */ class l implements ege {
         this.c = z0Var;
     }
 
-    @Override // ege
+    @Override // d8f
     public final void a(Object obj) {
         byte b = this.a;
         z0 z0Var = this.c;
@@ -29,10 +27,10 @@ public final /* synthetic */ class l implements ege {
                 }
                 break;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if (a1Var.o2 != aiComposeTone) {
-                    z0Var.d(aiComposeTone, true);
-                    a1Var.m1(aiComposeTone);
+                lpb lpbVar = (lpb) obj;
+                if (a1Var.o2 != lpbVar) {
+                    z0Var.d(lpbVar, true);
+                    a1Var.m1(lpbVar);
                     break;
                 }
                 break;

@@ -1,149 +1,243 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.LaunchActivity;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vk5 extends j4b {
-    public LinearGradient R0;
-    public int S0;
-    public final Matrix T0;
-    public float U0;
-    public float V0;
-    public float W0;
-    public float X0;
-    public float Y0;
-    public long Z0;
-    public final /* synthetic */ nl5 a1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vk5 implements yy3 {
+    public final w7a a;
+    public String b;
+    public axe c;
+    public uk5 d;
+    public boolean e;
+    public long l;
+    public final boolean[] f = new boolean[3];
+    public final uq7 g = new uq7(32);
+    public final uq7 h = new uq7(33);
+    public final uq7 i = new uq7(34);
+    public final uq7 j = new uq7(39);
+    public final uq7 k = new uq7(40);
+    public long m = -9223372036854775807L;
+    public final z68 n = new z68();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vk5(nl5 nl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a1 = nl5Var;
-        this.T0 = new Matrix();
-        this.U0 = -1.0f;
+    public vk5(w7a w7aVar) {
+        this.a = w7aVar;
     }
 
-    @Override // j4b
-    public final void d(int i) {
-        super.d(i);
-        int textWidth = getTextWidth();
-        if (textWidth != this.S0) {
-            float f = textWidth;
-            this.Y0 = 1.3f * f;
-            float textHeight = getTextHeight();
-            float f2 = f * 2.0f;
-            int v0 = fqd.v0(null, fqd.Rh, false);
-            int v02 = fqd.v0(null, fqd.Th, false);
-            int i2 = fqd.Sh;
-            this.R0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{v0, v02, fqd.v0(null, i2, false), fqd.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
-            getPaint().setShader(this.R0);
-            this.S0 = textWidth;
+    public final void a(int i, int i2, long j, long j2) {
+        sz4 sz4Var = this.a.d;
+        uk5 uk5Var = this.d;
+        boolean z = this.e;
+        if (uk5Var.j && uk5Var.g) {
+            uk5Var.m = uk5Var.c;
+            uk5Var.j = false;
+        } else if (uk5Var.h || uk5Var.g) {
+            if (z && uk5Var.i) {
+                uk5Var.a(i + ((int) (j - uk5Var.b)));
+            }
+            uk5Var.k = uk5Var.b;
+            uk5Var.l = uk5Var.e;
+            uk5Var.m = uk5Var.c;
+            uk5Var.i = true;
+        }
+        if (!this.e) {
+            uq7 uq7Var = this.g;
+            uq7Var.b(i2);
+            uq7 uq7Var2 = this.h;
+            uq7Var2.b(i2);
+            uq7 uq7Var3 = this.i;
+            uq7Var3.b(i2);
+            if (uq7Var.c && uq7Var2.c && uq7Var3.c) {
+                String str = this.b;
+                int i3 = uq7Var.e;
+                byte[] bArr = new byte[uq7Var2.e + i3 + uq7Var3.e];
+                System.arraycopy(uq7Var.d, 0, bArr, 0, i3);
+                System.arraycopy(uq7Var2.d, 0, bArr, uq7Var.e, uq7Var2.e);
+                System.arraycopy(uq7Var3.d, 0, bArr, uq7Var.e + uq7Var2.e, uq7Var3.e);
+                String str2 = null;
+                zq7 i4 = aeg.i(uq7Var2.d, 3, uq7Var2.e, null);
+                wq7 wq7Var = i4.b;
+                if (wq7Var != null) {
+                    str2 = lm2.a(wq7Var.a, wq7Var.c, wq7Var.d, wq7Var.f, wq7Var.b, wq7Var.e);
+                }
+                ct4 ct4Var = new ct4();
+                ct4Var.a = str;
+                ct4Var.r = sm7.n("video/mp2t");
+                ct4Var.s = sm7.n("video/hevc");
+                ct4Var.k = str2;
+                ct4Var.z = i4.f;
+                ct4Var.A = i4.g;
+                ct4Var.C = i4.h;
+                ct4Var.D = i4.i;
+                ct4Var.K = new wn2(i4.l, i4.m, i4.n, null, i4.d + 8, i4.e + 8);
+                ct4Var.H = i4.j;
+                ct4Var.u = i4.k;
+                ct4Var.L = i4.a + 1;
+                ct4Var.v = Collections.singletonList(bArr);
+                dt4 dt4Var = new dt4(ct4Var);
+                this.c.g(dt4Var);
+                int i5 = dt4Var.v;
+                evh.q(i5 != -1);
+                sz4Var.o(i5);
+                this.e = true;
+            }
+        }
+        uq7 uq7Var4 = this.j;
+        boolean b = uq7Var4.b(i2);
+        z68 z68Var = this.n;
+        if (b) {
+            z68Var.L(aeg.m(uq7Var4.e, uq7Var4.d), uq7Var4.d);
+            z68Var.O(5);
+            sz4Var.a(j2, z68Var);
+        }
+        uq7 uq7Var5 = this.k;
+        if (uq7Var5.b(i2)) {
+            z68Var.L(aeg.m(uq7Var5.e, uq7Var5.d), uq7Var5.d);
+            z68Var.O(5);
+            sz4Var.a(j2, z68Var);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
-    @Override // j4b, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float f;
-        long j;
-        float f2;
-        float f3;
-        float i;
-        float f4;
-        if (this.R0 != null) {
-            nl5 nl5Var = this.a1;
-            vg2 vg2Var = nl5Var.S2;
-            if (vg2Var != null && vg2Var.k()) {
-                long currentTimeMillis = (nl5Var.S2.b.schedule_date * 1000) - ConnectionsManager.getInstance(nl5Var.m1.a).getCurrentTimeMillis();
-                if (currentTimeMillis < 0) {
-                    f = 1.0f;
-                } else if (currentTimeMillis < 5000) {
-                    f = 1.0f - (currentTimeMillis / 5000.0f);
-                }
-                Matrix matrix = this.T0;
-                matrix.reset();
-                matrix.postTranslate((-this.S0) * 0.7f * f, 0.0f);
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                j = elapsedRealtime - this.Z0;
-                if (j > 20) {
-                    j = 17;
-                }
-                this.Z0 = elapsedRealtime;
-                f2 = this.W0;
-                if (f2 != 0.0f || this.X0 >= f2) {
-                    SecureRandom secureRandom = Utilities.b;
-                    this.W0 = secureRandom.nextInt(q28.d3) + 1500;
-                    this.X0 = 0.0f;
-                    f3 = this.U0;
-                    if (f3 == -1.0f) {
-                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
-                        this.U0 = f3;
-                    }
-                    this.V0 = f3;
-                    this.U0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
-                }
-                float f5 = j;
-                i = rw2.i(f5 * 0.02f, nl5Var.H2, 1.0f * f5, this.X0);
-                this.X0 = i;
-                f4 = this.W0;
-                if (i > f4) {
-                    this.X0 = f4;
-                    i = f4;
-                }
-                float interpolation = c93.g.getInterpolation(i / f4);
-                float f6 = this.Y0;
-                float f7 = this.V0;
-                matrix.postTranslate(((((this.U0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
-                this.R0.setLocalMatrix(matrix);
-                invalidate();
+    public final void b(int i, int i2, byte[] bArr) {
+        uk5 uk5Var = this.d;
+        if (uk5Var.f) {
+            int i3 = uk5Var.d;
+            int i4 = (i + 2) - i3;
+            if (i4 < i2) {
+                uk5Var.g = (bArr[i4] & 128) != 0;
+                uk5Var.f = false;
+            } else {
+                uk5Var.d = (i2 - i) + i3;
             }
-            f = 0.0f;
-            Matrix matrix2 = this.T0;
-            matrix2.reset();
-            matrix2.postTranslate((-this.S0) * 0.7f * f, 0.0f);
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            j = elapsedRealtime2 - this.Z0;
-            if (j > 20) {
-            }
-            this.Z0 = elapsedRealtime2;
-            f2 = this.W0;
-            if (f2 != 0.0f) {
-            }
-            SecureRandom secureRandom2 = Utilities.b;
-            this.W0 = secureRandom2.nextInt(q28.d3) + 1500;
-            this.X0 = 0.0f;
-            f3 = this.U0;
-            if (f3 == -1.0f) {
-            }
-            this.V0 = f3;
-            this.U0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
-            float f52 = j;
-            i = rw2.i(f52 * 0.02f, nl5Var.H2, 1.0f * f52, this.X0);
-            this.X0 = i;
-            f4 = this.W0;
-            if (i > f4) {
-            }
-            float interpolation2 = c93.g.getInterpolation(i / f4);
-            float f62 = this.Y0;
-            float f72 = this.V0;
-            matrix2.postTranslate(((((this.U0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
-            this.R0.setLocalMatrix(matrix2);
-            invalidate();
         }
-        super.onDraw(canvas);
+        if (!this.e) {
+            this.g.a(i, i2, bArr);
+            this.h.a(i, i2, bArr);
+            this.i.a(i, i2, bArr);
+        }
+        this.j.a(i, i2, bArr);
+        this.k.a(i, i2, bArr);
+    }
+
+    public final void c(int i, int i2, long j, long j2) {
+        uk5 uk5Var = this.d;
+        boolean z = this.e;
+        uk5Var.g = false;
+        uk5Var.h = false;
+        uk5Var.e = j2;
+        uk5Var.d = 0;
+        uk5Var.b = j;
+        if (i2 >= 32 && i2 != 40) {
+            if (uk5Var.i && !uk5Var.j) {
+                if (z) {
+                    uk5Var.a(i);
+                }
+                uk5Var.i = false;
+            }
+            if ((32 <= i2 && i2 <= 35) || i2 == 39) {
+                uk5Var.h = !uk5Var.j;
+                uk5Var.j = true;
+            }
+        }
+        boolean z2 = i2 >= 16 && i2 <= 21;
+        uk5Var.c = z2;
+        uk5Var.f = z2 || i2 <= 9;
+        if (!this.e) {
+            this.g.d(i2);
+            this.h.d(i2);
+            this.i.d(i2);
+        }
+        this.j.d(i2);
+        this.k.d(i2);
+    }
+
+    @Override // yy3
+    public final void e(z68 z68Var) {
+        int i;
+        this.c.getClass();
+        String str = t7f.a;
+        while (z68Var.a() > 0) {
+            int i2 = z68Var.b;
+            int i3 = z68Var.c;
+            byte[] bArr = z68Var.a;
+            this.l += z68Var.a();
+            this.c.e(z68Var.a(), z68Var);
+            while (i2 < i3) {
+                int b = aeg.b(bArr, i2, i3, this.f);
+                if (b == i3) {
+                    b(i2, i3, bArr);
+                    return;
+                }
+                int i4 = (bArr[b + 3] & 126) >> 1;
+                if (b <= 0 || bArr[b - 1] != 0) {
+                    i = 3;
+                } else {
+                    b--;
+                    i = 4;
+                }
+                int i5 = b;
+                int i6 = i;
+                int i7 = i5 - i2;
+                if (i7 > 0) {
+                    b(i2, i5, bArr);
+                }
+                int i8 = i3 - i5;
+                long j = this.l - i8;
+                a(i8, i7 < 0 ? -i7 : 0, j, this.m);
+                c(i8, i4, j, this.m);
+                i2 = i5 + i6;
+            }
+        }
+    }
+
+    @Override // yy3
+    public final void g() {
+        this.l = 0L;
+        this.m = -9223372036854775807L;
+        aeg.a(this.f);
+        this.g.c();
+        this.h.c();
+        this.i.c();
+        this.j.c();
+        this.k.c();
+        this.a.d.d(0);
+        uk5 uk5Var = this.d;
+        if (uk5Var != null) {
+            uk5Var.f = false;
+            uk5Var.g = false;
+            uk5Var.h = false;
+            uk5Var.i = false;
+            uk5Var.j = false;
+        }
+    }
+
+    @Override // yy3
+    public final void i() {
+        this.c.getClass();
+        String str = t7f.a;
+        this.a.d.d(0);
+        a(0, 0, this.l, this.m);
+        c(0, 48, this.l, this.m);
+    }
+
+    @Override // yy3
+    public final void j(int i, long j) {
+        this.m = j;
+    }
+
+    @Override // yy3
+    public final void k(yb4 yb4Var, o1f o1fVar) {
+        o1fVar.a();
+        o1fVar.b();
+        this.b = o1fVar.e;
+        o1fVar.b();
+        axe X0 = yb4Var.X0(o1fVar.d, 2);
+        this.c = X0;
+        this.d = new uk5(X0);
+        this.a.b(yb4Var, o1fVar);
+    }
+
+    @Override // yy3
+    public final void h() {
     }
 }

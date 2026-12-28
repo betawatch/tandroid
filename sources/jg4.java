@@ -1,28 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jg4 extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jg4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og4 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ boolean d;
 
-    static {
-        yae.h(new jg4());
+    public /* synthetic */ jg4(og4 og4Var, TLRPC.Document document, boolean z, byte b) {
+        this.a = b;
+        this.b = og4Var;
+        this.c = document;
+        this.d = z;
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        kg4 kg4Var = (kg4) view;
-        kg4Var.a((TLRPC.StickerSetCovered) zaeVar.H, z, zaeVar.u, false);
-        kg4Var.f.a(zaeVar.u, false);
-        kg4Var.setAddOnClickListener(zaeVar.E);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new kg4(context, bqdVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Document document = this.c;
+        og4 og4Var = this.b;
+        switch (b) {
+            case 0:
+                og4Var.g0(document, z);
+                break;
+            default:
+                og4Var.d0(document, z);
+                break;
+        }
     }
 }

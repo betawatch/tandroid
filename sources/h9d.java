@@ -1,35 +1,31 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class h9d extends TLMethod {
-    public boolean exclude_featured;
-    private int flags;
-    public long hash;
-    public String q;
+public final class h9d extends g9d {
+    public ArrayList<c9d> colors;
+    public int hash;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return tkc.a(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.peerColors";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.searchEmojiStickerSets";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.colors = Vector.deserialize(inputSerializedData, new y6d((byte) 14), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1833678516);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.q);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(16313608);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.colors);
     }
 }

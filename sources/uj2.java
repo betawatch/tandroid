@@ -1,39 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class uj2 extends kh3 {
-    public final pp F = new pp((int[]) null);
-    public final /* synthetic */ gk2 G;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-    public uj2(gk2 gk2Var) {
-        this.G = gk2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class uj2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ uj2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // kh3
-    public final void N() {
-        this.F.e();
-    }
-
-    @Override // kh3
-    public final void O() {
-        this.G.c.invalidate();
-    }
-
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        this.G.c.invalidate();
-    }
-
-    @Override // kh3, zn9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            this.F.d();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yj2 yj2Var = (yj2) obj2;
+                wj2 wj2Var = (wj2) obj;
+                yj2.b(floatValue, wj2Var);
+                yj2Var.a(floatValue, wj2Var, false);
+                yj2Var.invalidateSelf();
+                break;
+            case 1:
+                wbb wbbVar = (wbb) obj2;
+                wbbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wbbVar.invalidate();
+                ((b3a) obj).invalidate();
+                break;
+            default:
+                ((tff) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        super.m();
     }
 }

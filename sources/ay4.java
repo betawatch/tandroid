@@ -1,283 +1,218 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.util.AttributeSet;
-import android.view.MenuItem;
-import android.view.View;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import android.opengl.GLUtils;
+import android.opengl.Matrix;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class ay4 extends zu2 {
-    public boolean P;
-    public boolean Q;
-    public final yo4 N = new yo4((Object) new zx4(this), (byte) 2);
-    public final fg6 O = new fg6(this);
-    public boolean R = true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ay4 implements GLSurfaceView.Renderer {
+    public final boolean D;
+    public final byte E;
+    public boolean F;
+    public float G;
+    public int a;
+    public int b;
+    public bs5 c;
+    public float l;
+    public final Context q;
+    public Bitmap r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public int x;
+    public int y;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public volatile float f = 0.0f;
+    public volatile float g = 0.0f;
+    public volatile float h = 1.0f;
+    public float i = 0.0f;
+    public volatile float j = 0.0f;
+    public float k = 0.0f;
+    public final float[] m = new float[16];
+    public final float[] n = new float[16];
+    public final float[] o = new float[16];
+    public final float[] p = new float[16];
+    public int z = aje.Ek;
+    public int A = aje.Fk;
+    public final int B = aje.Ok;
+    public final int C = aje.Pk;
 
-    public ay4() {
-        final byte b = 1;
-        ((nq) this.e.d).f("android:support:lifecycle", new ru2(this, b));
-        final byte b2 = 0;
-        o(new fy2(this) { // from class: yx4
-            public final /* synthetic */ ay4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // fy2
-            public final void accept(Object obj) {
-                byte b3 = b2;
-                ay4 ay4Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ay4Var.N.K();
-                        break;
-                    default:
-                        ay4Var.N.K();
-                        break;
-                }
-            }
-        });
-        this.I.add(new fy2(this) { // from class: yx4
-            public final /* synthetic */ ay4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // fy2
-            public final void accept(Object obj) {
-                byte b3 = b;
-                ay4 ay4Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ay4Var.N.K();
-                        break;
-                    default:
-                        ay4Var.N.K();
-                        break;
-                }
-            }
-        });
-        su2 su2Var = new su2(this, b);
-        h13 h13Var = this.b;
-        h13Var.getClass();
-        if (((zu2) h13Var.c) != null) {
-            su2Var.a();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ay4(Context context, int i, int i2) {
+        this.l = 0.0f;
+        this.q = context;
+        this.D = i;
+        this.E = i2;
+        if (i2 == 2) {
+            this.l = 1.0f;
         }
-        ((CopyOnWriteArraySet) h13Var.b).add(su2Var);
+        b();
     }
 
-    public static boolean u(az4 az4Var) {
+    public static int a(int i, String str) {
+        int[] iArr = new int[1];
+        int glCreateShader = GLES20.glCreateShader(i);
+        if (glCreateShader == 0) {
+            return 0;
+        }
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        throw new RuntimeException("Could not compile program: " + GLES20.glGetShaderInfoLog(glCreateShader) + " " + str);
+    }
+
+    public final void b() {
+        int i = aje.b5;
         boolean z = false;
-        for (xx4 xx4Var : az4Var.c.t()) {
-            if (xx4Var != null) {
-                zx4 zx4Var = xx4Var.O;
-                if ((zx4Var == null ? null : zx4Var.e) != null) {
-                    z |= u(xx4Var.l());
-                }
-                if (xx4Var.h0.b.compareTo(uf6.d) >= 0) {
-                    fg6 fg6Var = xx4Var.h0;
-                    fg6Var.d("setCurrentState");
-                    fg6Var.f(uf6.c);
-                    z = true;
+        this.w = ro2.h(aje.v0(null, i, false)) < 0.5d;
+        this.x = ro2.f(this.l, aje.v0(null, this.z, false), aje.v0(null, this.B, false));
+        this.y = ro2.f(this.l, aje.v0(null, this.A, false), aje.v0(null, this.C, false));
+        if (this.D && ro2.h(aje.v0(null, i, false)) < 0.5d) {
+            z = true;
+        }
+        this.F = z;
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        GLES20.glClear(16640);
+        GLES20.glEnable(2929);
+        Matrix.setLookAtM(this.o, 0, 0.0f, this.E == 4 ? 40.0f : 0.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(this.p, 0);
+        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
+        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
+        float[] fArr = this.m;
+        Matrix.multiplyMM(fArr, 0, this.n, 0, fArr, 0);
+        bs5 bs5Var = this.c;
+        if (bs5Var != null) {
+            bs5Var.b = (float) Math.toRadians(this.d + this.f);
+            this.c.c = (float) Math.toRadians(this.i + this.j);
+            this.c.d = (float) Math.toRadians(this.g);
+            this.c.e = this.h;
+            bs5 bs5Var2 = this.c;
+            bs5Var2.getClass();
+            bs5Var2.J = this.w;
+            bs5Var2.E = this.x;
+            bs5Var2.F = this.y;
+            float[] fArr2 = this.m;
+            float[] fArr3 = this.p;
+            int i = this.a;
+            int i2 = this.b;
+            float f = this.s;
+            float f2 = this.u;
+            float f3 = this.t;
+            float f4 = this.v;
+            float f5 = this.k;
+            float f6 = this.l;
+            float f7 = this.G;
+            if (bs5Var2.a != null) {
+                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f7, 0.1f)) / 0.22f) + bs5Var2.z);
+                bs5Var2.z = min;
+                yo3 yo3Var = bs5Var2.a;
+                yo3Var.B = bs5Var2.e;
+                yo3Var.C = (byte) 0;
+                yo3Var.c(i, i2, bs5Var2.b, bs5Var2.c, bs5Var2.d, f7, min * bs5Var2.A, f5, false);
+                return;
+            }
+            if (bs5Var2.Z != null) {
+                GLES20.glBindTexture(3553, bs5Var2.o);
+                GLUtils.texImage2D(3553, 0, bs5Var2.Z, 0);
+                bs5Var2.Z = null;
+            }
+            GLES20.glUniform1i(bs5Var2.l, 0);
+            GLES20.glUniform1f(bs5Var2.s, bs5Var2.x);
+            GLES20.glUniform1f(bs5Var2.t, bs5Var2.z);
+            GLES20.glUniform1f(bs5Var2.v, f5);
+            GLES20.glUniform1f(bs5Var2.w, f6);
+            GLES20.glUniformMatrix4fv(bs5Var2.g, 1, false, fArr2, 0);
+            GLES20.glUniformMatrix4fv(bs5Var2.h, 1, false, fArr3, 0);
+            GLES20.glUniform1f(bs5Var2.K, bs5Var2.B);
+            GLES20.glUniform1f(bs5Var2.L, bs5Var2.C);
+            GLES20.glUniform1f(bs5Var2.M, bs5Var2.D);
+            GLES20.glUniform1f(bs5Var2.P, bs5Var2.G);
+            GLES20.glUniform3f(bs5Var2.N, Color.red(bs5Var2.E) / 255.0f, Color.green(bs5Var2.E) / 255.0f, Color.blue(bs5Var2.E) / 255.0f);
+            GLES20.glUniform3f(bs5Var2.O, Color.red(bs5Var2.F) / 255.0f, Color.green(bs5Var2.F) / 255.0f, Color.blue(bs5Var2.F) / 255.0f);
+            GLES20.glUniform3f(bs5Var2.Q, Color.red(bs5Var2.H) / 255.0f, Color.green(bs5Var2.H) / 255.0f, Color.blue(bs5Var2.H) / 255.0f);
+            GLES20.glUniform3f(bs5Var2.R, Color.red(bs5Var2.I) / 255.0f, Color.green(bs5Var2.I) / 255.0f, Color.blue(bs5Var2.I) / 255.0f);
+            GLES20.glUniform2f(bs5Var2.S, i, i2);
+            GLES20.glUniform4f(bs5Var2.T, f, f2, f3, f4);
+            GLES20.glUniform1i(bs5Var2.W, bs5Var2.J ? 1 : 0);
+            float f8 = bs5Var2.d0 + f7;
+            bs5Var2.d0 = f8;
+            GLES20.glUniform1f(bs5Var2.X, f8);
+            for (int i3 = 0; i3 < bs5Var2.a0; i3++) {
+                int i4 = i3 * 3;
+                GLES20.glBindBuffer(34962, bs5Var2.c0[i4]);
+                GLES20.glVertexAttribPointer(bs5Var2.q, 2, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, bs5Var2.c0[i4 + 1]);
+                GLES20.glVertexAttribPointer(bs5Var2.r, 3, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, bs5Var2.c0[i4 + 2]);
+                GLES20.glVertexAttribPointer(bs5Var2.p, 3, 5126, false, 0, 0);
+                GLES20.glUniform1i(bs5Var2.U, i3);
+                GLES20.glUniform1i(bs5Var2.V, bs5Var2.b0);
+                GLES20.glDrawArrays(4, 0, bs5Var2.y[i3] / 3);
+            }
+            float f9 = bs5Var2.z;
+            if (f9 < 1.0f) {
+                float f10 = f9 + 0.07272727f;
+                bs5Var2.z = f10;
+                if (f10 > 1.0f) {
+                    bs5Var2.z = 1.0f;
                 }
             }
-        }
-        return z;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0037, code lost:
-    
-        if (r0.equals("--list-dumpables") == false) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0046, code lost:
-    
-        if (android.os.Build.VERSION.SDK_INT < 33) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0040, code lost:
-    
-        if (r0.equals("--dump-dumpable") != false) goto L24;
-     */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // android.app.Activity
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        if (strArr != null && strArr.length != 0) {
-            String str2 = strArr[0];
-            switch (str2.hashCode()) {
-                case -645125871:
-                    if (str2.equals("--translation") && Build.VERSION.SDK_INT >= 31) {
-                    }
-                    break;
-                case 100470631:
-                    break;
-                case 472614934:
-                    break;
-                case 1159329357:
-                    if (str2.equals("--contentcapture") && Build.VERSION.SDK_INT >= 29) {
-                    }
-                    break;
-                case 1455016274:
-                    if (str2.equals("--autofill") && Build.VERSION.SDK_INT >= 26) {
-                    }
-                    break;
+            float f11 = bs5Var2.x + 5.0E-4f;
+            bs5Var2.x = f11;
+            if (f11 > 1.0f) {
+                bs5Var2.x = f11 - 1.0f;
             }
-            return;
         }
-        printWriter.print(str);
-        printWriter.print("Local FragmentActivity ");
-        printWriter.print(Integer.toHexString(System.identityHashCode(this)));
-        printWriter.println(" State:");
-        String str3 = str + "  ";
-        printWriter.print(str3);
-        printWriter.print("mCreated=");
-        printWriter.print(this.P);
-        printWriter.print(" mResumed=");
-        printWriter.print(this.Q);
-        printWriter.print(" mStopped=");
-        printWriter.print(this.R);
-        if (getApplication() != null) {
-            new ts4(this, f()).R(str3, printWriter);
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        GLES20.glViewport(0, 0, i, i2);
+        Matrix.perspectiveM(this.n, 0, this.E == 4 ? 12.0f : 53.13f, i / i2, 1.0f, 200.0f);
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        bs5 bs5Var = this.c;
+        if (bs5Var != null) {
+            yo3 yo3Var = bs5Var.a;
+            if (yo3Var != null) {
+                yo3Var.b();
+                bs5Var.a = null;
+            } else {
+                GLES20.glDeleteProgram(bs5Var.f);
+            }
         }
-        ((zx4) this.N.b).d.w(str, fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // zu2, android.app.Activity
-    public void onActivityResult(int i, int i2, Intent intent) {
-        this.N.K();
-        super.onActivityResult(i, i2, intent);
-    }
-
-    @Override // zu2, yu2, android.app.Activity
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.O.e(tf6.ON_CREATE);
-        bz4 bz4Var = ((zx4) this.N.b).d;
-        bz4Var.H = false;
-        bz4Var.I = false;
-        bz4Var.O.g = false;
-        bz4Var.u(1);
-    }
-
-    @Override // android.app.Activity, android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        by4 by4Var = (by4) ((zx4) this.N.b).d.f.onCreateView(null, str, context, attributeSet);
-        return by4Var == null ? super.onCreateView(str, context, attributeSet) : by4Var;
-    }
-
-    @Override // android.app.Activity
-    public void onDestroy() {
-        super.onDestroy();
-        ((zx4) this.N.b).d.l();
-        this.O.e(tf6.ON_DESTROY);
-    }
-
-    @Override // zu2, android.app.Activity, android.view.Window.Callback
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        if (super.onMenuItemSelected(i, menuItem)) {
-            return true;
+        bs5 bs5Var2 = new bs5(this.q, this.E);
+        this.c = bs5Var2;
+        Bitmap bitmap = this.r;
+        if (bitmap != null && bs5Var2.a == null) {
+            bs5Var2.Z = bitmap;
         }
-        if (i == 6) {
-            return ((zx4) this.N.b).d.j();
+        if (this.F) {
+            bs5Var2.B = 1.0f;
+            bs5Var2.C = 0.2f;
         }
-        return false;
-    }
-
-    @Override // android.app.Activity
-    public void onPause() {
-        super.onPause();
-        this.Q = false;
-        ((zx4) this.N.b).d.u(5);
-        this.O.e(tf6.ON_PAUSE);
-    }
-
-    @Override // android.app.Activity
-    public final void onPostResume() {
-        super.onPostResume();
-        this.O.e(tf6.ON_RESUME);
-        bz4 bz4Var = ((zx4) this.N.b).d;
-        bz4Var.H = false;
-        bz4Var.I = false;
-        bz4Var.O.g = false;
-        bz4Var.u(7);
-    }
-
-    @Override // zu2, android.app.Activity
-    public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
-        this.N.K();
-        super.onRequestPermissionsResult(i, strArr, iArr);
-    }
-
-    @Override // android.app.Activity
-    public void onResume() {
-        yo4 yo4Var = this.N;
-        yo4Var.K();
-        super.onResume();
-        this.Q = true;
-        ((zx4) yo4Var.b).d.A(true);
-    }
-
-    @Override // android.app.Activity
-    public void onStart() {
-        yo4 yo4Var = this.N;
-        yo4Var.K();
-        zx4 zx4Var = (zx4) yo4Var.b;
-        super.onStart();
-        this.R = false;
-        if (!this.P) {
-            this.P = true;
-            bz4 bz4Var = zx4Var.d;
-            bz4Var.H = false;
-            bz4Var.I = false;
-            bz4Var.O.g = false;
-            bz4Var.u(4);
-        }
-        zx4Var.d.A(true);
-        this.O.e(tf6.ON_START);
-        bz4 bz4Var2 = zx4Var.d;
-        bz4Var2.H = false;
-        bz4Var2.I = false;
-        bz4Var2.O.g = false;
-        bz4Var2.u(5);
-    }
-
-    @Override // android.app.Activity
-    public final void onStateNotSaved() {
-        this.N.K();
-    }
-
-    @Override // android.app.Activity
-    public void onStop() {
-        super.onStop();
-        this.R = true;
-        while (u(t())) {
-        }
-        bz4 bz4Var = ((zx4) this.N.b).d;
-        bz4Var.I = true;
-        bz4Var.O.g = true;
-        bz4Var.u(4);
-        this.O.e(tf6.ON_STOP);
-    }
-
-    public final bz4 t() {
-        return ((zx4) this.N.b).d;
-    }
-
-    @Override // android.app.Activity, android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        by4 by4Var = (by4) ((zx4) this.N.b).d.f.onCreateView(view, str, context, attributeSet);
-        return by4Var == null ? super.onCreateView(view, str, context, attributeSet) : by4Var;
     }
 }

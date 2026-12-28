@@ -1,53 +1,45 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class dbe extends URLSpan {
-    public final boolean a;
-    public final xod b;
-    public TLObject c;
-    public String d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class dbe extends TLMethod {
+    public String endpoint;
+    private int flags;
+    public String payload;
+    public boolean post;
+    public String query;
 
-    public dbe(String str, xod xodVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = xodVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zhd) TLObject.TLdeserialize("toncenter.apiResponse", -1399980519 != i ? null : new zhd(), inputSerializedData, i, z);
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            f31.u(view.getContext(), url);
-        } else {
-            f31.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "toncenter.performApiRequest";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1921262239);
+        int flag = TLObject.setFlag(this.flags, 1, this.post);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.query != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.payload != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.endpoint);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.query);
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        xod xodVar = this.b;
-        if (xodVar != null) {
-            xodVar.a(textPaint);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.payload);
         }
-        textPaint.setUnderlineText(i == color && !this.a);
-    }
-
-    public dbe(String str, int i) {
-        this(str, (xod) null);
-        this.a = true;
-    }
-
-    public dbe(String str) {
-        this(str, (xod) null);
     }
 }

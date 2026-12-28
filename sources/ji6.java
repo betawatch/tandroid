@@ -1,124 +1,119 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.media.metrics.MediaMetricsManager;
+import android.os.Build;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ji6 extends FrameLayout {
-    public final y7b a;
-    public final FrameLayout b;
-    public String c;
-    public String d;
-    public final ImageView e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ji6 implements qt6, f05, c47, u57, nv2 {
+    public final /* synthetic */ byte a;
 
-    public ji6(Context context, bqd bqdVar) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        y7b y7bVar = new y7b(context);
-        this.a = y7bVar;
-        y7bVar.setPadding(an.M(18.0f), an.M(13.0f), an.M(50.0f), an.M(13.0f));
-        final byte b = 1;
-        y7bVar.setTextSize(1, 16.0f);
-        y7bVar.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        y7bVar.setSingleLine(true);
-        hrd.X(y7bVar, fqd.A6, bqdVar);
-        final byte b2 = 0;
-        y7bVar.r = false;
-        frameLayout.addView(y7bVar, hyg.e(-2, -2, 17));
-        int M = an.M(8.0f);
-        int i = fqd.Y6;
-        int u0 = fqd.u0(i, bqdVar);
-        int i2 = fqd.c6;
-        int p = fr2.p(fqd.u0(i2, bqdVar), 76);
-        f3a h0 = fqd.h0(M, M, M, M, u0, p, p);
-        drd M2 = hrd.M(i);
-        drd g = hrd.g(i2, 76);
-        frameLayout.setBackground(h0);
-        hrd.j(frameLayout, h0, M2, g, bqdVar);
-        addView(frameLayout, hyg.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: ii6
-            public final /* synthetic */ ji6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                ji6 ji6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        an.g(ji6Var.d);
-                        break;
-                    default:
-                        an.g(ji6Var.d);
-                        break;
-                }
-            }
-        });
-        ImageView imageView = new ImageView(getContext());
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.menu_copy_s);
-        hrd.s(imageView, fqd.d5, bqdVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setPadding(an.M(8.0f), an.M(8.0f), an.M(8.0f), an.M(8.0f));
-        int M3 = an.M(20.0f);
-        int p2 = fr2.p(fqd.u0(i2, bqdVar), 76);
-        imageView.setBackground(fqd.h0(M3, M3, M3, M3, 0, p2, p2));
-        addView(imageView, hyg.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: ii6
-            public final /* synthetic */ ji6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                ji6 ji6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        an.g(ji6Var.d);
-                        break;
-                    default:
-                        an.g(ji6Var.d);
-                        break;
-                }
-            }
-        });
+    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint e(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
     }
 
-    public final void a(Runnable runnable) {
-        this.e.setVisibility(4);
-        int M = an.M(18.0f);
-        int M2 = an.M(14.0f);
-        int M3 = an.M(14.0f);
-        int M4 = an.M(18.0f);
-        y7b y7bVar = this.a;
-        y7bVar.setPadding(M, M2, M3, M4);
-        xod xodVar = new xod();
-        xodVar.a |= 256;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("t.me/giftcode/" + this.c);
-        if (this.c == null) {
-            spannableStringBuilder.append((CharSequence) "1234567891011123654897566536223");
+    public static /* bridge */ /* synthetic */ MediaRoute2Info f(Object obj) {
+        return (MediaRoute2Info) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ MediaMetricsManager g(Object obj) {
+        return (MediaMetricsManager) obj;
+    }
+
+    public static /* synthetic */ void i(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static /* synthetic */ void j(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static /* synthetic */ void l(String str) {
+        throw new IllegalArgumentException(str);
+    }
+
+    @Override // qt6
+    public final int a(Object obj) {
+        String str = ((it6) obj).a;
+        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
+            return 1;
         }
-        spannableStringBuilder.setSpan(new yod(xodVar, 0), 0, spannableStringBuilder.length(), 33);
-        y7bVar.setText(spannableStringBuilder);
-        this.b.setOnClickListener(new ir3(runnable, (byte) 6));
+        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
     }
 
-    public void setSlug(String str) {
-        this.c = str;
-        this.d = w50.i("https://t.me/giftcode/", str);
-        this.a.setText("t.me/giftcode/" + str);
+    @Override // nv2
+    public final void accept(Object obj) {
+        ap8 ap8Var = (ap8) obj;
+        switch (this.a) {
+            case 24:
+                ap8Var.C0();
+                break;
+            case 25:
+                ap8Var.d0();
+                break;
+            case 26:
+            default:
+                ap8Var.C();
+                break;
+            case 27:
+                ap8Var.E0();
+                break;
+        }
+    }
+
+    @Override // c47
+    public final void c(b37 b37Var, int i) {
+        switch (this.a) {
+            case 19:
+                b37Var.getClass();
+                break;
+            case 20:
+                b37Var.b(i);
+                break;
+            default:
+                b37Var.getClass();
+                break;
+        }
+    }
+
+    @Override // u57
+    public final Object h(d47 d47Var, c37 c37Var, int i) {
+        switch (this.a) {
+            case 22:
+                d47Var.getClass();
+                throw new ClassCastException();
+            case 23:
+                d47Var.getClass();
+                throw new ClassCastException();
+            case 24:
+            case 25:
+            default:
+                d47Var.getClass();
+                throw new ClassCastException();
+            case 26:
+                return d47Var.m(c37Var);
+        }
+    }
+
+    @Override // f05
+    public final Object k(Object obj) {
+        switch (this.a) {
+            case 13:
+                return new TLRPC.TL_messageEntityBold();
+            case 14:
+                return new TLRPC.TL_messageEntityItalic();
+            case 15:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
+        }
+    }
+
+    public /* synthetic */ ji6(byte b) {
+        this.a = b;
     }
 }

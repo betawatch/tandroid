@@ -1,53 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class exe extends j25 {
-    public final /* synthetic */ gxe m0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class exe {
+    public boolean A;
+    public oh9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public oh9 m;
+    public oh9 n;
+    public oh9 o;
+    public int p;
+    public oh9 q;
+    public oh9 r;
+    public int s;
+    public int t;
+    public int u;
+    public oh9 v;
+    public dxe w;
+    public boolean x;
+    public oh9 y;
+    public int z;
+    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public boolean k = true;
+    public boolean l = true;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public exe(gxe gxeVar, Context context) {
-        super(context, 1, 4);
-        this.m0 = gxeVar;
+    public exe() {
+        xr4 xr4Var = dv5.b;
+        oh9 oh9Var = oh9.e;
+        this.m = oh9Var;
+        this.n = oh9Var;
+        this.o = oh9Var;
+        this.p = 0;
+        this.q = oh9Var;
+        this.r = oh9Var;
+        this.s = 0;
+        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.v = oh9Var;
+        this.w = dxe.d;
+        this.x = false;
+        this.y = oh9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = oh9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    @Override // j25
-    public final void h() {
-        gxe gxeVar = this.m0;
-        if (gxeVar.e == this) {
-            gxeVar.h();
+    public static oh9 e(String[] strArr) {
+        bv5 p = dv5.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(t7f.Y(str));
         }
+        return p.g();
     }
 
-    @Override // j25, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    public void a(cxe cxeVar) {
+        this.H.put(cxeVar.a, cxeVar);
     }
 
-    @Override // j25, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.H = round;
-        this.y = round;
+    public fxe b() {
+        return new fxe(this);
     }
 
-    @Override // j25, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
+    public exe c() {
+        this.H.clear();
+        return this;
     }
 
-    @Override // j25, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.m0.y && super.onTouchEvent(motionEvent);
+    public final void d(fxe fxeVar) {
+        this.a = fxeVar.a;
+        this.b = fxeVar.b;
+        this.c = fxeVar.c;
+        this.d = fxeVar.d;
+        this.e = fxeVar.e;
+        this.f = fxeVar.f;
+        this.g = fxeVar.g;
+        this.h = fxeVar.h;
+        this.i = fxeVar.i;
+        this.j = fxeVar.j;
+        this.k = fxeVar.k;
+        this.l = fxeVar.l;
+        this.n = fxeVar.n;
+        this.m = fxeVar.m;
+        this.o = fxeVar.o;
+        this.p = fxeVar.p;
+        this.q = fxeVar.q;
+        this.s = fxeVar.s;
+        this.r = fxeVar.r;
+        this.t = fxeVar.t;
+        this.u = fxeVar.u;
+        this.v = fxeVar.v;
+        this.w = fxeVar.w;
+        this.x = fxeVar.x;
+        this.y = fxeVar.y;
+        this.z = fxeVar.A;
+        this.A = fxeVar.B;
+        this.B = fxeVar.z;
+        this.C = fxeVar.C;
+        this.D = fxeVar.D;
+        this.E = fxeVar.E;
+        this.F = fxeVar.F;
+        this.G = fxeVar.G;
+        this.I = new HashSet(fxeVar.I);
+        this.H = new HashMap(fxeVar.H);
     }
 }

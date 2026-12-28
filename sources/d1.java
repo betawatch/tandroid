@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class d1 implements zw4 {
+public final class d1 implements bt4 {
     public final Thread c;
-    public final wd d;
+    public final sd d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -15,17 +15,17 @@ public final class d1 implements zw4 {
     public volatile int h = -1;
     public final c1 b = new c1(this, Looper.getMainLooper(), (byte) 0);
 
-    public d1(wd wdVar) {
-        this.d = wdVar;
-        tt ttVar = tt.f;
-        this.e = ttVar.a > 0;
-        ttVar.d.add(this);
+    public d1(sd sdVar) {
+        this.d = sdVar;
+        ft ftVar = ft.f;
+        this.e = ftVar.a > 0;
+        ftVar.d.add(this);
         Thread thread = new Thread(new b1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();
     }
 
-    @Override // zw4
+    @Override // bt4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -35,7 +35,7 @@ public final class d1 implements zw4 {
         this.c.interrupt();
     }
 
-    @Override // zw4
+    @Override // bt4
     public final void b() {
         synchronized (this.a) {
             this.f++;

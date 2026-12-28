@@ -1,39 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tg8 implements bae {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ fge c;
-    public final /* synthetic */ ex0 d;
-    public final /* synthetic */ yg8 e;
-    public final /* synthetic */ zfe f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ w94 r;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-    public /* synthetic */ tg8(int i, fge fgeVar, ex0 ex0Var, yg8 yg8Var, zfe zfeVar, boolean z, boolean z2, w94 w94Var, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = fgeVar;
-        this.d = ex0Var;
-        this.e = yg8Var;
-        this.f = zfeVar;
-        this.h = z;
-        this.n = z2;
-        this.r = w94Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class tg8 extends FrameLayout {
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
+    public int d;
+    public final int[] e;
+
+    public tg8(Context context) {
+        super(context);
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setGravity(5);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, nqh.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(nm.M(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, nqh.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new hq6(this, (byte) 18));
+        }
+        addView(this.b, nqh.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
     }
 
-    @Override // bae
-    public final void e(w2c w2cVar) {
-        switch (this.a) {
-            case 0:
-                zg8.a(this.b, this.c, this.d, w2cVar, this.e, this.f, this.h, this.n, this.r);
-                break;
-            default:
-                zg8.a(this.b, this.c, this.d, w2cVar, this.e, this.f, this.h, this.n, this.r);
-                break;
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = linearLayout.getChildAt(i);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                radioButton.a(this.d == iArr[intValue], z);
+                int i2 = intValue == 0 ? -1 : iArr[intValue];
+                radioButton.b(i2, i2);
+            }
         }
+    }
+
+    public int getCurrentColor() {
+        return this.d;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

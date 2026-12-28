@@ -1,65 +1,49 @@
 // default package
 
-import android.app.Dialog;
 import android.content.Context;
-import android.os.Build;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.graphics.Typeface;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class i41 extends Dialog {
-    public final h41 a;
-    public final WindowManager.LayoutParams b;
+public final class i41 extends j31 {
+    public final cg0 a;
+    public final kd6 b;
+    public final kd6 c;
 
-    public i41(Context context, d10 d10Var) {
-        super(context);
-        an.T(getWindow());
-        h41 h41Var = new h41(this, context);
-        this.a = h41Var;
-        setContentView(h41Var, new ViewGroup.LayoutParams(-1, -1));
-        tg0 tg0Var = new tg0(this, (byte) 20);
-        WeakHashMap weakHashMap = dme.a;
-        vle.i(h41Var, tg0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            h41Var.setSystemUiVisibility(1792);
-        } else {
-            h41Var.setSystemUiVisibility(1280);
-        }
-        h41Var.setTag(R.id.bulletin_delegate_tag, new i00(d10Var, (byte) 4));
-        try {
-            Window window = getWindow();
-            window.setWindowAnimations(R.style.DialogNoAnimation);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            an.n3(this, an.B(fqd.v0(null, fqd.U6, false)) > 0.721f);
-        } catch (Exception unused) {
-        }
+    public i41(Context context, wie wieVar) {
+        super(context, wieVar);
+        int i = aje.qj;
+        getThemedColor(i);
+        setBackground(getThemedColor(aje.oj));
+        cg0 cg0Var = new cg0(context);
+        this.a = cg0Var;
+        addView(cg0Var, nqh.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
+        getThemedColor(i);
+        int i2 = aje.pj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        kd6 kd6Var = new kd6(context, null);
+        this.b = kd6Var;
+        kd6Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+        cke.X(kd6Var, i, wieVar);
+        kd6Var.setTextSize(1, 14.0f);
+        kd6Var.setTypeface(nm.o());
+        linearLayout.addView(kd6Var);
+        kd6 kd6Var2 = new kd6(context, null);
+        this.c = kd6Var2;
+        kd6Var2.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+        cke.X(kd6Var2, i, wieVar);
+        cke.G(kd6Var2, i2, wieVar);
+        kd6Var2.setTypeface(Typeface.SANS_SERIF);
+        kd6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(kd6Var2);
     }
 
-    public static h41 a(Context context) {
-        return new i41(context, null).a;
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        if (an.O1(getContext())) {
-            super.show();
-        }
+    @Override // s31
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

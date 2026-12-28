@@ -1,34 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lc7 implements ey2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr b;
-    public final /* synthetic */ in6 c;
-    public final /* synthetic */ b67 d;
+import android.content.Context;
 
-    public /* synthetic */ lc7(jr jrVar, in6 in6Var, b67 b67Var, byte b) {
-        this.a = b;
-        this.b = jrVar;
-        this.c = in6Var;
-        this.d = b67Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lc7 extends e02 {
+    public final /* synthetic */ e02 C0;
+    public final /* synthetic */ boolean D0;
+    public final /* synthetic */ vc7 E0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lc7(vc7 vc7Var, Context context, int i, wie wieVar, e02 e02Var, boolean z) {
+        super(i, wieVar, context, false);
+        this.E0 = vc7Var;
+        this.C0 = e02Var;
+        this.D0 = z;
     }
 
-    @Override // ey2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        b67 b67Var = this.d;
-        in6 in6Var = this.c;
-        jr jrVar = this.b;
-        nc7 nc7Var = (nc7) obj;
-        switch (b) {
-            case 0:
-                nc7Var.v(jrVar.b, (jc7) jrVar.c, in6Var, b67Var);
-                break;
-            default:
-                nc7Var.t(jrVar.b, (jc7) jrVar.c, in6Var, b67Var);
-                break;
-        }
+    @Override // e02
+    public final boolean b() {
+        return this.C0.b();
+    }
+
+    @Override // e02
+    public final boolean c() {
+        return this.C0.c();
+    }
+
+    @Override // e02
+    public final boolean f() {
+        return (this.D0 && this.E0.x0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // e02
+    public final int getFillColor() {
+        return this.C0.getFillColor();
+    }
+
+    @Override // e02
+    public final boolean j() {
+        return this.C0.j();
     }
 }

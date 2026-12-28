@@ -1,9 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface we7 {
-    void j(te7 te7Var, xe7 xe7Var);
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    void t(te7 te7Var, xe7 xe7Var);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class we7 implements d8f {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
+    public final /* synthetic */ Object g;
+
+    public /* synthetic */ we7(int i, String str, boolean[] zArr, ma5 ma5Var, qzc qzcVar, String str2) {
+        this.c = i;
+        this.b = str;
+        this.d = zArr;
+        this.e = ma5Var;
+        this.f = qzcVar;
+        this.g = str2;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = 0;
+        switch (this.a) {
+            case 0:
+                gj7 gj7Var = (gj7) this.b;
+                boolean[] zArr = (boolean[]) this.d;
+                oqb[] oqbVarArr = (oqb[]) this.e;
+                qzc qzcVar = (qzc) this.f;
+                int i = this.c;
+                ve7 ve7Var = (ve7) this.g;
+                oqb oqbVar = (oqb) obj;
+                if (!zArr[0]) {
+                    oqbVarArr[0] = oqbVar;
+                    if (oqbVar != null) {
+                        ve7Var.run();
+                        break;
+                    } else {
+                        rzc c2 = gj7Var.c2(qzcVar.id);
+                        if (c2 != null) {
+                            oqbVarArr[0] = c2.bot_info;
+                            ve7Var.run();
+                            break;
+                        } else if (!zArr[0]) {
+                            gj7Var.k3(qzcVar, i, true, new bg7(zArr, oqbVarArr, ve7Var, b));
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                gj7 gj7Var2 = (gj7) this.b;
+                kcd kcdVar = (kcd) this.d;
+                int[] iArr = (int[]) this.e;
+                int i2 = this.c;
+                tub tubVar = (tub) this.f;
+                o28 o28Var = (o28) this.g;
+                kcd kcdVar2 = (kcd) obj;
+                gj7Var2.getClass();
+                if (kcdVar2 != null) {
+                    kcdVar.missing_invitees.addAll(kcdVar2.missing_invitees);
+                }
+                int i3 = iArr[0] + 1;
+                iArr[0] = i3;
+                if (i3 >= i2) {
+                    if (!kcdVar.missing_invitees.isEmpty()) {
+                        nm.h3(new jy6((Object) gj7Var2, (Object) tubVar, (Object) kcdVar, (byte) 2));
+                    }
+                    if (o28Var != null) {
+                        o28Var.run();
+                        break;
+                    }
+                }
+                break;
+            default:
+                int i4 = this.c;
+                String str = (String) this.b;
+                boolean[] zArr2 = (boolean[]) this.d;
+                ma5 ma5Var = (ma5) this.e;
+                qzc qzcVar2 = (qzc) this.f;
+                String str2 = (String) this.g;
+                if (!((Boolean) obj).booleanValue()) {
+                    if (!zArr2[0] && ma5Var.m) {
+                        h7f.h(i4, str, qzcVar2.id);
+                        f7f.j(f7f.k(), "WALLET_SEND_UNCERTAIN");
+                        break;
+                    } else {
+                        h7f.a(i4, str);
+                        h50.w(ki6.a0(null, null, 2131750425, str2), f7f.k(), R.raw.error, 36);
+                        break;
+                    }
+                } else {
+                    h7f.g().edit().putBoolean(h7f.d(i4, str).concat("_accepted"), true).apply();
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ we7(gj7 gj7Var, kcd kcdVar, int[] iArr, int i, tub tubVar, o28 o28Var) {
+        this.b = gj7Var;
+        this.d = kcdVar;
+        this.e = iArr;
+        this.c = i;
+        this.f = tubVar;
+        this.g = o28Var;
+    }
+
+    public /* synthetic */ we7(gj7 gj7Var, boolean[] zArr, oqb[] oqbVarArr, qzc qzcVar, int i, ve7 ve7Var) {
+        this.b = gj7Var;
+        this.d = zArr;
+        this.e = oqbVarArr;
+        this.f = qzcVar;
+        this.c = i;
+        this.g = ve7Var;
+    }
 }

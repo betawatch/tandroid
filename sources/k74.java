@@ -1,26 +1,56 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class k74 extends ph5 {
-    public final /* synthetic */ i94 Q;
+public final class k74 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n74 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k74(i94 i94Var) {
-        super(8);
-        this.Q = i94Var;
+    public /* synthetic */ k74(n74 n74Var, byte b) {
+        this.a = b;
+        this.b = n74Var;
     }
 
-    @Override // bo9
-    public final void u0(RecyclerView recyclerView, no9 no9Var, int i) {
-        try {
-            z24 z24Var = new z24((byte) 2, recyclerView.getContext(), this);
-            z24Var.a = i;
-            v0(z24Var);
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n74 n74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == n74Var.f0) {
+                    n74Var.f0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (animator == n74Var.g0) {
+                    n74Var.g0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator == n74Var.U) {
+                    n74Var.U = null;
+                    n74Var.T = 0.0f;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator == n74Var.V) {
+                    n74Var.V = null;
+                    break;
+                }
+                break;
+            default:
+                if (!n74Var.q0) {
+                    nm.F2(n74Var.M);
+                    n74Var.M = null;
+                    break;
+                }
+                break;
         }
     }
 }

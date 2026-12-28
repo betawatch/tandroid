@@ -1,95 +1,183 @@
 // default package
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class ty9 {
-    public final jw9 a;
-    public final int b;
-    public final int c;
-    public final iz9 d;
-    public final TL_iv.RichText e;
-    public final /* synthetic */ uy9 f;
+public final class ty9 extends sg6 {
+    public static final ArrayList c0 = new ArrayList();
+    public static final ArrayList d0 = new ArrayList();
+    public wz9 R;
+    public boolean S;
+    public py9 T;
+    public long U;
+    public long V;
+    public long W;
+    public vz9 X;
+    public sy9 Y;
+    public volatile int Z;
+    public volatile int a0;
+    public ug6 b0;
 
-    public ty9(uy9 uy9Var, jw9 jw9Var, int i, int i2, iz9 iz9Var) {
-        TL_iv.textButton textbutton;
-        this.f = uy9Var;
-        this.a = jw9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = iz9Var;
-        if (iz9Var == null || (textbutton = iz9Var.a) == null) {
-            this.e = s2a.f(new SpannableStringBuilder(jw9Var.getText().subSequence(i, i2)));
-        } else {
-            this.e = textbutton.text;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void I(vz9 vz9Var, Runnable runnable) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        Object[] objArr = 0;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = c0;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            ty9 ty9Var = (ty9) arrayList3.get(i);
+            if (ty9Var.X == vz9Var) {
+                ty9Var.Y = new sy9(ty9Var, vz9Var);
+            }
+            wz9 wz9Var = ty9Var.R;
+            if (wz9Var != null) {
+                arrayList.add(wz9Var);
+                arrayList2.add(ty9Var.Y);
+            }
+            i++;
+        }
+        ArrayList arrayList4 = new ArrayList(d0);
+        int size = arrayList4.size() + arrayList.size();
+        if (size == 0) {
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        qy9 qy9Var = new qy9(new int[]{size}, runnable, objArr == true ? 1 : 0);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((wz9) arrayList.get(i2)).l((vz9) arrayList2.get(i2), qy9Var);
+        }
+        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+            wz9 wz9Var2 = (wz9) arrayList4.get(i3);
+            wz9Var2.getClass();
+            if (!wz9Var2.b.post(new pz9(wz9Var2, qy9Var, (byte) 1))) {
+                qy9Var.run();
+            }
         }
     }
 
-    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        jw9 jw9Var;
-        Editable text;
-        int i;
-        TL_iv.textButton textbutton;
-        if (!iz9.c(inlineButtonType) || (text = (jw9Var = this.a).getText()) == null || (i = this.b) < 0) {
+    public final void J() {
+        if (this.w) {
             return;
         }
-        int length = text.length();
-        int i2 = this.c;
-        if (i2 > length || i >= i2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.U;
+        long min = j == 0 ? 4000L : Math.min(j << 1, 60000L);
+        this.U = min;
+        this.V = min + elapsedRealtime;
+        this.W = elapsedRealtime;
+        n();
+    }
+
+    public final void K() {
+        if (this.w) {
             return;
         }
-        uy9 uy9Var = this.f;
-        jx9 jx9Var = uy9Var.U3;
-        if (jx9Var != null) {
-            jx9Var.d();
+        this.S = true;
+        if (this.T != null || this.I) {
+            return;
         }
-        iy9 iy9Var = uy9Var.y3;
-        if (iy9Var != null) {
-            iy9Var.e(false);
+        long elapsedRealtime = this.V - SystemClock.elapsedRealtime();
+        if (elapsedRealtime <= 0) {
+            J();
+            return;
         }
-        jw9Var.setLocked(false);
-        for (iz9 iz9Var : (iz9[]) text.getSpans(i, i2, iz9.class)) {
-            text.removeSpan(iz9Var);
-        }
-        s2a.n(text, i, i2);
-        s2a.m(text, i, i2);
-        iz9 iz9Var2 = this.d;
-        if (iz9Var2 == null || (textbutton = iz9Var2.a) == null) {
-            textbutton = new TL_iv.textButton();
-        }
-        textbutton.text = this.e;
-        textbutton.type = inlineButtonType;
-        if (textbutton.style == null) {
-            textbutton.style = new TL_keyboard.RichButtonStyle();
-        }
-        iz9 iz9Var3 = new iz9(textbutton);
-        iz9Var3.a(uy9Var.q3, uy9Var.r3, jw9Var);
-        text.setSpan(iz9Var3, i, i2, 33);
-        iz9Var3.d(text);
-        jw9Var.setSelection(Math.min(i2, jw9Var.length()));
-        uy9Var.T3 = true;
-        try {
-            l04 l04Var = jw9Var.X1;
-            if (l04Var != null) {
-                l04Var.h();
+        tg4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
+        py9 py9Var = new py9(this, (byte) 0);
+        this.T = py9Var;
+        nm.i3(py9Var, elapsedRealtime);
+    }
+
+    public final void L(vz9 vz9Var) {
+        if (this.X != vz9Var) {
+            this.X = vz9Var;
+            sy9 sy9Var = vz9Var != null ? new sy9(this, vz9Var) : null;
+            this.Y = sy9Var;
+            wz9 wz9Var = this.R;
+            if (wz9Var != null) {
+                wz9Var.l(sy9Var, null);
             }
-            jw9Var.z2 = true;
-            jw9Var.invalidate();
-            jw9Var.requestLayout();
-            jw9Var.f();
-            uy9Var.T3 = false;
-            jx9 jx9Var2 = uy9Var.U3;
-            if (jx9Var2 != null) {
-                jx9Var2.h();
+        }
+    }
+
+    @Override // sg6
+    public final void a() {
+        wz9 wz9Var = this.R;
+        if (wz9Var != null) {
+            wz9Var.b.post(new su(wz9Var, this.K, (byte) 6));
+        }
+    }
+
+    @Override // sg6
+    public final void d() {
+        L(null);
+    }
+
+    @Override // sg6
+    public final boolean q() {
+        return true;
+    }
+
+    @Override // sg6
+    public final void t() {
+        py9 py9Var = this.T;
+        if (py9Var != null) {
+            nm.r(py9Var);
+            this.T = null;
+        }
+        byte b = 0;
+        this.S = false;
+        wz9 wz9Var = this.R;
+        if (wz9Var != null) {
+            this.R = null;
+            this.Y = null;
+            d0.add(wz9Var);
+            ry9 ry9Var = new ry9(wz9Var, b);
+            if (!wz9Var.b.post(new pz9(wz9Var, ry9Var, (byte) 1))) {
+                ry9Var.run();
             }
-            uy9Var.s3.onContentChanged();
-        } catch (Throwable th) {
-            uy9Var.T3 = false;
-            throw th;
+        }
+        c0.remove(this);
+    }
+
+    @Override // sg6
+    public final void v() {
+        if (this.U == 0 || SystemClock.elapsedRealtime() - this.W < 60000) {
+            return;
+        }
+        this.U = 0L;
+        this.V = 0L;
+    }
+
+    @Override // sg6
+    public final void w(TLRPC.TL_error tL_error) {
+        nm.h3(new or9(this, tL_error, (byte) 15));
+    }
+
+    @Override // sg6
+    public final void x() {
+        K();
+    }
+
+    @Override // sg6
+    public final void y(vxb vxbVar, boolean z) {
+        nm.h3(new py9(this, (byte) 1));
+    }
+
+    @Override // sg6
+    public final void z(boolean z) {
+        wz9 wz9Var = this.R;
+        if (wz9Var != null) {
+            wz9Var.k(z);
         }
     }
 }

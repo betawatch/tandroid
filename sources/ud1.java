@@ -1,22 +1,31 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ud1 extends iu2 {
-    public static final /* synthetic */ long c = cz.a.objectFieldOffset(ud1.class.getDeclaredField("_resumed$volatile"));
-    private volatile /* synthetic */ int _resumed$volatile;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface ud1 {
+    long E0();
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ud1(sd1 sd1Var, Throwable th, boolean z) {
-        super(th, z);
-        if (th == null) {
-            th = new CancellationException("Continuation " + sd1Var + " was cancelled normally");
-        }
-        this._resumed$volatile = 0;
-    }
+    void F0(ae1 ae1Var);
+
+    ae1 I();
+
+    void K0(long j);
+
+    void M0(n74 n74Var);
+
+    long S();
+
+    FrameLayout V();
+
+    long g0();
+
+    void m(boolean z);
+
+    FrameLayout o();
+
+    wie x();
+
+    ae1 y();
 }

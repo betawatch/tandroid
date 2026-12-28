@@ -1,25 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kq9 extends p13 {
-    public ex7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ lq9 c;
-    public int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public interface kq9 {
+    void G();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kq9(lq9 lq9Var, p13 p13Var) {
-        super(p13Var);
-        this.c = lq9Var;
-    }
+    void L(do9 do9Var, boolean z);
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
-    }
+    void N();
+
+    void P(nm0 nm0Var);
+
+    void Q(int i);
+
+    void U(lq9 lq9Var, View view);
+
+    void a0();
+
+    boolean b(float f);
+
+    g16 b0(View view);
+
+    void c(hu9 hu9Var, String str);
+
+    void e0();
+
+    void i0(jq9 jq9Var, View view);
+
+    void onContentChanged();
+
+    void t(int i);
+
+    void w();
 }

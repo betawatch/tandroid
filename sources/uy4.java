@@ -1,54 +1,39 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uy4 {
-    public static final y3b b = new y3b(0);
-    public final /* synthetic */ az4 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uy4 extends bz4 {
+    public final /* synthetic */ cz4 y;
 
-    public uy4(az4 az4Var) {
-        this.a = az4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uy4(cz4 cz4Var) {
+        super(cz4Var);
+        this.y = cz4Var;
     }
 
-    public static Class b(ClassLoader classLoader, String str) {
-        y3b y3bVar = b;
-        y3b y3bVar2 = (y3b) y3bVar.get(classLoader);
-        if (y3bVar2 == null) {
-            y3bVar2 = new y3b(0);
-            y3bVar.put(classLoader, y3bVar2);
+    @Override // bz4
+    public final void F(boolean z) {
+        cz4 cz4Var = this.y;
+        r7 r7Var = cz4Var.K;
+        if (r7Var != null) {
+            r7Var.setShowSearchProgress(z);
         }
-        Class cls = (Class) y3bVar2.get(str);
-        if (cls != null) {
-            return cls;
-        }
-        Class<?> cls2 = Class.forName(str, false, classLoader);
-        y3bVar2.put(str, cls2);
-        return cls2;
+        cz4Var.s.e(z, true);
     }
 
-    public static Class c(ClassLoader classLoader, String str) {
-        try {
-            return b(classLoader, str);
-        } catch (ClassCastException e) {
-            throw new ju2(cz6.n("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
-        } catch (ClassNotFoundException e2) {
-            throw new ju2(cz6.n("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
-        }
-    }
-
-    public final xx4 a(String str) {
-        try {
-            return (xx4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
-        } catch (IllegalAccessException e) {
-            throw new ju2(cz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
-        } catch (InstantiationException e2) {
-            throw new ju2(cz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
-        } catch (NoSuchMethodException e3) {
-            throw new ju2(cz6.n("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
-        } catch (InvocationTargetException e4) {
-            throw new ju2(cz6.n("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+    @Override // of9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        zab zabVar = this.y.s;
+        if (isEmpty) {
+            zabVar.setStickerType(11);
+            zabVar.d.setText(ki6.M0(2131745322, null));
+        } else {
+            zabVar.setStickerType(1);
+            zabVar.d.setText(ki6.a0(null, null, 2131747735, this.f));
         }
     }
 }

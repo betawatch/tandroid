@@ -1,77 +1,92 @@
 // default package
 
-import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gv implements Runnable {
+public final class gv extends Drawable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ Bitmap b;
+    public final /* synthetic */ Paint c;
 
-    public /* synthetic */ gv(Object obj, float f, byte b) {
+    public /* synthetic */ gv(Bitmap bitmap, Paint paint, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = bitmap;
+        this.c = paint;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        Paint paint = this.c;
+        Bitmap bitmap = this.b;
         switch (b) {
             case 0:
-                ((o) obj).l0.Q.c(true, f);
-                break;
-            case 1:
-                f41 f41Var = (f41) obj;
-                if (f41Var.a.getTranslationX() == f) {
-                    f41Var.H.b();
-                    break;
-                }
-                break;
-            case 2:
-                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
-                break;
-            case 3:
-                ((nw7) ((jc5) obj).b).d.l(f);
-                break;
-            case 4:
-                c49 c49Var = (c49) obj;
-                dpe dpeVar = c49Var.c;
-                int i = dpeVar.x;
-                if (f > 0.0f) {
-                    if (i < 2) {
-                        dpeVar.c(i + 1, true);
-                    }
-                } else if (i > 0) {
-                    dpeVar.c(i - 1, true);
-                }
-                c49Var.b = false;
-                break;
-            case 5:
-                z7a z7aVar = ((o7a) obj).a;
-                if (z7aVar.w0 != f) {
-                    z7aVar.w0 = f;
-                    z7aVar.r();
-                    z7aVar.f.requestLayout();
-                    break;
-                }
-                break;
-            case 6:
-                m8a m8aVar = (m8a) obj;
-                m8aVar.i = f;
-                sd4 sd4Var = m8aVar.f;
-                if (sd4Var != null) {
-                    sd4Var.R(f);
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
                     break;
                 }
                 break;
             default:
-                ((l4b) ((fl2) obj).c).d.l(f);
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+        }
+        return nm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+        }
+        return nm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

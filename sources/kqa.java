@@ -1,130 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class kqa {
-    public static final jr6 b = new jr6("Session", null);
-    public final skf a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kqa {
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public boolean s;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final cg9 t = new cg9();
 
-    public kqa(Context context, String str, String str2) {
-        skf skfVar;
-        try {
-            skfVar = ghf.b(context).b0(str, str2, new hgf(this));
-        } catch (RemoteException | cu7 e) {
-            ghf.a.a(e, "Unable to call %s on %s.", "newSessionImpl", bif.class.getSimpleName());
-            skfVar = null;
+    public final boolean a(xa7 xa7Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int j1 = xa7Var.j1();
+        String str = xa7Var.Y;
+        if (sparseArray.indexOfKey(j1) >= 0) {
+            return false;
         }
-        this.a = skfVar;
-    }
-
-    public final String a() {
-        t2h.e("Must be called from the main thread.");
-        skf skfVar = this.a;
-        if (skfVar != null) {
-            try {
-                fkf fkfVar = (fkf) skfVar;
-                Parcel T = fkfVar.T(fkfVar.R(), 3);
-                String readString = T.readString();
-                T.recycle();
-                return readString;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionId", skf.class.getSimpleName());
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
             }
         }
-        return null;
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, xa7Var);
+            arrayList3.add(0, xa7Var);
+        } else {
+            arrayList.add(xa7Var);
+            arrayList3.add(xa7Var);
+        }
+        sparseArrayArr[i].put(xa7Var.j1(), xa7Var);
+        int[] iArr = this.j;
+        if (z2) {
+            iArr[i] = Math.max(xa7Var.j1(), iArr[i]);
+            this.k = Math.min(xa7Var.j1(), this.k);
+        } else if (xa7Var.j1() > 0) {
+            iArr[i] = Math.min(xa7Var.j1(), iArr[i]);
+            this.k = Math.max(xa7Var.j1(), this.k);
+        }
+        if (!this.r && xa7.Y4(xa7Var.k)) {
+            this.r = true;
+        }
+        if (!this.s && xa7.e4(xa7Var.k)) {
+            this.s = true;
+        }
+        return true;
     }
 
-    public final boolean b() {
-        t2h.e("Must be called from the main thread.");
-        skf skfVar = this.a;
-        if (skfVar != null) {
-            try {
-                fkf fkfVar = (fkf) skfVar;
-                Parcel T = fkfVar.T(fkfVar.R(), 5);
-                int i = sqf.a;
-                boolean z = T.readInt() != 0;
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnected", skf.class.getSimpleName());
-            }
+    public final xa7 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        xa7 xa7Var = (xa7) sparseArrayArr[i2].get(i);
+        if (xa7Var == null) {
+            return null;
         }
-        return false;
+        String str = xa7Var.Y;
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            return null;
+        }
+        arrayList.remove(xa7Var);
+        this.a.remove(xa7Var);
+        sparseArrayArr[i2].remove(xa7Var.j1());
+        if (arrayList.isEmpty()) {
+            hashMap.remove(str);
+            this.c.remove(str);
+        }
+        int[] iArr = this.f;
+        int i3 = iArr[i2] - 1;
+        iArr[i2] = i3;
+        if (i3 < 0) {
+            iArr[i2] = 0;
+        }
+        return xa7Var;
     }
 
-    public final boolean c() {
-        t2h.e("Must be called from the main thread.");
-        skf skfVar = this.a;
-        if (skfVar != null) {
-            try {
-                fkf fkfVar = (fkf) skfVar;
-                Parcel T = fkfVar.T(fkfVar.R(), 6);
-                int i = sqf.a;
-                boolean z = T.readInt() != 0;
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnecting", skf.class.getSimpleName());
-            }
-        }
-        return false;
+    public final int c() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
     }
 
-    public final void d(int i) {
-        skf skfVar = this.a;
-        if (skfVar == null) {
-            return;
+    public final void d(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        xa7 xa7Var = (xa7) sparseArrayArr[i].get(i2);
+        if (xa7Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, xa7Var);
+            xa7Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
         }
-        try {
-            fkf fkfVar = (fkf) skfVar;
-            Parcel R = fkfVar.R();
-            R.writeInt(i);
-            fkfVar.V(R, 13);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", skf.class.getSimpleName());
-        }
-    }
-
-    public final int e() {
-        t2h.e("Must be called from the main thread.");
-        skf skfVar = this.a;
-        if (skfVar != null) {
-            try {
-                fkf fkfVar = (fkf) skfVar;
-                Parcel T = fkfVar.T(fkfVar.R(), 17);
-                int readInt = T.readInt();
-                T.recycle();
-                if (readInt >= 211100000) {
-                    fkf fkfVar2 = (fkf) skfVar;
-                    Parcel T2 = fkfVar2.T(fkfVar2.R(), 18);
-                    int readInt2 = T2.readInt();
-                    T2.recycle();
-                    return readInt2;
-                }
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionStartType", skf.class.getSimpleName());
-            }
-        }
-        return 0;
-    }
-
-    public final ax5 f() {
-        skf skfVar = this.a;
-        if (skfVar != null) {
-            try {
-                fkf fkfVar = (fkf) skfVar;
-                Parcel T = fkfVar.T(fkfVar.R(), 1);
-                ax5 T2 = h68.T(T.readStrongBinder());
-                T.recycle();
-                return T2;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getWrappedObject", skf.class.getSimpleName());
-            }
-        }
-        return null;
     }
 }

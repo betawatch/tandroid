@@ -1,157 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.Layout;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ul6 extends ViewGroup {
-    public int H;
-    public boolean I;
-    public final /* synthetic */ vl6 J;
-    public final long a;
-    public boolean b;
-    public long c;
-    public final ImageReceiver d;
-    public final TextView e;
-    public final vu3 f;
-    public final Paint h;
-    public final go n;
-    public final go r;
-    public final RectF s;
-    private final Path w;
-    public int x;
-    public int y;
+public final /* synthetic */ class ul6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bm6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ul6(vl6 vl6Var, Context context, long j) {
-        super(context);
-        this.J = vl6Var;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        c93 c93Var = c93.h;
-        this.n = new go(this, 0L, 320L, c93Var);
-        this.r = new go(this, 0L, 320L, c93Var);
-        this.s = new RectF();
-        this.w = new Path();
-        this.a = j;
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setIncludeFontPadding(false);
-        addView(textView);
-        vu3 vu3Var = new vu3(textView);
-        this.f = vu3Var;
-        vu3Var.c(-9717249, -1, true);
-        imageReceiver.p0(an.M(11.0f));
-        paint.setColor(-13946053);
-        setWillNotDraw(false);
+    public /* synthetic */ ul6(bm6 bm6Var, byte b) {
+        this.a = b;
+        this.b = bm6Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        int i2 = 0;
+        r4 = false;
+        r4 = false;
         boolean z = false;
-        float f = this.n.f(false, this.y);
-        float f2 = this.r.f(false, this.H);
-        RectF rectF = this.s;
-        float f3 = 0.0f;
-        rectF.set(0.0f, 0.0f, f, f2);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, an.M(14.0f), an.M(14.0f), Path.Direction.CW);
-        canvas.drawPath(this.w, this.h);
-        if (Build.VERSION.SDK_INT >= 29) {
-            vl6 vl6Var = this.J;
-            if (vl6Var.b != null && canvas.isHardwareAccelerated()) {
-                View view = this;
-                float f4 = 0.0f;
+        bm6 bm6Var = this.b;
+        switch (b) {
+            case 0:
+                bm6Var.o();
+                break;
+            case 1:
+                bm6Var.postDelayed(new ul6(bm6Var, (byte) 2), 150L);
+                ul6 ul6Var = bm6Var.W;
+                bm6Var.removeCallbacks(ul6Var);
+                bm6Var.postDelayed(ul6Var, 3000L);
+                bm6Var.V = true;
+                break;
+            case 2:
+                zl6 zl6Var = bm6Var.a;
+                zl6Var.e = false;
+                zl6Var.f[0].requestFocus();
                 while (true) {
-                    if (view == vl6Var.d) {
-                        z = true;
-                        break;
-                    }
-                    f3 += view.getX();
-                    f4 += view.getY();
-                    Object parent = view.getParent();
-                    if (!(parent instanceof View)) {
+                    hm2[] hm2VarArr = zl6Var.f;
+                    if (i >= hm2VarArr.length) {
                         break;
                     } else {
-                        view = (View) parent;
+                        hm2VarArr[i].B(0.0f);
+                        i++;
                     }
                 }
-                if (z) {
-                    canvas.save();
-                    canvas.clipPath(this.w);
-                    canvas.translate(-f3, -f4);
-                    float f5 = vl6Var.c;
-                    canvas.scale(f5, f5);
-                    canvas.drawRenderNode(vl6Var.b);
-                    canvas.restore();
+            case 3:
+                bm6Var.postDelayed(new ul6(bm6Var, (byte) 5), 150L);
+                break;
+            case 4:
+                am6 am6Var = bm6Var.U;
+                bm6Var.V = false;
+                int i3 = 0;
+                while (true) {
+                    hm2[] hm2VarArr2 = bm6Var.a.f;
+                    if (i3 >= hm2VarArr2.length) {
+                        if (am6Var.getCurrentView() != bm6Var.e) {
+                            am6Var.showNext();
+                            FrameLayout frameLayout = bm6Var.h;
+                            if (bm6Var.f.getVisibility() != 0 && bm6Var.d0.J != 3 && !bm6Var.T) {
+                                z = true;
+                            }
+                            nm.Y3(frameLayout, z, 1.0f, true, true);
+                            break;
+                        }
+                    } else {
+                        hm2VarArr2[i3].B(0.0f);
+                        i3++;
+                    }
                 }
-            }
+                break;
+            case 5:
+                zl6 zl6Var2 = bm6Var.a;
+                zl6Var2.e = false;
+                zl6Var2.f[0].requestFocus();
+                while (true) {
+                    hm2[] hm2VarArr3 = zl6Var2.f;
+                    if (i2 >= hm2VarArr3.length) {
+                        break;
+                    } else {
+                        hm2VarArr3[i2].B(0.0f);
+                        i2++;
+                    }
+                }
+            case 6:
+                bm6Var.q(true);
+                break;
+            case 7:
+                bm6Var.r();
+                break;
+            default:
+                sa9 sa9Var = bm6Var.x;
+                sa9Var.getAnimatedDrawable().J(0, false, false);
+                sa9Var.d();
+                zl6 zl6Var3 = bm6Var.a;
+                if (zl6Var3 != null && zl6Var3.f != null) {
+                    zl6Var3.setText("");
+                    zl6Var3.f[0].requestFocus();
+                    break;
+                }
+                break;
         }
-        canvas.save();
-        canvas.clipPath(this.w);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        this.d.g(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.H();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.J();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.e;
-        Layout layout = textView.getLayout();
-        int M = an.M(19.0f);
-        int i5 = 0;
-        if (layout != null && layout.getLineCount() > 0) {
-            i5 = layout.getLineBaseline(0);
-        }
-        int i6 = M - i5;
-        textView.layout(an.M(32.0f), i6, textView.getMeasuredWidth() + an.M(32.0f), textView.getMeasuredHeight() + i6);
-        this.d.h0(an.M(4.0f), an.M(3.0f), an.M(22.0f), an.M(22.0f));
-        setPivotX(0.0f);
-        setPivotY(i4 - i2);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - an.M(44.0f)), TLObject.FLAG_31);
-        TextView textView = this.e;
-        textView.measure(makeMeasureSpec, 0);
-        this.y = an.M(44.0f) + textView.getMeasuredWidth();
-        int d = cz6.d(8.0f, textView.getMeasuredHeight(), an.M(28.0f));
-        this.H = d;
-        setMeasuredDimension(size, d);
-        if (!this.I) {
-            this.I = true;
-            this.n.f(true, this.y);
-            this.r.f(true, this.H);
-        }
-        invalidate();
     }
 }

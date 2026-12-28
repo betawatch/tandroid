@@ -1,15 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class er9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+public final class er9 extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((er9) obj).b);
+    static {
+        c3f.h(new er9());
+    }
+
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        ((fr9) view).g((nm0) d3fVar.H, (sp9) d3fVar.I);
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new fr9(context, wieVar);
+    }
+
+    @Override // c3f
+    public final boolean f() {
+        return false;
     }
 }

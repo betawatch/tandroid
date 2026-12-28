@@ -1,62 +1,103 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class v5b implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final /* synthetic */ t5b d;
+public final /* synthetic */ class v5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dz0[] b;
+    public final /* synthetic */ TL_stars.StarsTransaction c;
+    public final /* synthetic */ long d;
 
-    public v5b(t5b t5bVar) {
-        this.d = t5bVar;
+    public /* synthetic */ v5b(dz0[] dz0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = dz0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it != null) {
-            return it;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        dz0[] dz0VarArr = this.b;
+        switch (b) {
+            case 0:
+                dz0VarArr[0].dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        T.presentFragment(yv1.ra(j));
+                        break;
+                    } else {
+                        T.presentFragment(yv1.qa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                dz0VarArr[0].dismiss();
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        T2.presentFragment(yv1.ra(j));
+                        break;
+                    } else {
+                        T2.presentFragment(yv1.qa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                dz0VarArr[0].dismiss();
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        T3.presentFragment(yv1.ra(j));
+                        break;
+                    } else {
+                        T3.presentFragment(yv1.qa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                dz0VarArr[0].dismiss();
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    T4.presentFragment(new yv1(bundle));
+                    break;
+                }
+                break;
+            default:
+                dz0VarArr[0].dismiss();
+                e T5 = LaunchActivity.T();
+                if (T5 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        T5.presentFragment(yv1.ra(j));
+                        break;
+                    } else {
+                        T5.presentFragment(yv1.qa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
         }
-        Iterator it2 = this.d.b.entrySet().iterator();
-        this.c = it2;
-        return it2;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        t5b t5bVar = this.d;
-        return i < t5bVar.a.size() || (!t5bVar.b.isEmpty() && a().hasNext());
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        t5b t5bVar = this.d;
-        return i < t5bVar.a.size() ? (Map.Entry) t5bVar.a.get(this.a) : (Map.Entry) a().next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.b) {
-            ujd.b("remove() was called before next()");
-            return;
-        }
-        this.b = false;
-        int i = t5b.f;
-        t5b t5bVar = this.d;
-        t5bVar.c();
-        if (this.a >= t5bVar.a.size()) {
-            a().remove();
-            return;
-        }
-        int i2 = this.a;
-        this.a = i2 - 1;
-        t5bVar.i(i2);
+    public /* synthetic */ v5b(dz0[] dz0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = dz0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

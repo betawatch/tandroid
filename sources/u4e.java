@@ -1,59 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class u4e {
-    public static final u4e b;
-    public static final String c;
-    public final r06 a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        uv4 uv4Var = r06.b;
-        b = new u4e(up9.e);
-        String str = ufe.a;
-        c = "0";
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class u4e extends TLMethod {
+    public Boolean canceled;
+    private int flags;
+    public p5c peer;
+    public String subscription_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public u4e(up9 up9Var) {
-        this.a = r06.q(up9Var);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.changeStarsSubscription";
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            r06 r06Var = this.a;
-            if (i2 >= r06Var.size()) {
-                return false;
-            }
-            t4e t4eVar = (t4e) r06Var.get(i2);
-            boolean[] zArr = t4eVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                }
-                if (!zArr[i3]) {
-                    i3++;
-                } else if (t4eVar.b.c == i) {
-                    return true;
-                }
-            }
-            i2++;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-948500360);
+        int flag = TLObject.setFlag(this.flags, 1, this.canceled != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.subscription_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.canceled.booleanValue());
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || u4e.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((u4e) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

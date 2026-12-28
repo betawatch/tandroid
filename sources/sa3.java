@@ -1,55 +1,54 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class sa3 extends ta3 {
-    public final /* synthetic */ byte g;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sa3 extends la {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
 
-    public sa3() {
-        this.g = (byte) 0;
-        this.b.put(fqd.X5, -14537933);
-        this.b.put(fqd.b5, -14537933);
-        this.b.put(fqd.U6, -13616313);
-        this.b.put(fqd.Y6, -14142917);
-        this.b.put(fqd.Z6, -8090220);
-        this.b.put(fqd.Li, -14142917);
-        this.b.put(fqd.A8, -13616313);
-        this.b.put(fqd.B8, -14733761);
-        this.b.put(fqd.z8, -1);
-        this.b.put(fqd.y8, -1);
-        this.b.put(fqd.oj, -231982259);
-        this.b.put(fqd.p6, -11683585);
-        this.b.put(fqd.o6, -10637330);
-        this.b.put(fqd.Q6, -12692893);
-        this.b.put(fqd.c7, -15033089);
+    public sa3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
     }
 
-    @Override // ta3
-    public final void k() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(fqd.X6, 352321535);
-                break;
-            case 2:
-                sparseIntArray.append(fqd.b5, -14671840);
-                break;
-            case 3:
-                int i = fqd.U6;
-                int i2 = fqd.b5;
-                sparseIntArray.put(i, h(i2));
-                sparseIntArray.put(fqd.X6, -15264235);
-                sparseIntArray.put(fqd.Ie, fqd.q1(0.45f, -1));
-                sparseIntArray.put(fqd.c5, 352321535);
-                sparseIntArray.put(fqd.tf, h(i2));
-                break;
+    public static sa3 b(CharSequence charSequence, String str) {
+        return new sa3(-1, 0, 0, 0, charSequence, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sa3)) {
+            return false;
         }
+        sa3 sa3Var = (sa3) obj;
+        CharSequence charSequence = sa3Var.f;
+        int i = sa3Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
+            return TextUtils.equals(charSequence2, charSequence);
+        }
+        if (i2 == 2) {
+            return sa3Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && sa3Var.d == this.d && sa3Var.e == this.e && sa3Var.c == this.c;
+        }
+        return true;
     }
 
-    public /* synthetic */ sa3(byte b) {
-        this.g = b;
+    public sa3(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

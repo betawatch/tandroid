@@ -1,53 +1,153 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProxyListActivity;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xh0 extends j4b {
-    public final /* synthetic */ byte R0;
+public final /* synthetic */ class xh0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xh0(Context context, byte b) {
-        super(context);
-        this.R0 = b;
+    public /* synthetic */ xh0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    @Override // j4b
-    public final boolean k(CharSequence charSequence) {
-        switch (this.R0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
             case 0:
-                return l(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
-    }
-
-    @Override // j4b
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.R0) {
-            case 1:
-                return super.l(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            case 2:
-                return super.l(o24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override // j4b, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.R0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
+                eVar.closeOpenMenuOverlay(true);
                 break;
+            case 1:
+                float f = ChatActivityEnterView.s9;
+                if (eVar == null) {
+                    if (eVar.getContext() instanceof LaunchActivity) {
+                        ((LaunchActivity) eVar.getContext()).u0(new PremiumPreviewFragment(0, null));
+                        break;
+                    }
+                } else {
+                    new lt8(eVar, 11, false).show();
+                    break;
+                }
+                break;
+            case 2:
+                eVar.presentFragment(new StickersActivity(0, null));
+                break;
+            case 3:
+                eVar.presentFragment(new cof());
+                break;
+            case 4:
+                ai0 ai0Var = new ai0();
+                ai0Var.a = true;
+                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), ai0Var);
+                break;
+            case 5:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 6:
+                if (eVar instanceof PremiumPreviewFragment) {
+                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
+                    premiumPreviewFragment.t0 = true;
+                    premiumPreviewFragment.getMediaDataController().V0(false);
+                    premiumPreviewFragment.a.E0(0);
+                } else {
+                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
+                    premiumPreviewFragment2.t0 = true;
+                    if (eVar != null) {
+                        eVar.presentFragment(premiumPreviewFragment2);
+                    } else {
+                        e T = LaunchActivity.T();
+                        if (T != null) {
+                            T.presentFragment(premiumPreviewFragment2);
+                        }
+                    }
+                }
+                if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
+                    try {
+                        eVar.getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ((LaunchActivity) eVar.getParentActivity()).z0.c(false);
+                    break;
+                }
+                break;
+            case 7:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 8:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 9:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 10:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 11:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
+                break;
+            case 12:
+                eVar.presentFragment(new ProxyListActivity());
+                break;
+            case 13:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 14:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 15:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 16:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 17:
+                eVar.presentFragment(new FiltersSetupActivity());
+                break;
+            case 18:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 19:
+            case 20:
+            case 25:
             default:
-                super.onMeasure(i, i2);
+                emb.t(0, eVar);
+                break;
+            case 21:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 22:
+                eVar.presentFragment(new WallpapersListActivity(1));
+                break;
+            case 23:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                break;
+            case 24:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 26:
+            case 27:
+                emb.t(3, eVar);
+                break;
+            case 28:
+                eVar.presentFragment(new NotificationsSettingsActivity());
                 break;
         }
     }

@@ -1,36 +1,35 @@
 // default package
 
-import java.io.File;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class g5e implements m28 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ q28 b;
-    public final /* synthetic */ hh7 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class g5e extends TLMethod {
+    private int flags;
+    public boolean hide_sender;
+    public p5c peer;
+    public String slug;
 
-    public g5e(String str, q28 q28Var, hh7 hh7Var, of2 of2Var) {
-        this.a = str;
-        this.b = q28Var;
-        this.c = hh7Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (rfd) TLObject.TLdeserialize("payments.starGiftDepositPayload", 1918612715 != i ? null : new rfd(), inputSerializedData, i, z);
     }
 
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (this.a.equals(objArr[0])) {
-            q28 q28Var = this.b;
-            int i3 = q28.a2;
-            q28Var.n(this, i3);
-            q28Var.n(this, q28.b2);
-            hh7 hh7Var = this.c;
-            if (i == i3 && objArr.length > 1) {
-                Object obj = objArr[1];
-                if (obj instanceof File) {
-                    j5e.D(hh7Var, ((File) obj).getAbsolutePath());
-                    return;
-                }
-            }
-            j5e.r(hh7Var);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.depositStarGift";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1063064929);
+        int flag = TLObject.setFlag(this.flags, 1, this.hide_sender);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
     }
 }

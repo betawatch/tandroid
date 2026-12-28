@@ -1,45 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class kt3 implements d46 {
+    public static final kt3 a = new kt3();
+    public static final cv8 b = new cv8("kotlin.Double", bv8.c);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kt3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
-
-    public kt3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        wr1.r(paint, Paint.Style.STROKE, 1.25f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    @Override // d46
+    public final void b(d50 d50Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        ll1 ll1Var = (ll1) ((e51) d50Var.b).c;
+        if (d50Var.a) {
+            d50Var.k(String.valueOf(doubleValue));
+        } else {
+            ll1Var.c(String.valueOf(doubleValue));
+        }
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new s36("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) uph.b(-1, ll1Var.toString())));
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + an.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - an.M(f2));
-        this.b.lineTo(an.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + an.M(f2));
-        canvas.drawPath(this.b, paint2);
+    @Override // d46
+    public final Object c(iii iiiVar) {
+        gxe gxeVar = (gxe) iiiVar.d;
+        String l = gxeVar.l();
+        try {
+            double parseDouble = Double.parseDouble(l);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            gxe.n(gxeVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            gxe.n(gxeVar, "Failed to parse type 'double' for input '" + l + '\'', 0, 6);
+            throw null;
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(this.c + 3.0f + 1.0f);
+    @Override // d46
+    public final uga d() {
+        return b;
     }
 }

@@ -1,31 +1,21 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n06 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
+public final class n06 extends l26 {
+    public final ww4 e;
 
-    public n06(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+    public n06(ww4 ww4Var) {
+        this.e = ww4Var;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    @Override // l26
+    public final boolean k() {
+        return false;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // l26
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

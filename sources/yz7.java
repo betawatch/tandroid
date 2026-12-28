@@ -1,29 +1,82 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yz7 extends ro4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class yz7 {
+    public final zz7 a = new zz7();
+    public final z68 b = new z68(0, new byte[65025]);
+    public int c = -1;
+    public int d;
+    public boolean e;
+
+    public final int a(int i) {
+        int i2;
+        int i3 = 0;
+        this.d = 0;
+        do {
+            int i4 = this.d;
+            int i5 = i + i4;
+            zz7 zz7Var = this.a;
+            if (i5 >= zz7Var.c) {
+                break;
+            }
+            int[] iArr = zz7Var.f;
+            this.d = i4 + 1;
+            i2 = iArr[i5];
+            i3 += i2;
+        } while (i2 == 255);
+        return i3;
     }
 
-    @Override // ro4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (an.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = dd9.v(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (no4) this.h.get(i3)).a(false), i4);
-            i3++;
+    public final boolean b(sd3 sd3Var) {
+        int i;
+        evh.q(sd3Var != null);
+        boolean z = this.e;
+        z68 z68Var = this.b;
+        if (z) {
+            this.e = false;
+            z68Var.K(0);
         }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
+        while (!this.e) {
+            int i2 = this.c;
+            zz7 zz7Var = this.a;
+            if (i2 < 0) {
+                if (zz7Var.b(sd3Var, -1L) && zz7Var.a(sd3Var, true)) {
+                    int i3 = zz7Var.d;
+                    if ((zz7Var.a & 1) == 1 && z68Var.c == 0) {
+                        i3 += a(0);
+                        i = this.d;
+                    } else {
+                        i = 0;
+                    }
+                    try {
+                        sd3Var.h(i3, false);
+                        this.c = i;
+                        i2 = i;
+                    } catch (EOFException unused) {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            int a = a(i2);
+            int i4 = this.c + this.d;
+            if (a > 0) {
+                z68Var.c(z68Var.c + a);
+                try {
+                    sd3Var.g(z68Var.a, z68Var.c, a, false);
+                    z68Var.M(z68Var.c + a);
+                    this.e = zz7Var.f[i4 + (-1)] != 255;
+                } catch (EOFException unused2) {
+                }
+            }
+            if (i4 == zz7Var.c) {
+                i4 = -1;
+            }
+            this.c = i4;
+        }
+        return true;
     }
 }

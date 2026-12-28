@@ -1,25 +1,79 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class gx5 extends o9f {
-    public gx5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
+public final class gx5 implements pag {
+    public String a;
+
+    public gx5(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public abstract void T(Status status);
+    public static CharSequence b(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
 
-    @Override // o9f
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            return false;
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(b(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.a);
+                    sb.append(b(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            yl7.j(e);
         }
-        Status status = (Status) pcf.a(parcel, Status.CREATOR);
-        pcf.d(parcel);
-        T(status);
-        return true;
+    }
+
+    @Override // pag
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = p8g.g.getContentResolver();
+        Uri uri = qji.a;
+        synchronized (qji.class) {
+            qji.c(contentResolver);
+            obj = qji.k;
+        }
+        HashMap hashMap = qji.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) qji.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = qji.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (qji.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!qji.d.matcher(b).matches()) {
+                    Log.w("Gservices", h50.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                qji.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            qji.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    public /* synthetic */ gx5(String str, boolean z) {
+        this.a = str;
     }
 }

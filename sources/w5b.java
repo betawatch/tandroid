@@ -1,60 +1,87 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class w5b extends wh6 {
-    public final c93 r;
-    public int s;
-    public float t;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dz0[] b;
+    public final /* synthetic */ long c;
 
-    public w5b(Context context) {
-        super(context);
-        this.r = c93.f;
-        this.t = 1.0f;
+    public /* synthetic */ w5b(dz0[] dz0VarArr, long j, byte b) {
+        this.a = b;
+        this.b = dz0VarArr;
+        this.c = j;
     }
 
-    @Override // wh6, mo9
-    public final void g(View view, lo9 lo9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            lo9Var.b(-j, -k, m, this.r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        dz0[] dz0VarArr = this.b;
+        switch (b) {
+            case 0:
+                dz0VarArr[0].dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(yv1.ra(j));
+                    break;
+                }
+                break;
+            case 1:
+                dz0VarArr[0].dismiss();
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new dc(j));
+                    break;
+                }
+                break;
+            case 2:
+                dz0VarArr[0].dismiss();
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    T3.presentFragment(ProfileActivity.m3(j));
+                    break;
+                }
+                break;
+            case 3:
+                dz0VarArr[0].dismiss();
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    T4.presentFragment(ProfileActivity.m3(j));
+                    break;
+                }
+                break;
+            case 4:
+                dz0VarArr[0].dismiss();
+                e T5 = LaunchActivity.T();
+                if (T5 != null) {
+                    T5.presentFragment(ProfileActivity.m3(j));
+                    break;
+                }
+                break;
+            case 5:
+                dz0VarArr[0].dismiss();
+                e T6 = LaunchActivity.T();
+                if (T6 != null) {
+                    T6.presentFragment(yv1.ra(j));
+                    break;
+                }
+                break;
+            default:
+                dz0 dz0Var = dz0VarArr[0];
+                if (dz0Var != null) {
+                    dz0Var.dismiss();
+                }
+                e T7 = LaunchActivity.T();
+                if (T7 != null) {
+                    T7.presentFragment(yv1.ra(j));
+                    break;
+                }
+                break;
         }
-        an.i3(new i07((Object) this, (byte) 28), Math.max(0, m));
-    }
-
-    @Override // wh6
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // wh6
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // wh6
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), q28.f2) * this.t);
-    }
-
-    @Override // wh6
-    public final void q(lo9 lo9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            lo9Var.d = this.a;
-            h();
-            return;
-        }
-        mo9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        lo9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

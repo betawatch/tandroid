@@ -1,74 +1,119 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ue0 implements fy2 {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ue0 implements wb4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final z68 b;
+    public final pua c;
 
-    public /* synthetic */ ue0(Object obj, Object obj2, byte b) {
+    public ue0(byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        switch (b) {
+            case 1:
+                this.b = new z68(4);
+                this.c = new pua(-1, -1, "image/webp");
+                break;
+            default:
+                this.b = new z68(4);
+                this.c = new pua(-1, -1, "image/avif");
+                break;
+        }
     }
 
-    @Override // fy2
-    public final void accept(Object obj) {
-        boolean z;
+    @Override // wb4
+    public final wb4 a() {
         byte b = this.a;
-        byte b2 = 0;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        return this;
+    }
+
+    @Override // wb4
+    public final int b(xb4 xb4Var, o31 o31Var) {
+        byte b = this.a;
+        pua puaVar = this.c;
+        switch (b) {
+        }
+        return puaVar.b(xb4Var, o31Var);
+    }
+
+    @Override // wb4
+    public final boolean c(xb4 xb4Var) {
+        byte b = this.a;
+        z68 z68Var = this.b;
         switch (b) {
             case 0:
-                ve0 ve0Var = (ve0) obj3;
-                qe0 qe0Var = (qe0) obj2;
-                we0[] we0VarArr = qe0Var.i;
-                se0 se0Var = qe0Var.j;
-                if (!ve0Var.I) {
-                    if (!(obj instanceof TLRPC.UserFull)) {
-                        if (obj instanceof TLRPC.ChatFull) {
-                            ve0Var.a(qe0.a((TLRPC.Chat) se0Var.c, (TLRPC.ChatFull) obj, we0VarArr));
-                            break;
-                        }
-                    } else {
-                        ve0Var.a(qe0.c((TLRPC.User) se0Var.c, (TLRPC.UserFull) obj, we0VarArr));
-                        break;
+                sd3 sd3Var = (sd3) xb4Var;
+                sd3Var.a(4, false);
+                z68Var.K(4);
+                sd3Var.i(z68Var.a, 0, 4, false);
+                if (z68Var.C() == 1718909296) {
+                    z68Var.K(4);
+                    sd3Var.i(z68Var.a, 0, 4, false);
+                    if (z68Var.C() == 1635150182) {
                     }
                 }
                 break;
-            case 1:
-                ege egeVar = (ege) obj2;
-                if (((yk0) obj3).a == 0) {
-                    an.h3(new eq0(egeVar, b2));
-                    break;
-                }
-                break;
-            case 2:
-                oq0 oq0Var = (oq0) obj2;
-                if (((yk0) obj3).a == 0) {
-                    an.h3(new f00(oq0Var, (byte) 19));
-                    break;
-                }
-                break;
-            case 3:
-                ((rtb) obj3).p0((rm8) obj2, (Integer) obj);
-                break;
-            case 4:
-                a55 a55Var = (a55) obj2;
-                int i = ((yk0) obj3).a;
-                z = i == 0;
-                an.h3(new k47((Object) a55Var, z, (Object) (z ? null : vk0.i(i)), (byte) 28));
-                break;
             default:
-                ui2 ui2Var = (ui2) obj2;
-                int i2 = ((yk0) obj3).a;
-                z = i2 == 0;
-                an.h3(new k47((Object) ui2Var, z, (Object) (z ? null : vk0.i(i2)), (byte) 29));
+                z68Var.K(4);
+                sd3 sd3Var2 = (sd3) xb4Var;
+                sd3Var2.i(z68Var.a, 0, 4, false);
+                if (z68Var.C() == 1380533830) {
+                    sd3Var2.a(4, false);
+                    z68Var.K(4);
+                    sd3Var2.i(z68Var.a, 0, 4, false);
+                    if (z68Var.C() == 1464156752) {
+                    }
+                }
                 break;
         }
+        return false;
+    }
+
+    @Override // wb4
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        pua puaVar = this.c;
+        switch (b) {
+            case 0:
+                puaVar.d(j, j2);
+                break;
+            default:
+                puaVar.d(j, j2);
+                break;
+        }
+    }
+
+    @Override // wb4
+    public final List e() {
+        byte b = this.a;
+        xr4 xr4Var = dv5.b;
+        return oh9.e;
+    }
+
+    @Override // wb4
+    public final void f(yb4 yb4Var) {
+        byte b = this.a;
+        pua puaVar = this.c;
+        switch (b) {
+            case 0:
+                puaVar.f(yb4Var);
+                break;
+            default:
+                puaVar.f(yb4Var);
+                break;
+        }
+    }
+
+    @Override // wb4
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

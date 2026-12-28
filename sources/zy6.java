@@ -1,72 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.net.Uri;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class zy6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public e9e W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public m4e d0;
-    public long e;
-    public bx4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public l4e l;
-    public byte[] m;
-    public wx3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
+    public static final String b;
+    public final Uri a;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
+    static {
+        String str = t7f.a;
+        b = "0";
+    }
+
+    public zy6(yd3 yd3Var) {
+        this.a = (Uri) yd3Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof zy6) && this.a.equals(((zy6) obj).a);
         }
-        throw wd8.a("Missing CodecPrivate for codec " + str, null);
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
     }
 }

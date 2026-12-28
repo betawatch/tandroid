@@ -1,57 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.text.TextUtils;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class le4 extends LinearLayout {
-    public final ImageView a;
-    public final nj6 b;
-    public final nj6 c;
+public final class le4 extends TextView implements tie {
+    public final boolean a;
+    public final /* synthetic */ me4 b;
 
-    public le4(int i, bqd bqdVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public le4(me4 me4Var, Context context, boolean z) {
         super(context);
-        setOrientation(0);
-        setPadding(an.M(i == 1 ? 11.0f : 32.0f), 0, an.M(i == 1 ? 11.0f : 32.0f), an.M(i == 1 ? 8.0f : 12.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = fqd.A6;
-        hrd.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, hyg.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        nj6 nj6Var = new nj6(context, null);
-        this.b = nj6Var;
-        nj6Var.setTypeface(an.o());
-        nj6Var.setTextSize(1, 14.0f);
-        hrd.X(nj6Var, i2, bqdVar);
-        int i3 = fqd.Rc;
-        hrd.G(nj6Var, i3, bqdVar);
-        linearLayout.addView(nj6Var, hyg.t(-1, -2, 7, 0, 0, 0, 3));
-        nj6 nj6Var2 = new nj6(context, null);
-        this.c = nj6Var2;
-        nj6Var2.setTextSize(1, 14.0f);
-        hrd.X(nj6Var2, fqd.t6, bqdVar);
-        hrd.G(nj6Var2, i3, bqdVar);
-        linearLayout.addView(nj6Var2, hyg.r(-1, -2, 7));
-        addView(linearLayout, hyg.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+        this.b = me4Var;
+        this.a = z;
+        setTextSize(14.0f);
+        setTypeface(nm.o());
+        setIncludeFontPadding(false);
+        setGravity(17);
+        setSingleLine();
+        setEllipsize(TextUtils.TruncateAt.END);
+        setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
+        setMinWidth(nm.M(72.0f));
+        cxh.b(this, 0.04f, 1.2f);
+        updateColors();
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    @Override // android.widget.TextView, android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        updateColors();
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    @Override // tie
+    public final void updateColors() {
+        float f;
+        wie wieVar = this.b.a;
+        boolean z = this.a;
+        int u0 = aje.u0(z ? aje.xi : aje.h6, wieVar);
+        int u02 = aje.u0(z ? aje.Bi : aje.h6, wieVar);
+        setTextColor(isEnabled() ? u02 : aje.q1(0.6f, u02));
+        setBackground(aje.Z(nm.M(15.0f), z ? u0 : aje.q1(0.1f, u0)));
+        int M = nm.M(15.0f);
+        if (z) {
+            f = 0.18f;
+            u0 = u02;
+        } else {
+            f = 0.25f;
+        }
+        int q1 = aje.q1(f, u0);
+        setForeground(aje.h0(M, M, M, M, 0, q1, q1));
+        invalidate();
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

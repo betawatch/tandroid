@@ -1,120 +1,14 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
+import android.graphics.drawable.AnimatedVectorDrawable;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class tm4 extends nm4 {
-    public final /* synthetic */ um4 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tm4(um4 um4Var, Activity activity, e eVar) {
-        super(activity);
-        this.I = um4Var;
-        this.H = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int M = an.M(8.0f);
-        int i = fqd.Y6;
-        int v0 = fqd.v0(null, i, false);
-        int v02 = fqd.v0(null, i, false);
-        int i2 = fqd.c6;
-        int s = fqd.s(v02, fqd.v0(null, i2, false));
-        Drawable h0 = fqd.h0(M, M, M, M, v0, s, s);
-        drd M2 = hrd.M(i);
-        drd p = hrd.p(i, i2);
-        frameLayout.setBackground(h0);
-        hrd.j(frameLayout, h0, M2, p, null);
-        frameLayout.setOnClickListener(new km4(this, (byte) 0));
-        addView(frameLayout, hyg.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        j4b j4bVar = new j4b(activity);
-        this.b = j4bVar;
-        j4bVar.setTextSize(16);
-        int i3 = fqd.A6;
-        hrd.W(j4bVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        xod xodVar = new xod();
-        xodVar.a |= 256;
-        spannableString.setSpan(new yod(xodVar, 0), 0, spannableString.length(), 33);
-        j4bVar.l(spannableString, false);
-        j4bVar.setAlpha(1.0f);
-        frameLayout.addView(j4bVar, hyg.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        j4b j4bVar2 = new j4b(activity);
-        this.c = j4bVar2;
-        j4bVar2.setTextSize(16);
-        hrd.W(j4bVar2, i3, null);
-        j4bVar2.l(spannableString, false);
-        j4bVar2.setAlpha(0.0f);
-        frameLayout.addView(j4bVar2, hyg.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        hrd.s(imageView, fqd.l5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(oo6.M0(2131754834, null));
-        imageView.setOnClickListener(new km4(this, (byte) 1));
-        frameLayout.addView(imageView, hyg.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        mm4 mm4Var = new mm4(activity);
-        this.e = mm4Var;
-        addView(mm4Var, hyg.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        ac acVar = new ac(activity, (byte) 19);
-        this.f = acVar;
-        acVar.setGravity(17);
-        int i4 = fqd.Bi;
-        hrd.X(acVar, i4, null);
-        acVar.setBackground(fqd.W(822083583, 8, 8));
-        acVar.setTypeface(an.o());
-        acVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new gr2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new sl3(an.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) oo6.M0(2131748565, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new sl3(an.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        acVar.setText(spannableStringBuilder);
-        acVar.setOnClickListener(new km4(this, (byte) 2));
-        acVar.setAlpha(0.0f);
-        acVar.setVisibility(8);
-        mm4Var.addView(acVar, hyg.e(-1, -1, 3));
-        ac acVar2 = new ac(activity, (byte) 20);
-        this.h = acVar2;
-        acVar2.setGravity(17);
-        hrd.X(acVar2, i4, null);
-        acVar2.setBackground(fqd.W(822083583, 8, 8));
-        acVar2.setTypeface(an.o());
-        acVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new gr2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new sl3(an.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) oo6.M0(2131748564, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new sl3(an.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        acVar2.setText(spannableStringBuilder2);
-        acVar2.setOnClickListener(new km4(this, (byte) 3));
-        acVar2.setAlpha(0.0f);
-        acVar2.setVisibility(8);
-        mm4Var.addView(acVar2, hyg.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        hrd.X(textView, i4, null);
-        textView.setBackground(fqd.W(822083583, 8, 8));
-        textView.setTypeface(an.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new o30(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        mm4Var.addView(textView, hyg.c(-1.0f, -1));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class tm4 {
+    public static void a(Drawable drawable) {
+        if (drawable instanceof AnimatedVectorDrawable) {
+            ((AnimatedVectorDrawable) drawable).start();
+        }
     }
 }

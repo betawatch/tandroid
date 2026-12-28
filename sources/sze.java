@@ -1,28 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sze implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vze b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sze implements b66, a66 {
+    public final /* synthetic */ i0f a;
+    public final /* synthetic */ xa7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ sze(vze vzeVar, byte b) {
-        this.a = b;
-        this.b = vzeVar;
+    public /* synthetic */ sze(i0f i0fVar, xa7 xa7Var, long j, int i) {
+        this.a = i0fVar;
+        this.b = xa7Var;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vze vzeVar = this.b;
-        switch (b) {
-            case 0:
-                vzeVar.h0 = null;
-                break;
-            default:
-                vzeVar.getClass();
-                w51.b0(vzeVar).N(oo6.M0(2131745423, null), oo6.M0(2131751028, null)).j();
-                break;
-        }
+    @Override // b66
+    public final void a(String str) {
+        nm.h3(new oze(this.a, str, this.b, this.c, this.d, (byte) 1));
+    }
+
+    @Override // a66
+    public final void o(Exception exc) {
+        nm.h3(new xd7(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

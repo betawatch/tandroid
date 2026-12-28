@@ -1,141 +1,144 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class oc8 extends va4 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public final /* synthetic */ rtb y;
+public final class oc8 {
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    private Path i;
+    public Paint j;
+    public Drawable k;
+    public final l61 l;
+    public boolean m;
+    public final sn n;
+    public int o;
+    public final /* synthetic */ pc8 r;
+    public final Paint a = new Paint(1);
+    public final Paint b = new Paint(1);
+    public final Paint c = new Paint(1);
+    private final Path d = new Path();
+    private final Path e = new Path();
+    public final RectF p = new RectF();
+    public final RectF q = new RectF();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oc8(rtb rtbVar, Context context, gk3 gk3Var) {
-        super(context, gk3Var);
-        this.y = rtbVar;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(an.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    public oc8(pc8 pc8Var) {
+        this.r = pc8Var;
+        this.l = new l61(pc8Var);
+        this.n = new sn(pc8Var, 0L, 320L, h63.h);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.y.W1) {
-            return false;
+    public final void a(Canvas canvas) {
+        pc8 pc8Var = this.r;
+        Paint paint = pc8Var.b;
+        canvas.save();
+        float a = this.l.a(0.05f);
+        RectF rectF = this.p;
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        canvas.save();
+        this.d.rewind();
+        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.d);
+        canvas.drawPaint(this.a);
+        if (this.f) {
+            this.e.rewind();
+            this.e.moveTo(rectF.right, rectF.top);
+            this.e.lineTo(rectF.right, rectF.bottom);
+            this.e.lineTo(rectF.left, rectF.bottom);
+            this.e.close();
+            canvas.drawPath(this.e, this.b);
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        int measuredWidth;
-        float measuredWidth2;
-        int measuredHeight;
-        float measuredHeight2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        rtb rtbVar = this.y;
-        cb4 cb4Var = rtbVar.n0;
-        if (cb4Var == null || cb4Var.r || !cb4Var.n) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = cb4Var.getStickyX();
-            i2 = rtbVar.n0.getStickyY();
+        canvas.restore();
+        if (this.g) {
+            canvas.save();
+            float width = rectF.width() * 0.315f;
+            RectF rectF2 = nm.P;
+            float f = width / 2.0f;
+            rectF2.set(rectF.centerX() - f, rectF.centerY() - f, rectF.centerX() + f, rectF.centerY() + f);
+            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
+            canvas.drawRoundRect(rectF2, nm.M(2.33f), nm.M(2.33f), this.c);
+            canvas.restore();
         }
-        if (i != 0) {
-            this.w = i;
+        float e = this.n.e(this.m);
+        if (e > 0.0f) {
+            paint.setStrokeWidth(nm.O(2.0f));
+            paint.setColor(aje.u0(aje.X5, pc8Var.a));
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (nm.V1(0.5f, -2.0f, e) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
         }
-        if (i2 != 0) {
-            this.x = i2;
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = cz6.A(min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = wr1.v(min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = cz6.A(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = wr1.v(min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            int i3 = this.x;
-            if (i3 == 1) {
-                measuredHeight = an.M(64.0f);
-            } else if (i3 == 2) {
-                measuredHeight2 = getMeasuredHeight() / 2.0f;
-                float f4 = measuredHeight2;
-                canvas2 = canvas;
-                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
-            } else {
-                measuredHeight = getMeasuredHeight() - an.M(64.0f);
-            }
-            measuredHeight2 = measuredHeight;
-            float f42 = measuredHeight2;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f5 = this.r;
-        if (f5 != 0.0f) {
-            paint.setAlpha((int) (f5 * 255.0f));
-            int i4 = this.w;
-            if (i4 == 1) {
-                measuredWidth = an.M(8.0f);
-            } else {
-                if (i4 == 2) {
-                    measuredWidth2 = getMeasuredWidth() / 2.0f;
-                    float f6 = measuredWidth2;
-                    canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+        if (this.h) {
+            if (pc8Var.e) {
+                if (this.k == null) {
+                    Drawable drawable = pc8Var.getContext().getResources().getDrawable(R.drawable.msg_mini_lock3);
+                    this.k = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                 }
-                measuredWidth = getMeasuredWidth() - an.M(8.0f);
+                this.k.setBounds((int) emb.x(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) emb.x(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) h50.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) h50.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
+                this.k.draw(canvas);
+            } else {
+                if (this.i == null) {
+                    this.i = new Path();
+                }
+                if (this.j == null) {
+                    Paint paint2 = new Paint(1);
+                    this.j = paint2;
+                    paint2.setColor(-1);
+                    this.j.setStyle(Paint.Style.STROKE);
+                    this.j.setStrokeCap(Paint.Cap.ROUND);
+                }
+                this.j.setStrokeWidth(nm.M(2.0f));
+                this.i.rewind();
+                float Y1 = nm.Y1(e, nm.M(5.0f), nm.M(4.0f));
+                this.i.moveTo(rectF.centerX() - Y1, rectF.centerY() - Y1);
+                this.i.lineTo(rectF.centerX() + Y1, rectF.centerY() + Y1);
+                this.i.moveTo(rectF.centerX() + Y1, rectF.centerY() - Y1);
+                this.i.lineTo(rectF.centerX() - Y1, rectF.centerY() + Y1);
+                canvas.drawPath(this.i, this.j);
             }
-            measuredWidth2 = measuredWidth;
-            float f62 = measuredWidth2;
-            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
         }
+        canvas.restore();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        rtb rtbVar = this.y;
-        oc8 oc8Var = rtbVar.v0;
-        if (rtbVar.x1 <= 0) {
-            rtbVar.x1 = oc8Var.getMeasuredWidth();
+    public final void b(xi7 xi7Var) {
+        pc8 pc8Var = this.r;
+        wie wieVar = pc8Var.a;
+        if (xi7Var == null) {
+            return;
         }
-        if (rtbVar.y1 <= 0) {
-            rtbVar.y1 = oc8Var.getMeasuredHeight();
+        int[] iArr = xi7Var.g;
+        int[] iArr2 = xi7Var.h;
+        boolean o = wieVar == null ? aje.I.o() : wieVar.a();
+        byte b = pc8Var.c;
+        Paint paint = this.b;
+        Paint paint2 = this.a;
+        if (b != 1) {
+            paint2.setColor(xi7Var.e(0, wieVar));
+            paint.setColor(xi7Var.o(o) ? xi7Var.e(1, wieVar) : xi7Var.e(0, wieVar));
+            this.f = xi7Var.o(o);
+            this.g = false;
+            return;
         }
-        rtbVar.B0();
+        if (o && xi7Var.g() != xi7Var.f() && xi7Var.i() == xi7Var.f()) {
+            paint2.setColor(xi7Var.e(1, wieVar));
+            paint.setColor(xi7Var.e(0, wieVar));
+        } else {
+            paint2.setColor(xi7Var.e(0, wieVar));
+            paint.setColor(xi7Var.e(1, wieVar));
+        }
+        this.c.setColor(xi7Var.e(2, wieVar));
+        this.f = xi7Var.h(o) != (o ? iArr2 : iArr)[0];
+        int j = xi7Var.j(o);
+        if (o) {
+            iArr = iArr2;
+        }
+        this.g = j != iArr[0];
     }
 }

@@ -1,35 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ogh {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
-                return;
-            }
-        }
-        throw kzg.c();
-    }
+public final class ogh implements mz7 {
+    public static final ogh a = new ogh();
+    public static final kf4 b = new kf4("durationMs", h50.o(fhg.h(mkg.class, new hig(1))));
+    public static final kf4 c = new kf4("errorCode", h50.o(fhg.h(mkg.class, new hig(2))));
+    public static final kf4 d = new kf4("isColdCall", h50.o(fhg.h(mkg.class, new hig(3))));
+    public static final kf4 e = new kf4("autoManageModelOnBackground", h50.o(fhg.h(mkg.class, new hig(4))));
+    public static final kf4 f = new kf4("autoManageModelOnLowMemory", h50.o(fhg.h(mkg.class, new hig(5))));
+    public static final kf4 g = new kf4("isNnApiEnabled", h50.o(fhg.h(mkg.class, new hig(6))));
+    public static final kf4 h = new kf4("eventsCount", h50.o(fhg.h(mkg.class, new hig(7))));
+    public static final kf4 i = new kf4("otherErrors", h50.o(fhg.h(mkg.class, new hig(8))));
+    public static final kf4 j = new kf4("remoteConfigValueForAcceleration", h50.o(fhg.h(mkg.class, new hig(9))));
+    public static final kf4 k = new kf4("isAccelerated", h50.o(fhg.h(mkg.class, new hig(10))));
 
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
-            throw kzg.c();
-        }
-        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
-    }
-
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b < -62 || d(b2)) {
-            throw kzg.c();
-        }
-        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
-    }
-
-    public static boolean d(byte b) {
-        return b > -65;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        d6i d6iVar = (d6i) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, d6iVar.a);
+        nz7Var.a(c, d6iVar.b);
+        nz7Var.a(d, d6iVar.c);
+        nz7Var.a(e, null);
+        nz7Var.a(f, null);
+        nz7Var.a(g, null);
+        nz7Var.a(h, null);
+        nz7Var.a(i, null);
+        nz7Var.a(j, null);
+        nz7Var.a(k, null);
     }
 }

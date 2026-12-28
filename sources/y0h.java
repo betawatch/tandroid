@@ -1,30 +1,67 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class y0h {
-    public final o0h a;
-    public final Integer b;
+public final class y0h extends z6g {
+    public final IBinder g;
+    public final /* synthetic */ hi0 h;
 
-    public /* synthetic */ y0h(y4b y4bVar) {
-        this.a = (o0h) y4bVar.b;
-        this.b = (Integer) y4bVar.c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y0h(hi0 hi0Var, int i, IBinder iBinder, Bundle bundle) {
+        super(hi0Var, i, bundle);
+        this.h = hi0Var;
+        this.g = iBinder;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    @Override // z6g
+    public final boolean a() {
+        IBinder iBinder = this.g;
+        try {
+            dvh.h(iBinder);
+            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+            hi0 hi0Var = this.h;
+            String l = hi0Var.l();
+            vrf vrfVar = hi0Var.t;
+            if (!l.equals(interfaceDescriptor)) {
+                String l2 = hi0Var.l();
+                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
+                sb.append("service descriptor mismatch: ");
+                sb.append(l2);
+                sb.append(" vs. ");
+                sb.append(interfaceDescriptor);
+                Log.w("GmsClient", sb.toString());
+                return false;
+            }
+            IInterface b = hi0Var.b(iBinder);
+            if (b == null || !(hi0Var.y(2, 4, b) || hi0Var.y(3, 4, b))) {
+                return false;
+            }
+            hi0Var.z = null;
+            Bundle g = hi0Var.g();
+            if (vrfVar == null) {
+                return true;
+            }
+            ((w75) vrfVar.b).onConnected(g);
             return true;
-        }
-        if (!(obj instanceof y0h)) {
+        } catch (RemoteException unused) {
+            Log.w("GmsClient", "service probably died");
             return false;
         }
-        y0h y0hVar = (y0h) obj;
-        return m1h.a(this.a, y0hVar.a) && m1h.a(this.b, y0hVar.b) && m1h.a(null, null) && m1h.a(null, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override // z6g
+    public final void b(vu2 vu2Var) {
+        hi0 hi0Var = this.h;
+        x6b x6bVar = hi0Var.u;
+        if (x6bVar != null) {
+            ((x75) x6bVar.b).onConnectionFailed(vu2Var);
+        }
+        hi0Var.s(vu2Var);
     }
 }

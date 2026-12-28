@@ -1,38 +1,29 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.LinkedHashMap;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ie3 {
-    public static final LinkedHashMap a = new LinkedHashMap();
+public final /* synthetic */ class ie3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qe3 b;
 
-    static {
-        SystemClock.elapsedRealtime();
+    public /* synthetic */ ie3(qe3 qe3Var, kg9 kg9Var, byte b) {
+        this.a = b;
+        this.b = qe3Var;
     }
 
-    public static synchronized void a(boolean z, boolean z2) {
-        synchronized (ie3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void b() {
-        synchronized (ie3.class) {
-        }
-    }
-
-    public static synchronized void c() {
-        synchronized (ie3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void d() {
-        synchronized (ie3.class) {
-            a.clear();
-            SystemClock.elapsedRealtime();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qe3 qe3Var = this.b;
+        switch (b) {
+            case 0:
+                qe3Var.Q();
+                break;
+            default:
+                qe3Var.M();
+                break;
         }
     }
 }

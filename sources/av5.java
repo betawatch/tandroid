@@ -1,9 +1,89 @@
 // default package
 
-import android.os.Binder;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class av5 extends Binder implements bv5 {
-    public static final /* synthetic */ int a = 0;
+public final class av5 implements Serializable {
+    public static final av5 c = new av5(new int[0], 0);
+    public final int[] a;
+    public final int b;
+
+    public av5(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
+    }
+
+    public static av5 c(int... iArr) {
+        evh.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
+        int length = iArr.length + 1;
+        int[] iArr2 = new int[length];
+        iArr2[0] = 0;
+        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
+        return new av5(iArr2, length);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.b) {
+                i2 = -1;
+                break;
+            }
+            if (this.a[i2] == i) {
+                break;
+            }
+            i2++;
+        }
+        return i2 >= 0;
+    }
+
+    public final int b(int i) {
+        evh.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof av5) {
+            av5 av5Var = (av5) obj;
+            int i = av5Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (b(i3) == av5Var.b(i3)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(iArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
+    }
 }

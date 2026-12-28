@@ -1,64 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class yoh implements Cloneable {
-    public final zoh a;
-    public zoh b;
+public final class yoh extends c4 {
+    public static final Parcelable.Creator<yoh> CREATOR = new sjh((byte) 17);
+    public Bundle a;
+    public sc4[] b;
+    public int c;
+    public xu2 d;
 
-    public yoh(zoh zohVar) {
-        this.a = zohVar;
-        if (zohVar.g()) {
-            no6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (zoh) zohVar.h(4, null);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final zoh a() {
-        zoh b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean g = uqh.c.a(b.getClass()).g(b);
-                b.h(2, true == g ? b : null);
-            }
-            throw new ju2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
-        }
-        return b;
-    }
-
-    public final zoh b() {
-        boolean g = this.b.g();
-        zoh zohVar = this.b;
-        if (!g) {
-            return zohVar;
-        }
-        zohVar.getClass();
-        uqh.c.a(zohVar.getClass()).a(zohVar);
-        zohVar.d();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        zoh zohVar = (zoh) this.a.h(4, null);
-        uqh.c.a(zohVar.getClass()).d(zohVar, this.b);
-        this.b = zohVar;
-    }
-
-    public final Object clone() {
-        yoh yohVar = (yoh) this.a.h(5, null);
-        yohVar.b = b();
-        return yohVar;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.b(parcel, 1, this.a);
+        wwh.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        wwh.k(parcel, 4, this.d, i);
+        wwh.s(parcel, r);
     }
 }

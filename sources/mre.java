@@ -1,22 +1,38 @@
 // default package
 
-import org.webrtc.VideoFrame;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum mre extends vre {
+    public mre() {
+        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+    }
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class mre {
-    public static final /* synthetic */ int[] a;
-
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        woe woeVar = fpeVar.m;
+        char d = xl1Var.d();
+        if (d == 0) {
+            fpeVar.m(this);
+            woeVar.g.append((char) 65533);
+            return;
         }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (d == '\"') {
+            fpeVar.c = vre.F0;
+            return;
+        }
+        qpe qpeVar = vre.a;
+        if (d == '>') {
+            fpeVar.m(this);
+            fpeVar.j();
+            fpeVar.c = qpeVar;
+        } else {
+            if (d != 65535) {
+                woeVar.g.append(d);
+                return;
+            }
+            fpeVar.l(this);
+            fpeVar.j();
+            fpeVar.c = qpeVar;
         }
     }
 }

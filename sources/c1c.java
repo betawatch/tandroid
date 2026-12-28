@@ -3,56 +3,44 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class c1c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long bot_id;
-    public int commission_permille;
-    public int date;
-    public int duration_months;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class c1c extends b1c {
     private int flags;
-    public long participants;
-    public long revenue;
-    public boolean revoked;
-    public String url;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "connectedBotStarRef";
+        return TLRPC.TL_groupCallMessage_layer216.constructorName;
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.revoked = TLObject.hasFlag(readInt32, 2);
-        this.url = inputSerializedData.readString(z);
+        this.from_admin = TLObject.hasFlag(readInt32, 2);
+        this.id = inputSerializedData.readInt32(z);
+        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         this.date = inputSerializedData.readInt32(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.commission_permille = inputSerializedData.readInt32(z);
+        this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.duration_months = inputSerializedData.readInt32(z);
+            this.paid_message_stars = inputSerializedData.readInt64(z);
         }
-        this.participants = inputSerializedData.readInt64(z);
-        this.revenue = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(429997937);
-        int flag = TLObject.setFlag(this.flags, 2, this.revoked);
+        outputSerializedData.writeInt32(445316222);
+        int flag = TLObject.setFlag(this.flags, 2, this.from_admin);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.id);
+        this.from_id.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeInt32(this.commission_permille);
+        this.message.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.duration_months);
+            outputSerializedData.writeInt64(this.paid_message_stars);
         }
-        outputSerializedData.writeInt64(this.participants);
-        outputSerializedData.writeInt64(this.revenue);
     }
 }

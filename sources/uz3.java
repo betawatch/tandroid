@@ -1,34 +1,8 @@
 // default package
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.EdgeEffect;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class uz3 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
-        }
-    }
-
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
-        }
-    }
-
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
-        }
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uz3 extends TLRPC.Document {
 }

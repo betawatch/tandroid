@@ -1,43 +1,36 @@
 // default package
 
-import org.telegram.messenger.camera.CameraView;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kd1 implements Runnable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kd1 implements d8f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView b;
+    public final /* synthetic */ njb b;
 
-    public /* synthetic */ kd1(CameraView cameraView, byte b) {
+    public /* synthetic */ kd1(njb njbVar, byte b) {
         this.a = b;
-        this.b = cameraView;
+        this.b = njbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // d8f
+    public final void a(Object obj) {
         byte b = this.a;
-        CameraView cameraView = this.b;
+        njb njbVar = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                cameraView.lambda$resetCamera$4();
-                break;
-            case 1:
-                cameraView.lambda$new$7();
-                break;
-            case 2:
-                cameraView.lambda$toggleDual$2();
-                break;
-            case 3:
-                cameraView.lambda$switchCamera$3();
-                break;
-            case 4:
-                cameraView.lambda$onSurfaceTextureDestroyed$5();
-                break;
-            case 5:
-                cameraView.onSurfaceTextureUpdatedInternal();
+                njbVar.setPeriod(num.intValue());
+                d8f d8fVar = njbVar.E1;
+                if (d8fVar != null) {
+                    d8fVar.a(num);
+                    break;
+                }
                 break;
             default:
-                cameraView.lambda$enableDualInternal$0();
+                d8f d8fVar2 = njbVar.F1;
+                if (d8fVar2 != null) {
+                    d8fVar2.a(num);
+                    break;
+                }
                 break;
         }
     }

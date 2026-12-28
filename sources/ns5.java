@@ -1,90 +1,148 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ns5 {
-    public static final ns5 d;
-    public static final ns5 e;
-    public static final ns5 f;
-    public static final ns5 h;
-    public static final ns5 n;
-    public static final ns5 r;
-    public static final ns5 s;
-    public static final ns5 w;
-    public static final ns5 x;
-    public static final /* synthetic */ ns5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+public final class ns5 extends e {
+    public q6a a;
+    public int b;
 
-    static {
-        ns5 ns5Var = new ns5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = ns5Var;
-        ns5 ns5Var2 = new ns5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = ns5Var2;
-        ns5 ns5Var3 = new ns5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = ns5Var3;
-        ns5 ns5Var4 = new ns5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = ns5Var4;
-        ns5 ns5Var5 = new ns5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = ns5Var5;
-        ns5 ns5Var6 = new ns5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = ns5Var6;
-        ns5 ns5Var7 = new ns5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = ns5Var7;
-        ns5 ns5Var8 = new ns5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = ns5Var8;
-        ns5 ns5Var9 = new ns5();
-        x = ns5Var9;
-        y = new ns5[]{ns5Var, ns5Var2, ns5Var3, ns5Var4, ns5Var5, ns5Var6, ns5Var7, ns5Var8, ns5Var9};
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(aje.U6));
+        hashSet.add(Integer.valueOf(aje.X5));
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.v6));
+        hashSet.add(Integer.valueOf(aje.D6));
     }
 
-    public ns5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
-    }
-
-    public static ns5 valueOf(String str) {
-        return (ns5) Enum.valueOf(ns5.class, str);
-    }
-
-    public static ns5[] values() {
-        return (ns5[]) y.clone();
-    }
-
-    public final void a() {
-        wp7.g1().edit().putInt(this.a, this.b).apply();
-    }
-
-    public final void b() {
-        SharedPreferences g1 = wp7.g1();
-        String str = this.a;
-        wp7.g1().edit().putInt(str, g1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (wp7.g1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 >= 1.0f) {
-                return true;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ki6.M0(2131751055, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new fi2(this, (byte) 29));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        t1 t1Var = new t1(context, (byte) 12);
+        t1Var.setOrientation(1);
+        q6a q6aVar = new q6a(context, t1Var, this.resourceProvider, false);
+        this.a = q6aVar;
+        q6aVar.setFillViewport(true);
+        this.a.setVerticalScrollBarEnabled(false);
+        cke.h(aje.U6, this.resourceProvider, this.a);
+        this.a.addView(t1Var, new FrameLayout.LayoutParams(-1, -2));
+        frameLayout.addView(this.a, nqh.c(-1.0f, -1));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setTag(-33024);
+        frameLayout2.setPadding(0, nm.M(8.0f), 0, nm.M(12.0f));
+        t1Var.addView(frameLayout2, nqh.o(-1, -2));
+        f73 f73Var = new f73(this, context, frameLayout2, (byte) 1);
+        f73Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        this.a.addOnLayoutChangeListener(new em1(f73Var, (byte) 5));
+        frameLayout2.addView(f73Var, nqh.e(-1, -2, 1));
+        TextView textView = new TextView(context);
+        cke.h(aje.X5, this.resourceProvider, textView);
+        cke.X(textView, aje.A6, this.resourceProvider);
+        textView.setGravity(17);
+        textView.setTypeface(Typeface.MONOSPACE);
+        textView.setTextSize(1, 16.0f);
+        textView.setLineSpacing(nm.M(2.0f), 1.0f);
+        textView.setPadding(nm.M(16.0f), nm.M(16.0f), nm.M(16.0f), nm.M(16.0f));
+        t1Var.addView(textView, nqh.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        textView2.setTag(-33024);
+        cke.X(textView2, aje.v6, this.resourceProvider);
+        cke.G(textView2, aje.D6, this.resourceProvider);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLinksClickable(true);
+        textView2.setClickable(true);
+        textView2.setGravity(17);
+        textView2.setMovementMethod(new jm((byte) 2));
+        textView2.setPadding(nm.M(16.0f), nm.M(12.0f), nm.M(16.0f), nm.M(12.0f));
+        t1Var.addView(textView2, nqh.o(-1, -2));
+        TLRPC.EncryptedChat c1 = gj7.w1(this.currentAccount).c1(Integer.valueOf(this.b));
+        if (c1 != null) {
+            os5 os5Var = new os5();
+            f73Var.setImageDrawable(os5Var);
+            byte[] bArr = c1.key_hash;
+            os5Var.a = bArr;
+            if (bArr == null) {
+                byte[] bArr2 = new byte[16];
+                System.arraycopy(Utilities.n(c1.auth_key), 0, bArr2, 0, 16);
+                os5Var.a = bArr2;
+                c1.key_hash = bArr2;
             }
-            if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                return true;
+            os5Var.invalidateSelf();
+            qzc b2 = gj7.w1(this.currentAccount).b2(Long.valueOf(c1.user_id));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            byte[] bArr3 = c1.key_hash;
+            if (bArr3.length > 16) {
+                String f = Utilities.f(bArr3);
+                for (int i = 0; i < 32; i++) {
+                    if (i != 0) {
+                        if (i % 8 == 0) {
+                            spannableStringBuilder.append('\n');
+                        } else if (i % 4 == 0) {
+                            spannableStringBuilder.append(' ');
+                        }
+                    }
+                    int i2 = i << 1;
+                    spannableStringBuilder.append((CharSequence) f.substring(i2, i2 + 2));
+                    if (i % 8 != 7) {
+                        spannableStringBuilder.append(' ');
+                    }
+                }
             }
+            textView.setText(spannableStringBuilder.toString());
+            spannableStringBuilder.clear();
+            String str = b2.first_name;
+            spannableStringBuilder.append((CharSequence) nm.X2(ki6.a0("EncryptionKeyDescription", null, 2131751054, str, str)));
+            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
+            if (indexOf != -1) {
+                spannableStringBuilder.setSpan(new j3f(ki6.M0(2131751053, null), null), indexOf, indexOf + 12, 33);
+            }
+            textView2.setText(spannableStringBuilder);
         }
-        return false;
+        return this.fragmentView;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ns5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    @Override // org.telegram.ui.ActionBar.e
+    public final q6a getScrollViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getArguments().getInt("chat_id");
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,30 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class gt1 implements ds7 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ ht1 b;
+public final class gt1 implements LayoutTransition.TransitionListener {
+    public ec a;
+    public int b;
+    public final /* synthetic */ r6 c;
+    public final /* synthetic */ yv1 d;
 
-    public gt1(ht1 ht1Var, boolean z) {
-        this.b = ht1Var;
-        this.a = z;
+    public gt1(yv1 yv1Var, r6 r6Var) {
+        this.d = yv1Var;
+        this.c = r6Var;
     }
 
-    @Override // ds7
-    public final void p(boolean z) {
-        qx1 qx1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = qx1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                ms7 messagesStorage = qx1Var.getMessagesStorage();
-                messagesStorage.a.b(new mr7(messagesStorage, qx1Var.q6, new ft1((byte) 1, this, z2), (byte) 0));
-                return;
-            }
+    @Override // android.animation.LayoutTransition.TransitionListener
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 != 0 || this.a == null) {
+            return;
         }
-        qx1Var.Sa(qx1Var.w4, z);
+        this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+        this.a = null;
+    }
+
+    @Override // android.animation.LayoutTransition.TransitionListener
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new ec(this, (byte) 3);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
+        }
+        this.b++;
     }
 }

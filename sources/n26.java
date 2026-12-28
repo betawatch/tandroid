@@ -1,63 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n26 {
-    public volatile Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class n26 extends l26 {
+    public final v26 e;
+    public final o26 f;
+    public final si2 h;
+    public final Object n;
 
-    public n26(int i, Bitmap bitmap) {
-        t2h.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        t2h.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public n26(v26 v26Var, o26 o26Var, si2 si2Var, Object obj) {
+        this.e = v26Var;
+        this.f = o26Var;
+        this.h = si2Var;
+        this.n = obj;
     }
 
-    public static n26 a(int i, Bitmap bitmap) {
-        kbh a;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        n26 n26Var = new n26(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (ech.class) {
-            a = ech.a(new oah());
+    @Override // l26
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // l26
+    public final void l(Throwable th) {
+        si2 si2Var = this.h;
+        si2 E = v26.E(si2Var);
+        v26 v26Var = this.e;
+        o26 o26Var = this.f;
+        Object obj = this.n;
+        if (E == null || !v26Var.O(o26Var, E, obj)) {
+            o26Var.a.c(new be6(2), 2);
+            si2 E2 = v26.E(si2Var);
+            if (E2 == null || !v26Var.O(o26Var, E2, obj)) {
+                v26Var.f(v26Var.p(o26Var, obj));
+            }
         }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        zvg zvgVar = zvg.b;
-        Task task = a.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = a.i;
-        if (hashMap.get(zvgVar) != null && elapsedRealtime3 - ((Long) hashMap.get(zvgVar)).longValue() <= 30000) {
-            return n26Var;
-        }
-        hashMap.put(zvgVar, Long.valueOf(elapsedRealtime3));
-        sl4 sl4Var = new sl4();
-        sl4Var.c = stg.b;
-        sl4Var.b = tug.b;
-        sl4Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        sl4Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        sl4Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        sl4Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        sl4Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        cvg cvgVar = new cvg(sl4Var);
-        ymf ymfVar = new ymf((byte) 14);
-        ymfVar.d = cvgVar;
-        vsf.a(1, new p12(a, new m7b(ymfVar), task.isSuccessful() ? (String) task.getResult() : qf6.c.a(a.g)));
-        return n26Var;
     }
 }

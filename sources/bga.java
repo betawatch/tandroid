@@ -1,13 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface bga {
-    boolean c();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bga implements n31 {
+    public final /* synthetic */ n41 a;
+    public final /* synthetic */ dga b;
 
-    boolean d();
+    public bga(dga dgaVar, n41 n41Var) {
+        this.b = dgaVar;
+        this.a = n41Var;
+    }
 
-    aga e(long j);
+    @Override // n31
+    public final void a() {
+        this.b.H.add(this.a);
+    }
 
-    long h();
+    @Override // n31
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // n31
+    public final void c() {
+    }
+
+    @Override // n31
+    public final void d(n41 n41Var) {
+    }
 }

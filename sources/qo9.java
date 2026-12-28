@@ -1,215 +1,188 @@
 // default package
 
+import android.text.SpannableString;
+import android.view.KeyEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.WeakHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class qo9 {
-    public static final List u = Collections.EMPTY_LIST;
-    public final View a;
-    public WeakReference b;
-    public int l;
-    public RecyclerView t;
-    public int c = -1;
-    public int d = -1;
-    public long e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public qo9 j = null;
-    public qo9 k = null;
-    public ArrayList m = null;
-    public List n = null;
-    public int o = 0;
-    public ul2 p = null;
-    public boolean q = false;
-    public int r = 0;
-    public int s = -1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class qo9 implements v44 {
+    public final /* synthetic */ xo9 a;
 
-    public qo9(View view) {
-        if (view != null) {
-            this.a = view;
-        } else {
-            no6.j("itemView may not be null");
-            throw null;
-        }
+    public qo9(xo9 xo9Var) {
+        this.a = xo9Var;
     }
 
-    public final void a(int i) {
-        this.l |= i;
+    @Override // v44
+    public final boolean A() {
+        return false;
     }
 
-    public final int b() {
-        RecyclerView recyclerView = this.t;
-        if (recyclerView == null) {
-            return -1;
-        }
-        return recyclerView.Q(this);
+    @Override // v44
+    public final long a() {
+        return 0L;
     }
 
-    public final int c() {
-        int i = this.g;
-        return i == -1 ? this.c : i;
+    @Override // v44
+    public final boolean b() {
+        return false;
     }
 
-    public final List d() {
-        ArrayList arrayList;
-        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    @Override // v44
+    public final int d() {
+        return 0;
     }
 
-    public final boolean e(int i) {
-        return (this.l & i) != 0;
+    @Override // v44
+    public final boolean e() {
+        return false;
     }
 
-    public final boolean f() {
-        View view = this.a;
-        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
-    }
-
+    @Override // v44
     public final boolean g() {
-        return (this.l & 1) != 0;
+        return false;
     }
 
-    public final boolean h() {
-        return (this.l & 4) != 0;
+    @Override // v44
+    public final void h(int i) {
+        do9 focusedEditTextOrNull;
+        xo9 xo9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = xo9Var.T.getFocusedEditTextOrNull()) != null) {
+            xo9Var.V0 = focusedEditTextOrNull;
+            xo9Var.W0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+        }
+        boolean z = i != 0;
+        xo9Var.G0 = z;
+        xo9Var.j0(z);
     }
 
+    @Override // v44
     public final boolean i() {
-        if ((this.l & 16) != 0) {
+        return false;
+    }
+
+    @Override // v44
+    public final boolean j() {
+        do9 B0 = this.a.B0();
+        if (B0 == null || B0.length() == 0) {
             return false;
         }
-        WeakHashMap weakHashMap = dme.a;
-        return !this.a.hasTransientState();
+        B0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
     }
 
-    public final boolean j() {
-        return (this.l & 8) != 0;
-    }
-
-    public final boolean k() {
-        return this.p != null;
-    }
-
-    public final boolean l() {
-        return (this.l & 256) != 0;
-    }
-
-    public final boolean m() {
-        return (this.l & 2) != 0;
-    }
-
-    public final void n(int i, boolean z) {
-        if (this.d == -1) {
-            this.d = this.c;
-        }
-        int i2 = this.g;
-        if (i2 == -1) {
-            i2 = this.c;
-            this.g = i2;
-        }
-        if (z) {
-            this.g = i2 + i;
-        }
-        this.c += i;
-        View view = this.a;
-        if (view.getLayoutParams() != null) {
-            ((co9) view.getLayoutParams()).c = true;
-        }
-    }
-
-    public final void o() {
-        this.l = 0;
-        int i = this.c;
-        if (i != -1) {
-            this.h = i;
-        }
-        this.c = -1;
-        this.d = -1;
-        this.e = -1L;
-        this.g = -1;
-        this.o = 0;
-        this.j = null;
-        this.k = null;
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            arrayList.clear();
-        }
-        this.l &= -1025;
-        this.r = 0;
-        this.s = -1;
-        RecyclerView.p(this);
-    }
-
-    public final void p(int i, int i2) {
-        this.l = (this.l & (~i2)) | (i & i2);
-    }
-
-    public final void q(boolean z) {
-        int i = this.o;
-        int i2 = z ? i - 1 : i + 1;
-        this.o = i2;
-        if (i2 < 0) {
-            this.o = 0;
-            boolean z2 = z31.a;
-            mvd.g(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
-        } else if (z) {
-            if (i2 == 0) {
-                this.l &= -17;
+    @Override // v44
+    public final void k(String str) {
+        xo9 xo9Var = this.a;
+        do9 B0 = xo9Var.B0();
+        if (B0 != null) {
+            int C0 = xo9Var.C0(B0);
+            try {
+                CharSequence m = nz3.m(str, B0.getPaint().getFontMetricsInt(), false, null, 0);
+                B0.setText(B0.getText().insert(C0, m));
+                int length = C0 + m.length();
+                B0.setSelection(length, length);
+                if (B0 == xo9Var.V0) {
+                    xo9Var.W0 = length;
+                }
+            } catch (Exception unused) {
             }
-        } else if (i2 == 1) {
-            this.l |= 16;
         }
     }
 
-    public final boolean r() {
-        return (this.l & 128) != 0;
+    @Override // v44
+    public final float o() {
+        return 0.0f;
     }
 
-    public final boolean s() {
-        return (this.l & 32) != 0;
+    @Override // v44
+    public final void r(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
-        if (k()) {
-            sb.append(" scrap ");
-            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
+    @Override // v44
+    public final void u() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override // v44
+    public final void v(long j, TLRPC.Document document, String str, boolean z) {
+        xo9 xo9Var = this.a;
+        do9 B0 = xo9Var.B0();
+        if (B0 != null) {
+            int C0 = xo9Var.C0(B0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                nn nnVar = document != null ? new nn(document, B0.getPaint().getFontMetricsInt()) : new nn(j, B0.getPaint().getFontMetricsInt());
+                nnVar.cacheType = cn.f();
+                spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
+                B0.setText(B0.getText().insert(C0, spannableString));
+                int length = C0 + spannableString.length();
+                B0.setSelection(length, length);
+                if (B0 == xo9Var.V0) {
+                    xo9Var.W0 = length;
+                }
+            } catch (Exception unused) {
+            }
         }
-        if (h()) {
-            sb.append(" invalid");
-        }
-        if (!g()) {
-            sb.append(" unbound");
-        }
-        if ((this.l & 2) != 0) {
-            sb.append(" update");
-        }
-        if (j()) {
-            sb.append(" removed");
-        }
-        if (r()) {
-            sb.append(" ignored");
-        }
-        if (l()) {
-            sb.append(" tmpDetached");
-        }
-        if (!i()) {
-            sb.append(" not recyclable(" + this.o + ")");
-        }
-        if ((this.l & 512) != 0 || h()) {
-            sb.append(" undefined adapter position");
-        }
-        if (this.a.getParent() == null) {
-            sb.append(" no parent");
-        }
-        sb.append("}");
-        return sb.toString();
+    }
+
+    @Override // v44
+    public final boolean y() {
+        return this.a.G0;
+    }
+
+    @Override // v44
+    public final void n() {
+    }
+
+    @Override // v44
+    public final void p() {
+    }
+
+    @Override // v44
+    public final void s() {
+    }
+
+    @Override // v44
+    public final void f(g1f g1fVar) {
+    }
+
+    @Override // v44
+    public final void m(rrc rrcVar) {
+    }
+
+    @Override // v44
+    public final void q(int i) {
+    }
+
+    @Override // v44
+    public final void x(long j) {
+    }
+
+    @Override // v44
+    public final void z(rrc rrcVar) {
+    }
+
+    @Override // v44
+    public final void c(Object obj, Object obj2) {
+    }
+
+    @Override // v44
+    public final void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z) {
+    }
+
+    @Override // v44
+    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // v44
+    public final void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i) {
     }
 }

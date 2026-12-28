@@ -1,65 +1,38 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class dfa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jfa b;
+    public final /* synthetic */ vfa b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ e d;
+    public final /* synthetic */ cxd e;
 
-    public /* synthetic */ dfa(jfa jfaVar, byte b) {
+    public /* synthetic */ dfa(vfa vfaVar, TLRPC.TL_error tL_error, e eVar, cxd cxdVar, byte b) {
         this.a = b;
-        this.b = jfaVar;
+        this.b = vfaVar;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = cxdVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        jfa jfaVar = this.b;
+        cxd cxdVar = this.e;
+        e eVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        vfa vfaVar = this.b;
         switch (b) {
             case 0:
-                dfa dfaVar = jfaVar.e0;
-                if (jfaVar.x != null) {
-                    jfaVar.f0 = r1.S() / jfaVar.x.U();
-                    ifa ifaVar = jfaVar.R;
-                    if (ifaVar != null) {
-                        ifaVar.Zc = (jfaVar.x.U() - jfaVar.x.S()) / 1000;
-                        jfaVar.R.o4();
-                        zfa seekBarWaveform = jfaVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = jfaVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            vf2 vf2Var = seekBarWaveform.n;
-                            if (vf2Var != null) {
-                                vf2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (jfaVar.x.c0()) {
-                        an.r(dfaVar);
-                        an.i3(dfaVar, 16L);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                jfaVar.c();
-                break;
-            case 2:
-                jfaVar.b();
+                qk.c0(vfaVar.currentAccount, tL_error, eVar, cxdVar, new Object[0]);
                 break;
             default:
-                if (jfaVar.d == null) {
-                    an.h3(new dfa(jfaVar, (byte) 2));
-                    vf2 vf2Var2 = jfaVar.S;
-                    if (vf2Var2 != null) {
-                        vf2Var2.setVisibility(0);
-                        jfaVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
+                qk.c0(vfaVar.currentAccount, tL_error, eVar, cxdVar, new Object[0]);
                 break;
         }
     }

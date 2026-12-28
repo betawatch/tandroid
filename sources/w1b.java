@@ -1,24 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class w1b {
-    public Object a(List list) {
-        return null;
+public final class w1b extends View {
+    public final Paint a;
+    public final sn b;
+    public final sn c;
+    public float d;
+    public float e;
+
+    public w1b(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        byte b = 6;
+        zya zyaVar = new zya(this, b);
+        h63 h63Var = h63.h;
+        this.b = new sn(zyaVar, 420L, h63Var, 0);
+        this.c = new sn(new zya(this, b), 420L, h63Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public List b() {
-        return new ArrayList();
-    }
-
-    public Object c() {
-        return null;
-    }
-
-    public Object d(List list) {
-        return null;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.b.f(false, this.d);
+        float e = this.c.e(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = nm.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = aje.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(aje.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+        }
     }
 }

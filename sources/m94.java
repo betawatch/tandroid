@@ -1,16 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class m94 extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        c5b c5bVar = new c5b(context, null);
-        this.fragmentView = c5bVar;
-        return c5bVar;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public interface m94 {
+    k94 A0(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int F0();
+
+    void G(byte[] bArr, byte[] bArr2);
+
+    void I0(byte[] bArr, uo8 uo8Var);
+
+    boolean N0(String str, byte[] bArr);
+
+    void S(byte[] bArr);
+
+    byte[] a0(byte[] bArr, byte[] bArr2);
+
+    Map e(byte[] bArr);
+
+    l94 g();
+
+    void q0(byte[] bArr);
+
+    void release();
+
+    void s(pp6 pp6Var);
+
+    pw4 x(byte[] bArr);
+
+    byte[] y();
 }

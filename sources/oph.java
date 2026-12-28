@@ -1,51 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class oph extends jhh {
-    public static final oph r = new oph(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public abstract class oph extends rfh {
+    private static Map<Object, oph> zzd = new ConcurrentHashMap();
+    protected r1i zzb;
+    private int zzc;
 
-    public oph(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public oph() {
+        this.zza = 0;
+        this.zzb = r1i.f;
+        this.zzc = -1;
     }
 
-    @Override // jhh, jjf
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public static Object e(Method method, oph ophVar, Object... objArr) {
+        try {
+            return method.invoke(ophVar, objArr);
+        } catch (IllegalAccessException e) {
+            wte.i("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            wte.i("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
+        }
     }
 
-    @Override // jjf
-    public final int g() {
-        return this.n;
+    public static oph f(Class cls) {
+        oph ophVar = zzd.get(cls);
+        if (ophVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                ophVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                as3.e("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (ophVar != null) {
+            return ophVar;
+        }
+        try {
+            oph ophVar2 = (oph) ((oph) k2i.a.allocateInstance(cls)).d(6);
+            if (ophVar2 != null) {
+                zzd.put(cls, ophVar2);
+                return ophVar2;
+            }
+            vce.a();
+            return null;
+        } catch (InstantiationException e2) {
+            t6a.q(e2);
+            return null;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        wch.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public static void g(Class cls, oph ophVar) {
+        zzd.put(cls, ophVar);
     }
 
-    @Override // jjf
+    /* JADX WARN: Type inference failed for: r0v0, types: [brh, xph] */
+    public static brh i() {
+        return xph.d;
+    }
+
+    @Override // rfh
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override // rfh
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        gyh gyhVar = gyh.c;
+        gyhVar.getClass();
+        return gyhVar.a(getClass()).f(this, (oph) obj);
+    }
+
     public final int h() {
-        return 0;
+        int i = this.zzc;
+        if (i != -1) {
+            return i;
+        }
+        gyh gyhVar = gyh.c;
+        gyhVar.getClass();
+        int zzb = gyhVar.a(getClass()).zzb(this);
+        this.zzc = zzb;
+        return zzb;
     }
 
-    @Override // jjf
-    public final Object[] k() {
-        return this.h;
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        gyh gyhVar = gyh.c;
+        gyhVar.getClass();
+        int g = gyhVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        lng.c(this, sb, 0);
+        return sb.toString();
     }
 }

@@ -1,58 +1,62 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class by3 {
-    public final int a;
-    public final jc7 b;
-    public final CopyOnWriteArrayList c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class by3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    public by3(CopyOnWriteArrayList copyOnWriteArrayList, int i, jc7 jc7Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = jc7Var;
+    public by3(Context context) {
+        super(context);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        cke.X(editTextBoldCursor, aje.A6, null);
+        cke.D(editTextBoldCursor, aje.B6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        editTextBoldCursor.setGravity((ki6.a0 ? 5 : 3) | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
+        addView(editTextBoldCursor, nqh.d(-1, -1.0f, (ki6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public final void a(gph gphVar) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ay3 ay3Var = (ay3) it.next();
-            ufe.c0(ay3Var.a, new o33(this, ay3Var.b, gphVar, (byte) 14));
-        }
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
     }
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ay3 ay3Var = (ay3) it.next();
-            ufe.c0(ay3Var.a, new zx3(this, ay3Var.b, (byte) 1));
-        }
+    public String getText() {
+        return this.a.getText().toString();
     }
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ay3 ay3Var = (ay3) it.next();
-            ufe.c0(ay3Var.a, new bk4((Object) this, (Object) ay3Var.b, i, (byte) 2));
-        }
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ay3 ay3Var = (ay3) it.next();
-            ufe.c0(ay3Var.a, new o33(this, ay3Var.b, exc, (byte) 13));
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
     }
 
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ay3 ay3Var = (ay3) it.next();
-            ufe.c0(ay3Var.a, new zx3(this, ay3Var.b, (byte) 0));
-        }
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
     }
 }

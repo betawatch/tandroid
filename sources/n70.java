@@ -1,15 +1,13 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n70 {
-    public BiometricPrompt$AuthenticationCallback a;
-    public xef b;
-    public final cm0 c;
+public final class n70 implements mz7 {
+    public static final n70 a = new n70();
+    public static final kf4 b = kf4.c("originAssociatedProductId");
 
-    public n70(cm0 cm0Var) {
-        this.c = cm0Var;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        ((nz7) obj2).a(b, ((wb0) ((rb4) obj)).a);
     }
 }

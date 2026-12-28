@@ -1,42 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cud implements v9a {
-    public final v9a a;
-    public final long b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public cud(v9a v9aVar, long j) {
-        this.a = v9aVar;
-        this.b = j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cud extends TLMethod {
+    public int msg_id;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // v9a
-    public final int a() {
-        return this.a.a();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.dislikePost";
     }
 
-    @Override // v9a
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override // v9a
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override // v9a
-    public final int n(long j) {
-        return this.a.n(j - this.b);
-    }
-
-    @Override // v9a
-    public final int u(si4 si4Var, se3 se3Var, int i) {
-        int u = this.a.u(si4Var, se3Var, i);
-        if (u == -4) {
-            se3Var.e += this.b;
-        }
-        return u;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1299191644);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

@@ -16,14 +16,14 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class ShortcutInfoCompatSaverImpl extends w1b {
+public class ShortcutInfoCompatSaverImpl extends xra {
     public static final Object h = new Object();
     public static volatile ShortcutInfoCompatSaverImpl i;
     public final Context a;
-    public final pu b = new pu(0);
-    public final pu c = new pu(0);
+    public final bu b = new bu(0);
+    public final bu c = new bu(0);
     public final ThreadPoolExecutor d;
     public final ThreadPoolExecutor e;
     public final File f;
@@ -36,7 +36,7 @@ public class ShortcutInfoCompatSaverImpl extends w1b {
         File file = new File(context.getFilesDir(), "ShortcutInfoCompatSaver_share_targets");
         this.g = new File(file, "ShortcutInfoCompatSaver_share_targets_bitmaps");
         this.f = new File(file, "targets.xml");
-        threadPoolExecutor.submit(new y15((Object) this, (Object) file, false, (byte) 13));
+        threadPoolExecutor.submit(new zx4((Object) this, (Object) file, false, (byte) 13));
     }
 
     public static void f(File file) {
@@ -57,70 +57,70 @@ public class ShortcutInfoCompatSaverImpl extends w1b {
         return i;
     }
 
-    @Override // w1b
+    @Override // xra
     public final Object a(List list) {
         ArrayList arrayList = new ArrayList(list.size());
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            u1b u1bVar = (u1b) it.next();
-            u1b u1bVar2 = new u1b();
-            u1bVar2.a = u1bVar.a;
-            u1bVar2.b = u1bVar.b;
-            Intent[] intentArr = u1bVar.c;
-            u1bVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-            u1bVar2.d = u1bVar.d;
-            u1bVar2.e = u1bVar.e;
-            u1bVar2.f = u1bVar.f;
-            u1bVar2.g = u1bVar.g;
-            u1bVar2.h = u1bVar.h;
-            u1bVar2.k = u1bVar.k;
-            u1bVar2.l = u1bVar.l;
-            u1bVar2.m = u1bVar.m;
-            sm8[] sm8VarArr = u1bVar.i;
-            if (sm8VarArr != null) {
-                u1bVar2.i = (sm8[]) Arrays.copyOf(sm8VarArr, sm8VarArr.length);
+            vra vraVar = (vra) it.next();
+            vra vraVar2 = new vra();
+            vraVar2.a = vraVar.a;
+            vraVar2.b = vraVar.b;
+            Intent[] intentArr = vraVar.c;
+            vraVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+            vraVar2.d = vraVar.d;
+            vraVar2.e = vraVar.e;
+            vraVar2.f = vraVar.f;
+            vraVar2.g = vraVar.g;
+            vraVar2.h = vraVar.h;
+            vraVar2.k = vraVar.k;
+            vraVar2.l = vraVar.l;
+            vraVar2.m = vraVar.m;
+            of8[] of8VarArr = vraVar.i;
+            if (of8VarArr != null) {
+                vraVar2.i = (of8[]) Arrays.copyOf(of8VarArr, of8VarArr.length);
             }
-            if (u1bVar.j != null) {
-                u1bVar2.j = new HashSet(u1bVar.j);
+            if (vraVar.j != null) {
+                vraVar2.j = new HashSet(vraVar.j);
             }
-            PersistableBundle persistableBundle = u1bVar.n;
+            PersistableBundle persistableBundle = vraVar.n;
             if (persistableBundle != null) {
-                u1bVar2.n = persistableBundle;
+                vraVar2.n = persistableBundle;
             }
-            if (TextUtils.isEmpty(u1bVar2.e)) {
-                no6.j("Shortcut must have a non-empty label");
+            if (TextUtils.isEmpty(vraVar2.e)) {
+                ji6.l("Shortcut must have a non-empty label");
                 return null;
             }
-            Intent[] intentArr2 = u1bVar2.c;
+            Intent[] intentArr2 = vraVar2.c;
             if (intentArr2 == null || intentArr2.length == 0) {
-                no6.j("Shortcut must have an intent");
+                ji6.l("Shortcut must have an intent");
                 return null;
             }
-            arrayList.add(u1bVar2);
+            arrayList.add(vraVar2);
         }
-        au9 au9Var = new au9();
-        this.d.submit(new x1b(this, arrayList, au9Var, (byte) 1));
-        return au9Var;
+        tl9 tl9Var = new tl9();
+        this.d.submit(new yra(this, arrayList, tl9Var, (byte) 1));
+        return tl9Var;
     }
 
-    @Override // w1b
+    @Override // xra
     public final List b() {
-        return (List) this.d.submit(new wt7(this, (byte) 1)).get();
+        return (List) this.d.submit(new hn7(this, (byte) 1)).get();
     }
 
-    @Override // w1b
+    @Override // xra
     public final Object c() {
-        au9 au9Var = new au9();
-        this.d.submit(new dwf(this, au9Var, false, (byte) 11));
-        return au9Var;
+        tl9 tl9Var = new tl9();
+        this.d.submit(new zng(this, tl9Var, false, (byte) 11));
+        return tl9Var;
     }
 
-    @Override // w1b
+    @Override // xra
     public final Object d(List list) {
         ArrayList arrayList = new ArrayList(list);
-        au9 au9Var = new au9();
-        this.d.submit(new x1b(this, arrayList, au9Var, (byte) 0));
-        return au9Var;
+        tl9 tl9Var = new tl9();
+        this.d.submit(new yra(this, arrayList, tl9Var, (byte) 0));
+        return tl9Var;
     }
 
     public final void e(ArrayList arrayList) {
@@ -130,9 +130,9 @@ public class ShortcutInfoCompatSaverImpl extends w1b {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            a2b a2bVar = (a2b) obj;
-            if (!TextUtils.isEmpty(a2bVar.b)) {
-                arrayList2.add(a2bVar.b);
+            bsa bsaVar = (bsa) obj;
+            if (!TextUtils.isEmpty(bsaVar.b)) {
+                arrayList2.add(bsaVar.b);
             }
         }
         for (File file : this.g.listFiles()) {
@@ -145,11 +145,11 @@ public class ShortcutInfoCompatSaverImpl extends w1b {
     public final IconCompat g(String str) {
         int i2;
         Context context = this.a;
-        a2b a2bVar = (a2b) this.d.submit(new y1b(this, str)).get();
-        if (a2bVar == null) {
+        bsa bsaVar = (bsa) this.d.submit(new zra(this, str)).get();
+        if (bsaVar == null) {
             return null;
         }
-        String str2 = a2bVar.a;
+        String str2 = bsaVar.a;
         if (!TextUtils.isEmpty(str2)) {
             try {
                 i2 = context.getResources().getIdentifier(str2, null, null);
@@ -160,21 +160,21 @@ public class ShortcutInfoCompatSaverImpl extends w1b {
                 return IconCompat.d(context, i2);
             }
         }
-        if (TextUtils.isEmpty(a2bVar.b)) {
+        if (TextUtils.isEmpty(bsaVar.b)) {
             return null;
         }
-        Bitmap bitmap = (Bitmap) this.e.submit(new wt7(a2bVar, (byte) 2)).get();
+        Bitmap bitmap = (Bitmap) this.e.submit(new hn7(bsaVar, (byte) 2)).get();
         if (bitmap != null) {
             return IconCompat.c(bitmap);
         }
         return null;
     }
 
-    public final void h(au9 au9Var) {
+    public final void h(tl9 tl9Var) {
         byte b = 12;
-        y15 y15Var = new y15((Object) this, (Object) new ArrayList(this.b.values()), false, b);
-        au9 au9Var2 = new au9();
-        this.e.submit(new dwf(au9Var2, y15Var, b));
-        au9Var2.b(new dwf((Object) au9Var2, (Object) au9Var, (byte) 10), this.d);
+        zx4 zx4Var = new zx4((Object) this, (Object) new ArrayList(this.b.values()), false, b);
+        tl9 tl9Var2 = new tl9();
+        this.e.submit(new zng(tl9Var2, zx4Var, b));
+        tl9Var2.b(new zng((Object) tl9Var2, (Object) tl9Var, (byte) 10), this.d);
     }
 }

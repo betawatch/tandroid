@@ -1,35 +1,61 @@
 // default package
 
-import android.graphics.RectF;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jw1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vf2 b;
-    public final /* synthetic */ RectF c;
+public abstract class jw1 extends LinearLayout {
+    public ImageView a;
+    public TextView b;
+    public Space c;
+    public boolean d;
 
-    public /* synthetic */ jw1(vf2 vf2Var, RectF rectF, byte b) {
-        this.a = b;
-        this.b = vf2Var;
-        this.c = rectF;
+    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = imageView;
+            addView(imageView, layoutParams);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RectF rectF = this.c;
-        vf2 vf2Var = this.b;
-        switch (b) {
-            case 0:
-                an.i3(new jw1(vf2Var, rectF, (byte) 1), 400L);
-                break;
-            default:
-                if (vf2Var.getScrimBlockBounds() == rectF) {
-                    vf2Var.setScrimBlockBounds(null);
-                    break;
-                }
-                break;
+    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
+        if (this.c == null) {
+            this.c = space;
+            addView(space, layoutParams);
+        }
+    }
+
+    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = textView;
+            addView(textView, layoutParams);
+        }
+    }
+
+    public abstract void d();
+
+    public ImageView getImageView() {
+        return this.a;
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public void setEditButton(boolean z) {
+        this.d = z;
+    }
+
+    public void setOnlyIconMode(boolean z) {
+        TextView textView = this.b;
+        if (textView != null) {
+            textView.setVisibility(z ? 8 : 0);
+        }
+        Space space = this.c;
+        if (space != null) {
+            space.setVisibility(z ? 8 : 0);
         }
     }
 }

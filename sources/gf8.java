@@ -1,105 +1,151 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gf8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rg8 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class gf8 extends lwf {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public ne d;
 
-    public /* synthetic */ gf8(rg8 rg8Var, byte b) {
-        this.a = b;
-        this.b = rg8Var;
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] a(byte[] bArr) {
+        boolean J;
+        boolean z;
+        int i;
+        int i2;
+        ne neVar = new ne(bArr.length + 1, (byte) 3);
+        neVar.P(bArr);
+        int[] iArr = new int[1];
+        boolean[] zArr = new boolean[1];
+        do {
+            J = neVar.J(iArr[0]);
+            int i3 = iArr[0];
+            iArr[0] = i3 + 1;
+            if (J) {
+                int i4 = i3 / 8;
+                ((ByteBuffer) neVar.c).put(i4, (byte) (neVar.E(i4) & (~(1 << (i3 % 8)))));
+            }
+            int Q = neVar.Q(iArr, 2);
+            if (Q == 0) {
+                int i5 = ((iArr[0] + 7) & (-8)) / 8;
+                int E = (neVar.E(i5) & 255) + ((neVar.E(i5 + 1) & 255) << 8);
+                iArr[0] = ((i5 + 4) + E) << 3;
+                if (E == 0) {
+                    z = true;
+                    i = neVar.b;
+                    i2 = iArr[0];
+                    if (i <= i2 / 8) {
+                        J = true;
+                    }
+                    if (J && z) {
+                        zArr[0] = true;
+                    }
+                }
+            } else if (Q == 1) {
+                to4 to4Var = to4.e;
+                oo4 oo4Var = oo4.e;
+                while (true) {
+                    int q = to4Var.q(neVar, iArr);
+                    if (q == 256) {
+                        break;
+                    }
+                    if (q < 0 || q > 255) {
+                        fh3.e(neVar, iArr, q);
+                        fh3.c(neVar, iArr, oo4Var);
+                    }
+                }
+            } else {
+                if (Q != 2) {
+                    throw new y50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", gf8.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                ur[] urVarArr = new ur[2];
+                fh3.d(neVar, iArr, urVarArr);
+                ur urVar = urVarArr[0];
+                ur urVar2 = urVarArr[1];
+                while (true) {
+                    int q2 = urVar.q(neVar, iArr);
+                    if (q2 == 256) {
+                        break;
+                    }
+                    if (q2 < 0 || q2 > 255) {
+                        fh3.e(neVar, iArr, q2);
+                        fh3.c(neVar, iArr, urVar2);
+                    }
+                }
+            }
+            z = false;
+            i = neVar.b;
+            i2 = iArr[0];
+            if (i <= i2 / 8) {
+            }
+            if (J) {
+                zArr[0] = true;
+            }
+        } while (!J);
+        if (zArr[0]) {
+            return neVar.X(0, vs8.h(i2, 1, 8, -3));
+        }
+        int i6 = i2 % 8;
+        if (i6 == 0 || i6 == 6 || i6 == 7) {
+            neVar.O(0);
+        }
+        int i7 = iArr[0];
+        iArr[0] = i7 + 3;
+        return neVar.X(0, ((i7 + 2) / 8) + 1);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        rg8 rg8Var = this.b;
-        switch (b) {
-            case 0:
-                rg8Var.f = true;
-                rg8Var.P.callOnClick();
-                rg8Var.f = false;
-                break;
-            case 1:
-                rg8Var.W0 = (byte) 2;
-                rg8Var.O1();
-                break;
-            case 2:
-                rg8Var.e1();
-                break;
-            case 3:
-                rg8Var.W0 = (byte) 3;
-                rg8Var.O1();
-                break;
-            case 4:
-                rg8Var.W0 = (byte) 1;
-                rg8Var.O1();
-                break;
-            case 5:
-                rg8Var.W0 = (byte) 4;
-                rg8Var.O1();
-                break;
-            case 6:
-                if (rg8Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                    id1 id1Var = new id1(0);
-                    id1Var.R = new al3(rg8Var, (byte) 26);
-                    rg8Var.presentFragment(id1Var);
-                    break;
-                } else {
-                    rg8Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
-                    break;
-                }
-            case 7:
-                rg8Var.W0 = (byte) 0;
-                rg8Var.O1();
-                break;
-            case 8:
-                rg8Var.W0 = (byte) 4;
-                rg8Var.O1();
-                break;
-            case 9:
-                rg8Var.N1();
-                break;
-            case 10:
-                rg8Var.e1();
-                break;
-            case 11:
-                rg8Var.B1();
-                break;
-            case 12:
-                rg8Var.A1();
-                break;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rg8Var.getParentActivity());
-                String M0 = oo6.M0(2131743681, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.V = M0;
-                dfVar.X = oo6.M0(2131743682, null);
-                alertDialog$Builder.j(oo6.M0(2131751521, null), new kf8(rg8Var, (byte) 5));
-                alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-                rg8Var.showDialog(dfVar);
-                TextView textView = (TextView) dfVar.d(-1);
-                if (textView != null) {
-                    hrd.X(textView, fqd.k7, null);
-                    break;
-                }
-                break;
-            case 14:
-                rg8Var.N1();
-                break;
-            case 15:
-                rg8Var.D1();
-                break;
-            default:
-                rg8Var.f = true;
-                rg8Var.P.callOnClick();
-                rg8Var.f = false;
-                break;
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i != 32768 && bArr.length >= i) {
+            return bArr;
+        }
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            Deflater deflater = new Deflater(-1, true);
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr, 0, bArr.length);
+            deflaterOutputStream.close();
+            deflater.end();
+            return a(byteArrayOutputStream.toByteArray());
+        } catch (Exception e2) {
+            throw new kwf(42, h50.i("Failed to compress the message: ", e2.getMessage()), e2);
+        }
+    }
+
+    public final byte[] c(byte[] bArr) {
+        ne neVar = new ne(bArr.length + 4, (byte) 3);
+        neVar.P(bArr);
+        neVar.P(e);
+        ne neVar2 = this.d;
+        if (neVar2 == null) {
+            neVar2 = new ne(0, (byte) 3);
+            this.d = neVar2;
+        }
+        int i = neVar2.b;
+        try {
+            eh3.a(neVar, neVar2);
+            ne neVar3 = this.d;
+            byte[] X = neVar3.X(i, neVar3.b);
+            ne neVar4 = this.d;
+            if (((ByteBuffer) neVar4.c).capacity() > 0) {
+                int i2 = neVar4.b;
+                byte[] X2 = neVar4.X(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(X2);
+                neVar4.c = wrap;
+                wrap.position(X2.length);
+                neVar4.b = X2.length;
+            }
+            return X;
+        } catch (Exception e2) {
+            throw new kwf(43, h50.i("Failed to decompress the message: ", e2.getMessage()), e2);
         }
     }
 }

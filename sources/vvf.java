@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vvf implements f68 {
-    public static final vvf a = new vvf();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vvf extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wvf b;
+
+    public /* synthetic */ vvf(wvf wvfVar, byte b) {
+        this.a = b;
+        this.b = wvfVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wvf wvfVar = this.b;
+        switch (b) {
+            case 0:
+                wvfVar.H = null;
+                break;
+            default:
+                wvfVar.H = null;
+                break;
         }
-        throw null;
     }
 }

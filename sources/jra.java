@@ -1,32 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class jra {
-    public final pra a;
-    public final rt b;
+    public static final jra a;
+    public static final jra b;
+    public static final /* synthetic */ jra[] c;
 
-    public jra(pra praVar, rt rtVar) {
-        this.a = praVar;
-        this.b = rtVar;
+    static {
+        jra jraVar = new jra("GENERAL", 0);
+        a = jraVar;
+        jra jraVar2 = new jra("FALLBACK", 1);
+        b = jraVar2;
+        c = new jra[]{jraVar, jraVar2};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jra)) {
-            return false;
-        }
-        jra jraVar = (jra) obj;
-        return this.a.equals(jraVar.a) && this.b.equals(jraVar.b);
+    public static jra valueOf(String str) {
+        return (jra) Enum.valueOf(jra.class, str);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (dc4.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + dc4.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+    public static jra[] values() {
+        return (jra[]) c.clone();
     }
 }

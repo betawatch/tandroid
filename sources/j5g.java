@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class j5g implements f68 {
-    public static final j5g a = new j5g();
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class j5g extends j3g {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j5g(hf4 hf4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // j3g
+    public final void T(Status status, jn7 jn7Var) {
+        switch (this.c) {
+            case 0:
+                wzh.b(status, jn7Var, this.d);
+                break;
+            default:
+                super.T(status, jn7Var);
+                break;
         }
-        throw null;
+    }
+
+    @Override // j3g
+    public final void V(Status status, ln7 ln7Var) {
+        switch (this.c) {
+            case 1:
+                wzh.b(status, ln7Var, this.d);
+                break;
+            default:
+                super.V(status, ln7Var);
+                break;
+        }
     }
 }

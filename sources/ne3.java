@@ -1,19 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface ne3 {
-    void a(long j);
+public final class ne3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oe3 b;
+    public final /* synthetic */ ViewPropertyAnimator c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ qe3 e;
 
-    Object c();
+    public /* synthetic */ ne3(qe3 qe3Var, oe3 oe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = qe3Var;
+        this.b = oe3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
+    }
 
-    Object d();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qe3 qe3Var = this.e;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        oe3 oe3Var = this.b;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                if (qe3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                kg9 kg9Var = oe3Var.a;
+                qe3Var.O();
+                qe3Var.d(oe3Var.a);
+                qe3Var.B.remove(oe3Var.a);
+                qe3Var.G();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                if (qe3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                kg9 kg9Var2 = oe3Var.b;
+                qe3Var.O();
+                qe3Var.d(oe3Var.b);
+                qe3Var.B.remove(oe3Var.b);
+                qe3Var.G();
+                break;
+        }
+    }
 
-    void e(Object obj);
-
-    void flush();
-
-    String getName();
-
-    void release();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                kg9 kg9Var = this.b.a;
+                break;
+            default:
+                kg9 kg9Var2 = this.b.b;
+                break;
+        }
+    }
 }

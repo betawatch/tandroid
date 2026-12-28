@@ -1,32 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vc5 extends c4 {
-    public static final Parcelable.Creator<vc5> CREATOR = new kff((byte) 16);
-    public final boolean a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vc5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fd5 b;
 
-    public vc5(boolean z) {
-        this.a = z;
+    public /* synthetic */ vc5(fd5 fd5Var, byte b) {
+        this.a = b;
+        this.b = fd5Var;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof vc5) && this.a == ((vc5) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        s4h.s(parcel, r);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        fd5 fd5Var = this.b;
+        switch (b) {
+            case 0:
+                if (!fd5Var.a() && !fd5Var.d) {
+                    fd5Var.d = false;
+                    if (!fd5Var.f) {
+                        fd5Var.f = true;
+                        fd5Var.b.c();
+                    }
+                    if (!fd5Var.e) {
+                        fd5Var.a.dismiss();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!fd5Var.a() && !fd5Var.d) {
+                    fd5Var.d = false;
+                    if (!fd5Var.f) {
+                        fd5Var.f = true;
+                        fd5Var.b.c();
+                    }
+                    if (!fd5Var.e) {
+                        fd5Var.a.dismiss();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -2,30 +2,26 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class loc extends TLObject {
-    public TL_stats.StatsGraph reactions_by_emotion_graph;
-    public TL_stats.StatsGraph views_graph;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class loc extends tnc {
+    public static final int constructor = -774682074;
+    public int progress;
 
     @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stats.storyStats";
+    public String getName() {
+        return "sendMessageUploadPhotoAction";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.views_graph = TL_stats.StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.reactions_by_emotion_graph = TL_stats.StatsGraph.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1355613820);
-        this.views_graph.serializeToStream(outputSerializedData);
-        this.reactions_by_emotion_graph.serializeToStream(outputSerializedData);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

@@ -1,28 +1,21 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ks8 implements o93 {
+    public final o93 a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ks8 implements LineHeightSpan {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ ks8(byte b) {
-        this.a = b;
+    public ks8(o93 o93Var) {
+        this.a = o93Var;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                fontMetricsInt.descent = an.M(4.0f) + fontMetricsInt.descent;
-                fontMetricsInt.ascent = fontMetricsInt.ascent;
-                break;
-            default:
-                fontMetricsInt.ascent -= an.M(2.0f);
-                fontMetricsInt.top -= an.M(2.0f);
-                break;
-        }
+    @Override // o93
+    public final Object a(kx4 kx4Var, vy2 vy2Var) {
+        return this.a.a(new js8(kx4Var, null, (byte) 0), vy2Var);
+    }
+
+    @Override // o93
+    public final er4 getData() {
+        return this.a.getData();
     }
 }

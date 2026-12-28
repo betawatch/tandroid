@@ -1,145 +1,101 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rya implements yba {
-    public final /* synthetic */ t0b a;
+public final class rya implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ f38 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ TextView f;
 
-    public rya(t0b t0bVar) {
-        this.a = t0bVar;
+    public rya(int i, EditTextBoldCursor editTextBoldCursor, f38 f38Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = f38Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
-    @Override // yba, one
-    public final void a(float f) {
-        t0b t0bVar = this.a;
-        t7 t7Var = t0bVar.e0;
-        pza[] pzaVarArr = t0bVar.b0;
-        if (f != 1.0f || pzaVarArr[1].getVisibility() == 0) {
-            if (t0bVar.a1) {
-                pzaVarArr[0].setTranslationX((-f) * r4.getMeasuredWidth());
-                pzaVarArr[1].setTranslationX(pzaVarArr[0].getMeasuredWidth() - (pzaVarArr[0].getMeasuredWidth() * f));
-            } else {
-                pzaVarArr[0].setTranslationX(r4.getMeasuredWidth() * f);
-                pzaVarArr[1].setTranslationX((pzaVarArr[0].getMeasuredWidth() * f) - pzaVarArr[0].getMeasuredWidth());
-            }
-            t0bVar.Z0(t0bVar.getTabProgress());
-            float V = t0bVar.V(f);
-            t0bVar.g0 = V;
-            t0bVar.i0.setVisibility((V == 0.0f || !t0bVar.q() || t0bVar.n0()) ? 4 : 0);
-            if (t7Var == null || t0bVar.q()) {
-                t0bVar.f0 = t0bVar.W(f);
-                t0bVar.Q1();
-            } else {
-                t0bVar.setSearchItemVisibility(t0bVar.y0() ? 8 : 4);
-                t0bVar.f0 = 0.0f;
-            }
-            t0bVar.L1(false);
-            if (f == 1.0f) {
-                pza pzaVar = pzaVarArr[0];
-                pzaVarArr[0] = pzaVarArr[1];
-                pzaVarArr[1] = pzaVar;
-                pzaVar.setVisibility(8);
-                if (t7Var != null && t0bVar.o0 == 2) {
-                    t0bVar.setSearchItemVisibility(t0bVar.y0() ? 8 : 4);
-                }
-                t0bVar.o0 = (byte) 0;
-                t0bVar.v1();
-            }
-        }
-    }
-
-    @Override // yba, one
-    public final void d(int i, boolean z) {
-        t0b t0bVar = this.a;
-        t0bVar.R0 = true;
-        pza[] pzaVarArr = t0bVar.b0;
-        if (pzaVarArr[0].y == i) {
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        double d;
+        if (this.a) {
             return;
         }
-        yxa yxaVar = t0bVar.P;
-        if (yxaVar != null && i == 8) {
-            yxaVar.b.h(1.0f, 0);
-        }
-        pza pzaVar = pzaVarArr[1];
-        pzaVar.y = i;
-        pzaVar.setVisibility(0);
-        t0bVar.j0();
-        t0bVar.D1(true);
-        t0bVar.a1 = z;
-        t0bVar.Y0();
-        t0bVar.m(!t0bVar.v0(i));
-        t0bVar.L1(true);
-    }
-
-    @Override // yba
-    public final void f() {
-        int a;
-        t0b t0bVar = this.a;
-        t0bVar.R0 = true;
-        t0bVar.w();
-        pza[] pzaVarArr = t0bVar.b0;
-        int i = pzaVarArr[0].y;
-        if (i != 0) {
-            if (i != 1 && i != 2) {
-                if (i == 3) {
-                    a = an.M(100.0f);
-                } else if (i != 4) {
-                    a = i != 5 ? an.M(58.0f) : an.M(60.0f);
+        try {
+            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
+            try {
+                if (d > gj7.w1(this.b).r4.d3.f() / 1.0E9d) {
+                    this.a = true;
+                    d = gj7.w1(this.b).r4.d3.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+                    f38 f38Var = this.d;
+                    int[] iArr = this.e;
+                    int i = -iArr[0];
+                    iArr[0] = i;
+                    nm.F3(i, f38Var, null);
+                } else if (d > 0.0d && d < gj7.w1(this.b).r4.c3.f() / 1.0E9d) {
+                    this.a = true;
+                    d = gj7.w1(this.b).r4.c3.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    f38 f38Var2 = this.d;
+                    int[] iArr2 = this.e;
+                    int i2 = -iArr2[0];
+                    iArr2[0] = i2;
+                    nm.F3(i2, f38Var2, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
+                this.a = false;
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.f;
+                if (d != 0.0d) {
                 }
             }
-            a = an.M(56.0f);
-        } else {
-            a = x0b.a(1);
+        } catch (Exception unused2) {
+            d = 0.0d;
         }
-        pza pzaVar = pzaVarArr[0];
-        int i2 = pzaVar.y;
-        aya ayaVar = pzaVar.s;
-        if ((i2 == 0 ? (ayaVar.K0() / t0bVar.f1[0]) * a : ayaVar.K0() * a) < pzaVarArr[0].h.getMeasuredHeight() * 1.2f) {
-            pzaVarArr[0].h.E0(0);
+        this.a = false;
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.f;
+        if (d != 0.0d) {
+            textView2.animate().alpha(0.0f).start();
+            this.f.setText("");
             return;
         }
-        v87 v87Var = pzaVarArr[0].x;
-        v87Var.b = 1;
-        v87Var.d(0, 0, false, false);
+        textView2.animate().alpha(1.0f).start();
+        TextView textView3 = this.f;
+        StringBuilder sb = new StringBuilder("≈");
+        ck0.h();
+        sb.append(ck0.f("USD", 2, (long) (d * gj7.w1(this.b).r4.k.i * 100.0d), false));
+        textView3.setText(sb.toString());
     }
 
-    @Override // yba
-    public final boolean o1(int i, View view) {
-        TLRPC.UserFull userFull;
-        w5c w5cVar;
-        t0b t0bVar = this.a;
-        e eVar = t0bVar.k1;
-        if (eVar != null) {
-            boolean p0 = t0bVar.p0();
-            if (t0b.Z(i, p0) != null) {
-                if (p0) {
-                    if (xg2.w(5, eVar.getMessagesController().O0(Long.valueOf(t0bVar.W0.id)))) {
-                        w5cVar = t0bVar.W0.main_tab;
-                        if (w5cVar != null || (i != t0b.a0(w5cVar) && t0bVar.I1 != i)) {
-                            w66 K = w66.K(eVar, view);
-                            K.Z(fqd.Z(an.M(24.0f), fqd.u0(fqd.X5, t0bVar.u1)));
-                            K.b(R.drawable.tabs_reorder, oo6.M0(2131746186, null), new td4(this, p0, i, (byte) 5), false);
-                            K.c0();
-                            return true;
-                        }
-                    }
-                } else if (t0bVar.c1 == eVar.getUserConfig().e() && (userFull = t0bVar.X0) != null) {
-                    w5cVar = userFull.main_tab;
-                    if (w5cVar != null) {
-                    }
-                    w66 K2 = w66.K(eVar, view);
-                    K2.Z(fqd.Z(an.M(24.0f), fqd.u0(fqd.X5, t0bVar.u1)));
-                    K2.b(R.drawable.tabs_reorder, oo6.M0(2131746186, null), new td4(this, p0, i, (byte) 5), false);
-                    K2.c0();
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

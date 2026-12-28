@@ -1,136 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class oe7 extends pn9 {
-    public boolean i3;
-    public boolean j3;
-    public int k3;
-    public int l3;
-    public final /* synthetic */ pe7 m3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class oe7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ Object n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oe7(pe7 pe7Var, Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        this.m3 = pe7Var;
-        setOnScrollListener(new ss2(this, (byte) 27));
-        i(new kt(this, (byte) 9));
+    public /* synthetic */ oe7(gj7 gj7Var, long j, long j2, long j3, boolean z, int i, int i2) {
+        this.n = gj7Var;
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        pe7 pe7Var = this.m3;
-        ge7 ge7Var = pe7Var.f;
-        ha8 ha8Var = pe7Var.e;
-        boolean z = pe7Var.c.t;
-        boolean z2 = this.j3;
-        if (!z ? z2 || ha8Var == null || ha8Var.e == null || !ha8Var.f || motionEvent.getY() >= ha8Var.e.getBottom() : z2 || ha8Var == null || ha8Var.e == null || !ha8Var.f || motionEvent.getY() <= ha8Var.e.getTop()) {
-            boolean z3 = !this.i3 && g13.e().h(motionEvent, pe7Var.b, null, this.r2);
-            if (((ge7Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && ge7Var.N()) {
-                if (ge7Var.r0 == null) {
-                    c74 c74Var = new c74(ge7Var, ge7Var.f, ge7Var.n, ge7Var.r, (byte) 1);
-                    ge7Var.r0 = c74Var;
-                    c74Var.a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        zi7 zi7Var;
+        byte b = this.a;
+        long j = this.h;
+        long j2 = this.f;
+        boolean z = this.c;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                gj7 gj7Var = (gj7) obj;
+                xo6 xo6Var = gj7Var.O1;
+                HashMap hashMap = gj7Var.Q1;
+                long j3 = this.e;
+                if (j3 != 0) {
+                    zi7Var = (zi7) hashMap.get(j2 + "_" + j3);
+                } else {
+                    zi7Var = (zi7) xo6Var.f(j2);
                 }
-                ge7Var.r0.b();
-            }
-            if (super.onInterceptTouchEvent(motionEvent) || z3) {
-                return true;
-            }
+                if (zi7Var == null) {
+                    zi7Var = new zi7();
+                    zi7Var.a = j2;
+                    zi7Var.b = j3;
+                    zi7Var.c = j;
+                    zi7Var.f = SystemClock.elapsedRealtime() + 5000;
+                    if (!z) {
+                        if (j3 != 0) {
+                            hashMap.put(j2 + "_" + j3, zi7Var);
+                            gj7Var.P1.add(zi7Var);
+                        } else {
+                            xo6Var.k(j2, zi7Var);
+                            gj7Var.N1.add(zi7Var);
+                        }
+                    }
+                }
+                zi7Var.e = this.b;
+                zi7Var.d = this.d;
+                if (z) {
+                    gj7Var.P(zi7Var);
+                    break;
+                }
+                break;
+            default:
+                zfb zfbVar = (zfb) obj;
+                if (!zfbVar.i) {
+                    int i = zfbVar.h;
+                    int i2 = this.b;
+                    if (i2 == i) {
+                        int i3 = this.d;
+                        if (!z) {
+                            long j4 = this.e;
+                            zfbVar.h(i3, null, null, j4, new long[]{j2}, new long[]{j}, j4, null, i2);
+                            break;
+                        } else {
+                            if (zfbVar.m == i3) {
+                                zfbVar.m = -1;
+                            }
+                            zfbVar.A = false;
+                            zfbVar.o();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        return false;
     }
 
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        pe7 pe7Var = this.m3;
-        boolean g = pe7Var.g();
-        vh6 currentLayoutManager = pe7Var.getCurrentLayoutManager();
-        int K0 = g ? currentLayoutManager.K0() : currentLayoutManager.M0();
-        View m = currentLayoutManager.m(K0);
-        if (m != null) {
-            i5 = m.getTop() - (g ? 0 : this.l3 - i7);
-        } else {
-            i5 = 0;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        if (pe7Var.M) {
-            pe7Var.L = true;
-            currentLayoutManager.g1(0, 100000);
-            super.onLayout(false, i, i2, i3, i4);
-            pe7Var.L = false;
-            pe7Var.M = false;
-        } else if (K0 != -1 && i6 == this.k3 && i7 - this.l3 != 0) {
-            pe7Var.L = true;
-            currentLayoutManager.h1(K0, i5, false);
-            super.onLayout(false, i, i2, i3, i4);
-            pe7Var.L = false;
-        }
-        this.l3 = i7;
-        this.k3 = i6;
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        pe7 pe7Var = this.m3;
-        ha8 ha8Var = pe7Var.e;
-        if (ha8Var != null) {
-            ha8Var.d = Integer.valueOf(size);
-            wb wbVar = ha8Var.e;
-            if (wbVar != null) {
-                wbVar.requestLayout();
-            }
-        }
-        float min = (int) Math.min(an.M(126.0f), an.q.y * 0.22f);
-        pe7Var.w = min;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), TLObject.FLAG_30));
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        pe7 pe7Var = this.m3;
-        ha8 ha8Var = pe7Var.e;
-        boolean z = pe7Var.c.t;
-        boolean z2 = this.j3;
-        if (z) {
-            if (!z2 && ha8Var != null && ha8Var.e != null && ha8Var.f && motionEvent.getY() > ha8Var.e.getTop()) {
-                return false;
-            }
-        } else if (!z2 && ha8Var != null && ha8Var.e != null && ha8Var.f && motionEvent.getY() < ha8Var.e.getBottom()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        pe7 pe7Var = this.m3;
-        pe7Var.invalidate();
-        pe7Var.b();
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.m3.L) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // pn9, android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        pe7 pe7Var = this.m3;
-        pe7Var.invalidate();
-        pe7Var.b();
+    public /* synthetic */ oe7(zfb zfbVar, int i, boolean z, int i2, long j, long j2, long j3) {
+        this.n = zfbVar;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
     }
 }

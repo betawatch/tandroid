@@ -1,45 +1,57 @@
 // default package
 
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xhg extends xeg {
-    public final transient Object s;
+public final class xhg extends gfg {
+    public final transient o9g h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public xhg(Object obj) {
-        super((byte) 5);
-        this.s = obj;
+    public xhg(o9g o9gVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = o9gVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // gbg
+    public final int c(Object[] objArr) {
+        teg tegVar = this.f;
+        if (tegVar == null) {
+            tegVar = new shg(this);
+            this.f = tegVar;
+        }
+        return tegVar.c(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override // xeg, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.s.hashCode();
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return new cfg(this.s);
-    }
-
-    @Override // v9f
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
+    public final Iterator iterator() {
+        teg tegVar = this.f;
+        if (tegVar == null) {
+            tegVar = new shg(this);
+            this.f = tegVar;
+        }
+        return tegVar.listIterator(0);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return cz6.n("[", this.s.toString(), "]");
+        return this.r ? 1 : 0;
     }
 }

@@ -1,77 +1,49 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fle extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final /* synthetic */ ile c;
+public final class fle extends hl8 {
+    public final /* synthetic */ uu6 a;
+    public final /* synthetic */ uv8 b;
 
-    public fle(ile ileVar) {
-        this.c = ileVar;
+    public fle(uv8 uv8Var, uu6 uu6Var) {
+        this.b = uv8Var;
+        this.a = uu6Var;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        ile ileVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
+    @Override // hl8, nl8
+    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
+        ple pleVar = (ple) this.b.b;
+        uu6 uu6Var = this.a;
+        if (uu6Var.h != null) {
+            File file = new File(og4.B(4), Utilities.b.nextInt() + ".jpg");
+            Point f1 = nm.f1();
+            Bitmap H = xt5.H(uu6Var.h, null, (float) f1.x, (float) f1.y, true);
             try {
-                frameAtTime = ileVar.T.getFrameAtTime(ileVar.a0 * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
             }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(ileVar.b0, ileVar.c0, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(ileVar.b0 / frameAtTime.getWidth(), ileVar.c0 / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                    int i = ileVar.b0;
-                    int i2 = ileVar.c0;
-                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                lk4.g(e, true);
-                return bitmap;
-            }
+            File file2 = new File(uu6Var.h);
+            pleVar.G1 = new rtf(file2, file2, "");
+            pleVar.H1 = H;
+            pleVar.g2 = 0;
+            pleVar.C0.requestLayout();
+            pleVar.o1(false);
+            pleVar.B1 = null;
+            pleVar.v1();
         }
-        return null;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        ile ileVar = this.c;
-        ArrayList arrayList = ileVar.V;
-        gle gleVar = new gle();
-        gleVar.a = bitmap;
-        arrayList.add(gleVar);
-        ileVar.invalidate();
-        int i = this.a;
-        if (i < ileVar.d0) {
-            ileVar.i(i + 1);
-        }
+    @Override // hl8, nl8
+    public final boolean y() {
+        return false;
     }
 }

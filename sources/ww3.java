@@ -1,67 +1,95 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.graphics.Canvas;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ww3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bx3 b;
-    public final /* synthetic */ hh7 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ww3 extends EdgeEffect {
+    public final byte a;
+    public final vw3 b;
+    public final RecyclerView c;
+    public final ed3 d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ ww3(bx3 bx3Var, hh7 hh7Var, byte b) {
-        this.a = b;
-        this.b = bx3Var;
-        this.c = hh7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ww3(RecyclerView recyclerView, int i, vw3 vw3Var) {
+        super(recyclerView.getContext());
+        this.d = new ed3((Object) this, (byte) 23);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = vw3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hh7 hh7Var = this.c;
-        bx3 bx3Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLitePreparedStatement executeFast = bx3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
-                    executeFast.bindInteger(1, hh7Var.I0().dc_id);
-                    executeFast.bindLong(2, hh7Var.I0().id);
-                    executeFast.step();
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    Locale locale = Locale.ENGLISH;
-                    bx3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + System.currentTimeMillis() + " WHERE hash = " + hh7Var.I0().dc_id + " AND id = " + hh7Var.I0().id).stepThis().dispose();
-                    bx3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                }
-            default:
-                try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(hh7Var.k.getObjectSize());
-                    hh7Var.k.serializeToStream(nativeByteBuffer);
-                    SQLitePreparedStatement executeFast2 = bx3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
-                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
-                    executeFast2.bindInteger(2, hh7Var.I0().dc_id);
-                    executeFast2.bindLong(3, hh7Var.I0().id);
-                    executeFast2.bindInteger(4, 0);
-                    executeFast2.bindLong(5, System.currentTimeMillis());
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    nativeByteBuffer.reuse();
-                    break;
-                } catch (Exception e3) {
-                    lk4.g(e3, true);
-                    return;
-                }
+    public final void a() {
+        boolean b;
+        if (this.f || this.e == (b = b())) {
+            return;
         }
+        this.e = b;
+        vw3 vw3Var = this.b;
+        if (vw3Var != null) {
+            vw3Var.a(this.a, b);
+        }
+    }
+
+    public final boolean b() {
+        if (isFinished()) {
+            return false;
+        }
+        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

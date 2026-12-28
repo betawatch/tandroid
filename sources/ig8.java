@@ -1,28 +1,35 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ig8 extends ClickableSpan {
-    public final /* synthetic */ rg8 a;
+public final class ig8 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public RectF b;
 
-    public ig8(rg8 rg8Var) {
-        this.a = rg8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ig8(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        rg8 rg8Var = this.a;
-        f31.u(rg8Var.getParentActivity(), rg8Var.H.privacy_policy_url);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(true);
-        textPaint.setTypeface(an.o());
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), aje.c2);
+                break;
+            default:
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, nm.M(4.0f), nm.M(4.0f), aje.c2);
+                break;
+        }
     }
 }

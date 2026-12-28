@@ -4,16 +4,16 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class y1 implements h11 {
+public abstract class y1 implements g01 {
     static final /* synthetic */ boolean $assertionsDisabled = false;
-    private static ir6 LOG = ir6.a(y1.class);
+    private static dl6 LOG = dl6.a(y1.class);
     private ByteBuffer content;
     long contentStartPosition;
-    cc3 dataSource;
+    g93 dataSource;
     long offset;
-    private f03 parent;
+    private mx2 parent;
     protected String type;
     private byte[] userType;
     long memMapSize = -1;
@@ -28,10 +28,10 @@ public abstract class y1 implements h11 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(f66.e(getType()));
+            byteBuffer.put(p06.e(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(f66.e(getType()));
+            byteBuffer.put(p06.e(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -63,7 +63,7 @@ public abstract class y1 implements h11 {
         }
     }
 
-    @Override // h11
+    @Override // g01
     public void getBox(WritableByteChannel writableByteChannel) {
         if (!this.isRead) {
             ByteBuffer allocate = ByteBuffer.allocate((b() ? 8 : 16) + ("uuid".equals(getType()) ? 16 : 0));
@@ -78,7 +78,7 @@ public abstract class y1 implements h11 {
             writableByteChannel.write((ByteBuffer) this.content.position(0));
             return;
         }
-        ByteBuffer allocate3 = ByteBuffer.allocate(x1g.a(getSize()));
+        ByteBuffer allocate3 = ByteBuffer.allocate(hug.a(getSize()));
         a(allocate3);
         getContent(allocate3);
         ByteBuffer byteBuffer = this.deadBytes;
@@ -99,16 +99,16 @@ public abstract class y1 implements h11 {
         return this.offset;
     }
 
-    @Override // h11
-    public f03 getParent() {
+    @Override // g01
+    public mx2 getParent() {
         return this.parent;
     }
 
     public String getPath() {
-        return bh8.a(this, "");
+        return da8.a(this, "");
     }
 
-    @Override // h11
+    @Override // g01
     public long getSize() {
         long j;
         if (!this.isRead) {
@@ -122,7 +122,7 @@ public abstract class y1 implements h11 {
         return j + (j >= 4294967288L ? 8 : 0) + 8 + ("uuid".equals(getType()) ? 16 : 0) + (this.deadBytes != null ? r6.limit() : 0);
     }
 
-    @Override // h11
+    @Override // g01
     public String getType() {
         return this.type;
     }
@@ -135,13 +135,13 @@ public abstract class y1 implements h11 {
         return this.isParsed;
     }
 
-    public void parse(cc3 cc3Var, ByteBuffer byteBuffer, long j, p11 p11Var) {
-        long position = cc3Var.position();
+    public void parse(g93 g93Var, ByteBuffer byteBuffer, long j, o01 o01Var) {
+        long position = g93Var.position();
         this.contentStartPosition = position;
         this.offset = position - byteBuffer.remaining();
         this.memMapSize = j;
-        cc3Var.position();
-        cc3Var.position();
+        g93Var.position();
+        g93Var.position();
         this.isRead = false;
         this.isParsed = false;
     }
@@ -165,9 +165,9 @@ public abstract class y1 implements h11 {
         this.deadBytes = byteBuffer;
     }
 
-    @Override // h11
-    public void setParent(f03 f03Var) {
-        this.parent = f03Var;
+    @Override // g01
+    public void setParent(mx2 mx2Var) {
+        this.parent = mx2Var;
     }
 
     public void _parseDetails(ByteBuffer byteBuffer) {

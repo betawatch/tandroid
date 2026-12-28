@@ -1,42 +1,54 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jp7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jp7 extends dob implements kx4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ np7 b;
 
-    public jp7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jp7(np7 np7Var, uy2 uy2Var, byte b) {
+        super(2, uy2Var);
+        this.a = b;
+        this.b = np7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof jp7) {
-            return this.a.equals(((jp7) obj).a);
+    @Override // oh0
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        byte b = this.a;
+        np7 np7Var = this.b;
+        switch (b) {
+            case 0:
+                return new jp7(np7Var, uy2Var, (byte) 0);
+            default:
+                return new jp7(np7Var, uy2Var, (byte) 1);
         }
-        return false;
     }
 
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        serializedData.writeInt32(strArr != null ? strArr.length : 0);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
+    @Override // kx4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        pz2 pz2Var = (pz2) obj;
+        uy2 uy2Var = (uy2) obj2;
+        switch (b) {
         }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
+        return ((jp7) create(pz2Var, uy2Var)).invokeSuspend(j4fVar);
+    }
+
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = gna.b;
+        np7 np7Var = this.b;
+        gwh.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((gna) np7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((gna) np7Var.i.getValue()).a));
+        }
     }
 }

@@ -1,58 +1,46 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
+import android.view.KeyEvent;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ix1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ox1 b;
+public final /* synthetic */ class ix1 implements hs0, re, lx3, k8 {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    public /* synthetic */ ix1(ox1 ox1Var, byte b) {
-        this.a = b;
-        this.b = ox1Var;
+    public /* synthetic */ ix1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ww5 ww5Var;
-        ww5 ww5Var2;
-        byte b = this.a;
-        ox1 ox1Var = this.b;
-        switch (b) {
-            case 0:
-                qx1 qx1Var = ox1Var.B;
-                ox1Var.e = new SparseIntArray();
-                if (ox1Var.a.isEmpty()) {
-                    ox1Var.n = true;
-                    ox1Var.n();
-                    ox1Var.o();
-                }
-                hg7 hg7Var = (hg7) qx1Var.getThemedDrawable("drawableMsgOut");
-                ox1Var.o = hg7Var;
-                ww5Var = ((e) qx1Var).parentLayout;
-                hg7Var.J = ww5Var.getMessageDrawableOutStart();
-                hg7 hg7Var2 = (hg7) qx1Var.getThemedDrawable("drawableMsgOutMedia");
-                ox1Var.p = hg7Var2;
-                ww5Var2 = ((e) qx1Var).parentLayout;
-                hg7Var2.J = ww5Var2.getMessageDrawableOutMediaStart();
-                ox1Var.o.K = 0.0f;
-                ox1Var.p.K = 0.0f;
-                qx1Var.vd();
-                ox1Var.v(0.0f);
-                break;
-            default:
-                ox1Var.o.J = null;
-                ox1Var.p.J = null;
-                ox1Var.e = null;
-                if (ox1Var.n) {
-                    ox1Var.n = false;
-                    ox1Var.a.clear();
-                    ox1Var.b.clear();
-                }
-                ox1Var.v(1.0f);
-                break;
+    @Override // lx3
+    public final void l() {
+        float f = ChatActivityEnterView.s9;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.I0.f();
+        yz1 yz1Var = chatActivityEnterView.R3;
+        if (yz1Var != null) {
+            yz1Var.F0(chatActivityEnterView.I0.getTextToUse());
+        }
+    }
+
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView;
+        py1 py1Var;
+        float f = ChatActivityEnterView.s9;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (py1Var = (chatActivityEnterView = this.a).R0) != null && py1Var.isShowing()) {
+            chatActivityEnterView.R0.dismiss();
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        float f = ChatActivityEnterView.s9;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.V();
+        uy1 uy1Var = chatActivityEnterView.I0;
+        if (uy1Var != null) {
+            uy1Var.setText("");
         }
     }
 }

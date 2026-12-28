@@ -1,40 +1,73 @@
 // default package
 
-import android.app.Activity;
-import android.widget.Toast;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ut4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zt4 b;
+public final class ut4 extends FrameLayout implements tie {
+    public final wie a;
+    public final ImageView b;
+    public final TextView c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ ut4(zt4 zt4Var, byte b) {
-        this.a = b;
-        this.b = zt4Var;
+    public ut4(Context context, wie wieVar) {
+        super(context);
+        this.a = wieVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.msg_arrow_back);
+        addView(imageView, nqh.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setText(ki6.M0(2131751089, null));
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(nm.o());
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, nqh.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zt4 zt4Var = this.b;
-        switch (b) {
-            case 0:
-                pwa.L();
-                Toast.makeText(zt4Var.getContext(), oo6.M0(pwa.F0 ? 2131751541 : 2131751542, null), 0).show();
-                break;
-            case 1:
-                ProfileActivity.J3((Activity) zt4Var.getContext(), false);
-                break;
-            default:
-                zt4Var.n = true;
-                try {
-                    zt4Var.performHapticFeedback(0);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
+    public final int a(float f) {
+        return ro2.p(aje.u0(aje.Fl, this.a), (int) (f * 255.0f));
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.Fl));
+    }
+
+    public void setOnBackClickListener(View.OnClickListener onClickListener) {
+        this.b.setOnClickListener(onClickListener);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        this.c.setTextColor(a(0.6f));
+        int a = a(1.0f);
+        if (this.e && a == this.d) {
+            return;
+        }
+        this.e = true;
+        this.d = a;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
+        ImageView imageView = this.b;
+        imageView.setColorFilter(porterDuffColorFilter);
+        if (imageView.getBackground() != null) {
+            aje.G1(imageView.getBackground(), a(0.1f), true);
+        } else {
+            imageView.setBackground(aje.d0(a(0.1f), 1, -1));
         }
     }
 }

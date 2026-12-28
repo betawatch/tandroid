@@ -1,39 +1,48 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class hy4 implements Runnable {
-    public final /* synthetic */ FragmentContextView a;
+public final class hy4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ky4 b;
 
-    public hy4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public /* synthetic */ hy4(ky4 ky4Var, byte b) {
+        this.a = b;
+        this.b = ky4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.j0 == null || !(eVar instanceof qx1)) {
-            fragmentContextView.o0 = false;
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ky4 ky4Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                ky4Var.b.d = 0.0f;
+                ky4Var.h0 = null;
+                ky4Var.j(ky4Var.P);
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                ky4Var.b.d = 0.0f;
+                ky4Var.h0 = null;
+                ky4Var.j(ky4Var.P);
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                ky4Var.b.d = 0.0f;
+                ky4Var.h0 = null;
+                ky4Var.j(ky4Var.P);
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                ky4Var.b.d = 0.0f;
+                ky4Var.h0 = null;
+                ky4Var.j(ky4Var.P);
+                break;
         }
-        vg2 groupCall = fragmentContextView.n.getGroupCall();
-        if (groupCall == null || !groupCall.k()) {
-            fragmentContextView.k0 = false;
-            fragmentContextView.o0 = false;
-            return;
-        }
-        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? oo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : an.k0(currentTime);
-        hp hpVar = fragmentContextView.m0;
-        if (!fragmentContextView.l0) {
-            G = oo6.M0(2131742885, null);
-        }
-        hpVar.t(G, true, true);
-        an.i3(fragmentContextView.p0, 1000L);
-        fragmentContextView.r.invalidate();
     }
 }

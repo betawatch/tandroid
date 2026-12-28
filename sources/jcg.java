@@ -1,200 +1,149 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class jcg extends z1g {
-    private static final Map zzb = new ConcurrentHashMap();
-    protected nog zzc;
-    private int zzd;
+public abstract class jcg extends gbg implements List, RandomAccess {
+    public static final tbg f = new tbg(yfg.r, 0);
 
-    public jcg() {
-        this.zza = 0;
-        this.zzd = -1;
-        this.zzc = nog.f;
+    public static yfg m(int i, Object[] objArr) {
+        return i == 0 ? yfg.r : new yfg(i, objArr);
     }
 
-    public static final boolean c(jcg jcgVar, boolean z) {
-        byte byteValue = ((Byte) jcgVar.d(1)).byteValue();
-        if (byteValue == 1) {
-            return true;
-        }
-        if (byteValue == 0) {
-            return false;
-        }
-        boolean e = okg.c.a(jcgVar.getClass()).e(jcgVar);
-        if (z) {
-            jcgVar.d(2);
-        }
-        return e;
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static jcg h(Class cls) {
-        Map map = zzb;
-        jcg jcgVar = (jcg) map.get(cls);
-        if (jcgVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                jcgVar = (jcg) map.get(cls);
-            } catch (ClassNotFoundException e) {
-                av3.e("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (jcgVar != null) {
-            return jcgVar;
-        }
-        try {
-            jcg jcgVar2 = (jcg) ((jcg) spg.a.allocateInstance(cls)).d(6);
-            if (jcgVar2 != null) {
-                map.put(cls, jcgVar2);
-                return jcgVar2;
-            }
-            ujd.a();
-            return null;
-        } catch (InstantiationException e2) {
-            pfa.r(e2);
-            return null;
-        }
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public static Object i(Method method, jcg jcgVar, Object... objArr) {
-        try {
-            return method.invoke(jcgVar, objArr);
-        } catch (IllegalAccessException e) {
-            mvd.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            mvd.h("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
+    @Override // gbg
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
+        return size;
     }
 
-    public static void k(Class cls, jcg jcgVar) {
-        jcgVar.j();
-        zzb.put(cls, jcgVar);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
     }
 
-    @Override // z1g
-    public final int b(glg glgVar) {
-        if (m()) {
-            int f = glgVar.f(this);
-            if (f >= 0) {
-                return f;
-            }
-            ujd.b(uwb.i(f, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int f2 = glgVar.f(this);
-        if (f2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | f2;
-            return f2;
-        }
-        ujd.b(uwb.i(f2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public abstract Object d(int i);
-
-    public final int e() {
-        if (m()) {
-            int f = okg.c.a(getClass()).f(this);
-            if (f >= 0) {
-                return f;
-            }
-            ujd.b(uwb.i(f, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int f2 = okg.c.a(getClass()).f(this);
-        if (f2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | f2;
-            return f2;
-        }
-        ujd.b(uwb.i(f2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
+    @Override // java.util.Collection, java.util.List
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        return okg.c.a(getClass()).c(this, (jcg) obj);
-    }
-
-    public final lag f() {
-        return (lag) d(5);
-    }
-
-    public final lag g() {
-        lag lagVar = (lag) d(5);
-        if (!lagVar.a.equals(this)) {
-            if (!lagVar.b.m()) {
-                jcg jcgVar = (jcg) lagVar.a.d(4);
-                okg.c.a(jcgVar.getClass()).zzg(jcgVar, lagVar.b);
-                lagVar.b = jcgVar;
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (h5i.a(get(i), list.get(i))) {
+                        }
+                    }
+                    return true;
+                }
+                tbg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !h5i.a(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
-            jcg jcgVar2 = lagVar.b;
-            okg.c.a(jcgVar2.getClass()).zzg(jcgVar2, this);
         }
-        return lagVar;
+        return false;
     }
 
+    @Override // java.util.Collection, java.util.List
     public final int hashCode() {
-        if (m()) {
-            return okg.c.a(getClass()).d(this);
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        int i = this.zza;
-        if (i != 0) {
-            return i;
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        int d = okg.c.a(getClass()).d(this);
-        this.zza = d;
-        return d;
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
-    public final void j() {
-        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
     }
 
-    public final void l() {
-        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
+    @Override // java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public jcg subList(int i, int i2) {
+        l8i.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? yfg.r : new hcg(this, i, i3);
     }
 
-    public final boolean m() {
-        return (this.zzd & TLObject.FLAG_31) != 0;
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
     }
 
-    public final String toString() {
-        String obj = super.toString();
-        char[] cArr = ljg.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        ljg.c(this, sb, 0);
-        return sb.toString();
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final tbg listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new tbg(this, i);
+        }
+        as3.f(l8i.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

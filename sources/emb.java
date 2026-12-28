@@ -1,243 +1,208 @@
 // default package
 
+import android.content.ContentProviderClient;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.res.TypedArray;
+import android.drm.DrmManagerClient;
+import android.media.MediaDrm;
+import android.media.MediaMetadataRetriever;
+import android.os.Parcel;
+import android.text.TextPaint;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.concurrent.ExecutorService;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class emb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
-    public boolean e;
-    public CharSequence f;
-    public int h;
-    public int n;
-    public CharSequence r;
-    public int s;
-    public final bqd w;
-
-    public emb(Context context, boolean z, boolean z2, bqd bqdVar, boolean z3) {
-        super(context);
-        ViewGroup.LayoutParams d;
-        int q1;
-        int i;
-        drd K;
-        drd K2;
-        ViewGroup.LayoutParams d2;
-        this.w = bqdVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hrd.Y(textView, z3 ? hrd.g(fqd.Fl, q28.i2) : hrd.M(fqd.Ff), bqdVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(an.o());
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        if (z) {
-            textView.setGravity(17);
-            textView.setTextAlignment(4);
-        }
-        if (z2) {
-            d = hyg.i(-2.0f, -2.0f, 8388659, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
-        } else {
-            d = hyg.d(-2, -2.0f, 51, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
-        }
-        addView(linearLayout, d);
-        TextView l = dd9.l(linearLayout, textView, hyg.p(-2, -2, 1.0f, 16), context);
-        this.c = l;
-        hrd.Y(l, z3 ? hrd.g(fqd.Fl, q28.i2) : hrd.M(fqd.Ff), bqdVar);
-        l.setTextSize(1, 11.0f);
-        l.setTypeface(an.o());
-        l.setEllipsize(truncateAt);
-        l.setPadding(an.M(6.0f), 0, an.M(6.33f), 0);
-        int M = an.M(9.0f);
-        if (z3) {
-            int i2 = fqd.Fl;
-            i = fr2.p(fqd.u0(i2, bqdVar), 12);
-            q1 = fr2.p(fqd.u0(i2, bqdVar), 20);
-        } else {
-            int i3 = fqd.Ff;
-            int q12 = fqd.q1(0.1f, fqd.u0(i3, bqdVar));
-            q1 = fqd.q1(0.24f, fqd.u0(i3, bqdVar));
-            i = q12;
-        }
-        f3a h0 = fqd.h0(M, M, M, M, i, q1, q1);
-        if (z3) {
-            int i4 = fqd.Fl;
-            K = hrd.g(i4, 12);
-            K2 = hrd.g(i4, 20);
-        } else {
-            int i5 = fqd.Ff;
-            K = hrd.K(0.1f, i5);
-            K2 = hrd.K(0.24f, i5);
-        }
-        l.setBackground(h0);
-        hrd.j(l, h0, K, K2, bqdVar);
-        l.setGravity(17);
-        l.setSingleLine(true);
-        y4h.a(l);
-        linearLayout.addView(l, hyg.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
-        l.setVisibility(8);
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        hrd.Y(textView2, z3 ? hrd.g(fqd.Fl, q28.i2) : hrd.M(fqd.Ff), bqdVar);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setVisibility(4);
-        addView(textView2, z2 ? hyg.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f) : hyg.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        drd g = z3 ? hrd.g(fqd.Fl, q28.i2) : hrd.M(fqd.Hf);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        int i6 = g.a;
-        int i7 = g.b;
-        byte b = g.c;
-        float f = g.d;
-        int P = hrd.P(i6, i7, b, f, bqdVar);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
-        imageView.setColorFilter(porterDuffColorFilter);
-        hrd.N(imageView, 5, i6, i7, b, f, bqdVar, P, porterDuffColorFilter).h = mode;
-        int i8 = fqd.c6;
-        f3a d0 = fqd.d0(fqd.u0(i8, bqdVar), 3, -1);
-        drd M2 = hrd.M(i8);
-        imageView.setBackground(d0);
-        hrd.j(imageView, d0, null, M2, bqdVar);
-        if (z2) {
-            d2 = hyg.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
-        } else {
-            d2 = hyg.d(24, 24.0f, 53, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
-        }
-        imageView.setTranslationY(an.M(4.0f));
-        addView(imageView, d2);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class emb {
+    public static float A(float f, float f2, float f3, float f4) {
+        return ((f * f2) + f3) * f4;
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        b(charSequence, i, null, 0, 0);
+    public static float B(float f, float f2, float f3, float f4) {
+        return (f3 - (f * f2)) * f4;
     }
 
-    public final void b(CharSequence charSequence, int i, String str, int i2, int i3) {
-        this.f = charSequence;
-        this.h = i2;
-        this.n = i3;
-        TextView textView = this.a;
-        ImageView imageView = this.d;
-        if (charSequence == null) {
-            this.e = true;
-            textView.setText("");
-            imageView.setVisibility(4);
-        } else {
-            this.e = false;
-            if (i3 != 0) {
-                d();
-            } else {
-                textView.setText(o24.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            }
-            if (i != 0) {
-                imageView.setImageResource(i);
-                imageView.setContentDescription(str);
-                imageView.setVisibility(0);
-            } else {
-                imageView.setVisibility(4);
-            }
+    public static float C(float f, float f2, float f3, float f4) {
+        return f * f2 * f3 * f4;
+    }
+
+    public static kef a(oef oefVar, ek2 ek2Var, z33 z33Var) {
+        z33Var.getClass();
+        Class a = ek2Var.a();
+        a.getClass();
+        return oefVar.L0(a, z33Var);
+    }
+
+    public static byte[] b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
+            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
         }
-        this.c.setVisibility(8);
+        return null;
     }
 
-    public final void c(int i, CharSequence charSequence) {
-        this.r = charSequence;
-        this.s = i;
-        this.b.setVisibility(charSequence != null ? 0 : 8);
-        e();
+    public static String c(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
+            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
+            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
+            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
+        }
+        return null;
     }
 
-    public final void d() {
-        if (this.f == null || this.n <= 0) {
+    public static boolean d(TLEnum tLEnum, TLObject tLObject) {
+        return (tLObject instanceof TLEnumObject) && ((TLEnumObject) tLObject).value == tLEnum;
+    }
+
+    public static n63 e(xmb xmbVar, byte[] bArr, int i) {
+        bv5 p = dv5.p();
+        xmbVar.l0(bArr, 0, i, wmb.c, new saa(p, (byte) 28));
+        return new n63(p.g());
+    }
+
+    public static void f(axe axeVar, z68 z68Var, int i) {
+        axeVar.b(z68Var, i, 0);
+    }
+
+    public static float g(float f, float f2, float f3, float f4) {
+        return ((f + f2) * f3) + f4;
+    }
+
+    public static v61 h(int i, wie wieVar, Context context, boolean z) {
+        v61 v61Var = new v61(wieVar, context, z);
+        v61Var.setRoundRadius(i);
+        return v61Var;
+    }
+
+    public static TextPaint i(TextPaint textPaint, int i) {
+        textPaint.setTypeface(nm.o());
+        return new TextPaint(i);
+    }
+
+    public static String j(int i, String str) {
+        return str + i;
+    }
+
+    public static String k(StringBuilder sb, int i, String str) {
+        sb.append(i);
+        sb.append(str);
+        return sb.toString();
+    }
+
+    public static String l(StringBuilder sb, String str, sf8 sf8Var) {
+        sb.append(str);
+        return sf8Var.f(sb.toString());
+    }
+
+    public static StringBuilder m(int i, String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static StringBuilder n(String str, String str2, String str3, String str4, String str5) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+        sb.append(str5);
+        return sb;
+    }
+
+    public static UnsupportedOperationException o(Parcel parcel) {
+        hjg.b(parcel);
+        return new UnsupportedOperationException();
+    }
+
+    public static HashMap p(Class cls, o8g o8gVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, o8gVar);
+        return hashMap;
+    }
+
+    public static HashMap q(Class cls, k9g k9gVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, k9gVar);
+        return hashMap;
+    }
+
+    public static o8g r(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new o8g(i);
+    }
+
+    public static k9g s(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new k9g(i);
+    }
+
+    public static void t(int i, e eVar) {
+        eVar.presentFragment(new ThemeActivity(i));
+    }
+
+    public static void u(ct4 ct4Var, axe axeVar) {
+        axeVar.g(new dt4(ct4Var));
+    }
+
+    public static /* synthetic */ void v(AutoCloseable autoCloseable) {
+        if (autoCloseable instanceof AutoCloseable) {
+            autoCloseable.close();
             return;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f);
-        try {
-            yw4 yw4Var = new yw4(fqd.Gf, this.w);
-            int i = this.h;
-            spannableStringBuilder.setSpan(yw4Var, i, this.n + i, 33);
-        } catch (Exception unused) {
+        if (autoCloseable instanceof ExecutorService) {
+            a3.k((ExecutorService) autoCloseable);
+            return;
         }
-        TextView textView = this.a;
-        textView.setText(o24.m(spannableStringBuilder, textView.getPaint().getFontMetricsInt(), false, null, 0));
-    }
-
-    public final void e() {
-        bqd bqdVar = this.w;
-        if (this.r != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.r);
-            try {
-                spannableStringBuilder.setSpan(new dmb(fqd.Gf, bqdVar), 0, this.s, 33);
-                spannableStringBuilder.setSpan(new dmb(fqd.Ff, bqdVar), this.s, this.r.length(), 33);
-            } catch (Exception unused) {
-            }
-            this.b.setText(spannableStringBuilder);
+        if (autoCloseable instanceof TypedArray) {
+            ((TypedArray) autoCloseable).recycle();
+            return;
         }
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        this.a.invalidate();
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view == this.b) {
-            i2 = dd9.v(16.0f, this.a.getMeasuredWidth(), i2);
+        if (autoCloseable instanceof MediaMetadataRetriever) {
+            ((MediaMetadataRetriever) autoCloseable).release();
+            return;
         }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 1073741825);
+        if (autoCloseable instanceof MediaDrm) {
+            ((MediaDrm) autoCloseable).release();
+            return;
+        }
+        if (autoCloseable instanceof DrmManagerClient) {
+            ((DrmManagerClient) autoCloseable).release();
+        } else if (autoCloseable instanceof ContentProviderClient) {
+            ((ContentProviderClient) autoCloseable).release();
         } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(27.0f), TLObject.FLAG_30));
+            q78.d();
         }
     }
 
-    public void setEdit(View.OnClickListener onClickListener) {
-        TextView textView = this.c;
-        textView.setVisibility(0);
-        textView.setText(oo6.M0(2131751180, null));
-        textView.setOnClickListener(onClickListener);
+    public static void w(String str, int i, u41 u41Var, wie wieVar) {
+        u41Var.t(ki6.M0(i, str), wieVar).j();
     }
 
-    public void setHeaderOnClick(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
+    public static float x(float f, float f2, float f3, float f4) {
+        return f4 - ((f / f2) * f3);
     }
 
-    public void setOnIconClickListener(View.OnClickListener onClickListener) {
-        this.d.setOnClickListener(onClickListener);
+    public static float y(float f, float f2, float f3, float f4) {
+        return Math.max(f4, Math.min(f3, f + f2));
     }
 
-    public void setTitleColor(int i) {
-        this.a.setTextColor(i);
+    public static float z(float f, float f2, float f3, float f4) {
+        return Math.max(f4, Math.min(f3, f - f2));
     }
 }

@@ -1,32 +1,72 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class mk5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nl5 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mk5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public /* synthetic */ mk5(nl5 nl5Var, byte b) {
-        this.a = b;
-        this.b = nl5Var;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.d) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.a;
+            int length = bArr2.length;
+            int i4 = this.b + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.a = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.b, i3);
+            this.b += i3;
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nl5 nl5Var = this.b;
-        switch (b) {
-            case 0:
-                nl5Var.N1.setVisibility(4);
-                nl5Var.O1.setVisibility(4);
-                nl5Var.M1.setVisibility(4);
-                break;
-            default:
-                nl5Var.Z1 = null;
-                break;
+    public final int b() {
+        int i;
+        int i2;
+        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
+            this.d = true;
+            return 0;
         }
+        byte[] bArr = this.a;
+        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.c = i2;
+        return i3;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (this.d || (i = this.c) >= (i2 = this.b)) {
+            this.d = true;
+            return null;
+        }
+        byte[] bArr = this.a;
+        int i4 = bArr[i] & 255;
+        if (i4 != 254) {
+            i3 = 1;
+        } else {
+            if (i + 4 > i2) {
+                this.d = true;
+                return null;
+            }
+            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+            i3 = 4;
+        }
+        int i5 = (i3 + i4 + 3) & (-4);
+        if (i + i5 > i2) {
+            this.d = true;
+            return null;
+        }
+        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+        this.c += i5;
+        return str;
     }
 }

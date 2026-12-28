@@ -1,21 +1,15 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.TimeZone;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class luf extends gx5 {
-    public final /* synthetic */ Boolean b;
-    public final /* synthetic */ TaskCompletionSource c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract class luf {
+    public static String a;
+    public static kuf b;
 
-    public luf(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
-    }
-
-    @Override // gx5
-    public final void T(Status status) {
-        h7h.a(status, this.b, this.c);
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        return (id.startsWith("US/") || "America/Nassau".equals(id) || "America/Belize".equals(id) || "America/Cayman".equals(id) || "Pacific/Palau".equals(id)) ? false : true;
     }
 }

@@ -1,44 +1,40 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qw3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vw3 b;
-    public final /* synthetic */ File c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qw3 extends e2 {
+    public static final /* synthetic */ ae3 n;
+    public static final /* synthetic */ ae3 r;
 
-    public /* synthetic */ qw3(vw3 vw3Var, File file, byte b) {
-        this.a = b;
-        this.b = vw3Var;
-        this.c = file;
+    static {
+        mc4 mc4Var = new mc4(qw3.class, "ESDescriptorBox.java");
+        mc4Var.e(mc4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        mc4Var.e(mc4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = mc4Var.e(mc4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = mc4Var.e(mc4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        vw3 vw3Var = this.b;
-        switch (b) {
-            case 0:
-                if (vw3Var.c && vw3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), vw3Var.getContext(), 1, null, null, new rw3(vw3Var, (byte) 1));
-                    break;
-                }
-                break;
-            case 1:
-                vw3Var.r.c(file);
-                if (vw3Var.c && vw3Var.r != null) {
-                    an.h3(new qw3(vw3Var, file, b2));
-                    break;
-                }
-                break;
-            default:
-                MediaController.b0(file.getAbsolutePath(), vw3Var.getContext(), 0, null, null, new rw3(vw3Var, (byte) 2));
-                break;
+    public final boolean equals(Object obj) {
+        mq1.q(mc4.c(n, this, this, obj));
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || qw3.class != obj.getClass()) {
+            return false;
+        }
+        ByteBuffer byteBuffer = this.e;
+        ByteBuffer byteBuffer2 = ((qw3) obj).e;
+        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+    }
+
+    public final int hashCode() {
+        mq1.q(mc4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

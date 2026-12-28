@@ -1,209 +1,206 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.BinderWrapper;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicLong;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.SystemClock;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class crh extends rb5 {
-    public static final jr6 X = new jr6("CastClientImpl", null);
-    public static final Object Y = new Object();
-    public static final Object Z = new Object();
-    public vt F;
-    public final CastDevice G;
-    public final yrh H;
-    public final HashMap I;
-    public final Bundle J;
-    public lqh K;
-    public String L;
-    public boolean M;
-    public boolean N;
-    public boolean O;
-    public double P;
-    public nkf Q;
-    public int R;
-    public int S;
-    public String T;
-    public String U;
-    public Bundle V;
-    public final HashMap W;
+public abstract class crh {
+    public static int a = 198684;
+    public static int b = 204383;
+    public static int c = 262143;
+    public static int d = 10;
+    public static int e = 10;
+    public static int f = 10;
+    public static int g = 0;
+    public static boolean h = false;
+    public static int i = 0;
+    public static boolean j = false;
+    public static volatile int k = -1;
+    public static volatile long l;
+    public static volatile boolean m;
+    public static HashSet n;
 
-    public crh(Context context, Looper looper, sl4 sl4Var, CastDevice castDevice, yrh yrhVar, Bundle bundle, xb5 xb5Var, yb5 yb5Var) {
-        super(10, sl4Var, xb5Var, yb5Var, context, looper);
-        this.G = castDevice;
-        this.H = yrhVar;
-        this.J = bundle;
-        this.I = new HashMap();
-        new AtomicLong(0L);
-        this.W = new HashMap();
-        this.R = -1;
-        this.S = -1;
-        this.F = null;
-        this.L = null;
-        this.P = 0.0d;
-        E();
-        this.M = false;
-        this.Q = null;
-        E();
+    public static void a(d8f d8fVar) {
+        HashSet hashSet = n;
+        if (hashSet == null) {
+            hashSet = new HashSet();
+            n = hashSet;
+        }
+        hashSet.add(d8fVar);
     }
 
-    public final void B() {
-        X.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.I) {
-            this.I.clear();
+    public static int b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
+            m = true;
+            l = elapsedRealtime;
+            Utilities.e.b(new wq3((byte) 21));
         }
+        return k;
     }
 
-    public final void C(int i, long j) {
-        dj0 dj0Var;
-        synchronized (this.W) {
-            dj0Var = (dj0) this.W.remove(Long.valueOf(j));
+    public static int c() {
+        if (!j) {
+            g();
         }
-        if (dj0Var != null) {
-            dj0Var.a(new Status(i, null, null, null));
-        }
+        return g;
     }
 
-    public final void D(int i) {
-        synchronized (Z) {
+    public static int d(boolean z) {
+        if (!j) {
+            g();
         }
-    }
-
-    public final void E() {
-        CastDevice castDevice = this.G;
-        t2h.i(castDevice, "device should not be null");
-        if (castDevice.d(2048) || !castDevice.d(4) || castDevice.d(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
-    }
-
-    @Override // aj0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        return queryLocalInterface instanceof khf ? (khf) queryLocalInterface : new khf(iBinder);
-    }
-
-    @Override // aj0
-    public final void c() {
-        Object[] objArr = {this.K, Boolean.valueOf(q())};
-        jr6 jr6Var = X;
-        jr6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
-        lqh lqhVar = this.K;
-        crh crhVar = null;
-        this.K = null;
-        if (lqhVar != null) {
-            crh crhVar2 = (crh) lqhVar.c.getAndSet(null);
-            if (crhVar2 != null) {
-                crhVar2.R = -1;
-                crhVar2.S = -1;
-                crhVar2.F = null;
-                crhVar2.L = null;
-                crhVar2.P = 0.0d;
-                crhVar2.E();
-                crhVar2.M = false;
-                crhVar2.Q = null;
-                crhVar = crhVar2;
-            }
-            if (crhVar != null) {
-                B();
-                try {
-                    try {
-                        ((khf) k()).Z();
-                    } finally {
-                        super.c();
+        if (!z) {
+            if (g > 0) {
+                int b2 = b();
+                int i2 = g;
+                if (i2 >= 100 || (b2 >= 0 && b2 <= i2)) {
+                    if (!h) {
+                        h = true;
+                        j(true);
                     }
-                } catch (RemoteException | IllegalStateException e) {
-                    jr6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
+                    return 0;
                 }
+            }
+            if (h) {
+                h = false;
+                j(false);
+            }
+        }
+        return i;
+    }
+
+    public static boolean e(int i2) {
+        if (i2 == 64 && nm.S1()) {
+            return true;
+        }
+        if (Build.VERSION.SDK_INT < 31) {
+            i2 &= -257;
+        }
+        int d2 = d(false);
+        if ((i2 & 16388) > 0) {
+            i2 = (i2 & (-16389)) | (b6f.n() ? 4 : TLObject.FLAG_14);
+        }
+        if ((i2 & 8200) > 0) {
+            i2 = (i2 & (-8201)) | (b6f.n() ? 8 : TLObject.FLAG_13);
+        }
+        if ((i2 & 4112) > 0) {
+            i2 = (i2 & (-4113)) | (b6f.n() ? 16 : TLObject.FLAG_12);
+        }
+        return (d2 & i2) > 0;
+    }
+
+    public static boolean f() {
+        d(false);
+        return h;
+    }
+
+    public static void g() {
+        int i2 = c;
+        int i3 = f;
+        if (fna.o() == 0) {
+            i2 = a;
+            i3 = d;
+        } else if (fna.o() == 1) {
+            i2 = b;
+            i3 = e;
+        }
+        SharedPreferences g1 = gj7.g1();
+        if (!g1.contains("lite_mode6")) {
+            if (g1.contains("lite_mode5")) {
+                i2 = g1.getInt("lite_mode5", i2) & (-262145);
+                g1.edit().putInt("lite_mode6", i2).apply();
+            } else if (g1.contains("lite_mode4")) {
+                i2 = g1.getInt("lite_mode4", i2);
+                g1.edit().putInt("lite_mode5", i2).apply();
+            } else if (g1.contains("lite_mode3")) {
+                i2 = g1.getInt("lite_mode3", i2) | 131072;
+                g1.edit().putInt("lite_mode5", i2).apply();
+            } else if (g1.contains("lite_mode2")) {
+                i2 = g1.getInt("lite_mode2", i2) | 65536;
+                g1.edit().putInt("lite_mode3", i2).apply();
+            } else if (g1.contains("lite_mode")) {
+                i2 = g1.getInt("lite_mode", i2);
+                if (i2 == 4095) {
+                    i2 = c;
+                }
+            } else {
+                if (g1.contains("light_mode")) {
+                    i2 = (g1.getInt("light_mode", fna.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
+                }
+                if (g1.contains("loopStickers")) {
+                    i2 = g1.getBoolean("loopStickers", true) ? i2 | 2 : i2 & (-3);
+                }
+                if (g1.contains("autoplay_video")) {
+                    i2 = (g1.getBoolean("autoplay_video", true) || g1.getBoolean("autoplay_video_liteforce", false)) ? i2 | 1024 : i2 & (-1025);
+                }
+                if (g1.contains("autoplay_gif")) {
+                    i2 = g1.getBoolean("autoplay_gif", true) ? i2 | 2048 : i2 & (-2049);
+                }
+                if (g1.contains("chatBlur")) {
+                    i2 = g1.getBoolean("chatBlur", true) ? i2 | 256 : i2 & (-257);
+                }
+            }
+        }
+        int i4 = i;
+        int i5 = g1.getInt("lite_mode6", i2);
+        i = i5;
+        if (j) {
+            i(i4, i5);
+        }
+        g = g1.getInt("lite_mode_battery_level", i3);
+        j = true;
+    }
+
+    public static void h(Intent intent) {
+        if (intent != null) {
+            int intExtra = intent.getIntExtra("level", -1);
+            int intExtra2 = intent.getIntExtra("scale", -1);
+            if (intExtra < 0 || intExtra2 <= 0) {
                 return;
             }
-        }
-        jr6Var.b("already disposed, so short-circuiting", new Object[0]);
-    }
-
-    @Override // aj0
-    public final Bundle g() {
-        Bundle bundle = this.V;
-        if (bundle == null) {
-            return null;
-        }
-        this.V = null;
-        return bundle;
-    }
-
-    @Override // aj0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        X.b("getRemoteService(): mLastApplicationId=%s, mLastSessionId=%s", this.T, this.U);
-        CastDevice castDevice = this.G;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        Bundle bundle2 = this.J;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        lqh lqhVar = new lqh(this);
-        this.K = lqhVar;
-        bundle.putParcelable("listener", new BinderWrapper(lqhVar));
-        String str = this.T;
-        if (str != null) {
-            bundle.putString("last_application_id", str);
-            String str2 = this.U;
-            if (str2 != null) {
-                bundle.putString("last_session_id", str2);
+            int b2 = trh.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+            l = SystemClock.elapsedRealtime();
+            if (k != b2) {
+                k = b2;
+                nm.h3(new wq3((byte) 22));
             }
         }
-        return bundle;
     }
 
-    @Override // aj0
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // aj0
-    public final void s(mx2 mx2Var) {
-        super.s(mx2Var);
-        B();
-    }
-
-    @Override // aj0
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        X.b("in onPostInitHandler; statusCode=%d", Integer.valueOf(i));
-        if (i == 0 || i == 2300) {
-            this.N = true;
-            this.O = true;
+    public static void i(int i2, int i3) {
+        int i4 = (~i2) & i3;
+        if ((i4 & 28700) > 0) {
+            cn.s();
         }
-        if (i == 2300) {
-            Bundle bundle2 = new Bundle();
-            this.V = bundle2;
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_APP_NO_LONGER_RUNNING", true);
-            i = 0;
+        if ((i4 & 32) > 0) {
+            int[] iArr = lob.t;
+            lob.z = e(32);
+            aje.t1(true);
         }
-        super.u(i, iBinder, bundle, i2);
+        if (esg.a(i4, 256) || esg.a(i4, 262144)) {
+            c65.f();
+        }
+    }
+
+    public static void j(boolean z) {
+        if (z) {
+            i(d(true), 0);
+        } else {
+            i(0, d(true));
+        }
+        if (n != null) {
+            nm.h3(new ip3((byte) 3, z));
+        }
+    }
+
+    public static void k() {
+        gj7.g1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
     }
 }

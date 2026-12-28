@@ -2,33 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class o2c extends TLObject {
-    public int no_activity_days;
-    public TL_account.TL_inputBusinessRecipients recipients;
-    public int shortcut_id;
+public final class o2c extends n2c {
+    public e6c id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputBusinessGreetingMessage";
+        return "inputChatPhoto";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
-        this.recipients = TL_account.TL_inputBusinessRecipients.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.no_activity_days = inputSerializedData.readInt32(z);
+        this.id = e6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(26528571);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        this.recipients.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.no_activity_days);
+        outputSerializedData.writeInt32(-1991004873);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

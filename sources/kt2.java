@@ -1,48 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt2 implements gs7, ds7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ m28 d;
-    public final /* synthetic */ Object e;
+public final class kt2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public /* synthetic */ kt2(df dfVar, e eVar, int i, long j, boolean z) {
-        this.d = dfVar;
-        this.e = eVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kt2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
+        }
         this.a = i;
-        this.b = j;
-        this.c = z;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    @Override // ds7
-    public final void p(boolean z) {
-        yp3 yp3Var = (yp3) this.d;
-        TLRPC.Chat chat = (TLRPC.Chat) this.e;
-        yp3Var.h4(this.a, this.b, chat, this.c, z);
-    }
-
-    @Override // gs7
-    public final void run(long j) {
-        df dfVar = (df) this.d;
-        e eVar = (e) this.e;
-        dfVar.dismiss();
-        if (j == 0) {
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
             return;
         }
-        wp7.w1(this.a).d3(-j, this.b, false, this.c, new y00((Object) eVar, j, (byte) 1));
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new va2(this, (byte) 18));
     }
 
-    public /* synthetic */ kt2(yp3 yp3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = yp3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
+    public final int hashCode() {
+        return this.c;
     }
 }

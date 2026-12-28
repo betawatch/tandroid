@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class qlg {
-    public static final void a(b23 b23Var, Throwable th) {
-        try {
-            xl xlVar = (xl) b23Var.get(vt7.a);
-            if (xlVar != null) {
-                xlVar.d(th);
-            } else {
-                mlg.a(b23Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                hrg.a(runtimeException, th);
-                th = runtimeException;
-            }
-            mlg.a(b23Var, th);
-        }
+public final class qlg extends Throwable {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qlg(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

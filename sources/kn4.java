@@ -1,121 +1,89 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_chatlists;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kn4 extends sn4 {
-    public final /* synthetic */ ln4 I;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kn4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ln4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kn4(ln4 ln4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.I = ln4Var;
+    public /* synthetic */ kn4(ln4 ln4Var, byte b) {
+        this.a = b;
+        this.b = ln4Var;
     }
 
-    @Override // sn4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        mn4 mn4Var = this.I.d;
-        mn4Var.T1.remove(tL_exportedChatlistInvite);
-        mn4Var.X0();
-        mn4Var.Y0(true);
-    }
-
-    @Override // sn4
-    public final void c() {
-        w66 I = w66.I(this.I.d.c, null, this);
-        final byte b = 0;
-        I.b(R.drawable.msg_copy, oo6.M0(2131751685, null), new Runnable(this) { // from class: jn4
-            public final /* synthetic */ kn4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                kn4 kn4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        String str = kn4Var.y;
-                        if (str != null && an.g(str)) {
-                            new w51(kn4Var.I.d.U1, null).k(false).j();
-                            break;
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        kc0 S;
+        kc0 j;
+        int i;
+        byte b = this.a;
+        ln4 ln4Var = this.b;
+        switch (b) {
+            case 0:
+                ln4Var.c();
+                return;
+            case 1:
+                ln4Var.c();
+                return;
+            default:
+                synchronized (ln4.l) {
+                    dn4 dn4Var = ln4Var.a;
+                    dn4Var.a();
+                    fj2 a = fj2.a(dn4Var.a);
+                    try {
+                        S = ln4Var.c.S();
+                    } finally {
+                        if (a != null) {
+                            a.h0();
                         }
-                        break;
-                    case 1:
-                        kn4Var.d();
-                        break;
-                    default:
-                        kn4Var.a();
-                        break;
+                    }
                 }
-            }
-        }, false);
-        final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, oo6.M0(2131750352, null), new Runnable(this) { // from class: jn4
-            public final /* synthetic */ kn4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                kn4 kn4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = kn4Var.y;
-                        if (str != null && an.g(str)) {
-                            new w51(kn4Var.I.d.U1, null).k(false).j();
-                            break;
+                try {
+                    int i2 = S.b;
+                    if (!(i2 == 5)) {
+                        if (!(i2 == 3)) {
+                            if (ln4Var.d.a(S)) {
+                                j = ln4Var.d(S);
+                                ln4Var.g(j);
+                                ln4Var.b(S, j);
+                                if (j.b == 4) {
+                                    ln4Var.m(j.a);
+                                }
+                                i = j.b;
+                                if (i != 5) {
+                                    ln4Var.k(new nn4());
+                                    return;
+                                } else if (i == 2 || i == 1) {
+                                    ln4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
+                                    return;
+                                } else {
+                                    ln4Var.l(j);
+                                    return;
+                                }
+                            }
+                            return;
                         }
-                        break;
-                    case 1:
-                        kn4Var.d();
-                        break;
-                    default:
-                        kn4Var.a();
-                        break;
+                    }
+                    j = ln4Var.j(S);
+                    ln4Var.g(j);
+                    ln4Var.b(S, j);
+                    if (j.b == 4) {
+                    }
+                    i = j.b;
+                    if (i != 5) {
+                    }
+                } catch (nn4 e) {
+                    ln4Var.k(e);
+                    return;
                 }
-            }
-        }, false);
-        final byte b3 = 2;
-        I.b(R.drawable.msg_delete, oo6.M0(2131751457, null), new Runnable(this) { // from class: jn4
-            public final /* synthetic */ kn4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                kn4 kn4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = kn4Var.y;
-                        if (str != null && an.g(str)) {
-                            new w51(kn4Var.I.d.U1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        kn4Var.d();
-                        break;
-                    default:
-                        kn4Var.a();
-                        break;
-                }
-            }
-        }, true);
-        if (oo6.a0) {
-            I.i = (byte) 3;
         }
-        I.c0();
     }
 }

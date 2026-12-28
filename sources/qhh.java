@@ -1,53 +1,41 @@
 // default package
 
-import android.os.Parcel;
+import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qhh extends p9f {
-    public final ax5 Z(h68 h68Var, String str, int i) {
-        Parcel R = R();
-        vqf.b(R, h68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        ax5 T = h68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final ax5 a0(h68 h68Var, String str, int i) {
-        Parcel R = R();
-        vqf.b(R, h68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        ax5 T = h68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final ax5 b0(h68 h68Var, String str, boolean z, long j) {
-        Parcel R = R();
-        vqf.b(R, h68Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        ax5 T = h68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final ax5 c0(h68 h68Var, String str, int i, h68 h68Var2) {
-        Parcel R = R();
-        vqf.b(R, h68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        vqf.b(R, h68Var2);
-        Parcel P = P(R, 8);
-        ax5 T = h68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class qhh {
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.Z()) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList h = sq3.h(context);
+            int size = h.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = h.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
+            }
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.j0((String) obj2) != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

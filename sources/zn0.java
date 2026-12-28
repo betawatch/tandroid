@@ -1,72 +1,92 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import java.lang.ref.WeakReference;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zn0 extends c0g {
-    public final Paint a;
-    public final Paint b;
-    public final Matrix c;
-    public WeakReference d;
-    public BitmapShader e;
-    public final /* synthetic */ eo0 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class zn0 implements wb4 {
+    public final /* synthetic */ byte a;
+    public final pua b;
 
-    public zn0(eo0 eo0Var) {
-        this.f = eo0Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Matrix();
-        this.d = new WeakReference(null);
-        paint.setFilterBitmap(true);
+    public zn0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new pua(35152, 2, "image/png");
+                break;
+            default:
+                this.b = new pua(16973, 2, "image/bmp");
+                break;
+        }
     }
 
-    @Override // c0g
-    public final void b(Canvas canvas, va5 va5Var) {
-        za5 za5Var = (za5) eo0.w(va5Var);
-        eo0 eo0Var = this.f;
-        do0 do0Var = eo0Var.V;
-        int i = eo0Var.c;
-        Bitmap bitmap = za5Var.f;
-        Object obj = this.d.get();
-        Paint paint = this.a;
-        if (bitmap != obj) {
-            this.d = new WeakReference(bitmap);
-            if (bitmap == null || bitmap.isRecycled()) {
-                this.e = null;
-                paint.setShader(null);
-            } else {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-            }
+    @Override // wb4
+    public final wb4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override // wb4
+    public final int b(xb4 xb4Var, o31 o31Var) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
         }
-        if (Color.alpha(eo0Var.x) > 0) {
-            eo0Var.h0.c(canvas, 0);
+        return puaVar.b(xb4Var, o31Var);
+    }
+
+    @Override // wb4
+    public final boolean c(xb4 xb4Var) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
         }
-        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix a = za5Var.a();
-            Matrix matrix = this.c;
-            matrix.set(a);
-            matrix.postTranslate(-eo0Var.d, -eo0Var.e);
-            this.e.setLocalMatrix(matrix);
-            paint.setAlpha(i);
-            do0Var.c(canvas, paint);
+        return puaVar.c(xb4Var);
+    }
+
+    @Override // wb4
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
+            case 0:
+                puaVar.d(j, j2);
+                break;
+            default:
+                puaVar.d(j, j2);
+                break;
         }
-        int q1 = fqd.q1(i / 255.0f, eo0Var.y);
-        if (Color.alpha(q1) > 0) {
-            Paint paint2 = this.b;
-            paint2.setColor(q1);
-            do0Var.c(canvas, paint2);
+    }
+
+    @Override // wb4
+    public final List e() {
+        byte b = this.a;
+        xr4 xr4Var = dv5.b;
+        return oh9.e;
+    }
+
+    @Override // wb4
+    public final void f(yb4 yb4Var) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
+            case 0:
+                puaVar.f(yb4Var);
+                break;
+            default:
+                puaVar.f(yb4Var);
+                break;
         }
+    }
+
+    @Override // wb4
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

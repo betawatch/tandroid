@@ -1,51 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qpf extends wmf {
-    public static final qpf r = new qpf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-    public qpf(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qpf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ w7f c;
+
+    public /* synthetic */ qpf(AtomicBoolean atomicBoolean, w7f w7fVar, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = w7fVar;
     }
 
-    @Override // wmf, jjf
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // jjf
-    public final int g() {
-        return this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        ahh.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // jjf
-    public final int h() {
-        return 0;
-    }
-
-    @Override // jjf
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w7f w7fVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, w7fVar);
+                break;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, w7fVar);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, w7fVar);
+                break;
+        }
     }
 }

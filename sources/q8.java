@@ -1,34 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface q8 {
-    void b(Canvas canvas);
+public final /* synthetic */ class q8 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
 
-    void c();
-
-    void d(RectF rectF);
-
-    void e(Canvas canvas);
-
-    float f(int i);
-
-    boolean g(float f, float f2, MotionEvent motionEvent);
-
-    float getHeight();
-
-    float getWidth();
-
-    void h();
-
-    boolean i();
-
-    int j();
-
-    void k(Canvas canvas, RectF rectF, Paint paint, Paint paint2);
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 26:
+                float f = ChatActivityEnterView.s9;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+                return true;
+            case 27:
+                if (motionEvent.getActionMasked() != 0 || view.getParent() == null) {
+                    return false;
+                }
+                view.getParent().requestDisallowInterceptTouchEvent(true);
+                return false;
+            default:
+                return true;
+        }
+    }
 }

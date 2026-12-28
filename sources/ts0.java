@@ -1,49 +1,218 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ts0 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-    public /* synthetic */ ts0(long j, long j2, long j3, gc2 gc2Var) {
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = gc2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ts0 extends kq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ ts0(Object obj, byte b) {
+        this.c = b;
+        this.d = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.e;
+    @Override // kq
+    public final int i(int i) {
+        int i2;
+        xa7 xa7Var;
+        ra7 D7;
+        int i3;
+        oa7 e;
+        xa7 xa7Var2;
+        ra7 c;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        byte b = this.c;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                vs0 vs0Var = (vs0) obj;
-                long j = this.d;
-                long j2 = this.b;
-                long j3 = this.c;
-                vs0Var.c(j2, j3, j, true);
-                k5h.c(vs0Var.currentAccount, j3);
-                break;
+                ((bt0) obj).n.getClass();
+                return 1;
+            case 1:
+                yv1 yv1Var = (yv1) obj;
+                ku1 ku1Var = yv1Var.H0;
+                int i9 = ku1Var.N;
+                if (i < i9 || i >= ku1Var.O || (i2 = i - i9) < 0 || i2 >= ku1Var.G().size() || (D7 = yv1Var.D7((xa7Var = (xa7) yv1Var.H0.G().get(i2)))) == null) {
+                    return 1000;
+                }
+                return D7.e(xa7Var).i;
+            case 2:
+                t32 t32Var = (t32) obj;
+                int i10 = t32Var.N;
+                byte b2 = t32Var.Q;
+                return i10 + (i % b2 != b2 - 1 ? nm.M(5.0f) : 0);
+            case 3:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                int d = chatAttachAlertPhotoLayout.V.d(i);
+                if (d == 2 || d == 7 || d == 8) {
+                    return chatAttachAlertPhotoLayout.U.J;
+                }
+                return 1;
+            case 4:
+                d04 d04Var = (d04) obj;
+                if (d04Var.Y.c.E(i) == null) {
+                    return d04Var.J;
+                }
+                d04Var.z1();
+                return d04Var.R.get(i);
+            case 5:
+                k04 k04Var = (k04) obj;
+                if (k04Var.c.d(i) != 2) {
+                    return k04Var.h;
+                }
+                return 1;
+            case 6:
+                t54 t54Var = (t54) obj;
+                f44 f44Var = t54Var.V;
+                m34 m34Var = t54Var.U;
+                of9 adapter = t54Var.T.getAdapter();
+                u44 u44Var = t54Var.W;
+                if (adapter == u44Var) {
+                    int d2 = u44Var.d(i);
+                    if (d2 == 1 || d2 == 3 || d2 == 2 || d2 == 4 || d2 == 5) {
+                        return m34Var.J;
+                    }
+                    return 1;
+                }
+                if ((t54Var.h0 && i == 0) || i == f44Var.d || i == f44Var.c || i == f44Var.f || f44Var.r.indexOfKey(i) >= 0 || f44Var.w.indexOfKey(i) >= 0) {
+                    return m34Var.J;
+                }
+                return 1;
+            case 7:
+                a54 a54Var = (a54) obj;
+                t54 t54Var2 = a54Var.Y;
+                if (i == 0) {
+                    t54Var2.r0.getClass();
+                }
+                of9 adapter2 = t54Var2.l0.getAdapter();
+                z44 z44Var = t54Var2.n0;
+                if (adapter2 == z44Var && z44Var.y.isEmpty()) {
+                    return a54Var.J;
+                }
+                t54Var2.r0.getClass();
+                a54Var.z1();
+                return a54Var.R.get(i);
+            case 8:
+                return (i == 0 || i == 1 || i == ((cz4) obj).f.b() - 1) ? 3 : 1;
+            case 9:
+                w45 w45Var = (w45) obj;
+                hb4 hb4Var = w45Var.b2;
+                o4f o4fVar = w45Var.S1;
+                if (o4fVar == null || i == 0) {
+                    return hb4Var.J;
+                }
+                d3f G = o4fVar.G(i - 1);
+                return (G == null || (i3 = G.v) == -1) ? hb4Var.J : i3;
+            case 10:
+                q58 q58Var = (q58) obj;
+                int size = (q58Var.x0.size() - 1) - i;
+                ra7 ra7Var = q58Var.y0;
+                if (ra7Var == null || size < 0 || size >= ra7Var.d.size() || (e = ra7Var.e((xa7) ra7Var.d.get(size))) == null) {
+                    return 1000;
+                }
+                return e.i;
+            case 11:
+                qb7 qb7Var = (qb7) obj;
+                if (i < 0 || i >= qb7Var.r.f.size() || (c = qb7Var.c((xa7Var2 = (xa7) qb7Var.r.f.get(i)))) == null) {
+                    return 1000;
+                }
+                return c.e(xa7Var2).i;
+            case 12:
+                vc7 vc7Var = (vc7) obj;
+                ArrayList arrayList = vc7Var.Q;
+                xa7 xa7Var3 = (xa7) arrayList.get((arrayList.size() - 1) - i);
+                ra7 j = vc7Var.j(xa7Var3);
+                if (j != null) {
+                    return j.e(xa7Var3).i;
+                }
+                return 1000;
+            case 13:
+                mc8 mc8Var = (mc8) obj;
+                return ((i < mc8Var.f0 || i >= mc8Var.g0) && (i < mc8Var.h0 || i >= mc8Var.i0)) ? 3 : 1;
+            case 14:
+                sh8 sh8Var = (sh8) obj;
+                if (sh8Var.P.d(i) == 1 || sh8Var.c0 || (sh8Var.N == null && TextUtils.isEmpty(sh8Var.w))) {
+                    return sh8Var.Q.J;
+                }
+                int i11 = sh8Var.V;
+                byte b3 = sh8Var.k0;
+                return i11 + (i % b3 != b3 - 1 ? nm.M(2.0f) : 0);
+            case 15:
+                g89 g89Var = (g89) obj;
+                if (g89Var.e.d(i) == 0) {
+                    return g89Var.r;
+                }
+                return 1;
+            case 16:
+                d3f G2 = ((nl9) obj).g2.G(i - 1);
+                if (G2 == null || (i4 = G2.v) == -1) {
+                    return 3;
+                }
+                return i4;
+            case 17:
+                iaa iaaVar = (iaa) obj;
+                hb4 hb4Var2 = iaaVar.U1;
+                o4f o4fVar2 = iaaVar.a2;
+                if (o4fVar2 == null) {
+                    return hb4Var2.J;
+                }
+                d3f G3 = o4fVar2.G(i - 1);
+                return (G3 == null || (i5 = G3.v) == -1) ? hb4Var2.J : i5;
+            case 18:
+                laa laaVar = (laa) obj;
+                hb4 hb4Var3 = laaVar.R1;
+                o4f o4fVar3 = laaVar.X1;
+                if (o4fVar3 == null) {
+                    return hb4Var3.J;
+                }
+                d3f G4 = o4fVar3.G(i - 1);
+                return (G4 == null || (i6 = G4.v) == -1) ? hb4Var3.J : i6;
+            case 19:
+                gza gzaVar = (gza) obj;
+                hb4 hb4Var4 = gzaVar.b2;
+                xb xbVar = gzaVar.e2;
+                if (xbVar == null || i == 0) {
+                    return hb4Var4.J;
+                }
+                d3f G5 = xbVar.G(i - 1);
+                return (G5 == null || (i7 = G5.v) == -1) ? hb4Var4.J : i7;
+            case 20:
+                tcb tcbVar = (tcb) obj;
+                if ((tcbVar.P1 == null || !(tcbVar.m1.e.get(i) instanceof Integer)) && i != tcbVar.m1.h) {
+                    return 1;
+                }
+                return tcbVar.m1.d;
+            case 21:
+                g1f g1fVar = (g1f) obj;
+                of9 adapter3 = g1fVar.n.getAdapter();
+                f1f f1fVar = g1fVar.s;
+                if (adapter3 == f1fVar) {
+                    if ((f1fVar.d.get(i) instanceof Integer) || i >= f1fVar.x) {
+                        return f1fVar.w;
+                    }
+                    return 1;
+                }
+                zcb zcbVar = g1fVar.w;
+                SparseArray sparseArray = zcbVar.s;
+                if (i == zcbVar.H || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+                    return zcbVar.e.g();
+                }
+                return 1;
             default:
-                long j4 = this.b;
-                long j5 = this.c;
-                w91.o0 = Long.valueOf(j4 * j5);
-                Long valueOf = Long.valueOf(this.d * j5);
-                w91.p0 = valueOf;
-                ((gc2) obj).a(w91.o0, valueOf);
-                break;
+                d3f G6 = ((a5f) obj).V1.G(i - 1);
+                if (G6 == null || (i8 = G6.v) == -1) {
+                    return 3;
+                }
+                return i8;
         }
-    }
-
-    public /* synthetic */ ts0(vs0 vs0Var, long j, long j2, long j3) {
-        this.e = vs0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
     }
 }

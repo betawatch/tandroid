@@ -2,46 +2,26 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class q5d extends TLMethod {
-    private int flags;
-    public int id;
-    public int limit;
-    public String offset;
-    public TLRPC.InputPeer peer;
-    public TLRPC.Reaction reaction;
+public final class q5d extends TLObject {
+    public String email_pattern;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_messageReactionsList.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.passwordRecovery";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.getMessageReactionsList";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.email_pattern = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1176190792);
-        int flag = TLObject.setFlag(this.flags, 1, this.reaction != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.offset != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.reaction.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.offset);
-        }
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(326715557);
+        outputSerializedData.writeString(this.email_pattern);
     }
 }

@@ -1,186 +1,152 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class gsf extends v9f implements List, RandomAccess, j$.util.List {
-    public static final mqf n = new mqf(yvf.w, 0);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract class gsf {
+    public static DecimalFormat a;
+    public static DecimalFormat b;
 
-    public static yvf A(int i, Object[] objArr) {
-        return i == 0 ? yvf.w : new yvf(i, objArr);
+    public static FrameLayout a(Context context, int i, String str, String str2, wie wieVar) {
+        FrameLayout frameLayout = new FrameLayout(context);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(i);
+        int i2 = aje.A6;
+        cke.s(imageView, i2, wieVar, PorterDuff.Mode.SRC_IN);
+        frameLayout.addView(imageView, nqh.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        frameLayout.addView(linearLayout, nqh.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        vs8.w(textView, 1, 15.0f);
+        cke.X(textView, i2, wieVar);
+        textView.setText(str);
+        TextView l = g59.l(linearLayout, textView, nqh.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        l.setTextSize(1, 14.0f);
+        cke.X(l, aje.s6, wieVar);
+        l.setText(str2);
+        linearLayout.addView(l, nqh.o(-1, -2));
+        return frameLayout;
     }
 
-    public static yvf B(Object[] objArr) {
-        if (objArr.length == 0) {
-            return yvf.w;
+    public static String b(double d) {
+        if (a == null) {
+            DecimalFormat decimalFormat = new DecimalFormat("0.#", new DecimalFormatSymbols(Locale.US));
+            a = decimalFormat;
+            decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
         }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        int length = objArr2.length;
-        for (int i = 0; i < length; i++) {
-            if (objArr2[i] == null) {
-                j9f.i(uwb.i(i, "at index "));
-                return null;
-            }
+        return a.format(Math.max(0.0d, d) * 100.0d) + "%";
+    }
+
+    public static SpannableStringBuilder c(long j) {
+        return j >= 1000000000 ? c.r("Grams", ki6.E(BigDecimal.valueOf(j, 9).setScale(0, RoundingMode.HALF_UP).longValue(), ','), 2131749149) : c.y(j, false);
+    }
+
+    public static String d(long j) {
+        if (b == null) {
+            DecimalFormat decimalFormat = new DecimalFormat("#,##0.##", new DecimalFormatSymbols(Locale.US));
+            b = decimalFormat;
+            decimalFormat.setRoundingMode(RoundingMode.DOWN);
         }
-        return A(length, objArr2);
+        return b.format(BigDecimal.valueOf(j, 9));
     }
 
-    @Override // java.util.List
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final mqf listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new mqf(this, i);
+    public static String e(long j, boolean z) {
+        long abs = Math.abs(j);
+        String d = abs >= 10000000 ? d(abs) : c.u(abs, false);
+        return j < 0 ? h50.i("−", d) : (!z || j <= 0) ? d : h50.i("+", d);
+    }
+
+    public static SpannableStringBuilder f(String str, boolean z) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ");
+        so2 so2Var = new so2(z ? R.drawable.mini_gram_16 : R.drawable.wallet_gram_small, 2);
+        so2Var.d = z;
+        so2Var.c(nm.M(16.0f));
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) str);
+        return spannableStringBuilder;
+    }
+
+    public static ImageView g(Context context, int i) {
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.filled_gram_earnings);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(aje.J(nm.M(i), -11154873, -14175180));
+        return imageView;
+    }
+
+    public static LinearLayout h(int i, wie wieVar, Context context) {
+        LinearLayout j = g59.j(context, 1);
+        j.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
+        j.addView(new hpf(yv7.u1, context, false), nqh.t(yv7.u1, yv7.u1, 1, 0, 16, 0, 8));
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        du2.t(textView, 1, 24.0f);
+        vs8.y(textView, aje.A6, wieVar, null, i);
+        j.addView(textView, nqh.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
+        return j;
+    }
+
+    public static void i(Context context, int i, wie wieVar, Runnable runnable) {
+        dz0 h = g59.h(1, wieVar, context, false);
+        TL_wallet.walletStakingInfo d = za5.e(i).d();
+        LinearLayout h2 = h(2131742377, wieVar, context);
+        if (d != null) {
+            h2.addView(a(context, R.drawable.outline_gram_24, ki6.M0(2131742402, null), ki6.a0(null, null, 2131742401, b(d.apr)), wieVar), nqh.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
         }
-        av3.f(sbh.c(i, size, "index"));
-        return null;
+        h2.addView(a(context, R.drawable.menu_feature_withdrawals, ki6.M0(2131742400, null), ki6.M0(2131742399, null), wieVar), nqh.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
+        v61 h3 = emb.h(24, wieVar, context, true);
+        h3.i(runnable != null ? ki6.M0(2131742403, null) : c3b.k2(ki6.M0(2131743337, null)), false, true);
+        h3.setOnClickListener(new ho9(h, runnable, (byte) 2));
+        h2.addView(h3, nqh.t(-1, 48, 55, 8, 24, 8, 12));
+        h.Q = h2;
+        h.show();
     }
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static SpannableStringBuilder j(int i, SpannableStringBuilder spannableStringBuilder, long j, boolean z, wie wieVar) {
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+        CharSequence s = c.F(i).s(Math.abs(j), z);
+        if (!TextUtils.isEmpty(s)) {
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) " ≈").append(s);
+            spannableStringBuilder2.setSpan(new at4(aje.t6, wieVar), length, spannableStringBuilder2.length(), 33);
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (qbh.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-                mqf listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !qbh.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
+        return spannableStringBuilder2;
+    }
+
+    public static SpannableStringBuilder k(int i, String str, boolean z) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("S");
+        so2 so2Var = new so2(2, new fsf(i, z));
+        so2Var.d = false;
+        so2Var.c(nm.M(18.0f));
+        so2Var.I = nm.M(23.67f);
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) str);
+        return spannableStringBuilder;
+    }
+
+    public static long l(double d, long j) {
+        if (j <= 0 || d <= 0.0d || Double.isInfinite(d)) {
+            return 0L;
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // v9f
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // v9f
-    public final xce u() {
-        return listIterator(0);
-    }
-
-    public gsf y() {
-        return size() <= 1 ? this : new trf(this);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public gsf subList(int i, int i2) {
-        sbh.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? yvf.w : new zrf(this, i, i3);
+        return BigDecimal.valueOf(j).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.HALF_UP).longValue();
     }
 }

@@ -1,99 +1,96 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.messenger.beta.R;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class wz1 extends y12 {
-    public final /* synthetic */ byte C0 = 0;
-    public final /* synthetic */ ChatActivityEnterView D0;
+public final class wz1 extends hl8 {
+    public boolean a;
+    public final /* synthetic */ uu6 b;
+    public final /* synthetic */ File c;
+    public final /* synthetic */ xz1 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wz1(ChatActivityEnterView chatActivityEnterView, Context context, bqd bqdVar) {
-        super(R.drawable.input_done, bqdVar, context, true);
-        this.D0 = chatActivityEnterView;
+    public wz1(xz1 xz1Var, uu6 uu6Var, File file) {
+        this.d = xz1Var;
+        this.b = uu6Var;
+        this.c = file;
     }
 
-    @Override // y12
-    public final boolean b() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.d();
-            default:
-                return super.b();
+    @Override // hl8, nl8
+    public final void F() {
+        if (this.a) {
+            return;
+        }
+        try {
+            this.c.delete();
+        } catch (Throwable unused) {
         }
     }
 
-    @Override // y12
-    public final boolean c() {
-        byte b = this.C0;
-        ChatActivityEnterView chatActivityEnterView = this.D0;
-        switch (b) {
-            case 0:
-                return !chatActivityEnterView.d() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
-            default:
-                return !chatActivityEnterView.i4;
+    @Override // hl8, nl8
+    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
+        xa7 threadMessage;
+        String str;
+        yv1 yv1Var;
+        ChatActivityEnterView chatActivityEnterView = this.d.j2;
+        pv1 pv1Var = chatActivityEnterView.N3;
+        if (pv1Var != null && (yv1Var = chatActivityEnterView.H3) != null && pv1Var.f) {
+            yv1Var.Jc();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        ufa ufaVar = new ufa();
+        uu6 uu6Var = this.b;
+        if (uu6Var.b || (str = uu6Var.h) == null) {
+            String str2 = uu6Var.I;
+            if (str2 != null) {
+                ufaVar.c = str2;
+            }
+        } else {
+            ufaVar.c = str;
+        }
+        ufaVar.e = uu6Var.c;
+        ufaVar.p = uu6Var.d();
+        ufaVar.o = uu6Var.b;
+        ufaVar.q = uu6Var.i();
+        ufaVar.z = uu6Var.m;
+        ufaVar.A = uu6Var.P;
+        CharSequence charSequence = uu6Var.a;
+        ufaVar.d = charSequence != null ? charSequence.toString() : null;
+        ufaVar.i = uu6Var.n;
+        ufaVar.j = uu6Var.r;
+        ufaVar.h = uu6Var.x;
+        ufaVar.k = dafVar;
+        ufaVar.r = true;
+        arrayList.add(ufaVar);
+        uu6Var.e();
+        this.a = true;
+        boolean h = vfa.h(ufaVar.d);
+        j5 j5Var = chatActivityEnterView.V;
+        hd7 hd7Var = null;
+        long j = chatActivityEnterView.I3;
+        xa7 xa7Var = chatActivityEnterView.L3;
+        threadMessage = chatActivityEnterView.getThreadMessage();
+        pv1 pv1Var2 = chatActivityEnterView.N3;
+        xa7 xa7Var2 = chatActivityEnterView.R2;
+        yv1 yv1Var2 = chatActivityEnterView.H3;
+        fda h7 = yv1Var2 != null ? yv1Var2.h7() : null;
+        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
+        yv1 yv1Var3 = chatActivityEnterView.H3;
+        if (yv1Var3 != null) {
+            hd7Var = yv1Var3.D5;
+        }
+        vfa.W(j5Var, arrayList, j, xa7Var, threadMessage, null, pv1Var2, false, false, xa7Var2, null, z, i2, i3, h, null, h7, 0L, false, 0L, sendMonoForumPeerId, hd7Var, null, false);
+        yz1 yz1Var = chatActivityEnterView.R3;
+        if (yz1Var != null) {
+            yz1Var.o(null, true, i2, i3, 0L);
         }
     }
 
-    @Override // y12, android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.C0) {
-            case 0:
-                if (!this.D0.G7) {
-                    super.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // y12
-    public final boolean f() {
-        switch (this.C0) {
-            case 0:
-                hj7 hj7Var = this.D0.P0;
-                if ((hj7Var == null || hj7Var.x0) && this.w <= 0) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // y12
-    public final boolean j() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.l6;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.C0) {
-            case 0:
-                super.setAlpha(f);
-                float f2 = ChatActivityEnterView.s9;
-                this.D0.y2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wz1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, bqd bqdVar) {
-        super(i, bqdVar, activity, true);
-        this.D0 = chatActivityEnterView;
+    @Override // hl8, nl8
+    public final boolean h() {
+        return false;
     }
 }

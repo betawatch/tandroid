@@ -1,63 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class meh extends zoh {
-    private static final meh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
+public final class meh extends c4 {
+    public static final Parcelable.Creator<meh> CREATOR = new sjh((byte) 4);
+    public final boolean a;
+    public final rch b;
 
-    static {
-        meh mehVar = new meh();
-        zzb = mehVar;
-        zoh.e(meh.class, mehVar);
+    public meh(boolean z, rch rchVar) {
+        this.a = z;
+        this.b = rchVar;
     }
 
-    public static keh l() {
-        return (keh) zzb.j();
-    }
-
-    public static /* synthetic */ void m(meh mehVar, int i) {
-        mehVar.zzd |= 2;
-        mehVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(meh mehVar, int i) {
-        mehVar.zzd |= 4;
-        mehVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(meh mehVar, boolean z) {
-        mehVar.zzd |= 8;
-        mehVar.zzh = z;
-    }
-
-    public static /* synthetic */ void p(meh mehVar, int i) {
-        mehVar.zze = i - 1;
-        mehVar.zzd |= 1;
-    }
-
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", vt7.w, "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new meh();
-        }
-        if (i2 == 4) {
-            return new keh(zzb);
-        }
-        if (i2 != 5) {
+    public final JSONObject b() {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
+            }
+            rch rchVar = this.b;
+            byte[] p = rchVar == null ? null : rchVar.p();
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+                }
+                jSONObject.put("results", jSONObject2);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            wte.i("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
             return null;
         }
-        return zzb;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof meh)) {
+            return false;
+        }
+        meh mehVar = (meh) obj;
+        return this.a == mehVar.a && tth.a(this.b, mehVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return ss6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        rch rchVar = this.b;
+        wwh.c(parcel, 2, rchVar == null ? null : rchVar.p());
+        wwh.s(parcel, r);
     }
 }

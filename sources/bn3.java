@@ -1,32 +1,44 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bn3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yp3 b;
+public final class bn3 extends View {
+    public final Paint a;
+    public final Matrix b;
+    public LinearGradient c;
+    public int d;
+    public float e;
+    public float f;
 
-    public /* synthetic */ bn3(yp3 yp3Var, byte b) {
-        this.a = b;
-        this.b = yp3Var;
+    public bn3(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Matrix();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yp3 yp3Var = this.b;
-        switch (b) {
-            case 0:
-                yp3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                yp3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                yp3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+    }
+
+    public void setColor(int i) {
+        if (this.d != i) {
+            this.d = i;
+            int alpha = Color.alpha(i);
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{ro2.p(i, (alpha * yv7.I3) / yv7.d4), ro2.p(i, (alpha * yv7.V2) / yv7.d4), ro2.p(i, (alpha * yv7.Z1) / yv7.d4), ro2.p(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
+            this.c = linearGradient;
+            this.a.setShader(linearGradient);
+            this.c.setLocalMatrix(this.b);
+            invalidate();
         }
     }
 }

@@ -1,60 +1,35 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dm implements ez3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class dm implements Interpolator {
+    public final /* synthetic */ double a;
+    public final /* synthetic */ double b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
 
-    public /* synthetic */ dm(float f, View view, Runnable runnable) {
-        this.c = runnable;
-        this.d = view;
-        this.b = f;
+    public dm(double d, double d2, double d3, double d4) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
+        this.d = d4;
     }
 
-    @Override // ez3
-    public final void a(a8b a8bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.d;
-        float f3 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) obj2;
-                View view = (View) obj;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                view.setTranslationX(f3);
-                view.setTag(R.id.spring_tag, null);
-                view.setTag(R.id.spring_was_translation_x_tag, null);
-                break;
-            default:
-                k35 k35Var = (k35) obj2;
-                h35 h35Var = (h35) obj;
-                j35 j35Var = k35Var.k1;
-                if (!z) {
-                    j35Var.setTranslationY(f3);
-                    j35Var.O = false;
-                    k35Var.m1 = null;
-                    k35Var.n1 = null;
-                    if (h35Var != null) {
-                        h35Var.run();
-                        break;
-                    }
-                }
-                break;
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        double exp;
+        double d = this.a;
+        double d2 = this.d;
+        double d3 = this.b;
+        if (d < 1.0d) {
+            double exp2 = Math.exp((-f) * d * d3);
+            double d4 = this.c * f;
+            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
+        } else {
+            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
         }
-    }
-
-    public /* synthetic */ dm(k35 k35Var, float f, h35 h35Var) {
-        this.c = k35Var;
-        this.b = f;
-        this.d = h35Var;
+        return (float) (1.0d - exp);
     }
 }

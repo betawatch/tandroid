@@ -1,548 +1,91 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y17 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c57 b;
+public final class y17 extends t17 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final g6 H;
+    public final /* synthetic */ z17 I;
+    public final View z;
 
-    public /* synthetic */ y17(c57 c57Var, byte b) {
-        this.a = b;
-        this.b = c57Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public y17(z17 z17Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.I = z17Var;
+        b27 b27Var = z17Var.x;
+        this.H = new g6(this, (byte) 13);
+        this.z = view;
+        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
+        this.B = progressBar;
+        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
+        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
+        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
+        this.E = checkBox;
+        Context context = b27Var.H;
+        Drawable a = ypg.a(context, R.drawable.mr_cast_checkbox);
+        if (csh.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+        }
+        checkBox.setButtonDrawable(a);
+        csh.i(context, progressBar);
+        this.F = csh.c(context);
+        Resources resources = context.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
+        this.G = (int) typedValue.getDimension(displayMetrics);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final c57 c57Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new Runnable() { // from class: e37
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        c57 c57Var2 = c57Var;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var3 = c57Var;
-                                    c57Var3.getUserConfig().h0 = tL_messages_stickerSet.set.short_name;
-                                    c57Var3.getUserConfig().l0 = System.currentTimeMillis();
-                                    c57Var3.getUserConfig().u(false);
-                                    c57Var3.v1(c57Var3.getUserConfig().h0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
-                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                                        if (c57Var3.currentAccount == aee.w0) {
-                                            c57Var3.o1(mz5.b(tL_messages_stickerSet.documents.get(i)), 0);
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    c57Var2.getMessagesStorage().a.b(new b27(c57Var2, (byte) 13));
-                                    c57Var2.j0[0].clear();
-                                    q28.f(c57Var2.currentAccount).k(89, Boolean.FALSE, 0);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var4 = c57Var;
-                                    c57Var4.getUserConfig().f0 = tL_messages_stickerSet2.set.short_name;
-                                    c57Var4.getUserConfig().j0 = System.currentTimeMillis();
-                                    c57Var4.getUserConfig().u(false);
-                                    c57Var4.v1(c57Var4.getUserConfig().f0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var4.getNotificationCenter().k(q28.Z2, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                                if (tLObject2 instanceof qjc) {
-                                    c57Var2.A1(0, currentTimeMillis, null, false);
-                                    break;
-                                } else if (tLObject2 instanceof pjc) {
-                                    pjc pjcVar = (pjc) tLObject2;
-                                    c57Var2.A1(pjcVar.hash, currentTimeMillis, pjcVar.reactions, false);
-                                    break;
-                                }
-                                break;
-                            case 4:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var5 = c57Var;
-                                    c57Var5.getUserConfig().g0 = tL_messages_stickerSet3.set.short_name;
-                                    c57Var5.getUserConfig().k0 = System.currentTimeMillis();
-                                    c57Var5.getUserConfig().u(false);
-                                    c57Var5.v1(c57Var5.getUserConfig().g0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var5.getNotificationCenter().k(q28.a3, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var6 = c57Var;
-                                    c57Var6.getUserConfig().i0 = tL_messages_stickerSet4.set.short_name;
-                                    c57Var6.getUserConfig().m0 = System.currentTimeMillis();
-                                    c57Var6.getUserConfig().u(false);
-                                    c57Var6.v1(c57Var6.getUserConfig().i0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                if (tL_error == null) {
-                    c57Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
-                    an.h3(new b27(c57Var, (byte) 12));
-                    break;
-                } else {
-                    an.h3(new b27(c57Var, (byte) 11));
-                    break;
-                }
-            case 2:
-                final byte b3 = 1;
-                an.h3(new Runnable() { // from class: e37
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        c57 c57Var2 = c57Var;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var3 = c57Var;
-                                    c57Var3.getUserConfig().h0 = tL_messages_stickerSet.set.short_name;
-                                    c57Var3.getUserConfig().l0 = System.currentTimeMillis();
-                                    c57Var3.getUserConfig().u(false);
-                                    c57Var3.v1(c57Var3.getUserConfig().h0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
-                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                                        if (c57Var3.currentAccount == aee.w0) {
-                                            c57Var3.o1(mz5.b(tL_messages_stickerSet.documents.get(i)), 0);
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    c57Var2.getMessagesStorage().a.b(new b27(c57Var2, (byte) 13));
-                                    c57Var2.j0[0].clear();
-                                    q28.f(c57Var2.currentAccount).k(89, Boolean.FALSE, 0);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var4 = c57Var;
-                                    c57Var4.getUserConfig().f0 = tL_messages_stickerSet2.set.short_name;
-                                    c57Var4.getUserConfig().j0 = System.currentTimeMillis();
-                                    c57Var4.getUserConfig().u(false);
-                                    c57Var4.v1(c57Var4.getUserConfig().f0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var4.getNotificationCenter().k(q28.Z2, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                                if (tLObject2 instanceof qjc) {
-                                    c57Var2.A1(0, currentTimeMillis, null, false);
-                                    break;
-                                } else if (tLObject2 instanceof pjc) {
-                                    pjc pjcVar = (pjc) tLObject2;
-                                    c57Var2.A1(pjcVar.hash, currentTimeMillis, pjcVar.reactions, false);
-                                    break;
-                                }
-                                break;
-                            case 4:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var5 = c57Var;
-                                    c57Var5.getUserConfig().g0 = tL_messages_stickerSet3.set.short_name;
-                                    c57Var5.getUserConfig().k0 = System.currentTimeMillis();
-                                    c57Var5.getUserConfig().u(false);
-                                    c57Var5.v1(c57Var5.getUserConfig().g0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var5.getNotificationCenter().k(q28.a3, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var6 = c57Var;
-                                    c57Var6.getUserConfig().i0 = tL_messages_stickerSet4.set.short_name;
-                                    c57Var6.getUserConfig().m0 = System.currentTimeMillis();
-                                    c57Var6.getUserConfig().u(false);
-                                    c57Var6.v1(c57Var6.getUserConfig().i0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                an.h3(new t47((Object) c57Var, (Object) tL_error, (Object) tLObject, b2));
-                break;
-            case 4:
-                final byte b4 = 3;
-                an.h3(new Runnable() { // from class: e37
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b4;
-                        c57 c57Var2 = c57Var;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var3 = c57Var;
-                                    c57Var3.getUserConfig().h0 = tL_messages_stickerSet.set.short_name;
-                                    c57Var3.getUserConfig().l0 = System.currentTimeMillis();
-                                    c57Var3.getUserConfig().u(false);
-                                    c57Var3.v1(c57Var3.getUserConfig().h0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
-                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                                        if (c57Var3.currentAccount == aee.w0) {
-                                            c57Var3.o1(mz5.b(tL_messages_stickerSet.documents.get(i)), 0);
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    c57Var2.getMessagesStorage().a.b(new b27(c57Var2, (byte) 13));
-                                    c57Var2.j0[0].clear();
-                                    q28.f(c57Var2.currentAccount).k(89, Boolean.FALSE, 0);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var4 = c57Var;
-                                    c57Var4.getUserConfig().f0 = tL_messages_stickerSet2.set.short_name;
-                                    c57Var4.getUserConfig().j0 = System.currentTimeMillis();
-                                    c57Var4.getUserConfig().u(false);
-                                    c57Var4.v1(c57Var4.getUserConfig().f0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var4.getNotificationCenter().k(q28.Z2, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                                if (tLObject2 instanceof qjc) {
-                                    c57Var2.A1(0, currentTimeMillis, null, false);
-                                    break;
-                                } else if (tLObject2 instanceof pjc) {
-                                    pjc pjcVar = (pjc) tLObject2;
-                                    c57Var2.A1(pjcVar.hash, currentTimeMillis, pjcVar.reactions, false);
-                                    break;
-                                }
-                                break;
-                            case 4:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var5 = c57Var;
-                                    c57Var5.getUserConfig().g0 = tL_messages_stickerSet3.set.short_name;
-                                    c57Var5.getUserConfig().k0 = System.currentTimeMillis();
-                                    c57Var5.getUserConfig().u(false);
-                                    c57Var5.v1(c57Var5.getUserConfig().g0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var5.getNotificationCenter().k(q28.a3, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var6 = c57Var;
-                                    c57Var6.getUserConfig().i0 = tL_messages_stickerSet4.set.short_name;
-                                    c57Var6.getUserConfig().m0 = System.currentTimeMillis();
-                                    c57Var6.getUserConfig().u(false);
-                                    c57Var6.v1(c57Var6.getUserConfig().i0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 5:
-                final byte b5 = 2;
-                an.h3(new Runnable() { // from class: e37
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b5;
-                        c57 c57Var2 = c57Var;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var3 = c57Var;
-                                    c57Var3.getUserConfig().h0 = tL_messages_stickerSet.set.short_name;
-                                    c57Var3.getUserConfig().l0 = System.currentTimeMillis();
-                                    c57Var3.getUserConfig().u(false);
-                                    c57Var3.v1(c57Var3.getUserConfig().h0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
-                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                                        if (c57Var3.currentAccount == aee.w0) {
-                                            c57Var3.o1(mz5.b(tL_messages_stickerSet.documents.get(i)), 0);
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    c57Var2.getMessagesStorage().a.b(new b27(c57Var2, (byte) 13));
-                                    c57Var2.j0[0].clear();
-                                    q28.f(c57Var2.currentAccount).k(89, Boolean.FALSE, 0);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var4 = c57Var;
-                                    c57Var4.getUserConfig().f0 = tL_messages_stickerSet2.set.short_name;
-                                    c57Var4.getUserConfig().j0 = System.currentTimeMillis();
-                                    c57Var4.getUserConfig().u(false);
-                                    c57Var4.v1(c57Var4.getUserConfig().f0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var4.getNotificationCenter().k(q28.Z2, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                                if (tLObject2 instanceof qjc) {
-                                    c57Var2.A1(0, currentTimeMillis, null, false);
-                                    break;
-                                } else if (tLObject2 instanceof pjc) {
-                                    pjc pjcVar = (pjc) tLObject2;
-                                    c57Var2.A1(pjcVar.hash, currentTimeMillis, pjcVar.reactions, false);
-                                    break;
-                                }
-                                break;
-                            case 4:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var5 = c57Var;
-                                    c57Var5.getUserConfig().g0 = tL_messages_stickerSet3.set.short_name;
-                                    c57Var5.getUserConfig().k0 = System.currentTimeMillis();
-                                    c57Var5.getUserConfig().u(false);
-                                    c57Var5.v1(c57Var5.getUserConfig().g0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var5.getNotificationCenter().k(q28.a3, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var6 = c57Var;
-                                    c57Var6.getUserConfig().i0 = tL_messages_stickerSet4.set.short_name;
-                                    c57Var6.getUserConfig().m0 = System.currentTimeMillis();
-                                    c57Var6.getUserConfig().u(false);
-                                    c57Var6.v1(c57Var6.getUserConfig().i0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 6:
-                final byte b6 = 5;
-                an.h3(new Runnable() { // from class: e37
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b6;
-                        c57 c57Var2 = c57Var;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var3 = c57Var;
-                                    c57Var3.getUserConfig().h0 = tL_messages_stickerSet.set.short_name;
-                                    c57Var3.getUserConfig().l0 = System.currentTimeMillis();
-                                    c57Var3.getUserConfig().u(false);
-                                    c57Var3.v1(c57Var3.getUserConfig().h0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
-                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                                        if (c57Var3.currentAccount == aee.w0) {
-                                            c57Var3.o1(mz5.b(tL_messages_stickerSet.documents.get(i)), 0);
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    c57Var2.getMessagesStorage().a.b(new b27(c57Var2, (byte) 13));
-                                    c57Var2.j0[0].clear();
-                                    q28.f(c57Var2.currentAccount).k(89, Boolean.FALSE, 0);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var4 = c57Var;
-                                    c57Var4.getUserConfig().f0 = tL_messages_stickerSet2.set.short_name;
-                                    c57Var4.getUserConfig().j0 = System.currentTimeMillis();
-                                    c57Var4.getUserConfig().u(false);
-                                    c57Var4.v1(c57Var4.getUserConfig().f0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var4.getNotificationCenter().k(q28.Z2, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                                if (tLObject2 instanceof qjc) {
-                                    c57Var2.A1(0, currentTimeMillis, null, false);
-                                    break;
-                                } else if (tLObject2 instanceof pjc) {
-                                    pjc pjcVar = (pjc) tLObject2;
-                                    c57Var2.A1(pjcVar.hash, currentTimeMillis, pjcVar.reactions, false);
-                                    break;
-                                }
-                                break;
-                            case 4:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var5 = c57Var;
-                                    c57Var5.getUserConfig().g0 = tL_messages_stickerSet3.set.short_name;
-                                    c57Var5.getUserConfig().k0 = System.currentTimeMillis();
-                                    c57Var5.getUserConfig().u(false);
-                                    c57Var5.v1(c57Var5.getUserConfig().g0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var5.getNotificationCenter().k(q28.a3, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var6 = c57Var;
-                                    c57Var6.getUserConfig().i0 = tL_messages_stickerSet4.set.short_name;
-                                    c57Var6.getUserConfig().m0 = System.currentTimeMillis();
-                                    c57Var6.getUserConfig().u(false);
-                                    c57Var6.v1(c57Var6.getUserConfig().i0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 7:
-                if (tLObject != null) {
-                    an.h3(new x17(c57Var, (TLRPC.TL_messages_stickerSet) tLObject, b2));
-                    break;
-                }
-                break;
-            case 8:
-                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                if (tLObject instanceof TLRPC.TL_help_premiumPromo) {
-                    c57Var.z1((TLRPC.TL_help_premiumPromo) tLObject, currentTimeMillis, false);
-                    break;
-                }
-                break;
-            default:
-                final byte b7 = 4;
-                an.h3(new Runnable() { // from class: e37
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b7;
-                        c57 c57Var2 = c57Var;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var3 = c57Var;
-                                    c57Var3.getUserConfig().h0 = tL_messages_stickerSet.set.short_name;
-                                    c57Var3.getUserConfig().l0 = System.currentTimeMillis();
-                                    c57Var3.getUserConfig().u(false);
-                                    c57Var3.v1(c57Var3.getUserConfig().h0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
-                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                                        if (c57Var3.currentAccount == aee.w0) {
-                                            c57Var3.o1(mz5.b(tL_messages_stickerSet.documents.get(i)), 0);
-                                        }
-                                    }
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    c57Var2.getMessagesStorage().a.b(new b27(c57Var2, (byte) 13));
-                                    c57Var2.j0[0].clear();
-                                    q28.f(c57Var2.currentAccount).k(89, Boolean.FALSE, 0);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var4 = c57Var;
-                                    c57Var4.getUserConfig().f0 = tL_messages_stickerSet2.set.short_name;
-                                    c57Var4.getUserConfig().j0 = System.currentTimeMillis();
-                                    c57Var4.getUserConfig().u(false);
-                                    c57Var4.v1(c57Var4.getUserConfig().f0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var4.getNotificationCenter().k(q28.Z2, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                int currentTimeMillis2 = (int) (System.currentTimeMillis() / 1000);
-                                if (tLObject2 instanceof qjc) {
-                                    c57Var2.A1(0, currentTimeMillis2, null, false);
-                                    break;
-                                } else if (tLObject2 instanceof pjc) {
-                                    pjc pjcVar = (pjc) tLObject2;
-                                    c57Var2.A1(pjcVar.hash, currentTimeMillis2, pjcVar.reactions, false);
-                                    break;
-                                }
-                                break;
-                            case 4:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var5 = c57Var;
-                                    c57Var5.getUserConfig().g0 = tL_messages_stickerSet3.set.short_name;
-                                    c57Var5.getUserConfig().k0 = System.currentTimeMillis();
-                                    c57Var5.getUserConfig().u(false);
-                                    c57Var5.v1(c57Var5.getUserConfig().g0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
-                                    c57Var5.getNotificationCenter().k(q28.a3, new Object[0]);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    c57 c57Var6 = c57Var;
-                                    c57Var6.getUserConfig().i0 = tL_messages_stickerSet4.set.short_name;
-                                    c57Var6.getUserConfig().m0 = System.currentTimeMillis();
-                                    c57Var6.getUserConfig().u(false);
-                                    c57Var6.v1(c57Var6.getUserConfig().i0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final boolean v(o27 o27Var) {
+        if (!o27Var.g()) {
+            mk4 b = this.I.x.r.b(o27Var);
+            if (b == null) {
+                return false;
+            }
+            d27 d27Var = (d27) b.a;
+            if ((d27Var != null ? d27Var.b : 1) != 3) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
+        }
+        if (z2) {
+            this.I.D(z ? this.G : 0, this.D);
         }
     }
 }

@@ -1,20 +1,53 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pif {
-    public static final pif a;
-    public static final /* synthetic */ pif[] b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        pif pifVar = new pif("DEFAULT", 0);
-        a = pifVar;
-        b = new pif[]{pifVar, new pif("SIGNED", 1), new pif("FIXED", 2)};
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pif implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+
+    public /* synthetic */ pif(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    public static pif[] values() {
-        return (pif[]) b.clone();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                break;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                break;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                break;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                break;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                break;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                break;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                break;
+        }
     }
 }

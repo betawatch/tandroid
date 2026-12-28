@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class id4 implements zk6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sd4 b;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-    public /* synthetic */ id4(sd4 sd4Var, byte b) {
-        this.a = b;
-        this.b = sd4Var;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class id4 {
+    public final ArrayList a;
+    public final HashSet b;
+    public final ts7 c;
 
-    @Override // zk6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        sd4 sd4Var = this.b;
-        xv8 xv8Var = (xv8) obj;
-        switch (b) {
-            case 2:
-                xv8Var.L(sd4Var.P);
-                break;
-            default:
-                xv8Var.D(sd4Var.R);
-                break;
-        }
+    public id4(ArrayList arrayList, HashSet hashSet, ts7 ts7Var) {
+        this.a = new ArrayList(arrayList);
+        this.b = new HashSet(hashSet);
+        this.c = ts7Var;
     }
 }

@@ -1,37 +1,144 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wj7 {
-    public final hl a;
-    public final long b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wj7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xl7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
 
-    public wj7(hl hlVar, long j) {
-        this.a = hlVar;
-        this.b = j;
+    public /* synthetic */ wj7(xl7 xl7Var, int i, long j, byte b) {
+        this.a = b;
+        this.b = xl7Var;
+        this.c = i;
+        this.d = j;
     }
 
-    public static wj7 a() {
-        return new wj7(hl.h(0L, il.a), 0L);
-    }
-
-    public static wj7 b(TLRPC.SuggestedPost suggestedPost) {
-        return suggestedPost == null ? a() : new wj7(hl.m(suggestedPost.price), suggestedPost.schedule_date);
-    }
-
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        hl hlVar = this.a;
-        if (hlVar != null && !hlVar.l()) {
-            suggestedPost.price = hlVar.q();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
+        int i = this.c;
+        xl7 xl7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            xl7Var.D0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = xl7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                xl7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = xl7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e2) {
+                                xl7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = xl7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e3) {
+                                xl7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 4:
+                            xl7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = xl7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                xl7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = xl7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                xl7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = xl7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                xl7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = xl7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e7) {
+                                xl7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                    }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
         }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
-        }
-        return suggestedPost;
     }
 }

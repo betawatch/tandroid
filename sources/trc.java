@@ -1,29 +1,38 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class trc extends TLMethod {
-    public TLRPC.InputWallPaper wallpaper;
+public class trc extends rrc {
+    public static final int constructor = 1087454222;
+    public ArrayList<qrc> packs = new ArrayList<>();
+    public ArrayList<prc> keywords = new ArrayList<>();
+    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getWallPaper";
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "stickerSetFullCovered";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-57811990);
-        this.wallpaper.serializeToStream(outputSerializedData);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.set = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.packs = Vector.deserialize(inputSerializedData, new wbe((byte) 24), z);
+        this.keywords = Vector.deserialize(inputSerializedData, new wbe((byte) 25), z);
+        this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        this.set.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.packs);
+        Vector.serialize(outputSerializedData, this.keywords);
+        Vector.serialize(outputSerializedData, this.documents);
     }
 }

@@ -1,48 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class pg5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ rg5 c;
-    public final /* synthetic */ gy7 d;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.view.View;
 
-    public /* synthetic */ pg5(boolean[] zArr, rg5 rg5Var, gy7 gy7Var, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pg5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ View f;
+
+    public /* synthetic */ pg5(View view, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = rg5Var;
-        this.d = gy7Var;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        gy7 gy7Var = this.d;
-        rg5 rg5Var = this.c;
-        boolean[] zArr = this.b;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    if (!rg5Var.m) {
-                        gy7Var.dismiss();
-                        break;
-                    } else {
-                        an.i3(this, 1000L);
-                        break;
-                    }
+                qg5 qg5Var = (qg5) view;
+                qg5Var.P = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                qg5Var.Q = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                qg5Var.J.setColorFilter(new PorterDuffColorFilter(qg5Var.P, PorterDuff.Mode.MULTIPLY));
+                qg5Var.I.setColor(qg5Var.P);
+                qg5Var.r.setColor(qg5Var.Q);
+                qg5Var.N.d(ro2.p(qg5Var.Q, 38));
+                qg5Var.invalidate();
+                break;
+            case 1:
+                lh5 lh5Var = (lh5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lh5Var.E0 = ro2.f(floatValue, i4, i3);
+                int f = ro2.f(floatValue, i2, i);
+                lh5Var.G0 = f;
+                lh5Var.W.setColor(f);
+                if (lh5Var.V > 0.0f) {
+                    lh5Var.invalidate();
+                    break;
                 }
                 break;
             default:
-                if (!zArr[0]) {
-                    if (!rg5Var.m) {
-                        gy7Var.dismiss();
-                        break;
-                    } else {
-                        an.i3(this, 1000L);
-                        break;
-                    }
-                }
+                g8b g8bVar = (g8b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g8bVar.r = ro2.f(floatValue2, i4, i3);
+                g8bVar.s = ro2.f(floatValue2, i2, i);
+                g8bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{g8bVar.r, g8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                g8bVar.invalidate();
                 break;
         }
     }

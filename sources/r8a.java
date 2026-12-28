@@ -1,85 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class r8a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class r8a extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ v9a c;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int length = str.length();
-        int i = this.a;
-        if (length < i) {
-            return null;
+    public r8a(v9a v9aVar, Integer num) {
+        this.c = v9aVar;
+        this.b = num;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        v9a v9aVar = this.c;
+        byte b = v9aVar.h1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + nm.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean l = v9aVar.l();
+        Rect rect = this.a;
+        if (l) {
+            rect.set((int) ((width - (v9aVar.e1 * width)) + view.getPaddingLeft()), (int) rh4.z(1.0f, v9aVar.f1, nm.M(b), rh4.z(1.0f, v9aVar.f1, height, view.getPaddingTop())), (int) (((width2 - width) * v9aVar.e1) + view.getPaddingLeft() + width), (int) rh4.z(1.0f, v9aVar.f1, nm.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (v9aVar.e1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * v9aVar.e1) + view.getPaddingLeft() + width), (int) ((height * v9aVar.f1) + view.getPaddingTop()));
         }
-        int i2 = 0;
-        Matcher matcher = c.matcher(str.substring(0, i));
-        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            xm8 xm8Var = (xm8) obj;
-            if (parseInt >= xm8Var.a && parseInt <= xm8Var.b && str.length() <= xm8Var.c) {
-                if (z) {
-                    int i4 = xm8Var.d;
-                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
-                        return xm8Var.a(str, str2, str3);
-                    }
-                } else if (str3 == null) {
-                    if (str2 == null) {
-                        return xm8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null && (xm8Var.d & 2) != 0) {
-                        return xm8Var.a(str, str2, str3);
-                    }
-                } else {
-                    if ((xm8Var.d & 1) != 0) {
-                        return xm8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null) {
-                        return xm8Var.a(str, str2, str3);
-                    }
-                    continue;
-                }
-            }
-        }
-        if (z) {
-            return null;
-        }
-        if (str2 != null) {
-            ArrayList arrayList2 = this.b;
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                xm8 xm8Var2 = (xm8) obj2;
-                if (parseInt >= xm8Var2.a && parseInt <= xm8Var2.b && str.length() <= xm8Var2.c && (str3 == null || (xm8Var2.d & 1) != 0)) {
-                    return xm8Var2.a(str, str2, str3);
-                }
-            }
-            return null;
-        }
-        if (str3 == null) {
-            return null;
-        }
-        ArrayList arrayList3 = this.b;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            xm8 xm8Var3 = (xm8) obj3;
-            if (parseInt >= xm8Var3.a && parseInt <= xm8Var3.b && str.length() <= xm8Var3.c && (str2 == null || (xm8Var3.d & 2) != 0)) {
-                return xm8Var3.a(str, str2, str3);
-            }
-        }
-        return null;
+        outline.setRoundRect(rect, nm.M(12.0f));
     }
 }

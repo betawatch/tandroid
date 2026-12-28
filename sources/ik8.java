@@ -1,34 +1,88 @@
 // default package
 
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.video.VideoPlayerRewinder;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ik8 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ik8 extends VideoPlayerRewinder {
+    public final /* synthetic */ PhotoViewer a;
 
-    public /* synthetic */ ik8(long j, String str, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ik8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
+        super(videoFramesRewinder);
+        this.a = photoViewer;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
-            case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
-            default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+    @Override // org.telegram.messenger.video.VideoPlayerRewinder
+    public final void onRewindCanceled() {
+        oq4 oq4Var;
+        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.i1(obtain);
+        photoViewer.D1.d(false);
+        xm8 xm8Var = photoViewer.Z8;
+        if (xm8Var == null || (oq4Var = xm8Var.e) == null) {
+            return;
+        }
+        oq4Var.J.d(false);
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerRewinder
+    public final void onRewindStart(boolean z) {
+        oq4 oq4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.D1.c(false);
+        boolean z2 = !z;
+        photoViewer.D1.b(z2);
+        photoViewer.D1.d(true);
+        photoViewer.i0.invalidate();
+        xm8 xm8Var = photoViewer.Z8;
+        if (xm8Var == null || (oq4Var = xm8Var.e) == null) {
+            return;
+        }
+        jaf jafVar = oq4Var.J;
+        jafVar.c(false);
+        jafVar.b(z2);
+        jafVar.d(true);
+        zc zcVar = oq4Var.r;
+        if (zcVar != null) {
+            zcVar.invalidate();
+        }
+        gq4 gq4Var = oq4Var.p;
+        if (gq4Var != null) {
+            gq4Var.invalidate();
+        }
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerRewinder
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        oq4 oq4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.D1.e(Math.abs(j));
+        if (z) {
+            photoViewer.t3.h(false, f);
+            photoViewer.u3.invalidate();
+        }
+        xm8 xm8Var = photoViewer.Z8;
+        if (xm8Var == null || (oq4Var = xm8Var.e) == null) {
+            return;
+        }
+        oq4Var.J.e(0L);
+        if (z) {
+            oq4Var.M = f;
+            zc zcVar = oq4Var.r;
+            if (zcVar != null) {
+                zcVar.invalidate();
+            }
+            gq4 gq4Var = oq4Var.p;
+            if (gq4Var != null) {
+                gq4Var.invalidate();
+            }
         }
     }
 }

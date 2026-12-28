@@ -1,183 +1,327 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.io.EOFException;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class mb extends e11 {
-    public kce R1;
-    public s0c S1;
-    public ArrayList T1;
-    public dv6 U1;
-    public final boolean V1;
-    public final vt0 W1;
-    public boolean X1;
-    public boolean Y1;
-    public boolean Z1;
-    public zh1 a2;
-    public int b2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mb implements wb4 {
+    public final int a;
+    public final nb b;
+    public final z68 c;
+    public final z68 d;
+    public final of1 e;
+    public yb4 f;
+    public long g;
+    public long h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
 
-    public mb(e eVar, s0c s0cVar, dv6 dv6Var, boolean z) {
-        super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
-        this.S1 = new s0c();
-        this.X1 = false;
-        this.Y1 = false;
-        this.Z1 = false;
-        this.t1 = 0.35f;
-        D();
-        int i = fqd.c5;
-        int u0 = fqd.u0(i, this.K0);
-        this.b2 = u0;
-        p0(u0);
-        P0();
-        this.w1 = true;
-        s0c s0cVar2 = this.S1;
-        if (s0cVar != null) {
-            s0cVar2.join = s0cVar.join;
-            s0cVar2.leave = s0cVar.leave;
-            s0cVar2.edit_rank = s0cVar.edit_rank;
-            s0cVar2.invite = s0cVar.invite;
-            s0cVar2.ban = s0cVar.ban;
-            s0cVar2.unban = s0cVar.unban;
-            s0cVar2.kick = s0cVar.kick;
-            s0cVar2.unkick = s0cVar.unkick;
-            s0cVar2.promote = s0cVar.promote;
-            s0cVar2.demote = s0cVar.demote;
-            s0cVar2.info = s0cVar.info;
-            s0cVar2.settings = s0cVar.settings;
-            s0cVar2.pinned = s0cVar.pinned;
-            s0cVar2.edit = s0cVar.edit;
-            s0cVar2.delete = s0cVar.delete;
-            s0cVar2.group_call = s0cVar.group_call;
-            s0cVar2.invites = s0cVar.invites;
-        } else {
-            s0cVar2.join = true;
-            s0cVar2.leave = true;
-            s0cVar2.edit_rank = true;
-            s0cVar2.invite = true;
-            s0cVar2.ban = true;
-            s0cVar2.unban = true;
-            s0cVar2.kick = true;
-            s0cVar2.unkick = true;
-            s0cVar2.promote = true;
-            s0cVar2.demote = true;
-            s0cVar2.info = true;
-            s0cVar2.settings = true;
-            s0cVar2.pinned = true;
-            s0cVar2.edit = true;
-            s0cVar2.delete = true;
-            s0cVar2.group_call = true;
-            s0cVar2.invites = true;
-        }
-        if (dv6Var != null) {
-            this.U1 = dv6Var.clone();
-        }
-        this.V1 = z;
-        this.R1.O(false);
-        kh3 kh3Var = new kh3();
-        kh3Var.m = false;
-        kh3Var.C = false;
-        kh3Var.o(c93.h);
-        kh3Var.n(350L);
-        this.m1.setItemAnimator(kh3Var);
-        this.m1.setOnItemClickListener(new l0(this, (byte) 5));
-        vt0 vt0Var = new vt0(getContext(), this.K0, (pn9) null);
-        this.W1 = vt0Var;
-        vt0Var.setClickable(true);
-        vt0Var.setOrientation(1);
-        vt0Var.setPadding(an.M(10.0f), an.M(10.0f), an.M(10.0f), an.M(10.0f));
-        hrd.h(i, this.K0, vt0Var);
-        y71 y71Var = new y71(this.K0, getContext(), true);
-        y71Var.f();
-        y71Var.i(oo6.M0(2131750926, null), false, true);
-        y71Var.setOnClickListener(new j1(this, (byte) 6));
-        vt0Var.addView(y71Var, hyg.r(-1, 48, 87));
-        ViewGroup viewGroup = this.b;
-        int i2 = this.v0;
-        viewGroup.addView(vt0Var, hyg.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        pn9 pn9Var = this.m1;
-        int i3 = this.v0;
-        pn9Var.setPadding(i3, 0, i3, an.M(68.0f));
-        this.m1.z1();
+    public mb(int i) {
+        this.a = (i & 2) != 0 ? i | 1 : i;
+        this.b = new nb(0, null, "audio/mp4a-latm", true);
+        this.c = new z68(2048);
+        this.i = -1;
+        this.h = -1L;
+        z68 z68Var = new z68(10);
+        this.d = z68Var;
+        byte[] bArr = z68Var.a;
+        this.e = new of1(bArr.length, bArr);
     }
 
-    @Override // e11
-    public final on9 C0(pn9 pn9Var) {
-        kce kceVar = new kce(pn9Var, getContext(), this.a, 0, true, new d(this, (byte) 6), this.K0);
-        this.R1 = kceVar;
-        return kceVar;
-    }
-
-    @Override // e11
-    public final CharSequence F0() {
-        return oo6.M0(2131751002, null);
-    }
-
-    public final String U0(int i) {
-        s0c s0cVar = this.S1;
-        if (i == 0) {
-            StringBuilder sb = new StringBuilder();
-            int i2 = (s0cVar.promote || s0cVar.demote) ? 1 : 0;
-            boolean z = this.V1;
-            sb.append(i2 + ((z && (s0cVar.kick || s0cVar.ban || s0cVar.unkick || s0cVar.unban)) ? 1 : 0) + ((s0cVar.invite || s0cVar.join) ? 1 : 0) + (s0cVar.leave ? 1 : 0) + (s0cVar.edit_rank ? 1 : 0));
-            sb.append("/");
-            sb.append(z ? 5 : 3);
-            return sb.toString();
+    /* JADX WARN: Removed duplicated region for block: B:10:0x00c5  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00ce  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0126 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00c7  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x00af  */
+    @Override // wb4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(xb4 xb4Var, o31 o31Var) {
+        long j;
+        int i;
+        int i2;
+        long j2;
+        long j3;
+        boolean z;
+        boolean z2;
+        nb nbVar;
+        boolean z3;
+        this.f.getClass();
+        long j4 = ((sd3) xb4Var).c;
+        int i3 = this.a;
+        int i4 = i3 & 2;
+        int i5 = 0;
+        if (i4 != 0 || ((i3 & 1) != 0 && j4 != -1)) {
+            of1 of1Var = this.e;
+            z68 z68Var = this.d;
+            if (!this.j) {
+                this.i = -1;
+                sd3 sd3Var = (sd3) xb4Var;
+                sd3Var.f = 0;
+                j = 0;
+                if (sd3Var.d == 0) {
+                    g(sd3Var);
+                }
+                i = 0;
+                while (true) {
+                    try {
+                        try {
+                            sd3 sd3Var2 = (sd3) xb4Var;
+                            if (!sd3Var2.i(z68Var.a, i5, 2, true)) {
+                                break;
+                            }
+                            z68Var.N(i5);
+                            if (((z68Var.H() & 65526) == 65520 ? 1 : i5) != 0) {
+                                if (!sd3Var2.i(z68Var.a, i5, 4, true)) {
+                                    break;
+                                }
+                                of1Var.l(14);
+                                int f = of1Var.f(13);
+                                if (f > 6) {
+                                    j3 = j + f;
+                                    i++;
+                                    if (i == 1000) {
+                                        break;
+                                    }
+                                    try {
+                                        if (!sd3Var2.a(f - 6, true)) {
+                                            break;
+                                        }
+                                        j = j3;
+                                        i5 = 0;
+                                    } catch (EOFException unused) {
+                                    }
+                                } else {
+                                    j2 = j;
+                                    try {
+                                        this.j = true;
+                                        throw c78.a("Malformed ADTS stream", null);
+                                    } catch (EOFException unused2) {
+                                        j = j2;
+                                        sd3Var.f = 0;
+                                        if (i <= 0) {
+                                        }
+                                        this.j = true;
+                                        z68 z68Var2 = this.c;
+                                        int read = ((sd3) xb4Var).read(z68Var2.a, 0, 2048);
+                                        if (read == i2) {
+                                        }
+                                        z2 = this.l;
+                                        nb nbVar2 = this.b;
+                                        if (!z2) {
+                                        }
+                                        nbVar = nbVar2;
+                                        z3 = true;
+                                        if (z) {
+                                        }
+                                    }
+                                }
+                            } else {
+                                i = i5;
+                                break;
+                            }
+                        } catch (EOFException unused3) {
+                        }
+                    } catch (EOFException unused4) {
+                    }
+                }
+                sd3Var.f = 0;
+                if (i <= 0) {
+                    this.i = (int) (j / i);
+                    i2 = -1;
+                } else {
+                    i2 = -1;
+                    this.i = -1;
+                }
+                this.j = true;
+                z68 z68Var22 = this.c;
+                int read2 = ((sd3) xb4Var).read(z68Var22.a, 0, 2048);
+                z = read2 == i2;
+                z2 = this.l;
+                nb nbVar22 = this.b;
+                if (!z2) {
+                    boolean z4 = (i3 & 1) != 0 && this.i > 0;
+                    if (!z4 || nbVar22.s != -9223372036854775807L || z) {
+                        if (z4) {
+                            long j5 = nbVar22.s;
+                            if (j5 != -9223372036854775807L) {
+                                yb4 yb4Var = this.f;
+                                boolean z5 = i4 != 0;
+                                int i6 = this.i;
+                                nbVar = nbVar22;
+                                yb4Var.Z0(new hv2(j4, this.h, (int) (((i6 << 3) * 1000000) / j5), i6, z5, true));
+                                z3 = true;
+                                this.l = true;
+                                if (z) {
+                                    return -1;
+                                }
+                                z68Var22.N(0);
+                                z68Var22.M(read2);
+                                if (!this.k) {
+                                    nbVar.u = this.g;
+                                    this.k = z3;
+                                }
+                                nbVar.e(z68Var22);
+                                return 0;
+                            }
+                        }
+                        nbVar = nbVar22;
+                        this.f.Z0(new pe0(-9223372036854775807L));
+                        z3 = true;
+                        this.l = true;
+                        if (z) {
+                        }
+                    }
+                }
+                nbVar = nbVar22;
+                z3 = true;
+                if (z) {
+                }
+            }
         }
-        if (i != 1) {
-            return ((s0cVar.delete ? 1 : 0) + (s0cVar.edit ? 1 : 0) + (s0cVar.pinned ? 1 : 0)) + "/3";
+        i2 = -1;
+        z68 z68Var222 = this.c;
+        int read22 = ((sd3) xb4Var).read(z68Var222.a, 0, 2048);
+        if (read22 == i2) {
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(((s0cVar.info || s0cVar.settings) ? 1 : 0) + (s0cVar.invites ? 1 : 0) + (s0cVar.group_call ? 1 : 0));
-        sb2.append("/3");
-        return sb2.toString();
+        z2 = this.l;
+        nb nbVar222 = this.b;
+        if (!z2) {
+        }
+        nbVar = nbVar222;
+        z3 = true;
+        if (z) {
+        }
+        j = j3;
+        sd3Var.f = 0;
+        if (i <= 0) {
+        }
+        this.j = true;
+        z68 z68Var2222 = this.c;
+        int read222 = ((sd3) xb4Var).read(z68Var2222.a, 0, 2048);
+        if (read222 == i2) {
+        }
+        z2 = this.l;
+        nb nbVar2222 = this.b;
+        if (!z2) {
+        }
+        nbVar = nbVar2222;
+        z3 = true;
+        if (z) {
+        }
+        j2 = j;
+        j = j2;
+        sd3Var.f = 0;
+        if (i <= 0) {
+        }
+        this.j = true;
+        z68 z68Var22222 = this.c;
+        int read2222 = ((sd3) xb4Var).read(z68Var22222.a, 0, 2048);
+        if (read2222 == i2) {
+        }
+        z2 = this.l;
+        nb nbVar22222 = this.b;
+        if (!z2) {
+        }
+        nbVar = nbVar22222;
+        z3 = true;
+        if (z) {
+        }
     }
 
-    public final void V0(ArrayList arrayList) {
-        this.T1 = arrayList;
-        if (arrayList != null && this.U1 == null) {
-            this.U1 = new dv6();
-            ArrayList arrayList2 = this.T1;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
+    @Override // wb4
+    public final boolean c(xb4 xb4Var) {
+        sd3 sd3Var = (sd3) xb4Var;
+        int g = g(sd3Var);
+        int i = g;
+        int i2 = 0;
+        int i3 = 0;
+        do {
+            z68 z68Var = this.d;
+            sd3Var.i(z68Var.a, 0, 2, false);
+            z68Var.N(0);
+            if ((z68Var.H() & 65526) == 65520) {
+                i2++;
+                if (i2 >= 4 && i3 > 188) {
+                    return true;
+                }
+                sd3Var.i(z68Var.a, 0, 4, false);
+                of1 of1Var = this.e;
+                of1Var.l(14);
+                int f = of1Var.f(13);
+                if (f <= 6) {
+                    i++;
+                    sd3Var.f = 0;
+                    sd3Var.a(i, false);
+                } else {
+                    sd3Var.a(f - 6, false);
+                    i3 += f;
+                }
+            } else {
                 i++;
-                long n = cm3.n(((TLRPC.ChannelParticipant) obj).peer);
-                this.U1.k(n, wp7.w1(this.a).b2(Long.valueOf(n)));
+                sd3Var.f = 0;
+                sd3Var.a(i, false);
             }
-        }
-        kce kceVar = this.R1;
-        if (kceVar != null) {
-            kceVar.O(true);
-        }
+            i2 = 0;
+            i3 = 0;
+        } while (i - g < 8192);
+        return false;
     }
 
-    @Override // d01
-    public final void k0(float f) {
-        super.k0(f);
-        this.W1.setTranslationY(-f);
+    @Override // wb4
+    public final void d(long j, long j2) {
+        this.k = false;
+        this.b.g();
+        this.g = j2;
     }
 
-    @Override // d01
-    public final void m0() {
-        try {
-            super.m0();
-            int u0 = fqd.u0(fqd.c5, this.K0);
-            if (u0 != this.b2) {
-                this.b2 = u0;
-                p0(u0);
+    @Override // wb4
+    public final List e() {
+        xr4 xr4Var = dv5.b;
+        return oh9.e;
+    }
+
+    @Override // wb4
+    public final void f(yb4 yb4Var) {
+        this.f = yb4Var;
+        this.b.k(yb4Var, new o1f(0, 1));
+        yb4Var.n0();
+    }
+
+    public final int g(sd3 sd3Var) {
+        int i = 0;
+        while (true) {
+            z68 z68Var = this.d;
+            sd3Var.i(z68Var.a, 0, 10, false);
+            z68Var.N(0);
+            if (z68Var.D() != 4801587) {
+                break;
             }
-        } catch (Exception e) {
-            lk4.g(e, true);
+            z68Var.O(3);
+            int z = z68Var.z();
+            i += z + 10;
+            sd3Var.a(z, false);
         }
+        sd3Var.f = 0;
+        sd3Var.a(i, false);
+        if (this.h == -1) {
+            this.h = i;
+        }
+        return i;
     }
 
-    @Override // e11, d01
-    public final boolean z() {
-        return !this.m1.canScrollVertically(-1);
+    @Override // wb4
+    public final wb4 a() {
+        return this;
+    }
+
+    @Override // wb4
+    public final void release() {
     }
 }

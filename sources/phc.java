@@ -1,37 +1,69 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class phc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TL_chatlists.TL_exportedChatlistInvite> invites;
-    public ArrayList<TLRPC.User> users;
+    public static final /* synthetic */ int a = 0;
+    public String author;
+    public String description;
+    private int flags;
+    public long photo_id;
+    public int published_date;
+    public String title;
+    public String url;
+    public long webpage_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatlists.exportedInvites";
+        return "pageRelatedArticle";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.invites = Vector.deserialize(inputSerializedData, new uzb((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.url = inputSerializedData.readString(z);
+        this.webpage_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.published_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(279670215);
-        Vector.serialize(outputSerializedData, this.invites);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-1282352120);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.webpage_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt64(this.photo_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.author);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.published_date);
+        }
     }
 }

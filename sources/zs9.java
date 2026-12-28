@@ -1,41 +1,102 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zs9 extends LinearLayout {
-    public final TextView a;
+public final class zs9 extends bs9 implements Drawable.Callback {
+    public final l5f c0;
+    public final int d0;
+    public final int e0;
+    public final int f0;
+    public final int g0;
+    public dm5 h0;
+    public Bitmap i0;
 
-    public zs9(Context context, bqd bqdVar) {
-        super(context);
-        setOrientation(1);
-        vg0 vg0Var = new vg0(context);
-        vg0Var.setImageDrawable(new qi9(R.raw.utyan_empty, an.M(130.0f), an.M(130.0f)));
-        addView(vg0Var, hyg.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hrd.X(textView, fqd.u6, bqdVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, hyg.t(-1, -2, 7, 12, 12, 12, 24));
+    public zs9(ft9 ft9Var, Rect rect, int i, int i2, int i3) {
+        super(ft9Var, rect, i);
+        this.f0 = i2;
+        this.g0 = i3;
+        l5f l5fVar = new l5f();
+        this.c0 = l5fVar;
+        l5fVar.setCallback(this);
+        l5fVar.n = ki6.M0(2131743280, null);
+        l5fVar.o = ki6.M0(2131743281, null);
+        l5fVar.p = ki6.M0(2131743275, null);
+        l5fVar.j = new vm9(ft9Var, (byte) 8);
+        int i4 = this.c;
+        this.d0 = i4;
+        this.e0 = l5fVar.a(i4);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = an.M(250.0f);
+    @Override // bs9
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.e0 + rect.bottom;
+    }
+
+    @Override // bs9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.b0;
+        if (view != null) {
+            return this.c0.i.a(view, motionEvent);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        return false;
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.b0;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    public final float j0(vd2 vd2Var) {
+        int i;
+        if (vd2Var != null) {
+            ft9 ft9Var = this.a;
+            if (ft9Var.s || ft9Var.u) {
+                i = nm.Y1(Math.max(0.0f, Math.min(1.0f, vd2Var.N1)), this.V, this.T);
+                return i;
+            }
+        }
+        i = this.T;
+        return i;
+    }
+
+    public final float k0(vd2 vd2Var) {
+        if (vd2Var != null) {
+            ft9 ft9Var = this.a;
+            if (ft9Var.s || ft9Var.u) {
+                return nm.V1(this.U, this.S, Math.max(0.0f, Math.min(1.0f, vd2Var.N1)));
+            }
+        }
+        return this.S;
+    }
+
+    @Override // bs9
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        int i3 = this.d0 + i;
+        int i4 = this.e0 + i2;
+        l5f l5fVar = this.c0;
+        l5fVar.setBounds(i, i2, i3, i4);
+        l5fVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

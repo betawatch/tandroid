@@ -1,49 +1,19 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class t8h {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                uc5 a = uc5.a(context);
-                if (packageInfo != null) {
-                    if (!uc5.b(packageInfo, false)) {
-                        if (uc5.b(packageInfo, true)) {
-                            if (!qc5.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+public final class t8h implements mz7 {
+    public static final t8h a = new t8h();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static boolean b(int i, Context context, String str) {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) b9f.a(context).a.getSystemService("appops");
-            if (appOpsManager == null) {
-                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
-            }
-            appOpsManager.checkPackage(i, str);
-            return true;
-        } catch (SecurityException unused) {
-            return false;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

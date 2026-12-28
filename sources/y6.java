@@ -1,13 +1,12 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.widget.PopupWindow;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y6 implements View.OnKeyListener {
+public final /* synthetic */ class y6 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,68 +15,76 @@ public final /* synthetic */ class y6 implements View.OnKeyListener {
         this.b = obj;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        o8 o8Var;
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                t7 t7Var = (t7) obj;
-                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && (o8Var = t7Var.d) != null && o8Var.isShowing()) {
-                    t7Var.d.d(true);
+                o7 o7Var = ((r7) obj).U;
+                if (o7Var != null) {
+                    o7Var.m();
                     break;
                 }
                 break;
             case 1:
-                qx1 qx1Var = (qx1) obj;
-                qx1Var.getClass();
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
-                if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor.length() == 0) {
-                    qx1Var.Ua();
+                l lVar = (l) obj;
+                View view = lVar.f;
+                if (view != null) {
+                    lVar.d = null;
+                    view.invalidate();
+                    lVar.f = null;
                     break;
                 }
                 break;
             case 2:
-                ka2 ka2Var = (ka2) obj;
-                EditTextBoldCursor editTextBoldCursor2 = (EditTextBoldCursor) view;
-                if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor2.length() == 0) {
-                    ImageView imageView = ka2Var.f;
-                    if (imageView != null) {
-                        imageView.callOnClick();
-                    }
+                yv1 yv1Var = (yv1) obj;
+                yv1Var.p9 = null;
+                yv1Var.u9 = null;
+                yv1Var.t9 = null;
+                yv1Var.G0.R = true;
+                yv1Var.F6(false, true, 0.0f);
+                rs1 rs1Var = yv1Var.e0;
+                if (rs1Var != null && rs1Var.getEditField() != null) {
+                    yv1Var.e0.getEditField().setAllowDrawCursor(true);
                     break;
                 }
                 break;
             case 3:
-                z34 z34Var = (z34) obj;
-                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && z34Var.isShowing()) {
-                    z34Var.dismiss();
+                wr1 wr1Var = (wr1) obj;
+                wr1Var.b = null;
+                yv1 yv1Var2 = wr1Var.x;
+                yv1Var2.p9 = null;
+                yv1Var2.u9 = null;
+                yv1Var2.t9 = null;
+                yv1Var2.G0.R = true;
+                if (yv1Var2.q9) {
+                    yv1Var2.F6(false, true, 0.0f);
+                } else {
+                    yv1Var2.q9 = true;
+                }
+                rs1 rs1Var2 = yv1Var2.e0;
+                if (rs1Var2 != null && rs1Var2.getEditField() != null) {
+                    yv1Var2.e0.getEditField().setAllowDrawCursor(true);
                     break;
                 }
                 break;
             case 4:
-                rg8 rg8Var = (rg8) obj;
-                if (i == 67 && rg8Var.c0[2].length() == 0) {
-                    rg8Var.c0[1].requestFocus();
-                    EditTextBoldCursor editTextBoldCursor3 = rg8Var.c0[1];
-                    editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                    rg8Var.c0[1].dispatchKeyEvent(keyEvent);
-                    break;
-                }
+                g9 g9Var = (g9) obj;
+                g9Var.l();
+                g9Var.a = false;
+                break;
+            case 5:
+                ((t56) obj).x1.d();
+                break;
+            case 6:
+                ((y58) obj).o1.d();
                 break;
             default:
-                px8 px8Var = (px8) obj;
-                EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
-                if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor4.length() == 0) {
-                    ImageView imageView2 = px8Var.f;
-                    if (imageView2 != null) {
-                        imageView2.callOnClick();
-                    }
-                    break;
-                }
+                psf psfVar = (psf) obj;
+                psfVar.getViewTreeObserver().removeOnGlobalLayoutListener(psfVar.L);
+                psfVar.getViewTreeObserver().removeOnScrollChangedListener(psfVar.M);
                 break;
         }
-        return true;
     }
 }

@@ -1,89 +1,39 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class jy8 {
-    public static int a(hh7 hh7Var) {
-        if (hh7Var.D == 17) {
-            TLRPC.Message message = hh7Var.k;
-            int i = hh7Var.K1;
-            TLRPC.MessageMedia r1 = hh7.r1(message);
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(r1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(r1) : null);
-            if (tL_messageMediaPoll != null) {
-                TLRPC.Poll poll = tL_messageMediaPoll.poll;
-                int i2 = poll.closed ? 8 : 0;
-                if (poll.subscribers_only) {
-                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    TLRPC.Chat O0 = wp7.w1(i).O0(Long.valueOf(-(messageFwdHeader != null ? cm3.n(messageFwdHeader.from_id) : hh7.E0(hh7Var.k))));
-                    if (O0 != null) {
-                        if (O0.left || O0.kicked) {
-                            i2 |= 1;
-                        }
-                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
-                        if ((messageFwdHeader2 != null ? messageFwdHeader2.date : message.date) - O0.date < 86400) {
-                            i2 |= 2;
-                        }
-                    }
-                }
-                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
-                if (arrayList == null || arrayList.isEmpty()) {
-                    return i2;
-                }
-                return !tL_messageMediaPoll.poll.countries_iso2.contains(wp7.w1(i).r4.f0.f) ? i2 | 4 : i2;
-            }
-        }
-        return 0;
+public final /* synthetic */ class jy8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qzc b;
+
+    public /* synthetic */ jy8(qzc qzcVar, byte b) {
+        this.a = b;
+        this.b = qzcVar;
     }
 
-    public static SpannableStringBuilder b(int i, hh7 hh7Var) {
-        if (hh7Var.D == 17) {
-            TLRPC.Message message = hh7Var.k;
-            int i2 = hh7Var.K1;
-            TLRPC.MessageMedia r1 = hh7.r1(message);
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(r1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(r1) : null);
-            if (tL_messageMediaPoll != null) {
-                if (wzf.a(i, 4)) {
-                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
-                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        String str = arrayList2.get(i3);
-                        i3++;
-                        String str2 = str;
-                        String i0 = oo6.i0(2131750439, str2);
-                        if (!TextUtils.isEmpty(i0)) {
-                            str2 = i0;
-                        }
-                        arrayList.add(str2);
-                    }
-                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
-                    if (arrayList.size() == 1) {
-                        return an.X2(oo6.a0(null, null, z ? 2131746681 : 2131746678, arrayList.get(0)));
-                    }
-                    StringBuffer stringBuffer = new StringBuffer();
-                    for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
-                        if (stringBuffer.length() > 0) {
-                            stringBuffer.append(", ");
-                        }
-                        stringBuffer.append((String) arrayList.get(i4));
-                    }
-                    return an.X2(oo6.a0(null, null, z ? 2131746680 : 2131746677, stringBuffer, w50.g(1, arrayList)));
-                }
-                if (wzf.a(i, 1)) {
-                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    return an.X2(oo6.a0(null, null, 2131746682, cm3.t(wp7.w1(i2).O0(Long.valueOf(-(messageFwdHeader != null ? cm3.n(messageFwdHeader.from_id) : hh7.E0(hh7Var.k)))))));
-                }
-                if (wzf.a(i, 2)) {
-                    return an.X2(oo6.M0(2131746679, null));
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qzc qzcVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                nm.g("@" + n6f.p(qzcVar));
+                break;
+            case 1:
+                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
+                break;
+            case 2:
+                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
+                break;
+            default:
+                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
+                break;
         }
-        return null;
     }
 }

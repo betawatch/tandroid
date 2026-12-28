@@ -1,99 +1,174 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n07 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ m28 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class n07 extends e27 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public j17 o;
+    public final /* synthetic */ r07 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final av6 m = new av6(this, 4);
+    public int n = -1;
 
-    public /* synthetic */ n07(m28 m28Var, int i, int i2, byte b) {
-        this.a = b;
-        this.d = m28Var;
-        this.b = i;
-        this.c = i2;
+    public n07(r07 r07Var, MediaRouter2.RoutingController routingController, String str) {
+        this.p = r07Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = r07.n(routingController);
+        this.h = n;
+        this.i = n == null ? null : new Messenger(new c1(this));
+        this.k = new Handler(Looper.getMainLooper());
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        m28 m28Var = this.d;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                an.h3(new z11(m28Var, this.b, (Object) tL_error, (Object) tLObject, this.c, (byte) 2));
-                break;
-            case 1:
-                wp7 wp7Var = (wp7) m28Var;
-                LongSparseIntArray longSparseIntArray = wp7Var.U0;
-                int i = 0;
-                if (tL_error == null) {
-                    woc wocVar = (woc) tLObject;
-                    if (wocVar instanceof apc) {
-                        an.h3(new ts1((Object) wp7Var, (Object) wocVar, this.b, this.c, (byte) 7));
-                        break;
-                    } else {
-                        if (wocVar instanceof zoc) {
-                            TLRPC.TL_updates_state tL_updates_state = wocVar.intermediate_state;
-                            wp7Var.a1(tL_updates_state.pts, tL_updates_state.date, tL_updates_state.qts, true);
-                        }
-                        dv6 dv6Var = new dv6();
-                        dv6 dv6Var2 = new dv6();
-                        for (int i2 = 0; i2 < wocVar.users.size(); i2++) {
-                            TLRPC.User user = wocVar.users.get(i2);
-                            dv6Var.k(user.id, user);
-                        }
-                        for (int i3 = 0; i3 < wocVar.chats.size(); i3++) {
-                            TLRPC.Chat chat = wocVar.chats.get(i3);
-                            dv6Var2.k(chat.id, chat);
-                        }
-                        ArrayList arrayList = new ArrayList();
-                        if (!wocVar.other_updates.isEmpty()) {
-                            while (i < wocVar.other_updates.size()) {
-                                p8c p8cVar = wocVar.other_updates.get(i);
-                                if (p8cVar instanceof kbc) {
-                                    arrayList.add((kbc) p8cVar);
-                                    wocVar.other_updates.remove(i);
-                                } else {
-                                    if (wp7.Z1(p8cVar) == 2) {
-                                        long W1 = wp7.W1(p8cVar);
-                                        int i4 = longSparseIntArray.get(W1);
-                                        if (i4 == 0 && (i4 = wp7Var.getMessagesStorage().P(W1)) != 0) {
-                                            longSparseIntArray.put(W1, i4);
-                                        }
-                                        if (i4 != 0 && wp7.X1(p8cVar) <= i4) {
-                                            wocVar.other_updates.remove(i);
-                                        }
-                                    }
-                                    i++;
-                                }
-                                i--;
-                                i++;
-                            }
-                        }
-                        an.h3(new md7(wp7Var, wocVar, (byte) 3));
-                        wp7Var.getMessagesStorage().a.b(new i75((Object) wp7Var, (Object) wocVar, (Object) arrayList, (Object) dv6Var, (Object) dv6Var2, (byte) 23));
-                        break;
-                    }
-                } else {
-                    wp7Var.d2 = false;
-                    wp7Var.getConnectionsManager().setIsUpdating(false);
-                    lk4.b("received: isUpdating = false");
-                    break;
-                }
-                break;
-            default:
-                an.h3(new axa((t0b) m28Var, tL_error, this.b, this.c, tLObject, (byte) 0));
-                break;
+    @Override // f27
+    public final void d() {
+        this.g.release();
+    }
+
+    @Override // f27
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        av6 av6Var = this.m;
+        handler.removeCallbacks(av6Var);
+        handler.postDelayed(av6Var, 1000L);
+    }
+
+    @Override // f27
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        av6 av6Var = this.m;
+        handler.removeCallbacks(av6Var);
+        handler.postDelayed(av6Var, 1000L);
+    }
+
+    @Override // e27
+    public final void m(String str) {
+        if (str == null || str.isEmpty()) {
+            Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
+            return;
+        }
+        MediaRoute2Info o = this.p.o(str);
+        if (o == null) {
+            Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
+        } else {
+            this.g.selectRoute(o);
+        }
+    }
+
+    @Override // e27
+    public final void n(String str) {
+        if (str == null || str.isEmpty()) {
+            Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+            return;
+        }
+        MediaRoute2Info o = this.p.o(str);
+        if (o == null) {
+            Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
+        } else {
+            this.g.deselectRoute(o);
+        }
+    }
+
+    @Override // e27
+    public final void o(List list) {
+        if (list == null || list.isEmpty()) {
+            Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+            return;
+        }
+        String str = (String) list.get(0);
+        r07 r07Var = this.p;
+        MediaRoute2Info o = r07Var.o(str);
+        if (o != null) {
+            r07Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+    }
+
+    public final String p() {
+        j17 j17Var = this.o;
+        return j17Var != null ? j17Var.d() : this.g.getId();
+    }
+
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null || routingController.isReleased() || (messenger = this.h) == null) {
+            return;
+        }
+        int andIncrement = this.l.getAndIncrement();
+        Message obtain = Message.obtain();
+        obtain.what = 7;
+        obtain.arg1 = andIncrement;
+        Bundle bundle = new Bundle();
+        bundle.putInt("volume", i);
+        bundle.putString("routeId", str);
+        obtain.setData(bundle);
+        obtain.replyTo = this.i;
+        try {
+            messenger.send(obtain);
+        } catch (DeadObjectException unused) {
+        } catch (RemoteException e) {
+            Log.e("MR2Provider", "Could not send control request to service.", e);
+        }
+    }
+
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null || routingController.isReleased() || (messenger = this.h) == null) {
+            return;
+        }
+        int andIncrement = this.l.getAndIncrement();
+        Message obtain = Message.obtain();
+        obtain.what = 8;
+        obtain.arg1 = andIncrement;
+        Bundle bundle = new Bundle();
+        bundle.putInt("volume", i);
+        bundle.putString("routeId", str);
+        obtain.setData(bundle);
+        obtain.replyTo = this.i;
+        try {
+            messenger.send(obtain);
+        } catch (DeadObjectException unused) {
+        } catch (RemoteException e) {
+            Log.e("MR2Provider", "Could not send control request to service.", e);
         }
     }
 }

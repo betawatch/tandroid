@@ -1,43 +1,59 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class cl8 implements ne7 {
-    public final /* synthetic */ fm8 a;
+public final class cl8 extends vab {
+    private final Path w0;
+    public boolean x0;
+    public final sn y0;
+    public final /* synthetic */ PhotoViewer z0;
 
-    public cl8(fm8 fm8Var) {
-        this.a = fm8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cl8(PhotoViewer photoViewer) {
+        super(photoViewer.r5, photoViewer.I, photoViewer.z2, photoViewer.f0);
+        this.z0 = photoViewer;
+        this.w0 = new Path();
+        this.y0 = new sn(this, 0L, 420L, h63.h);
     }
 
-    @Override // ne7
-    public final void C0(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.F1.E1(i, i2, charSequence, z);
+    public final void m(boolean z, boolean z2) {
+        this.x0 = z;
+        if (!z2) {
+            this.y0.g(z, true);
+        }
+        invalidate();
     }
 
-    @Override // ne7
-    public final void L0(String str) {
-        yk8 yk8Var = this.a.F1;
-        yk8Var.b0();
-        yk8Var.Y0.d(str);
+    @Override // vab, v61, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.w0.rewind();
+        this.w0.addRoundRect(this.q0, nm.M(this.u0), nm.M(this.u0), Path.Direction.CW);
+        canvas.clipPath(this.w0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.z0;
+        if (this == photoViewer.x5 || this == photoViewer.y5) {
+            canvas.translate(-photoViewer.w5.getX(), -photoViewer.w5.getY());
+        }
+        photoViewer.P(canvas, this.p0, -13948117, 855638016, false, true, false);
+        float e = this.y0.e(this.x0);
+        if (e > 0.0f) {
+            canvas.drawColor(aje.q1(e, -1));
+        }
+        setTextColor(ro2.f(e, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
-    @Override // ne7
-    public final Paint.FontMetricsInt W() {
-        return this.a.F1.getEditField().getPaint().getFontMetricsInt();
-    }
-
-    @Override // ne7
-    public final void j0(TLRPC.TL_document tL_document, String str, Object obj) {
-        fm8 fm8Var = this.a;
-        dl.X(fm8Var.g2, fm8Var.f1, 1, new bx0(this, tL_document, str, obj, (byte) 14));
-    }
-
-    @Override // ne7
-    public final void w(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        fm8 fm8Var = this.a;
-        dl.X(fm8Var.g2, fm8Var.f1, 1, new k62(this, botInlineResult, z, i, (byte) 1));
+    @Override // android.view.View
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.w0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

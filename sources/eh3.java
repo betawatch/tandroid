@@ -1,59 +1,159 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.lang.reflect.Array;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class eh3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ kh3 c;
+public abstract class eh3 {
+    public static final Object[] a = new Object[0];
 
-    public /* synthetic */ eh3(kh3 kh3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = kh3Var;
-        this.b = arrayList;
+    public static void a(ne neVar, ne neVar2) {
+        boolean J;
+        int[] iArr = {0};
+        do {
+            J = neVar.J(iArr[0]);
+            iArr[0] = iArr[0] + 1;
+            int Q = neVar.Q(iArr, 2);
+            if (Q == 0) {
+                int i = ((iArr[0] + 7) & (-8)) / 8;
+                int E = (neVar.E(i) & 255) + ((neVar.E(i + 1) & 255) << 8);
+                int i2 = i + 4;
+                neVar2.getClass();
+                byte[] array = ((ByteBuffer) neVar.c).array();
+                int capacity = ((ByteBuffer) neVar2.c).capacity();
+                int i3 = neVar2.b + E;
+                if (capacity < i3) {
+                    neVar2.u(i3 + 1024);
+                }
+                ((ByteBuffer) neVar2.c).put(array, i2, E);
+                neVar2.b += E;
+                iArr[0] = (i2 + E) << 3;
+            } else if (Q == 1) {
+                b(neVar, iArr, neVar2, to4.e, oo4.e);
+            } else {
+                if (Q != 2) {
+                    throw new y50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", eh3.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                ur[] urVarArr = new ur[2];
+                fh3.d(neVar, iArr, urVarArr);
+                b(neVar, iArr, neVar2, urVarArr[0], urVarArr[1]);
+            }
+            if (neVar.b <= iArr[0] / 8) {
+                J = true;
+            }
+        } while (!J);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        kh3 kh3Var = this.c;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    jh3 jh3Var = (jh3) obj;
-                    kh3Var.C(jh3Var.a, jh3Var);
-                    kh3Var.w.add(jh3Var);
+    public static void b(ne neVar, int[] iArr, ne neVar2, ur urVar, ur urVar2) {
+        while (true) {
+            int q = urVar.q(neVar, iArr);
+            if (q == 256) {
+                return;
+            }
+            if (q < 0 || q > 255) {
+                int e = fh3.e(neVar, iArr, q);
+                int c = fh3.c(neVar, iArr, urVar2);
+                int i = neVar2.b;
+                byte[] bArr = new byte[e];
+                int i2 = i - c;
+                int i3 = 0;
+                int i4 = i2;
+                while (i3 < e) {
+                    if (i <= i4) {
+                        i4 = i2;
+                    }
+                    bArr[i3] = neVar2.E(i4);
+                    i3++;
+                    i4++;
                 }
-                arrayList.clear();
-                kh3Var.u.remove(arrayList);
-                break;
-            default:
-                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((qo9) arrayList.get(size2)).b());
-                }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    qo9 qo9Var = (qo9) arrayList.get(size3);
-                    View view = qo9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    kh3Var.y.add(qo9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(kh3Var.h()).setStartDelay((qo9Var.b() - i2) * kh3Var.D).setInterpolator(kh3Var.h);
-                    animate.setUpdateListener(new ch3(kh3Var, qo9Var, (byte) 1));
-                    animate.setListener(new fh3(kh3Var, qo9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                kh3Var.t.remove(arrayList);
-                break;
+                neVar2.P(bArr);
+            } else {
+                neVar2.O(q);
+            }
         }
+    }
+
+    public static final Object[] c(Collection collection) {
+        int size = collection.size();
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                Object[] objArr = new Object[size];
+                int i = 0;
+                while (true) {
+                    int i2 = i + 1;
+                    objArr[i] = it.next();
+                    if (i2 >= objArr.length) {
+                        if (!it.hasNext()) {
+                            return objArr;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr = Arrays.copyOf(objArr, i3);
+                    } else if (!it.hasNext()) {
+                        return Arrays.copyOf(objArr, i2);
+                    }
+                    i = i2;
+                }
+            }
+        }
+        return a;
+    }
+
+    public static final Object[] d(Collection collection, Object[] objArr) {
+        Object[] objArr2;
+        int size = collection.size();
+        int i = 0;
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                if (size <= objArr.length) {
+                    objArr2 = objArr;
+                } else {
+                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
+                    newInstance.getClass();
+                    objArr2 = (Object[]) newInstance;
+                }
+                while (true) {
+                    int i2 = i + 1;
+                    objArr2[i] = it.next();
+                    if (i2 >= objArr2.length) {
+                        if (!it.hasNext()) {
+                            return objArr2;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr2 = Arrays.copyOf(objArr2, i3);
+                    } else if (!it.hasNext()) {
+                        if (objArr2 != objArr) {
+                            return Arrays.copyOf(objArr2, i2);
+                        }
+                        objArr[i2] = null;
+                        return objArr;
+                    }
+                    i = i2;
+                }
+            } else if (objArr.length > 0) {
+                objArr[0] = null;
+            }
+        } else if (objArr.length > 0) {
+            objArr[0] = null;
+            return objArr;
+        }
+        return objArr;
     }
 }

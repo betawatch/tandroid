@@ -1,115 +1,247 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF0' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class dj4 {
-    public static final dj4 b;
-    public static final dj4 c;
-    public static final dj4[] d;
-    public static final /* synthetic */ dj4[] e;
-    public final byte a;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    dj4 EF0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class dj4 extends jf9 {
+    public final /* synthetic */ ej4 c;
 
-    static {
-        w76 w76Var = w76.f;
-        dj4 dj4Var = new dj4("DOUBLE", 0, 0, 1, w76Var);
-        w76 w76Var2 = w76.e;
-        dj4 dj4Var2 = new dj4("FLOAT", 1, 1, 1, w76Var2);
-        w76 w76Var3 = w76.d;
-        dj4 dj4Var3 = new dj4("INT64", 2, 2, 1, w76Var3);
-        dj4 dj4Var4 = new dj4("UINT64", 3, 3, 1, w76Var3);
-        w76 w76Var4 = w76.c;
-        dj4 dj4Var5 = new dj4("INT32", 4, 4, 1, w76Var4);
-        dj4 dj4Var6 = new dj4("FIXED64", 5, 5, 1, w76Var3);
-        dj4 dj4Var7 = new dj4("FIXED32", 6, 6, 1, w76Var4);
-        w76 w76Var5 = w76.h;
-        dj4 dj4Var8 = new dj4("BOOL", 7, 7, 1, w76Var5);
-        w76 w76Var6 = w76.n;
-        dj4 dj4Var9 = new dj4("STRING", 8, 8, 1, w76Var6);
-        w76 w76Var7 = w76.w;
-        dj4 dj4Var10 = new dj4("MESSAGE", 9, 9, 1, w76Var7);
-        w76 w76Var8 = w76.r;
-        dj4 dj4Var11 = new dj4("BYTES", 10, 10, 1, w76Var8);
-        dj4 dj4Var12 = new dj4("UINT32", 11, 11, 1, w76Var4);
-        w76 w76Var9 = w76.s;
-        dj4 dj4Var13 = new dj4("ENUM", 12, 12, 1, w76Var9);
-        dj4 dj4Var14 = new dj4("SFIXED32", 13, 13, 1, w76Var4);
-        dj4 dj4Var15 = new dj4("SFIXED64", 14, 14, 1, w76Var3);
-        dj4 dj4Var16 = new dj4("SINT32", 15, 15, 1, w76Var4);
-        dj4 dj4Var17 = new dj4("SINT64", 16, 16, 1, w76Var3);
-        dj4 dj4Var18 = new dj4("GROUP", 17, 17, 1, w76Var7);
-        dj4 dj4Var19 = new dj4("DOUBLE_LIST", 18, 18, 2, w76Var);
-        dj4 dj4Var20 = new dj4("FLOAT_LIST", 19, 19, 2, w76Var2);
-        dj4 dj4Var21 = new dj4("INT64_LIST", 20, 20, 2, w76Var3);
-        dj4 dj4Var22 = new dj4("UINT64_LIST", 21, 21, 2, w76Var3);
-        dj4 dj4Var23 = new dj4("INT32_LIST", 22, 22, 2, w76Var4);
-        dj4 dj4Var24 = new dj4("FIXED64_LIST", 23, 23, 2, w76Var3);
-        dj4 dj4Var25 = new dj4("FIXED32_LIST", 24, 24, 2, w76Var4);
-        dj4 dj4Var26 = new dj4("BOOL_LIST", 25, 25, 2, w76Var5);
-        dj4 dj4Var27 = new dj4("STRING_LIST", 26, 26, 2, w76Var6);
-        dj4 dj4Var28 = new dj4("MESSAGE_LIST", 27, 27, 2, w76Var7);
-        dj4 dj4Var29 = new dj4("BYTES_LIST", 28, 28, 2, w76Var8);
-        dj4 dj4Var30 = new dj4("UINT32_LIST", 29, 29, 2, w76Var4);
-        dj4 dj4Var31 = new dj4("ENUM_LIST", 30, 30, 2, w76Var9);
-        dj4 dj4Var32 = new dj4("SFIXED32_LIST", 31, 31, 2, w76Var4);
-        dj4 dj4Var33 = new dj4("SFIXED64_LIST", 32, 32, 2, w76Var3);
-        dj4 dj4Var34 = new dj4("SINT32_LIST", 33, 33, 2, w76Var4);
-        dj4 dj4Var35 = new dj4("SINT64_LIST", 34, 34, 2, w76Var3);
-        dj4 dj4Var36 = new dj4("DOUBLE_LIST_PACKED", 35, 35, 3, w76Var);
-        b = dj4Var36;
-        dj4 dj4Var37 = new dj4("FLOAT_LIST_PACKED", 36, 36, 3, w76Var2);
-        dj4 dj4Var38 = new dj4("INT64_LIST_PACKED", 37, 37, 3, w76Var3);
-        dj4 dj4Var39 = new dj4("UINT64_LIST_PACKED", 38, 38, 3, w76Var3);
-        dj4 dj4Var40 = new dj4("INT32_LIST_PACKED", 39, 39, 3, w76Var4);
-        dj4 dj4Var41 = new dj4("FIXED64_LIST_PACKED", 40, 40, 3, w76Var3);
-        dj4 dj4Var42 = new dj4("FIXED32_LIST_PACKED", 41, 41, 3, w76Var4);
-        dj4 dj4Var43 = new dj4("BOOL_LIST_PACKED", 42, 42, 3, w76Var5);
-        dj4 dj4Var44 = new dj4("UINT32_LIST_PACKED", 43, 43, 3, w76Var4);
-        dj4 dj4Var45 = new dj4("ENUM_LIST_PACKED", 44, 44, 3, w76Var9);
-        dj4 dj4Var46 = new dj4("SFIXED32_LIST_PACKED", 45, 45, 3, w76Var4);
-        dj4 dj4Var47 = new dj4("SFIXED64_LIST_PACKED", 46, 46, 3, w76Var3);
-        dj4 dj4Var48 = new dj4("SINT32_LIST_PACKED", 47, 47, 3, w76Var4);
-        dj4 dj4Var49 = new dj4("SINT64_LIST_PACKED", 48, 48, 3, w76Var3);
-        c = dj4Var49;
-        e = new dj4[]{dj4Var, dj4Var2, dj4Var3, dj4Var4, dj4Var5, dj4Var6, dj4Var7, dj4Var8, dj4Var9, dj4Var10, dj4Var11, dj4Var12, dj4Var13, dj4Var14, dj4Var15, dj4Var16, dj4Var17, dj4Var18, dj4Var19, dj4Var20, dj4Var21, dj4Var22, dj4Var23, dj4Var24, dj4Var25, dj4Var26, dj4Var27, dj4Var28, dj4Var29, dj4Var30, dj4Var31, dj4Var32, dj4Var33, dj4Var34, dj4Var35, dj4Var36, dj4Var37, dj4Var38, dj4Var39, dj4Var40, dj4Var41, dj4Var42, dj4Var43, dj4Var44, dj4Var45, dj4Var46, dj4Var47, dj4Var48, dj4Var49, new dj4("GROUP_LIST", 49, 49, 2, w76Var7), new dj4("MAP", 50, 50, 4, w76.b)};
-        dj4[] values = values();
-        d = new dj4[values.length];
-        for (dj4 dj4Var50 : values) {
-            d[dj4Var50.a] = dj4Var50;
-        }
+    public dj4(ej4 ej4Var) {
+        this.c = ej4Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dj4(String str, int i, int i2, int i3, w76 w76Var) {
-        this.a = i2;
-        int F = g09.F(i3);
-        if (F == 1) {
-            Class cls = w76Var.a;
-        } else if (F == 3) {
-            Class cls2 = w76Var.a;
-        }
-        if (i3 == 1) {
-            w76Var.ordinal();
-        }
+    @Override // jf9
+    public final boolean D(kg9 kg9Var) {
+        return kg9Var.f == 4;
     }
 
-    public static dj4 valueOf(String str) {
-        return (dj4) Enum.valueOf(dj4.class, str);
+    @Override // of9
+    public final int b() {
+        return this.c.K;
     }
 
-    public static dj4[] values() {
-        return (dj4[]) e.clone();
+    @Override // of9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        ej4 ej4Var = this.c;
+        if (i == ej4Var.R || i == ej4Var.N) {
+            return 2;
+        }
+        if (i == ej4Var.L) {
+            return 3;
+        }
+        if (i < ej4Var.P || i >= ej4Var.Q) {
+            return (i == ej4Var.O || i == ej4Var.M) ? 5 : 0;
+        }
+        return 4;
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        String str;
+        String str2;
+        tub tubVar;
+        ej4 ej4Var = this.c;
+        ArrayList arrayList = ej4Var.f;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = ej4Var.d;
+        int i2 = kg9Var.f;
+        View view = kg9Var.a;
+        if (i2 == 0) {
+            ej4Var.T = (ri4) view;
+            ej4Var.t0();
+            return;
+        }
+        if (i2 == 2) {
+            jge jgeVar = (jge) view;
+            if (i != ej4Var.R) {
+                jgeVar.setFixedSize(12);
+                return;
+            }
+            jgeVar.setFixedSize(0);
+            if (tL_exportedChatlistInvite == null || arrayList.isEmpty()) {
+                jgeVar.setText(ki6.M0(2131750669, null));
+                return;
+            } else {
+                jgeVar.setText(ki6.M0(2131750670, null));
+                return;
+            }
+        }
+        if (i2 == 3) {
+            wi4 wi4Var = (wi4) view;
+            String str3 = tL_exportedChatlistInvite == null ? null : tL_exportedChatlistInvite.url;
+            TextView textView = wi4Var.n;
+            hua huaVar = wi4Var.c;
+            ImageView imageView = wi4Var.d;
+            yb ybVar = wi4Var.f;
+            yb ybVar2 = wi4Var.h;
+            wi4Var.s = str3;
+            if (str3 != null) {
+                if (str3.startsWith("http://")) {
+                    str3 = str3.substring(7);
+                }
+                if (str3.startsWith("https://")) {
+                    str3 = str3.substring(8);
+                }
+            }
+            huaVar.l(str3, false);
+            if (wi4Var.w != (str3 == null ? 0 : 1)) {
+                ValueAnimator valueAnimator = wi4Var.x;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    wi4Var.x = null;
+                }
+                float f = str3 != null ? 1.0f : 0.0f;
+                wi4Var.w = f;
+                vi4 vi4Var = wi4Var.e;
+                vi4Var.d = f;
+                vi4Var.invalidate();
+                ybVar.setAlpha(wi4Var.w);
+                ybVar2.setAlpha(wi4Var.w);
+                imageView.setAlpha(wi4Var.w);
+                wi4Var.n.setAlpha(1.0f - wi4Var.w);
+                huaVar.setAlpha(wi4Var.w);
+                wi4Var.b.setAlpha(1.0f - wi4Var.w);
+                if (str3 == null) {
+                    textView.setVisibility(0);
+                    imageView.setVisibility(8);
+                    ybVar.setVisibility(8);
+                    ybVar2.setVisibility(8);
+                    return;
+                }
+                textView.setVisibility(8);
+                imageView.setVisibility(0);
+                ybVar.setVisibility(0);
+                ybVar2.setVisibility(0);
+                return;
+            }
+            return;
+        }
+        if (i2 != 4) {
+            if (i2 == 5) {
+                fs4 fs4Var = (fs4) view;
+                if (fs4Var == ej4Var.S) {
+                    ej4Var.S = null;
+                }
+                if (i == ej4Var.M) {
+                    fs4Var.b(ki6.M0(2131748791, null), false);
+                    fs4Var.a("", null);
+                    return;
+                }
+                ej4Var.S = fs4Var;
+                if (tL_exportedChatlistInvite != null && !arrayList.isEmpty()) {
+                    ej4Var.s0(false);
+                    return;
+                } else {
+                    fs4Var.b(ki6.M0(2131750676, null), false);
+                    fs4Var.a("", null);
+                    return;
+                }
+            }
+            return;
+        }
+        qj5 qj5Var = (qj5) view;
+        Long l = (Long) ej4Var.h.get(i - ej4Var.P);
+        long longValue = l.longValue();
+        if (longValue >= 0) {
+            qzc b2 = ej4Var.getMessagesController().b2(l);
+            str = b2 != null ? n6f.r(b2) : null;
+            str2 = null;
+            tubVar = b2;
+        } else {
+            tub O0 = ej4Var.getMessagesController().O0(Long.valueOf(-longValue));
+            if (O0 != null) {
+                str = O0.title;
+                if (O0.participants_count != 0) {
+                    boolean V = pe2.V(O0);
+                    int i3 = O0.participants_count;
+                    if (V) {
+                        str2 = ki6.H(',', "Subscribers", i3);
+                        tubVar = O0;
+                    } else {
+                        str2 = ki6.H(',', "Members", i3);
+                        tubVar = O0;
+                    }
+                } else if (pe2.V(O0)) {
+                    str2 = ki6.N0("ChannelPublic");
+                    tubVar = O0;
+                } else {
+                    str2 = ki6.N0("MegaPublic");
+                    tubVar = O0;
+                }
+            } else {
+                str = null;
+                str2 = null;
+                tubVar = O0;
+            }
+        }
+        if (arrayList.contains(l)) {
+            qj5Var.setForbiddenCheck(false);
+            qj5Var.c(ej4Var.e.contains(l), false);
+        } else {
+            qj5Var.setForbiddenCheck(true);
+            qj5Var.c(false, false);
+            if (tubVar instanceof qzc) {
+                str2 = ((qzc) tubVar).bot ? ki6.M0(2131750694, null) : ki6.M0(2131750662, null);
+            } else if (tubVar instanceof tub) {
+                str2 = pe2.V(tubVar) ? ki6.M0(2131750692, null) : ki6.M0(2131750681, null);
+            }
+        }
+        qj5Var.setTag(l);
+        qj5Var.d(tubVar, str, str2);
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View view;
+        ej4 ej4Var = this.c;
+        View view2 = null;
+        if (i != 0) {
+            if (i == 2) {
+                view2 = new jge(ej4Var.getParentActivity());
+            } else if (i == 3) {
+                View cj4Var = new cj4(this, ej4Var.getParentActivity(), ej4Var);
+                cj4Var.setLayoutParams(new wf9(-1, -2));
+                cke.h(aje.X5, null, cj4Var);
+                view2 = cj4Var;
+            } else if (i == 4) {
+                View qj5Var = new qj5(ej4Var.getParentActivity(), 1, 0, false);
+                cke.h(aje.X5, null, qj5Var);
+                view = qj5Var;
+            } else if (i == 5) {
+                View fs4Var = new fs4(ej4Var.getParentActivity());
+                cke.h(aje.X5, null, fs4Var);
+                view = fs4Var;
+            }
+            return new ue9(view2);
+        }
+        Activity parentActivity = ej4Var.getParentActivity();
+        ri4 ri4Var = new ri4(parentActivity);
+        sa9 sa9Var = new sa9(parentActivity);
+        sa9Var.f(R.raw.folder_share, 90, 90, null);
+        sa9Var.setScaleType(ImageView.ScaleType.CENTER);
+        sa9Var.d();
+        sa9Var.setImportantForAccessibility(2);
+        ri4Var.addView(sa9Var, nqh.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+        vxa vxaVar = new vxa(parentActivity);
+        ri4Var.a = vxaVar;
+        cke.X(vxaVar, aje.v6, null);
+        vxaVar.setTextSize(1, 14.0f);
+        vxaVar.setGravity(17);
+        vxaVar.setLines(2);
+        ri4Var.addView(vxaVar, nqh.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+        view = ri4Var;
+        view2 = view;
+        return new ue9(view2);
     }
 }

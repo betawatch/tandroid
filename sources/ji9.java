@@ -1,9 +1,7 @@
 // default package
 
-import android.R;
-
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ji9 {
-    public static final int[] a = {R.attr.name, R.attr.id, R.attr.tag};
-    public static final int[] b = {R.attr.name, R.attr.tag};
+public interface ji9 {
+    void call();
 }

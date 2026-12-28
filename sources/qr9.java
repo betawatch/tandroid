@@ -1,51 +1,255 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qr9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ ege c;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ qr9(tfb tfbVar, boolean[] zArr, ege egeVar) {
-        this.a = (byte) 2;
-        this.b = zArr;
-        this.c = egeVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qr9 implements uv7 {
+    public int H;
+    public volatile String I;
+    public String J;
+    public p3c K;
+    public boolean L;
+    public final int a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final TLRPC.Document r;
+    public final pr9 s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+
+    public qr9(int i, String str, boolean z, int i2, int i3, int i4, zp9 zp9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = z;
+        this.d = false;
+        this.e = false;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = null;
+        this.s = zp9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ege egeVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0] && egeVar != null) {
-                    zArr[0] = true;
-                    egeVar.a(Boolean.FALSE);
-                    break;
+    public final void a(String str) {
+        if (this.x || this.y) {
+            return;
+        }
+        this.I = str;
+        yv7 f = yv7.f(this.a);
+        f.a(this, yv7.W1);
+        f.a(this, yv7.X1);
+        f.a(this, yv7.Y1);
+        og4.I(this.a).k0(false, this.c ? 33554432 : this.d ? ConnectionsManager.FileTypeAudio : this.e ? 67108864 : 16777216, this.I, (this.c || this.d || this.e) ? false : true);
+    }
+
+    public final void b() {
+        if (this.y || this.x) {
+            return;
+        }
+        this.x = true;
+        try {
+            if (this.I != null) {
+                og4.I(this.a).b(this.I, false);
+            }
+        } catch (Throwable unused) {
+        }
+        if (this.H != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.H, true);
+            this.H = 0;
+        }
+        e();
+    }
+
+    public final void c(p3c p3cVar, p3c p3cVar2) {
+        String str;
+        l4e l4eVar = new l4e();
+        l4eVar.peer = new y5c();
+        if (this.c) {
+            TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+            tL_inputMediaUploadedDocument.file = p3cVar;
+            tL_inputMediaUploadedDocument.mime_type = "video/mp4";
+            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+            tL_documentAttributeVideo.supports_streaming = true;
+            tL_documentAttributeVideo.duration = this.n;
+            tL_documentAttributeVideo.w = this.f;
+            tL_documentAttributeVideo.h = this.h;
+            tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
+            l4eVar.media = tL_inputMediaUploadedDocument;
+        } else {
+            boolean z = this.d;
+            boolean z2 = this.e;
+            if (z || z2) {
+                TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument2 = new TLRPC.TL_inputMediaUploadedDocument();
+                tL_inputMediaUploadedDocument2.file = p3cVar;
+                TLRPC.Document document = this.r;
+                if (z2) {
+                    str = "application/octet-stream";
+                } else if (document == null || (str = document.mime_type) == null) {
+                    str = "audio/mpeg";
                 }
-                break;
-            case 1:
-                if (!zArr[0] && egeVar != null) {
-                    zArr[0] = true;
-                    egeVar.a(Boolean.TRUE);
+                tL_inputMediaUploadedDocument2.mime_type = str;
+                if (document != null) {
+                    if (z2) {
+                        ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
+                            i++;
+                            TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                            if (documentAttribute2 instanceof TLRPC.TL_documentAttributeFilename) {
+                                tL_inputMediaUploadedDocument2.attributes.add(documentAttribute2);
+                            }
+                        }
+                    } else {
+                        tL_inputMediaUploadedDocument2.attributes.addAll(document.attributes);
+                    }
                 }
-                an.i3(new i07((byte) 17), 220L);
-                break;
-            default:
-                if (!zArr[0] && egeVar != null) {
-                    egeVar.a("cancelled");
-                    zArr[0] = true;
-                    break;
+                if (z2) {
+                    tL_inputMediaUploadedDocument2.force_file = true;
+                    if (p3cVar2 != null) {
+                        tL_inputMediaUploadedDocument2.thumb = p3cVar2;
+                        tL_inputMediaUploadedDocument2.flags |= 4;
+                    }
                 }
-                break;
+                l4eVar.media = tL_inputMediaUploadedDocument2;
+            } else {
+                TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+                tL_inputMediaUploadedPhoto.file = p3cVar;
+                l4eVar.media = tL_inputMediaUploadedPhoto;
+            }
+        }
+        this.H = ConnectionsManager.getInstance(this.a).sendRequest(l4eVar, new wj5(this, (byte) 25));
+    }
+
+    public final void d() {
+        int i;
+        int i2;
+        if (this.w || this.x || this.y) {
+            return;
+        }
+        byte b = 1;
+        this.w = true;
+        if (this.c) {
+            pr9 pr9Var = this.s;
+            int i3 = this.f;
+            if (i3 > 0 && (i2 = this.h) > 0) {
+                pr9Var.b(i3, i2);
+            }
+            a(this.b);
+            return;
+        }
+        if (this.e) {
+            Utilities.e.b(new nr9(this, (byte) 0));
+            return;
+        }
+        if (this.d) {
+            a(this.b);
+            return;
+        }
+        try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(this.b, options);
+            int i4 = options.outWidth;
+            if (i4 > 0 && (i = options.outHeight) > 0) {
+                this.s.b(i4, i);
+            }
+        } catch (Exception unused) {
+        }
+        Utilities.e.b(new nr9(this, b));
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        p3c p3cVar;
+        if (i2 != this.a || this.x || this.y) {
+            return;
+        }
+        String str = (String) objArr[0];
+        if (this.I == null || !this.I.equals(str)) {
+            return;
+        }
+        if (i == yv7.W1) {
+            p3c p3cVar2 = (p3c) objArr[1];
+            if (this.e && !this.L && !TextUtils.isEmpty(this.J)) {
+                this.K = p3cVar2;
+                this.L = true;
+                this.I = this.J;
+                og4.I(this.a).k0(false, 16777216, this.I, true);
+                return;
+            }
+            if (this.e && this.L) {
+                c(this.K, p3cVar2);
+                return;
+            } else {
+                c(p3cVar2, null);
+                return;
+            }
+        }
+        if (i == yv7.X1) {
+            if (this.e && this.L && (p3cVar = this.K) != null) {
+                c(p3cVar, null);
+                return;
+            }
+            this.y = true;
+            e();
+            this.s.a();
+            return;
+        }
+        if (i == yv7.Y1) {
+            long longValue = ((Long) objArr[1]).longValue();
+            long longValue2 = ((Long) objArr[2]).longValue();
+            pr9 pr9Var = this.s;
+            if (this.L) {
+                return;
+            }
+            pr9Var.g(longValue2 > 0 ? longValue / longValue2 : 0.0f);
         }
     }
 
-    public /* synthetic */ qr9(byte b, ege egeVar, boolean[] zArr) {
-        this.a = b;
-        this.b = zArr;
-        this.c = egeVar;
+    public final void e() {
+        yv7 f = yv7.f(this.a);
+        f.n(this, yv7.W1);
+        f.n(this, yv7.X1);
+        f.n(this, yv7.Y1);
+    }
+
+    public qr9(int i, String str, TLRPC.Document document, yp9 yp9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = false;
+        this.d = true;
+        this.e = false;
+        this.f = 0;
+        this.h = 0;
+        this.n = 0;
+        this.r = document;
+        this.s = yp9Var;
+    }
+
+    public qr9(int i, String str, TLRPC.Document document, xp9 xp9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = false;
+        this.d = false;
+        this.e = true;
+        this.f = 0;
+        this.h = 0;
+        this.n = 0;
+        this.r = document;
+        this.s = xp9Var;
     }
 }

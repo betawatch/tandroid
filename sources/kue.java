@@ -1,39 +1,35 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kue implements ve, cge, dge {
-    public final /* synthetic */ bwe a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kue extends ag9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uue b;
 
-    public /* synthetic */ kue(bwe bweVar) {
-        this.a = bweVar;
+    public /* synthetic */ kue(uue uueVar, byte b) {
+        this.a = b;
+        this.b = uueVar;
     }
 
-    @Override // dge
-    public final Boolean e(zae zaeVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.k0(zaeVar, view));
-    }
-
-    @Override // cge
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((zae) obj, (View) obj2);
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        bwe bweVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            bweVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            lk4.g(e, true);
+    @Override // ag9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        iu3 iu3Var;
+        byte b = this.a;
+        uue uueVar = this.b;
+        switch (b) {
+            case 0:
+                uueVar.H0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (iu3Var = uueVar.l1) != null) {
+                    iu3Var.f(i, i2);
+                    uueVar.G0();
+                    break;
+                }
+                break;
         }
     }
 }

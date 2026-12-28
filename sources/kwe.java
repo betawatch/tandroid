@@ -1,54 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class kwe extends ip {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ nwe w;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kwe implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mwe b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kwe(nwe nweVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = nweVar;
+    public /* synthetic */ kwe(mwe mweVar, byte b) {
+        this.a = b;
+        this.b = mweVar;
     }
 
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // ip, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        byte b2 = 29;
-        nwe nweVar = this.w;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mwe mweVar = this.b;
         switch (b) {
             case 0:
-                float c = getDrawable().c();
-                float a = nweVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, nweVar.c0 / c) : 1.0f) - a) * nweVar.b0) + a;
-                nweVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float f = (1.0f - nweVar.b0) * nweVar.k0.f(false, nweVar.i0);
-                hp drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                nweVar.c(f, new tjd(drawable, b2), new pse(this, canvas, (byte) 12));
-                canvas.restoreToCount(save);
+                mweVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mweVar.h();
+                mweVar.g();
                 break;
             default:
-                float f2 = (1.0f - nweVar.b0) * nweVar.k0.f(false, nweVar.i0);
-                hp drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                nweVar.c(f2, new tjd(drawable2, b2), new pse(this, canvas, (byte) 13));
+                mweVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                mweVar.h.invalidate();
                 break;
         }
     }

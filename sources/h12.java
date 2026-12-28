@@ -1,32 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class h12 extends qx1 {
-    public boolean je;
-    public final /* synthetic */ TLRPC.User ke;
-    public final /* synthetic */ TLRPC.User le;
-    public final /* synthetic */ long me;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h12 implements a8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h12(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.ke = user;
-        this.le = user2;
-        this.me = j;
+    public /* synthetic */ h12(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    @Override // qx1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.je) {
-            return;
+    @Override // a8f
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                v22 v22Var = (v22) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                x12 x12Var = v22Var.b2;
+                x12Var.setText(charSequence);
+                x12Var.A(charSequence.length(), charSequence.length());
+                v22Var.H0();
+                break;
+            case 1:
+                v22 v22Var2 = (v22) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                v12 v12Var = v22Var2.Q1;
+                v12Var.setText(charSequence2);
+                v12Var.A(charSequence2.length(), charSequence2.length());
+                v22Var2.H0();
+                break;
+            default:
+                id1 id1Var = (id1) callback;
+                zc1 zc1Var = id1Var.f;
+                zc1Var.setText((CharSequence) obj);
+                zc1Var.l();
+                zc1Var.m(true);
+                xc1 xc1Var = id1Var.g0;
+                nm.r(xc1Var);
+                xc1Var.run();
+                break;
         }
-        this.je = true;
-        w51.b0(this).I(R.raw.contact_check, oo6.a0(null, null, 2131751662, nee.r(this.ke)), an.S2(oo6.a0(null, null, 2131751663, nee.r(this.le)), -1, 0, new hv(this, this.me, (byte) 6), null)).j();
     }
 }

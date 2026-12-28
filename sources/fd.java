@@ -1,109 +1,91 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RuntimeShader;
+import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fd extends hc {
-    public final bd H;
-    public String I;
-    public final ArrayList J;
-    public String K;
-    public String L;
-    public boolean M;
-    public boolean N;
-    public int O;
-    public String P;
-    public final ArrayList Q;
-    public String R;
-    public boolean S;
-    public final ArrayList T;
-    public final b1 U;
-    public final ArrayList V;
-    public final qc y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract class fd implements jtf {
+    public final Paint a;
+    public final RuntimeShader b;
+    public final wka c;
+    public final float[] d;
+    public final Matrix e;
+    public final Matrix f;
+    public boolean h;
 
-    public fd(int i, View view, iq2 iq2Var, bqd bqdVar) {
-        super(i, view, iq2Var, bqdVar);
-        this.J = new ArrayList();
-        this.K = "";
-        this.O = -1;
-        this.Q = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new b1(this, (byte) 8);
-        this.V = new ArrayList();
-        this.y = qc.c(i);
-        bd bdVar = new bd(this, view.getContext());
-        this.H = bdVar;
-        this.f.a(bdVar, hyg.o(q28.m4, -2));
+    public fd(String str) {
+        Paint paint = new Paint();
+        this.a = paint;
+        this.c = new wka(Shader.TileMode.REPEAT);
+        this.d = new float[4];
+        this.e = new Matrix();
+        this.f = new Matrix();
+        RuntimeShader b = ed.b(str);
+        this.b = b;
+        paint.setShader(b);
     }
 
-    public static tgc e(String str, ArrayList arrayList) {
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (TextUtils.equals(((tgc) arrayList.get(i)).id, str)) {
-                return (tgc) arrayList.get(i);
-            }
+    public final void a(Canvas canvas, xsf xsfVar) {
+        int i = xsfVar.a;
+        Paint paint = this.a;
+        if (i >= 255) {
+            paint.setXfermode(ld.a);
+            paint.setAlpha(yv7.d4);
+        } else {
+            paint.setXfermode(null);
+            paint.setAlpha(xsfVar.a);
         }
-        return null;
+        canvas.drawRect(xsfVar.b, paint);
     }
 
-    @Override // cf7
-    public final int getMenuAnchorTint() {
-        int i = yc.h;
-        return fqd.q1(0.06f, fqd.u0(fqd.Fe, this.d));
+    public final boolean b(xsf xsfVar) {
+        boolean z = this.h;
+        Matrix matrix = this.f;
+        if (z && matrix.equals(xsfVar.c)) {
+            return false;
+        }
+        this.h = true;
+        matrix.set(xsfVar.c);
+        return true;
     }
 
-    @Override // cf7
-    public final int getMenuDimAlpha() {
-        return 51;
+    public final void c(String str, wka wkaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (wkaVar.c(bitmap) || z) {
+            wkaVar.d.setLocalMatrix(matrix);
+            this.b.setInputBuffer(str, wkaVar.d);
+        }
     }
 
-    public final void o(boolean z) {
-        String str;
-        bd bdVar = this.H;
-        byte b = 0;
-        if (z) {
-            an.r(this.U);
-            if (this.O >= 0) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.O, true);
-                this.O = -1;
+    public final void d(xsf xsfVar) {
+        Bitmap bitmap = xsfVar.k;
+        Matrix matrix = xsfVar.d;
+        wka wkaVar = this.c;
+        boolean c = wkaVar.c(bitmap);
+        Matrix matrix2 = this.e;
+        if (c || !matrix2.equals(matrix)) {
+            matrix2.set(matrix);
+            wkaVar.d.setLocalMatrix(matrix);
+            float[] fArr = this.d;
+            wka.d(matrix, fArr);
+            boolean z = false;
+            if (wka.a(fArr[0]) && wka.a(fArr[1])) {
+                z = true;
             }
-            ArrayList arrayList = this.J;
-            arrayList.clear();
-            this.L = null;
-            this.M = false;
-            this.N = false;
-            if (TextUtils.isEmpty(this.K)) {
-                ArrayList arrayList2 = this.Q;
-                if (!arrayList2.isEmpty()) {
-                    arrayList.addAll(arrayList2);
-                    this.L = this.R;
-                    this.M = this.S;
-                    bdVar.c();
-                    return;
+            if (wkaVar.c != z) {
+                wkaVar.c = z;
+                BitmapShader bitmapShader = wkaVar.d;
+                if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
+                    bitmapShader.setFilterMode(z ? 1 : 2);
                 }
             }
+            this.b.setInputBuffer("shaderPattern", wkaVar.d);
         }
-        if (this.N || this.M || (str = this.I) == null) {
-            return;
-        }
-        this.N = true;
-        String str2 = this.K;
-        String str3 = this.L;
-        ui2 ui2Var = new ui2((Object) this, (Object) str2, (byte) 2);
-        qc qcVar = this.y;
-        qcVar.getClass();
-        juc jucVar = new juc();
-        jucVar.provider = str;
-        if (TextUtils.isEmpty(str2)) {
-            str2 = null;
-        }
-        jucVar.query = str2;
-        jucVar.offset = TextUtils.isEmpty(str3) ? null : str3;
-        jucVar.limit = 20;
-        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(jucVar, new oc(b), ui2Var);
-        bdVar.c();
     }
 }

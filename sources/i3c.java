@@ -1,34 +1,53 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum i3c implements TLEnum {
-    a(941870144),
-    b(-786326563),
-    c(-698740276),
-    d(-1107622874),
-    e(-1529000952),
-    f(-1111124044),
-    h(-88417185),
-    n(55761658),
-    r(-610373422),
-    s(1461304012),
-    w(1304334886),
-    x(-512548031),
-    y(1335282456),
-    H(-1360618136);
+public final class i3c extends h3c {
+    public final /* synthetic */ byte a;
 
-    private final int constructor;
-
-    i3c(int i) {
-        this.constructor = i;
+    public /* synthetic */ i3c(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputDocument";
+            default:
+                return "inputDocumentEmpty";
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.id = inputSerializedData.readInt64(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.file_reference = inputSerializedData.readByteArray(z);
+                break;
+            default:
+                super.readParams(inputSerializedData, z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(448771445);
+                outputSerializedData.writeInt64(this.id);
+                outputSerializedData.writeInt64(this.access_hash);
+                outputSerializedData.writeByteArray(this.file_reference);
+                break;
+            default:
+                outputSerializedData.writeInt32(1928391342);
+                break;
+        }
     }
 }

@@ -1,29 +1,35 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class zwe {
-    public final axe a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile ywe e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public zwe(axe axeVar, Surface surface, int i) {
-        this.a = axeVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zwe(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zwe.class != obj.getClass()) {
+            return false;
+        }
+        zwe zweVar = (zwe) obj;
+        return this.a == zweVar.a && this.c == zweVar.c && this.d == zweVar.d && Arrays.equals(this.b, zweVar.b);
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

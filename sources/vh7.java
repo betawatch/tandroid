@@ -1,86 +1,121 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vh7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ FrameLayout c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vh7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ vh7(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = z;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
+    public /* synthetic */ vh7(gj7 gj7Var, long j, int i, int i2, long j2, w9d w9dVar, boolean z, qo1 qo1Var) {
+        this.h = gj7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = w9dVar;
+        this.f = z;
+        this.r = qo1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
+    
+        if (0 == 0) goto L20;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.c;
-        byte b2 = 0;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
         switch (b) {
             case 0:
-                di7 di7Var = (di7) frameLayout;
-                Context context = (Context) obj3;
-                ii7 ii7Var = (ii7) obj2;
-                ii7 ii7Var2 = (ii7) obj;
-                ji7 ji7Var = di7Var.g0;
-                lh7 lh7Var = ji7Var.d;
-                if (!z) {
-                    new w51(ji7Var, ji7Var.J).Q(R.raw.star_premium_2, 36, an.S2(oo6.M0(2131750501, null), -1, 0, new th7(di7Var, context, b2), null)).j();
+                final gj7 gj7Var = (gj7) obj3;
+                final long j = this.c;
+                final int i = this.b;
+                final int i2 = this.e;
+                final w9d w9dVar = (w9d) obj2;
+                final qo1 qo1Var = (qo1) obj;
+                xl7 messagesStorage = gj7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                final ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                        }
+                        sQLiteCursor.dispose();
+                    } catch (Throwable th) {
+                        if (0 != 0) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    messagesStorage.p(e2, true);
                     break;
-                } else {
-                    boolean z2 = lh7Var.k;
-                    lh7Var.k = !z2;
-                    ji7Var.y = false;
-                    if (z2) {
-                        lh7Var.l = false;
-                        if (ii7Var != null) {
-                            ii7Var.a(false, true);
+                }
+                sQLiteCursor.dispose();
+                gj7Var.getMessagesStorage().T0(j, arrayList, false, true, 0, 0);
+                gj7Var.getMessagesStorage().X1(j, 0L, arrayList, null);
+                final long j2 = this.d;
+                final boolean z = this.f;
+                nm.h3(new Runnable() { // from class: yh7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        gj7 gj7Var2 = gj7.this;
+                        yv7 notificationCenter = gj7Var2.getNotificationCenter();
+                        long j3 = j2;
+                        notificationCenter.k(yv7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                        int i3 = w9dVar.offset;
+                        qo1 qo1Var2 = qo1Var;
+                        if (i3 > 0) {
+                            gj7Var2.b0(j, j3, i, i2, z, qo1Var2);
+                        } else {
+                            qo1Var2.run();
                         }
                     }
-                    ii7Var2.a(lh7Var.k, true);
-                    di7Var.i();
-                    di7Var.l(true);
-                    break;
-                }
+                });
+                return;
             default:
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj3;
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj2;
-                w66 w66Var = (w66) obj;
-                vxa vxaVar = ((la9) frameLayout).a;
-                if (z) {
-                    vxaVar.e.k(tL_starGiftCollection.collection_id, savedStarGift);
-                    w51.b0(vxaVar.a).R(savedStarGift.gift.getDocument(), an.X2(oo6.a0(null, null, 2131749914, hdb.s1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                } else {
-                    jfb jfbVar = vxaVar.e;
-                    int i = tL_starGiftCollection.collection_id;
-                    jfbVar.getClass();
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(savedStarGift);
-                    jfbVar.a(i, arrayList);
-                    w51.b0(vxaVar.a).R(savedStarGift.gift.getDocument(), an.X2(oo6.a0(null, null, 2131750273, hdb.s1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                }
-                w66Var.v();
-                vxaVar.r();
-                break;
+                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
+                return;
         }
+    }
+
+    public /* synthetic */ vh7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

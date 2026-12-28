@@ -1,481 +1,466 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.video.MP4Builder;
-import org.telegram.messenger.video.Mp4Movie;
-import org.webrtc.MediaStreamTrack;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class r4a {
-    public final File a;
-    public final short b;
-    public final boolean c;
-    public final boolean d;
-    public final a4a e;
-    public final m5a f;
-    public volatile c50 g;
-    public MP4Builder k;
-    public MediaFormat l;
-    public MediaFormat m;
-    public long p;
-    public long q;
-    public long r;
-    public long t;
-    public byte u;
-    public ByteBuffer v;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList h = new ArrayList();
-    public final q4a i = new q4a(33333);
-    public final q4a j = new q4a(21333);
-    public int n = -1;
-    public int o = -1;
-    public long s = Long.MIN_VALUE;
-    public final MediaCodec.BufferInfo w = new MediaCodec.BufferInfo();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class r4a extends FrameLayout implements uv7 {
+    public static ze L;
+    public final long H;
+    public float I;
+    public float J;
+    public ValueAnimator K;
+    public final int a;
+    public final e b;
+    public final wie c;
+    public final sc8 d;
+    public final vc e;
+    public LinearLayout f;
+    public long h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public boolean s;
+    public kn0 w;
+    public nn0 x;
+    public final Paint y;
+
+    public r4a(Context context, e eVar, int i, long j, wie wieVar) {
+        super(context);
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        this.y = new Paint(1);
+        this.a = i;
+        this.b = eVar;
+        this.c = wieVar;
+        this.H = j;
+        jd9.n(wieVar);
+        sc8 sc8Var = new sc8(this, context, wieVar, (byte) 3);
+        this.d = sc8Var;
+        sc8Var.setPadding(nm.M(5.66f), 0, nm.M(5.66f), 0);
+        sc8Var.setClipToPadding(false);
+        tb6 tb6Var = new tb6();
+        tb6Var.i1(0);
+        sc8Var.setLayoutManager(tb6Var);
+        vc vcVar = new vc(this, (byte) 17);
+        this.e = vcVar;
+        sc8Var.setAdapter(vcVar);
+        sc8Var.setOverScrollMode(2);
+        addView(sc8Var, nqh.c(-1.0f, -1));
+        sc8Var.setOnItemClickListener(new rt8(this, i, eVar, (byte) 1));
+        sc8Var.setOnItemLongClickListener(new no((Object) this, i, (Object) eVar, (Object) wieVar, (byte) 9));
+        l4a l4aVar = new l4a();
+        l4aVar.o(h63.h);
+        l4aVar.n(320L);
+        sc8Var.setItemAnimator(l4aVar);
+        sy6.e0(i).c1(false);
+        h(false);
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public r4a(File file, int i, boolean z, boolean z2, a4a a4aVar, m5a m5aVar) {
-        this.a = file;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = a4aVar;
-        this.f = m5aVar;
-    }
-
-    public static int a(ByteBuffer byteBuffer) {
-        if (byteBuffer.limit() >= 4 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 0 && byteBuffer.get(3) == 1) {
-            return 4;
-        }
-        return (byteBuffer.limit() >= 3 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 1) ? 3 : 0;
-    }
-
-    public static String d(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        return "offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", ptsUs=" + bufferInfo.presentationTimeUs + ", flags=" + bufferInfo.flags + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity();
-    }
-
-    public static String e(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i;
-        int i2;
-        q(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        if (f == bufferInfo.offset) {
-            i = p(byteBuffer, f, i4);
-            i2 = 0;
-            while (f >= 0) {
-                i2++;
-                f = f(byteBuffer, p(byteBuffer, f, i4) + f, i4);
-            }
+    /* JADX WARN: Type inference failed for: r12v0, types: [org.telegram.ui.ActionBar.AlertDialog$Builder] */
+    /* JADX WARN: Type inference failed for: r2v16, types: [java.lang.CharSequence] */
+    public static void c(Context context, int i, TLRPC.Reaction reaction, wie wieVar) {
+        SpannableString spannableString;
+        e R = LaunchActivity.R();
+        Activity X = nm.X(context);
+        View currentFocus = X != null ? X.getCurrentFocus() : null;
+        final byte b = 0;
+        boolean z = R != null && (R.getFragmentView() instanceof zua) && ((zua) R.getFragmentView()).J() > nm.M(20.0f);
+        ze[] zeVarArr = new ze[1];
+        ?? efVar = z ? new ef(0, wieVar, context) : new AlertDialog$Builder(0, wieVar, context);
+        String N1 = gj7.w1(i).N1(reaction);
+        id9 e = id9.e(reaction);
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(nm.M(20.0f));
+        if (TextUtils.isEmpty(e.f)) {
+            SpannableString spannableString2 = new SpannableString("😀");
+            spannableString2.setSpan(new nn(e.g, textPaint.getFontMetricsInt()), 0, spannableString2.length(), 17);
+            spannableString = spannableString2;
         } else {
-            i = 0;
-            i2 = 0;
+            spannableString = nz3.m(e.f, textPaint.getFontMetricsInt(), false, null, 0);
         }
-        StringBuilder sb = new StringBuilder(d(byteBuffer, bufferInfo));
-        sb.append(", format=");
-        sb.append(i2 > 0 ? "annex-b" : "avcc");
-        sb.append(", nalCount=");
-        sb.append(i2);
-        sb.append(", firstPrefix=");
-        sb.append(i);
-        sb.append(", head=");
-        int i5 = bufferInfo.offset;
-        StringBuilder sb2 = new StringBuilder();
-        int min = Math.min(16, i4 - i5);
-        for (int i6 = 0; i6 < min; i6++) {
-            if (i6 > 0) {
-                sb2.append(' ');
-            }
-            int i7 = byteBuffer.get(i5 + i6) & 255;
-            if (i7 < 16) {
-                sb2.append('0');
-            }
-            sb2.append(Integer.toHexString(i7));
+        SpannableStringBuilder append = new SpannableStringBuilder(spannableString).append((CharSequence) "  ").append((CharSequence) ki6.M0(TextUtils.isEmpty(N1) ? 2131745443 : 2131745431, null));
+        ze zeVar = efVar.a;
+        zeVar.V = append;
+        final m4a m4aVar = new m4a(context, wieVar);
+        m4aVar.setOnEditorActionListener(new n4a(m4aVar, i, reaction, zeVarArr, currentFocus));
+        sy6.e0(i).P(nm.H0(), true);
+        m4aVar.setTextSize(1, 18.0f);
+        if (N1 == null) {
+            N1 = "";
         }
-        sb.append(sb2.toString());
-        return sb.toString();
-    }
-
-    public static int f(ByteBuffer byteBuffer, int i, int i2) {
-        int i3;
-        while (true) {
-            int i4 = i + 2;
-            if (i4 >= i2) {
-                return -1;
-            }
-            if (byteBuffer.get(i) != 0 || byteBuffer.get(i + 1) != 0 || (byteBuffer.get(i4) != 1 && ((i3 = i + 3) >= i2 || byteBuffer.get(i4) != 0 || byteBuffer.get(i3) != 1))) {
-                i++;
-            }
-        }
-        return i;
-    }
-
-    public static boolean n(MediaFormat mediaFormat, MediaFormat mediaFormat2, String... strArr) {
-        if (mediaFormat != null) {
-            for (String str : strArr) {
-                ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                ByteBuffer byteBuffer2 = mediaFormat2.getByteBuffer(str);
-                if (byteBuffer != null && byteBuffer2 != null) {
-                    int a = a(byteBuffer);
-                    int a2 = a(byteBuffer2);
-                    int limit = byteBuffer.limit() - a;
-                    if (limit == byteBuffer2.limit() - a2) {
-                        for (int i = 0; i < limit; i++) {
-                            if (byteBuffer.get(a + i) == byteBuffer2.get(a2 + i)) {
-                            }
-                        }
+        m4aVar.setText(N1);
+        int i2 = aje.d5;
+        cke.X(m4aVar, i2, wieVar);
+        cke.l(m4aVar, 34, aje.Gi, wieVar);
+        m4aVar.setHintText(ki6.M0(2131745444, null));
+        m4aVar.setSingleLine(true);
+        m4aVar.setFocusable(true);
+        m4aVar.setInputType(TLObject.FLAG_14);
+        cke.F(m4aVar, aje.e6, aje.f6, aje.j7, wieVar);
+        byte b2 = 6;
+        m4aVar.setImeOptions(6);
+        m4aVar.setBackgroundDrawable(null);
+        m4aVar.setPadding(0, 0, nm.M(42.0f), 0);
+        LinearLayout j = g59.j(context, 1);
+        TextView textView = new TextView(context);
+        cke.X(textView, i2, wieVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(ki6.M0(2131745442, null));
+        j.addView(textView, nqh.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        j.addView(m4aVar, nqh.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        efVar.n(j);
+        zeVar.a = nm.M(292.0f);
+        efVar.j(ki6.M0(2131745508, null), new tg((Object) m4aVar, i, (Object) reaction, (byte) 15));
+        efVar.g(ki6.M0(2131752532, null), new dm9((byte) 26));
+        if (z) {
+            L = zeVar;
+            zeVarArr[0] = zeVar;
+            zeVar.setOnDismissListener(new z51(currentFocus, (byte) 3));
+            L.setOnShowListener(new DialogInterface.OnShowListener() { // from class: j4a
+                @Override // android.content.DialogInterface.OnShowListener
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b3 = b;
+                    m4a m4aVar2 = m4aVar;
+                    switch (b3) {
+                        case 0:
+                            m4aVar2.requestFocus();
+                            nm.J3(m4aVar2);
+                            break;
+                        default:
+                            m4aVar2.requestFocus();
+                            nm.J3(m4aVar2);
+                            break;
                     }
-                } else if (byteBuffer == byteBuffer2) {
                 }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static int p(ByteBuffer byteBuffer, int i, int i2) {
-        return (i + 3 >= i2 || byteBuffer.get(i + 2) != 0) ? 3 : 4;
-    }
-
-    public static void q(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i = bufferInfo.offset;
-        int i2 = bufferInfo.size;
-        long j = i + i2;
-        if (i < 0 || i2 < 0 || j > byteBuffer.limit()) {
-            throw new IOException("Invalid codec buffer range: offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity());
-        }
-    }
-
-    public final MediaCodec.BufferInfo b(boolean z, MediaCodec.BufferInfo bufferInfo, long j) {
-        long max;
-        q4a q4aVar = this.j;
-        q4a q4aVar2 = this.i;
-        q4a q4aVar3 = z ? q4aVar2 : q4aVar;
-        if (j < 0) {
-            max = Math.max(0L, j + bufferInfo.presentationTimeUs);
+            });
+            L.r(250L);
         } else {
-            if (this.s != j) {
-                this.s = j;
-                this.t = Math.max(j, Math.max(q4aVar2.a(), q4aVar.a()));
-                q4aVar2.a = Long.MIN_VALUE;
-                q4aVar2.b = Long.MIN_VALUE;
-                q4aVar.a = Long.MIN_VALUE;
-                q4aVar.b = Long.MIN_VALUE;
-            }
-            long j2 = q4aVar3.a;
-            if (j2 == Long.MIN_VALUE) {
-                j2 = bufferInfo.presentationTimeUs;
-                q4aVar3.a = j2;
-            }
-            max = Math.max(0L, bufferInfo.presentationTimeUs - j2) + this.t;
+            zeVarArr[0] = zeVar;
+            zeVar.setOnDismissListener(new ri8(m4aVar, b2));
+            final byte b3 = 1;
+            zeVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() { // from class: j4a
+                @Override // android.content.DialogInterface.OnShowListener
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b32 = b3;
+                    m4a m4aVar2 = m4aVar;
+                    switch (b32) {
+                        case 0:
+                            m4aVar2.requestFocus();
+                            nm.J3(m4aVar2);
+                            break;
+                        default:
+                            m4aVar2.requestFocus();
+                            nm.J3(m4aVar2);
+                            break;
+                    }
+                }
+            });
+            zeVarArr[0].show();
         }
-        long j3 = bufferInfo.presentationTimeUs;
-        long j4 = q4aVar3.b;
-        if (j4 != Long.MIN_VALUE) {
-            long j5 = j3 - j4;
-            if (j5 > 0 && j5 < 1000000) {
-                q4aVar3.d = j5;
-            }
-        }
-        q4aVar3.b = j3;
-        q4aVar3.c = Math.max(q4aVar3.c, max);
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        bufferInfo2.set(bufferInfo.offset, bufferInfo.size, max, bufferInfo.flags);
-        return bufferInfo2;
+        zeVarArr[0].n0 = false;
+        m4aVar.setSelection(m4aVar.getText().length());
     }
 
-    public final synchronized void c(File file) {
-        if (this.k == null) {
-            throw new IOException("MP4 tracks are not initialized");
-        }
-        long nanoTime = System.nanoTime();
-        try {
-            this.k.finishMovie(file);
-            this.e.b("MP4 preview written: file=" + file.getName() + ", size=" + file.length() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-        } catch (Exception e) {
-            throw new IOException("Unable to create preview MP4", e);
+    public final boolean a() {
+        return !this.r.isEmpty() || this.s;
+    }
+
+    public abstract void b(boolean z);
+
+    public final void d(kn0 kn0Var, nn0 nn0Var) {
+        this.w = kn0Var;
+        this.x = nn0Var;
+        float O = nm.O(1.0f);
+        Paint paint = this.y;
+        paint.setStrokeWidth(O);
+        paint.setStyle(Paint.Style.STROKE);
+        LinearLayout linearLayout = this.f;
+        if (linearLayout != null) {
+            in0 c = kn0Var.c(linearLayout, null, false);
+            c.q(ksg.p(this.c));
+            c.t(nm.M(9.0f), nm.M(15.0f), nm.M(15.0f), nm.M(9.0f));
+            c.v(nm.M(5.0f));
+            c.r(nm.M(4.0f));
+            linearLayout.setBackground(c);
         }
     }
 
-    public final synchronized void g() {
-        if (this.z) {
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.n3) {
+            long longValue = ((Long) objArr[0]).longValue();
+            if (longValue == 0 || longValue == this.H) {
+                h(true);
+                return;
+            }
             return;
         }
-        if (this.k == null) {
-            throw new IOException("MP4 tracks are not initialized");
-        }
-        long nanoTime = System.nanoTime();
-        try {
-            this.k.finishMovie();
-            this.z = true;
-            m(this.a.length());
-            this.e.b("MP4 finalized: file=" + this.a.getName() + ", size=" + this.a.length() + ", videoSamples=" + this.q + ", audioSamples=" + this.r + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-        } catch (Exception e) {
-            throw new IOException("Unable to finish MP4", e);
+        if (i == yv7.r4) {
+            invalidate();
+            nm.e0(this.d, new ao0((byte) 12));
         }
     }
 
-    public final synchronized long h() {
-        long a;
-        a = this.i.a();
-        if (this.c) {
-            a = Math.max(a, this.j.a());
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.I < 0.5f) {
+            return false;
         }
-        return a / 1000;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final synchronized int i() {
-        MediaFormat mediaFormat = this.l;
-        if (mediaFormat == null || !mediaFormat.containsKey("height")) {
-            return this.b;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        LinearLayout linearLayout;
+        if (view != this.d || (linearLayout = this.f) == null) {
+            return super.drawChild(canvas, view, j);
         }
-        return this.l.getInteger("height");
+        if (linearLayout.getAlpha() >= 1.0f) {
+            return false;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.f.getAlpha()) * 255.0f), 31);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 
-    public final synchronized int j() {
-        MediaFormat mediaFormat = this.l;
-        if (mediaFormat == null || !mediaFormat.containsKey("width")) {
-            return this.b;
-        }
-        return this.l.getInteger("width");
-    }
-
-    public final void k() {
-        boolean z = this.d;
-        ArrayList arrayList = this.h;
-        if (this.l != null) {
-            boolean z2 = this.c;
-            if (z2 && this.m == null) {
-                return;
+    public final void e(id9 id9Var, boolean z) {
+        vc vcVar = this.e;
+        if (id9Var == null) {
+            this.h = 0L;
+            if (z) {
+                f(null);
             }
-            Mp4Movie mp4Movie = new Mp4Movie();
-            File file = this.a;
-            mp4Movie.setCacheFile(file);
-            int j = j();
-            int i = i();
-            mp4Movie.setSize(j, i);
-            try {
-                MP4Builder createMovie = new MP4Builder().createMovie(mp4Movie, z, false);
-                this.k = createMovie;
-                this.n = createMovie.addTrack(this.l, false);
-                if (z2) {
-                    this.o = this.k.addTrack(this.m, true);
-                }
-                this.e.b("MP4 initialized: file=" + file.getName() + ", output=" + j + "x" + i + ", includeAudio=" + z2 + ", splitMdat=" + z + ", pendingSamples=" + arrayList.size());
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    p4a p4aVar = (p4a) arrayList.get(i2);
-                    s(p4aVar.a, p4aVar.b, p4aVar.c);
-                }
-                arrayList.clear();
-            } catch (Exception e) {
-                throw new IOException("Unable to initialize MP4", e);
-            }
-        }
-    }
-
-    public final void l(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int position;
-        int limit;
-        q(byteBuffer, bufferInfo);
-        int i = bufferInfo.offset;
-        int i2 = bufferInfo.size + i;
-        int f = f(byteBuffer, i, i2);
-        int i3 = bufferInfo.offset;
-        MediaCodec.BufferInfo bufferInfo2 = this.w;
-        if (f != i3) {
-            int i4 = bufferInfo.size;
-            ByteBuffer byteBuffer2 = this.v;
-            if (byteBuffer2 == null || byteBuffer2.capacity() < i4) {
-                this.v = ByteBuffer.allocateDirect(i4);
-            }
-            this.v.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            try {
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                this.v.put(byteBuffer);
-                byteBuffer.limit(limit);
-                byteBuffer.position(position);
-                this.v.flip();
-                bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-                return;
-            } finally {
-            }
-        }
-        int i5 = 0;
-        int i6 = f;
-        int i7 = 0;
-        while (i6 >= 0) {
-            int p = p(byteBuffer, i6, i2) + i6;
-            i6 = f(byteBuffer, p, i2);
-            int i8 = i6 < 0 ? i2 : i6;
-            if (i8 > p) {
-                i5++;
-                i7 = ((i8 + 4) - p) + i7;
-            }
-        }
-        if (i5 == 0) {
-            av3.d("Annex-B video sample contains no NAL units");
+            vcVar.f();
             return;
         }
-        ByteBuffer byteBuffer3 = this.v;
-        if (byteBuffer3 == null || byteBuffer3.capacity() < i7) {
-            this.v = ByteBuffer.allocateDirect(i7);
-        }
-        this.v.clear();
-        position = byteBuffer.position();
-        limit = byteBuffer.limit();
-        while (f >= 0) {
-            try {
-                int p2 = f + p(byteBuffer, f, i2);
-                int f2 = f(byteBuffer, p2, i2);
-                int i9 = f2 < 0 ? i2 : f2;
-                if (i9 > p2) {
-                    this.v.putInt(i9 - p2);
-                    byteBuffer.position(p2);
-                    byteBuffer.limit(i9);
-                    this.v.put(byteBuffer);
-                    byteBuffer.limit(limit);
-                }
-                f = f2;
-            } finally {
-            }
-        }
-        byteBuffer.limit(limit);
-        byteBuffer.position(position);
-        this.v.flip();
-        bufferInfo2.set(0, this.v.remaining(), bufferInfo.presentationTimeUs, bufferInfo.flags);
-    }
-
-    public final void m(long j) {
-        if (j > this.p) {
-            this.p = j;
-            if (this.y) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.r;
+            if (i >= arrayList.size()) {
                 return;
             }
-            m5a m5aVar = this.f;
-            y5a y5aVar = (y5a) m5aVar.b;
-            u5a u5aVar = (u5a) m5aVar.c;
-            synchronized (y5aVar.g) {
-                long j2 = u5aVar.c;
-                long j3 = j - j2;
-                if (j3 <= 0 || u5aVar.d) {
+            o4a o4aVar = (o4a) arrayList.get(i);
+            long j = id9Var.h;
+            id9 id9Var2 = o4aVar.a;
+            long j2 = id9Var2.h;
+            if (j == j2) {
+                this.h = j2;
+                if (z) {
+                    f(id9Var2);
+                }
+                vcVar.f();
+                this.d.B0(i);
+                return;
+            }
+            i++;
+        }
+    }
+
+    public abstract boolean f(id9 id9Var);
+
+    public final void g(boolean z) {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            this.K = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, z ? 1.0f : 0.0f);
+        this.K = ofFloat;
+        byte b = 26;
+        ofFloat.addUpdateListener(new py8(this, b));
+        this.K.setInterpolator(h63.h);
+        this.K.setDuration(320L);
+        this.K.addListener(new vl4(this, z, b));
+        this.K.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.I);
+    }
+
+    public void h(boolean z) {
+        boolean z2;
+        int i;
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        ArrayList arrayList2 = this.r;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        int i2 = this.a;
+        gj7 w1 = gj7.w1(i2);
+        long j = this.H;
+        pdd L1 = w1.L1(j, false);
+        if (L1 != null) {
+            int i3 = 0;
+            z2 = false;
+            while (i3 < L1.tags.size()) {
+                cmc cmcVar = L1.tags.get(i3);
+                id9 e = id9.e(cmcVar.reaction);
+                pdd pddVar = L1;
+                if (hashSet.contains(Long.valueOf(e.h)) || (j != 0 && cmcVar.count <= 0)) {
+                    i = i3;
+                } else {
+                    int i4 = cmcVar.count;
+                    String N1 = j != 0 ? w1.N1(cmcVar.reaction) : cmcVar.title;
+                    o4a o4aVar = new o4a();
+                    o4aVar.a = e;
+                    o4aVar.b = i4;
+                    o4aVar.c = N1;
+                    o4aVar.d = N1 == null ? -233 : N1.hashCode();
+                    i = i3;
+                    if (o4aVar.a.h == this.h) {
+                        z2 = true;
+                    }
+                    arrayList2.add(o4aVar);
+                    hashSet.add(Long.valueOf(e.h));
+                }
+                i3 = i + 1;
+                L1 = pddVar;
+            }
+        } else {
+            z2 = false;
+        }
+        if (!z2 && this.h != 0) {
+            this.h = 0L;
+            f(null);
+        }
+        vc vcVar = this.e;
+        if (z) {
+            s2f.b(new hm4(this, (byte) 2), true).c(vcVar);
+        } else {
+            vcVar.f();
+        }
+        boolean p = b6f.h(i2).p();
+        this.s = !p;
+        byte b = 23;
+        if (p) {
+            LinearLayout linearLayout = this.f;
+            if (linearLayout != null) {
+                if (z) {
+                    linearLayout.animate().alpha(0.0f).withEndAction(new vm9(this, b)).start();
+                    return;
+                } else {
+                    linearLayout.setAlpha(1.0f);
+                    this.f.setVisibility(0);
                     return;
                 }
-                u5aVar.c = j;
-                y5aVar.k.execute(new e60((Object) y5aVar, (Object) u5aVar, j2, j3, (byte) 13));
             }
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0033, code lost:
-    
-        if (n(r1, r5, "csd-0") == false) goto L21;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void o(MediaFormat mediaFormat, boolean z) {
-        if (this.z) {
             return;
         }
-        if (this.k == null) {
-            if (z) {
-                this.l = mediaFormat;
-            } else if (this.c) {
-                this.m = mediaFormat;
-            }
-            k();
-            return;
+        if (this.f == null) {
+            LinearLayout linearLayout2 = new LinearLayout(getContext());
+            this.f = linearLayout2;
+            linearLayout2.setOnClickListener(new fr8(this, b));
+            this.f.setOrientation(0);
+            cxh.b(this.f, 0.03f, 1.25f);
+            k4a k4aVar = new k4a(this, getContext());
+            int i5 = aje.i6;
+            wie wieVar = this.c;
+            cke.X(k4aVar, i5, wieVar);
+            k4aVar.setTextSize(1, 12.0f);
+            k4aVar.setTypeface(nm.o());
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
+            int i6 = aje.Rc;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            mutate.setColorFilter(new PorterDuffColorFilter(i6, mode));
+            so2 so2Var = new so2(0, mutate);
+            so2Var.s = 0.0f;
+            so2Var.r = 0.0f;
+            so2Var.L = 0.94f;
+            so2Var.M = 0.94f;
+            SpannableString spannableString = new SpannableString("l");
+            spannableString.setSpan(so2Var, 0, spannableString.length(), 17);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131754374, null));
+            k4aVar.setText(spannableStringBuilder);
+            k4aVar.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(9.0f), nm.M(4.0f));
+            TextView textView = new TextView(getContext());
+            cke.X(textView, i5, wieVar);
+            textView.setTextSize(1, 12.0f);
+            textView.setTypeface(nm.o());
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131754373, null));
+            SpannableString spannableString2 = new SpannableString(">");
+            Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.msg_arrowright).mutate();
+            mutate2.setColorFilter(new PorterDuffColorFilter(i6, mode));
+            so2 so2Var2 = new so2(0, mutate2);
+            so2Var2.L = 0.76f;
+            so2Var2.M = 0.76f;
+            so2Var2.r = -nm.M(1.0f);
+            so2Var2.s = nm.M(1.0f);
+            spannableString2.setSpan(so2Var2, 0, spannableString2.length(), 17);
+            spannableStringBuilder2.append((CharSequence) spannableString2);
+            textView.setText(spannableStringBuilder2);
+            textView.setPadding(nm.M(5.66f), nm.M(4.0f), nm.M(9.0f), nm.M(4.0f));
+            this.f.addView(k4aVar, nqh.r(-2, -2, 16));
+            this.f.addView(textView, nqh.r(-2, -2, 16));
+            this.f.setPadding(nm.M(7.0f), 0, 0, 0);
+            this.f.setClipToPadding(false);
+            addView(this.f, nqh.d(-2, -1.0f, 19, 5.0f, 0.0f, 5.0f, 0.0f));
         }
-        MediaFormat mediaFormat2 = z ? this.l : this.m;
-        if (!z) {
-            if (this.c) {
-            }
-        } else {
-            if (n(mediaFormat2, mediaFormat, "csd-0", "csd-1")) {
-            }
-            throw new o4a((z ? "Video" : "Audio").concat(" codec configuration changed between segments"));
-        }
-    }
-
-    public final synchronized void r(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo, long j) {
-        if (this.z || (!(z || this.c) || bufferInfo.size <= 0)) {
-            return;
-        }
-        MediaCodec.BufferInfo b = b(z, bufferInfo, j);
-        c50 c50Var = this.g;
-        if (z && c50Var != null) {
-            c50Var.e(bufferInfo.presentationTimeUs, b.presentationTimeUs);
-        }
-        if (this.k != null) {
-            s(z, byteBuffer, b);
-            return;
-        }
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-        byteBuffer.position(bufferInfo.offset);
-        byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-        allocateDirect.put(byteBuffer).flip();
-        b.offset = 0;
-        this.h.add(new p4a(z, allocateDirect, b));
-    }
-
-    public final void s(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        ByteBuffer byteBuffer2;
-        MediaCodec.BufferInfo bufferInfo2;
-        String d;
-        a4a a4aVar = this.e;
         if (z) {
-            try {
-                r2 = this.x ? null : e(byteBuffer, bufferInfo);
-                l(byteBuffer, bufferInfo);
-                byteBuffer2 = this.v;
-                bufferInfo2 = this.w;
-                if (!this.x) {
-                    this.x = true;
-                    a4aVar.b("first video sample prepared: " + r2 + ", outputSize=" + bufferInfo2.size);
-                }
-            } catch (Exception e) {
-                if (!z) {
-                    r2 = d(byteBuffer, bufferInfo);
-                } else if (r2 == null) {
-                    try {
-                        d = e(byteBuffer, bufferInfo);
-                    } catch (Exception unused) {
-                        d = d(byteBuffer, bufferInfo);
-                    }
-                    r2 = d;
-                }
-                StringBuilder sb = new StringBuilder("MP4 sample write failed: track=");
-                String str = MediaStreamTrack.AUDIO_TRACK_KIND;
-                a4aVar.a(cz6.p(z ? MediaStreamTrack.VIDEO_TRACK_KIND : MediaStreamTrack.AUDIO_TRACK_KIND, ", ", r2, sb), e);
-                StringBuilder sb2 = new StringBuilder("Unable to write ");
-                if (z) {
-                    str = MediaStreamTrack.VIDEO_TRACK_KIND;
-                }
-                throw new IOException(cz6.p(str, " MP4 sample: ", r2, sb2), e);
-            }
-        } else {
-            byteBuffer2 = byteBuffer;
-            bufferInfo2 = bufferInfo;
+            return;
         }
-        long writeSampleData = this.k.writeSampleData(z ? this.n : this.o, byteBuffer2, bufferInfo2, false);
-        if (z) {
-            this.q++;
-        } else {
-            this.r++;
-        }
-        if (writeSampleData > 0) {
-            m(writeSampleData);
-        }
+        this.f.setVisibility(0);
+        this.f.setAlpha(0.0f);
+        this.f.animate().alpha(1.0f).start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.a;
+        yv7.f(i).b(this, yv7.n3);
+        yv7.f(i).b(this, yv7.r4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        yv7.f(i).n(this, yv7.n3);
+        yv7.f(i).n(this, yv7.r4);
+    }
+
+    public void setShown(float f) {
+        this.I = f;
+        sc8 sc8Var = this.d;
+        sc8Var.setPivotX(sc8Var.getWidth() / 2.0f);
+        sc8Var.setPivotY(0.0f);
+        sc8Var.setScaleX(nm.V1(0.8f, 1.0f, f));
+        sc8Var.setScaleY(nm.V1(0.8f, 1.0f, f));
+        setAlpha(f);
+        invalidate();
     }
 }

@@ -1,20 +1,22 @@
 // default package
 
-import android.view.ViewGroup;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class mg0 extends zyf {
-    public final /* synthetic */ ViewGroup a;
-    public final /* synthetic */ pg0 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mg0 extends c4 {
+    public static final Parcelable.Creator<mg0> CREATOR = new f7g(0);
+    public int a;
+    public String[] b;
 
-    public mg0(pg0 pg0Var, ViewGroup viewGroup) {
-        this.b = pg0Var;
-        this.a = viewGroup;
-    }
-
-    @Override // zyf
-    public final void a() {
-        this.a.invalidate();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        int i2 = this.a;
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        wwh.m(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

@@ -1,39 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class px0 implements Runnable {
+public final /* synthetic */ class px0 implements d8f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qx0 b;
+    public final /* synthetic */ ny0 b;
 
-    public /* synthetic */ px0(qx0 qx0Var, byte b) {
+    public /* synthetic */ px0(ny0 ny0Var, byte b) {
         this.a = b;
-        this.b = qx0Var;
+        this.b = ny0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // d8f
+    public final void a(Object obj) {
         byte b = this.a;
-        qx0 qx0Var = this.b;
+        ny0 ny0Var = this.b;
         switch (b) {
             case 0:
-                cy0 cy0Var = qx0Var.e;
-                hy0 hy0Var = cy0Var.U;
-                if (hy0Var != null) {
-                    cy0Var.h = false;
-                    hy0Var.B(false, null);
-                    break;
-                }
-                break;
-            case 1:
-                hy0 hy0Var2 = qx0Var.e.U;
-                if (hy0Var2 != null) {
-                    hy0Var2.G(!r2.canGoBack(), !r2.canGoForward());
-                    break;
+                Boolean bool = (Boolean) obj;
+                fy0 fy0Var = ny0Var.H;
+                if (fy0Var != null) {
+                    if (!bool.booleanValue()) {
+                        fy0Var.T = System.currentTimeMillis();
+                        fy0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        fy0Var.T = System.currentTimeMillis();
+                        fy0Var.v("main_button_pressed", null);
+                        break;
+                    }
                 }
                 break;
             default:
-                f31.u(qx0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                nm.h3(new j20(ny0Var, (rzc) obj, (byte) 23));
                 break;
         }
     }

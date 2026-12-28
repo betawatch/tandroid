@@ -1,62 +1,79 @@
 // default package
 
-import java.util.Arrays;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yl2 implements bga {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class yl2 extends CharacterStyle {
     public final int a;
-    public final int[] b;
-    public final long[] c;
-    public final long[] d;
-    public final long[] e;
-    public final long f;
 
-    public yl2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
-        this.b = iArr;
-        this.c = jArr;
-        this.d = jArr2;
-        this.e = jArr3;
-        int length = iArr.length;
-        this.a = length;
-        if (length <= 0) {
-            this.f = 0L;
-        } else {
-            int i = length - 1;
-            this.f = jArr2[i] + jArr3[i];
+    public yl2(int i) {
+        this.a = i;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = lv8.b;
+        int i2 = this.a & yv7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
         }
-    }
-
-    @Override // bga
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // bga
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // bga
-    public final aga e(long j) {
-        long[] jArr = this.e;
-        int f = ufe.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.c;
-        dga dgaVar = new dga(j2, jArr2[f]);
-        if (j2 >= j || f == this.a - 1) {
-            return new aga(dgaVar, dgaVar);
+        switch (i2) {
+            case 1:
+                i = aje.rl;
+                break;
+            case 2:
+                i = aje.sl;
+                break;
+            case 3:
+                i = aje.tl;
+                break;
+            case 4:
+                i = aje.ul;
+                break;
+            case 5:
+                i = aje.vl;
+                break;
+            case 6:
+                i = aje.wl;
+                break;
+            case 7:
+                i = aje.xl;
+                break;
+            default:
+                i = -1;
+                break;
         }
-        int i = f + 1;
-        return new aga(dgaVar, new dga(jArr[i], jArr2[i]));
-    }
-
-    @Override // bga
-    public final long h() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
+        if (i >= 0) {
+            textPaint.setColor(aje.v0(null, i, false));
+        }
     }
 }

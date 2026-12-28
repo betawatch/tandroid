@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.util.Base64;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class AlarmManagerSchedulerBroadcastReceiver extends BroadcastReceiver {
     public static final /* synthetic */ int a = 0;
@@ -17,14 +17,14 @@ public class AlarmManagerSchedulerBroadcastReceiver extends BroadcastReceiver {
         String queryParameter2 = intent.getData().getQueryParameter("extras");
         int intValue = Integer.valueOf(intent.getData().getQueryParameter("priority")).intValue();
         int i = intent.getExtras().getInt("attemptNumber");
-        g8e.b(context);
-        fa7 a2 = ld0.a();
-        a2.p0(queryParameter);
-        a2.d = r29.b(intValue);
+        p0f.b(context);
+        w37 a2 = vc0.a();
+        a2.g0(queryParameter);
+        a2.d = ev8.b(intValue);
         if (queryParameter2 != null) {
             a2.c = Base64.decode(queryParameter2, 0);
         }
-        tc0 tc0Var = g8e.a().d;
-        ((Executor) tc0Var.e).execute(new iwa(tc0Var, a2.q(), i, new wd((byte) 0), (byte) 17));
+        dc0 dc0Var = p0f.a().d;
+        ((Executor) dc0Var.e).execute(new yma(dc0Var, a2.u(), i, new sd((byte) 0), (byte) 17));
     }
 }

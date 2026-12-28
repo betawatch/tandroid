@@ -1,27 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class t5g implements f68 {
-    public static final t5g a = new t5g();
-    public static final bj4 b = new bj4("durationMs", w50.o(uwb.o(thf.class, new sgf(1))));
-    public static final bj4 c = new bj4("imageSource", w50.o(uwb.o(thf.class, new sgf(2))));
-    public static final bj4 d = new bj4("imageFormat", w50.o(uwb.o(thf.class, new sgf(3))));
-    public static final bj4 e = new bj4("imageByteSize", w50.o(uwb.o(thf.class, new sgf(4))));
-    public static final bj4 f = new bj4("imageWidth", w50.o(uwb.o(thf.class, new sgf(5))));
-    public static final bj4 g = new bj4("imageHeight", w50.o(uwb.o(thf.class, new sgf(6))));
-    public static final bj4 h = new bj4("rotationDegrees", w50.o(uwb.o(thf.class, new sgf(7))));
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        cvg cvgVar = (cvg) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, cvgVar.a);
-        g68Var.a(c, cvgVar.b);
-        g68Var.a(d, cvgVar.c);
-        g68Var.a(e, cvgVar.d);
-        g68Var.a(f, cvgVar.e);
-        g68Var.a(g, cvgVar.f);
-        g68Var.a(h, cvgVar.g);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class t5g extends p75 {
+    public final ife F;
+
+    public t5g(Context context, Looper looper, ai4 ai4Var, ife ifeVar, w75 w75Var, x75 x75Var) {
+        super(yv7.s4, ai4Var, w75Var, x75Var, context, looper);
+        this.F = ifeVar;
+    }
+
+    @Override // hi0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof k5g ? (k5g) queryLocalInterface : new k5g(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // hi0
+    public final sc4[] f() {
+        return kgg.c;
+    }
+
+    @Override // hi0
+    public final Bundle h() {
+        ife ifeVar = this.F;
+        ifeVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = ifeVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override // hi0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // hi0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // hi0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // hi0
+    public final boolean p() {
+        return true;
     }
 }

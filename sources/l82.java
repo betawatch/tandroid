@@ -1,351 +1,142 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.Choreographer;
-import java.io.File;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.Wallet.c;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l82 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class l82 extends lq8 {
+    public final /* synthetic */ m82 J;
 
-    public /* synthetic */ l82(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l82(m82 m82Var, Context context, int i, h82 h82Var, wie wieVar) {
+        super(context, i, h82Var, wieVar);
+        this.J = m82Var;
+        ((o82) m82Var.e).O.getChildCount();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:148:0x048e  */
-    /* JADX WARN: Removed duplicated region for block: B:151:0x0490  */
-    @Override // ege
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        int i;
-        int i2;
-        slb[] slbVarArr;
-        float f;
-        Bitmap bitmap;
-        byte b;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        byte b2 = 0;
-        switch (this.a) {
-            case 0:
-                n82 n82Var = (n82) this.c;
-                File file = (File) this.d;
-                boolean z = this.b;
-                Integer num = (Integer) obj;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = n82Var.e;
-                chatAttachAlertPhotoLayout.H0 = false;
-                if (file != null && !chatAttachAlertPhotoLayout.d.Z0) {
-                    ChatAttachAlertPhotoLayout.T1 = false;
-                    try {
-                        BitmapFactory.Options options = new BitmapFactory.Options();
-                        options.inJustDecodeBounds = true;
-                        BitmapFactory.decodeFile(new File(file.getAbsolutePath()).getAbsolutePath(), options);
-                        i = options.outWidth;
-                        try {
-                            i2 = options.outHeight;
-                        } catch (Exception unused) {
-                            i2 = 0;
-                            int i3 = i;
-                            int i4 = ChatAttachAlertPhotoLayout.X1;
-                            ChatAttachAlertPhotoLayout.X1 = i4 - 1;
-                            f17 f17Var = new f17(i4, file.getAbsolutePath(), num.intValue() != -1 ? 0 : num.intValue(), false, i3, i2);
-                            f17Var.L = true;
-                            chatAttachAlertPhotoLayout.I0(f17Var, z, false);
-                            return;
-                        }
-                    } catch (Exception unused2) {
-                        i = 0;
-                    }
-                    int i32 = i;
-                    int i42 = ChatAttachAlertPhotoLayout.X1;
-                    ChatAttachAlertPhotoLayout.X1 = i42 - 1;
-                    f17 f17Var2 = new f17(i42, file.getAbsolutePath(), num.intValue() != -1 ? 0 : num.intValue(), false, i32, i2);
-                    f17Var2.L = true;
-                    chatAttachAlertPhotoLayout.I0(f17Var2, z, false);
-                }
-                break;
-            case 1:
-                c94 c94Var = (c94) this.c;
-                boolean z2 = this.b;
-                Runnable runnable = (Runnable) this.d;
-                ArrayList arrayList = (ArrayList) obj;
-                ArrayList arrayList2 = c94Var.r;
-                d94 d94Var = c94Var.x;
-                if (d94Var.Q == c94Var.b) {
-                    if (z2) {
-                        int size = arrayList2.size();
-                        arrayList2.clear();
-                        d94Var.H = size == arrayList.size();
-                    }
-                    arrayList2.addAll(arrayList);
-                    int size2 = arrayList.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        Object obj2 = arrayList.get(i5);
-                        i5++;
-                        TLRPC.Document document = (TLRPC.Document) obj2;
-                        c94Var.w.put(document.id, document);
-                    }
-                    c94Var.f.put(arrayList2, d94Var.R);
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 2:
-                c cVar = (c) this.c;
-                xfe xfeVar = (xfe) this.d;
-                boolean z3 = this.b;
-                qe5 qe5Var = (qe5) obj;
-                if (qe5Var == null) {
-                    Exception exc = cVar.c.f;
-                    String message = exc != null ? exc.getMessage() : null;
-                    if (!"AUTH_CANCELED".equals(message)) {
-                        c.o("getSecretPhrase: local phrase unavailable: " + message);
-                        xfeVar.a(null, (message == null || !message.startsWith("AUTH_")) ? "LOCAL_STORAGE_ERROR" : "WALLET_UNLOCK_FAILED");
-                        break;
-                    } else {
-                        c.V("getSecretPhrase: unlock canceled");
-                        if (z3) {
-                            xfeVar.a(null, "WALLET_SEND_CANCELLED");
-                            break;
-                        }
-                    }
-                } else {
-                    xfeVar.a(qe5Var, null);
-                    break;
-                }
-                break;
-            case 3:
-                PhotoViewer photoViewer = (PhotoViewer) this.c;
-                boolean z4 = this.b;
-                y07 y07Var = (y07) this.d;
-                slb slbVar = (slb) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                vlb vlbVar = photoViewer.r5;
-                if (!vlbVar.H || (slbVarArr = vlbVar.L) == null || slbVarArr.length <= 0) {
-                    photoViewer.v5.setCutOutState(true);
-                    photoViewer.h2(false, true);
-                } else {
-                    opd thanosEffect = photoViewer.r5.getThanosEffect();
-                    vlb vlbVar2 = photoViewer.r5;
-                    vlbVar2.P = true;
-                    vlbVar2.I = slbVar;
-                    Bitmap m = photoViewer.E4.m();
-                    int i6 = photoViewer.E4.Y;
-                    slb slbVar2 = vlbVar2.I;
-                    Bitmap e = slbVar2 == null ? vlbVar2.M : (!z4 || m == null) ? slbVar2.e() : vlbVar2.f(m);
-                    f17 f17Var3 = (f17) photoViewer.j7.get(photoViewer.R4);
-                    if (thanosEffect == null) {
-                        Utilities.i.b(new dq8(photoViewer, e, b2));
-                        photoViewer.r5.g();
-                        photoViewer.i0.invalidate();
-                        break;
-                    } else {
-                        vlb vlbVar3 = photoViewer.r5;
-                        int i7 = photoViewer.E4.Y;
-                        vlbVar3.getClass();
-                        String str = f17Var3.i;
-                        Bitmap decodeFile = str != null ? BitmapFactory.decodeFile(str) : vlbVar3.getSourceBitmap();
-                        Bitmap decodeFile2 = BitmapFactory.decodeFile(f17Var3.j);
-                        int width = decodeFile.getWidth();
-                        int height = decodeFile.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap createBitmap = Bitmap.createBitmap(width, height, config);
-                        Canvas canvas = new Canvas(createBitmap);
-                        Paint paint = new Paint(3);
-                        Paint paint2 = new Paint(3);
-                        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-                        canvas.drawBitmap(decodeFile, 0.0f, 0.0f, paint2);
-                        Rect rect = new Rect();
-                        rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
-                        slb slbVar3 = vlbVar3.I;
-                        if (slbVar3 == null) {
-                            slb[] slbVarArr2 = vlbVar3.L;
-                            if (slbVarArr2.length > 0) {
-                                slbVar3 = slbVarArr2[0];
-                            }
-                        }
-                        if (slbVar3 == null) {
-                            createBitmap = null;
-                            f = 2.0f;
-                            b = 2;
-                        } else {
-                            f = 2.0f;
-                            if (slbVar3.c == 0 || !f17Var3.u) {
-                                bitmap = decodeFile;
-                                b = 2;
-                                canvas.drawBitmap(slbVar3.d(), (Rect) null, rect, paint);
-                            } else {
-                                Matrix matrix = new Matrix();
-                                b = 2;
-                                bitmap = decodeFile;
-                                matrix.postRotate(slbVar3.c, slbVar3.d().getWidth() / 2.0f, slbVar3.d().getHeight() / 2.0f);
-                                if ((slbVar3.c / 90) % 2 != 0) {
-                                    float height2 = (slbVar3.d().getHeight() - slbVar3.d().getWidth()) / 2.0f;
-                                    matrix.postTranslate(height2, -height2);
-                                }
-                                matrix.postScale(bitmap.getWidth() / slbVar3.d().getHeight(), bitmap.getHeight() / slbVar3.d().getWidth());
-                                canvas.drawBitmap(slbVar3.d(), matrix, paint);
-                            }
-                            if (decodeFile2 != null) {
-                                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                                if (slbVar3.c == 0 || f17Var3.u) {
-                                    canvas.drawBitmap(decodeFile2, (Rect) null, rect, paint);
-                                } else {
-                                    Matrix matrix2 = new Matrix();
-                                    matrix2.postRotate(-slbVar3.c, decodeFile2.getWidth() / 2.0f, decodeFile2.getHeight() / 2.0f);
-                                    if ((slbVar3.c / 90) % 2 != 0) {
-                                        float height3 = (decodeFile2.getHeight() - decodeFile2.getWidth()) / 2.0f;
-                                        matrix2.postTranslate(height3, -height3);
-                                    }
-                                    matrix2.postScale(bitmap.getWidth() / decodeFile2.getHeight(), bitmap.getHeight() / decodeFile2.getWidth());
-                                    canvas.drawBitmap(decodeFile2, matrix2, paint);
-                                }
-                            }
-                        }
-                        if (createBitmap == null) {
-                            Utilities.i.b(new dq8(photoViewer, e, (byte) 1));
-                            photoViewer.r5.g();
-                            photoViewer.i0.invalidate();
-                            break;
-                        } else {
-                            x07 x07Var = y07Var.A;
-                            if (x07Var != null) {
-                                ImageReceiver imageReceiver = photoViewer.E4;
-                                createBitmap = PhotoViewer.E(createBitmap, x07Var, new int[]{imageReceiver.Y, imageReceiver.Z}, true);
-                            }
-                            if (createBitmap == null) {
-                                Utilities.i.b(new dq8(photoViewer, e, b));
-                                photoViewer.r5.g();
-                                photoViewer.i0.invalidate();
-                                break;
-                            } else {
-                                Matrix matrix3 = new Matrix();
-                                int width2 = createBitmap.getWidth();
-                                int height4 = createBitmap.getHeight();
-                                if (!f17Var3.w && (photoViewer.E4.Y / 90) % 2 != 0) {
-                                    width2 = createBitmap.getHeight();
-                                    height4 = createBitmap.getWidth();
-                                }
-                                float f6 = width2;
-                                float f7 = height4;
-                                float min = Math.min(photoViewer.j0(photoViewer.w4) / f6, photoViewer.h0() / f7);
-                                float f8 = f6 * min;
-                                float f9 = f7 * min;
-                                if ((photoViewer.E4.Y == 0 || f17Var3.w) && photoViewer.d6 == 0.0f) {
-                                    f2 = 0.0f;
-                                    f3 = 0.0f;
-                                    f4 = f8;
-                                    f5 = f9;
-                                } else {
-                                    float width3 = createBitmap.getWidth();
-                                    float height5 = createBitmap.getHeight();
-                                    float f10 = width3 / f;
-                                    float f11 = height5 / f;
-                                    float sqrt = (float) Math.sqrt((f11 * f11) + (f10 * f10));
-                                    float f12 = sqrt * f;
-                                    int i8 = (int) f12;
-                                    Bitmap createBitmap2 = Bitmap.createBitmap(i8, i8, config);
-                                    Canvas canvas2 = new Canvas(createBitmap2);
-                                    canvas2.save();
-                                    canvas2.rotate((f17Var3.w ? 0 : photoViewer.E4.Y) + photoViewer.d6, sqrt, sqrt);
-                                    canvas2.drawBitmap(createBitmap, (f12 - width3) / f, (f12 - height5) / f, (Paint) null);
-                                    createBitmap.recycle();
-                                    float f13 = f8 / f;
-                                    float f14 = f9 / f;
-                                    f4 = ((float) Math.sqrt((f14 * f14) + (f13 * f13))) * f;
-                                    f2 = (-(f4 - f8)) / f;
-                                    f3 = (-(f4 - f9)) / f;
-                                    f5 = f4;
-                                    createBitmap = createBitmap2;
-                                }
-                                matrix3.postScale(f4, f5);
-                                float f15 = photoViewer.c6;
-                                matrix3.postScale(f15, f15, f4 / f, f5 / f);
-                                matrix3.postTranslate(photoViewer.Z5 + f2 + Math.max(0, (int) ((photoViewer.j0(photoViewer.w4) - f8) / f)), photoViewer.a6 + f3 + Math.max(0, (int) ((photoViewer.h0() - f9) / f)));
-                                photoViewer.r5.c0 = true;
-                                Utilities.i.b(new dq8(photoViewer, e, (byte) 3));
-                                qp8 qp8Var = new qp8(photoViewer, (byte) 9);
-                                h98 h98Var = new h98((Object) photoViewer, (Object) e, (Object) qp8Var, (byte) 13);
-                                i07 i07Var = new i07((byte) 12);
-                                mpd mpdVar = thanosEffect.a;
-                                if (mpdVar != null) {
-                                    mpdVar.c(matrix3, createBitmap, h98Var, i07Var);
-                                    Choreographer.getInstance().postFrameCallback(thanosEffect.b);
-                                } else {
-                                    thanosEffect.c.add(new npd(matrix3, createBitmap, h98Var, i07Var));
-                                }
-                                an.i3(qp8Var, 1200L);
-                            }
-                        }
-                    }
-                }
-                photoViewer.r5.g();
-                photoViewer.i0.invalidate();
-                break;
-            case 4:
-                boolean z5 = this.b;
-                String str2 = (String) this.c;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) this.d;
-                Runnable runnable2 = (Runnable) obj;
-                if (!z5) {
-                    runnable2.run();
-                    break;
-                } else {
-                    clb.J3.c(aee.w0, str2, new aha(linkedHashSet, runnable2, (byte) 1));
-                    break;
-                }
-            default:
-                boolean z6 = this.b;
-                df dfVar = (df) this.c;
-                ege egeVar = (ege) this.d;
-                l2f l2fVar = (l2f) obj;
-                if (z6) {
-                    dfVar.b(350L);
-                }
-                egeVar.a(l2fVar);
-                break;
+    @Override // lq8
+    public final boolean f() {
+        o82 o82Var = (o82) this.J.e;
+        qje qjeVar = o82Var.O;
+        View I = qjeVar.I(this);
+        kg9 W = I == null ? null : qjeVar.W(I);
+        if (W != null) {
+            int b = W.b();
+            int i = o82Var.e0;
+            if (i == o82Var.b0 && b == (o82Var.I0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // lq8
+    public final boolean g(lq8 lq8Var) {
+        int b;
+        o82 o82Var = (o82) this.J.e;
+        qje qjeVar = o82Var.O;
+        View I = qjeVar.I(lq8Var);
+        kg9 W = I == null ? null : qjeVar.W(I);
+        if (W == null || (b = W.b()) == -1) {
+            return false;
+        }
+        return o82Var.d0[b - o82Var.I0];
+    }
+
+    @Override // lq8
+    public final void h(p00 p00Var, ActionMode actionMode) {
+        o82 o82Var = (o82) this.J.e;
+        if (o82Var.M && p00Var.isFocused() && p00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                yv1.M6(menu, ((yv1) o82Var.d.n1).h, false, true, true, true);
+            }
         }
     }
 
-    public /* synthetic */ l82(Object obj, boolean z, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
-        this.d = obj2;
+    @Override // lq8
+    public final void i(lq8 lq8Var, boolean z) {
+        int b;
+        o82 o82Var = (o82) this.J.e;
+        if (z && o82Var.r0 && !o82Var.q0) {
+            Arrays.fill(o82Var.d0, false);
+            for (int i = o82Var.I0; i < o82Var.I0 + o82Var.e0; i++) {
+                kg9 N = o82Var.O.N(i);
+                if (N != null) {
+                    View view = N.a;
+                    if (view instanceof lq8) {
+                        ((lq8) view).r.a(false, true);
+                    }
+                }
+            }
+        }
+        super.i(lq8Var, z);
+        qje qjeVar = o82Var.O;
+        View I = qjeVar.I(lq8Var);
+        kg9 W = I == null ? null : qjeVar.W(I);
+        if (W != null && (b = W.b()) != -1) {
+            o82Var.d0[b - o82Var.I0] = z;
+        }
+        o82Var.i0();
     }
 
-    public /* synthetic */ l82(boolean z, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = obj;
-        this.d = obj2;
+    @Override // lq8
+    public final void j(boolean z) {
+        o82 o82Var = (o82) this.J.e;
+        h63 h63Var = o82.H1;
+        o82Var.q0(this, z);
+    }
+
+    @Override // lq8
+    public final void k(lq8 lq8Var) {
+        o82 o82Var = (o82) this.J.e;
+        h63 h63Var = o82.H1;
+        o82Var.r0(lq8Var);
+    }
+
+    @Override // lq8
+    public final void l(p00 p00Var) {
+        ((o82) this.J.e).d.A0(p00Var, true);
+    }
+
+    @Override // lq8
+    public final boolean m(ArrayList arrayList) {
+        o82 o82Var = (o82) this.J.e;
+        if (!arrayList.isEmpty()) {
+            o82Var.O.getClass();
+            int U = RecyclerView.U(this) - o82Var.I0;
+            if (U >= 0) {
+                p00 p00Var = this.d;
+                p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = U + 1;
+                while (!arrayList.isEmpty() && i < o82Var.b0) {
+                    for (int length = o82Var.c0.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = o82Var.c0;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    o82Var.c0[i] = (CharSequence) arrayList.remove(0);
+                    o82Var.e0++;
+                    i++;
+                }
+                o82Var.C0();
+                o82Var.z0 = (o82Var.I0 + i) - 1;
+                o82Var.O.setItemAnimator(o82Var.P);
+                o82Var.N.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // lq8
+    public final boolean p() {
+        return ((o82) this.J.e).r0;
     }
 }

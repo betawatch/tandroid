@@ -1,28 +1,37 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class do5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ FrameLayout a;
-    public final /* synthetic */ fo5 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class do5 {
+    public final co5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public do5(fo5 fo5Var, FrameLayout frameLayout) {
-        this.b = fo5Var;
-        this.a = frameLayout;
+    public do5(co5 co5Var, String str, Uri uri, int i) {
+        this.a = co5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
+        }
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        fo5 fo5Var = this.b;
-        mk1 mk1Var = fo5Var.D0;
-        if (mk1Var == null) {
-            mk1Var = (mk1) fo5Var.K0(fo5Var.d0);
-            fo5Var.D0 = mk1Var;
-        }
-        mk1Var.f.setOnClickListener(new s75(this, (byte) 9));
+    public final pv5 a() {
+        return pv5.q(this.b.keySet());
+    }
+
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

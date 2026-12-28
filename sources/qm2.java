@@ -1,29 +1,43 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.io.IOException;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qm2 {
-    public static final qm2 a;
-    public static final /* synthetic */ qm2[] b;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    qm2 EF0;
-
-    static {
-        qm2 qm2Var = new qm2("NONE", 0);
-        qm2 qm2Var2 = new qm2("ALL_JSON_OBJECTS", 1);
-        qm2 qm2Var3 = new qm2("POLYMORPHIC", 2);
-        a = qm2Var3;
-        b = new qm2[]{qm2Var, qm2Var2, qm2Var3};
+public final class qm2 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qm2(int i, int i2) {
+        super(r0.toString());
+        StringBuilder sb = new StringBuilder(yv7.s1);
+        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
+        sb.append(i);
+        sb.append(" limit ");
+        sb.append(i2);
+        sb.append(").");
     }
 
-    public static qm2 valueOf(String str) {
-        return (qm2) Enum.valueOf(qm2.class, str);
+    public /* synthetic */ qm2(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 
-    public static qm2[] values() {
-        return (qm2[]) b.clone();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qm2(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
+        Locale locale = Locale.US;
+        StringBuilder o = vs8.o(j, "Pos: ", ", limit: ");
+        o.append(j2);
+        o.append(", len: ");
+        o.append(i);
+    }
+
+    public qm2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
     }
 }

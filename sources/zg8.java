@@ -1,288 +1,535 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class zg8 {
-    public static void a(final int i, final fge fgeVar, final ex0 ex0Var, final w2c w2cVar, final yg8 yg8Var, final zfe zfeVar, final boolean z, final boolean z2, final w94 w94Var) {
-        if (w94Var.b) {
-            return;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zg8 extends FrameLayout {
+    public static final float R = nm.M(20.0f);
+    public static final float S = nm.M(30.0f);
+    public static final float T = nm.M(30.0f);
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public int L;
+    public Paint M;
+    public Paint N;
+    public boolean O;
+    public yg8 P;
+    public int Q;
+    public PointF a;
+    public float b;
+    public float c;
+    public uua d;
+    public PointF e;
+    public float f;
+    public float h;
+    public float n;
+    public RectF r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
+
+    public static float a(float f) {
+        return (f * 3.1415927f) / 180.0f;
+    }
+
+    public static float b(MotionEvent motionEvent) {
+        if (motionEvent.getPointerCount() != 2) {
+            return 0.0f;
         }
-        final e T = LaunchActivity.T();
-        if (T == null || T.getContext() == null) {
-            w94Var.f();
-            return;
-        }
-        final Activity parentActivity = T.getParentActivity();
-        TLRPC.User f = aee.h(i).f();
-        if (parentActivity == null || f == null) {
-            w94Var.f();
-            return;
-        }
-        final df dfVar = new df(3, null, T.getContext());
-        if (z2) {
-            dfVar.r(250L);
-        }
-        ege egeVar = new ege() { // from class: ug8
-            @Override // ege
-            public final void a(Object obj) {
-                TLMethod tLMethod = (TLMethod) obj;
-                final w94 w94Var2 = w94Var;
-                boolean z3 = w94Var2.b;
-                final df dfVar2 = dfVar;
-                if (z3 || tLMethod == null) {
-                    dfVar2.dismiss();
-                    w94Var2.f();
+        float x = motionEvent.getX(0);
+        float y = motionEvent.getY(0);
+        float x2 = x - motionEvent.getX(1);
+        float y2 = y - motionEvent.getY(1);
+        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
+    }
+
+    private PointF getActualCenterPoint() {
+        float width = getWidth();
+        uua uuaVar = this.d;
+        float f = uuaVar.a;
+        float f2 = (this.e.x * f) + ((width - f) / 2.0f);
+        int i = !this.O ? nm.m : 0;
+        float height = getHeight();
+        float f3 = uuaVar.b;
+        float x = mq1.x(height, f3, 2.0f, i);
+        float f4 = uuaVar.a;
+        return new PointF(f2, (this.e.y * f4) + rh4.y(f4, f3, 2.0f, x));
+    }
+
+    private float getActualInnerRadius() {
+        uua uuaVar = this.d;
+        return Math.min(uuaVar.a, uuaVar.b) * this.f;
+    }
+
+    private float getActualOuterRadius() {
+        uua uuaVar = this.d;
+        return Math.min(uuaVar.a, uuaVar.b) * this.h;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x00f1, code lost:
+    
+        r5 = 1;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00e8  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00ed  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, MotionEvent motionEvent) {
+        float f;
+        boolean z = this.O;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        PointF actualCenterPoint = getActualCenterPoint();
+        float f2 = x - actualCenterPoint.x;
+        float f3 = y - actualCenterPoint.y;
+        float sqrt = (float) Math.sqrt((f3 * f3) + (f2 * f2));
+        uua uuaVar = this.d;
+        float min = Math.min(uuaVar.a, uuaVar.b);
+        float f4 = this.f * min;
+        float f5 = this.h * min;
+        float abs = (float) Math.abs((Math.sin(a(this.n) + 1.5707963267948966d) * f3) + (Math.cos(a(this.n) + 1.5707963267948966d) * f2));
+        float f6 = 0.0f;
+        if (i == 1) {
+            this.s = motionEvent.getX();
+            this.w = motionEvent.getY();
+            float abs2 = Math.abs(f5 - f4);
+            float f7 = R;
+            float f8 = T;
+            if (abs2 < f7) {
+                f = 0.0f;
+            } else {
+                f = f8;
+                f6 = f;
+            }
+            int i2 = this.L;
+            float f9 = S;
+            if (i2 != 0) {
+                if (i2 == 1) {
+                    if (sqrt < f9) {
+                        this.Q = 2;
+                        this.a = actualCenterPoint;
+                        return;
+                    }
+                    if (sqrt > f4 - f8 && sqrt < f + f4) {
+                        this.Q = 3;
+                        this.b = sqrt;
+                        this.c = f4;
+                        return;
+                    } else {
+                        if (sqrt <= f5 - f6 || sqrt >= f8 + f5) {
+                            return;
+                        }
+                        this.Q = 4;
+                        this.b = sqrt;
+                        this.c = f5;
+                        return;
+                    }
+                }
+                return;
+            }
+            if (sqrt < f9) {
+                this.Q = 2;
+                this.a = actualCenterPoint;
+                return;
+            }
+            float f10 = f4 - f8;
+            if (abs > f10 && abs < f + f4) {
+                this.Q = 3;
+                this.b = abs;
+                this.c = f4;
+                return;
+            } else if (abs > f5 - f6 && abs < f5 + f8) {
+                this.Q = 4;
+                this.b = abs;
+                this.c = f5;
+                return;
+            } else {
+                if (abs <= f10 || abs >= f5 + f8) {
+                    this.Q = 6;
                     return;
                 }
-                final int i2 = i;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                oc ocVar = new oc((byte) 0);
-                final ex0 ex0Var2 = ex0Var;
-                final yg8 yg8Var2 = yg8Var;
-                final w2c w2cVar2 = w2cVar;
-                final zfe zfeVar2 = zfeVar;
-                final fge fgeVar2 = fgeVar;
-                final Activity activity = parentActivity;
-                final e eVar = T;
-                final boolean z4 = z;
-                final boolean z5 = z2;
-                connectionsManager.sendRequestTyped(tLMethod, ocVar, new xfe() { // from class: vg8
-                    @Override // xfe
-                    public final void a(Object obj2, Object obj3) {
-                        TLObject tLObject = (TLObject) obj2;
-                        final TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
-                        dfVar2.dismiss();
-                        final w94 w94Var3 = w94Var2;
-                        if (w94Var3.b) {
-                            return;
-                        }
-                        final yg8 yg8Var3 = yg8Var2;
-                        final zfe zfeVar3 = zfeVar2;
-                        w2c w2cVar3 = w2cVar2;
-                        if (tL_error == null) {
-                            w94Var3.c = true;
-                            if (yg8Var3 != null) {
-                                try {
-                                    yg8Var3.B0();
-                                    yg8Var3.finishFragment();
-                                } finally {
-                                }
-                            }
-                            zfeVar3.a(tLObject, tL_error, w2cVar3);
-                            return;
-                        }
-                        boolean equals = "PASSWORD_MISSING".equals(tL_error.text);
-                        byte b = 0;
-                        final int i3 = i2;
-                        final fge fgeVar3 = fgeVar2;
-                        final ex0 ex0Var3 = ex0Var2;
-                        final boolean z6 = z4;
-                        final boolean z7 = z5;
-                        if (equals || tL_error.text.startsWith("PASSWORD_TOO_FRESH_") || tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
-                            if (yg8Var3 != null) {
-                                yg8Var3.B0();
-                            }
-                            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(i3);
-                            hrc hrcVar = new hrc();
-                            oc ocVar2 = new oc(b);
-                            final Activity activity2 = activity;
-                            final e eVar2 = eVar;
-                            connectionsManager2.sendRequestTyped(hrcVar, ocVar2, new xfe() { // from class: wg8
-                                @Override // xfe
-                                public final void a(Object obj4, Object obj5) {
-                                    TL_account.Password password = (TL_account.Password) obj4;
-                                    TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
-                                    w94 w94Var4 = w94.this;
-                                    if (w94Var4.b) {
-                                        return;
-                                    }
-                                    if (tL_error2 == null) {
-                                        yg8 yg8Var4 = new yg8(w94Var4);
-                                        int i4 = i3;
-                                        yg8Var4.setCurrentAccount(i4);
-                                        fge fgeVar4 = fgeVar3;
-                                        ex0 ex0Var4 = ex0Var3;
-                                        zfe zfeVar4 = zfeVar3;
-                                        boolean z8 = z6;
-                                        tg8 tg8Var = new tg8(i4, fgeVar4, ex0Var4, yg8Var4, zfeVar4, z8, z7, w94Var4, (byte) 0);
-                                        yg8Var4.c0 = (byte) 1;
-                                        yg8Var4.e0 = tg8Var;
-                                        yg8Var4.H = password;
-                                        yg8Var4.I = false;
-                                        e T2 = LaunchActivity.T();
-                                        if (T2 == null || T2.getContext() == null) {
-                                            w94Var4.f();
-                                            return;
-                                        } else {
-                                            if (!z8) {
-                                                T2.presentFragment(yg8Var4);
-                                                return;
-                                            }
-                                            ti0 ti0Var = new ti0();
-                                            ti0Var.a = true;
-                                            T2.showAsSheet(yg8Var4, ti0Var);
-                                            return;
-                                        }
-                                    }
-                                    w94Var4.f();
-                                    Activity activity3 = activity2;
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity3);
-                                    String M0 = oo6.M0(2131751220, null);
-                                    df dfVar3 = alertDialog$Builder.a;
-                                    dfVar3.V = M0;
-                                    LinearLayout linearLayout = new LinearLayout(activity3);
-                                    linearLayout.setPadding(an.M(24.0f), an.M(2.0f), an.M(24.0f), 0);
-                                    linearLayout.setOrientation(1);
-                                    alertDialog$Builder.n(linearLayout);
-                                    TextView textView = new TextView(activity3);
-                                    int i5 = fqd.d5;
-                                    hrd.X(textView, i5, null);
-                                    textView.setTextSize(1, 16.0f);
-                                    textView.setGravity((oo6.a0 ? 5 : 3) | 48);
-                                    textView.setText(an.X2(oo6.M0(2131742210, null)));
-                                    linearLayout.addView(textView, hyg.o(-1, -2));
-                                    LinearLayout linearLayout2 = new LinearLayout(activity3);
-                                    linearLayout2.setOrientation(0);
-                                    linearLayout.addView(linearLayout2, hyg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                    ImageView imageView = new ImageView(activity3);
-                                    imageView.setImageResource(R.drawable.list_circle);
-                                    imageView.setPadding(oo6.a0 ? an.M(11.0f) : 0, an.M(9.0f), oo6.a0 ? 0 : an.M(11.0f), 0);
-                                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                                    hrd.s(imageView, i5, null, mode);
-                                    TextView textView2 = new TextView(activity3);
-                                    hrd.X(textView2, i5, null);
-                                    textView2.setTextSize(1, 16.0f);
-                                    textView2.setGravity((oo6.a0 ? 5 : 3) | 48);
-                                    textView2.setText(an.X2(oo6.M0(2131751223, null)));
-                                    if (oo6.a0) {
-                                        linearLayout2.addView(textView2, hyg.o(-1, -2));
-                                        linearLayout2.addView(imageView, hyg.r(-2, -2, 5));
-                                    } else {
-                                        linearLayout2.addView(imageView, hyg.o(-2, -2));
-                                        linearLayout2.addView(textView2, hyg.o(-1, -2));
-                                    }
-                                    LinearLayout m = jl4.m(activity3, 0);
-                                    linearLayout.addView(m, hyg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                    ImageView imageView2 = new ImageView(activity3);
-                                    imageView2.setImageResource(R.drawable.list_circle);
-                                    imageView2.setPadding(oo6.a0 ? an.M(11.0f) : 0, an.M(9.0f), oo6.a0 ? 0 : an.M(11.0f), 0);
-                                    hrd.s(imageView2, i5, null, mode);
-                                    TextView textView3 = new TextView(activity3);
-                                    hrd.X(textView3, i5, null);
-                                    textView3.setTextSize(1, 16.0f);
-                                    textView3.setGravity((oo6.a0 ? 5 : 3) | 48);
-                                    textView3.setText(an.X2(oo6.M0(2131751222, null)));
-                                    if (oo6.a0) {
-                                        m.addView(textView3, hyg.o(-1, -2));
-                                        m.addView(imageView2, hyg.r(-2, -2, 5));
-                                    } else {
-                                        m.addView(imageView2, hyg.o(-2, -2));
-                                        m.addView(textView3, hyg.o(-1, -2));
-                                    }
-                                    boolean equals2 = "PASSWORD_MISSING".equals(tL_error.text);
-                                    e eVar3 = eVar2;
-                                    if (equals2) {
-                                        alertDialog$Builder.j(oo6.M0(2131751214, null), new i6(eVar3, (byte) 5));
-                                        alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-                                    } else {
-                                        TextView textView4 = new TextView(activity3);
-                                        hrd.X(textView4, i5, null);
-                                        textView4.setTextSize(1, 16.0f);
-                                        dd9.p(textView4, (oo6.a0 ? 5 : 3) | 48, null, 2131751221);
-                                        linearLayout.addView(textView4, hyg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                        alertDialog$Builder.g(oo6.M0(2131747396, null), null);
-                                    }
-                                    yg8 yg8Var5 = yg8Var3;
-                                    if (yg8Var5 != null) {
-                                        yg8Var5.showDialog(dfVar3);
-                                    } else {
-                                        eVar3.showDialog(dfVar3);
-                                    }
-                                }
-                            }, 8);
-                            return;
-                        }
-                        if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                            ConnectionsManager.getInstance(i3).sendRequestTyped(new hrc(), new oc(b), new xfe() { // from class: xg8
-                                @Override // xfe
-                                public final void a(Object obj4, Object obj5) {
-                                    ex0 ex0Var4;
-                                    fge fgeVar4;
-                                    int i4;
-                                    yg8 yg8Var4;
-                                    TL_account.Password password = (TL_account.Password) obj4;
-                                    TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
-                                    w94 w94Var4 = w94.this;
-                                    if (w94Var4.b) {
-                                        return;
-                                    }
-                                    if (tL_error2 != null) {
-                                        w94Var4.f();
-                                        return;
-                                    }
-                                    yg8 yg8Var5 = yg8Var3;
-                                    int i5 = i3;
-                                    fge fgeVar5 = fgeVar3;
-                                    ex0 ex0Var5 = ex0Var3;
-                                    zfe zfeVar4 = zfeVar3;
-                                    boolean z8 = z6;
-                                    boolean z9 = z7;
-                                    if (yg8Var5 == null) {
-                                        yg8Var4 = new yg8(w94Var4);
-                                        yg8Var4.setCurrentAccount(i5);
-                                        ex0Var4 = ex0Var5;
-                                        fgeVar4 = fgeVar5;
-                                        i4 = i5;
-                                        tg8 tg8Var = new tg8(i4, fgeVar4, ex0Var4, yg8Var4, zfeVar4, z8, z9, w94Var4, (byte) 1);
-                                        yg8Var4.c0 = (byte) 1;
-                                        yg8Var4.e0 = tg8Var;
-                                        yg8Var4.F0(new k47((Object) w94Var4, z8, (Object) yg8Var4, (byte) 11));
-                                    } else {
-                                        ex0Var4 = ex0Var5;
-                                        fgeVar4 = fgeVar5;
-                                        i4 = i5;
-                                        yg8Var4 = yg8Var5;
-                                    }
-                                    yg8Var4.H = password;
-                                    TwoStepVerificationActivity.n0(password);
-                                    zg8.a(i4, fgeVar4, ex0Var4, yg8Var4.m0(), yg8Var4, zfeVar4, z8, z9, w94Var4);
-                                }
-                            }, 8);
-                            return;
-                        }
-                        w94Var3.c = true;
-                        if (yg8Var3 != null) {
-                            try {
-                                yg8Var3.B0();
-                                yg8Var3.finishFragment();
-                            } finally {
-                            }
-                        }
-                        zfeVar3.a(tLObject, tL_error, w2cVar3);
-                    }
-                });
+                return;
             }
-        };
-        if (fgeVar != null) {
-            egeVar.a((TLMethod) fgeVar.a(w2cVar));
-        } else if (ex0Var != null) {
-            ex0Var.a(w2cVar, egeVar);
         }
+        if (i != 2) {
+            if (i == 3 || i == 4 || i == 5) {
+                this.Q = 1;
+                return;
+            }
+            return;
+        }
+        int i3 = this.L;
+        if (i3 == 0) {
+            int F = vs8.F(this.Q);
+            if (F == 1) {
+                float f11 = x - this.s;
+                float f12 = y - this.w;
+                float width = (getWidth() - uuaVar.a) / 2.0f;
+                int i4 = !z ? nm.m : 0;
+                float height = getHeight();
+                float f13 = uuaVar.b;
+                float x2 = mq1.x(height, f13, 2.0f, i4);
+                PointF pointF = new PointF(emb.y(this.a.x, f11, uuaVar.a + width, width), emb.y(this.a.y, f12, f13 + x2, x2));
+                float f14 = pointF.x - width;
+                float f15 = uuaVar.a;
+                this.e = new PointF(f14 / f15, (((f15 - uuaVar.b) / 2.0f) + (pointF.y - x2)) / f15);
+            } else if (F == 2) {
+                this.f = Math.min(Math.max(0.1f, (this.c + (abs - this.b)) / min), this.h - 0.02f);
+            } else if (F == 3) {
+                this.h = Math.max(this.f + 0.02f, (this.c + (abs - this.b)) / min);
+            } else if (F == 5) {
+                float f16 = x - this.s;
+                float f17 = y - this.w;
+                boolean z2 = x > actualCenterPoint.x;
+                boolean z3 = y > actualCenterPoint.y;
+                boolean z4 = Math.abs(f17) > Math.abs(f16);
+                if (z2) {
+                    if (z3) {
+                        if (z3) {
+                            if (!z4) {
+                            }
+                        }
+                        if (z4) {
+                        }
+                    } else if (!z4) {
+                    }
+                    this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((r5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
+                    this.s = x;
+                    this.w = y;
+                } else {
+                    if (!z3) {
+                        int i5 = !z4 ? 0 : 0;
+                        this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((i5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
+                        this.s = x;
+                        this.w = y;
+                    }
+                    if (z4) {
+                    }
+                    this.n = (((((float) Math.sqrt((f17 * f17) + (f16 * f16))) * ((i5 << 1) - 1)) / 3.1415927f) / 1.15f) + this.n;
+                    this.s = x;
+                    this.w = y;
+                }
+            }
+        } else if (i3 == 1) {
+            int F2 = vs8.F(this.Q);
+            if (F2 == 1) {
+                float f18 = x - this.s;
+                float f19 = y - this.w;
+                float width2 = (getWidth() - uuaVar.a) / 2.0f;
+                int i6 = !z ? nm.m : 0;
+                float height2 = getHeight();
+                float f20 = uuaVar.b;
+                float x3 = mq1.x(height2, f20, 2.0f, i6);
+                PointF pointF2 = new PointF(emb.y(this.a.x, f18, uuaVar.a + width2, width2), emb.y(this.a.y, f19, f20 + x3, x3));
+                float f21 = pointF2.x - width2;
+                float f22 = uuaVar.a;
+                this.e = new PointF(f21 / f22, (((f22 - uuaVar.b) / 2.0f) + (pointF2.y - x3)) / f22);
+            } else if (F2 == 2) {
+                this.f = Math.min(Math.max(0.1f, (this.c + (sqrt - this.b)) / min), this.h - 0.02f);
+            } else if (F2 == 3) {
+                this.h = Math.max(this.f + 0.02f, (this.c + (sqrt - this.b)) / min);
+            }
+        }
+        invalidate();
+        yg8 yg8Var = this.P;
+        if (yg8Var != null) {
+            PointF pointF3 = this.e;
+            float f23 = this.f;
+            float f24 = this.h;
+            float a = a(this.n) + 1.5707964f;
+            kh8 kh8Var = ((ch8) yg8Var).a;
+            kh8Var.e0 = f24;
+            kh8Var.f0 = pointF3;
+            kh8Var.g0 = f23;
+            kh8Var.h0 = a;
+            lk4 lk4Var = kh8Var.p0;
+            if (lk4Var != null) {
+                lk4Var.b(false, false, false);
+            }
+        }
+    }
+
+    public final void d(int i, MotionEvent motionEvent) {
+        if (i == 1) {
+            this.x = b(motionEvent);
+            this.y = 1.0f;
+            this.Q = 5;
+        } else if (i != 2) {
+            if (i == 3 || i == 4 || i == 5) {
+                this.Q = 1;
+                return;
+            }
+            return;
+        }
+        float b = b(motionEvent);
+        float B = h50.B(b - this.x, nm.p, 0.01f, this.y);
+        this.y = B;
+        float max = Math.max(0.1f, this.f * B);
+        this.f = max;
+        this.h = Math.max(max + 0.02f, this.h * this.y);
+        this.y = 1.0f;
+        this.x = b;
+        invalidate();
+        yg8 yg8Var = this.P;
+        if (yg8Var != null) {
+            PointF pointF = this.e;
+            float f = this.f;
+            float f2 = this.h;
+            float a = a(this.n) + 1.5707964f;
+            kh8 kh8Var = ((ch8) yg8Var).a;
+            kh8Var.e0 = f2;
+            kh8Var.f0 = pointF;
+            kh8Var.g0 = f;
+            kh8Var.h0 = a;
+            lk4 lk4Var = kh8Var.p0;
+            if (lk4Var != null) {
+                lk4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        Canvas canvas2 = canvas;
+        Paint paint2 = this.N;
+        RectF rectF = this.r;
+        Paint paint3 = paint2;
+        Paint paint4 = this.M;
+        super.onDraw(canvas);
+        PointF actualCenterPoint = getActualCenterPoint();
+        float actualInnerRadius = getActualInnerRadius();
+        float actualOuterRadius = getActualOuterRadius();
+        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
+        int i = this.L;
+        int i2 = 0;
+        if (i == 0) {
+            canvas2.rotate(this.n);
+            float M = nm.M(6.0f);
+            float M2 = nm.M(12.0f);
+            float M3 = nm.M(1.5f);
+            int i3 = 0;
+            while (i3 < 30) {
+                float f = M2 + M;
+                float f2 = i3 * f;
+                float f3 = -actualInnerRadius;
+                float f4 = f2 + M2;
+                float f5 = M3 - actualInnerRadius;
+                canvas2.drawRect(f2, f3, f4, f5, paint4);
+                float f6 = ((-i3) * f) - M;
+                float f7 = f6 - M2;
+                canvas.drawRect(f7, f3, f6, f5, paint4);
+                float f8 = M3 + actualInnerRadius;
+                float f9 = actualInnerRadius;
+                canvas.drawRect(f2, f9, f4, f8, paint4);
+                canvas.drawRect(f7, f9, f6, f8, paint4);
+                i3++;
+                canvas2 = canvas;
+                actualInnerRadius = f9;
+            }
+            float M4 = nm.M(6.0f);
+            while (i2 < 64) {
+                float f10 = M4 + M;
+                float f11 = i2 * f10;
+                float f12 = -actualOuterRadius;
+                float f13 = M4 + f11;
+                float f14 = M3 - actualOuterRadius;
+                canvas.drawRect(f11, f12, f13, f14, paint4);
+                float f15 = ((-i2) * f10) - M;
+                float f16 = f15 - M4;
+                canvas.drawRect(f16, f12, f15, f14, paint4);
+                float f17 = M3 + actualOuterRadius;
+                float f18 = actualOuterRadius;
+                canvas.drawRect(f11, f18, f13, f17, paint4);
+                canvas.drawRect(f16, f18, f15, f17, paint4);
+                i2++;
+                actualOuterRadius = f18;
+            }
+            paint = paint4;
+        } else {
+            paint = paint4;
+            if (i == 1) {
+                float f19 = -actualInnerRadius;
+                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
+                int i4 = 0;
+                while (i4 < 22) {
+                    Paint paint5 = paint3;
+                    RectF rectF2 = rectF;
+                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
+                    i4++;
+                    rectF = rectF2;
+                    paint3 = paint5;
+                }
+                RectF rectF3 = rectF;
+                Paint paint6 = paint3;
+                float f20 = -actualOuterRadius;
+                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
+                while (i2 < 64) {
+                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
+                    i2++;
+                }
+            }
+        }
+        canvas.drawCircle(0.0f, 0.0f, nm.M(8.0f), paint);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0018, code lost:
+    
+        if (r2 != 6) goto L80;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v10 */
+    /* JADX WARN: Type inference failed for: r15v11 */
+    /* JADX WARN: Type inference failed for: r15v12 */
+    /* JADX WARN: Type inference failed for: r15v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r15v3 */
+    /* JADX WARN: Type inference failed for: r15v4 */
+    /* JADX WARN: Type inference failed for: r15v5 */
+    /* JADX WARN: Type inference failed for: r15v6 */
+    /* JADX WARN: Type inference failed for: r15v7 */
+    /* JADX WARN: Type inference failed for: r15v8 */
+    /* JADX WARN: Type inference failed for: r15v9 */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ?? r15;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked != 3) {
+                        if (actionMasked != 5) {
+                        }
+                    }
+                } else {
+                    if (this.H) {
+                        c(2, motionEvent);
+                        return true;
+                    }
+                    if (this.I) {
+                        d(2, motionEvent);
+                        return true;
+                    }
+                }
+                return true;
+            }
+            if (this.H) {
+                c(3, motionEvent);
+                this.H = false;
+            } else if (this.I) {
+                this.Q = 1;
+                this.I = false;
+            }
+            this.J = true;
+            this.K = true;
+            return true;
+        }
+        if (motionEvent.getPointerCount() != 1) {
+            if (this.H) {
+                c(3, motionEvent);
+                this.J = true;
+                this.H = false;
+            }
+            if (motionEvent.getPointerCount() != 2) {
+                this.Q = 1;
+                this.K = true;
+                this.I = false;
+                return true;
+            }
+            if (!this.K || this.I) {
+                return true;
+            }
+            d(1, motionEvent);
+            this.I = true;
+            return true;
+        }
+        if (this.J && !this.H) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            PointF actualCenterPoint = getActualCenterPoint();
+            PointF pointF = new PointF(x - actualCenterPoint.x, y - actualCenterPoint.y);
+            float f = pointF.x;
+            float f2 = pointF.y;
+            float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+            float actualInnerRadius = getActualInnerRadius();
+            float actualOuterRadius = getActualOuterRadius();
+            float abs = Math.abs(actualOuterRadius - actualInnerRadius);
+            float f3 = R;
+            float f4 = T;
+            float f5 = abs < f3 ? 0.0f : f4;
+            float f6 = f5;
+            int i = this.L;
+            float f7 = S;
+            if (i == 0) {
+                float abs2 = (float) Math.abs((Math.sin(a(this.n) + 1.5707963267948966d) * pointF.y) + (Math.cos(a(this.n) + 1.5707963267948966d) * pointF.x));
+                r15 = 1;
+                r15 = 1;
+                if (sqrt < f7) {
+                    this.H = true;
+                } else {
+                    float f8 = actualInnerRadius - f4;
+                    if (abs2 <= f8 || abs2 >= actualInnerRadius + f6) {
+                        if (abs2 > actualOuterRadius - f5 && abs2 < actualOuterRadius + f4) {
+                            this.H = true;
+                        } else if (abs2 <= f8 || abs2 >= actualOuterRadius + f4) {
+                            r15 = 1;
+                            this.H = true;
+                        }
+                        r15 = 1;
+                    } else {
+                        this.H = true;
+                    }
+                }
+            } else {
+                boolean z = true;
+                r15 = z;
+                if (i == 1) {
+                    if (sqrt < f7) {
+                        this.H = true;
+                        r15 = z;
+                    } else if (sqrt <= actualInnerRadius - f4 || sqrt >= actualInnerRadius + f6) {
+                        r15 = z;
+                        if (sqrt > actualOuterRadius - f5) {
+                            r15 = z;
+                            if (sqrt < actualOuterRadius + f4) {
+                                this.H = true;
+                                r15 = z;
+                            }
+                        }
+                    } else {
+                        this.H = true;
+                        r15 = z;
+                    }
+                }
+            }
+            this.J = false;
+            if (!this.H) {
+                return r15;
+            }
+            c(r15, motionEvent);
+            return r15;
+        }
+        return true;
+    }
+
+    public void setDelegate(yg8 yg8Var) {
+        this.P = yg8Var;
+    }
+
+    public void setType(int i) {
+        this.L = i;
+        invalidate();
     }
 }

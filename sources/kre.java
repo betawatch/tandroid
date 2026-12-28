@@ -1,32 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kre implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lre b;
-
-    public /* synthetic */ kre(lre lreVar, byte b) {
-        this.a = b;
-        this.b = lreVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum kre extends vre {
+    public kre() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lre lreVar = this.b;
-        switch (b) {
-            case 0:
-                lreVar.getClass();
-                lreVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lreVar.a(lreVar.V, lreVar.W);
-                break;
-            default:
-                lreVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lreVar.invalidate();
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            fpeVar.c = vre.C0;
+            return;
+        }
+        if (d == '\"') {
+            fpeVar.m(this);
+            fpeVar.c = vre.D0;
+            return;
+        }
+        if (d == '\'') {
+            fpeVar.m(this);
+            fpeVar.c = vre.E0;
+            return;
+        }
+        qpe qpeVar = vre.a;
+        if (d == '>') {
+            fpeVar.m(this);
+            fpeVar.j();
+            fpeVar.c = qpeVar;
+        } else if (d != 65535) {
+            fpeVar.m(this);
+            fpeVar.j();
+        } else {
+            fpeVar.l(this);
+            fpeVar.j();
+            fpeVar.c = qpeVar;
         }
     }
 }

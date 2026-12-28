@@ -1,31 +1,19 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ech {
-    public static c9h a;
+public final class ech implements mz7 {
+    public static final ech a = new ech();
 
-    public static synchronized kbh a(oah oahVar) {
-        kbh kbhVar;
-        synchronized (ech.class) {
-            c9h c9hVar = a;
-            if (c9hVar == null) {
-                c9hVar = new c9h((byte) 1);
-                a = c9hVar;
-            }
-            kbhVar = (kbh) c9hVar.c(oahVar);
-        }
-        return kbhVar;
+    static {
+        fhg.l(fhg.h(mkg.class, new hig(1)));
     }
 
-    public static /* synthetic */ boolean b(Unsafe unsafe, kuf kufVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(kufVar, j, obj, obj2)) {
-            if (unsafe.getObject(kufVar, j) != obj && unsafe.getObject(kufVar, j) != obj) {
-                return false;
-            }
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return true;
+        throw null;
     }
 }

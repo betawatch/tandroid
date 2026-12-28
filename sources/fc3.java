@@ -1,49 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fc3 implements qm0 {
-    public static final hyb e = e6h.a(new d70((byte) 1));
-    public final du7 a;
-    public final ea7 b;
-    public final BitmapFactory.Options c;
-    public final int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fc3 implements we6, af9, ve9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public fc3(mqh mqhVar) {
-        this.b = new ea7((Context) mqhVar.b, (byte) 20);
-        du7 du7Var = (du7) mqhVar.c;
-        if (du7Var == null) {
-            du7Var = (du7) e.get();
-            du7Var.getClass();
-        }
-        this.a = du7Var;
-        this.c = (BitmapFactory.Options) mqhVar.d;
-        this.d = mqhVar.a;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fc3(al alVar, int i, oo8 oo8Var, oo8 oo8Var2) {
+        this.b = alVar;
+        this.a = i;
     }
 
-    @Override // qm0
-    public final vk6 M(f67 f67Var) {
-        byte[] bArr = f67Var.k;
-        if (bArr != null) {
-            return S(bArr);
+    @Override // af9
+    public final boolean f(int i, View view) {
+        uc9 uc9Var;
+        vc9 vc9Var = (vc9) this.b;
+        if (this.a == 5 || (uc9Var = vc9Var.k0) == null || !(view instanceof tc9)) {
+            return false;
         }
-        Uri uri = f67Var.n;
-        if (uri != null) {
-            return a(uri);
-        }
-        return null;
+        uc9Var.B(vc9Var, ((tc9) view).e, true, false);
+        return true;
     }
 
-    @Override // qm0
-    public final vk6 S(byte[] bArr) {
-        return this.a.a(new ec3(this, bArr, (byte) 0));
+    @Override // we6
+    public final void invoke(Object obj) {
+        al alVar = (al) this.b;
+        bl blVar = (bl) obj;
+        blVar.getClass();
+        blVar.w(alVar, this.a);
     }
 
-    public final vk6 a(Uri uri) {
-        return this.a.a(new ec3(this, uri, (byte) 1));
+    @Override // ve9
+    public final int run() {
+        xwa xwaVar = (xwa) this.b;
+        return xwaVar.a.J1(this.a);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fc3(Object obj, int i) {
+        this.b = obj;
+        this.a = i;
     }
 }

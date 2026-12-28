@@ -1,116 +1,246 @@
 // default package
 
-import android.graphics.Path;
-import android.util.Log;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.provider.Settings;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.s;
+import org.telegram.ui.w;
+import org.telegram.ui.y;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hh8 {
-    public char a;
-    public final float[] b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hh8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public hh8(hh8 hh8Var) {
-        this.a = hh8Var.a;
-        float[] fArr = hh8Var.b;
-        this.b = y1h.b(fArr.length, fArr);
+    public /* synthetic */ hh8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
-        double d;
-        double d2;
-        double radians = Math.toRadians(f7);
-        double cos = Math.cos(radians);
-        double sin = Math.sin(radians);
-        double d3 = f;
-        double d4 = f2;
-        double d5 = f5;
-        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
-        double d7 = f6;
-        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
-        double d9 = f4;
-        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
-        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
-        double d12 = d6 - d10;
-        double d13 = d8 - d11;
-        double d14 = (d6 + d10) / 2.0d;
-        double d15 = (d8 + d11) / 2.0d;
-        double d16 = (d13 * d13) + (d12 * d12);
-        if (d16 == 0.0d) {
-            Log.w("PathParser", " Points are coincident");
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        rs1 rs1Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ih8 ih8Var = (ih8) obj;
+                ih8Var.r = false;
+                ih8Var.invalidate();
+                break;
+            case 1:
+                sh8 sh8Var = (sh8) ((co0) obj).c;
+                sh8Var.o0(sh8Var.T.getSearchField());
+                break;
+            case 2:
+                ((nh8) obj).d0.P.f();
+                break;
+            case 3:
+                ((jl8) obj).invalidate();
+                break;
+            case 4:
+                l01 l01Var = (l01) obj;
+                PhotoViewer photoViewer = (PhotoViewer) l01Var.e;
+                long j = l01Var.c;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.D1(j);
+                if (photoViewer.g2 == 1) {
+                    long j2 = l01Var.c;
+                    photoViewer.h8 = j2;
+                    if (photoViewer.g8 != j2) {
+                        photoViewer.g8 = -1L;
+                    }
+                }
+                l01Var.d = null;
+                break;
+            case 5:
+                PhotoViewer photoViewer2 = (PhotoViewer) ((aj3) obj).b;
+                ImageView imageView = photoViewer2.H3;
+                if (imageView != null && imageView.getParent() != null) {
+                    ((ViewGroup) photoViewer2.H3.getParent()).removeView(photoViewer2.H3);
+                    if (photoViewer2.G3 != null) {
+                        ImageView imageView2 = photoViewer2.H3;
+                        if (imageView2 != null) {
+                            imageView2.setBackground(null);
+                        }
+                        nm.A2(photoViewer2.G3);
+                        photoViewer2.G3 = null;
+                    }
+                    photoViewer2.H3 = null;
+                    break;
+                }
+                break;
+            case 6:
+                yv1 yv1Var = ((dk8) obj).V2.n4;
+                if (yv1Var != null && (rs1Var = yv1Var.e0) != null) {
+                    rs1Var.u1();
+                    break;
+                }
+                break;
+            case 7:
+                PhotoViewer photoViewer3 = (PhotoViewer) ((e98) ((gx7) obj).b).c;
+                photoViewer3.K2 = false;
+                ccf ccfVar = photoViewer3.J2;
+                if (ccfVar != null) {
+                    ccfVar.g0();
+                }
+                photoViewer3.L2 = null;
+                break;
+            case 8:
+                PhotoViewer photoViewer4 = ((dj8) obj).a;
+                photoViewer4.K2 = false;
+                ccf ccfVar2 = photoViewer4.J2;
+                if (ccfVar2 != null) {
+                    ccfVar2.g0();
+                }
+                photoViewer4.L2 = null;
+                break;
+            case 9:
+                PhotoViewer photoViewer5 = ((s) ((gx7) obj).b).r;
+                photoViewer5.u7.e();
+                Runnable runnable = photoViewer5.r4;
+                if (runnable != null) {
+                    runnable.run();
+                    photoViewer5.r4 = null;
+                }
+                photoViewer5.I1(true);
+                break;
+            case 10:
+                PhotoViewer photoViewer6 = ((gk8) obj).b;
+                Runnable runnable2 = photoViewer6.r4;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    photoViewer6.r4 = null;
+                    break;
+                }
+                break;
+            case 11:
+                ((fl8) obj).y.e(true);
+                break;
+            case 12:
+                ((il8) obj).d = true;
+                break;
+            case 13:
+                w wVar = (w) obj;
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) wVar.a.R0.getLayoutParams();
+                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                int E = vs8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer7 = wVar.a;
+                int i = E + (!photoViewer7.s ? nm.m : 0);
+                if (i != layoutParams.topMargin) {
+                    layoutParams.topMargin = i;
+                    photoViewer7.R0.setLayoutParams(layoutParams);
+                }
+                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) wVar.a.S0.getLayoutParams();
+                int E2 = vs8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer8 = wVar.a;
+                int i2 = E2 + (photoViewer8.s ? 0 : nm.m);
+                if (layoutParams2.topMargin != i2) {
+                    layoutParams2.topMargin = i2;
+                    photoViewer8.S0.setLayoutParams(layoutParams2);
+                    break;
+                }
+                break;
+            case 14:
+                ((ul8) obj).h = null;
+                break;
+            case 15:
+                ul8 ul8Var = (ul8) ((dy3) obj).c;
+                ul8Var.d.p0(ul8Var.e, false);
+                break;
+            case 16:
+                xk8 xk8Var = (xk8) obj;
+                if (xk8Var.y) {
+                    xk8Var.g("pollPosition();");
+                }
+                if (xk8Var.K) {
+                    nm.i3(xk8Var.P, 500L);
+                    break;
+                }
+                break;
+            case 17:
+                we3 we3Var = (we3) obj;
+                ArrayList arrayList = (ArrayList) we3Var.c;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    xm8 xm8Var = (xm8) arrayList.get(i3);
+                    oq4 oq4Var = xm8Var.e;
+                    if (oq4Var != null && xm8Var.c == 1 && oq4Var.i && !oq4Var.O) {
+                        if ((!oq4Var.d && oq4Var.b.u() && Settings.canDrawOverlays(oq4Var.c)) != oq4Var.h) {
+                            oq4Var.m();
+                            oq4Var.a();
+                        }
+                    }
+                }
+                we3Var.d();
+                break;
+            case 18:
+                ((um8) obj).U();
+                break;
+            case 19:
+                xm8 xm8Var2 = (xm8) obj;
+                if (xm8Var2.c == 1) {
+                    xm8Var2.a.Y();
+                    break;
+                }
+                break;
+            case 20:
+                ((jo8) obj).u--;
+                break;
+            case 21:
+                ((bp8) obj).f();
+                break;
+            case 22:
+                nm.J3(((jp8) obj).a);
+                break;
+            case 23:
+                ((lt8) ((it8) obj).c).z0();
+                break;
+            case 24:
+                PremiumPreviewFragment premiumPreviewFragment = ((y) obj).c;
+                premiumPreviewFragment.showDialog(new lk5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (x0) null));
+                break;
+            case 25:
+                qu8 qu8Var = (qu8) obj;
+                int size = 1073741823 - (1073741823 % qu8Var.i3.size());
+                tb6 tb6Var = qu8Var.j3;
+                qu8Var.w3 = size;
+                tb6Var.g1(size, (qu8Var.getMeasuredHeight() - qu8Var.getChildAt(0).getMeasuredHeight()) >> 1);
+                qu8Var.I1(null, false);
+                break;
+            case 26:
+                ((mjb) obj).r();
+                break;
+            case 27:
+                cx8 cx8Var = (cx8) obj;
+                fa6 fa6Var = cx8Var.f;
+                if (cx8Var.b == 0) {
+                    cx8Var.c = true;
+                    fa6Var.e(t96.ON_PAUSE);
+                }
+                if (cx8Var.a == 0 && cx8Var.c) {
+                    fa6Var.e(t96.ON_STOP);
+                    cx8Var.d = true;
+                    break;
+                }
+                break;
+            case 28:
+                RectF rectF = ProfileActivity.o7;
+                ((ly8) obj).a(0);
+                break;
+            default:
+                my8 my8Var = (my8) obj;
+                my8Var.a1(my8Var.getTabProgress());
+                break;
         }
-        double d17 = (1.0d / d16) - 0.25d;
-        if (d17 < 0.0d) {
-            Log.w("PathParser", "Points are too far apart " + d16);
-            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
-            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
-            return;
-        }
-        double sqrt2 = Math.sqrt(d17);
-        double d18 = sqrt2 * d12;
-        double d19 = sqrt2 * d13;
-        if (z == z2) {
-            d = d14 - d19;
-            d2 = d15 + d18;
-        } else {
-            d = d14 + d19;
-            d2 = d15 - d18;
-        }
-        double atan2 = Math.atan2(d8 - d2, d6 - d);
-        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
-        if (z2 != (atan22 >= 0.0d)) {
-            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
-        }
-        double d20 = d * d5;
-        double d21 = d2 * d7;
-        double d22 = (d20 * cos) - (d21 * sin);
-        double d23 = (d21 * cos) + (d20 * sin);
-        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
-        double cos2 = Math.cos(radians);
-        double sin2 = Math.sin(radians);
-        double cos3 = Math.cos(atan2);
-        double sin3 = Math.sin(atan2);
-        double d24 = -d5;
-        double d25 = d24 * cos2;
-        double d26 = d7 * sin2;
-        double d27 = (d25 * sin3) - (d26 * cos3);
-        double d28 = d24 * sin2;
-        double d29 = d7 * cos2;
-        double d30 = atan22 / ceil;
-        double d31 = (cos3 * d29) + (sin3 * d28);
-        double d32 = d3;
-        double d33 = d4;
-        int i = 0;
-        double d34 = atan2;
-        while (i < ceil) {
-            double d35 = d34 + d30;
-            double sin4 = Math.sin(d35);
-            double cos4 = Math.cos(d35);
-            int i2 = ceil;
-            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
-            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
-            double d38 = (d25 * sin4) - (d26 * cos4);
-            double d39 = (cos4 * d29) + (sin4 * d28);
-            double d40 = d35 - d34;
-            double tan = Math.tan(d40 / 2.0d);
-            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
-            path.rLineTo(0.0f, 0.0f);
-            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
-            i++;
-            d33 = d37;
-            cos2 = cos2;
-            d28 = d28;
-            d34 = d35;
-            d31 = d39;
-            d32 = d36;
-            ceil = i2;
-            d27 = d38;
-            d30 = d30;
-        }
-    }
-
-    public hh8(char c, float[] fArr) {
-        this.a = c;
-        this.b = fArr;
     }
 }

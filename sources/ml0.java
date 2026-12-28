@@ -1,136 +1,137 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import org.telegram.messenger.beta.R;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ml0 implements i68 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tl0 b;
+public final class ml0 {
+    public static volatile ml0[] f = new ml0[4];
+    public static final Object[] g = new Object[4];
+    public final int a;
+    public long b;
+    public ewf c;
+    public final Set d;
+    public boolean e;
 
-    public /* synthetic */ ml0(tl0 tl0Var, byte b) {
-        this.a = b;
-        this.b = tl0Var;
+    static {
+        for (int i = 0; i < 4; i++) {
+            g[i] = new Object();
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
-    @Override // i68
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void U0(Object obj) {
-        xw7 xw7Var;
-        byte b = this.a;
-        tl0 tl0Var = this.b;
-        switch (b) {
-            case 0:
-                il0 il0Var = (il0) obj;
-                if (il0Var != null) {
-                    int i = il0Var.a;
-                    CharSequence charSequence = il0Var.b;
-                    switch (i) {
-                        case 1:
-                        case 2:
-                        case 3:
-                        case 4:
-                        case 5:
-                        case 7:
-                        case 8:
-                        case 9:
-                        case 10:
-                        case 11:
-                        case 12:
-                        case 13:
-                        case 14:
-                        case 15:
-                            break;
-                        case 6:
-                        default:
-                            i = 8;
-                            break;
+    public ml0(int i) {
+        ml0 ml0Var;
+        Exception exc;
+        ll0 ll0Var;
+        this.a = i;
+        SharedPreferences sharedPreferences = gj7.w1(i).d4;
+        this.b = sharedPreferences.getLong("bday_check", 0L);
+        ll0 ll0Var2 = null;
+        String string = sharedPreferences.getString("bday_contacts", null);
+        if (string != null) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.w(string));
+                int readInt32 = serializedData.readInt32(true);
+                if (readInt32 != 290452237) {
+                    try {
+                        int i2 = ll0.b;
+                    } catch (Exception e) {
+                        exc = e;
+                        ml0Var = this;
+                        tg4.g(exc, true);
+                        ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
-                    Context n = tl0Var.n();
-                    int i2 = Build.VERSION.SDK_INT;
-                    int i3 = 0;
-                    if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
-                        KeyguardManager a = ka6.a(n);
-                        if ((a == null ? false : ka6.b(a)) && nyf.b(tl0Var.p0.c())) {
-                            tl0Var.T();
-                            em0 em0Var = tl0Var.p0;
-                            xw7Var = em0Var.q;
-                            if (xw7Var == null) {
-                                xw7Var = new xw7();
-                                em0Var.q = xw7Var;
-                            }
-                            em0.f(xw7Var, null);
-                            break;
-                        }
+                } else {
+                    try {
+                        ll0Var2 = new ll0();
+                    } catch (Exception e2) {
+                        ml0Var = this;
+                        exc = e2;
+                        tg4.g(exc, true);
+                        ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
-                    if (tl0Var.S()) {
-                        if (charSequence == null) {
-                            charSequence = brg.a(tl0Var.n(), i);
-                        }
-                        em0 em0Var2 = tl0Var.p0;
-                        if (i == 5) {
-                            byte b2 = em0Var2.j;
-                            if (b2 == 0 || b2 == 3) {
-                                tl0Var.V(i, charSequence);
-                            }
-                            tl0Var.P();
-                        } else {
-                            if (em0Var2.u) {
-                                tl0Var.U(i, charSequence);
-                            } else {
-                                tl0Var.X(charSequence);
-                                Handler handler = tl0Var.o0;
-                                jl0 jl0Var = new jl0(tl0Var, i, charSequence, (byte) 1);
-                                Context n2 = tl0Var.n();
-                                if (n2 != null) {
-                                    String str = Build.MODEL;
-                                    if (i2 == 28 && str != null) {
-                                        for (String str2 : n2.getResources().getStringArray(R.array.hide_fingerprint_instantly_prefixes)) {
-                                            if (str.startsWith(str2)) {
-                                                handler.postDelayed(jl0Var, i3);
-                                            }
-                                        }
-                                    }
-                                }
-                                i3 = 2000;
-                                handler.postDelayed(jl0Var, i3);
-                            }
-                            tl0Var.p0.u = true;
-                        }
-                    } else {
-                        if (charSequence == null) {
-                            charSequence = tl0Var.q(R.string.default_error_msg) + " " + i;
-                        }
-                        tl0Var.U(i, charSequence);
-                    }
-                    em0 em0Var3 = tl0Var.p0;
-                    xw7Var = em0Var3.q;
-                    if (xw7Var == null) {
-                    }
-                    em0.f(xw7Var, null);
                 }
-                break;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    tl0Var.O(1);
-                    tl0Var.P();
-                    em0 em0Var4 = tl0Var.p0;
-                    xw7 xw7Var2 = em0Var4.v;
-                    if (xw7Var2 == null) {
-                        xw7Var2 = new xw7();
-                        em0Var4.v = xw7Var2;
-                    }
-                    em0.f(xw7Var2, Boolean.FALSE);
-                    break;
+                ll0Var = (ll0) TLObject.TLdeserialize((Class<ll0>) ll0.class, ll0Var2, (InputSerializedData) serializedData, readInt32, true);
+            } catch (Exception e3) {
+                e = e3;
+                ml0Var = this;
+            }
+            if (ll0Var != null && !ll0Var.a.isEmpty()) {
+                ArrayList arrayList = new ArrayList();
+                for (int i3 = 0; i3 < ll0Var.a.size(); i3++) {
+                    arrayList.add(Long.valueOf(((sxb) ll0Var.a.get(i3)).contact_id));
                 }
-                break;
+                ml0Var = this;
+                try {
+                    xl7.b0(i).a.b(new qv6((Object) ml0Var, i, (Object) arrayList, (Object) ll0Var, (byte) 6));
+                } catch (Exception e4) {
+                    e = e4;
+                    exc = e;
+                    tg4.g(exc, true);
+                    ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                }
+                ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+            }
         }
+        ml0Var = this;
+        ml0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+    }
+
+    public static ml0 a(int i) {
+        ml0 ml0Var;
+        ml0 ml0Var2 = f[i];
+        if (ml0Var2 != null) {
+            return ml0Var2;
+        }
+        synchronized (g[i]) {
+            ml0Var = f[i];
+            if (ml0Var == null) {
+                ml0[] ml0VarArr = f;
+                ml0 ml0Var3 = new ml0(i);
+                ml0VarArr[i] = ml0Var3;
+                ml0Var = ml0Var3;
+            }
+        }
+        return ml0Var;
+    }
+
+    public static boolean d(gqb gqbVar) {
+        if (gqbVar == null) {
+            return false;
+        }
+        Calendar calendar = Calendar.getInstance();
+        return gqbVar.day == calendar.get(5) && gqbVar.month == calendar.get(2) + 1;
+    }
+
+    public static boolean e(rzc rzcVar) {
+        return (rzcVar == null || !d(rzcVar.birthday) || n6f.c(rzcVar)) ? false : true;
+    }
+
+    public final ewf b() {
+        ewf ewfVar = this.c;
+        if (ewfVar == null) {
+            return null;
+        }
+        if (this.d.contains((String) ewfVar.b)) {
+            return null;
+        }
+        return this.c;
+    }
+
+    public final boolean c(long j) {
+        ewf ewfVar = this.c;
+        if (ewfVar != null && ewfVar.e(j)) {
+            return true;
+        }
+        rzc c2 = gj7.w1(this.a).c2(j);
+        return (c2 == null || !d(c2.birthday) || n6f.c(c2)) ? false : true;
     }
 }

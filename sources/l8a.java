@@ -1,13 +1,27 @@
 // default package
 
-import android.view.Surface;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public interface l8a {
-    void a(int i, int i2);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l8a extends r9a {
+    public final /* synthetic */ View U;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique V;
+    public final /* synthetic */ m8a W;
 
-    boolean b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l8a(m8a m8aVar, Context context, l9a l9aVar, View view, f9a f9aVar, wie wieVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(m8aVar.e, context, l9aVar, view, f9aVar, wieVar);
+        this.W = m8aVar;
+        this.U = view2;
+        this.V = tL_starGiftUnique;
+    }
 
-    Surface getSurface();
+    @Override // r9a, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        super.dismiss();
+        this.W.e.b1 = null;
+    }
 }

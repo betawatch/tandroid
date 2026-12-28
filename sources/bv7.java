@@ -1,107 +1,594 @@
 // default package
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Collections;
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.DrawFilter;
+import android.graphics.Matrix;
+import android.graphics.NinePatch;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Picture;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.RenderNode;
+import android.graphics.fonts.Font;
+import android.graphics.text.MeasuredText;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bv7 implements fx7 {
-    public static final up9 h;
-    public static final up9 n;
-    public final nk4 a;
-    public final jqa b;
-    public final fv7 c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public int f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bv7 extends Canvas {
+    public Canvas a;
 
-    static {
-        uv4 uv4Var = r06.b;
-        Object[] objArr = {"video/av01", "video/3gpp", "video/avc", "video/hevc", "video/mp4v-es", "video/x-vnd.on2.vp9", "video/apv", "video/dolby-vision"};
-        g1h.a(8, objArr);
-        h = r06.o(8, objArr);
-        Object[] objArr2 = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb", "audio/opus", "audio/vorbis", "audio/raw", "audio/iamf"};
-        g1h.a(7, objArr2);
-        n = r06.o(7, objArr2);
+    @Override // android.graphics.Canvas
+    public final boolean clipOutPath(Path path) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutPath(path);
+        }
+        return false;
     }
 
-    public bv7(nk4 nk4Var) {
-        this.a = nk4Var;
-        jqa jqaVar = new jqa((byte) 10);
-        this.b = jqaVar;
-        this.c = new fv7(nk4Var, jqaVar);
-        this.d = new ArrayList();
-        this.e = new ArrayList();
+    @Override // android.graphics.Canvas
+    public final boolean clipOutRect(float f, float f2, float f3, float f4) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(f, f2, f3, f4);
+        }
+        return false;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        gx7 gx7Var;
-        try {
-            byte[] bArr = new byte[8];
-            int i = 7;
-            while (true) {
-                if (i < 0) {
-                    break;
-                }
-                bArr[i] = 0;
-                i--;
-            }
-            v2h.f(bArr.length == 8);
-            this.c.b();
-            gx7Var = null;
-        } catch (IOException e) {
-            gx7Var = new gx7("Failed to finish writing data", e);
-        }
-        try {
-            this.a.close();
-        } catch (IOException e2) {
-            if (gx7Var == null) {
-                gx7Var = new gx7("Failed to close output stream", e2);
-            } else {
-                flf.e("Mp4Muxer", "Failed to close output stream", e2);
-            }
-        }
-        if (gx7Var != null) {
-            throw gx7Var;
+    @Override // android.graphics.Canvas
+    public final boolean clipPath(Path path) {
+        return this.a.clipPath(path);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(float f, float f2, float f3, float f4) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final void concat(Matrix matrix) {
+        this.a.concat(matrix);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void disableZ() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.disableZ();
         }
     }
 
-    @Override // fx7
-    public final void g(ws7 ws7Var) {
-        v2h.e("Unsupported metadata", r0h.a(ws7Var));
-        this.b.c(ws7Var);
+    @Override // android.graphics.Canvas
+    public final void drawARGB(int i, int i2, int i3, int i4) {
+        this.a.drawARGB(i, i2, i3, i4);
     }
 
-    @Override // fx7
-    public final void h(int i, ByteBuffer byteBuffer, q31 q31Var) {
-        ArrayList arrayList = this.d;
-        v2h.e("Track id is invalid", i < arrayList.size());
-        byteBuffer.getClass();
-        int i2 = q31Var.b;
-        v2h.f(byteBuffer.remaining() == i2);
-        d4e d4eVar = (d4e) arrayList.get(i);
-        try {
-            if (this.e.contains(d4eVar)) {
-                throw null;
-            }
-            this.c.h(d4eVar, byteBuffer, q31Var);
-        } catch (IOException e) {
-            throw new gx7("Failed to write sample for presentationTimeUs=" + q31Var.a + ", size=" + i2, e);
+    @Override // android.graphics.Canvas
+    public final void drawArc(RectF rectF, float f, float f2, boolean z, Paint paint) {
+        this.a.drawArc(rectF, f, f2, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmap(Bitmap bitmap, Matrix matrix, Paint paint) {
+        this.a.drawBitmap(bitmap, matrix, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmapMesh(Bitmap bitmap, int i, int i2, float[] fArr, int i3, int[] iArr, int i4, Paint paint) {
+        this.a.drawBitmapMesh(bitmap, i, i2, fArr, i3, iArr, i4, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawCircle(float f, float f2, float f3, Paint paint) {
+        this.a.drawCircle(f, f2, f3, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawColor(long j, BlendMode blendMode) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawColor(j, blendMode);
         }
     }
 
-    @Override // fx7
-    public final int k(bx4 bx4Var) {
-        int i = this.f;
-        this.f = i + 1;
-        d4e d4eVar = new d4e(i, bx4Var);
-        ArrayList arrayList = this.c.c;
-        arrayList.add(d4eVar);
-        Collections.sort(arrayList, new ev7((byte) 0));
-        this.d.add(d4eVar);
-        return i;
+    @Override // android.graphics.Canvas
+    public final void drawDoubleRoundRect(RectF rectF, float[] fArr, RectF rectF2, float[] fArr2, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawDoubleRoundRect(rectF, fArr, rectF2, fArr2, paint);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawGlyphs(int[] iArr, int i, float[] fArr, int i2, int i3, Font font, Paint paint) {
+        this.a.drawGlyphs(iArr, i, fArr, i2, i3, font, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawLine(float f, float f2, float f3, float f4, Paint paint) {
+        this.a.drawLine(f, f2, f3, f4, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawLines(float[] fArr, int i, int i2, Paint paint) {
+        this.a.drawLines(fArr, i, i2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawOval(RectF rectF, Paint paint) {
+        this.a.drawOval(rectF, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPaint(Paint paint) {
+        this.a.drawPaint(paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPatch(NinePatch ninePatch, RectF rectF, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            this.a.drawPatch(ninePatch, rectF, paint);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPath(Path path, Paint paint) {
+        this.a.drawPath(path, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPicture(Picture picture, RectF rectF) {
+        this.a.drawPicture(picture, rectF);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPoint(float f, float f2, Paint paint) {
+        this.a.drawPoint(f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPoints(float[] fArr, int i, int i2, Paint paint) {
+        this.a.drawPoints(fArr, i, i2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPosText(String str, float[] fArr, Paint paint) {
+        this.a.drawPosText(str, fArr, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRGB(int i, int i2, int i3) {
+        this.a.drawRGB(i, i2, i3);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRect(Rect rect, Paint paint) {
+        this.a.drawRect(rect, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRenderNode(RenderNode renderNode) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawRenderNode(renderNode);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRoundRect(RectF rectF, float f, float f2, Paint paint) {
+        this.a.drawRoundRect(rectF, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawText(String str, float f, float f2, Paint paint) {
+        this.a.drawText(str, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawTextOnPath(char[] cArr, int i, int i2, Path path, float f, float f2, Paint paint) {
+        this.a.drawTextOnPath(cArr, i, i2, path, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawTextRun(char[] cArr, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
+        this.a.drawTextRun(cArr, i, i2, i3, i4, f, f2, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawVertices(Canvas.VertexMode vertexMode, int i, float[] fArr, int i2, float[] fArr2, int i3, int[] iArr, int i4, short[] sArr, int i5, int i6, Paint paint) {
+        this.a.drawVertices(vertexMode, i, fArr, i2, fArr2, i3, iArr, i4, sArr, i5, i6, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void enableZ() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.enableZ();
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean getClipBounds(Rect rect) {
+        return this.a.getClipBounds(rect);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int getDensity() {
+        return this.a.getDensity();
+    }
+
+    @Override // android.graphics.Canvas
+    public final DrawFilter getDrawFilter() {
+        return this.a.getDrawFilter();
+    }
+
+    @Override // android.graphics.Canvas
+    public final int getHeight() {
+        return this.a.getHeight();
+    }
+
+    @Override // android.graphics.Canvas
+    public final void getMatrix(Matrix matrix) {
+        this.a.getMatrix(matrix);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int getMaximumBitmapHeight() {
+        return this.a.getMaximumBitmapHeight();
+    }
+
+    @Override // android.graphics.Canvas
+    public final int getMaximumBitmapWidth() {
+        return this.a.getMaximumBitmapWidth();
+    }
+
+    @Override // android.graphics.Canvas
+    public final int getSaveCount() {
+        return this.a.getSaveCount();
+    }
+
+    @Override // android.graphics.Canvas
+    public final int getWidth() {
+        return this.a.getWidth();
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean isOpaque() {
+        return this.a.isOpaque();
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean quickReject(float f, float f2, float f3, float f4) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            return this.a.quickReject(f, f2, f3, f4);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final void restore() {
+        this.a.restore();
+    }
+
+    @Override // android.graphics.Canvas
+    public final void restoreToCount(int i) {
+        this.a.restoreToCount(i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void rotate(float f) {
+        this.a.rotate(f);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int save() {
+        return this.a.save();
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint) {
+        return this.a.saveLayer(f, f2, f3, f4, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayerAlpha(RectF rectF, int i, int i2) {
+        return this.a.saveLayerAlpha(rectF, i, i2);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void scale(float f, float f2) {
+        this.a.scale(f, f2);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void setBitmap(Bitmap bitmap) {
+        this.a.setBitmap(bitmap);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void setDensity(int i) {
+        this.a.setDensity(i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void setDrawFilter(DrawFilter drawFilter) {
+        this.a.setDrawFilter(drawFilter);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void setMatrix(Matrix matrix) {
+        this.a.setMatrix(matrix);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void skew(float f, float f2) {
+        this.a.skew(f, f2);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void translate(float f, float f2) {
+        this.a.translate(f, f2);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(RectF rectF) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(Rect rect) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(int i, int i2, int i3, int i4) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(Rect rect, Region.Op op) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(RectF rectF, Region.Op op) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawArc(float f, float f2, float f3, float f4, float f5, float f6, boolean z, Paint paint) {
+        this.a.drawArc(f, f2, f3, f4, f5, f6, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmap(Bitmap bitmap, Rect rect, Rect rect2, Paint paint) {
+        this.a.drawBitmap(bitmap, rect, rect2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawLines(float[] fArr, Paint paint) {
+        this.a.drawLines(fArr, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawOval(float f, float f2, float f3, float f4, Paint paint) {
+        this.a.drawOval(f, f2, f3, f4, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPicture(Picture picture) {
+        this.a.drawPicture(picture);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPoints(float[] fArr, Paint paint) {
+        this.a.drawPoints(fArr, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPosText(char[] cArr, int i, int i2, float[] fArr, Paint paint) {
+        this.a.drawPosText(cArr, i, i2, fArr, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRect(RectF rectF, Paint paint) {
+        this.a.drawRect(rectF, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRoundRect(float f, float f2, float f3, float f4, float f5, float f6, Paint paint) {
+        this.a.drawRoundRect(f, f2, f3, f4, f5, f6, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawText(String str, int i, int i2, float f, float f2, Paint paint) {
+        this.a.drawText(str, i, i2, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawTextOnPath(String str, Path path, float f, float f2, Paint paint) {
+        this.a.drawTextOnPath(str, path, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawTextRun(MeasuredText measuredText, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
+        this.a.drawTextRun(measuredText, i, i2, i3, i4, f, f2, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipPath(Path path, Region.Op op) {
+        return this.a.clipPath(path, op);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipRect(float f, float f2, float f3, float f4, Region.Op op) {
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmap(int[] iArr, int i, int i2, float f, float f2, int i3, int i4, boolean z, Paint paint) {
+        this.a.drawBitmap(iArr, i, i2, f, f2, i3, i4, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPicture(Picture picture, Rect rect) {
+        this.a.drawPicture(picture, rect);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawRect(float f, float f2, float f3, float f4, Paint paint) {
+        this.a.drawRect(f, f2, f3, f4, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawText(char[] cArr, int i, int i2, float f, float f2, Paint paint) {
+        this.a.drawText(cArr, i, i2, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawTextRun(CharSequence charSequence, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
+        this.a.drawTextRun(charSequence, i, i2, i3, i4, f, f2, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayer(RectF rectF, Paint paint) {
+        return this.a.saveLayer(rectF, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i) {
+        return this.a.saveLayerAlpha(f, f2, f3, f4, i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmap(int[] iArr, int i, int i2, int i3, int i4, int i5, int i6, boolean z, Paint paint) {
+        this.a.drawBitmap(iArr, i, i2, i3, i4, i5, i6, z, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawText(CharSequence charSequence, int i, int i2, float f, float f2, Paint paint) {
+        this.a.drawText(charSequence, i, i2, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint, int i) {
+        return this.a.saveLayer(f, f2, f3, f4, paint, i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayerAlpha(RectF rectF, int i) {
+        return this.a.saveLayerAlpha(rectF, i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmap(Bitmap bitmap, Rect rect, RectF rectF, Paint paint) {
+        this.a.drawBitmap(bitmap, rect, rectF, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayer(RectF rectF, Paint paint, int i) {
+        return this.a.saveLayer(rectF, paint, i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i, int i2) {
+        return this.a.saveLayerAlpha(f, f2, f3, f4, i, i2);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawBitmap(Bitmap bitmap, float f, float f2, Paint paint) {
+        this.a.drawBitmap(bitmap, f, f2, paint);
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawColor(int i, BlendMode blendMode) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawColor(i, blendMode);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawDoubleRoundRect(RectF rectF, float f, float f2, RectF rectF2, float f3, float f4, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawDoubleRoundRect(rectF, f, f2, rectF2, f3, f4, paint);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawPatch(NinePatch ninePatch, Rect rect, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            this.a.drawPatch(ninePatch, rect, paint);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawColor(int i) {
+        this.a.drawColor(i);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipOutRect(int i, int i2, int i3, int i4) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(i, i2, i3, i4);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawColor(int i, PorterDuff.Mode mode) {
+        this.a.drawColor(i, mode);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean quickReject(RectF rectF) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            return this.a.quickReject(rectF);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final void drawColor(long j) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawColor(j);
+        }
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipOutRect(RectF rectF) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(rectF);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean quickReject(Path path) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            return this.a.quickReject(path);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean clipOutRect(Rect rect) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(rect);
+        }
+        return false;
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean quickReject(RectF rectF, Canvas.EdgeType edgeType) {
+        return this.a.quickReject(rectF, edgeType);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean quickReject(Path path, Canvas.EdgeType edgeType) {
+        return this.a.quickReject(path, edgeType);
+    }
+
+    @Override // android.graphics.Canvas
+    public final boolean quickReject(float f, float f2, float f3, float f4, Canvas.EdgeType edgeType) {
+        return this.a.quickReject(f, f2, f3, f4, edgeType);
     }
 }

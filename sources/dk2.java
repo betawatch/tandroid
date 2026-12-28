@@ -1,63 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class dk2 {
+    public static final dk2 a;
+    public static final /* synthetic */ dk2[] b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dk2 implements pw6, oca {
-    public final /* synthetic */ fk2 a;
+    /* JADX INFO: Fake field, exist only in values array */
+    dk2 EF0;
 
-    public /* synthetic */ dk2(fk2 fk2Var) {
-        this.a = fk2Var;
+    static {
+        dk2 dk2Var = new dk2("NONE", 0);
+        dk2 dk2Var2 = new dk2("ALL_JSON_OBJECTS", 1);
+        dk2 dk2Var3 = new dk2("POLYMORPHIC", 2);
+        a = dk2Var3;
+        b = new dk2[]{dk2Var, dk2Var2, dk2Var3};
     }
 
-    @Override // oca
-    public final dv6 F() {
-        return null;
+    public static dk2 valueOf(String str) {
+        return (dk2) Enum.valueOf(dk2.class, str);
     }
 
-    @Override // oca
-    public final dv6 H() {
-        return null;
-    }
-
-    @Override // oca
-    public final boolean J(int i) {
-        return true;
-    }
-
-    @Override // pw6
-    public final boolean c(qw6 qw6Var, boolean z) {
-        int intValue = ((Integer) qw6Var.getTag()).intValue();
-        fk2 fk2Var = this.a;
-        TLObject E = fk2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        return fk2Var.H.q0((TLRPC.ChannelParticipant) E, !z, qw6Var);
-    }
-
-    @Override // oca
-    public final void k(int i) {
-        fk2 fk2Var = this.a;
-        gk2 gk2Var = fk2Var.H;
-        if (fk2Var.h.e()) {
-            return;
-        }
-        int i2 = fk2Var.r;
-        fk2Var.f();
-        if (fk2Var.r > i2) {
-            gk2Var.K0(i2);
-        }
-        if (fk2Var.s || fk2Var.r != 0 || i == 0) {
-            return;
-        }
-        gk2Var.b.e(false, true);
-    }
-
-    @Override // oca
-    public final void L(ArrayList arrayList) {
+    public static dk2[] values() {
+        return (dk2[]) b.clone();
     }
 }

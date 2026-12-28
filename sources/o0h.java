@@ -1,37 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum o0h implements iuf {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class o0h implements mz7 {
+    public static final o0h a = new o0h();
+    public static final kf4 b = new kf4("inferenceCommonLogEvent", h50.o(emb.q(rag.class, new k9g(1))));
+    public static final kf4 c = new kf4("options", h50.o(emb.q(rag.class, new k9g(2))));
+    public static final kf4 d = new kf4("identifyLanguageResult", h50.o(emb.q(rag.class, new k9g(3))));
+    public static final kf4 e = new kf4("identifyPossibleLanguagesResult", h50.o(emb.q(rag.class, new k9g(4))));
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    o0h(int i) {
-        this.a = i;
-    }
-
-    @Override // iuf
-    public final int zza() {
-        return this.a;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        iqh iqhVar = (iqh) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, iqhVar.a);
+        nz7Var.a(c, iqhVar.b);
+        nz7Var.a(d, iqhVar.c);
+        nz7Var.a(e, null);
     }
 }

@@ -1,36 +1,28 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class y06 extends xce {
-    public int b;
-    public Object c;
-    public final /* synthetic */ xce d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class y06 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final /* synthetic */ g16 a0;
 
-    public y06(xce xceVar) {
-        super((byte) 0);
-        this.d = xceVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y06(g16 g16Var, Context context, wie wieVar, int i) {
+        super(R.drawable.popup_fixed_alert4, i, wieVar, context);
+        this.a0 = g16Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            b68 b68Var = (b68) this.d.next();
-            this.c = b68Var.a;
-            i = b68Var.a();
-            this.b = i;
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        g16 g16Var = this.a0;
+        if (this == g16Var.H && (i3 = g16Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+        super.onMeasure(i, i2);
     }
 }

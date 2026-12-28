@@ -1,130 +1,149 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gjf extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vt2 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gjf extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public kjf d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    public /* synthetic */ gjf(vt2 vt2Var, byte b) {
-        this.a = b;
-        this.b = vt2Var;
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(nm.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new bdb(view2, view, (byte) 3));
+        this.h.addListener(new c22(this, view, view2, runnable, (byte) 6));
+        this.h.setDuration(250L).setInterpolator(h63.f);
+        this.h.start();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        vt2 vt2Var = this.b;
-        switch (b) {
-            case 0:
-                vt2Var.clear();
-                break;
-            default:
-                vt2Var.clear();
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        TextView[] textViewArr = this.a;
+        if (z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new rgf(textViewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
+        }
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z2 = false;
+        }
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.f = false;
+            textViewArr[0].setText(str);
+            textViewArr[0].setVisibility(0);
+            textViewArr[1].setVisibility(8);
+            view.setVisibility(8);
+            return;
+        }
+        if (this.f) {
+            this.e = str;
+            return;
+        }
+        if (this.n) {
+            textViewArr[0].setText(str);
+            a(view, textViewArr[0], null);
+        } else {
+            if (textViewArr[0].getText().equals(str)) {
+                return;
+            }
+            textViewArr[1].setText(str);
+            a(textViewArr[0], textViewArr[1], new ehf(this, (byte) 8));
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        vt2 vt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = vt2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = vt2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = vt2Var.e;
-                        objArr.getClass();
-                        if (tgh.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return vt2Var.containsKey(obj);
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
+        if (!z) {
+            if (frameLayout.getVisibility() == 8) {
+                return;
+            }
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(h63.f).setListener(new fjf(this, (byte) 1)).setDuration(300L).start();
+        } else if (frameLayout.getVisibility() != 0) {
+            frameLayout.setVisibility(0);
+            frameLayout.setAlpha(0.0f);
+            frameLayout.setScaleY(0.6f);
+            frameLayout.setScaleX(0.6f);
+            frameLayout.animate().setListener(null).cancel();
+            vs8.u(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), h63.k, 300L);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        vt2 vt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = vt2Var.n();
-                return n != null ? n.entrySet().iterator() : new wif(vt2Var, (byte) 1);
-            default:
-                Map n2 = vt2Var.n();
-                return n2 != null ? n2.keySet().iterator() : new wif(vt2Var, (byte) 0);
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            textView.setVisibility(z ? 0 : 8);
+        } else {
+            if (!z) {
+                textView.animate().alpha(0.0f).setListener(new fjf(this, (byte) 0)).setDuration(150L).start();
+                return;
+            }
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        vt2 vt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = vt2Var.n();
-                if (n == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!vt2Var.t()) {
-                            int w = vt2Var.w();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = vt2Var.b;
-                            obj2.getClass();
-                            int[] iArr = vt2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = vt2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = vt2Var.e;
-                            objArr2.getClass();
-                            int a = hbh.a(key, value, w, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                vt2Var.r(a, w);
-                                vt2Var.h--;
-                                vt2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map n2 = vt2Var.n();
-                if (n2 == null) {
-                    if (vt2Var.z(obj) == vt2.y) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
+    public final void e(boolean z) {
+        kjf kjfVar = this.d;
+        TextView[] textViewArr = this.a;
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z = false;
         }
-        return false;
+        if (this.n) {
+            return;
+        }
+        kjfVar.a();
+        if (z) {
+            if (this.f) {
+                this.e = "timer";
+                return;
+            } else {
+                this.n = true;
+                a(textViewArr[0], kjfVar, null);
+                return;
+            }
+        }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.n = true;
+        this.f = false;
+        textViewArr[0].setVisibility(8);
+        textViewArr[1].setVisibility(8);
+        kjfVar.setVisibility(0);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        vt2 vt2Var = this.b;
-        switch (b) {
-        }
-        return vt2Var.size();
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

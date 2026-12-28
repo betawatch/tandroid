@@ -1,128 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yq2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final /* synthetic */ dr2 n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yq2 implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ br2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yq2(dr2 dr2Var, Context context) {
-        super(context);
-        this.n = dr2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(an.M(14.0f), an.M(3.0f), an.M(14.0f), an.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(an.M(3.0f));
-        this.f = context.getDrawable(R.drawable.knob_shadow);
+    public /* synthetic */ yq2(br2 br2Var, byte b) {
+        this.a = b;
+        this.b = br2Var;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        if (f2 <= 0.22f) {
-            f = 1.0f - (f2 / 0.22f);
-        } else {
-            if (f2 < 0.78f) {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                dr2 dr2Var = this.n;
-                dr2Var.o1 = HSVToColor;
-                dr2Var.A0(HSVToColor, 0);
-                invalidate();
-            }
-            f = (f2 - 0.78f) / 0.22000003f;
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                br2Var.q.dismiss();
+                br2Var.q = null;
+                br2Var.r = 0;
+                if (tL_error == null) {
+                    ar2 ar2Var = br2Var.h;
+                    if (ar2Var != null) {
+                        ar2Var.close();
+                        break;
+                    }
+                } else {
+                    br2Var.c.g0(tL_error, false);
+                    break;
+                }
+                break;
+            case 1:
+                b7d b7dVar = (b7d) obj;
+                br2Var.m = false;
+                if (b7dVar != null) {
+                    br2Var.j.addAll(b7dVar.requests);
+                    String str = b7dVar.next_offset;
+                    br2Var.k = str;
+                    br2Var.l = b7dVar.total_count;
+                    br2Var.n = str == null;
+                    br2Var.a();
+                    ar2 ar2Var2 = br2Var.h;
+                    if (ar2Var2 != null) {
+                        ar2Var2.O();
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    br2Var.c.g0(tL_error2, false);
+                    break;
+                }
+                break;
         }
-        fArr[1] = an.V1(1.0f, 0.0f, f);
-        float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? an.V1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        dr2 dr2Var2 = this.n;
-        dr2Var2.o1 = HSVToColor2;
-        dr2Var2.A0(HSVToColor2, 0);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = an.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), this.b);
-        float M = an.M(13.0f);
-        Paint paint = this.c;
-        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
-        float M2 = an.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = lzg.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = lzg.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = an.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        int i = (int) ((a - M) - rect.left);
-        int i2 = (int) ((a2 - M) - rect.top);
-        float f3 = rect.bottom;
-        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        ta8.J1(a, a2, strokeWidth, fr2.p(this.n.o1, q28.d4), canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
-        } else if (actionMasked == 1) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-            a(motionEvent);
-        } else if (actionMasked == 2) {
-            a(motionEvent);
-        } else if (actionMasked == 3) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        return true;
     }
 }

@@ -1,282 +1,159 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.SurfaceTexture;
-import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.ScrollView;
+import android.widget.Toast;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.SurfaceViewRenderer;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class av implements Runnable {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class av implements RequestDelegate {
+    public final /* synthetic */ byte a = 6;
     public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public /* synthetic */ av(md4 md4Var, SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = (byte) 7;
-        this.d = md4Var;
+    public /* synthetic */ av(int i, boolean[] zArr, File file, v8e v8eVar, ArrayList arrayList, Activity activity) {
         this.b = i;
-        this.c = i2;
+        this.c = zArr;
+        this.d = file;
+        this.e = v8eVar;
+        this.f = arrayList;
+        this.g = activity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b;
-        cke ckeVar;
-        byte b2 = this.a;
-        byte b3 = 2;
-        int i = 0;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.d;
-        switch (b2) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
             case 0:
-                cy0 cy0Var = (cy0) obj;
-                while (i < i3 - i2) {
-                    cy0Var.goBack();
-                    i++;
-                }
+                nm.h3(new bv(obj5, this.b, obj4, (Object) tLObject, obj3, obj2, obj, (byte) 0));
                 break;
             case 1:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", aee.h(i3).e());
-                bundle.putInt("message_id", i2);
-                ((e) obj).presentFragment(new qx1(bundle));
+                nm.h3(new bv(tLObject, (ze) obj5, (Context) obj4, this.b, (x7e) obj3, (wie) obj2, (zi5) obj));
                 break;
             case 2:
-                ((ScrollView) obj).scrollTo(0, Math.max(0, (an.M(44.0f) * i3) - (i2 / 2)));
+                String str = LaunchActivity.I1;
+                nm.h3(new bv((LaunchActivity) obj5, tLObject, this.b, (zm3) obj4, (e) obj2, (qzc) obj, (String) obj3));
                 break;
             case 3:
-                ng2 ng2Var = (ng2) obj;
-                if (i3 != 0) {
-                    SharedPreferences sharedPreferences = wp7.w1(i2).c4;
-                    sharedPreferences.edit().putInt("last_selected_mute_until_time", i3).putInt("last_selected_mute_until_time2", sharedPreferences.getInt("last_selected_mute_until_time", 0)).apply();
-                }
-                ng2Var.w(i3);
+                nm.h3(new am0((Object) tLObject, obj5, obj4, obj3, obj2, this.b, (Object) tL_error, obj, (byte) 5));
                 break;
             case 4:
-                hg2 hg2Var = (hg2) obj;
-                if (i3 != 0) {
-                    SharedPreferences sharedPreferences2 = wp7.w1(i2).c4;
-                    sharedPreferences2.edit().putInt("last_selected_mute_until_time", i3).putInt("last_selected_mute_until_time2", sharedPreferences2.getInt("last_selected_mute_until_time", 0)).apply();
+                Context context = (Context) obj5;
+                wie wieVar = (wie) obj4;
+                byte[] bArr = (byte[]) obj3;
+                e eVar = (e) obj2;
+                or9 or9Var = (or9) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        nm.i3(new nj9(eVar, context, wieVar, or9Var, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof r6d)) {
+                    if (!(tLObject instanceof s6d)) {
+                        if (tLObject instanceof q6d) {
+                            nm.i3(new wz8(eVar, i, or9Var, (byte) 4), 200L);
+                            break;
+                        }
+                    } else {
+                        nm.i3(new nj9(eVar, context, wieVar, or9Var, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    nm.h3(new jf7(tLObject, (Object) context, (Object) wieVar, (Object) bArr, (Object) eVar, (Object) or9Var, (byte) 29));
+                    break;
                 }
-                hg2Var.a(Integer.valueOf(i3));
                 break;
             case 5:
-                vr3 vr3Var = (vr3) obj;
-                try {
-                    SQLiteCursor queryFinalized = ms7.b0(i3).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    dv6 dv6Var = new dv6();
-                    while (queryFinalized.next()) {
-                        long longValue = queryFinalized.longValue(0);
-                        if (cm3.B(longValue)) {
-                            if (i2 == 0 || i2 == 3) {
-                                int i4 = (int) (4294967295L & longValue);
-                                if (!arrayList3.contains(Integer.valueOf(i4))) {
-                                    arrayList3.add(Integer.valueOf(i4));
-                                    b = b3;
-                                    wr3 wr3Var = new wr3();
-                                    wr3Var.c = longValue;
-                                    wr3Var.b = queryFinalized.intValue(1);
-                                    arrayList4.add(wr3Var);
-                                    dv6Var.k(wr3Var.c, wr3Var);
-                                }
-                            }
-                            b = b3;
-                        } else if (cm3.D(longValue)) {
-                            if (i2 != b3 && !arrayList.contains(Long.valueOf(longValue))) {
-                                arrayList.add(Long.valueOf(longValue));
-                                b = b3;
-                                wr3 wr3Var2 = new wr3();
-                                wr3Var2.c = longValue;
-                                wr3Var2.b = queryFinalized.intValue(1);
-                                arrayList4.add(wr3Var2);
-                                dv6Var.k(wr3Var2.c, wr3Var2);
-                            }
-                            b = b3;
-                        } else {
-                            long j = -longValue;
-                            b = b3;
-                            if (!arrayList2.contains(Long.valueOf(j))) {
-                                arrayList2.add(Long.valueOf(j));
-                                wr3 wr3Var22 = new wr3();
-                                wr3Var22.c = longValue;
-                                wr3Var22.b = queryFinalized.intValue(1);
-                                arrayList4.add(wr3Var22);
-                                dv6Var.k(wr3Var22.c, wr3Var22);
-                            }
-                        }
-                        b3 = b;
-                    }
-                    queryFinalized.dispose();
-                    ArrayList arrayList5 = new ArrayList();
-                    if (!arrayList3.isEmpty()) {
-                        ArrayList arrayList6 = new ArrayList();
-                        ms7.b0(i3).W(TextUtils.join(",", arrayList3), arrayList6, arrayList);
-                        for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                            wr3 wr3Var3 = (wr3) dv6Var.f(cm3.E(((TLRPC.EncryptedChat) arrayList6.get(i5)).id));
-                            if (wr3Var3 != null) {
-                                wr3Var3.a = (TLObject) arrayList6.get(i5);
-                            }
-                        }
-                    }
-                    if (!arrayList2.isEmpty()) {
-                        ArrayList arrayList7 = new ArrayList();
-                        ms7.b0(i3).S(TextUtils.join(",", arrayList2), arrayList7);
-                        for (int i6 = 0; i6 < arrayList7.size(); i6++) {
-                            TLRPC.Chat chat = (TLRPC.Chat) arrayList7.get(i6);
-                            long j2 = -chat.id;
-                            if (chat.migrated_to != null) {
-                                wr3 wr3Var4 = (wr3) dv6Var.f(j2);
-                                dv6Var.l(j2);
-                                if (wr3Var4 != null) {
-                                    arrayList4.remove(wr3Var4);
-                                }
-                            } else {
-                                wr3 wr3Var5 = (wr3) dv6Var.f(j2);
-                                if (wr3Var5 != null) {
-                                    wr3Var5.a = chat;
-                                }
-                            }
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        ms7.b0(i3).n0(arrayList, arrayList5, false);
-                        while (i < arrayList5.size()) {
-                            TLRPC.User user = (TLRPC.User) arrayList5.get(i);
-                            wr3 wr3Var6 = (wr3) dv6Var.f(user.id);
-                            if (wr3Var6 != null) {
-                                wr3Var6.a = user;
-                            }
-                            i++;
-                        }
-                    }
-                    Collections.sort(arrayList4, new u43((byte) 13));
-                    an.h3(new o33(vr3Var, arrayList4, dv6Var, (byte) 7));
-                    break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
-                }
-                break;
-            case 6:
-                sd4 sd4Var = (sd4) obj;
-                sd4Var.m.e(24, new ho0(i3, i2, b3));
-                sd4Var.n1(2, 14, new x4b(i3, i2));
-                break;
-            case 7:
-                ((md4) obj).a.g1(i3, i2);
-                break;
-            case 8:
-                dn6 dn6Var = (dn6) obj;
-                if (dn6Var.d != i3 || dn6Var.e != i2) {
-                    dn6Var.d = i3;
-                    dn6Var.e = i2;
-                    dn6Var.requestLayout();
-                    ((xm6) dn6Var.a.b).n = 0L;
-                    break;
-                }
-                break;
-            case 9:
-                MediaController mediaController = (MediaController) ((re) obj).c;
-                if (i3 == mediaController.o0 && i2 == 4 && (ckeVar = mediaController.n0) != null) {
-                    try {
-                        ckeVar.l0();
-                        mediaController.n0 = null;
-                        break;
-                    } catch (Exception e2) {
-                        lk4.g(e2, true);
-                        return;
-                    }
-                }
-                break;
-            case 10:
-                ((c57) obj).c0[i3] = i2;
-                break;
-            case 11:
-                di7 di7Var = (di7) ((cw) obj).j3;
-                View b4 = di7Var.b();
-                cw cwVar = di7Var.f;
-                if (b4 != null) {
-                    int top = b4.getTop() + i3;
-                    int top2 = b4.getTop() + i2;
-                    int i7 = top2 - top;
-                    int paddingTop = cwVar.getPaddingTop();
-                    int height = cwVar.getHeight() - cwVar.getPaddingBottom();
-                    if (i7 <= height - paddingTop) {
-                        top = (top + top2) / 2;
-                        paddingTop = (paddingTop + height) / 2;
-                    }
-                    int i8 = top - paddingTop;
-                    if (i8 < 0) {
-                        cwVar.scrollBy(0, i8);
-                        break;
-                    }
-                }
-                break;
-            case 12:
-                ((nw7) ((jc5) obj).b).d.i(i3, i2);
-                break;
-            case 13:
-                PushListenerController.lambda$sendRegistrationToServer$0(i3, i2, (String) obj);
-                break;
-            case 14:
-                ((l4b) ((fl2) obj).c).d.i(i3, i2);
-                break;
-            case 15:
-                ((SurfaceTextureHelper) obj).lambda$setTextureSize$2(i3, i2);
-                break;
-            case 16:
-                ((SurfaceViewRenderer) obj).lambda$onFrameResolutionChanged$0(i3, i2);
-                break;
-            case 17:
-                ipd ipdVar = (ipd) obj;
-                ipdVar.M = null;
-                ipdVar.e = i3;
-                ipdVar.f = i2;
-                ipdVar.g();
-                ipdVar.requestLayout();
-                break;
-            case 18:
-                VoIPGroupNotification.decline((Context) obj, i3, i2);
+                nm.h3(new bv((uv7) obj5, tLObject, obj4, (TLObject) obj2, obj, this.b, (String) obj3, (byte) 17));
                 break;
             default:
-                ((VoIPService) obj).lambda$initiateActualEncryptedCall$83(i3, i2);
+                boolean[] zArr = (boolean[]) obj5;
+                File file = (File) obj4;
+                v8e v8eVar = (v8e) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                Activity activity = (Activity) obj;
+                if (tLObject instanceof jzc) {
+                    gj7.w1(i).f4((jzc) tLObject, false);
+                }
+                if (zArr[0] && file.exists() && v8eVar.rating < 4) {
+                    vfa.S(j5.a(b6f.w0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
+                    Toast.makeText(activity, ki6.M0(2131752545, null), 1).show();
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ av(int i, int i2, Object obj, byte b) {
-        this.a = b;
+    public /* synthetic */ av(ze zeVar, Context context, int i, x7e x7eVar, wie wieVar, zi5 zi5Var) {
+        this.c = zeVar;
+        this.d = context;
         this.b = i;
-        this.c = i2;
-        this.d = obj;
+        this.e = x7eVar;
+        this.f = wieVar;
+        this.g = zi5Var;
     }
 
-    public /* synthetic */ av(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
+    public /* synthetic */ av(vfa vfaVar, p3c p3cVar, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, hfa hfaVar, int i, String str) {
+        this.c = vfaVar;
+        this.d = p3cVar;
+        this.f = tL_inputMediaUploadedDocument;
+        this.g = hfaVar;
         this.b = i;
-        this.c = i2;
+        this.e = str;
+    }
+
+    public /* synthetic */ av(Context context, wie wieVar, byte[] bArr, e eVar, or9 or9Var, int i) {
+        this.c = context;
+        this.d = wieVar;
+        this.e = bArr;
+        this.f = eVar;
+        this.g = or9Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ av(e eVar, r8c r8cVar, hu8 hu8Var, thg thgVar, int i, r4e r4eVar) {
+        this.c = eVar;
+        this.d = r8cVar;
+        this.e = hu8Var;
+        this.f = thgVar;
+        this.b = i;
+        this.g = r4eVar;
+    }
+
+    public /* synthetic */ av(l lVar, int i, ev evVar, String str, zu zuVar, q0e q0eVar) {
+        this.c = lVar;
+        this.b = i;
+        this.d = evVar;
+        this.e = str;
+        this.f = zuVar;
+        this.g = q0eVar;
+    }
+
+    public /* synthetic */ av(LaunchActivity launchActivity, int i, zm3 zm3Var, e eVar, qzc qzcVar, String str) {
+        this.c = launchActivity;
+        this.b = i;
+        this.d = zm3Var;
+        this.f = eVar;
+        this.g = qzcVar;
+        this.e = str;
     }
 }

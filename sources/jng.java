@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class jng extends c4 {
-    public static final Parcelable.Creator<jng> CREATOR = new y8g((byte) 27);
-    public final int a;
-    public final int b;
+public final class jng implements mz7 {
+    public static final jng a = new jng();
 
-    public jng(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    static {
+        fhg.l(emb.q(rag.class, new k9g(1)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        s4h.s(parcel, r);
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

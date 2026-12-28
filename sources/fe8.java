@@ -1,63 +1,63 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.PasscodeActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fe8 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class fe8 implements uc9 {
+    public final /* synthetic */ bf8 a;
 
-    public /* synthetic */ fe8(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public fe8(bf8 bf8Var) {
+        this.a = bf8Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                ae8 ae8Var = passcodeActivity.W;
-                if (passcodeActivity.V) {
-                    passcodeActivity.n.removeCallbacks(ae8Var);
-                    ae8Var.run();
-                    break;
-                }
-                break;
-            default:
-                ae8 ae8Var2 = passcodeActivity.W;
-                if (passcodeActivity.V) {
-                    passcodeActivity.n.removeCallbacks(ae8Var2);
-                    ae8Var2.run();
-                    break;
-                }
-                break;
+    @Override // uc9
+    public final void B(View view, id9 id9Var, boolean z, boolean z2) {
+        bf8 bf8Var = this.a;
+        if (z) {
+            qk.X(bf8Var.g2, bf8Var.f1, 1, new xw1(this, z, id9Var, view));
+        } else {
+            bf8Var.X(new ki7(this, view, id9Var, z, z2));
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // uc9
+    public final boolean J() {
+        return true;
     }
 
-    private final void a(Editable editable) {
+    @Override // uc9
+    public final boolean L() {
+        return this.a.A0();
     }
 
-    private final void b(Editable editable) {
+    @Override // uc9
+    public final void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        bf8 bf8Var = this.a;
+        Paint paint = bf8Var.R1;
+        qq qqVar = bf8Var.t1;
+        float f4 = -f2;
+        float f5 = -f3;
+        qqVar.l(f4, f5, bf8Var.getMeasuredWidth() + f4, bf8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) qqVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, (Paint) qqVar.a);
+            canvas.drawRect(rectF, paint);
+        }
     }
 
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // uc9
+    public final void b0() {
+        ((hkb) this.a.u1).b(false);
     }
 
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // uc9
+    public final boolean n0() {
+        return false;
     }
 }

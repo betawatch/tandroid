@@ -1,61 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ya4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cb4 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ya4 extends pp6 {
+    public final /* synthetic */ za4 f;
 
-    public /* synthetic */ ya4(cb4 cb4Var, byte b) {
-        this.a = b;
-        this.b = cb4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ya4(za4 za4Var) {
+        super((byte) 2);
+        this.f = za4Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cb4 cb4Var = this.b;
-        switch (b) {
-            case 0:
-                cb4Var.g(an.d2(cb4Var.Q, cb4Var.n0, cb4Var.V.getAnimatedFraction()));
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cb4Var.s0 = floatValue;
-                cb4Var.setAlpha(floatValue);
-                bb4 bb4Var = cb4Var.M;
-                if (bb4Var != null) {
-                    bb4Var.setScaleX(Utilities.i(cb4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, cb4Var.o0));
-                    cb4Var.M.setScaleY(Utilities.i(cb4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, cb4Var.o0));
-                    cb4Var.M.setAlpha(Math.max(0.0f, cb4Var.s0 - 0.8f) * cb4Var.o0 * 5.0f);
-                }
-                cb4Var.invalidate();
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cb4Var.o0 = floatValue2;
-                bb4 bb4Var2 = cb4Var.M;
-                if (bb4Var2 != null) {
-                    bb4Var2.setScaleX(Utilities.i(cb4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, floatValue2));
-                    cb4Var.M.setScaleY(Utilities.i(cb4Var.s0 * 1.25f, 1.0f, 0.0f) * an.V1(0.9f, 1.0f, cb4Var.o0));
-                    cb4Var.M.setAlpha(Math.max(0.0f, cb4Var.s0 - 0.8f) * cb4Var.o0 * 5.0f);
-                    break;
-                }
-                break;
-            case 3:
-                cb4Var.k();
-                break;
-            case 4:
-                cb4Var.k();
-                break;
-            default:
-                float d2 = an.d2(cb4Var.n0, cb4Var.Q, valueAnimator.getAnimatedFraction());
-                cb4Var.T = d2;
-                cb4Var.g(d2);
-                break;
+    @Override // pp6
+    public final boolean D(int i, int i2, Bundle bundle) {
+        int i3;
+        int i4;
+        za4 za4Var = this.f;
+        View view = za4Var.i;
+        if (i == -1) {
+            WeakHashMap weakHashMap = fef.a;
+            return view.performAccessibilityAction(i2, bundle);
         }
+        if (i2 != 1) {
+            if (i2 == 2) {
+                if (za4Var.l != i) {
+                    return false;
+                }
+                za4Var.l = TLObject.FLAG_31;
+                za4Var.m(i, 8);
+                return true;
+            }
+            if (i2 != 64) {
+                if (i2 != 128) {
+                    return za4Var.k(i, i2);
+                }
+                if (za4Var.k != i) {
+                    return false;
+                }
+                za4Var.k = TLObject.FLAG_31;
+                view.invalidate();
+                za4Var.m(i, 65536);
+                return true;
+            }
+            AccessibilityManager accessibilityManager = za4Var.h;
+            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = za4Var.k) != i) {
+                if (i4 != Integer.MIN_VALUE) {
+                    za4Var.k = TLObject.FLAG_31;
+                    view.invalidate();
+                    za4Var.m(i4, 65536);
+                }
+                za4Var.k = i;
+                view.invalidate();
+                za4Var.m(i, 32768);
+                return true;
+            }
+        } else if ((view.isFocused() || view.requestFocus()) && (i3 = za4Var.l) != i) {
+            if (i3 != Integer.MIN_VALUE) {
+                za4Var.l = TLObject.FLAG_31;
+                za4Var.m(i3, 8);
+            }
+            za4Var.l = i;
+            za4Var.m(i, 8);
+            return true;
+        }
+        return false;
+    }
+
+    @Override // pp6
+    public final v4 g(int i) {
+        return new v4(AccessibilityNodeInfo.obtain(this.f.j(i).a));
+    }
+
+    @Override // pp6
+    public final v4 h(int i) {
+        za4 za4Var = this.f;
+        int i2 = i == 2 ? za4Var.k : za4Var.l;
+        if (i2 == Integer.MIN_VALUE) {
+            return null;
+        }
+        return g(i2);
     }
 }

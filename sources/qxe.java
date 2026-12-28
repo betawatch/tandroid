@@ -1,33 +1,35 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class qxe implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+    public final /* synthetic */ xa7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ qxe(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+    public /* synthetic */ qxe(xa7 xa7Var, long j, String str, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+        this.b = xa7Var;
+        this.c = j;
+        this.d = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        String str = this.d;
+        long j = this.c;
+        xa7 xa7Var = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                yv7 f = yv7.f(xa7Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(yv7.C1, xa7Var, valueOf, str, bool, bool);
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                xxe.h(xa7Var, j, str);
                 break;
         }
     }

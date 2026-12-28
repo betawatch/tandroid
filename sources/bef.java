@@ -1,24 +1,18 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bef implements dv2, dph {
-    public final /* synthetic */ byte a;
-
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+public abstract class bef {
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
     }
 
-    @Override // dv2
-    public final Object x(iq2 iq2Var) {
-        switch (this.a) {
-            case 0:
-                return new jef();
-            default:
-                return new yn2((byte) 0);
-        }
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

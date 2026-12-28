@@ -1,10 +1,26 @@
 // default package
 
-import android.R;
+import android.net.Uri;
+import java.net.URL;
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class hi9 {
-    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
-    public static final int[] b = {R.attr.id, R.attr.drawable};
-    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
+public final class hi9 {
+    public final dt a;
+    public final hz2 b;
+
+    public hi9(dt dtVar, hz2 hz2Var) {
+        dtVar.getClass();
+        hz2Var.getClass();
+        this.a = dtVar;
+        this.b = hz2Var;
+    }
+
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        dt dtVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(dtVar.a).appendPath("settings");
+        el elVar = dtVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", elVar.c).appendQueryParameter("display_version", elVar.b).build().toString());
+    }
 }

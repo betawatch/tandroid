@@ -1,91 +1,34 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vg implements TextView.OnEditorActionListener {
+public final /* synthetic */ class vg implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ df[] c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ EditTextBoldCursor e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ pk b;
 
-    public /* synthetic */ vg(EditTextBoldCursor editTextBoldCursor, int i, Object obj, df[] dfVarArr, View view, byte b) {
+    public /* synthetic */ vg(pk pkVar, byte b) {
         this.a = b;
-        this.e = editTextBoldCursor;
-        this.b = i;
-        this.f = obj;
-        this.c = dfVarArr;
-        this.d = view;
+        this.b = pkVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        View view = this.d;
-        df[] dfVarArr = this.c;
-        Object obj = this.f;
-        int i2 = this.b;
-        EditTextBoldCursor editTextBoldCursor = this.e;
+        pk pkVar = this.b;
         switch (b) {
             case 0:
-                cl clVar = (cl) editTextBoldCursor;
-                ks7 ks7Var = (ks7) obj;
-                if (i == 6) {
-                    String obj2 = clVar.getText().toString();
-                    if (obj2.length() > i2) {
-                        an.E3(clVar);
-                    } else {
-                        ks7Var.a(obj2);
-                        df dfVar = dfVarArr[0];
-                        if (dfVar != null) {
-                            dfVar.dismiss();
-                        }
-                        if (view != null) {
-                            view.requestFocus();
-                        }
-                    }
-                    break;
-                }
+                pkVar.requestFocus();
+                nm.J3(pkVar);
+                break;
+            case 1:
+                pkVar.requestFocus();
+                nm.J3(pkVar);
                 break;
             default:
-                d71 d71Var = (d71) editTextBoldCursor;
-                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
-                if (i == 6) {
-                    String obj3 = d71Var.getText().toString();
-                    if (obj3.length() > 32) {
-                        an.E3(d71Var);
-                    } else {
-                        k71 d = k71.d(i2);
-                        TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
-                        if (c != null) {
-                            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-                            tL_inputBusinessChatLink.message = c.message;
-                            tL_inputBusinessChatLink.entities = c.entities;
-                            tL_inputBusinessChatLink.title = obj3;
-                            d.b(c, tL_inputBusinessChatLink, null);
-                        }
-                        df dfVar2 = dfVarArr[0];
-                        if (dfVar2 != null) {
-                            dfVar2.dismiss();
-                        }
-                        if (dfVarArr[0] == g71.e) {
-                            g71.e = null;
-                        }
-                        if (view != null) {
-                            view.requestFocus();
-                        }
-                    }
-                    break;
-                }
+                nm.h3(new b1(pkVar, (byte) 14));
                 break;
         }
-        return false;
     }
 }

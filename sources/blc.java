@@ -1,36 +1,40 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class blc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<Integer> dates;
-    public ArrayList<TLRPC.User> users;
+    public int count;
+    public String shortcut;
+    public int shortcut_id;
+    public int top_message;
+
+    public static blc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (blc) TLObject.TLdeserialize("quickReply", 110563371 != i ? null : new blc(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.inactiveChats";
+        return "quickReply";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dates = Vector.deserializeInt(inputSerializedData, z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.shortcut = inputSerializedData.readString(z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1456996667);
-        Vector.serializeInt(outputSerializedData, this.dates);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(110563371);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeString(this.shortcut);
+        outputSerializedData.writeInt32(this.top_message);
+        outputSerializedData.writeInt32(this.count);
     }
 }

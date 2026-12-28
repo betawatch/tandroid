@@ -1,32 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ash extends c4 {
-    public static final Parcelable.Creator<ash> CREATOR = new kff((byte) 7);
-    public final boolean a;
+public final class ash extends g4h {
+    private static final ash zzb;
+    private int zzd;
+    private glh zze;
+    private long zzf;
 
-    public ash(boolean z) {
-        this.a = z;
+    static {
+        ash ashVar = new ash();
+        zzb = ashVar;
+        g4h.k(ash.class, ashVar);
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ash) && this.a == ((ash) obj).a;
+    public static /* synthetic */ void n(ash ashVar, glh glhVar) {
+        ashVar.zze = glhVar;
+        ashVar.zzd |= 1;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public static /* synthetic */ void o(ash ashVar, long j) {
+        ashVar.zzd |= 2;
+        ashVar.zzf = j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        s4h.s(parcel, r);
+    public static prh p() {
+        return (prh) zzb.f();
+    }
+
+    @Override // g4h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new wch(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new ash();
+        }
+        if (i2 == 4) {
+            return new prh(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

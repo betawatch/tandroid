@@ -1,380 +1,354 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.WearReplyReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sm7 implements Runnable {
-    public final /* synthetic */ byte a = 3;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public abstract class sm7 {
+    public static final ArrayList a = new ArrayList();
+    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
 
-    public /* synthetic */ sm7(w66 w66Var, int i, long j, long j2, w66 w66Var2, qx1 qx1Var, bqd bqdVar) {
-        this.e = w66Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.f = w66Var2;
-        this.h = qx1Var;
-        this.n = bqdVar;
+    public static boolean a(String str, String str2) {
+        b99 f;
+        int a2;
+        if (str == null) {
+            return false;
+        }
+        switch (str) {
+            case "audio/mp4a-latm":
+                if (str2 != null && (f = f(str2)) != null && (a2 = f.a()) != 0 && a2 != 16) {
+                }
+                break;
+        }
+        return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:125:0x0342  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00c6  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x03ac  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x03c0  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x03c7  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0435  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x043e  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        long j;
-        long j2;
-        wp7 wp7Var;
-        boolean z;
-        int i;
-        int i2;
-        boolean z2;
-        hh7 hh7Var;
-        TLRPC.Message message;
-        ArrayList arrayList;
-        boolean z3;
-        boolean z4;
-        long[] jArr;
-        int i3;
-        String sb;
-        byte b = this.a;
-        int i4 = this.b;
-        long j3 = this.c;
-        long j4 = this.d;
-        Object obj = this.n;
-        Object obj2 = this.f;
-        Object obj3 = this.h;
-        Object obj4 = this.e;
-        switch (b) {
-            case 0:
-                wp7 wp7Var2 = (wp7) obj4;
-                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                dv6 dv6Var = (dv6) obj;
-                ConcurrentHashMap concurrentHashMap = wp7Var2.V;
-                ConcurrentHashMap concurrentHashMap2 = wp7Var2.U;
-                boolean z5 = updates_channeldifference instanceof TLRPC.TL_updates_channelDifference;
-                long j5 = this.c;
-                if (z5 || (updates_channeldifference instanceof TLRPC.TL_updates_channelDifferenceEmpty)) {
-                    j = 0;
-                    j2 = j5;
-                    if (!updates_channeldifference.new_messages.isEmpty()) {
-                        dv6 dv6Var2 = new dv6();
-                        lz5.T(updates_channeldifference.new_messages);
-                        ArrayList arrayList2 = new ArrayList();
-                        long j6 = -j2;
-                        Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(j6));
-                        if (num == null) {
-                            i = 0;
-                            num = Integer.valueOf(wp7Var2.getMessagesStorage().V(j6, false));
-                            concurrentHashMap2.put(Long.valueOf(j6), num);
-                        } else {
-                            i = 0;
-                        }
-                        Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(j6));
-                        if (num2 == null) {
-                            num2 = Integer.valueOf(wp7Var2.getMessagesStorage().V(j6, true));
-                            concurrentHashMap.put(Long.valueOf(j6), num2);
-                        }
-                        int i5 = i;
-                        while (i5 < updates_channeldifference.new_messages.size()) {
-                            TLRPC.Message message2 = updates_channeldifference.new_messages.get(i5);
-                            if (message2 instanceof TLRPC.TL_messageEmpty) {
-                                i2 = i5;
-                            } else {
-                                if (chat == null || !chat.left) {
-                                    i2 = i5;
-                                    if ((message2.out ? num2 : num).intValue() < message2.id && !(message2.action instanceof TLRPC.TL_messageActionChannelCreate)) {
-                                        z2 = true;
-                                        message2.unread = z2;
-                                        boolean contains = wp7Var2.q0.contains(Long.valueOf(j6));
-                                        hh7Var = new hh7(wp7Var2.currentAccount, message2, dv6Var, (dv6) null, contains, contains);
-                                        message = hh7Var.k;
-                                        if ((message.out || message.from_scheduled) && hh7Var.R4()) {
-                                            arrayList2.add(hh7Var);
-                                        }
-                                        arrayList = (ArrayList) dv6Var2.f(j6);
-                                        if (arrayList == null) {
-                                            arrayList = cz6.r(dv6Var2, j6);
-                                        }
-                                        arrayList.add(hh7Var);
-                                    }
-                                } else {
-                                    i2 = i5;
-                                }
-                                z2 = false;
-                                message2.unread = z2;
-                                boolean contains2 = wp7Var2.q0.contains(Long.valueOf(j6));
-                                hh7Var = new hh7(wp7Var2.currentAccount, message2, dv6Var, (dv6) null, contains2, contains2);
-                                message = hh7Var.k;
-                                if (message.out) {
-                                }
-                                arrayList2.add(hh7Var);
-                                arrayList = (ArrayList) dv6Var2.f(j6);
-                                if (arrayList == null) {
-                                }
-                                arrayList.add(hh7Var);
-                            }
-                            i5 = i2 + 1;
-                        }
-                        byte b2 = 2;
-                        an.h3(new ll7(wp7Var2, dv6Var2, b2));
-                        wp7Var2.getMessagesStorage().a.b(new cn7(wp7Var2, arrayList2, updates_channeldifference, b2));
+    public static String b(String str, String str2) {
+        if (str != null && str2 != null) {
+            String[] j0 = t7f.j0(str);
+            StringBuilder sb = new StringBuilder();
+            for (String str3 : j0) {
+                if (str2.equals(d(str3))) {
+                    if (sb.length() > 0) {
+                        sb.append(",");
                     }
-                    if (updates_channeldifference.other_updates.isEmpty()) {
-                        wp7Var = wp7Var2;
-                    } else {
-                        wp7Var = wp7Var2;
-                        wp7Var.e4(updates_channeldifference.other_updates, updates_channeldifference.users, updates_channeldifference.chats, true, 0);
-                    }
-                    z = true;
-                    wp7Var.W3(1, j2);
-                    ms7 messagesStorage = wp7Var.getMessagesStorage();
-                    messagesStorage.a.b(new nq7(messagesStorage, updates_channeldifference.pts, j2, (byte) 5));
-                } else {
-                    j = 0;
-                    if (updates_channeldifference instanceof TLRPC.TL_updates_channelDifferenceTooLong) {
-                        long j7 = -j5;
-                        Integer num3 = (Integer) concurrentHashMap2.get(Long.valueOf(j7));
-                        if (num3 == null) {
-                            num3 = Integer.valueOf(wp7Var2.getMessagesStorage().V(j7, false));
-                            concurrentHashMap2.put(Long.valueOf(j7), num3);
-                        }
-                        Integer num4 = (Integer) concurrentHashMap.get(Long.valueOf(j7));
-                        if (num4 == null) {
-                            num4 = Integer.valueOf(wp7Var2.getMessagesStorage().V(j7, true));
-                            concurrentHashMap.put(Long.valueOf(j7), num4);
-                        }
-                        for (int i6 = 0; i6 < updates_channeldifference.messages.size(); i6++) {
-                            TLRPC.Message message3 = updates_channeldifference.messages.get(i6);
-                            message3.dialog_id = j7;
-                            if (!(message3.action instanceof TLRPC.TL_messageActionChannelCreate) && (chat == null || !chat.left)) {
-                                if ((message3.out ? num4 : num3).intValue() < message3.id) {
-                                    z4 = true;
-                                    message3.unread = z4;
-                                }
-                            }
-                            z4 = false;
-                            message3.unread = z4;
-                        }
-                        ms7 messagesStorage2 = wp7Var2.getMessagesStorage();
-                        mk7 mk7Var = new mk7(wp7Var2, j5, (byte) 15);
-                        iv3 iv3Var = messagesStorage2.a;
-                        k10 k10Var = new k10((Object) messagesStorage2, j5, this.b, updates_channeldifference, (Object) mk7Var, (byte) 7);
-                        j2 = j5;
-                        iv3Var.b(k10Var);
-                        wp7Var = wp7Var2;
-                        z3 = false;
-                        wp7Var.V0.e(j2);
-                        wp7Var.U0.put(j2, updates_channeldifference.pts);
-                        if ((updates_channeldifference.flags & 2) != 0) {
-                            wp7Var.v0.put(j2, ((int) (System.currentTimeMillis() / 1000)) + updates_channeldifference.timeout);
-                        }
-                        if (!updates_channeldifference.isFinal) {
-                            wp7Var.K0(j2);
-                        }
-                        if (z31.a) {
-                            lk4.b("received channel difference with pts = " + updates_channeldifference.pts + " channelId = " + j2);
-                            lk4.b("new_messages = " + updates_channeldifference.new_messages.size() + " messages = " + updates_channeldifference.messages.size() + " users = " + updates_channeldifference.users.size() + " chats = " + updates_channeldifference.chats.size() + " other updates = " + updates_channeldifference.other_updates.size());
-                        }
-                        if (j4 != j) {
-                            wp7Var.getMessagesStorage().v1(j4);
-                        }
-                        if (!z3) {
-                            an.h3(new mk7(wp7Var, j2, (byte) 4));
-                            break;
-                        }
-                    } else {
-                        j2 = j5;
-                        wp7Var = wp7Var2;
-                        z = true;
-                    }
+                    sb.append(str3);
                 }
-                z3 = z;
-                wp7Var.V0.e(j2);
-                wp7Var.U0.put(j2, updates_channeldifference.pts);
-                if ((updates_channeldifference.flags & 2) != 0) {
+            }
+            if (sb.length() > 0) {
+                return sb.toString();
+            }
+        }
+        return null;
+    }
+
+    public static int c(String str, String str2) {
+        b99 f;
+        str.getClass();
+        switch (str) {
+            case "audio/eac3-joc":
+                return 18;
+            case "audio/vnd.dts.hd;profile=lbr":
+                return 8;
+            case "audio/vnd.dts":
+                return 7;
+            case "audio/mp4a-latm":
+                if (str2 == null || (f = f(str2)) == null) {
+                    return 0;
                 }
-                if (!updates_channeldifference.isFinal) {
-                }
-                if (z31.a) {
-                }
-                if (j4 != j) {
-                }
-                if (!z3) {
-                }
-                break;
-            case 1:
-                qx1 qx1Var = (qx1) obj3;
-                bqd bqdVar = (bqd) obj;
-                ((w66) obj4).v();
-                SharedPreferences sharedPreferences = wp7.w1(i4).c4;
-                boolean z6 = sharedPreferences.getBoolean("sound_enabled_" + o48.p(j3, j4, false), true);
-                boolean z7 = !z6;
-                sharedPreferences.edit().putBoolean("sound_enabled_" + o48.p(j3, j4, false), z7).apply();
-                ((w66) obj2).v();
-                if (w51.a(qx1Var)) {
-                    w51.S(z6 ? 1 : 0, bqdVar, qx1Var).j();
-                    break;
-                }
-                break;
-            case 2:
-                xoa xoaVar = (xoa) obj4;
-                TLRPC.Message message4 = (TLRPC.Message) obj2;
-                ms7 messagesStorage3 = xoaVar.getMessagesStorage();
-                int i7 = this.b;
-                Integer valueOf = Integer.valueOf(i7);
-                int i8 = message4.id;
-                int i9 = message4.date;
-                long j8 = this.c;
-                long j9 = this.d;
-                messagesStorage3.g2(j8, j9, valueOf, i8, i9, 0, 0);
-                xoaVar.getMessagesStorage().o1((ArrayList) obj3, true, false, false, 0, false, 0, 0L);
-                an.h3(new k10(xoaVar, (hh7) obj, message4, j9, i7));
-                break;
-            case 3:
-                kqb kqbVar = (kqb) obj4;
-                dqb dqbVar = (dqb) obj2;
-                vx2 vx2Var = (vx2) obj3;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) obj;
-                if (dqbVar != null) {
-                    vx2Var.a(dqbVar, false);
-                    break;
-                } else {
-                    dqb dqbVar2 = new dqb();
-                    dqbVar2.b = Math.max(0L, j3 - 3500);
-                    dqbVar2.c = j4 + 3500;
-                    long[] jArr2 = {j3};
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    try {
-                        i3 = 0;
-                        try {
-                            jArr = jArr2;
-                            try {
-                                dqbVar2.a = kqbVar.d(kqbVar.c, dqbVar2.b, dqbVar2.c, jArr, atomicBoolean);
-                            } catch (Throwable th) {
-                                th = th;
-                                lk4.e("Dictation: captions: can't hear the video", th);
-                                dqbVar2.d = jArr[i3];
-                                StringBuilder sb2 = new StringBuilder("Dictation: captions: chunk ");
-                                sb2.append(i4);
-                                if (atomicBoolean.get()) {
-                                }
-                                sb2.append(sb);
-                                lk4.b(sb2.toString());
-                                vx2Var.a(dqbVar2, atomicBoolean.get());
-                                return;
-                            }
-                        } catch (Throwable th2) {
-                            th = th2;
-                            jArr = jArr2;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        jArr = jArr2;
-                        i3 = 0;
-                    }
-                    dqbVar2.d = jArr[i3];
-                    StringBuilder sb22 = new StringBuilder("Dictation: captions: chunk ");
-                    sb22.append(i4);
-                    if (atomicBoolean.get()) {
-                        StringBuilder sb3 = new StringBuilder(", ");
-                        float[] fArr = dqbVar2.a;
-                        sb3.append(fArr == null ? i3 : fArr.length / 16);
-                        sb3.append(" ms of audio decoded in ");
-                        sb3.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-                        sb3.append(" ms");
-                        sb = sb3.toString();
-                    } else {
-                        sb = " dropped while decoding";
-                    }
-                    sb22.append(sb);
-                    lk4.b(sb22.toString());
-                    vx2Var.a(dqbVar2, atomicBoolean.get());
-                }
-            case 4:
-                k5 k5Var = (k5) obj4;
-                int i10 = WearReplyReceiver.a;
-                wp7.w1(k5Var.a).p4((TLRPC.User) obj2, true, false);
-                WearReplyReceiver.a(k5Var, (CharSequence) obj3, this.c, this.d, this.b, (int[]) obj);
-                break;
+                return f.a();
+            case "audio/ac3":
+                return 5;
+            case "audio/ac4":
+                return 17;
+            case "audio/dsd":
+                return 31;
+            case "audio/vnd.dts.uhd;profile=p2":
+                return 30;
+            case "audio/eac3":
+                return 6;
+            case "audio/mpeg":
+                return 9;
+            case "audio/opus":
+                return 20;
+            case "audio/vnd.dts.hd":
+                return 8;
+            case "audio/true-hd":
+                return 14;
             default:
-                k5 k5Var2 = (k5) obj4;
-                int i11 = WearReplyReceiver.a;
-                wp7.w1(k5Var2.a).h4((TLRPC.Chat) obj3, true);
-                WearReplyReceiver.a(k5Var2, (CharSequence) obj2, this.c, this.d, this.b, (int[]) obj);
-                break;
+                return 0;
         }
     }
 
-    public /* synthetic */ sm7(wp7 wp7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, dv6 dv6Var, int i, long j2) {
-        this.e = wp7Var;
-        this.f = updates_channeldifference;
-        this.c = j;
-        this.h = chat;
-        this.n = dv6Var;
-        this.b = i;
-        this.d = j2;
+    public static String d(String str) {
+        b99 f;
+        String str2 = null;
+        if (str != null) {
+            String c = iqg.c(str.trim());
+            if (c.startsWith("avc1") || c.startsWith("avc3")) {
+                return "video/avc";
+            }
+            if (c.startsWith("hev1") || c.startsWith("hvc1")) {
+                return "video/hevc";
+            }
+            if (c.startsWith("vvc1") || c.startsWith("vvi1")) {
+                return "video/vvc";
+            }
+            if (c.startsWith("dvav") || c.startsWith("dva1") || c.startsWith("dvhe") || c.startsWith("dvh1") || c.startsWith("dav1")) {
+                return "video/dolby-vision";
+            }
+            if (c.startsWith("av01")) {
+                return "video/av01";
+            }
+            if (c.startsWith("vp9") || c.startsWith("vp09")) {
+                return "video/x-vnd.on2.vp9";
+            }
+            if (c.startsWith("vp8") || c.startsWith("vp08")) {
+                return "video/x-vnd.on2.vp8";
+            }
+            if (c.startsWith("mp4a")) {
+                if (c.startsWith("mp4a.") && (f = f(c)) != null) {
+                    str2 = e(f.b);
+                }
+                return str2 == null ? "audio/mp4a-latm" : str2;
+            }
+            if (c.startsWith("mha1")) {
+                return "audio/mha1";
+            }
+            if (c.startsWith("mhm1")) {
+                return "audio/mhm1";
+            }
+            if (c.startsWith("ac-3") || c.startsWith("dac3")) {
+                return "audio/ac3";
+            }
+            if (c.startsWith("ec-3") || c.startsWith("dec3")) {
+                return "audio/eac3";
+            }
+            if (c.startsWith("ec+3")) {
+                return "audio/eac3-joc";
+            }
+            if (c.startsWith("ac-4") || c.startsWith("dac4")) {
+                return "audio/ac4";
+            }
+            if (c.startsWith("dtsc")) {
+                return "audio/vnd.dts";
+            }
+            if (c.startsWith("dtse")) {
+                return "audio/vnd.dts.hd;profile=lbr";
+            }
+            if (c.startsWith("dtsh") || c.startsWith("dtsl")) {
+                return "audio/vnd.dts.hd";
+            }
+            if (c.startsWith("dtsx")) {
+                return "audio/vnd.dts.uhd;profile=p2";
+            }
+            if (c.startsWith("opus")) {
+                return "audio/opus";
+            }
+            if (c.startsWith("vorbis")) {
+                return "audio/vorbis";
+            }
+            if (c.startsWith("flac")) {
+                return "audio/flac";
+            }
+            if (c.startsWith("stpp")) {
+                return "application/ttml+xml";
+            }
+            if (c.startsWith("wvtt")) {
+                return "text/vtt";
+            }
+            if (c.contains("cea708")) {
+                return "application/cea-708";
+            }
+            if (c.contains("eia608") || c.contains("cea608")) {
+                return "application/cea-608";
+            }
+            ArrayList arrayList = a;
+            if (arrayList.size() > 0) {
+                arrayList.get(0).getClass();
+                wte.g();
+                return null;
+            }
+        }
+        return null;
     }
 
-    public /* synthetic */ sm7(xoa xoaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, hh7 hh7Var) {
-        this.e = xoaVar;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-        this.f = message;
-        this.h = arrayList;
-        this.n = hh7Var;
+    public static String e(int i) {
+        if (i == 32) {
+            return "video/mp4v-es";
+        }
+        if (i == 33) {
+            return "video/avc";
+        }
+        if (i == 35) {
+            return "video/hevc";
+        }
+        if (i == 64) {
+            return "audio/mp4a-latm";
+        }
+        if (i == 163) {
+            return "video/wvc1";
+        }
+        if (i == 177) {
+            return "video/x-vnd.on2.vp9";
+        }
+        if (i == 221) {
+            return "audio/vorbis";
+        }
+        if (i == 165) {
+            return "audio/ac3";
+        }
+        if (i == 166) {
+            return "audio/eac3";
+        }
+        switch (i) {
+            case 96:
+            case yv7.h1 /* 97 */:
+            case yv7.i1 /* 98 */:
+            case yv7.j1 /* 99 */:
+            case yv7.k1 /* 100 */:
+            case 101:
+                return "video/mpeg2";
+            case yv7.m1 /* 102 */:
+            case yv7.n1 /* 103 */:
+            case yv7.o1 /* 104 */:
+                return "audio/mp4a-latm";
+            case yv7.p1 /* 105 */:
+            case yv7.r1 /* 107 */:
+                return "audio/mpeg";
+            case yv7.q1 /* 106 */:
+                return "video/mpeg";
+            case yv7.s1 /* 108 */:
+                return "image/jpeg";
+            default:
+                switch (i) {
+                    case yv7.y2 /* 169 */:
+                    case yv7.B2 /* 172 */:
+                        return "audio/vnd.dts";
+                    case yv7.z2 /* 170 */:
+                    case yv7.A2 /* 171 */:
+                        return "audio/vnd.dts.hd";
+                    case yv7.C2 /* 173 */:
+                        return "audio/opus";
+                    case yv7.D2 /* 174 */:
+                        return "audio/ac4";
+                    default:
+                        return null;
+                }
+        }
     }
 
-    public /* synthetic */ sm7(kqb kqbVar, dqb dqbVar, vx2 vx2Var, long j, long j2, AtomicBoolean atomicBoolean, int i) {
-        this.e = kqbVar;
-        this.f = dqbVar;
-        this.h = vx2Var;
-        this.c = j;
-        this.d = j2;
-        this.n = atomicBoolean;
-        this.b = i;
+    public static b99 f(String str) {
+        Matcher matcher = b.matcher(str);
+        if (!matcher.matches()) {
+            return null;
+        }
+        String group = matcher.group(1);
+        group.getClass();
+        String group2 = matcher.group(2);
+        try {
+            return new b99(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
+        } catch (NumberFormatException unused) {
+            return null;
+        }
     }
 
-    public /* synthetic */ sm7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
-        this.e = k5Var;
-        this.h = chat;
-        this.f = charSequence;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-        this.n = iArr;
+    public static String g(String str) {
+        int indexOf;
+        if (str == null || (indexOf = str.indexOf(47)) == -1) {
+            return null;
+        }
+        return str.substring(0, indexOf);
     }
 
-    public /* synthetic */ sm7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.User user, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
-        this.e = k5Var;
-        this.f = user;
-        this.h = charSequence;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-        this.n = iArr;
+    public static int h(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return -1;
+        }
+        if (i(str)) {
+            return 1;
+        }
+        if (m(str)) {
+            return 2;
+        }
+        if (l(str)) {
+            return 3;
+        }
+        if (k(str)) {
+            return 4;
+        }
+        if ("application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str) || "application/meta".equals(str) || "application/x-itut-t35".equals(str)) {
+            return 5;
+        }
+        if ("application/x-camera-motion".equals(str)) {
+            return 6;
+        }
+        ArrayList arrayList = a;
+        if (arrayList.size() <= 0) {
+            return -1;
+        }
+        arrayList.get(0).getClass();
+        wte.g();
+        return 0;
+    }
+
+    public static boolean i(String str) {
+        return MediaStreamTrack.AUDIO_TRACK_KIND.equals(g(str));
+    }
+
+    public static boolean j(String str, String str2) {
+        if (str == null) {
+            return false;
+        }
+        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
+            return true;
+        }
+        if (str2 == null) {
+            return false;
+        }
+        return (str2.startsWith("dvhe") && str.startsWith("hev1")) || (str2.startsWith("dvh1") && str.startsWith("hvc1")) || ((str2.startsWith("dvav") && str.startsWith("avc3")) || ((str2.startsWith("dva1") && str.startsWith("avc1")) || (str2.startsWith("dav1") && str.startsWith("av01"))));
+    }
+
+    public static boolean k(String str) {
+        return "image".equals(g(str)) || "application/x-image-uri".equals(str);
+    }
+
+    public static boolean l(String str) {
+        return "text".equals(g(str)) || "application/x-media3-cues".equals(str) || "application/cea-608".equals(str) || "application/cea-708".equals(str) || "application/x-mp4-cea-608".equals(str) || "application/x-subrip".equals(str) || "application/ttml+xml".equals(str) || "application/x-quicktime-tx3g".equals(str) || "application/x-mp4-vtt".equals(str) || "application/x-rawcc".equals(str) || "application/vobsub".equals(str) || "application/pgs".equals(str) || "application/dvbsubs".equals(str);
+    }
+
+    public static boolean m(String str) {
+        return MediaStreamTrack.VIDEO_TRACK_KIND.equals(g(str));
+    }
+
+    public static String n(String str) {
+        String c;
+        if (str == null) {
+            return null;
+        }
+        c = iqg.c(str);
+        c.getClass();
+        switch (c) {
+            case "video/x-mvhevc":
+                return "video/mv-hevc";
+            case "audio/x-flac":
+                return "audio/flac";
+            case "application/x-mpegurl":
+                return "application/x-mpegURL";
+            case "audio/x-wav":
+                return "audio/wav";
+            case "audio/mpeg-l1":
+                return "audio/mpeg-L1";
+            case "audio/mpeg-l2":
+                return "audio/mpeg-L2";
+            case "audio/mp3":
+                return "audio/mpeg";
+            default:
+                return c;
+        }
     }
 }

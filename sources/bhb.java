@@ -1,36 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class bhb extends ReplacementSpan {
-    public final Paint a;
-    public final vmd b;
-    public final /* synthetic */ int c;
+public final class bhb extends FrameLayout {
+    public final uac a;
+    public final hk6 b;
 
-    public bhb(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(fqd.q1(0.1f, i));
-        this.b = new vmd(str, 13.0f, an.o());
+    public bhb(Context context, hk6 hk6Var, uac uacVar) {
+        super(context);
+        this.a = uacVar;
+        this.b = hk6Var;
+        addView(hk6Var);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = an.P;
-        rectF.set(f, (r12 - an.M(20.0f)) / 2.0f, an.M(12.0f) + f + this.b.c, (an.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, an.M(4.0f), an.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + an.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (an.M(12.0f) + this.b.c);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        hk6 hk6Var = this.b;
+        hk6Var.measure(i, i2);
+        int measuredWidth = (hk6Var.getMeasuredWidth() - hk6Var.getPaddingLeft()) - hk6Var.getPaddingRight();
+        int measuredHeight = (hk6Var.getMeasuredHeight() - hk6Var.getPaddingTop()) - hk6Var.getPaddingBottom();
+        float f = measuredWidth;
+        float f2 = f / 2.0f;
+        hk6Var.setPivotX(hk6Var.getPaddingLeft() + f2);
+        float f3 = measuredHeight;
+        float f4 = f3 / 2.0f;
+        hk6Var.setPivotY(hk6Var.getPaddingTop() + f4);
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f5 = size;
+        float f6 = size2;
+        float min = Math.min(f5 / f, f6 / f3);
+        hk6Var.setTranslationX((f5 / 2.0f) - (f2 + hk6Var.getPaddingLeft()));
+        hk6Var.setTranslationY((f6 / 2.0f) - (f4 + hk6Var.getPaddingTop()));
+        hk6Var.setScaleX(min);
+        hk6Var.setScaleY(min);
     }
 }

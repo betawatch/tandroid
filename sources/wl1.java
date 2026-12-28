@@ -1,47 +1,53 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wl1 implements TextWatcher {
-    public final /* synthetic */ im1 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class wl1 implements Iterable {
+    public final char a;
+    public final char b;
 
-    public wl1(im1 im1Var) {
-        this.a = im1Var;
+    static {
+        new wl1((char) 1, (char) 0);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        im1 im1Var = this.a;
-        ol1 ol1Var = im1Var.i1;
-        ad adVar = im1Var.R0;
-        if (im1Var.O0) {
-            return;
+    public wl1(char c, char c2) {
+        this.a = c;
+        this.b = (char) nvh.a(c, c2, 1);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wl1)) {
+            return false;
         }
-        long parseLong = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
-        im1Var.Q0 = parseLong;
-        long j = im1Var.G0.amount;
-        if (parseLong > j) {
-            im1Var.Q0 = j;
-            im1Var.O0 = true;
-            adVar.setText(Long.toString(j));
-            adVar.setSelection(adVar.getText().length());
-            im1Var.O0 = false;
+        char c = this.a;
+        char c2 = this.b;
+        if (uy5.d(c, c2) > 0) {
+            wl1 wl1Var = (wl1) obj;
+            if (uy5.d(wl1Var.a, wl1Var.b) > 0) {
+                return true;
+            }
         }
-        im1Var.P0 = im1Var.Q0 == im1Var.G0.amount;
-        an.r(ol1Var);
-        ol1Var.run();
-        im1Var.P0 = false;
+        wl1 wl1Var2 = (wl1) obj;
+        return c == wl1Var2.a && c2 == wl1Var2.b;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int hashCode() {
+        char c = this.a;
+        char c2 = this.b;
+        if (uy5.d(c, c2) > 0) {
+            return -1;
+        }
+        return (c * 31) + c2;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new vl1(this.a, this.b);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

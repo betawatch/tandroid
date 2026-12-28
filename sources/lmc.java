@@ -1,36 +1,52 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class lmc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.User> users;
-    public TLRPC.WebPage webpage;
+    public int flags;
+    public boolean query_is_free;
+    public int remains;
+    public long stars_amount;
+    public int total_daily;
+    public int wait_till;
+
+    public static lmc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (lmc) TLObject.TLdeserialize("searchPostsFlood", 1040931690 != i ? null : new lmc(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.webPage";
+        return "searchPostsFlood";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.webpage = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new qid((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new qid((byte) 5), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.query_is_free = TLObject.hasFlag(readInt32, 1);
+        this.total_daily = inputSerializedData.readInt32(z);
+        this.remains = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wait_till = inputSerializedData.readInt32(z);
+        }
+        this.stars_amount = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-44166467);
-        this.webpage.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1040931690);
+        int flag = TLObject.setFlag(this.flags, 1, this.query_is_free);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.total_daily);
+        outputSerializedData.writeInt32(this.remains);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.wait_till);
+        }
+        outputSerializedData.writeInt64(this.stars_amount);
     }
 }

@@ -1,106 +1,152 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class z85 extends d01 {
-    public static final /* synthetic */ int k1 = 0;
+public final class z85 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = yv7.d4;
 
-    public z85(Activity activity, e eVar) {
-        super(activity, true);
-        int i = 0;
-        this.x0 = false;
-        this.w0 = false;
-        LinearLayout m = jl4.m(activity, 1);
-        this.Q = m;
-        ti9 ti9Var = new ti9(activity);
-        ti9Var.setAutoRepeat(true);
-        ti9Var.f(R.raw.utyan_gigagroup, q28.E1, q28.E1, null);
-        ti9Var.d();
-        m.addView(ti9Var, hyg.t(q28.p2, q28.p2, 49, 17, 30, 17, 0));
-        TextView textView = new TextView(activity);
-        g09.w(textView, 1, 24.0f);
-        g09.y(textView, fqd.d5, null, null, 2131749213);
-        m.addView(textView, hyg.t(-2, -2, 49, 17, 18, 17, 0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        m.addView(linearLayout, hyg.t(-2, -2, 1, 0, 12, 0, 0));
-        int i2 = 0;
-        while (true) {
-            byte b = 2;
-            if (i2 >= 3) {
-                int i3 = i;
-                y85 y85Var = new y85(activity);
-                View view = new View(activity);
-                y85Var.a = view;
-                int i4 = fqd.xi;
-                float[] fArr = new float[1];
-                fArr[i3] = 4.0f;
-                view.setBackground(xpd.f(i4, fArr));
-                y85Var.addView(view, hyg.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-                TextView textView2 = new TextView(activity);
-                y85Var.b = textView2;
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setGravity(1);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(17);
-                jl4.w(textView2, fqd.Bi, null, 1, 14.0f);
-                y85Var.addView(textView2, hyg.e(-2, -2, 17));
-                y85Var.setBackground(null);
-                y85Var.setText(oo6.M0(2131749214, null));
-                view.setOnClickListener(new k75(this, activity, eVar, b));
-                m.addView(y85Var, hyg.t(-1, 50, 51, 0, 29, 0, 0));
-                TextView textView3 = new TextView(activity);
-                textView3.setTextSize(1, 14.0f);
-                g09.y(textView3, fqd.h5, null, null, 2131749219);
-                textView3.setGravity(17);
-                m.addView(textView3, hyg.t(-2, 48, 49, 17, 0, 17, 16));
-                textView3.setOnClickListener(new s75(this, (byte) 1));
-                return;
-            }
-            LinearLayout m2 = jl4.m(activity, i);
-            linearLayout.addView(m2, hyg.t(-2, -2, oo6.a0 ? 5 : 3, 0, 8, 0, 0));
-            ImageView imageView = new ImageView(activity);
-            int i5 = fqd.l5;
-            hrd.s(imageView, i5, null, PorterDuff.Mode.MULTIPLY);
-            imageView.setImageResource(R.drawable.list_circle);
-            TextView textView4 = new TextView(activity);
-            int i6 = i;
-            textView4.setTextSize(1, 15.0f);
-            hrd.X(textView4, i5, null);
-            textView4.setGravity((oo6.a0 ? 5 : 3) | 16);
-            textView4.setMaxWidth(an.M(260.0f));
-            if (i2 == 0) {
-                textView4.setText(oo6.M0(2131749217, null));
-            } else if (i2 == 1) {
-                textView4.setText(oo6.M0(2131749216, null));
-            } else if (i2 == 2) {
-                textView4.setText(oo6.M0(2131749215, null));
-            }
-            if (oo6.a0) {
-                m2.addView(textView4, hyg.o(-2, -2));
-                m2.addView(imageView, hyg.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
-            } else {
-                m2.addView(imageView, hyg.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                m2.addView(textView4, hyg.o(-2, -2));
-            }
-            i2++;
-            i = i6;
+    /* JADX WARN: Multi-variable type inference failed */
+    public z85(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 == 1) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        } else if (i2 == 2) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+        } else if (i2 == 4) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+        } else if (i2 == 8) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+        }
+        b(0);
+    }
+
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = ro2.p(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
         }
     }
 
-    public abstract void A0();
+    public final void b(int i2) {
+        if (this.g == i2) {
+            return;
+        }
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(aje.q1(this.h / 255.0f, this.g));
+    }
 
-    public void z0() {
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
+        }
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        GradientDrawable gradientDrawable;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty()) {
+            Paint paint = this.c;
+            Rect rect = this.d;
+            byte b = this.e;
+            if (b == 1 && (i5 = rect.left) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
+            } else if (b == 2 && (i4 = rect.top) > 0) {
+                float f = bounds.left;
+                int i6 = bounds.top;
+                float f2 = i6;
+                float f3 = bounds.right;
+                float min = Math.min(bounds.bottom, i6 + i4);
+                canvas2 = canvas;
+                canvas2.drawRect(f, f2, f3, min, paint);
+            } else if (b == 4 && (i3 = rect.right) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
+            } else if (b == 8 && (i2 = rect.bottom) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
+            }
+            gradientDrawable = this.b;
+            if (gradientDrawable.getBounds().isEmpty()) {
+                gradientDrawable.draw(canvas2);
+                return;
+            }
+            return;
+        }
+        canvas2 = canvas;
+        gradientDrawable = this.b;
+        if (gradientDrawable.getBounds().isEmpty()) {
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.h;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(aje.q1(this.h / 255.0f, this.g));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

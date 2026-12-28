@@ -6,15 +6,15 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class a extends FrameLayout {
-    public final /* synthetic */ o a;
+    public final /* synthetic */ l a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a(o oVar, Activity activity) {
+    public a(l lVar, Activity activity) {
         super(activity);
-        this.a = oVar;
+        this.a = lVar;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x0040  */
@@ -25,38 +25,38 @@ public final class a extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         int i;
         int i2;
-        o oVar = this.a;
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
+        l lVar = this.a;
+        ArticleViewer$WindowView articleViewer$WindowView = lVar.j0;
         if (articleViewer$WindowView == null || !(articleViewer$WindowView.e || articleViewer$WindowView.f)) {
             return super.drawChild(canvas, view, j);
         }
         int measuredWidth = getMeasuredWidth();
-        int translationX = (int) oVar.y0[0].getTranslationX();
-        m[] mVarArr = oVar.y0;
-        if (view == mVarArr[1]) {
+        int translationX = (int) lVar.y0[0].getTranslationX();
+        k[] kVarArr = lVar.y0;
+        if (view == kVarArr[1]) {
             i = translationX;
         } else {
             i = measuredWidth;
-            if (view == mVarArr[0]) {
+            if (view == kVarArr[0]) {
                 i2 = translationX;
                 int save = canvas.save();
                 canvas.clipRect(i2, 0, i, getHeight());
                 boolean drawChild = super.drawChild(canvas, view, j);
                 canvas.restoreToCount(save);
                 if (translationX != 0) {
-                    m[] mVarArr2 = oVar.y0;
-                    if (view == mVarArr2[0]) {
-                        float max = Math.max(0.0f, Math.min((measuredWidth - translationX) / an.M(20.0f), 1.0f));
-                        Drawable drawable = oVar.q0;
+                    k[] kVarArr2 = lVar.y0;
+                    if (view == kVarArr2[0]) {
+                        float max = Math.max(0.0f, Math.min((measuredWidth - translationX) / nm.M(20.0f), 1.0f));
+                        Drawable drawable = lVar.q0;
                         drawable.setBounds(translationX - drawable.getIntrinsicWidth(), view.getTop(), translationX, view.getBottom());
-                        oVar.q0.setAlpha((int) (max * 255.0f));
-                        oVar.q0.draw(canvas);
+                        lVar.q0.setAlpha((int) (max * 255.0f));
+                        lVar.q0.draw(canvas);
                         return drawChild;
                     }
-                    if (view == mVarArr2[1]) {
+                    if (view == kVarArr2[1]) {
                         float min = Math.min(0.8f, (measuredWidth - translationX) / measuredWidth);
-                        oVar.r0.setColor(((int) ((min >= 0.0f ? min : 0.0f) * 153.0f)) << 24);
-                        canvas.drawRect(i2, 0.0f, i, getHeight(), oVar.r0);
+                        lVar.r0.setColor(((int) ((min >= 0.0f ? min : 0.0f) * 153.0f)) << 24);
+                        canvas.drawRect(i2, 0.0f, i, getHeight(), lVar.r0);
                     }
                 }
                 return drawChild;

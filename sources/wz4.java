@@ -1,60 +1,94 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
+import java.nio.ShortBuffer;
+import org.telegram.messenger.video.AudioBufferConverter;
+import org.telegram.messenger.video.AudioConversions;
+import org.telegram.messenger.video.AudioDecoder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wz4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zz4 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class wz4 extends i20 {
+    public final AudioDecoder b;
+    public final AudioBufferConverter c = new AudioBufferConverter();
+    public long d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public ShortBuffer i;
+    public boolean j;
 
-    public /* synthetic */ wz4(zz4 zz4Var, byte b) {
-        this.a = b;
-        this.b = zz4Var;
+    public wz4(String str) {
+        this.b = new AudioDecoder(str);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zz4 zz4Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zz4Var.R = floatValue;
-                zz4Var.d(fr2.f(floatValue, zz4Var.P[2], zz4Var.Q[2]));
-                zz4Var.n.setTextColor(fr2.f(zz4Var.R, zz4Var.P[3], zz4Var.Q[3]));
-                int[] iArr = zz4Var.P;
-                int f = fr2.f(0.25f, iArr[1], iArr[2]);
-                int[] iArr2 = zz4Var.Q;
-                int f2 = fr2.f(zz4Var.R, f, fr2.f(0.25f, iArr2[1], iArr2[2]));
-                GradientDrawable gradientDrawable = zz4Var.r;
-                if (gradientDrawable != null) {
-                    gradientDrawable.setColor(f2);
-                }
-                ye9[] ye9VarArr = zz4Var.I;
-                if (ye9VarArr != null) {
-                    for (ye9 ye9Var : ye9VarArr) {
-                        fqd.G1(ye9Var.getBackground(), f2, false);
-                    }
-                }
-                zz4Var.invalidate();
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zz4Var.y = floatValue2;
-                zz4Var.h.setTranslationY(zz4Var.x + floatValue2);
-                zz4Var.n.setTranslationY(floatValue2);
-                zz4Var.invalidate();
-                break;
-            case 2:
-                zz4Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zz4Var.invalidate();
-                break;
-            default:
-                zz4Var.c0 = w50.y((float) Math.pow((r6 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                zz4Var.invalidate();
-                break;
+    @Override // i20
+    public final short a() {
+        if (!this.j) {
+            fn4.g("Audio input has no remaining value.");
+            return (short) 0;
         }
+        int i = this.f;
+        if (i < this.e) {
+            this.f = i + 1;
+            return (short) 0;
+        }
+        f();
+        ShortBuffer shortBuffer = this.i;
+        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
+        f();
+        ShortBuffer shortBuffer2 = this.i;
+        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
+            return s;
+        }
+        this.j = false;
+        return s;
+    }
+
+    @Override // i20
+    public final int b() {
+        return this.b.getSampleRate();
+    }
+
+    @Override // i20
+    public final boolean c() {
+        return this.j;
+    }
+
+    @Override // i20
+    public final void d() {
+        this.i = null;
+        this.j = false;
+        AudioDecoder audioDecoder = this.b;
+        audioDecoder.stop();
+        audioDecoder.release();
+    }
+
+    @Override // i20
+    public final void e(int i, int i2) {
+        this.g = i;
+        this.h = i2;
+        this.j = true;
+        this.b.start();
+        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
+        this.f = 0;
+    }
+
+    public final void f() {
+        ShortBuffer shortBuffer = this.i;
+        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
+            AudioDecoder audioDecoder = this.b;
+            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
+            if (decode.index < 0) {
+                this.i = null;
+                return;
+            }
+            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
+            audioDecoder.releaseOutputBuffer(decode.index);
+        }
+    }
+
+    public wz4(String str, int i) {
+        this.b = new AudioDecoder(str, i);
     }
 }

@@ -1,70 +1,36 @@
 // default package
 
-import java.util.Locale;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nse implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xse b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class nse extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public ghb d;
 
-    public /* synthetic */ nse(xse xseVar, byte b) {
-        this.a = b;
-        this.b = xseVar;
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i2 += view2.getTop();
+            i += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
+        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - nm.M(16.0f) : width : 0);
+        setTranslationY(i2 - getMeasuredHeight());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        xse xseVar = this.b;
-        switch (b) {
-            case 0:
-                xseVar.h(true);
-                break;
-            case 1:
-                if (xseVar.c == 2) {
-                    if (xseVar.y != 0) {
-                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                        sb.append(xseVar.y);
-                        sb.append(" in=");
-                        sb.append(xseVar.w);
-                        sb.append("B out=");
-                        sb.append(xseVar.x);
-                        sb.append("B (ratio ");
-                        sb.append(xseVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(xseVar.w / xseVar.x)) : "-");
-                        sb.append(", expect 3.00 at 48 kHz) source=");
-                        dd9.r(xseVar.I == 2 ? "AudioRecorderV2" : "none", sb);
-                        break;
-                    } else {
-                        lk4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                if (xseVar.c == 2) {
-                    xseVar.x();
-                    break;
-                }
-                break;
-            case 3:
-                xseVar.v();
-                qx1 qx1Var = xseVar.b.a.H3;
-                if (qx1Var != null) {
-                    qx1Var.presentFragment(new a7b());
-                    break;
-                }
-                break;
-            default:
-                boolean z = xseVar.c == 4;
-                xseVar.k("field send preview", false);
-                mse mseVar = xseVar.R;
-                if (mseVar != null) {
-                    an.i3(new pse(xseVar, mseVar, b2), z ? 470L : 60L);
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

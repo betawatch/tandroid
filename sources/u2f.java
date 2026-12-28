@@ -1,74 +1,176 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.os.ParcelFileDescriptor;
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class u2f extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final go c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class u2f extends b1i {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    public u2f() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new go(new xpe(this, (byte) 24), 350L, c93.h, 0);
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            wte.l(e2);
+            return false;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float e = this.c.e(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - an.V1(f2, (-f) / 2.0f, e), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        float M = an.M(2.0f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(M);
-        canvas.translate(0.0f, (-width) * 0.1f * e);
-        canvas.rotate(e * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
+    @Override // b1i
+    public Typeface a(Context context, vs4 vs4Var, Resources resources, int i) {
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (ws4 ws4Var : vs4Var.a) {
+                File c2 = d1i.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (d1i.a(c2, resources, ws4Var.f) && f(newInstance, c2.getPath(), ws4Var.b, ws4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                wte.l(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            wte.l(e3);
+            return null;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // b1i
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public Typeface b(Context context, zs4[] zs4VarArr, int i) {
+        File file;
+        File c2;
+        Typeface createFromFile;
+        String readlink;
+        if (zs4VarArr.length >= 1) {
+            try {
+                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(b1i.e(zs4VarArr, i).a, "r", null);
+                if (openFileDescriptor != null) {
+                    try {
+                        try {
+                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
+                        } finally {
+                        }
+                    } catch (ErrnoException unused) {
+                    }
+                    try {
+                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
+                            file = new File(readlink);
+                            if (file == null && file.canRead()) {
+                                Typeface createFromFile2 = Typeface.createFromFile(file);
+                                openFileDescriptor.close();
+                                return createFromFile2;
+                            }
+                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                            c2 = d1i.c(context);
+                            if (c2 != null) {
+                                try {
+                                } catch (RuntimeException unused2) {
+                                } catch (Throwable th) {
+                                    c2.delete();
+                                    throw th;
+                                }
+                                if (d1i.b(c2, fileInputStream)) {
+                                    createFromFile = Typeface.createFromFile(c2.getPath());
+                                    c2.delete();
+                                    fileInputStream.close();
+                                    openFileDescriptor.close();
+                                    return createFromFile;
+                                }
+                                c2.delete();
+                            }
+                            createFromFile = null;
+                            fileInputStream.close();
+                            openFileDescriptor.close();
+                            return createFromFile;
+                        }
+                        c2 = d1i.c(context);
+                        if (c2 != null) {
+                        }
+                        createFromFile = null;
+                        fileInputStream.close();
+                        openFileDescriptor.close();
+                        return createFromFile;
+                    } finally {
+                    }
+                    file = null;
+                    if (file == null) {
+                    }
+                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                } else if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                    return null;
+                }
+            } catch (IOException unused3) {
+            }
+        }
+        return null;
     }
 }

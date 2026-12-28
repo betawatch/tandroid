@@ -1,34 +1,96 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class a93 {
-    public static BiometricPrompt.CryptoObject a(Signature signature) {
-        return new BiometricPrompt.CryptoObject(signature);
+public final class a93 extends qh0 {
+    public n93 a;
+    public byte[] b;
+    public int c;
+    public int d;
+
+    @Override // h93
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
     }
 
-    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
-        return new BiometricPrompt.CryptoObject(cipher);
+    @Override // h93
+    public final Uri getUri() {
+        n93 n93Var = this.a;
+        if (n93Var != null) {
+            return n93Var.a;
+        }
+        return null;
     }
 
-    public static BiometricPrompt.CryptoObject c(Mac mac) {
-        return new BiometricPrompt.CryptoObject(mac);
+    @Override // h93
+    public final long open(n93 n93Var) {
+        byte[] decode;
+        transferInitializing(n93Var);
+        this.a = n93Var;
+        Uri uri = n93Var.a;
+        long j = n93Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        evh.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = t7f.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length != 2) {
+            throw new c78("Unexpected URI format: " + normalizeScheme, null, true, 0);
+        }
+        String str2 = split[1];
+        if (split[0].contains(";base64")) {
+            try {
+                decode = Base64.decode(str2, 0);
+                this.b = decode;
+            } catch (IllegalArgumentException e) {
+                throw new c78(h50.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+            }
+        } else {
+            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+            this.b = decode;
+        }
+        long j2 = n93Var.e;
+        if (j2 > decode.length) {
+            this.b = null;
+            throw new k93(2008);
+        }
+        int i = (int) j2;
+        this.c = i;
+        int length = decode.length - i;
+        this.d = length;
+        if (j != -1) {
+            this.d = (int) Math.min(length, j);
+        }
+        transferStarted(n93Var);
+        return j != -1 ? j : this.d;
     }
 
-    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getCipher();
-    }
-
-    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getMac();
-    }
-
-    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getSignature();
+    @Override // z83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = t7f.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

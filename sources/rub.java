@@ -1,33 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rub implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uub b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rub extends nub {
+    public int flags;
+    public int top_msg_id;
 
-    public /* synthetic */ rub(uub uubVar, byte b) {
-        this.a = b;
-        this.b = uubVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelParticipantsMentions";
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        uub uubVar = this.b;
-        switch (b) {
-            case 0:
-                gvb gvbVar = uubVar.m0;
-                gvbVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gvbVar.V();
-                break;
-            default:
-                gvb gvbVar2 = uubVar.m0;
-                gvbVar2.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gvbVar2.V();
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.q = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-531931925);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.q);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
     }
 }

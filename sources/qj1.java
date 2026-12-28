@@ -1,221 +1,147 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qj1 extends FrameLayout {
-    public int H;
-    public final oj1 I;
-    public final pn9 J;
-    public boolean K;
-    public final LinearLayout L;
-    public final TLRPC.Chat M;
-    public String N;
-    public String O;
-    public byte P;
-    public byte Q;
-    public int R;
-    public int S;
-    public final long a;
-    public final int b;
-    public final fkb c;
-    public goc d;
-    public final bqd e;
-    public ScrollSlidingTextTabStrip f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public boolean r;
-    public int s;
-    public boolean w;
-    public int x;
-    public final ArrayList y;
+public final class qj1 extends sa9 {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ Object s;
 
-    public qj1(fkb fkbVar, long j, bqd bqdVar) {
-        super(fkbVar.getParentActivity());
-        int i = aee.w0;
-        this.b = i;
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        this.y = new ArrayList();
-        this.H = 0;
-        oj1 oj1Var = new oj1(this);
-        this.I = oj1Var;
-        this.N = "";
-        this.O = "";
-        this.P = (byte) 5;
-        this.Q = (byte) 5;
-        this.c = fkbVar;
-        Activity parentActivity = fkbVar.getParentActivity();
-        this.e = bqdVar;
-        this.a = j;
-        this.M = wp7.w1(i).O0(Long.valueOf(-j));
-        pn9 pn9Var = new pn9(parentActivity, null);
-        this.J = pn9Var;
-        pn9Var.setSections(true);
-        pn9Var.setCaptureSectionsDecoratorAllowed(true);
-        pn9Var.setLayoutManager(new vh6());
-        kh3 kh3Var = new kh3();
-        kh3Var.m = false;
-        kh3Var.C = false;
-        pn9Var.setItemAnimator(kh3Var);
-        pn9Var.setClipToPadding(false);
-        pn9Var.setOnItemClickListener(new mj1(this, parentActivity, j, bqdVar, fkbVar));
-        addView(pn9Var);
-        wp7.w1(i).I0().a(j, new xi2(this, (byte) 13));
-        pn9Var.setAdapter(oj1Var);
-        d(false);
-        Context context = getContext();
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.L = linearLayout;
-        linearLayout.setOrientation(1);
-        ti9 ti9Var = new ti9(context);
-        ti9Var.setAutoRepeat(true);
-        ti9Var.f(R.raw.statistic_preload, q28.E1, q28.E1, null);
-        ti9Var.d();
-        TextView k = dd9.k(context, 1, 20.0f);
-        k.setTypeface(an.o());
-        int i2 = fqd.xj;
-        hrd.X(k, i2, null);
-        k.setTag(Integer.valueOf(i2));
-        k.setText(oo6.M0(2131748416, null));
-        k.setGravity(1);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 15.0f);
-        int i3 = fqd.yj;
-        hrd.X(textView, i3, null);
-        textView.setTag(Integer.valueOf(i3));
-        textView.setText(oo6.M0(2131748415, null));
-        textView.setGravity(1);
-        this.L.addView(ti9Var, hyg.t(q28.E1, q28.E1, 1, 0, 0, 0, 20));
-        this.L.addView(k, hyg.t(-2, -2, 1, 0, 0, 0, 10));
-        this.L.addView(textView, hyg.r(-2, -2, 1));
-        addView(this.L, hyg.d(q28.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
-        this.L.setAlpha(0.0f);
-        this.L.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
-        tfb.v(i, false).s();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
-    public final void a(CountDownLatch countDownLatch, nj1 nj1Var) {
-        yfd yfdVar = new yfd();
-        yfdVar.limit = this.Q;
-        yfdVar.offset = this.N;
-        int i = this.b;
-        yfdVar.peer = wp7.w1(i).n1(this.a);
-        ConnectionsManager.getInstance(i).sendRequest(yfdVar, new aq0((Object) this, (Object) countDownLatch, (Object) nj1Var, (byte) 13), 2);
-    }
-
-    public final void b(CountDownLatch countDownLatch, nj1 nj1Var) {
-        yfd yfdVar = new yfd();
-        yfdVar.limit = this.P;
-        yfdVar.gifts = true;
-        yfdVar.offset = this.O;
-        int i = this.b;
-        yfdVar.peer = wp7.w1(i).n1(this.a);
-        ConnectionsManager.getInstance(i).sendRequest(yfdVar, new aq0((Object) this, (Object) countDownLatch, (Object) nj1Var, (byte) 12), 2);
-    }
-
-    public final void c(Boolean bool) {
-        if (this.K) {
-            return;
-        }
-        byte b = 1;
-        this.K = true;
-        if (bool == null) {
-            Utilities.e.b(new nj1(this, (byte) 0));
-        } else if (bool.booleanValue()) {
-            b(null, new nj1(this, b));
-        } else {
-            a(null, new nj1(this, (byte) 2));
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((uj1) obj).f.invalidate();
+                break;
+            case 1:
+            case 2:
+            default:
+                super.invalidate();
+                break;
+            case 3:
+                super.invalidate();
+                ((qg5) obj).invalidate();
+                break;
+            case 4:
+                super.invalidate();
+                ((nj5) obj).e.invalidate();
+                break;
+            case 5:
+                super.invalidate();
+                ((bn6) obj).h.invalidate();
+                break;
         }
     }
 
-    public final void d(boolean z) {
-        ArrayList arrayList = new ArrayList(this.y);
-        this.y.clear();
-        if (this.d != null) {
-            this.y.add(new pj1(4, false));
-            this.y.add(new pj1(1, oo6.M0(2131744348, null)));
-            this.y.add(new pj1(0, false));
-            this.y.add(new pj1(2, false));
-            if (this.d.prepaid_giveaways.size() > 0) {
-                this.y.add(new pj1(12, oo6.M0(2131753279, null)));
-                int i = 0;
-                while (i < this.d.prepaid_giveaways.size()) {
-                    TL_stories.PrepaidGiveaway prepaidGiveaway = this.d.prepaid_giveaways.get(i);
-                    ArrayList arrayList2 = this.y;
-                    boolean z2 = i == this.d.prepaid_giveaways.size() - 1;
-                    pj1 pj1Var = new pj1(11, true);
-                    pj1Var.e = prepaidGiveaway;
-                    pj1Var.f = z2;
-                    arrayList2.add(pj1Var);
-                    i++;
-                }
-                this.y.add(new pj1(6, oo6.M0(2131753241, null)));
-            }
-            this.y.add(new pj1(13, oo6.M0(2131753561, null)));
-            if (this.H == 0) {
-                if (this.h.isEmpty()) {
-                    this.y.add(new pj1(8, false));
-                    this.y.add(new pj1(2, false));
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (!((hg2) obj).F1) {
+                    accessibilityNodeInfo.setText(ki6.M0(2131754745, null));
+                    break;
                 } else {
-                    int i2 = 0;
-                    while (i2 < this.h.size()) {
-                        this.y.add(new pj1((TL_stories.Boost) this.h.get(i2), i2 == this.h.size() - 1 && !this.r, this.H));
-                        i2++;
-                    }
-                    boolean z3 = this.r;
-                    ArrayList arrayList3 = this.y;
-                    if (z3) {
-                        arrayList3.add(new pj1(9, true));
-                    } else {
-                        arrayList3.add(new pj1(7, false));
-                    }
-                    this.y.add(new pj1(6, oo6.M0(xg2.V(this.M) ? 2131753560 : 2131753559, null)));
+                    accessibilityNodeInfo.setText(ki6.M0(2131754746, null));
+                    break;
                 }
-            } else if (this.n.isEmpty()) {
-                this.y.add(new pj1(8, false));
-                this.y.add(new pj1(2, false));
-            } else {
-                int i3 = 0;
-                while (i3 < this.n.size()) {
-                    this.y.add(new pj1((TL_stories.Boost) this.n.get(i3), i3 == this.n.size() - 1 && !this.w, this.H));
-                    i3++;
+            case 2:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                mg5 mg5Var = (mg5) obj;
+                byte b2 = mg5Var.y3;
+                accessibilityNodeInfo.setEnabled(b2 == 0 || b2 == 1);
+                if (mg5Var.y3 == 1) {
+                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131742738, null)));
+                    break;
                 }
-                boolean z4 = this.w;
-                ArrayList arrayList4 = this.y;
-                if (z4) {
-                    arrayList4.add(new pj1(9, true));
-                } else {
-                    arrayList4.add(new pj1(7, false));
-                }
-                this.y.add(new pj1(6, oo6.M0(xg2.V(this.M) ? 2131753560 : 2131753559, null)));
-            }
-            this.y.add(new pj1(1, oo6.M0(2131748553, null)));
-            this.y.add(new pj1(3, this.d.boost_url));
-            if (wp7.w1(this.b).r4.e2.f && xg2.N(this.M)) {
-                this.y.add(new pj1(6, oo6.M0(xg2.V(this.M) ? 2131753224 : 2131753223, null)));
-                this.y.add(new pj1(10, true));
-                this.y.add(new pj1(6, oo6.M0(xg2.V(this.M) ? 2131753458 : 2131753457, null)));
-            }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
         }
-        oj1 oj1Var = this.I;
-        if (z) {
-            oj1Var.E(arrayList, this.y);
-        } else {
-            oj1Var.f();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.r) {
+            case 2:
+                mg5 mg5Var = (mg5) this.s;
+                ae5 ae5Var = mg5Var.p4;
+                ArrayList arrayList = mg5Var.R3;
+                if (motionEvent.getAction() == 0 && mg5Var.y3 == 0 && mg5Var.S2 != null) {
+                    nm.i3(ae5Var, 300L);
+                    mg5Var.J3 = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    if (mg5Var.J3) {
+                        nm.r(ae5Var);
+                        mg5Var.J3 = false;
+                    } else if (mg5Var.K3) {
+                        nm.r(mg5Var.o4);
+                        mg5Var.D1(0, true);
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(true, true, false);
+                            try {
+                                mg5Var.u1.performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
+                        }
+                        arrayList.clear();
+                        arrayList.addAll(mg5Var.Q3);
+                        for (int i = 0; i < arrayList.size(); i++) {
+                            ((lh5) arrayList.get(i)).j(true);
+                        }
+                        mg5Var.K3 = false;
+                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                        super.onTouchEvent(obtain);
+                        obtain.recycle();
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((uj1) obj).f.invalidate();
+                break;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((nj5) obj).e.invalidate();
+                break;
+            case 5:
+                super.invalidate(i, i2, i3, i4);
+                ((bn6) obj).h.invalidate();
+                break;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
         }
     }
 }

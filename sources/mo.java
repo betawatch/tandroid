@@ -1,34 +1,33 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.StaticLayout;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mo {
-    public final StaticLayout a;
-    public final int b;
-    public final RectF c;
-    public final boolean d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final long j;
-    public final long k;
+public final /* synthetic */ class mo implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vo b;
 
-    public mo(StaticLayout staticLayout, int i, RectF rectF, boolean z, float f, float f2, float f3, float f4, float f5, long j, long j2) {
-        this.a = staticLayout;
-        this.b = i;
-        this.c = rectF;
-        this.d = z;
-        this.e = f;
-        this.f = f2;
-        this.g = f3;
-        this.h = f4;
-        this.i = f5;
-        this.j = j;
-        this.k = j2;
+    public /* synthetic */ mo(vo voVar, byte b) {
+        this.a = b;
+        this.b = voVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vo voVar = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = voVar.f;
+                if (charSequence != null) {
+                    voVar.c(charSequence, voVar.h, true);
+                    voVar.f = null;
+                    voVar.h = false;
+                    break;
+                }
+                break;
+            default:
+                voVar.requestLayout();
+                break;
+        }
     }
 }

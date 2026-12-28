@@ -1,243 +1,124 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qn1 {
-    public final long[] a;
-    public final CharSequence[] b;
-    public final CharSequence[] c;
-    public final StaticLayout[] d;
-    public final StaticLayout[] e;
-    public int f;
-    public int g;
-    public DecimalFormat h;
+public final /* synthetic */ class qn1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ xa7 c;
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0051  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x007b  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x013f  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0145  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0141  */
-    /* JADX WARN: Type inference failed for: r0v0, types: [java.lang.Object, qn1] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public qn1(long j, long j2, boolean z, float f, int i, TextPaint textPaint, TextPaint textPaint2) {
-        long j3;
-        float f2;
-        int i2;
-        long max;
-        int i3;
-        long j4;
-        long j5;
-        long max2;
-        int i4;
-        int i5;
-        int i6;
-        ?? obj = new Object();
-        obj.g = q28.d4;
-        if (z) {
-            long j6 = j - j2;
-            if (j6 == 0) {
-                j3 = j2 - 1;
-                i2 = 3;
-            } else {
-                if (j6 >= 6) {
-                    long j7 = j6 / 2;
-                    if (j7 < 6) {
-                        j3 = j2;
-                        i2 = (int) ((j6 % 2) + j7 + 1);
-                        f2 = 2.0f;
-                    } else {
-                        float f3 = j6 / 5.0f;
-                        if (f3 <= 0.0f) {
-                            max = Math.max(2L, j6 + 1);
-                        } else {
-                            j3 = j2;
-                            f2 = f3;
-                            i2 = 6;
-                        }
-                    }
-                    obj.a = new long[i2];
-                    obj.b = new CharSequence[i2];
-                    obj.d = new StaticLayout[i2];
-                    if (f > 0.0f) {
-                        obj.c = new CharSequence[i2];
-                        obj.e = new StaticLayout[i2];
-                    }
-                    boolean z2 = f2 / f >= 1.0f;
-                    i3 = 0;
-                    qn1 qn1Var = obj;
-                    while (i3 < i2) {
-                        long j8 = ((long) (i3 * f2)) + j3;
-                        qn1Var.a[i3] = j8;
-                        qn1Var.b[i3] = qn1Var.b(0, textPaint, j8, i);
-                        if (f > 0.0f) {
-                            float f4 = qn1Var.a[i3] / f;
-                            if (z2) {
-                                long j9 = (long) f4;
-                                if (f4 - j9 < 0.01f || i == 1 || i == 2) {
-                                    qn1Var.c[i3] = qn1Var.b(1, textPaint2, j9, i);
-                                } else {
-                                    qn1Var.c[i3] = "";
-                                }
-                            } else {
-                                qn1Var.c[i3] = qn1Var.b(1, textPaint2, (long) f4, i);
-                            }
-                        }
-                        i3++;
-                        qn1Var = this;
-                    }
-                    return;
-                }
-                max = Math.max(2L, j6 + 1);
-                j3 = j2;
-                i2 = (int) max;
-            }
-            f2 = 1.0f;
-            obj.a = new long[i2];
-            obj.b = new CharSequence[i2];
-            obj.d = new StaticLayout[i2];
-            if (f > 0.0f) {
-            }
-            if (f2 / f >= 1.0f) {
-            }
-            i3 = 0;
-            qn1 qn1Var2 = obj;
-            while (i3 < i2) {
-            }
-            return;
-        }
-        if (j > 100) {
-            j4 = 0;
-            if ((j / 5) % 10.0f != 0.0f) {
-                j5 = 10 * ((j / 10) + 1);
-                max2 = Math.max(1L, (long) Math.ceil(j5 / 5.0d));
-                if (j5 < 6) {
-                    long j10 = j5 / 2;
-                    if (j10 < 6) {
-                        i4 = (int) (j10 + 1);
-                        i6 = j5 % 2 != j4 ? i4 + 1 : i6;
-                    } else {
-                        i4 = 6;
-                    }
-                    obj.a = new long[i4];
-                    obj.b = new CharSequence[i4];
-                    obj.d = new StaticLayout[i4];
-                    if (f > 0.0f) {
-                        obj.c = new CharSequence[i4];
-                        obj.e = new StaticLayout[i4];
-                    }
-                    boolean z3 = ((float) max2) / f < 1.0f;
-                    i5 = 1;
-                    while (i5 < i4) {
-                        long j11 = i5 * max2;
-                        obj.a[i5] = j11;
-                        long j12 = max2;
-                        obj.b[i5] = obj.b(0, textPaint, j11, i);
-                        if (f > 0.0f) {
-                            float f5 = obj.a[i5] / f;
-                            if (z3) {
-                                long j13 = (long) f5;
-                                if (f5 - j13 < 0.01f || i == 1 || i == 2) {
-                                    obj.c[i5] = obj.b(1, textPaint2, j13, i);
-                                } else {
-                                    obj.c[i5] = "";
-                                }
-                            } else {
-                                obj.c[i5] = obj.b(1, textPaint2, (long) f5, i);
-                            }
-                        }
-                        i5++;
-                        max2 = j12;
-                    }
-                }
-                i6 = (int) Math.max(2L, j5 + 1);
-                i4 = i6;
-                obj.a = new long[i4];
-                obj.b = new CharSequence[i4];
-                obj.d = new StaticLayout[i4];
-                if (f > 0.0f) {
-                }
-                if (((float) max2) / f < 1.0f) {
-                }
-                i5 = 1;
-                while (i5 < i4) {
-                }
-            }
-        } else {
-            j4 = 0;
-        }
-        j5 = j;
-        max2 = Math.max(1L, (long) Math.ceil(j5 / 5.0d));
-        if (j5 < 6) {
-        }
-        i4 = i6;
-        obj.a = new long[i4];
-        obj.b = new CharSequence[i4];
-        obj.d = new StaticLayout[i4];
-        if (f > 0.0f) {
-        }
-        if (((float) max2) / f < 1.0f) {
-        }
-        i5 = 1;
-        while (i5 < i4) {
-        }
+    public /* synthetic */ qn1(yv1 yv1Var, xa7 xa7Var, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = xa7Var;
     }
 
-    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
-        StaticLayout[] staticLayoutArr = this.e;
-        StaticLayout[] staticLayoutArr2 = this.d;
-        StaticLayout staticLayout = (i == 0 ? staticLayoutArr2 : staticLayoutArr)[i2];
-        if (staticLayout == null) {
-            CharSequence charSequence = (i == 0 ? this.b : this.c)[i2];
-            if (i == 0) {
-                staticLayoutArr = staticLayoutArr2;
-            }
-            staticLayout = new StaticLayout(charSequence, textPaint, an.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            staticLayoutArr[i2] = staticLayout;
+    @Override // java.lang.Runnable
+    public final void run() {
+        j2d j2dVar;
+        int i;
+        boolean z;
+        byte b = this.a;
+        byte b2 = 1;
+        yv1 yv1Var = this.b;
+        xa7 xa7Var = this.c;
+        switch (b) {
+            case 0:
+                xa7 xa7Var2 = this.c;
+                TLRPC.MessageMedia messageMedia = xa7Var2.k.media;
+                if (messageMedia != null && (j2dVar = messageMedia.webpage) != null && j2dVar.cached_page != null) {
+                    w02 w02Var = yv1Var.g4;
+                    if (w02Var != null) {
+                        String str = j2dVar.url;
+                        df4 df4Var = w02Var.n;
+                        long uptimeMillis = SystemClock.uptimeMillis();
+                        if (str == null || !str.equals(df4Var.a) || uptimeMillis - df4Var.b >= 1000) {
+                            df4Var.a = str;
+                            df4Var.b = uptimeMillis;
+                            w02Var.a(xa7Var2, "open_iv", null, null, false);
+                        }
+                    }
+                    LaunchActivity launchActivity = LaunchActivity.N1;
+                    if (launchActivity == null || launchActivity.P() == null || LaunchActivity.N1.P().k(xa7Var2) == null) {
+                        yv1Var.createArticleViewer(false).L(xa7Var2, null, null, null);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                yv1 yv1Var2 = this.b;
+                yv1Var2.getClass();
+                yv1Var2.Eb(xa7Var.j1(), 0, true, 0, true, 0, null, null, new qo1(yv1Var2, b2));
+                if (yv1Var2.E6.isEmpty()) {
+                    yv1Var2.Cc(false);
+                    break;
+                }
+                break;
+            case 2:
+                yv1Var.getMessagesController().S3(yv1Var.e, yv1Var.f, xa7Var.j1(), true, false, false);
+                yv1Var.T3 = null;
+                break;
+            case 3:
+                if (!xa7.Y4(xa7Var.k)) {
+                    MediaController.x().Q(xa7Var);
+                    break;
+                } else {
+                    yv1Var.Ha(null, xa7Var);
+                    break;
+                }
+            case 4:
+                int S1 = xa7Var.S1();
+                TLRPC.Message message = xa7Var.k;
+                int i2 = message.id;
+                long E0 = xa7.E0(message);
+                yv1 yv1Var3 = this.b;
+                yv1Var3.Eb(S1, i2, true, E0 == yv1Var3.i7 ? 1 : 0, false, 0, null, ((qdc) xa7Var.k.action).answer.option, null);
+                break;
+            case 5:
+                int S12 = xa7Var.S1();
+                TLRPC.Message message2 = xa7Var.k;
+                int i3 = message2.id;
+                long E02 = xa7.E0(message2);
+                yv1 yv1Var4 = this.b;
+                yv1Var4.Eb(S12, i3, true, E02 == yv1Var4.i7 ? 1 : 0, false, 0, null, null, null);
+                break;
+            case 6:
+                int S13 = xa7Var.S1();
+                TLRPC.Message message3 = xa7Var.k;
+                int i4 = message3.id;
+                long E03 = xa7.E0(message3);
+                yv1 yv1Var5 = this.b;
+                yv1Var5.l(S13, i4, true, E03 == yv1Var5.i7 ? 1 : 0, false, 0);
+                break;
+            case 7:
+                TLRPC.Message message4 = xa7Var.k;
+                int i5 = message4.ttl;
+                if (i5 != Integer.MAX_VALUE) {
+                    i = i5;
+                    z = true;
+                } else {
+                    i = 0;
+                    z = false;
+                }
+                message4.destroyTime = yv1Var.getConnectionsManager().getCurrentTime() + i;
+                xa7Var.k.destroyTimeMillis = yv1Var.getConnectionsManager().getCurrentTimeMillis() + (i * 1000);
+                if (yv1Var.h == null) {
+                    yv1Var.getMessagesController().D3(yv1Var.q6, xa7Var.j1(), null, i, 0L, z);
+                    break;
+                } else {
+                    yv1Var.getMessagesController().C3(yv1Var.q6, i, xa7Var.k.random_id);
+                    break;
+                }
+            default:
+                u41.b0(yv1Var).c(ki6.M0(2131754481, null)).j();
+                yv1Var.lb(xa7Var);
+                yv1Var.nb(xa7Var);
+                break;
         }
-        canvas.save();
-        canvas.translate(f, textPaint.ascent() + f2);
-        staticLayout.draw(canvas);
-        canvas.restore();
-    }
-
-    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
-        if (i2 != 1) {
-            if (i2 != 2) {
-                return an.p0((int) j, 0);
-            }
-            if (i != 1) {
-                return xhb.j1(false, "XTR ".concat(oo6.E(j, ' ')), 0.65f, null);
-            }
-            return "≈" + vk0.h().e(j, "USD");
-        }
-        if (i == 1) {
-            return "≈" + vk0.h().e(j, "USD");
-        }
-        if (this.h == null) {
-            DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-            decimalFormatSymbols.setDecimalSeparator('.');
-            DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-            this.h = decimalFormat;
-            decimalFormat.setMinimumFractionDigits(2);
-            this.h.setMaximumFractionDigits(6);
-            this.h.setGroupingUsed(false);
-        }
-        this.h.setMaximumFractionDigits(j <= 1000000000 ? 6 : 2);
-        return im1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -an.M(0.66f), false);
     }
 }

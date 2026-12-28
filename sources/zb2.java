@@ -1,403 +1,299 @@
 // default package
 
-import android.content.Context;
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
+import android.text.SpannableString;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class zb2 extends ac2 {
-    public final View H0;
-    public r71 I0;
-    public final ImageReceiver J0;
-    public final je0 K0;
-    public final bpb L0;
+public final /* synthetic */ class zb2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public zb2(bqd bqdVar, Context context, boolean z) {
-        super(bqdVar, context, z);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.J0 = imageReceiver;
-        this.K0 = new je0((bqd) null);
-        bpb bpbVar = new bpb(null, false);
-        this.L0 = bpbVar;
-        imageReceiver.p0(an.u / 2);
-        bpbVar.a = false;
-        View view = new View(context);
-        this.H0 = view;
-        view.setBackground(fqd.d0(fqd.q1(0.1f, -16777216), 7, an.M(16.0f)));
-        view.setVisibility(8);
-        addView(view);
+    public /* synthetic */ zb2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // yn1
-    public final void G(Canvas canvas) {
-        super.G(canvas);
-        r71 m0 = m0();
-        if (m0 != null) {
-            k0();
-            canvas.save();
-            canvas.translate((this.M / 2.0f) + this.C0, getPaddingTop() + this.D0);
-            m0.o(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // yn1
-    public final boolean R() {
-        r71 m0 = m0();
-        return (m0 == null || m0.M == null) ? false : true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01b4  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0223  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x024b  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0203  */
-    @Override // ac2, yn1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int W() {
-        float M;
-        float f;
-        float f2;
-        float M2;
-        float f3;
-        r71 m0 = m0();
-        if (m0 != null) {
-            int textY = getTextY();
-            int textHeight = getTextHeight();
-            zb2 zb2Var = m0.a;
-            RectF rectF = m0.t;
-            m0.m = textY;
-            hh7 hh7Var = m0.i;
-            boolean z = hh7Var.D == 25;
-            int t = m0.t(hh7Var);
-            int i = textY + textHeight;
-            float f4 = m0.f(i);
-            if (m0.j) {
-                int M3 = an.M(4.0f) + i;
-                int M4 = an.M(16.0f);
-                if (t > 0) {
-                    M4 = (M4 << 1) + t;
-                }
-                int i2 = M3 + M4;
-                q71 q71Var = m0.H;
-                M = i2 + (q71Var == null ? 0 : an.M(4.0f) + q71Var.d.getHeight());
+    private final void a() {
+        f96 f96Var = (f96) this.b;
+        n59 n59Var = (n59) this.c;
+        synchronized (f96Var) {
+            if (f96Var.b == null) {
+                f96Var.a.add(n59Var);
             } else {
-                M = (m0.H == null ? 0 : an.M(4.0f) + r1.d.getHeight()) + (m0.n * 0.075f) + i + t + an.M(4.0f);
+                f96Var.b.add(n59Var.get());
             }
-            m0.r = 0;
-            if (m0.y != null) {
-                float height = M + r11.getHeight();
-                if (m0.y.getLineCount() > 1) {
-                    f = 16.0f;
-                    f2 = 4.0f;
-                    m0.r = (m0.y.getHeight() - m0.y.getLineTop(1)) + m0.r;
-                } else {
-                    f = 16.0f;
-                    f2 = 4.0f;
-                }
-                M2 = height + an.M(z ? 6.0f : 0.0f);
-                if (m0.B != null) {
-                    M2 += an.M(9.0f) + r11.getHeight();
-                }
-                if (m0.A != null) {
-                    M2 += an.M(24.0f);
-                }
-            } else {
-                f = 16.0f;
-                f2 = 4.0f;
-                M2 = M - an.M(12.0f);
-                m0.r -= an.M(30.0f);
-            }
-            q71 q71Var2 = m0.H;
-            int height2 = q71Var2 == null ? 0 : q71Var2.d.getHeight();
-            if (m0.H == null) {
-                m0.r = 0;
-            } else if (m0.B != null) {
-                m0.r = dd9.v(10.0f, height2, m0.r);
-            } else {
-                if (hh7Var.D == 18 || hh7Var.D4()) {
-                    f3 = 12.0f;
-                    m0.r = wr1.h(m0.M == null ? 0.0f : 10.0f, height2, m0.r);
-                } else {
-                    if (hh7Var.D == 30) {
-                        m0.r = wr1.h(20.0f, height2, m0.r);
-                    } else if (m0.D) {
-                        m0.r += height2;
-                    } else if (m0.H.d.getLineCount() > 2) {
-                        f3 = 12.0f;
-                        m0.r = ((m0.H.d.getLineCount() * (m0.H.d.getLineBottom(0) - m0.H.d.getLineTop(0))) - 2) + m0.r;
-                    }
-                    f3 = 12.0f;
-                }
-                if (m0.A != null) {
-                    m0.r = an.M(24.0f) + m0.r;
-                }
-                m0.r -= an.M(z ? 14.0f : 0.0f);
-                int M5 = an.M(14.0f) + an.M(f3) + textHeight + m0.n + m0.r;
-                if (m0.M == null) {
-                    float x = wr1.x((M5 - M2) - r6.getHeight(), an.M(8.0f), 2.0f, M2);
-                    if (hh7Var.D4()) {
-                        x += an.M(f2);
-                    }
-                    float f5 = (m0.n - m0.N) / 2.0f;
-                    rectF.set(f5 - an.M(18.0f), (x - an.M(8.0f)) - f4, f5 + m0.N + an.M(18.0f), ((x + m0.M.getHeight()) + an.M(8.0f)) - f4);
-                } else {
-                    int M6 = m0.r - an.M(40.0f);
-                    m0.r = M6;
-                    TLRPC.Message message = hh7Var.k;
-                    if (message != null && (message.action instanceof TLRPC.TL_messageActionStarGift)) {
-                        m0.r = M6 - an.M(8.0f);
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        bh3 bh3Var;
+        int i;
+        byte b = 8;
+        int i2 = 4;
+        switch (this.a) {
+            case 0:
+                dc2 dc2Var = (dc2) this.b;
+                TLObject tLObject = (TLObject) this.c;
+                if (tLObject instanceof uad) {
+                    uad uadVar = (uad) tLObject;
+                    dc2Var.getMessagesController().j4(uadVar.chats, false);
+                    ArrayList<tub> arrayList = uadVar.chats;
+                    dc2Var.w = arrayList;
+                    Iterator<tub> it = arrayList.iterator();
+                    while (it.hasNext()) {
+                        tub next = it.next();
+                        if (pe2.c0(next) || pe2.p0(next)) {
+                            it.remove();
+                        }
                     }
                 }
-                if (m0.W != null) {
-                    int measuredWidth = zb2Var.getMeasuredWidth() << (zb2Var.getMeasuredHeight() + 16);
-                    m0.W.a.set(rectF);
-                    m0.W.b.set(rectF);
-                    if (m0.X != measuredWidth) {
-                        m0.X = measuredWidth;
-                        m0.W.f();
+                dc2Var.x = false;
+                dc2Var.y = true;
+                dc2Var.o0();
+                return;
+            case 1:
+                kb2 kb2Var = (kb2) this.b;
+                j36 j36Var = (j36) this.c;
+                ((dc2) ((m82) kb2Var.H).e).S = false;
+                j36Var.run();
+                return;
+            case 2:
+                kb2 kb2Var2 = (kb2) this.b;
+                i36 i36Var = (i36) this.c;
+                ((dc2) ((m82) kb2Var2.H).e).T = false;
+                i36Var.run();
+                return;
+            case 3:
+                kb2 kb2Var3 = (kb2) this.b;
+                Runnable runnable = (Runnable) this.c;
+                dc2 dc2Var2 = (dc2) ((m82) kb2Var3.H).e;
+                dc2Var2.S = false;
+                dc2Var2.T = false;
+                runnable.run();
+                return;
+            case 4:
+                kb2 kb2Var4 = (kb2) this.b;
+                ((tub) this.c).join_request = true;
+                kb2Var4.h = true;
+                kb2Var4.c.setChecked(true);
+                return;
+            case 5:
+                od2 od2Var = (od2) this.b;
+                xa7 xa7Var = (xa7) this.c;
+                if (od2Var.W5 == xa7Var && od2Var.J8 && od2Var.rb != null) {
+                    if (((bn8) gn8.b.get(Long.valueOf(xa7Var.I0().id))) == null) {
+                        od2Var.rb.G0(od2Var, false);
+                        return;
                     }
+                    od2Var.O8 = od2Var.N8;
+                    od2Var.M8 = true;
+                    od2Var.rb.s1(od2Var, false);
+                    return;
                 }
-                if (m0.j) {
-                    m0.p = 0;
-                    int M7 = an.M(f);
-                    if (t > 0) {
-                        M7 = (M7 << 1) + t;
-                    }
-                    m0.p = M7;
-                    StaticLayout staticLayout = m0.B;
-                    if (staticLayout != null) {
-                        M7 = dd9.v(10.0f, staticLayout.getHeight(), M7);
-                        m0.p = M7;
-                    }
-                    if (m0.A != null) {
-                        M7 += an.M(15.0f);
-                        m0.p = M7;
-                    }
-                    int i3 = M7 + height2;
-                    m0.p = i3;
-                    float f6 = (m0.n - m0.N) / 2.0f;
-                    if (m0.M != null) {
-                        m0.q = an.M(7.0f) + i3;
-                        rectF.set(f6 - an.M(18.0f), m0.q, f6 + m0.N + an.M(18.0f), m0.M.getHeight() + m0.q + (an.M(8.0f) << 1));
-                        m0.p = (int) (rectF.height() + an.M(f2) + m0.p);
-                    } else if (m0.L()) {
-                        rectF.set(f6 - an.M(18.0f), m0.q, f6 + m0.N + an.M(18.0f), an.M(17.0f) + m0.q + (an.M(8.0f) << 1));
-                        m0.p = an.M(17.0f) + m0.p;
-                    }
-                    m0.p = an.M(15.0f) + m0.p;
+                return;
+            case 6:
+                ((od2) this.b).T0.draw((Canvas) this.c);
+                return;
+            case 7:
+                ((od2) this.b).post(new wc2((od2) this.c, b));
+                return;
+            case 8:
+                ((yd2) this.b).a.getMessagesController().S1().k.j((ArrayList) this.c);
+                return;
+            case 9:
+                ((dg2) this.b).b.H0((ArrayList) this.c);
+                return;
+            case 10:
+                ((eg2) this.b).b.H0((ArrayList) this.c);
+                return;
+            case 11:
+                ((ResultCallback) this.b).onError((TLRPC.TL_error) this.c);
+                return;
+            case 12:
+                ((eg2) this.b).onError((TLRPC.TL_error) this.c);
+                return;
+            case 13:
+                sg2 sg2Var = (sg2) this.b;
+                eg2 eg2Var = (eg2) this.c;
+                rg2 rg2Var = sg2Var.f;
+                rg2Var.b = System.currentTimeMillis();
+                rg2Var.c = true;
+                eg2Var.onComplete(null);
+                return;
+            case 14:
+                hv0 hv0Var = (hv0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                hv0Var.a(bitmap != null ? new qsf(bitmap, 0, null) : null);
+                return;
+            case 15:
+                ((uh2) this.b).getMessagesController().j3(0, ((ezc) this.c).chats.get(0).id, true);
+                return;
+            case 16:
+                lh2 lh2Var = (lh2) this.b;
+                qzc qzcVar = (qzc) this.c;
+                uh2 uh2Var = lh2Var.a;
+                if (u41.a(uh2Var)) {
+                    u41.C(qzcVar.first_name, uh2Var).j();
+                    return;
                 }
-                rectF.inset(an.M(5.0f), an.M(1.0f));
-            }
-            f3 = 12.0f;
-            if (m0.A != null) {
-            }
-            m0.r -= an.M(z ? 14.0f : 0.0f);
-            int M52 = an.M(14.0f) + an.M(f3) + textHeight + m0.n + m0.r;
-            if (m0.M == null) {
-            }
-            if (m0.W != null) {
-            }
-            if (m0.j) {
-            }
-            rectF.inset(an.M(5.0f), an.M(1.0f));
+                return;
+            case 17:
+                yh2 yh2Var = (yh2) this.b;
+                sk7 sk7Var = (sk7) this.c;
+                p51.a(yh2Var.a).b();
+                sk7Var.run();
+                yh2Var.dismiss();
+                return;
+            case 18:
+                ((hi2) this.b).k0((TLObject) this.c);
+                return;
+            case 19:
+                vk2 vk2Var = (vk2) this.b;
+                View view = (View) this.c;
+                uk2 uk2Var = (uk2) vk2Var.d;
+                if ((vk2Var.a & 2) != 0) {
+                    boolean I0 = uk2Var.I0(view, vk2Var.b, vk2Var.c);
+                    int i3 = vk2Var.a;
+                    if (!I0) {
+                        vk2Var.a = i3 | 8;
+                        return;
+                    }
+                    vk2Var.a = i3 & (-3);
+                    vk2Var.e = null;
+                    view.performHapticFeedback(0);
+                    vk2Var.a = (vk2Var.a | 4) & (-11);
+                    vk2Var.e = null;
+                    return;
+                }
+                return;
+            case 20:
+                ((vq2) this.b).a((SpannableString) this.c);
+                return;
+            case 21:
+                fq2 fq2Var = (fq2) this.b;
+                zp2 zp2Var = (zp2) this.c;
+                fq2Var.getClass();
+                fq2Var.presentFragment(yv1.ra(zp2Var.b.id));
+                return;
+            case 22:
+                ((tq2) this.b).s1.presentFragment(yv1.ra(((zp2) this.c).b.id));
+                return;
+            case 23:
+                v28 v28Var = (v28) this.b;
+                n59 n59Var = (n59) this.c;
+                if (v28Var.b != v28.d) {
+                    vce.b("provide() can be called only once.");
+                    return;
+                }
+                synchronized (v28Var) {
+                    bh3Var = v28Var.a;
+                    v28Var.a = null;
+                    v28Var.b = n59Var;
+                }
+                bh3Var.g(n59Var);
+                return;
+            case 24:
+                a();
+                return;
+            case 25:
+                ((ConferenceCall) this.b).lambda$processUpdates$4((ezc) this.c);
+                return;
+            case 26:
+                ((bl2) this.b).p((tu2) this.c);
+                return;
+            case 27:
+                ((hx2) this.b).j(((Long) this.c).longValue());
+                return;
+            case 28:
+                hx2 hx2Var = (hx2) this.b;
+                for (Map.Entry entry : ((HashMap) this.c).entrySet()) {
+                    qzc qzcVar2 = (qzc) entry.getKey();
+                    rxb rxbVar = (rxb) entry.getValue();
+                    qzcVar2.contact = true;
+                    hx2Var.i0.add(rxbVar);
+                    hx2Var.j0.put(Long.valueOf(qzcVar2.id), rxbVar);
+                }
+                hx2Var.d(true);
+                yv7 notificationCenter = hx2Var.getNotificationCenter();
+                int i4 = gj7.A5;
+                notificationCenter.k(2, 1);
+                hx2Var.getNotificationCenter().k(25, new Object[0]);
+                return;
+            default:
+                hx2 hx2Var2 = (hx2) this.b;
+                cw8 cw8Var = (cw8) this.c;
+                AccountManager accountManager = AccountManager.get(a.b);
+                try {
+                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
+                    hx2Var2.a = null;
+                    int i5 = 0;
+                    while (i5 < accountsByType.length) {
+                        Account account = accountsByType[i5];
+                        int i6 = 0;
+                        while (true) {
+                            if (i6 >= i2) {
+                                i = i2;
+                            } else {
+                                qzc f = b6f.h(i6).f();
+                                if (f != null) {
+                                    i = i2;
+                                    if (account.name.equals("" + f.id)) {
+                                        accountManager.removeAccount(account, null, null);
+                                    }
+                                } else {
+                                    i = i2;
+                                }
+                                i6++;
+                                i2 = i;
+                            }
+                        }
+                        i5++;
+                        i2 = i;
+                    }
+                } catch (Throwable unused) {
+                }
+                try {
+                    Account account2 = new Account("" + hx2Var2.getUserConfig().e(), "org.telegram.messenger");
+                    hx2Var2.a = account2;
+                    accountManager.addAccountExplicitly(account2, "", null);
+                } catch (Exception unused2) {
+                }
+                hx2Var2.getMessagesStorage().e1(new HashMap(), false, true);
+                hx2Var2.getMessagesStorage().h1(new ArrayList(), true);
+                hx2Var2.e0.clear();
+                hx2Var2.i0.clear();
+                hx2Var2.j0.clear();
+                hx2Var2.k0.clear();
+                hx2Var2.m0.clear();
+                hx2Var2.l0.clear();
+                hx2Var2.f0.clear();
+                hx2Var2.g0.clear();
+                hx2Var2.h0.clear();
+                hx2Var2.x.clear();
+                hx2Var2.n0.clear();
+                hx2Var2.o0.clear();
+                hx2Var2.p0.clear();
+                hx2Var2.getNotificationCenter().k(25, new Object[0]);
+                hx2Var2.A(0L, false);
+                cw8Var.run();
+                return;
         }
-        return super.W();
-    }
-
-    @Override // ac2, yn1
-    public final boolean Y(MotionEvent motionEvent, boolean z) {
-        r71 m0 = m0();
-        if (!z || m0 == null) {
-            return false;
-        }
-        return m0.g((((float) this.M) / 2.0f) + this.C0, this.D0 + ((float) getPaddingTop()), motionEvent);
-    }
-
-    @Override // yn1
-    public final void a0() {
-        r71 m0 = m0();
-        if (m0 != null) {
-            hh7 hh7Var = m0.i;
-            int z = w50.z(64.0f, (an.q.y - a.getCurrentActionBarHeight()) - an.m, (int) (an.S1() ? an.S0() * 0.6f : (an.q.x * 0.62f) - an.M(34.0f)));
-            m0.n = z;
-            int w = (int) (m0.w(hh7Var) * z);
-            m0.n = w;
-            m0.o = w - an.M(106.0f);
-            m0.T(hh7Var);
-            m0.e.p0(m0.u());
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.H0) {
-            return super.drawChild(canvas, view, j);
-        }
-        float a = this.e.a(0.02f);
-        canvas.save();
-        canvas.scale(a, a, (view.getMeasuredWidth() / 2.0f) + view.getX(), (view.getMeasuredHeight() / 2.0f) + view.getY());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // ac2, yn1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    public o71 getBounce() {
-        return this.e;
-    }
-
-    @Override // ac2, yn1, pw5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // ac2, yn1
-    public zg7 getCurrentPosition() {
-        return null;
-    }
-
-    public Paint getDimPaint() {
-        if (this.q0 > 0.0f) {
-            return this.r0;
-        }
-        return null;
-    }
-
-    @Override // ac2, yn1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // yn1
-    public ImageReceiver getPhotoImage() {
-        return this.J0;
-    }
-
-    @Override // ac2, yn1, pw5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // yn1
-    public final boolean h0() {
-        r71 m0 = m0();
-        return m0 != null && m0.S();
-    }
-
-    @Override // ac2
-    public final q8 j0(hh7 hh7Var, boolean z) {
-        r71 r71Var = this.I0;
-        if (r71Var != null) {
-            return r71Var;
-        }
-        r71 l0 = l0();
-        this.I0 = l0;
-        return l0;
-    }
-
-    @Override // ac2
-    public final void k0() {
-        super.k0();
-        r71 m0 = m0();
-        if (m0 != null) {
-            float f = this.C0;
-            float f2 = this.D0;
-            m0.k = f;
-            m0.l = f2;
-        }
-    }
-
-    public abstract r71 l0();
-
-    public final r71 m0() {
-        if (this.B0 != null) {
-            return this.I0;
-        }
-        return null;
-    }
-
-    @Override // ac2, yn1, android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.J0.H();
-    }
-
-    @Override // ac2, yn1, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.J0.J();
-        this.L0.g();
-    }
-
-    @Override // yn1, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        r71 m0 = m0();
-        if (m0 != null) {
-            k0();
-            RectF rectF = m0.t;
-            float f = (this.M / 2.0f) + this.C0;
-            float paddingTop = getPaddingTop() + this.D0;
-            this.H0.layout((int) (rectF.left + f), (int) (rectF.top + paddingTop), (int) (rectF.right + f), (int) (rectF.bottom + paddingTop));
-        }
-    }
-
-    @Override // ac2, yn1
-    public final void r(hh7 hh7Var, boolean z, boolean z2) {
-        ImageReceiver imageReceiver = this.J0;
-        imageReceiver.M(0);
-        imageReceiver.e();
-        super.r(hh7Var, z, z2);
-        r71 m0 = m0();
-        this.H0.setVisibility(m0 != null ? 0 : 8);
-        if (m0 == null) {
-            imageReceiver.y0 = true;
-            imageReceiver.k1 = null;
-            imageReceiver.f0(null);
-            return;
-        }
-        if (m0.i != hh7Var) {
-            m0.a0 = null;
-        }
-        m0.i = hh7Var;
-        m0.j = m0.F(hh7Var);
-        m0.f0 = false;
-        q71 q71Var = m0.H;
-        if (q71Var != null && z2) {
-            ao.release(q71Var.i.a, q71Var.h);
-            m0.H = null;
-            m0.C = false;
-        }
-        m0.P(hh7Var, z2);
-    }
-
-    @Override // yn1
-    public final void s(CharSequence charSequence) {
-        r71 m0 = m0();
-        if (m0 != null) {
-            m0.l(charSequence);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        r71 r71Var = this.I0;
-        return (r71Var != null && r71Var.U(drawable)) || super.verifyDrawable(drawable);
     }
 }

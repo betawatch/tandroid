@@ -1,135 +1,76 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.util.SparseArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xv2 extends k24 {
-    public static final Paint i = new Paint(2);
-    public static final Rect j = new Rect();
-    public yv2 c;
-    public yv2 d;
-    public go e;
-    public go f;
-    public yv2 g;
-    public yv2 h;
+public final class xv2 extends c6 {
+    public final /* synthetic */ bw2 a;
 
-    public static void c(Canvas canvas, yv2 yv2Var, Rect rect, float f) {
+    public xv2(bw2 bw2Var) {
+        this.a = bw2Var;
+    }
+
+    @Override // c6
+    public final void b(int i) {
         int i2;
-        Bitmap bitmap = (Bitmap) yv2.e.get(yv2Var.c);
-        if (bitmap != null) {
-            Paint paint = yv2Var.d ? zv2.b : i;
-            if (f < 1.0f) {
-                i2 = paint.getAlpha();
-                paint.setAlpha((int) (i2 * f));
+        int i3;
+        bw2 bw2Var = this.a;
+        if (i == -1) {
+            bw2Var.finishFragment();
+            return;
+        }
+        if (i != 1 || bw2Var.b.getText().length() == 0) {
+            return;
+        }
+        qzc b2 = bw2Var.getMessagesController().b2(Long.valueOf(bw2Var.L));
+        rzc c2 = bw2Var.getMessagesController().c2(bw2Var.L);
+        b2.first_name = bw2Var.b.getText().toString();
+        b2.last_name = bw2Var.c.getText().toString();
+        b2.contact = true;
+        TLRPC.TL_textWithEntities textWithEntities = bw2Var.d.getTextWithEntities();
+        bw2Var.getMessagesController().p4(b2, false, false);
+        hx2 contactsController = bw2Var.getContactsController();
+        boolean z = bw2Var.O && bw2Var.b0;
+        contactsController.getClass();
+        zsd zsdVar = new zsd();
+        zsdVar.id = contactsController.getMessagesController().u1(b2);
+        zsdVar.first_name = b2.first_name;
+        zsdVar.last_name = b2.last_name;
+        String str = b2.phone;
+        zsdVar.phone = str;
+        zsdVar.add_phone_privacy_exception = z;
+        if (str == null) {
+            zsdVar.phone = "";
+        } else if (str.length() > 0 && !zsdVar.phone.startsWith("+")) {
+            zsdVar.phone = "+" + zsdVar.phone;
+        }
+        if (textWithEntities != null) {
+            zsdVar.note = textWithEntities;
+        }
+        contactsController.getConnectionsManager().sendRequest(zsdVar, new wm(contactsController, b2, (byte) 27), 6);
+        i2 = ((e) bw2Var).currentAccount;
+        gj7.w1(i2).c4.edit().putInt("dialog_bar_vis3" + bw2Var.L, 3).commit();
+        bw2Var.getNotificationCenter().k(2, 1);
+        bw2Var.getNotificationCenter().k(yv7.S0, Long.valueOf(bw2Var.L));
+        if (c2 != null) {
+            if (textWithEntities == null || textWithEntities.text.length() <= 0) {
+                c2.flags2 &= -4194305;
+                c2.note = null;
             } else {
-                i2 = q28.d4;
+                c2.flags2 |= TLObject.FLAG_22;
+                c2.note = textWithEntities;
             }
-            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
-            if (f < 1.0f) {
-                paint.setAlpha(i2);
-            }
+            i3 = ((e) bw2Var).currentAccount;
+            xl7.b0(i3).q2(c2, true);
+            bw2Var.getNotificationCenter().k(yv7.G0, Long.valueOf(c2.id), c2);
         }
-    }
-
-    @Override // k24
-    public final boolean a() {
-        yv2 yv2Var = this.c;
-        SparseArray sparseArray = yv2.e;
-        return sparseArray.indexOfKey(yv2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
-    }
-
-    @Override // k24
-    public final void b() {
-        if (a()) {
-            return;
+        bw2Var.finishFragment();
+        aw2 aw2Var = bw2Var.S;
+        if (aw2Var != null) {
+            aw2Var.b();
         }
-        this.c.a();
-        this.d.a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        if (!a()) {
-            b();
-            Paint paint = o24.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z = this.a;
-            int i2 = z ? o24.c : o24.b;
-            bounds = j;
-            bounds.left = centerX - (i2 / 2);
-            bounds.right = ((z ? o24.c : o24.b) / 2) + centerX;
-            bounds.top = centerY - ((z ? o24.c : o24.b) / 2);
-            bounds.bottom = ((z ? o24.c : o24.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        Rect rect = bounds;
-        if (canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        byte b = 17;
-        if (this.g != null) {
-            go goVar = this.e;
-            if (goVar == null) {
-                go goVar2 = new go(0.0f, new wc2(this, b), 0L, 320L, c93.g);
-                this.e = goVar2;
-                goVar = goVar2;
-            }
-            float f = goVar.f(false, 1.0f);
-            c(canvas, this.g, rect, Math.min(1.0f, f * 1.5f));
-            c(canvas, this.c, rect, 1.0f - f);
-            if (f >= 1.0f) {
-                this.c = this.g;
-                this.g = null;
-            }
-        } else {
-            c(canvas, this.c, rect, 1.0f);
-        }
-        if (this.h == null) {
-            c(canvas, this.d, rect, 1.0f);
-            return;
-        }
-        go goVar3 = this.f;
-        if (goVar3 == null) {
-            go goVar4 = new go(0.0f, new wc2(this, b), 0L, 320L, c93.g);
-            this.f = goVar4;
-            goVar3 = goVar4;
-        }
-        float f2 = goVar3.f(false, 1.0f);
-        c(canvas, this.h, rect, Math.min(1.0f, 1.5f * f2));
-        c(canvas, this.d, rect, 1.0f - f2);
-        if (f2 >= 1.0f) {
-            this.d = this.h;
-            this.h = null;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        i.setAlpha(i2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

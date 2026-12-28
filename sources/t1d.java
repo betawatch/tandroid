@@ -1,29 +1,41 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t1d extends TLMethod {
-    public int hash;
+public abstract class t1d extends TLObject {
+    public int background_color;
+    public boolean blur;
+    public String emoticon;
+    public int flags;
+    public int fourth_background_color;
+    public int intensity;
+    public boolean motion;
+    public int rotation;
+    public int second_background_color;
+    public int third_background_color;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.help_timezonesList.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "help.getTimezonesList";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1236468288);
-        outputSerializedData.writeInt32(this.hash);
+    public static t1d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject v1dVar;
+        switch (i) {
+            case -1590738760:
+                v1dVar = new v1d((byte) 0);
+                break;
+            case 84438264:
+                v1dVar = new v1d((byte) 1);
+                break;
+            case 499236004:
+                v1dVar = new v1d((byte) 2);
+                break;
+            case 925826256:
+                v1dVar = new u1d();
+                break;
+            default:
+                v1dVar = null;
+                break;
+        }
+        return (t1d) TLObject.TLdeserialize("WallPaperSettings", v1dVar, inputSerializedData, i, z);
     }
 }

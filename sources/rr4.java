@@ -1,105 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-import android.telephony.TelephonyManager;
-import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public abstract class rr4 {
-    public static nr4 a;
+public final class rr4 extends vy2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ jf4 c;
+    public or4 d;
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x008f, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r8) != false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
-    
-        if (r8.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0038, code lost:
-    
-        if (r1.getPhoneCount() <= 1) goto L15;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x009d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ek0 a(Context context, khe kheVar) {
-        String str;
-        ek0 ek0Var = new ek0();
-        ek0Var.a = kheVar.a;
-        String str2 = kheVar.b;
-        if (TextUtils.isEmpty(str2)) {
-            str2 = null;
-        }
-        ek0Var.b = str2;
-        try {
-            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
-            if (telephonyManager != null) {
-                int b = b(context, ek0Var.a);
-                if (b != -1 && Build.VERSION.SDK_INT >= 24) {
-                    telephonyManager = telephonyManager.createForSubscriptionId(b);
-                }
-                String simOperatorName = telephonyManager.getSimOperatorName();
-                if (TextUtils.isEmpty(simOperatorName) && Build.VERSION.SDK_INT >= 28) {
-                    CharSequence simCarrierIdName = telephonyManager.getSimCarrierIdName();
-                    simOperatorName = simCarrierIdName == null ? null : simCarrierIdName.toString();
-                }
-                if (!TextUtils.isEmpty(simOperatorName)) {
-                    ek0Var.b = simOperatorName;
-                }
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 26) {
-                    if (context.checkSelfPermission("android.permission.READ_PHONE_NUMBERS") == 0) {
-                    }
-                    str = null;
-                    ek0Var.c = TextUtils.isEmpty(str) ? null : str;
-                }
-                if (i >= 33 && b != -1) {
-                    try {
-                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                        str = subscriptionManager == null ? null : subscriptionManager.getPhoneNumber(b);
-                    } catch (SecurityException unused) {
-                    }
-                }
-                str = telephonyManager.getLine1Number();
-                ek0Var.c = TextUtils.isEmpty(str) ? null : str;
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-        return ek0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rr4(jf4 jf4Var, uy2 uy2Var) {
+        super(uy2Var);
+        this.c = jf4Var;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                int[] subscriptionIds = subscriptionManager != null ? subscriptionManager.getSubscriptionIds(i) : null;
-                if (subscriptionIds != null && subscriptionIds.length > 0) {
-                    return subscriptionIds[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    SubscriptionInfo activeSubscriptionInfoForSimSlotIndex = subscriptionManager2 != null ? subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i) : null;
-                    if (activeSubscriptionInfoForSimSlotIndex != null) {
-                        return activeSubscriptionInfoForSimSlotIndex.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            lk4.g(e, true);
-            return -1;
-        }
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.f(null, this);
     }
 }

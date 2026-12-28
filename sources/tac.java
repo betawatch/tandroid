@@ -1,17 +1,36 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tac extends p8c {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class tac extends TLObject {
+    public int n;
+    public double x;
+    public double y;
+    public double zoom;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateFavedStickers";
+        return "maskCoords";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.n = inputSerializedData.readInt32(z);
+        this.x = inputSerializedData.readDouble(z);
+        this.y = inputSerializedData.readDouble(z);
+        this.zoom = inputSerializedData.readDouble(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-451831443);
+        outputSerializedData.writeInt32(-1361650766);
+        outputSerializedData.writeInt32(this.n);
+        outputSerializedData.writeDouble(this.x);
+        outputSerializedData.writeDouble(this.y);
+        outputSerializedData.writeDouble(this.zoom);
     }
 }

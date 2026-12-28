@@ -1,66 +1,123 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jh9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ j72 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ph9 c;
-    public final /* synthetic */ TextView d;
-    public final /* synthetic */ bx0 e;
-    public final /* synthetic */ ege f;
-    public final /* synthetic */ df[] g;
-    public final /* synthetic */ View h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jh9 extends f27 implements fh9 {
+    public final String a;
+    public final String b;
+    public boolean c;
+    public int d = -1;
+    public int e;
+    public eh9 f;
+    public int g;
+    public final /* synthetic */ kh9 h;
 
-    public jh9(j72 j72Var, int i, ph9 ph9Var, TextView textView, bx0 bx0Var, ege egeVar, df[] dfVarArr, View view) {
-        this.a = j72Var;
-        this.b = i;
-        this.c = ph9Var;
-        this.d = textView;
-        this.e = bx0Var;
-        this.f = egeVar;
-        this.g = dfVarArr;
-        this.h = view;
+    public jh9(kh9 kh9Var, String str, String str2) {
+        this.h = kh9Var;
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // fh9
+    public final int a() {
+        return this.g;
+    }
+
+    @Override // fh9
+    public final void b(eh9 eh9Var) {
+        this.f = eh9Var;
+        int i = eh9Var.e;
+        eh9Var.e = i + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("routeId", this.a);
+        bundle.putString("routeGroupId", this.b);
+        int i2 = eh9Var.d;
+        eh9Var.d = i2 + 1;
+        eh9Var.b(3, i2, i, null, bundle);
+        this.g = i;
+        if (this.c) {
+            eh9Var.a(i);
+            int i3 = this.d;
+            if (i3 >= 0) {
+                eh9Var.c(this.g, i3);
+                this.d = -1;
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                eh9Var.d(this.g, i4);
+                this.e = 0;
+            }
         }
-        j72 j72Var = this.a;
-        String obj = j72Var.getText().toString();
-        if (obj.length() <= 0 || obj.length() > 32) {
-            an.E3(j72Var);
-            return true;
+    }
+
+    @Override // fh9
+    public final void c() {
+        eh9 eh9Var = this.f;
+        if (eh9Var != null) {
+            int i = this.g;
+            int i2 = eh9Var.d;
+            eh9Var.d = i2 + 1;
+            eh9Var.b(4, i2, i, null, null);
+            this.f = null;
+            this.g = 0;
         }
-        qh9 f = qh9.f(this.b);
-        ph9 ph9Var = this.c;
-        int i2 = ph9Var == null ? -1 : ph9Var.a;
-        ph9 d = f.d(obj);
-        if (d != null && d.a != i2) {
-            an.E3(j72Var);
-            this.d.setText(oo6.M0(2131752605, null));
-            this.e.a(Boolean.TRUE);
-            return true;
+    }
+
+    @Override // f27
+    public final void d() {
+        kh9 kh9Var = this.h;
+        kh9Var.w.remove(this);
+        c();
+        kh9Var.r();
+    }
+
+    @Override // f27
+    public final void e() {
+        this.c = true;
+        eh9 eh9Var = this.f;
+        if (eh9Var != null) {
+            eh9Var.a(this.g);
         }
-        this.f.a(obj);
-        df[] dfVarArr = this.g;
-        df dfVar = dfVarArr[0];
-        if (dfVar != null) {
-            dfVar.dismiss();
+    }
+
+    @Override // f27
+    public final void f(int i) {
+        eh9 eh9Var = this.f;
+        if (eh9Var != null) {
+            eh9Var.c(this.g, i);
+        } else {
+            this.d = i;
+            this.e = 0;
         }
-        if (dfVarArr[0] == mh9.f) {
-            mh9.f = null;
+    }
+
+    @Override // f27
+    public final void g() {
+        h(0);
+    }
+
+    @Override // f27
+    public final void h(int i) {
+        this.c = false;
+        eh9 eh9Var = this.f;
+        if (eh9Var != null) {
+            int i2 = this.g;
+            Bundle i3 = g59.i(i, "unselectReason");
+            int i4 = eh9Var.d;
+            eh9Var.d = i4 + 1;
+            eh9Var.b(6, i4, i2, null, i3);
         }
-        View view = this.h;
-        if (view != null) {
-            view.requestFocus();
+    }
+
+    @Override // f27
+    public final void i(int i) {
+        eh9 eh9Var = this.f;
+        if (eh9Var != null) {
+            eh9Var.d(this.g, i);
+        } else {
+            this.e += i;
         }
-        return true;
     }
 }

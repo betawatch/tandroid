@@ -1,26 +1,19 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class fxg extends o9f implements l2h {
-    public fxg() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+public final class fxg implements mz7 {
+    public static final fxg a = new fxg();
+
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)));
     }
 
-    @Override // o9f
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        dgg dggVar = (dgg) arf.a(parcel, dgg.CREATOR);
-        arf.b(parcel);
-        t(dggVar);
-        return true;
+        throw null;
     }
 }

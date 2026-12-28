@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class p06 extends k06 {
-    @Override // l06
-    public final l06 a(Object obj) {
-        c(obj);
-        return this;
+public abstract class p06 extends yi0 {
+    static {
+        dl6.a(p06.class);
     }
 
-    public final void f(Object... objArr) {
-        int length = objArr.length;
-        g1h.a(length, objArr);
-        e(length);
-        System.arraycopy(objArr, 0, this.a, this.b, length);
-        this.b += length;
-    }
-
-    public final up9 g() {
-        this.c = true;
-        return r06.o(this.b, this.a);
+    public static byte[] e(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

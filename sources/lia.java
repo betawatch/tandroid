@@ -1,489 +1,355 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
+import android.app.ApplicationExitInfo;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.SparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.LaunchActivity;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import j$.util.DesugarCollections;
+import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Stack;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicMarkableReference;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class lia extends Dialog {
-    public final int H;
-    public final int I;
-    public final int J;
-    public final int[] K;
-    public boolean L;
-    public float M;
-    public boolean N;
-    public ValueAnimator O;
-    public float P;
-    public boolean Q;
-    public ValueAnimator R;
-    public boolean S;
-    public final /* synthetic */ pia T;
-    public final zha a;
-    public final ImageReceiver b;
-    public final Rect c;
-    public final Rect d;
-    public final Rect e;
-    public final fia f;
-    public final View h;
-    public Bitmap n;
-    public Paint r;
-    public final ye6 s;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout w;
-    public d01 x;
-    public boolean y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class lia {
+    public final y13 a;
+    public final b23 b;
+    public final pa3 c;
+    public final fj2 d;
+    public final ai4 e;
+    public final ms5 f;
+    public final w37 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lia(pia piaVar, Context context, fia fiaVar, View view, zha zhaVar, bqd bqdVar) {
-        super(context);
-        boolean z;
-        mz5 b;
-        String str;
-        ColorFilter colorFilter;
-        this.T = piaVar;
-        Rect rect = new Rect();
-        this.c = rect;
-        Rect rect2 = new Rect();
-        this.d = rect2;
-        Rect rect3 = new Rect();
-        this.e = rect3;
-        int[] iArr = new int[2];
-        this.K = iArr;
-        this.L = false;
-        this.S = false;
-        this.a = zhaVar;
-        this.f = fiaVar;
-        this.h = view;
-        final fha fhaVar = (fha) this;
-        ye6 ye6Var = new ye6((byte) 21, context, fhaVar);
-        this.s = ye6Var;
-        setContentView(ye6Var, new ViewGroup.LayoutParams(-1, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(new v69((byte) 5, context, fhaVar), hyg.t(q28.p2, q28.p2, 17, 0, 0, 0, 16));
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, bqdVar, context);
-        this.w = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, hyg.t(-2, -2, 17, 0, 0, 0, 0));
-        final byte b2 = 0;
-        t7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, oo6.M0(2131745088, null), false, bqdVar).setOnClickListener(new View.OnClickListener() { // from class: hia
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b2;
-                fha fhaVar2 = fhaVar;
-                switch (b3) {
-                    case 0:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        final byte b3 = 1;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, oo6.M0(2131745086, null), false, bqdVar).setOnClickListener(new View.OnClickListener() { // from class: hia
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b3;
-                fha fhaVar2 = fhaVar;
-                switch (b32) {
-                    case 0:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        final byte b4 = 2;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, oo6.M0(2131745085, null), false, bqdVar).setOnClickListener(new View.OnClickListener() { // from class: hia
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b4;
-                fha fhaVar2 = fhaVar;
-                switch (b32) {
-                    case 0:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        final byte b5 = 3;
-        t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, oo6.M0(2131745087, null), false, bqdVar).setOnClickListener(new View.OnClickListener() { // from class: hia
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b32 = b5;
-                fha fhaVar2 = fhaVar;
-                switch (b32) {
-                    case 0:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        break;
-                    case 1:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        break;
-                    case 2:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        break;
-                    default:
-                        fhaVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        break;
-                }
-            }
-        });
-        t7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, oo6.M0(2131745083, null), false, bqdVar).setOnClickListener(new o59(fhaVar, context, (byte) 9));
-        ye6Var.addView(linearLayout, hyg.e(-2, -2, 17));
-        Window window = getWindow();
-        if (window != null) {
-            window.setWindowAnimations(R.style.DialogNoAnimation);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            attributes.width = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.flags = (attributes.flags & (-3)) | (-2147286784);
-            ye6Var.setOnApplyWindowInsetsListener(new tu(fhaVar));
-            attributes.flags |= 1024;
-            z = true;
-            ye6Var.setFitsSystemWindows(true);
-            ye6Var.setSystemUiVisibility(1284);
-            attributes.height = -1;
-            if (Build.VERSION.SDK_INT >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
+    public lia(y13 y13Var, b23 b23Var, pa3 pa3Var, fj2 fj2Var, ai4 ai4Var, ms5 ms5Var, w37 w37Var) {
+        this.a = y13Var;
+        this.b = b23Var;
+        this.c = pa3Var;
+        this.d = fj2Var;
+        this.e = ai4Var;
+        this.f = ms5Var;
+        this.g = w37Var;
+    }
+
+    public static va0 a(va0 va0Var, fj2 fj2Var, ai4 ai4Var, Map map) {
+        Map unmodifiableMap;
+        ua0 a = va0Var.a();
+        String b = ((ug4) fj2Var.c).b();
+        if (b != null) {
+            a.f = new ib0(b);
+        } else if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", "No log data to include with this event.", null);
+        }
+        boolean isEmpty = map.isEmpty();
+        sm4 sm4Var = (sm4) ai4Var.d;
+        if (isEmpty) {
+            unmodifiableMap = ((r46) ((AtomicMarkableReference) sm4Var.c).getReference()).a();
         } else {
-            z = true;
-        }
-        zhaVar.b = z;
-        f();
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        imageReceiver.o0(ye6Var);
-        imageReceiver.l0(7);
-        TLRPC.Document document = zhaVar.d;
-        if (document == null) {
-            Drawable drawable = zhaVar.H;
-            if (drawable instanceof pn) {
-                document = ((pn) drawable).e;
-            }
-        }
-        if (document != null) {
-            czb d = aw3.d(document.thumbs, fqd.g6, 0.2f, false);
-            TLRPC.PhotoSize y = gk4.y(document.thumbs, 90, false, null, false);
-            if ("video/webm".equals(document.mime_type)) {
-                b = mz5.b(document);
-                if (d != null) {
-                    d.d = 512;
-                    d.e = 512;
-                }
-                str = "160_160_g";
-            } else {
-                if (d != null && hh7.U2(document, false)) {
-                    d.d = 512;
-                    d.e = 512;
-                }
-                b = mz5.b(document);
-                str = "160_160";
-            }
-            TLRPC.Document document2 = document;
-            imageReceiver.X(b, str, mz5.c(y, document), "160_160", null, null, d, document.size, null, document2, 1);
-            if ((zhaVar.H instanceof pn) && (hh7.N4(document2) || ((pn) zhaVar.H).c())) {
-                if (!hh7.N4(document2)) {
-                    pn pnVar = (pn) zhaVar.H;
-                    SparseArray sparseArray = pn.r;
-                    if (pnVar == null || !pnVar.k()) {
-                        colorFilter = fqd.m0(bqdVar);
-                        imageReceiver.r1 = colorFilter;
-                    }
-                }
-                colorFilter = piaVar.o1;
-                imageReceiver.r1 = colorFilter;
-            }
-        }
-        zhaVar.getLocationOnScreen(iArr);
-        rect.left = zhaVar.getPaddingLeft() + iArr[0];
-        rect.top = zhaVar.getPaddingTop() + iArr[1];
-        rect.right = (zhaVar.getWidth() + iArr[0]) - zhaVar.getPaddingRight();
-        rect.bottom = (zhaVar.getHeight() + iArr[1]) - zhaVar.getPaddingBottom();
-        an.a2(rect, rect2, this.M, rect3);
-        view.getLocationOnScreen(iArr);
-        this.H = iArr[0];
-        int i = iArr[1];
-        this.I = i;
-        this.J = view.getHeight() + i;
-    }
-
-    public static /* synthetic */ WindowInsets e(View view, WindowInsets windowInsets) {
-        view.requestLayout();
-        return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : windowInsets.consumeSystemWindowInsets();
-    }
-
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.R;
-        if (valueAnimator != null) {
-            if (this.Q == z) {
-                return;
-            } else {
-                valueAnimator.cancel();
-            }
-        }
-        this.Q = z;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.P, z ? 1.0f : 0.0f);
-        this.R = ofFloat;
-        ofFloat.addUpdateListener(new gfa(this, (byte) 3));
-        this.R.addListener(new op4((byte) 28, this, z));
-        ValueAnimator valueAnimator2 = this.R;
-        if (z) {
-            valueAnimator2.setDuration(360L);
-            this.R.setInterpolator(c93.h);
-        } else {
-            valueAnimator2.setDuration(240L);
-            this.R.setInterpolator(c93.g);
-        }
-        this.R.start();
-    }
-
-    public final void b(final boolean z, jia jiaVar, final jia jiaVar2, final boolean z2) {
-        zha zhaVar = this.a;
-        if (zhaVar == null) {
-            if (jiaVar != null) {
-                jiaVar.run();
-                return;
-            }
-            return;
-        }
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            if (this.N == z) {
-                return;
-            } else {
-                valueAnimator.cancel();
-            }
-        }
-        this.N = z;
-        if (z) {
-            zhaVar.b = true;
-        }
-        final boolean[] zArr = new boolean[1];
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M, z ? 1.0f : 0.0f);
-        this.O = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: iia
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                jia jiaVar3;
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                lia liaVar = lia.this;
-                liaVar.M = floatValue;
-                an.a2(liaVar.c, liaVar.d, floatValue, liaVar.e);
-                liaVar.s.invalidate();
-                boolean z3 = z;
-                if (!z3) {
-                    liaVar.w.setAlpha(liaVar.M);
-                }
-                if (liaVar.M < 0.025f && !z3) {
-                    if (z2) {
-                        liaVar.a.b = false;
-                        liaVar.T.l0.invalidate();
-                    }
-                    q28.e().k(q28.m1, 4);
-                }
-                if (liaVar.M >= 0.5f || z3 || (jiaVar3 = jiaVar2) == null) {
-                    return;
-                }
-                boolean[] zArr2 = zArr;
-                if (zArr2[0]) {
-                    return;
-                }
-                zArr2[0] = true;
-                jiaVar3.run();
-            }
-        });
-        this.O.addListener(new kia(this, z, jiaVar2, zArr, z2, jiaVar));
-        this.O.setDuration(420L);
-        this.O.setInterpolator(c93.h);
-        this.O.start();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0037  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(Integer num) {
-        boolean z;
-        fia fiaVar;
-        if (this.L) {
-            return;
-        }
-        byte b = 1;
-        this.L = true;
-        byte b2 = 0;
-        Rect rect = this.c;
-        if (num != null) {
-            gha ghaVar = ((fha) this).W;
-            pia piaVar = ghaVar.e;
-            if (piaVar.s1 != null && ghaVar.d != null) {
-                rect.set(piaVar.t1);
-                z = true;
-                this.y = z;
-                int[] iArr = this.K;
-                if (z) {
-                    zha zhaVar = this.a;
-                    zhaVar.getLocationOnScreen(iArr);
-                    rect.left = zhaVar.getPaddingLeft() + iArr[0];
-                    rect.top = zhaVar.getPaddingTop() + iArr[1];
-                    rect.right = (zhaVar.getWidth() + iArr[0]) - zhaVar.getPaddingRight();
-                    rect.bottom = (zhaVar.getHeight() + iArr[1]) - zhaVar.getPaddingBottom();
+            HashMap hashMap = new HashMap(((r46) ((AtomicMarkableReference) sm4Var.c).getReference()).a());
+            int i = 0;
+            for (Map.Entry entry : map.entrySet()) {
+                String b2 = r46.b(1024, (String) entry.getKey());
+                if (hashMap.size() < 64 || hashMap.containsKey(b2)) {
+                    hashMap.put(b2, r46.b(1024, (String) entry.getValue()));
                 } else {
-                    this.h.getLocationOnScreen(iArr);
-                    rect.offset(iArr[0], iArr[1]);
+                    i++;
                 }
-                if (num != null && (fiaVar = this.f) != null) {
-                    fiaVar.run();
-                }
-                b(false, new jia(this, num, b2), new jia(this, num, b), !z);
-                a(false);
             }
+            if (i > 0) {
+                Log.w("FirebaseCrashlytics", "Ignored " + i + " keys when adding event specific keys. Maximum allowable: 1024", null);
+            }
+            unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
         }
-        z = false;
-        this.y = z;
-        int[] iArr2 = this.K;
-        if (z) {
+        List f = f(unmodifiableMap);
+        List f2 = f(((r46) ((AtomicMarkableReference) ((sm4) ai4Var.e).c).getReference()).a());
+        if (!f.isEmpty() || !f2.isEmpty()) {
+            wa0 a2 = va0Var.c.a();
+            a2.b = f;
+            a2.c = f2;
+            a.d = a2.a();
         }
-        if (num != null) {
-            fiaVar.run();
-        }
-        b(false, new jia(this, num, b2), new jia(this, num, b), !z);
-        a(false);
+        return a.a();
     }
 
-    public final void d(Integer num) {
-        fia fiaVar;
-        fha fhaVar = (fha) this;
-        if (num != null && (fiaVar = fhaVar.W.e.Y1) != null) {
-            fiaVar.run();
+    public static t13 b(va0 va0Var, ai4 ai4Var) {
+        List a = ((kj2) ai4Var.f).a();
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < a.size(); i++) {
+            xu9 xu9Var = (xu9) a.get(i);
+            xu9Var.getClass();
+            jb0 jb0Var = new jb0();
+            mc0 mc0Var = (mc0) xu9Var;
+            String str = mc0Var.e;
+            if (str == null) {
+                i1g.h("Null variantId");
+                return null;
+            }
+            String str2 = mc0Var.b;
+            if (str2 == null) {
+                i1g.h("Null rolloutId");
+                return null;
+            }
+            jb0Var.a = new lb0(str2, str);
+            String str3 = mc0Var.c;
+            if (str3 == null) {
+                i1g.h("Null parameterKey");
+                return null;
+            }
+            jb0Var.b = str3;
+            jb0Var.c = mc0Var.d;
+            jb0Var.d = mc0Var.f;
+            jb0Var.e = (byte) (jb0Var.e | 1);
+            arrayList.add(jb0Var.a());
         }
+        if (arrayList.isEmpty()) {
+            return va0Var;
+        }
+        ua0 a2 = va0Var.a();
+        a2.g = new mb0(arrayList);
+        return a2.a();
+    }
+
+    public static String c(InputStream inputStream) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
         try {
-            super.dismiss();
-        } catch (Exception unused) {
-        }
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public void dismiss() {
-        if (this.S) {
-            return;
-        }
-        c(null);
-        this.S = true;
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-        if (dispatchTouchEvent || motionEvent.getAction() != 0) {
-            return dispatchTouchEvent;
-        }
-        dismiss();
-        return false;
-    }
-
-    public final void f() {
-        Activity activity;
-        Context context = getContext();
-        while (true) {
-            if (!(context instanceof ContextWrapper)) {
-                activity = null;
-                break;
-            } else {
-                if (context instanceof Activity) {
-                    activity = (Activity) context;
-                    break;
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                byte[] bArr = new byte[TLObject.FLAG_13];
+                while (true) {
+                    int read = bufferedInputStream.read(bArr);
+                    if (read == -1) {
+                        String byteArrayOutputStream2 = byteArrayOutputStream.toString(StandardCharsets.UTF_8.name());
+                        byteArrayOutputStream.close();
+                        bufferedInputStream.close();
+                        return byteArrayOutputStream2;
+                    }
+                    byteArrayOutputStream.write(bArr, 0, read);
                 }
-                context = ((ContextWrapper) context).getBaseContext();
+            } finally {
             }
-        }
-        if (activity == null) {
-            return;
-        }
-        View decorView = activity.getWindow().getDecorView();
-        int measuredWidth = (int) (decorView.getMeasuredWidth() / 12.0f);
-        int measuredHeight = (int) (decorView.getMeasuredHeight() / 12.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.scale(0.083333336f, 0.083333336f);
-        canvas.drawColor(fqd.v0(null, fqd.X5, false));
-        decorView.draw(canvas);
-        if (activity instanceof LaunchActivity) {
-            LaunchActivity launchActivity = (LaunchActivity) activity;
-            if (launchActivity.O().getLastFragment().getVisibleDialog() != null) {
-                launchActivity.O().getLastFragment().getVisibleDialog().getWindow().getDecorView().draw(canvas);
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
             }
+            throw th;
         }
-        View view = this.h;
-        if (view != null) {
-            view.getLocationOnScreen(this.K);
-            canvas.save();
-            canvas.translate(r2[0], r2[1]);
-            view.draw(canvas);
-            canvas.restore();
-        }
-        Utilities.stackBlurBitmap(createBitmap, Math.max(10, Math.max(measuredWidth, measuredHeight) / q28.J2));
-        this.r = new Paint(1);
-        this.n = createBitmap;
     }
 
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        q28.e().k(q28.l1, 4);
-        b(true, null, null, true);
-        a(true);
+    public static lia d(Context context, ms5 ms5Var, ai4 ai4Var, ps psVar, fj2 fj2Var, ai4 ai4Var2, jf4 jf4Var, wd1 wd1Var, dy3 dy3Var, o03 o03Var, w37 w37Var) {
+        y13 y13Var = new y13(context, ms5Var, psVar, jf4Var, wd1Var);
+        b23 b23Var = new b23(ai4Var, wd1Var, o03Var);
+        z13 z13Var = pa3.b;
+        p0f.b(context);
+        return new lia(y13Var, b23Var, new pa3(new yj9(p0f.a().c(new j71(pa3.c, pa3.d)).a("FIREBASE_CRASHLYTICS_REPORT", new v64("json"), pa3.e), wd1Var.c(), dy3Var)), fj2Var, ai4Var2, ms5Var, w37Var);
+    }
+
+    public static List f(Map map) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.ensureCapacity(map.size());
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                i1g.h("Null key");
+                return null;
+            }
+            String str2 = (String) entry.getValue();
+            if (str2 == null) {
+                i1g.h("Null value");
+                return null;
+            }
+            arrayList.add(new ja0(str, str2));
+        }
+        Collections.sort(arrayList, new v5a((byte) 4));
+        return DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public final ApplicationExitInfo e(String str, List list, Predicate predicate) {
+        long lastModified = this.b.b.b(str, "start-time").lastModified();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            ApplicationExitInfo a = t6a.a(it.next());
+            if (a.getTimestamp() >= lastModified && predicate.test(a)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    public final void g(Throwable th, Thread thread, String str, m84 m84Var, boolean z) {
+        Iterator<Map.Entry<Thread, StackTraceElement[]>> it;
+        boolean equals = str.equals("crash");
+        long j = m84Var.b;
+        y13 y13Var = this.a;
+        Context context = y13Var.a;
+        int i = context.getResources().getConfiguration().orientation;
+        jf4 jf4Var = y13Var.d;
+        Stack stack = new Stack();
+        for (Throwable th2 = th; th2 != null; th2 = th2.getCause()) {
+            stack.push(th2);
+        }
+        fha fhaVar = null;
+        while (!stack.isEmpty()) {
+            Throwable th3 = (Throwable) stack.pop();
+            fhaVar = new fha(th3.getLocalizedMessage(), th3.getClass().getName(), jf4Var.D(th3.getStackTrace()), fhaVar, (byte) 20);
+        }
+        fha fhaVar2 = fhaVar;
+        ua0 ua0Var = new ua0();
+        ua0Var.c = str;
+        ua0Var.b = j;
+        ua0Var.a = (byte) (ua0Var.a | 1);
+        m13 b = zw8.a.b(context);
+        int i2 = ((fb0) b).c;
+        Boolean valueOf = i2 > 0 ? Boolean.valueOf(i2 != 100) : null;
+        ArrayList a = zw8.a(context);
+        ArrayList arrayList = new ArrayList();
+        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) fhaVar2.d;
+        String name = thread.getName();
+        if (name == null) {
+            i1g.h("Null name");
+            return;
+        }
+        List d = y13.d(stackTraceElementArr, 4);
+        if (d == null) {
+            i1g.h("Null frames");
+            return;
+        }
+        arrayList.add(new cb0(name, 4, d));
+        if (z) {
+            Iterator<Map.Entry<Thread, StackTraceElement[]>> it2 = Thread.getAllStackTraces().entrySet().iterator();
+            while (it2.hasNext()) {
+                Map.Entry<Thread, StackTraceElement[]> next = it2.next();
+                Thread key = next.getKey();
+                if (key.equals(thread)) {
+                    it = it2;
+                } else {
+                    StackTraceElement[] D = jf4Var.D(next.getValue());
+                    String name2 = key.getName();
+                    if (name2 == null) {
+                        i1g.h("Null name");
+                        return;
+                    }
+                    it = it2;
+                    List d2 = y13.d(D, 0);
+                    if (d2 == null) {
+                        i1g.h("Null frames");
+                        return;
+                    }
+                    arrayList.add(new cb0(name2, 0, d2));
+                }
+                it2 = it;
+            }
+        }
+        List unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+        ab0 c = y13.c(fhaVar2, 0);
+        bb0 e = y13.e();
+        List a2 = y13Var.a();
+        if (a2 == null) {
+            i1g.h("Null binaries");
+            return;
+        }
+        ua0Var.d = new xa0(new ya0(unmodifiableList, c, null, null, e, a2), null, null, valueOf, b, a, i);
+        ua0Var.e = y13Var.b(i);
+        va0 a3 = ua0Var.a();
+        Map map = m84Var.c;
+        fj2 fj2Var = this.d;
+        ai4 ai4Var = this.e;
+        t13 b2 = b(a(a3, fj2Var, ai4Var, map), ai4Var);
+        if (z) {
+            this.b.e(b2, m84Var.a, equals);
+        } else {
+            ((d23) this.g.c).a(new ki7((Object) this, (Object) b2, (Object) m84Var, equals, (byte) 15));
+        }
+    }
+
+    public final Task h(Executor executor, String str) {
+        TaskCompletionSource taskCompletionSource;
+        ArrayList c = this.b.c();
+        ArrayList arrayList = new ArrayList();
+        int size = c.size();
+        int i = 0;
+        while (i < size) {
+            int i2 = i + 1;
+            File file = (File) c.get(i);
+            try {
+                z13 z13Var = b23.g;
+                String f = b23.f(file);
+                z13Var.getClass();
+                arrayList.add(new fa0(z13.j(f), file.getName(), file));
+            } catch (IOException e) {
+                Log.w("FirebaseCrashlytics", "Could not load report file " + file + "; deleting", e);
+                file.delete();
+            }
+            i = i2;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            fa0 fa0Var = (fa0) obj;
+            if (str == null || str.equals(fa0Var.b)) {
+                pa3 pa3Var = this.c;
+                ea0 ea0Var = fa0Var.a;
+                if (ea0Var.f == null || ea0Var.g == null) {
+                    in4 b = this.f.b(true);
+                    ea0 ea0Var2 = fa0Var.a;
+                    String str2 = b.a;
+                    da0 a = ea0Var2.a();
+                    a.e = str2;
+                    ea0 a2 = a.a();
+                    String str3 = b.b;
+                    da0 a3 = a2.a();
+                    a3.f = str3;
+                    fa0Var = new fa0(a3.a(), fa0Var.b, fa0Var.c);
+                }
+                boolean z = str != null;
+                yj9 yj9Var = pa3Var.a;
+                synchronized (yj9Var.f) {
+                    taskCompletionSource = new TaskCompletionSource();
+                    if (z) {
+                        ((AtomicInteger) yj9Var.i.b).getAndIncrement();
+                        if (yj9Var.f.size() < yj9Var.e) {
+                            k1i k1iVar = k1i.d;
+                            k1iVar.h("Enqueueing report: " + fa0Var.b);
+                            k1iVar.h("Queue size: " + yj9Var.f.size());
+                            yj9Var.g.execute(new vz1(yj9Var, fa0Var, taskCompletionSource, (byte) 1));
+                            k1iVar.h("Closing task for report: " + fa0Var.b);
+                            taskCompletionSource.trySetResult(fa0Var);
+                        } else {
+                            yj9Var.a();
+                            String str4 = "Dropping report due to queue being full: " + fa0Var.b;
+                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                                Log.d("FirebaseCrashlytics", str4, null);
+                            }
+                            ((AtomicInteger) yj9Var.i.c).getAndIncrement();
+                            taskCompletionSource.trySetResult(fa0Var);
+                        }
+                    } else {
+                        yj9Var.b(fa0Var, taskCompletionSource);
+                    }
+                }
+                arrayList2.add(taskCompletionSource.getTask().continueWith(executor, new t6a(this, (byte) 5)));
+            }
+        }
+        return Tasks.whenAll(arrayList2);
     }
 }

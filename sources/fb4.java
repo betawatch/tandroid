@@ -1,45 +1,13 @@
 // default package
 
-import android.content.SharedPreferences;
+import java.io.ByteArrayOutputStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fb4 {
-    public final String a;
-    public final Enum b;
-    public volatile boolean c;
-    public volatile Enum d;
-
-    public fb4(String str, Enum r2) {
-        this.a = str;
-        this.b = r2;
-    }
-
-    public final Enum a() {
-        if (!this.c) {
-            synchronized (this) {
-                if (!this.c) {
-                    SharedPreferences sharedPreferences = pta.a;
-                    String str = this.a;
-                    Enum r2 = this.b;
-                    String string = sharedPreferences.getString(str, r2.name());
-                    if (string != null) {
-                        try {
-                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
-                        } catch (IllegalArgumentException unused) {
-                        }
-                    }
-                    this.d = r2;
-                    this.c = true;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final synchronized void b(Enum r3) {
-        this.d = r3;
-        this.c = true;
-        pta.a.edit().putString(this.a, r3.name()).apply();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fb4 extends ByteArrayOutputStream {
+    public final byte[] a() {
+        byte[] bArr = ((ByteArrayOutputStream) this).buf;
+        bArr.getClass();
+        return bArr;
     }
 }

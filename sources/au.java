@@ -1,88 +1,108 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class au extends oa {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class au implements Iterator, Map.Entry {
+    public int a;
+    public int b = -1;
+    public boolean c;
     public final /* synthetic */ bu d;
 
     public au(bu buVar) {
         this.d = buVar;
+        this.a = buVar.c - 1;
     }
 
-    @Override // un9
-    public final int b() {
-        return this.d.h.size();
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (!this.c) {
+            vce.b("This container does not support retaining Map.Entry objects");
+            return false;
+        }
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            int i = this.b;
+            bu buVar = this.d;
+            if (uy5.a(key, buVar.f(i)) && uy5.a(entry.getValue(), buVar.i(this.b))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // un9
-    public final int d(int i) {
-        ArrayList arrayList = this.d.h;
-        if (i < 0 || i >= arrayList.size()) {
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
+        }
+        vce.b("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        vce.b("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        if (!this.c) {
+            vce.b("This container does not support retaining Map.Entry objects");
             return 0;
         }
-        return ((zt) arrayList.get(i)).a;
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        boolean z;
-        if (i < 0 || i >= this.d.h.size()) {
-            return;
-        }
-        zt ztVar = (zt) this.d.h.get(i);
-        int i2 = i + 1;
-        int i3 = 0;
-        boolean z2 = i2 < this.d.h.size() && ((zt) this.d.h.get(i2)).a == ztVar.a;
-        int i4 = qo9Var.f;
-        if (i4 == 0) {
-            ((mr5) qo9Var.a).setText(ztVar.c);
-            return;
-        }
-        if (i4 == 2) {
-            ond ondVar = (ond) qo9Var.a;
-            if (TextUtils.isEmpty(ztVar.c)) {
-                ondVar.setFixedSize(12);
-                ondVar.setText(null);
-                return;
-            } else {
-                ondVar.setFixedSize(0);
-                ondVar.setText(ztVar.c);
-                return;
-            }
-        }
-        if (i4 == 1) {
-            cnd cndVar = (cnd) qo9Var.a;
-            byte b = ztVar.d;
-            if (b == 1) {
-                z = this.d.d.keep_archived_unmuted;
-                cndVar.setCheckBoxIcon(0);
-            } else if (b == 4) {
-                z = this.d.d.keep_archived_folders;
-                cndVar.setCheckBoxIcon(0);
-            } else {
-                if (b != 7) {
-                    return;
-                }
-                bu buVar = this.d;
-                boolean z3 = buVar.d.archive_and_mute_new_noncontact_peers;
-                if (!buVar.getUserConfig().p() && !this.d.getMessagesController().r4.b1.f) {
-                    i3 = R.drawable.permission_locked;
-                }
-                cndVar.setCheckBoxIcon(i3);
-                z = z3;
-            }
-            cndVar.f(ztVar.c, z, z2);
-        }
-    }
-
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
+        int i = this.b;
         bu buVar = this.d;
-        return new zm9(i == 0 ? new mr5(buVar.getParentActivity()) : i == 1 ? new cnd(buVar.getParentActivity()) : new ond(buVar.getParentActivity()));
+        Object f = buVar.f(i);
+        Object i2 = buVar.i(this.b);
+        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            ua5.n();
+            return null;
+        }
+        this.b++;
+        this.c = true;
+        return this;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            vce.a();
+            return;
+        }
+        this.d.g(this.b);
+        this.b--;
+        this.a--;
+        this.c = false;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        vce.b("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

@@ -1,61 +1,123 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.text.Layout;
 import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class rn9 extends pn9 {
-    public boolean i3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class rn9 extends FrameLayout implements tie, bhe {
+    public final wie a;
+    public final cu8 b;
+    public final AnimatedArrowDrawable c;
+    public final do9 d;
+    public final Paint e;
+    public nm0 f;
+    public vp9 h;
+    public boolean n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // pn9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        super.Q0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof qn9) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    glb glbVar = (glb) ((qn9) childAt);
-                    if (glbVar.P) {
-                        glbVar.b(canvas, this);
-                    }
-                    canvas.restore();
-                }
-            }
-        }
+    public rn9(Context context, wie wieVar) {
+        super(context);
+        this.e = new Paint();
+        this.a = wieVar;
+        setClipToPadding(false);
+        setWillNotDraw(false);
+        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(aje.u0(aje.ml, wieVar));
+        this.c = animatedArrowDrawable;
+        animatedArrowDrawable.setCallback(new wo(this, (byte) 9));
+        cu8 cu8Var = new cu8((byte) 3, context, this);
+        this.b = cu8Var;
+        cu8Var.setOnClickListener(new fr8(this, (byte) 15));
+        addView(cu8Var, nqh.e(53, -1, 51));
+        do9 do9Var = new do9(context, wieVar);
+        this.d = do9Var;
+        do9Var.setAllowNewlines(false);
+        do9Var.setTextSize(1, fna.S0);
+        do9Var.setHint(ki6.M0(2131753971, null));
+        do9Var.setPadding(0, nm.M(14.0f), 0, nm.M(12.66f));
+        do9Var.setListener(new on9(this));
+        do9Var.setDelegate(new tb9((Object) this, (byte) 5));
+        addView(do9Var, nqh.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // pn9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        this.i3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof qn9) {
-                qn9 qn9Var = (qn9) getChildAt(i);
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.ml));
+        hashSet.add(Integer.valueOf(aje.ol));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        vp9 vp9Var = this.h;
+        che textSelectionHelper = vp9Var != null ? vp9Var.a.getTextSelectionHelper() : null;
+        if (textSelectionHelper != null) {
+            if (this.d.getLayout() != null) {
                 canvas.save();
-                canvas.translate(qn9Var.getX(), qn9Var.getY());
-                glb glbVar = (glb) qn9Var;
-                if (glbVar.P) {
-                    glbVar.b(canvas, this);
-                }
+                canvas.translate(r1.getPaddingLeft() + r1.getLeft(), r1.getPaddingTop() + r1.getTop());
+                textSelectionHelper.Y(canvas, this, 0);
                 canvas.restore();
             }
         }
         super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.i3) {
+    public do9 getEditText() {
+        return this.d;
+    }
+
+    public nm0 getRow() {
+        return this.f;
+    }
+
+    @Override // bhe
+    public final void h(ArrayList arrayList) {
+        do9 do9Var = this.d;
+        Layout layout = do9Var.getLayout();
+        if (layout == null) {
             return;
         }
-        super.invalidate();
-        this.i3 = true;
+        arrayList.add(new pn9(this, layout, do9Var.getPaddingLeft() + do9Var.getLeft(), do9Var.getPaddingTop() + do9Var.getTop()));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        nm0 nm0Var = this.f;
+        if (nm0Var != null) {
+            TL_iv.PageBlock pageBlock = nm0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
+                return;
+            }
+        }
+        canvas.drawRect(0.0f, r0 - 1, getMeasuredWidth(), getMeasuredHeight(), this.e);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setLocked(boolean z) {
+        this.d.setLocked(z);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        this.d.updateColors();
+        int i = aje.ml;
+        wie wieVar = this.a;
+        int u0 = aje.u0(i, wieVar);
+        AnimatedArrowDrawable animatedArrowDrawable = this.c;
+        animatedArrowDrawable.a.setColor(u0);
+        animatedArrowDrawable.invalidateSelf();
+        this.e.setColor(aje.u0(aje.ol, wieVar));
     }
 }

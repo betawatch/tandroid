@@ -1,83 +1,108 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class r61 {
-    public static volatile r61[] g = new r61[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public rfc c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+public class r61 extends kd6 {
+    private final Path P;
+    public final RectF Q;
+    public s61 R;
+    public s61 S;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    public r61(Context context) {
+        super(context, null);
+        this.P = new Path();
+        this.Q = new RectF();
     }
 
-    public r61(int i) {
-        this.a = i;
-    }
-
-    public static r61 a(int i) {
-        r61 r61Var;
-        r61 r61Var2 = g[i];
-        if (r61Var2 != null) {
-            return r61Var2;
-        }
-        synchronized (h[i]) {
-            r61Var = g[i];
-            if (r61Var == null) {
-                r61[] r61VarArr = g;
-                r61 r61Var3 = new r61(i);
-                r61VarArr[i] = r61Var3;
-                r61Var = r61Var3;
-            }
-        }
-        return r61Var;
-    }
-
-    public final void b() {
-        this.f = false;
-        c(null);
-    }
-
-    public final void c(ege egeVar) {
-        boolean z;
-        if (egeVar != null) {
-            this.d.add(egeVar);
-        }
-        if (this.e) {
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.S == null || getMeasuredWidth() <= 0) {
             return;
         }
-        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new sqc((byte) 3), new sg(this, (byte) 8));
-        } else if (z) {
-            d();
-        }
+        SpannableString spannableString = new SpannableString(" btn");
+        spannableString.setSpan(this.S, 1, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.S.a()) - nm.M(4.0f), TextUtils.TruncateAt.END));
+        spannableStringBuilder.append((CharSequence) spannableString);
+        setText(spannableStringBuilder);
+        this.S = null;
     }
 
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                q28.f(this.a).k(q28.h4, new Object[0]);
-                return;
-            } else {
-                if (arrayList.get(i) != null) {
-                    ((ege) arrayList.get(i)).a(this.c);
+    @Override // kd6, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        s61 s61Var;
+        Runnable runnable;
+        s61 s61Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            s61[] s61VarArr = (s61[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), s61.class);
+            for (int i = 0; i < s61VarArr.length; i++) {
+                s61Var = s61VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(s61Var), spanned.getSpanEnd(s61Var), this.P);
+                Path path = this.P;
+                RectF rectF = this.Q;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
                 }
-                i++;
             }
         }
+        s61Var = null;
+        if (action == 0) {
+            this.R = s61Var;
+            if (s61Var != null) {
+                l61 l61Var = s61Var.e;
+                if (l61Var == null) {
+                    l61Var = new l61(this);
+                    s61Var.e = l61Var;
+                }
+                l61Var.c(true);
+                return true;
+            }
+        } else if (action == 1 || action == 3) {
+            s61 s61Var3 = this.R;
+            if (s61Var3 != null) {
+                l61 l61Var2 = s61Var3.e;
+                if (l61Var2 == null) {
+                    l61Var2 = new l61(this);
+                    s61Var3.e = l61Var2;
+                }
+                l61Var2.c(false);
+                if (action == 1 && (runnable = this.R.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.R = null;
+        } else if (action == 2 && (s61Var2 = this.R) != null && s61Var2 != s61Var) {
+            l61 l61Var3 = s61Var2.e;
+            if (l61Var3 == null) {
+                l61Var3 = new l61(this);
+                s61Var2.e = l61Var3;
+            }
+            l61Var3.c(false);
+            this.R = null;
+        }
+        return this.R != null || super.onTouchEvent(motionEvent);
+    }
+
+    public r61(Context context, wie wieVar) {
+        super(context, wieVar);
+        this.P = new Path();
+        this.Q = new RectF();
     }
 }

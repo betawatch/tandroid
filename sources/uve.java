@@ -1,26 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class uve implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vve b;
+    public final /* synthetic */ nwe b;
 
-    public /* synthetic */ uve(vve vveVar, byte b) {
+    public /* synthetic */ uve(nwe nweVar, byte b) {
         this.a = b;
-        this.b = vveVar;
+        this.b = nweVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        vve vveVar = this.b;
+        nwe nweVar = this.b;
         switch (b) {
             case 0:
-                an.h3(new uve(vveVar, (byte) 1));
+                if (nweVar.i()) {
+                    nweVar.j();
+                    break;
+                }
                 break;
             default:
-                vveVar.a();
+                cwe cweVar = nweVar.N;
+                cweVar.I1(true);
+                awe aweVar = nweVar.y;
+                aweVar.I1(true);
+                nweVar.Q.a(true, true);
+                nm.a4(aweVar);
+                nm.a4(cweVar);
                 break;
         }
     }

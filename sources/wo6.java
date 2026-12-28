@@ -1,35 +1,23 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wo6 {
-    public final Uri a;
-    public final String b;
+public final class wo6 implements d46 {
+    public static final wo6 a = new wo6();
+    public static final cv8 b = new cv8("kotlin.Long", bv8.e);
 
-    public wo6(Uri uri) {
-        this(uri, uri.toString());
+    @Override // d46
+    public final void b(d50 d50Var, Object obj) {
+        d50Var.e(((Number) obj).longValue());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof wo6)) {
-            return false;
-        }
-        wo6 wo6Var = (wo6) obj;
-        return Objects.equals(this.a, wo6Var.a) && Objects.equals(this.b, wo6Var.b);
+    @Override // d46
+    public final Object c(iii iiiVar) {
+        return Long.valueOf(iiiVar.f());
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public wo6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
+    @Override // d46
+    public final uga d() {
+        return b;
     }
 }

@@ -1,95 +1,95 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yt extends vh6 {
-    public final /* synthetic */ byte I;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class yt implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ Object e;
 
-    public yt(ti1 ti1Var) {
-        this.I = (byte) 2;
-    }
-
-    @Override // vh6
-    public final int V0(no9 no9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return an.M(4000.0f);
-            default:
-                return super.V0(no9Var);
-        }
-    }
-
-    @Override // vh6, bo9
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override // bo9
-    public final void u0(RecyclerView recyclerView, no9 no9Var, int i) {
-        switch (this.I) {
-            case 2:
-                xh6 xh6Var = new xh6(recyclerView.getContext(), 0);
-                xh6Var.a = i;
-                v0(xh6Var);
-                break;
-            case 11:
-                kr8 kr8Var = new kr8(recyclerView.getContext());
-                kr8Var.a = i;
-                v0(kr8Var);
-                break;
-            default:
-                super.u0(recyclerView, no9Var, i);
-                break;
-        }
-    }
-
-    @Override // vh6, bo9
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public yt(bu buVar, byte b) {
+        this(buVar.c);
+        this.d = b;
+        switch (b) {
             case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
+                this.e = buVar;
+                this(buVar.c);
+                break;
             default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
+                this.e = buVar;
+                break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yt(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
     }
 
-    public /* synthetic */ yt(byte b) {
-        this.I = b;
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object f;
+        if (!hasNext()) {
+            ua5.n();
+            return null;
+        }
+        int i = this.b;
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                f = ((bu) obj).f(i);
+                break;
+            case 1:
+                f = ((bu) obj).i(i);
+                break;
+            default:
+                f = ((du) obj).b[i];
+                break;
+        }
+        this.b++;
+        this.c = true;
+        return f;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            vce.b("Call next() before removing an element.");
+            return;
+        }
+        int i = this.b - 1;
+        this.b = i;
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                ((bu) obj).g(i);
+                break;
+            case 1:
+                ((bu) obj).g(i);
+                break;
+            default:
+                ((du) obj).c(i);
+                break;
+        }
+        this.a--;
+        this.c = false;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public yt(du duVar) {
+        this(duVar.c);
+        this.d = (byte) 2;
+        this.e = duVar;
+    }
+
+    public yt(int i) {
+        this.a = i;
     }
 }

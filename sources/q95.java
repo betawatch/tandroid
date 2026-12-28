@@ -1,109 +1,78 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class q95 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+public final /* synthetic */ class q95 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w7f b;
 
-    public q95(int i) {
-        sx1.l();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        sx1.l();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(k00.o());
-        sx1.l();
-        this.g = new RenderNode("glass-frosted-" + i);
-        sx1.l();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(s95.v));
-        sx1.l();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public /* synthetic */ q95(c cVar, w7f w7fVar) {
+        this.a = (byte) 0;
+        this.b = w7fVar;
     }
 
-    public final RenderNode a(int i) {
-        int F = g09.F(i);
-        if (F == 0) {
-            return this.e;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                c.o("getSecretPhrase: password request closed without a result");
+                w7fVar.a(null, "WALLET_SEND_CANCELLED");
+                break;
+            case 1:
+                w7fVar.a(null, "CANCELLED");
+                break;
+            case 2:
+                w7fVar.a(null, "EMPTY");
+                break;
+            case 3:
+                w7fVar.a(Boolean.FALSE, null);
+                break;
+            case 4:
+                w7fVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                break;
+            case 5:
+                w7fVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                break;
+            case 6:
+                tg4.b("StarsController.buy onCanceled");
+                nm.h3(new q95(w7fVar, (byte) 3));
+                break;
+            case 7:
+                w7fVar.a(null, Boolean.FALSE);
+                break;
+            case 8:
+                w7fVar.a(null, "Wallet engine is closed");
+                break;
+            case 9:
+                w7fVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            case 10:
+                w7fVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            case 11:
+                w7fVar.a(null, "Recovery phrase is required");
+                break;
+            case 12:
+                w7fVar.a(null, "Transaction hash is required");
+                break;
+            case 13:
+                w7fVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            case 14:
+                w7fVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            default:
+                w7fVar.a(null, "NO_WALLET_ENGINE");
+                break;
         }
-        if (F == 1) {
-            return this.f;
-        }
-        if (F == 2) {
-            return this.g;
-        }
-        if (F == 3) {
-            return this.i;
-        }
-        no6.j("Unknown source index: ".concat(jl4.A(i)));
-        return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i, int i2, int i3) {
-        if (this.o != i) {
-            this.o = i;
-            float O = an.O(7.0f);
-            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = an.O(36.0f);
-            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
-            this.t = max2;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        }
-        this.q = i3;
-    }
-
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = s95.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
-        }
+    public /* synthetic */ q95(w7f w7fVar, byte b) {
+        this.a = b;
+        this.b = w7fVar;
     }
 }

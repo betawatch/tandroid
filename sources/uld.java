@@ -1,61 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class uld extends vf2 {
-    @Override // vf2
-    public final void M3(hh7 hh7Var, ch7 ch7Var, boolean z, boolean z2, boolean z3) {
-        pwa.y();
-        try {
-            super.M3(hh7Var, ch7Var, z, z2, z3);
-        } finally {
-            pwa.x();
-        }
+public final class uld extends TLMethod {
+    public long hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        pwa.y();
-        try {
-            super.draw(canvas);
-        } finally {
-            pwa.x();
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.resetAuthorization";
     }
 
-    @Override // vf2
-    public final int getParentWidth() {
-        return g09.E(128.0f, an.q.x, 2);
-    }
-
-    @Override // android.view.View
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override // vf2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        pwa.y();
-        try {
-            super.onLayout(z, i, i2, i3, i4);
-        } finally {
-            pwa.x();
-        }
-    }
-
-    @Override // vf2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        pwa.y();
-        try {
-            super.onMeasure(i, i2);
-        } finally {
-            pwa.x();
-        }
-    }
-
-    @Override // vf2
-    public final void w4() {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-545786948);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

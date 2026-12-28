@@ -1,38 +1,51 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class v5d extends TLMethod {
-    public int limit;
-    public long offset_id;
+public final class v5d extends s5d {
+    public boolean apple_signin_allowed;
+    private int flags;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        flc flcVar;
-        if (-83926371 != i) {
-            flcVar = null;
-        } else {
-            flcVar = new flc();
-            flcVar.sets = new ArrayList<>();
-        }
-        return (flc) TLObject.TLdeserialize("messages.myStickers", flcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.sentCodeTypeEmailCode";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.getMyStickers";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.apple_signin_allowed = TLObject.hasFlag(readInt32, 1);
+        this.google_signin_allowed = TLObject.hasFlag(this.flags, 2);
+        this.email_pattern = inputSerializedData.readString(z);
+        this.length = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.reset_available_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reset_pending_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-793386500);
-        outputSerializedData.writeInt64(this.offset_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-196020837);
+        int flag = TLObject.setFlag(this.flags, 1, this.apple_signin_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.google_signin_allowed);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.email_pattern);
+        outputSerializedData.writeInt32(this.length);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.reset_available_period);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.reset_pending_date);
+        }
     }
 }

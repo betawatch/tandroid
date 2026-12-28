@@ -1,55 +1,59 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tg2 implements Runnable {
-    public final /* synthetic */ vg2 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class tg2 extends z92 {
+    public e3b H0;
 
-    public tg2(vg2 vg2Var) {
-        this.a = vg2Var;
+    @Override // z92, om1
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        vg2 vg2Var = this.a;
-        dv6 dv6Var = vg2Var.P;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i2 = 0;
-        boolean z = false;
-        while (i2 < dv6Var.m()) {
-            long j = dv6Var.j(i2);
-            if (uptimeMillis - ((TLRPC.GroupCallParticipant) dv6Var.f(j)).lastSpeakTime >= 500) {
-                dv6Var.l(j);
-                k5 k5Var = vg2Var.C;
-                if (j > 0) {
-                    TLRPC.User b2 = wp7.w1(k5Var.a).b2(Long.valueOf(j));
-                    StringBuilder o = g09.o(j, "remove from speaking ", " ");
-                    o.append(b2 != null ? b2.first_name : null);
-                    Log.d("GroupCall", o.toString());
-                    i = i2;
-                } else {
-                    wp7 w1 = wp7.w1(k5Var.a);
-                    i = i2;
-                    TLRPC.Chat O0 = w1.O0(Long.valueOf(-j));
-                    StringBuilder o2 = g09.o(j, "remove from speaking ", " ");
-                    o2.append(O0 != null ? O0.title : null);
-                    Log.d("GroupCall", o2.toString());
-                }
-                i2 = i - 1;
-                z = true;
-            }
-            i2++;
+    @Override // z92, om1, cr5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // z92, om1
+    public oa7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // om1
+    public ub2 getItemType() {
+        return ub2.K;
+    }
+
+    @Override // z92, om1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // z92, om1, cr5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // z92
+    public final o8 k0(xa7 xa7Var, boolean z) {
+        e3b e3bVar = this.H0;
+        if (e3bVar == null) {
+            e3bVar = new e3b(getCurrentAccount(), getResourcesProvider(), this);
+            this.H0 = e3bVar;
         }
-        if (dv6Var.m() > 0) {
-            an.i3(vg2Var.Q, 550L);
+        e3bVar.a(xa7Var, !z);
+        return this.H0;
+    }
+
+    @Override // z92, om1
+    public final void u(xa7 xa7Var, boolean z, boolean z2) {
+        e3b e3bVar;
+        if (!z && (e3bVar = this.H0) != null) {
+            e3bVar.a(null, false);
         }
-        if (z) {
-            q28.f(vg2Var.C.a).k(q28.z2, Long.valueOf(vg2Var.c), Long.valueOf(vg2Var.b.id), Boolean.FALSE);
-        }
+        super.u(xa7Var, z, z2);
     }
 }

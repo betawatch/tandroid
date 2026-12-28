@@ -1,69 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class ft2 extends FrameLayout {
-    public a a;
-    public final h22 b;
-    public final FrameLayout c;
-    public qce d;
-    public boolean e;
-    public final /* synthetic */ ht2 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ft2 implements oga {
+    public final oh9 a;
+    public long b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ft2(ht2 ht2Var, Context context) {
-        super(context);
-        this.f = ht2Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setPadding(0, 0, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, hyg.e(-1, -1, q28.D1));
-        h22 h22Var = new h22(getContext());
-        this.b = h22Var;
-        h22Var.setupColorKey(fqd.U6);
-        h22Var.setFadeZoneBottom(an.M(72.0f) + an.n);
-        h22Var.setFadeHeightBottom(an.M(24.0f));
-        h22Var.setFadeZoneTop(an.M(64.0f) + an.m);
-        h22Var.a.b(-an.M(20.0f), false);
-        frameLayout.addView(h22Var, hyg.g());
-    }
-
-    public final void a() {
-        this.d.l(new ss2(this, (byte) 2));
-        et2 et2Var = new et2(this);
-        et2Var.n(350L);
-        et2Var.o(c93.h);
-        et2Var.C = false;
-        et2Var.m = false;
-        this.d.setItemAnimator(et2Var);
-    }
-
-    public float b() {
-        float f = an.q.y;
-        for (int i = 0; i < this.d.getChildCount(); i++) {
-            View childAt = this.d.getChildAt(i);
-            qo9 W = this.d.W(childAt);
-            if (W != null) {
-                zae G = this.d.j3.G(W.b());
-                if (G != null && G.d != 99) {
-                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
-                }
-            }
+    public ft2(List list, List list2) {
+        bv5 p = dv5.p();
+        evh.f(list.size() == list2.size());
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new et2((oga) list.get(i), (List) list2.get(i)));
         }
-        return f;
+        this.a = p.g();
+        this.b = -9223372036854775807L;
     }
 
-    public void c() {
-        float b = b();
-        a aVar = this.a;
-        if (aVar != null) {
-            aVar.setTranslationY(Math.max(an.m, b));
+    @Override // oga
+    public final boolean f() {
+        int i = 0;
+        while (true) {
+            oh9 oh9Var = this.a;
+            if (i >= oh9Var.d) {
+                return false;
+            }
+            if (((et2) oh9Var.get(i)).a.f()) {
+                return true;
+            }
+            i++;
+        }
+    }
+
+    @Override // oga
+    public final long j() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            oh9 oh9Var = this.a;
+            if (i >= oh9Var.d) {
+                break;
+            }
+            long j2 = ((et2) oh9Var.get(i)).a.j();
+            if (j2 != Long.MIN_VALUE) {
+                j = Math.min(j, j2);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override // oga
+    public final boolean t(sh6 sh6Var) {
+        boolean z;
+        boolean z2 = false;
+        do {
+            long j = j();
+            if (j == Long.MIN_VALUE) {
+                return z2;
+            }
+            int i = 0;
+            z = false;
+            while (true) {
+                oh9 oh9Var = this.a;
+                if (i >= oh9Var.d) {
+                    break;
+                }
+                long j2 = ((et2) oh9Var.get(i)).a.j();
+                boolean z3 = j2 != Long.MIN_VALUE && j2 <= sh6Var.a;
+                if (j2 == j || z3) {
+                    z |= ((et2) oh9Var.get(i)).a.t(sh6Var);
+                }
+                i++;
+            }
+            z2 |= z;
+        } while (z);
+        return z2;
+    }
+
+    @Override // oga
+    public final long u() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            oh9 oh9Var = this.a;
+            if (i >= oh9Var.d) {
+                break;
+            }
+            et2 et2Var = (et2) oh9Var.get(i);
+            long u = et2Var.a.u();
+            dv5 dv5Var = et2Var.b;
+            if ((dv5Var.contains(1) || dv5Var.contains(2) || dv5Var.contains(4)) && u != Long.MIN_VALUE) {
+                j = Math.min(j, u);
+            }
+            if (u != Long.MIN_VALUE) {
+                j2 = Math.min(j2, u);
+            }
+            i++;
+        }
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        }
+        if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        long j3 = this.b;
+        return j3 != -9223372036854775807L ? j3 : j2;
+    }
+
+    @Override // oga
+    public final void v(long j) {
+        int i = 0;
+        while (true) {
+            oh9 oh9Var = this.a;
+            if (i >= oh9Var.d) {
+                return;
+            }
+            ((et2) oh9Var.get(i)).v(j);
+            i++;
         }
     }
 }

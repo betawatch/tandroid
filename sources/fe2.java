@@ -1,27 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fe2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ge2 b;
+public final class fe2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    Path a0;
 
-    public /* synthetic */ fe2(ge2 ge2Var, byte b) {
-        this.a = b;
-        this.b = ge2Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ge2 ge2Var = this.b;
-        switch (b) {
-            case 0:
-                ge2Var.y.d.T = false;
-                break;
-            default:
-                ge2Var.y.d.T = false;
-                break;
-        }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        canvas.save();
+        this.a0.rewind();
+        RectF rectF = nm.P;
+        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+        this.a0.addRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), Path.Direction.CW);
+        canvas.clipPath(this.a0);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

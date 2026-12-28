@@ -1,104 +1,109 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class p55 extends e11 {
-    public final TLRPC.TL_payments_checkedGiftCode R1;
-    public final boolean S1;
-    public o55 T1;
-    public final String U1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class p55 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public p55(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
-        super(eVar, true);
-        this.S1 = tL_payments_checkedGiftCode.used_date == 0;
-        this.R1 = tL_payments_checkedGiftCode;
-        this.U1 = str;
-        this.w0 = false;
-        this.x0 = false;
-        D();
-        S0();
-        o55 o55Var = this.T1;
-        uz0 uz0Var = this.c;
-        o55Var.getClass();
-        o55Var.d = tL_payments_checkedGiftCode.used_date == 0;
-        o55Var.e = eVar;
-        o55Var.f = tL_payments_checkedGiftCode;
-        o55Var.h = str;
-        o55Var.n = uz0Var;
+    public p55(int i) {
+        aw1.l();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        aw1.l();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(vz.o());
+        aw1.l();
+        this.g = new RenderNode("glass-frosted-" + i);
+        aw1.l();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(r55.v));
+        aw1.l();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    public static boolean U0(Intent intent, e31 e31Var) {
-        String scheme;
-        String path;
-        Uri data = intent.getData();
-        if (data == null || (scheme = data.getScheme()) == null) {
-            return false;
+    public final RenderNode a(int i) {
+        int F = vs8.F(i);
+        if (F == 0) {
+            return this.e;
         }
-        if (!scheme.equals("http") && !scheme.equals("https")) {
-            if (!scheme.equals("tg")) {
-                return false;
+        if (F == 1) {
+            return this.f;
+        }
+        if (F == 2) {
+            return this.g;
+        }
+        if (F == 3) {
+            return this.i;
+        }
+        ji6.l("Unknown source index: ".concat(rh4.A(i)));
+        return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i, int i2, int i3) {
+        if (this.o != i) {
+            this.o = i;
+            float O = nm.O(7.0f);
+            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = nm.O(36.0f);
+            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
+            this.t = max2;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        }
+        this.q = i3;
+    }
+
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = r55.v;
             }
-            String uri = data.toString();
-            String lastPathSegment = data.getLastPathSegment();
-            if ((!uri.startsWith("tg:giftcode") && !uri.startsWith("tg://giftcode")) || lastPathSegment == null) {
-                return false;
-            }
-            V0(LaunchActivity.R(), lastPathSegment, e31Var);
-            return true;
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
         }
-        String lowerCase = data.getHost().toLowerCase();
-        if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = data.getPath()) == null) {
-            return false;
-        }
-        String lastPathSegment2 = data.getLastPathSegment();
-        if (!path.startsWith("/giftcode") || lastPathSegment2 == null) {
-            return false;
-        }
-        V0(LaunchActivity.R(), lastPathSegment2, e31Var);
-        return true;
-    }
-
-    public static void V0(e eVar, String str, e31 e31Var) {
-        if (eVar == null) {
-            return;
-        }
-        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        byte b = 1;
-        if (e31Var != null) {
-            e31Var.d();
-            e31Var.b = new pp0(atomicBoolean, (byte) 1);
-        }
-        bx0 bx0Var = new bx0((Object) atomicBoolean, (Object) eVar, (Object) str, (Object) e31Var, (byte) 10);
-        jp0 jp0Var = new jp0(atomicBoolean, e31Var, b);
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aee.w0);
-        wp7 w1 = wp7.w1(aee.w0);
-        obd obdVar = new obd();
-        obdVar.slug = str;
-        connectionsManager.sendRequest(obdVar, new aq0(w1, bx0Var, jp0Var));
-    }
-
-    @Override // e11
-    public final on9 C0(pn9 pn9Var) {
-        o55 o55Var = new o55(this, this.K0);
-        this.T1 = o55Var;
-        return o55Var;
-    }
-
-    @Override // e11
-    public final CharSequence F0() {
-        return this.S1 ? oo6.M0(2131753455, null) : oo6.M0(2131753128, null);
-    }
-
-    @Override // e11
-    public final void L0(c5b c5bVar) {
-        p51.a(this.c, new d10((byte) 7));
     }
 }

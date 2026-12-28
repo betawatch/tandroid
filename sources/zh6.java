@@ -1,42 +1,37 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zh6 implements View.OnClickListener {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zh6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hi6 b;
+    public final /* synthetic */ ki6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ zh6(hi6 hi6Var, byte b) {
+    public /* synthetic */ zh6(ki6 ki6Var, int i, byte b) {
         this.a = b;
-        this.b = hi6Var;
+        this.b = ki6Var;
+        this.c = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hi6 hi6Var = this.b;
+        int i = this.c;
+        ki6 ki6Var = this.b;
         switch (b) {
             case 0:
-                o8 o8Var = hi6Var.s;
-                if (o8Var != null) {
-                    o8Var.d(true);
-                }
-                hi6Var.r.a();
+                ki6Var.P = false;
+                ki6Var.j(i);
                 break;
             case 1:
-                hi6Var.g();
+                ki6Var.P = false;
+                ki6Var.j(i);
                 break;
             case 2:
-                o8 o8Var2 = hi6Var.s;
-                if (o8Var2 != null) {
-                    o8Var2.d(true);
-                }
-                hi6Var.d();
+                ki6Var.Z0(i, null, true, null);
                 break;
             default:
-                hi6Var.r.e();
+                ki6Var.Z0(i, null, true, null);
                 break;
         }
     }

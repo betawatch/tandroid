@@ -1,63 +1,258 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class ueh extends zoh {
-    private static final ueh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class ueh extends p6h implements Cloneable {
+    public boolean H;
+    public long a;
+    public long b;
+    public int c;
+    public zeh[] d;
+    public byte[] e;
+    public byte[] f;
+    public String h;
+    public String n;
+    public String r;
+    public long s;
+    public byte[] w;
+    public String x;
+    public int[] y;
 
-    static {
-        ueh uehVar = new ueh();
-        zzb = uehVar;
-        zoh.e(ueh.class, uehVar);
-    }
-
-    public static seh l() {
-        return (seh) zzb.j();
-    }
-
-    public static /* synthetic */ void m(ueh uehVar, int i) {
-        uehVar.zzd |= 2;
-        uehVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(ueh uehVar, int i) {
-        uehVar.zzd |= 4;
-        uehVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(ueh uehVar, int i) {
-        uehVar.zzd |= 8;
-        uehVar.zzh = i;
-    }
-
-    public static /* synthetic */ void p(ueh uehVar, int i) {
-        uehVar.zze = i - 1;
-        uehVar.zzd |= 1;
-    }
-
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // p6h
+    public final void a(lb6 lb6Var) {
+        String str = this.x;
+        String str2 = this.r;
+        String str3 = this.n;
+        String str4 = this.h;
+        byte[] bArr = this.e;
+        long j = this.a;
+        if (j != 0) {
+            lb6Var.g(1, 0);
+            lb6Var.i(j);
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", jgg.w, "zzf", "zzg", "zzh"});
+        zeh[] zehVarArr = this.d;
+        if (zehVarArr != null && zehVarArr.length > 0) {
+            int i = 0;
+            while (true) {
+                zeh[] zehVarArr2 = this.d;
+                if (i >= zehVarArr2.length) {
+                    break;
+                }
+                zeh zehVar = zehVarArr2[i];
+                i++;
+            }
         }
-        if (i2 == 3) {
-            return new ueh();
+        byte[] bArr2 = rmg.b;
+        if (!Arrays.equals(bArr, bArr2)) {
+            lb6Var.c(4, bArr);
         }
-        if (i2 == 4) {
-            return new seh(zzb);
+        if (!Arrays.equals(this.f, bArr2)) {
+            lb6Var.c(6, this.f);
         }
-        if (i2 != 5) {
+        if (str4 != null && !str4.equals("")) {
+            lb6Var.b(8, str4);
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            lb6Var.g(11, 0);
+            if (i2 >= 0) {
+                lb6Var.e(i2);
+            } else {
+                lb6Var.i(i2);
+            }
+        }
+        if (str3 != null && !str3.equals("")) {
+            lb6Var.b(13, str3);
+        }
+        if (str2 != null && !str2.equals("")) {
+            lb6Var.b(14, str2);
+        }
+        long j2 = this.s;
+        if (j2 != 180000) {
+            lb6Var.g(15, 0);
+            lb6Var.i((j2 << 1) ^ (j2 >> 63));
+        }
+        long j3 = this.b;
+        if (j3 != 0) {
+            lb6Var.g(17, 0);
+            lb6Var.i(j3);
+        }
+        if (!Arrays.equals(this.w, bArr2)) {
+            lb6Var.c(18, this.w);
+        }
+        int[] iArr = this.y;
+        if (iArr != null && iArr.length > 0) {
+            int i3 = 0;
+            while (true) {
+                int[] iArr2 = this.y;
+                if (i3 >= iArr2.length) {
+                    break;
+                }
+                int i4 = iArr2[i3];
+                lb6Var.g(20, 0);
+                if (i4 >= 0) {
+                    lb6Var.e(i4);
+                } else {
+                    lb6Var.i(i4);
+                }
+                i3++;
+            }
+        }
+        if (str != null && !str.equals("")) {
+            lb6Var.b(24, str);
+        }
+        boolean z = this.H;
+        if (z) {
+            lb6Var.g(25, 0);
+            byte b = z ? (byte) 1 : (byte) 0;
+            ByteBuffer byteBuffer = lb6Var.a;
+            if (!byteBuffer.hasRemaining()) {
+                throw new qm2(byteBuffer.position(), byteBuffer.limit());
+            }
+            byteBuffer.put(b);
+        }
+    }
+
+    public final Object clone() {
+        try {
+            ueh uehVar = (ueh) d();
+            zeh[] zehVarArr = this.d;
+            if (zehVarArr != null && zehVarArr.length > 0) {
+                uehVar.d = new zeh[zehVarArr.length];
+                int i = 0;
+                while (true) {
+                    zeh[] zehVarArr2 = this.d;
+                    if (i >= zehVarArr2.length) {
+                        break;
+                    }
+                    zeh zehVar = zehVarArr2[i];
+                    i++;
+                }
+            }
+            int[] iArr = this.y;
+            if (iArr != null && iArr.length > 0) {
+                uehVar.y = (int[]) iArr.clone();
+            }
+            return uehVar;
+        } catch (CloneNotSupportedException e) {
+            yl7.j(e);
             return null;
         }
-        return zzb;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ueh)) {
+            return false;
+        }
+        ueh uehVar = (ueh) obj;
+        if (this.a != uehVar.a || this.b != uehVar.b || this.c != uehVar.c) {
+            return false;
+        }
+        zeh[] zehVarArr = this.d;
+        zeh[] zehVarArr2 = uehVar.d;
+        Object obj2 = n7h.a;
+        int length = zehVarArr == null ? 0 : zehVarArr.length;
+        int length2 = zehVarArr2 == null ? 0 : zehVarArr2.length;
+        int i = 0;
+        while (i < length) {
+            zeh zehVar = zehVarArr[i];
+            i++;
+        }
+        int i2 = 0;
+        while (i2 < length2) {
+            zeh zehVar2 = zehVarArr2[i2];
+            i2++;
+        }
+        boolean z = i >= length;
+        boolean z2 = i2 >= length2;
+        if (!z || !z2) {
+            if (z != z2) {
+                return false;
+            }
+            zeh zehVar3 = zehVarArr[i];
+            zeh zehVar4 = zehVarArr2[i2];
+            throw null;
+        }
+        if (!Arrays.equals(this.e, uehVar.e) || !Arrays.equals(this.f, uehVar.f)) {
+            return false;
+        }
+        String str = this.h;
+        String str2 = uehVar.h;
+        if (str == null) {
+            if (str2 != null) {
+                return false;
+            }
+        } else if (!str.equals(str2)) {
+            return false;
+        }
+        String str3 = this.n;
+        String str4 = uehVar.n;
+        if (str3 == null) {
+            if (str4 != null) {
+                return false;
+            }
+        } else if (!str3.equals(str4)) {
+            return false;
+        }
+        String str5 = this.r;
+        String str6 = uehVar.r;
+        if (str5 == null) {
+            if (str6 != null) {
+                return false;
+            }
+        } else if (!str5.equals(str6)) {
+            return false;
+        }
+        if (this.s != uehVar.s || !Arrays.equals(this.w, uehVar.w)) {
+            return false;
+        }
+        String str7 = this.x;
+        String str8 = uehVar.x;
+        if (str7 == null) {
+            if (str8 != null) {
+                return false;
+            }
+        } else if (!str7.equals(str8)) {
+            return false;
+        }
+        int[] iArr = this.y;
+        int[] iArr2 = uehVar.y;
+        return ((iArr == null || iArr.length == 0) ? iArr2 == null || iArr2.length == 0 : Arrays.equals(iArr, iArr2)) && this.H == uehVar.H;
+    }
+
+    public final int hashCode() {
+        int hashCode = (ueh.class.getName().hashCode() + 527) * 31;
+        long j = this.a;
+        int i = (hashCode + ((int) (j ^ (j >>> 32)))) * 31;
+        long j2 = this.b;
+        int i2 = ((((i + ((int) (j2 ^ (j2 >>> 32)))) * 29791) + this.c) * 29791) + 1237;
+        zeh[] zehVarArr = this.d;
+        Object obj = n7h.a;
+        int i3 = 0;
+        int length = zehVarArr == null ? 0 : zehVarArr.length;
+        for (int i4 = 0; i4 < length; i4++) {
+            zeh zehVar = zehVarArr[i4];
+        }
+        int hashCode2 = (Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + (i2 * 961)) * 961)) * 31;
+        String str = this.h;
+        int hashCode3 = (hashCode2 + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.n;
+        int hashCode4 = (hashCode3 + (str2 == null ? 0 : str2.hashCode())) * 961;
+        String str3 = this.r;
+        int hashCode5 = str3 == null ? 0 : str3.hashCode();
+        long j3 = this.s;
+        int hashCode6 = (Arrays.hashCode(this.w) + ((((hashCode4 + hashCode5) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 961)) * 31;
+        String str4 = this.x;
+        int hashCode7 = (hashCode6 + (str4 == null ? 0 : str4.hashCode())) * 961;
+        int[] iArr = this.y;
+        if (iArr != null && iArr.length != 0) {
+            i3 = Arrays.hashCode(iArr);
+        }
+        return (((hashCode7 + i3) * 29791) + (this.H ? 1231 : 1237)) * 31;
     }
 }

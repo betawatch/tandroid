@@ -1,41 +1,21 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class k31 extends o31 {
-    @Override // o31
-    public final float a() {
-        return 1.0f;
-    }
+public interface k31 {
+    boolean a();
 
-    @Override // o31
-    public final float c() {
-        return 1.0f;
-    }
+    void b(float f);
 
-    @Override // o31
-    public final int d() {
-        return R.raw.photo_eraser;
-    }
+    void c(n41 n41Var);
 
-    @Override // o31
-    public final float f() {
-        return 0.35f;
-    }
+    boolean d();
 
-    @Override // o31
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskEraser";
-        }
-        if (i == 1) {
-            return "compositeWithMaskEraser";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
-    }
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(n41 n41Var);
+
+    int h(int i);
 }

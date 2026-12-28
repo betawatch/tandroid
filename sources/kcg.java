@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kcg implements f68 {
-    public static final kcg a = new kcg();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class kcg extends c4 {
+    public static final Parcelable.Creator<kcg> CREATOR = new sbg(6);
+    public final vbg a;
+    public final vbg b;
+
+    public kcg(vbg vbgVar, vbg vbgVar2) {
+        this.a = vbgVar;
+        this.b = vbgVar2;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof kcg)) {
+            return false;
+        }
+        kcg kcgVar = (kcg) obj;
+        return gf1.d(this.a, kcgVar.a) && gf1.d(this.b, kcgVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 2, this.a, i);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.s(parcel, r);
     }
 }

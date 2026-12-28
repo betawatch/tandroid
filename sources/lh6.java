@@ -1,78 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class lh6 {
-    public final mn1 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
-    public ValueAnimator h;
-    public ValueAnimator i;
-    public int j;
-    public final float[] k;
-    public final float[] l;
-    public int m;
-    public boolean n;
-    public float o;
-    public final bqd p;
-
-    public lh6(mn1 mn1Var, boolean z, bqd bqdVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = new Path();
-        this.f = new Path();
-        this.g = new Path();
-        this.n = true;
-        this.o = 1.0f;
-        this.p = bqdVar;
-        this.a = mn1Var;
-        paint2.setStrokeWidth(an.O(2.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        if (!gi0.E1) {
-            paint2.setStrokeJoin(Paint.Join.ROUND);
-        }
-        paint2.setColor(mn1Var.h);
-        paint.setStrokeWidth(an.O(1.0f));
-        paint.setStyle(style);
-        paint.setColor(mn1Var.h);
-        paint3.setStrokeWidth(an.O(10.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setColor(mn1Var.h);
-        long[] jArr = mn1Var.a;
-        int length = jArr.length;
-        this.k = new float[z ? length << 3 : length << 2];
-        int length2 = jArr.length;
-        this.l = new float[z ? length2 << 3 : length2 << 2];
-    }
-
-    public void a() {
-        int i;
-        mn1 mn1Var = this.a;
-        int i2 = mn1Var.g;
-        bqd bqdVar = this.p;
-        if (i2 < 0 || !fqd.e1(i2)) {
-            i = fr2.h(fqd.u0(fqd.X5, bqdVar)) < 0.5d ? mn1Var.i : mn1Var.h;
-            this.m = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class lh6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public lh6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
         } else {
-            i = fqd.u0(mn1Var.g, bqdVar);
-            this.m = i;
+            str = "";
         }
-        this.c.setColor(i);
-        this.b.setColor(this.m);
-        this.d.setColor(this.m);
+        sb.append(str);
     }
 }

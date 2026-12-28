@@ -1,115 +1,150 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
 import android.graphics.drawable.GradientDrawable;
-import android.text.Editable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ize extends EditTextBoldCursor {
-    public final go Q1;
-    public final go R1;
-    public float S1;
-    public float T1;
-    public final /* synthetic */ mze U1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ize extends d01 {
+    public ImageView R1;
+    public FrameLayout S1;
+    public v61 T1;
+    public CharSequence U1;
+    public boolean V1;
+    public CharSequence W1;
+    public hx3 X1;
+    public String Y1;
+    public String Z1;
+    public int a2;
+    public String[] b2;
+    public String[] c2;
+    public o4f d2;
+    public boolean e2;
+    public int f2;
+    public int g2;
+    public int h2;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ize(mze mzeVar, Context context) {
-        super(context);
-        this.U1 = mzeVar;
-        this.Q1 = new go(180L, this, c93.h);
-        this.R1 = new go(320L, this, mze.W);
-        this.S1 = 1.0f;
+    @Override // d01
+    public final jf9 C0(kf9 kf9Var) {
+        o4f o4fVar = new o4f(kf9Var, getContext(), this.a, 0, true, new bze(this, (byte) 0), this.K0);
+        this.d2 = o4fVar;
+        o4fVar.r = false;
+        return o4fVar;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(an.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.T1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
-        }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
+    @Override // d01
+    public final CharSequence F0() {
+        return "Translate";
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, r04, android.widget.TextView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float lineLeft;
-        int size;
-        Editable text = getText();
-        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
-        int i = 0;
-        this.S1 = this.Q1.f(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
-        this.T1 = this.R1.e(length() == 0);
-        super.onDraw(canvas);
-        mze mzeVar = this.U1;
-        if (mzeVar.M >= 1.0f) {
-            return;
+    @Override // d01
+    public final void H0(float f) {
+        ImageView imageView = this.R1;
+        float f2 = 1.0f - f;
+        imageView.setAlpha(f2);
+        imageView.setScaleX(nm.V1(0.6f, 1.0f, f2));
+        imageView.setScaleY(nm.V1(0.6f, 1.0f, f2));
+    }
+
+    public final void U0(g16 g16Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = aje.y8;
+        int i2 = aje.z8;
+        a8 a8Var = new a8(1, this.K0, getContext(), false, false);
+        a8Var.setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
+        a8Var.setText(str);
+        a8Var.setChecked(z);
+        a8Var.d(aje.u0(i, this.K0), aje.u0(i2, this.K0));
+        a8Var.setSelectorColor(aje.q1(0.12f, aje.u0(i, this.K0)));
+        a8Var.setOnClickListener(new o(g16Var, z, runnable, (byte) 1));
+        linearLayout.addView(a8Var, nqh.o(-1, -2));
+    }
+
+    public final void V0() {
+        if (this.f2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.f2, true);
+            this.f2 = -1;
         }
-        TextPaint paint = getPaint();
-        float textSize = paint.getTextSize();
-        float compoundPaddingLeft = getCompoundPaddingLeft();
-        if (length() != 0) {
-            if (getLayout() != null) {
-                lineLeft = getLayout().getLineLeft(0);
+    }
+
+    public final void W0() {
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        byte b = 1;
+        byte b2 = 0;
+        CharSequence[] charSequenceArr = {this.U1};
+        tL_textWithEntities.entities = sy6.e0(this.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        if (this.X1 != null) {
+            this.T1.setLoading(true);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) ki6.M0(2131748418, null));
+        spannableStringBuilder.setSpan(new th6(null, nm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
+        this.W1 = spannableStringBuilder;
+        this.V1 = true;
+        c4e c4eVar = new c4e();
+        c4eVar.to_lang = this.Z1;
+        c4eVar.flags |= 2;
+        c4eVar.text.add(tL_textWithEntities);
+        int i = this.a2;
+        if (i != 1) {
+            c4eVar.tone = this.b2[i];
+        }
+        this.f2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(c4eVar, new lc(b2), new bze(this, b));
+        this.d2.O(true);
+    }
+
+    @Override // d01, dz0
+    public final void c0() {
+        super.c0();
+        ValueAnimator valueAnimator = this.Q0;
+        FrameLayout frameLayout = this.S1;
+        if (valueAnimator != null) {
+            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        } else {
+            frameLayout.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // dz0
+    public final void m0() {
+        FrameLayout frameLayout = this.S1;
+        try {
+            super.m0();
+            int u0 = aje.u0(aje.U6, this.K0);
+            if (u0 != this.h2) {
+                this.h2 = u0;
+                p0(u0);
             }
-            float f = compoundPaddingLeft;
-            int baseline = getBaseline();
-            ArrayList arrayList = mzeVar.P;
-            size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                kze kzeVar = (kze) obj;
-                paint.setTextSize(kzeVar.b ? (28.0f * textSize) / 44.0f : textSize);
-                kzeVar.c.b(canvas, paint, kzeVar.a, f, baseline);
+            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || u0 == this.g2) {
+                return;
             }
-            paint.setTextSize(textSize);
-        }
-        lineLeft = getScrollX() + mzeVar.R;
-        compoundPaddingLeft += lineLeft;
-        float f2 = compoundPaddingLeft;
-        int baseline2 = getBaseline();
-        ArrayList arrayList2 = mzeVar.P;
-        size = arrayList2.size();
-        while (i < size) {
-        }
-        paint.setTextSize(textSize);
-    }
-
-    @Override // r04, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.U1.b();
+            this.g2 = u0;
+            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{aje.q1(0.0f, u0), u0, u0});
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.U1.b();
-            this.R1.a(length() == 0);
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        v61 v61Var = this.T1;
+        super.show();
+        a01 a01Var = this.n1;
+        if (a01Var != null) {
+            a01Var.setTitle("Translate");
         }
-        return super.onTouchEvent(motionEvent);
+        this.d2.O(false);
+        W0();
+        if (this.X1 != null) {
+            v61Var.setText("Use This Translation");
+            v61Var.setOnClickListener(new aze(this, (byte) 3));
+        }
     }
 }

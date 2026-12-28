@@ -1,68 +1,34 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class na8 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final qi9 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final vmd g;
-    public boolean h;
-    public final go i;
-    public final go j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class na8 extends c4 {
+    public static final Parcelable.Creator<na8> CREATOR = new f7g(4);
+    public String a;
+    public re1 b;
+    public UserAddress c;
+    public ob8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public na8(oa8 oa8Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        i9f i9fVar = Utilities.c;
-        this.b = Utilities.l(i9fVar.nextFloat());
-        this.c = Utilities.l(i9fVar.nextFloat());
-        if (z) {
-            int[] iArr = oa8Var.f;
-            qi9 qi9Var = new qi9(iArr[i9fVar.nextInt(iArr.length)], an.M(70.0f), an.M(70.0f));
-            this.d = qi9Var;
-            qi9Var.N(view);
-            qi9Var.F(true);
-            qi9Var.G(0);
-            qi9Var.start();
-        }
-        TLObject f2 = wp7.w1(i).f2(j);
-        je0 je0Var = new je0((bqd) null);
-        je0Var.k(f2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.h0(an.M(2.0f), an.M(2.0f), an.M(14.0f), an.M(14.0f));
-        imageReceiver.p0(an.M(7.0f));
-        imageReceiver.T(f2, je0Var, null);
-        view.addOnAttachStateChangeListener(new ke(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.H();
-        }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        gr2 gr2Var = new gr2(R.drawable.star, 0);
-        gr2Var.K = 0.875f;
-        spannableStringBuilder.setSpan(gr2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) oo6.E(i2, ','));
-        this.g = new vmd(spannableStringBuilder, 10.0f, an.r1("fonts/num.otf"));
-        go goVar = new go(2000L, view, new LinearInterpolator());
-        this.i = goVar;
-        goVar.f(true, 0.0f);
-        goVar.f(false, 1.0f);
-        this.j = new go(view, 350L, 240L, c93.h);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.k(parcel, 2, this.b, i);
+        wwh.k(parcel, 3, this.c, i);
+        wwh.k(parcel, 4, this.d, i);
+        wwh.l(parcel, 5, this.e);
+        wwh.b(parcel, 6, this.f);
+        wwh.l(parcel, 7, this.h);
+        wwh.b(parcel, 8, this.n);
+        wwh.s(parcel, r);
     }
 }

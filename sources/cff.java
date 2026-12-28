@@ -1,42 +1,35 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class cff {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ aj0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ aj0 f;
+public final class cff extends w1 {
+    public static final Parcelable.Creator<cff> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public cff(aj0 aj0Var, int i, Bundle bundle) {
-        this.f = aj0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = aj0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public cff(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? cff.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(mx2 mx2Var);
-
-    public final void c() {
-        d();
-        aj0 aj0Var = this.c;
-        synchronized (aj0Var.q) {
-            aj0Var.q.remove(this);
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return emb.k(sb, this.c, "}");
     }
 
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
-        }
+    @Override // w1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

@@ -1,64 +1,25 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class o36 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public j36 a;
-    public n36 b;
-    public m36 c;
-    public boolean d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class o36 implements mz7 {
+    public final /* synthetic */ byte a;
 
-    public final void a(boolean z) {
-        du1 du1Var;
-        if (this.d != z) {
-            this.d = z;
-            m36 m36Var = this.c;
-            if (m36Var == null || (du1Var = ((qx1) ((vv6) m36Var).a).e0) == null) {
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                throw new w64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                nz7 nz7Var = (nz7) obj2;
+                nz7Var.a(i59.f, entry.getKey());
+                nz7Var.a(i59.g, entry.getValue());
                 return;
-            }
-            du1Var.setRoundVideoUiFrameClockActive(z);
+            default:
+                throw new w64("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
-    }
-
-    public abstract View getButtonsLayout();
-
-    public abstract l36 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(j36 j36Var) {
-        this.a = j36Var;
-    }
-
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(m36 m36Var) {
-        this.c = m36Var;
-        if (m36Var != null) {
-            boolean z = this.d;
-            du1 du1Var = ((qx1) ((vv6) m36Var).a).e0;
-            if (du1Var != null) {
-                du1Var.setRoundVideoUiFrameClockActive(z);
-            }
-        }
-    }
-
-    public final void setTrimCallback(n36 n36Var) {
-        this.b = n36Var;
     }
 }

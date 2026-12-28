@@ -1,46 +1,25 @@
 // default package
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lr4 implements OnSuccessListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FirebaseMessaging b;
+public final class lr4 extends vy2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ jf4 c;
+    public jf4 d;
+    public fr4 e;
 
-    public /* synthetic */ lr4(FirebaseMessaging firebaseMessaging, byte b) {
-        this.a = b;
-        this.b = firebaseMessaging;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lr4(jf4 jf4Var, uy2 uy2Var) {
+        super(uy2Var);
+        this.c = jf4Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z;
-        byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
-        switch (b) {
-            case 0:
-                d3e d3eVar = (d3e) obj;
-                if (!firebaseMessaging.f.y() || d3eVar.g.a() == null) {
-                    return;
-                }
-                synchronized (d3eVar) {
-                    z = d3eVar.f;
-                }
-                if (z) {
-                    return;
-                }
-                d3eVar.e(0L);
-                return;
-            default:
-                do2 do2Var = (do2) obj;
-                if (do2Var != null) {
-                    b0h.b(do2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
-        }
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.f(null, this);
     }
 }

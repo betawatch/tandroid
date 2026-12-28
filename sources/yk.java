@@ -1,25 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.util.Log;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yk extends FrameLayout {
-    public final /* synthetic */ zk2[] a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yk {
+    public final /* synthetic */ zk a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yk(Context context, zk2[] zk2VarArr) {
-        super(context);
-        this.a = zk2VarArr;
+    public /* synthetic */ yk(zk zkVar) {
+        this.a = zkVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        zk2[] zk2VarArr = this.a;
-        if (zk2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), an.M(7.0f) + zk2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+    public final void a(jp2 jp2Var) {
+        zk zkVar = this.a;
+        synchronized (zkVar) {
+            ((ArrayList) zkVar.b).add(jp2Var);
+            Object obj = zkVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
         }
     }
 }

@@ -1,37 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class se1 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dub b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    public /* synthetic */ se1(dub dubVar, byte b) {
-        this.a = b;
-        this.b = dubVar;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class se1 extends c4 {
+    public static final Parcelable.Creator<se1> CREATOR = new u0h((byte) 10);
+    public ArrayList a;
+    public boolean b;
+    public boolean c;
+    public int d;
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        dub dubVar = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                dubVar.setPeriod(num.intValue());
-                ege egeVar = dubVar.E1;
-                if (egeVar != null) {
-                    egeVar.a(num);
-                    break;
-                }
-                break;
-            default:
-                ege egeVar2 = dubVar.F1;
-                if (egeVar2 != null) {
-                    egeVar2.a(num);
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.h(parcel, 1, this.a);
+        boolean z = this.b;
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.c;
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        int i2 = this.d;
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        wwh.s(parcel, r);
     }
 }

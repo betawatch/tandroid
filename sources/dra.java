@@ -1,76 +1,91 @@
 // default package
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class dra {
-    public static final cra Companion = new cra();
-    public static final cf6[] d = {null, null, iyg.a(new pw8())};
-    public final hra a;
-    public final aud b;
-    public final Map c;
+public final class dra extends dob implements mx4 {
+    public /* synthetic */ gra a;
+    public /* synthetic */ iq7 b;
 
-    public /* synthetic */ dra(int i, hra hraVar, aud audVar, Map map) {
-        if (1 != (i & 1)) {
-            q2h.a(i, 1, bra.a.d());
-            throw null;
-        }
-        this.a = hraVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = audVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
-        }
+    @Override // mx4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        dra draVar = new dra(3, (uy2) obj3);
+        draVar.a = (gra) obj;
+        draVar.b = (iq7) obj2;
+        return draVar.invokeSuspend(j4f.a);
     }
 
-    public static dra a(dra draVar, hra hraVar, aud audVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            hraVar = draVar.a;
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        gwh.b(obj);
+        gra graVar = this.a;
+        iq7 iq7Var = this.b;
+        Set keySet = iq7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(on2.c(keySet, 10));
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            arrayList.add(((ms8) it.next()).a);
         }
-        if ((i & 2) != 0) {
-            audVar = draVar.b;
+        Map<String, ?> all = graVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                break;
+            }
+            Map.Entry<String, ?> next = it2.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = graVar.b;
+            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
+                linkedHashMap.put(next.getKey(), next.getValue());
+            }
         }
-        if ((i & 4) != 0) {
-            map = draVar.c;
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(pr6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = mn2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
         }
-        draVar.getClass();
-        hraVar.getClass();
-        return new dra(hraVar, audVar, map);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
+            }
         }
-        if (!(obj instanceof dra)) {
-            return false;
+        iq7 iq7Var2 = new iq7(new LinkedHashMap(iq7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                iq7Var2.d(new ms8(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                iq7Var2.d(new ms8(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                iq7Var2.d(new ms8(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                iq7Var2.d(new ms8(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                iq7Var2.d(new ms8(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                iq7Var2.d(new ms8(str), (Set) value2);
+            }
         }
-        dra draVar = (dra) obj;
-        return g46.a(this.a, draVar.a) && g46.a(this.b, draVar.b) && g46.a(this.c, draVar.c);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        aud audVar = this.b;
-        int hashCode2 = (hashCode + (audVar == null ? 0 : audVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public dra(hra hraVar, aud audVar, Map map) {
-        hraVar.getClass();
-        this.a = hraVar;
-        this.b = audVar;
-        this.c = map;
+        return new iq7(new LinkedHashMap(iq7Var2.a()), true);
     }
 }

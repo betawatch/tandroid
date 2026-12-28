@@ -1,53 +1,25 @@
 // default package
 
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e9a implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public e9a c;
-    public e9a d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class e9a extends qt8 {
+    public final /* synthetic */ f9a Q;
 
-    public e9a(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e9a(f9a f9aVar, Context context) {
+        super(2, null, context);
+        this.Q = f9aVar;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        f9a f9aVar = this.Q;
+        if (f9aVar.getParent() instanceof View) {
+            ((View) f9aVar.getParent()).invalidate();
         }
-        if (!(obj instanceof e9a)) {
-            return false;
-        }
-        e9a e9aVar = (e9a) obj;
-        return this.a.equals(e9aVar.a) && this.b.equals(e9aVar.b);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
     }
 }

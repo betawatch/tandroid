@@ -1,56 +1,45 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class q1g {
-    public static final sd1 a(o13 o13Var) {
-        Unsafe unsafe;
-        sd1 sd1Var;
-        sd1 sd1Var2;
-        if (!(o13Var instanceof nv3)) {
-            return new sd1(1, o13Var);
-        }
-        nv3 nv3Var = (nv3) o13Var;
-        long j = nv3.n;
-        loop0: while (true) {
-            unsafe = cz.a;
-            Object objectVolatile = unsafe.getObjectVolatile(nv3Var, j);
-            sd1Var = null;
-            cy2 cy2Var = m9f.b;
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(nv3Var, j, cy2Var);
-                sd1Var2 = null;
-                break;
-            }
-            if (objectVolatile instanceof sd1) {
-                do {
-                    unsafe = cz.a;
-                    if (unsafe.compareAndSwapObject(nv3Var, nv3.n, objectVolatile, cy2Var)) {
-                        sd1Var2 = (sd1) objectVolatile;
-                        break loop0;
+public final class q1g extends c3g {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
+
+    public /* synthetic */ q1g(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
+    }
+
+    @Override // c3g
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                r1g r1gVar = (r1g) ((cha) this.n).b;
+                r1gVar.b.b("unlinkToDeath", new Object[0]);
+                r1gVar.n.asBinder().unlinkToDeath(r1gVar.k, 0);
+                r1gVar.n = null;
+                r1gVar.g = false;
+                return;
+            default:
+                synchronized (((r1g) this.n).f) {
+                    if (((r1g) this.n).l.get() > 0 && ((r1g) this.n).l.decrementAndGet() > 0) {
+                        ((r1g) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
                     }
-                } while (unsafe.getObjectVolatile(nv3Var, j) == objectVolatile);
-            } else if (objectVolatile != cy2Var && !(objectVolatile instanceof Throwable)) {
-                we5.j(objectVolatile, "Inconsistent state ");
-                return null;
-            }
+                    r1g r1gVar2 = (r1g) this.n;
+                    if (r1gVar2.n != null) {
+                        r1gVar2.b.b("Unbind from service.", new Object[0]);
+                        r1g r1gVar3 = (r1g) this.n;
+                        r1gVar3.a.unbindService(r1gVar3.m);
+                        r1gVar2 = (r1g) this.n;
+                        r1gVar2.g = false;
+                        r1gVar2.n = null;
+                        r1gVar2.m = null;
+                    }
+                    r1gVar2.e();
+                    return;
+                }
         }
-        if (sd1Var2 != null) {
-            long j2 = sd1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(sd1Var2, j2);
-            if (!(objectVolatile2 instanceof gu2) || ((gu2) objectVolatile2).d == null) {
-                unsafe.putIntVolatile(sd1Var2, sd1.f, 536870911);
-                unsafe.putObjectVolatile(sd1Var2, j2, k9.a);
-                sd1Var = sd1Var2;
-            } else {
-                sd1Var2.n();
-            }
-            if (sd1Var != null) {
-                return sd1Var;
-            }
-        }
-        return new sd1(2, o13Var);
     }
 }

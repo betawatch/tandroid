@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
-public final class zkg implements f68 {
-    public static final zkg a = new zkg();
+public abstract class zkg implements Cloneable {
+    public final blg a;
+    public blg b;
+    public boolean c = false;
 
-    static {
-        uwb.w(vsf.h(psf.class, new kqf(1)));
+    public zkg(blg blgVar) {
+        this.a = blgVar;
+        this.b = (blg) blgVar.a(4);
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a(blg blgVar) {
+        b();
+        blg blgVar2 = this.b;
+        xvg xvgVar = xvg.c;
+        xvgVar.getClass();
+        xvgVar.a(blgVar2.getClass()).d(blgVar2, blgVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            blg blgVar = (blg) this.b.a(4);
+            blg blgVar2 = this.b;
+            xvg xvgVar = xvg.c;
+            xvgVar.getClass();
+            xvgVar.a(blgVar.getClass()).d(blgVar, blgVar2);
+            this.b = blgVar;
+            this.c = false;
         }
-        throw null;
+    }
+
+    public final blg c() {
+        boolean z = this.c;
+        blg blgVar = this.b;
+        if (z) {
+            return blgVar;
+        }
+        xvg xvgVar = xvg.c;
+        xvgVar.getClass();
+        xvgVar.a(blgVar.getClass()).b(blgVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        zkg zkgVar = (zkg) this.a.a(5);
+        zkgVar.a(c());
+        return zkgVar;
     }
 }

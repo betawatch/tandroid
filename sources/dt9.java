@@ -1,57 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class dt9 extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dt9 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ et9 b;
+    public final /* synthetic */ ft9 c;
+    public final /* synthetic */ View d;
 
-    static {
-        yae.h(new dt9());
+    public /* synthetic */ dt9(et9 et9Var, ft9 ft9Var, View view) {
+        this.b = et9Var;
+        this.c = ft9Var;
+        this.d = view;
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        et9 et9Var = (et9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) zaeVar.H;
-        int i = zaeVar.A;
-        String str = (String) zaeVar.m;
-        boolean z2 = zaeVar.e;
-        ti9 ti9Var = et9Var.c;
-        ct9 ct9Var = et9Var.g0;
-        if (ct9Var == null || et9Var.f0 != stargiftattributemodel.document.id) {
-            et9Var.f0 = stargiftattributemodel.document.id;
-            if (ct9Var != null) {
-                ct9Var.o(ti9Var);
-            }
-            et9Var.g0 = new ct9(3, et9Var.e0, stargiftattributemodel.document);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        ft9 ft9Var = this.c;
+        et9 et9Var = this.b;
+        switch (b) {
+            case 0:
+                et9Var.getClass();
+                if (view != null) {
+                    view.post(new dt9(et9Var, ft9Var, view));
+                    break;
+                }
+                break;
+            default:
+                if (ft9Var != null) {
+                    et9Var.getClass();
+                    xa7 xa7Var = ft9Var.b;
+                    if (xa7Var != null) {
+                        xa7Var.N0 = true;
+                    }
+                    ArrayList arrayList = ft9Var.n;
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        mhe mheVar = (mhe) obj;
+                        if (mheVar instanceof et9) {
+                            ((et9) mheVar).x.clear();
+                        }
+                    }
+                } else {
+                    et9Var.x.clear();
+                }
+                view.invalidate();
+                break;
         }
-        if (ti9Var.isAttachedToWindow()) {
-            et9Var.g0.b(ti9Var);
-        }
-        CharSequence charSequence = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = an.y1(charSequence, str, et9Var.S);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new wae(an.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        et9Var.k(charSequence, 0, et9Var.g0);
-        et9Var.setChecked(z2);
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new et9(i, bqdVar, context);
+    public /* synthetic */ dt9(et9 et9Var, View view, ft9 ft9Var) {
+        this.b = et9Var;
+        this.d = view;
+        this.c = ft9Var;
     }
 }

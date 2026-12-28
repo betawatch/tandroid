@@ -1,207 +1,314 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class th5 extends wn9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class th5 extends LinearLayout implements VoIPService.StateListener, uv7 {
+    public boolean H;
+    public float I;
+    public float J;
+    public TextView a;
+    public TextView b;
+    public mjf c;
+    public mjf d;
+    public cg0 e;
+    public RectF f;
+    public Paint h;
+    public LinearGradient n;
+    public byte r;
+    public float s;
+    public float w;
+    public boolean x;
+    public int y;
 
-    public /* synthetic */ th5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(float f, float f2, int i) {
+        this.r = i;
+        this.s = f;
+        this.w = f2;
+        invalidate();
+        this.x = true;
     }
 
-    @Override // wn9
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vh5) obj).h();
-                break;
-            case 1:
-                ((ha8) obj).f();
-                break;
-            case 2:
-                pn9 pn9Var = (pn9) obj;
-                pn9Var.R0(true);
-                if (pn9Var.u2) {
-                    pn9Var.u1 = -1;
-                    if (pn9Var.X1 == null) {
-                        pn9Var.I1.setEmpty();
-                    }
-                }
-                pn9Var.invalidate();
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                recyclerView.y0.f = true;
-                boolean z = z31.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.s0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // wn9
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ((ha8) this.b).m(i + 1, i2);
-                break;
-        }
-    }
-
-    @Override // wn9
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 3:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i2 >= 1) {
-                    boolean z = z31.a;
-                    StringBuilder p = rw2.p("onItemRangeChanged(", i, ", ", i2, ", ");
-                    p.append(obj);
-                    p.append(")");
-                    laVar.h(p.toString());
-                    arrayList.add(laVar.i(obj, 4, i, i2));
-                    laVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.c(i, i2, obj);
-                break;
-        }
-    }
-
-    @Override // wn9
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vh5) obj).h();
-                break;
-            case 1:
-                ((ha8) obj).p(i + 1, i2);
-                break;
-            case 2:
-                pn9 pn9Var = (pn9) obj;
-                pn9Var.R0(true);
-                View view = pn9Var.t1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    pn9Var.u1 = -1;
-                    pn9Var.n1();
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i2 >= 1) {
-                    boolean z = z31.a;
-                    laVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(laVar.i(null, 1, i, i2));
-                    laVar.b = laVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // wn9
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vh5) obj).h();
-                break;
-            case 1:
-                ((ha8) obj).m(i + 1, i2 + 2);
-                break;
-            case 3:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i != i2) {
-                    boolean z = z31.a;
-                    laVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(laVar.i(null, 8, i, i2));
-                    laVar.b = laVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // wn9
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vh5) obj).h();
-                break;
-            case 1:
-                ((ha8) obj).q(i + 1, i2);
-                break;
-            case 2:
-                ((pn9) obj).R0(true);
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i2 >= 1) {
-                    boolean z = z31.a;
-                    laVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(laVar.i(null, 2, i, i2));
-                    laVar.b = laVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.U0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (!recyclerView.L || !recyclerView.K) {
-            recyclerView.requestLayout();
+    public final void b(boolean z) {
+        VoIPService sharedInstance;
+        boolean z2;
+        mjf mjfVar = this.d;
+        mjf mjfVar2 = this.c;
+        if (mjfVar2 == null || mjfVar == null || (sharedInstance = VoIPService.getSharedInstance()) == null) {
             return;
         }
-        tn9 tn9Var = recyclerView.n;
-        WeakHashMap weakHashMap = dme.a;
-        recyclerView.postOnAnimation(tn9Var);
+        boolean isBluetoothOn = sharedInstance.isBluetoothOn();
+        boolean z3 = !isBluetoothOn && sharedInstance.isSpeakerphoneOn();
+        mjfVar2.b(z3, z);
+        if (isBluetoothOn) {
+            z2 = z;
+            mjfVar2.c(R.drawable.calls_bluetooth, -1, 0, 0.1f, true, ki6.M0(2131742948, null), false, z2);
+        } else {
+            z2 = z;
+            if (z3) {
+                mjfVar2.c(R.drawable.calls_speaker, -1, 0, 0.3f, true, ki6.M0(2131742684, null), false, z2);
+            } else if (sharedInstance.isHeadsetPlugged()) {
+                mjfVar2.c(R.drawable.calls_headphones, -1, 0, 0.1f, true, ki6.M0(2131742946, null), false, z2);
+            } else {
+                mjfVar2.c(R.drawable.calls_speaker, -1, 0, 0.1f, true, ki6.M0(2131742684, null), false, z2);
+            }
+        }
+        if (sharedInstance.mutedByAdmin()) {
+            mjfVar.c(R.drawable.calls_unmute, -1, ro2.p(-1, 76), 0.1f, true, ki6.M0(2131742736, null), true, z2);
+        } else {
+            mjfVar.c(R.drawable.calls_unmute, -1, ro2.p(-1, (int) ((sharedInstance.isMicMute() ? 0.3f : 0.15f) * 255.0f)), 0.1f, true, ki6.M0(sharedInstance.isMicMute() ? 2131742675 : 2131742738, null), sharedInstance.isMicMute(), z2);
+        }
+        invalidate();
+    }
+
+    public final void c() {
+        TextView textView = this.b;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || sharedInstance.groupCall == null) {
+            return;
+        }
+        int callState = sharedInstance.getCallState();
+        if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
+            textView.setText(ki6.M0(2131742837, "VoipGroupConnecting"));
+        } else {
+            a1c a1cVar = sharedInstance.groupCall.b;
+            textView.setText(ki6.G(a1cVar.participants_count, a1cVar.rtmp_stream ? "ViewersWatching" : "Participants", new Object[0]));
+        }
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        boolean mutedByAdmin;
+        if (i == yv7.x2) {
+            c();
+            if (VoIPService.getSharedInstance() == null || (mutedByAdmin = VoIPService.getSharedInstance().mutedByAdmin()) == this.H) {
+                return;
+            }
+            this.H = mutedByAdmin;
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        String str;
+        ne2 ne2Var;
+        int i = this.y;
+        super.onAttachedToWindow();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.groupCall != null) {
+            sd0 sd0Var = new sd0((wie) null);
+            tub chat = sharedInstance.getChat();
+            sd0Var.h(aje.v0(null, aje.j8[sd0.d(chat != null ? chat.id : 0L)], false), aje.v0(null, aje.k8[sd0.d(chat != null ? chat.id : 0L)], false));
+            sd0Var.o(chat);
+            if (chat != null) {
+                this.e.m(yt5.e(chat.photo.photo_small), "50_50", sd0Var, null);
+            }
+            if (!sharedInstance.isConference() || (ne2Var = sharedInstance.groupCall) == null) {
+                str = !TextUtils.isEmpty(sharedInstance.groupCall.b.title) ? sharedInstance.groupCall.b.title : chat != null ? chat.title : "";
+            } else if (ne2Var.e.size() == 1) {
+                str = ki6.M0(2131751746, null);
+            } else {
+                StringBuilder sb = new StringBuilder();
+                for (int i2 = 0; i2 < Math.min(3, sharedInstance.groupCall.e.size()); i2++) {
+                    if (i2 > 0) {
+                        sb.append(", ");
+                    }
+                    sb.append(fj3.s(fj3.n(((d1c) sharedInstance.groupCall.e.get(i2)).peer)));
+                }
+                if (sharedInstance.groupCall.e.size() > 3) {
+                    sb.append(" ");
+                    sb.append(ki6.G(sharedInstance.groupCall.e.size() - 3, "AndOther", new Object[0]));
+                }
+                str = sb.toString();
+            }
+            if (str != null) {
+                str = str.replace("\n", " ").replaceAll(" +", " ").trim();
+            }
+            this.a.setText(str);
+            c();
+            sharedInstance.registerStateListener(this);
+            if (VoIPService.getSharedInstance() != null) {
+                this.H = VoIPService.getSharedInstance().mutedByAdmin();
+            }
+            this.J = this.H ? 1.0f : 0.0f;
+            this.I = (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isMicMute() || this.H) ? 1.0f : 0.0f;
+        }
+        yv7.f(i).b(this, yv7.x2);
+        b(false);
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onAudioSettingsChanged() {
+        b(true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.unregisterStateListener(this);
+        }
+        yv7.f(this.y).n(this, yv7.x2);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float translationX;
+        float measuredHeight;
+        Paint paint = this.h;
+        RectF rectF = this.f;
+        boolean z = VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isMicMute() || this.H;
+        float f = this.I;
+        if (z) {
+            if (f != 1.0f) {
+                float f2 = f + 0.10666667f;
+                this.I = f2;
+                if (f2 >= 1.0f) {
+                    this.I = 1.0f;
+                }
+                this.x = true;
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            float f3 = f - 0.10666667f;
+            this.I = f3;
+            if (f3 < 0.0f) {
+                this.I = 0.0f;
+            }
+            this.x = true;
+            invalidate();
+        }
+        boolean z2 = this.H;
+        float f4 = this.J;
+        if (z2) {
+            if (f4 != 1.0f) {
+                float f5 = f4 + 0.10666667f;
+                this.J = f5;
+                if (f5 >= 1.0f) {
+                    this.J = 1.0f;
+                }
+                this.x = true;
+                invalidate();
+            }
+        } else if (f4 != 0.0f) {
+            float f6 = f4 - 0.10666667f;
+            this.J = f6;
+            if (f6 < 0.0f) {
+                this.J = 0.0f;
+            }
+            this.x = true;
+            invalidate();
+        }
+        if (this.x) {
+            int f7 = ro2.f(1.0f - this.I, aje.v0(null, aje.Lh, false), aje.v0(null, aje.Nh, false));
+            int f8 = ro2.f(1.0f - this.I, aje.v0(null, aje.Mh, false), aje.v0(null, aje.Oh, false));
+            int f9 = ro2.f(this.J, f7, aje.v0(null, aje.Ph, false));
+            int f10 = ro2.f(this.J, f8, aje.v0(null, aje.Qh, false));
+            this.x = false;
+            byte b = this.r;
+            if (b == 0) {
+                this.n = new LinearGradient(-nm.M(60.0f), this.w - getTranslationY(), getMeasuredWidth(), getMeasuredHeight() / 2.0f, new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
+            } else if (b == 1) {
+                this.n = new LinearGradient(0.0f, getMeasuredHeight() / 2.0f, nm.M(60.0f) + getMeasuredWidth(), this.w - getTranslationY(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
+            } else if (b == 2) {
+                this.n = new LinearGradient(this.s - getTranslationX(), -nm.M(60.0f), getMeasuredWidth() / 2.0f, getMeasuredHeight(), new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
+            } else {
+                this.n = new LinearGradient(getMeasuredWidth() / 2.0f, 0.0f, this.s - getTranslationX(), nm.M(60.0f) + getMeasuredHeight(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        }
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        paint.setShader(this.n);
+        canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), paint);
+        byte b2 = this.r;
+        if (b2 == 0) {
+            measuredHeight = this.w - getTranslationY();
+            translationX = 0.0f;
+        } else if (b2 == 1) {
+            measuredHeight = this.w - getTranslationY();
+            translationX = getMeasuredWidth();
+        } else {
+            float f11 = this.s;
+            if (b2 == 2) {
+                translationX = f11 - getTranslationX();
+                measuredHeight = 0.0f;
+            } else {
+                translationX = f11 - getTranslationX();
+                measuredHeight = getMeasuredHeight();
+            }
+        }
+        setPivotX(translationX);
+        setPivotY(measuredHeight);
+        canvas.save();
+        byte b3 = this.r;
+        if (b3 == 0) {
+            canvas.clipRect(translationX - nm.M(15.0f), measuredHeight - nm.M(15.0f), translationX, nm.M(15.0f) + measuredHeight);
+            canvas.translate(nm.M(3.0f), 0.0f);
+            canvas.rotate(45.0f, translationX, measuredHeight);
+        } else if (b3 == 1) {
+            canvas.clipRect(translationX, measuredHeight - nm.M(15.0f), nm.M(15.0f) + translationX, nm.M(15.0f) + measuredHeight);
+            canvas.translate(-nm.M(3.0f), 0.0f);
+            canvas.rotate(45.0f, translationX, measuredHeight);
+        } else if (b3 == 2) {
+            canvas.clipRect(translationX - nm.M(15.0f), measuredHeight - nm.M(15.0f), nm.M(15.0f) + translationX, measuredHeight);
+            canvas.rotate(45.0f, translationX, measuredHeight);
+            canvas.translate(0.0f, nm.M(3.0f));
+        } else {
+            canvas.clipRect(translationX - nm.M(15.0f), measuredHeight, nm.M(15.0f) + translationX, nm.M(15.0f) + measuredHeight);
+            canvas.rotate(45.0f, translationX, measuredHeight);
+            canvas.translate(0.0f, -nm.M(3.0f));
+        }
+        rectF.set(translationX - nm.M(10.0f), measuredHeight - nm.M(10.0f), translationX + nm.M(10.0f), measuredHeight + nm.M(10.0f));
+        canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(230.0f), TLObject.FLAG_30), i2);
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onStateChanged(int i) {
+        c();
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraFirstFrameAvailable() {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraSwitch(boolean z) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onScreenOnChange(boolean z) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onSignalBarsCountChanged(int i) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onVideoAvailableChange(boolean z) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onMediaStateUpdated(int i, int i2) {
     }
 }

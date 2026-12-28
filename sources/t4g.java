@@ -1,27 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t4g extends c4 {
-    public static final Parcelable.Creator<t4g> CREATOR = new yzf((byte) 21);
-    public final int a;
-    public final ConnectionConfiguration b;
+public final class t4g extends yee {
+    public final /* synthetic */ xee d;
 
-    public t4g(int i, ConnectionConfiguration connectionConfiguration) {
-        this.a = i;
-        this.b = connectionConfiguration;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t4g(xee xeeVar, sc4[] sc4VarArr, boolean z, int i) {
+        super(sc4VarArr, z, i);
+        this.d = xeeVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.k(parcel, 3, this.b, i);
-        s4h.s(parcel, r);
+    @Override // yee
+    public final void c(p75 p75Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(p75Var, taskCompletionSource);
     }
 }

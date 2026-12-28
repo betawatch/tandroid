@@ -1,54 +1,45 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qb2 extends bpb {
-    public final /* synthetic */ byte S = 0;
-    public final /* synthetic */ View T;
+public final class qb2 implements du5 {
+    public boolean a;
+    public final /* synthetic */ q51 b;
+    public final /* synthetic */ s51 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qb2(xde xdeVar) {
-        super(null, false);
-        this.T = xdeVar;
+    public qb2(s51 s51Var, q51 q51Var) {
+        this.c = s51Var;
+        this.b = q51Var;
     }
 
-    @Override // bpb
-    public final void f(long j) {
-        byte b = this.S;
-        View view = this.T;
-        switch (b) {
-            case 0:
-                rb2 rb2Var = (rb2) view;
-                rb2Var.L.getOrCreateStoryViewer().H(rb2Var.getContext(), j, new te1(this, (byte) 23));
-                break;
-            case 1:
-                ((tj9) view).b(j);
-                break;
-            default:
-                xde xdeVar = (xde) view;
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.getOrCreateStoryViewer().getClass();
-                    R.getOrCreateStoryViewer().H(xdeVar.getContext(), j, vob.a((pn9) xdeVar.getParent()));
-                    break;
-                }
-                break;
+    @Override // du5
+    public final void J(int i, Drawable drawable) {
+        pa9 pa9Var;
+        fm0 fm0Var;
+        if (this.a) {
+            return;
+        }
+        if ((i == 0 || i == 3) && drawable != null) {
+            this.a = true;
+            boolean z = drawable instanceof pa9;
+            q51 q51Var = this.b;
+            if (z && (fm0Var = (pa9Var = (pa9) drawable).D0) != null && fm0Var.h()) {
+                pa9Var.C0 = new az1(this, q51Var, (byte) 28);
+            } else {
+                this.c.d();
+                q51Var.run();
+            }
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qb2(tj9 tj9Var, bqd bqdVar) {
-        super(bqdVar, false);
-        this.T = tj9Var;
+    @Override // du5
+    public final void p(ImageReceiver imageReceiver) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qb2(rb2 rb2Var) {
-        super(null, true);
-        this.T = rb2Var;
+    @Override // du5
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

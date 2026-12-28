@@ -1,49 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qo5 extends ilb {
-    public final /* synthetic */ byte O;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class qo5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qo5(Context context, View view, int i, bqd bqdVar, byte b) {
-        super(context, view, i, bqdVar);
-        this.O = b;
-    }
-
-    @Override // ilb, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.O) {
-            case 0:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(qo5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                try {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        bufferedReader.close();
+                        hashMap.put("NewLine", "\n");
+                        a = hashMap;
+                        b = Pattern.compile("^&#[Xx]?");
+                        return;
+                    }
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
+                } finally {
+                }
+            }
+        } catch (IOException e) {
+            as3.e("Failed reading data for HTML named character references", e);
         }
     }
 
-    @Override // ilb, android.view.View
-    public final void setVisibility(int i) {
-        switch (this.O) {
-            case 2:
-                super.setVisibility(i);
-                if (i != 0) {
-                    e(false, false);
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+    public static String a(String str) {
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            String str2 = (String) a.get(du2.n(1, 1, str));
+            return str2 != null ? str2 : str;
+        }
+        try {
+            int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), matcher.end() == 2 ? 10 : 16);
+            return parseInt == 0 ? "�" : new String(Character.toChars(parseInt));
+        } catch (IllegalArgumentException unused) {
+            return "�";
         }
     }
 }

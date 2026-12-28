@@ -1,32 +1,55 @@
 // default package
 
-import android.graphics.PointF;
+import android.app.Dialog;
+import android.content.res.Configuration;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h17 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public int n;
-    public float o;
-    public s35 p = new s35();
-    public float q;
-    public PointF r;
-    public float s;
-    public float t;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class h17 extends cj3 {
+    public boolean E0 = false;
+    public pq F0;
+    public i27 G0;
 
-    public final boolean a() {
-        return Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f;
+    public h17() {
+        this.u0 = true;
+        Dialog dialog = this.z0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
+        }
+    }
+
+    @Override // cj3, zt4
+    public final void I() {
+        super.I();
+        pq pqVar = this.F0;
+        if (pqVar == null || this.E0) {
+            return;
+        }
+        ((g17) pqVar).i(false);
+    }
+
+    @Override // cj3
+    public final Dialog P() {
+        if (this.E0) {
+            b27 b27Var = new b27(n());
+            this.F0 = b27Var;
+            b27Var.i(this.G0);
+        } else {
+            this.F0 = new g17(n());
+        }
+        return this.F0;
+    }
+
+    @Override // zt4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.Y = true;
+        pq pqVar = this.F0;
+        if (pqVar != null) {
+            if (this.E0) {
+                ((b27) pqVar).j();
+            } else {
+                ((g17) pqVar).s();
+            }
+        }
     }
 }

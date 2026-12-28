@@ -1,71 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class dt2 extends FrameLayout {
-    public final go a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ ht2 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class dt2 extends ri0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dt2(ht2 ht2Var, Context context) {
-        super(context);
-        this.d = ht2Var;
-        this.a = new go(250L, this, c93.h);
-        this.c = new Path();
+    @Override // ri0
+    public final void e() {
+        for (ct2 ct2Var : this.i.values()) {
+            ct2Var.a.d(ct2Var.b);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ht2 ht2Var = this.d;
-        View[] viewPages = ht2Var.m1.getViewPages();
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                ft2 ft2Var = (ft2) view;
-                this.b = (ft2Var.b() * Utilities.i(1.0f - Math.abs(ft2Var.getTranslationX() / ft2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (ft2Var.getVisibility() == 0) {
-                    ft2Var.c();
-                }
+    @Override // ri0
+    public final void g() {
+        for (ct2 ct2Var : this.i.values()) {
+            ct2Var.a.f(ct2Var.b);
+        }
+    }
+
+    @Override // ri0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((ct2) it.next()).a.k();
+        }
+    }
+
+    @Override // ri0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (ct2 ct2Var : hashMap.values()) {
+            ri0 ri0Var = ct2Var.a;
+            bt2 bt2Var = ct2Var.c;
+            ri0Var.p(ct2Var.b);
+            ri0Var.s(bt2Var);
+            ri0Var.r(bt2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract a67 u(Integer num, a67 a67Var);
+
+    public abstract void x(Integer num, ri0 ri0Var, cne cneVar);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [at2, b67] */
+    public final void y(final Integer num, ri0 ri0Var) {
+        HashMap hashMap = this.i;
+        evh.f(!hashMap.containsKey(num));
+        ?? r1 = new b67() { // from class: at2
+            @Override // b67
+            public final void a(ri0 ri0Var2, cne cneVar) {
+                dt2.this.x(num, ri0Var2, cneVar);
             }
+        };
+        bt2 bt2Var = new bt2(this, num);
+        hashMap.put(num, new ct2(ri0Var, r1, bt2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        ri0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) ri0Var.c.d;
+        d67 d67Var = new d67();
+        d67Var.a = handler;
+        d67Var.b = bt2Var;
+        copyOnWriteArrayList.add(d67Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = ri0Var.d.c;
+        av3 av3Var = new av3();
+        av3Var.a = handler2;
+        av3Var.b = bt2Var;
+        copyOnWriteArrayList2.add(av3Var);
+        uo8 uo8Var = this.g;
+        uo8Var.getClass();
+        tc3 tc3Var = this.h;
+        tc3Var.getClass();
+        ri0Var.l(r1, uo8Var, tc3Var);
+        if (this.b.isEmpty()) {
+            ri0Var.d(r1);
         }
-        float f = this.a.f(false, this.b <= ((float) an.m) ? 1.0f : 0.0f);
-        float max = (Math.max(an.m, this.b) - (an.m * f)) - (an.M(10.0f) * Math.max(ht2Var.k1.e, ht2Var.l1.e));
-        this.b = max;
-        RectF rectF = an.P;
-        rectF.set(ht2Var.v0, max, getWidth() - ht2Var.v0, an.M(8.0f) + getHeight());
-        float Y1 = an.Y1(f, an.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, ht2Var.I1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.d.dismiss();
-        return true;
+    public long v(long j, Integer num) {
+        return j;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    public int w(int i, Integer num) {
+        return i;
     }
 }

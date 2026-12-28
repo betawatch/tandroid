@@ -1,47 +1,104 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class c9h extends w63 {
-    public final /* synthetic */ byte b;
+public final class c9h extends o9g {
+    public static final c9h n = new c9h(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c9h(byte b) {
+    public c9h(Object obj, Object[] objArr, int i) {
         super((byte) 4);
-        this.b = b;
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
     }
 
-    @Override // w63
-    public final Object a(Object obj) {
-        switch (this.b) {
-            case 0:
-                m6h m6hVar = (m6h) obj;
-                nt7 c = nt7.c();
-                return new x7h(c.b(), (y0b) c.a(y0b.class), new d7h(nt7.c().b(), m6hVar), m6hVar.a);
-            case 1:
-                nt7 c2 = nt7.c();
-                return new kbh(c2.b(), (y0b) c2.a(y0b.class), new bbh(nt7.c().b(), (oah) obj));
-            case 2:
-                nt7 c3 = nt7.c();
-                return new eeh(c3.b(), (y0b) c3.a(y0b.class), new sdh(nt7.c().b(), (ldh) obj));
-            case 3:
-                nt7 c4 = nt7.c();
-                Context b = nt7.c().b();
-                ArrayList arrayList = new ArrayList();
-                ((nmh) obj).getClass();
-                d7f d7fVar = new d7f();
-                m81 m81Var = m81.e;
-                g8e.b(b);
-                g8e.a().c(m81Var);
-                m81.d.contains(new ka4("json"));
-                arrayList.add(d7fVar);
-                return new knh(c4.b(), (y0b) c4.a(y0b.class));
-            default:
-                nt7 c5 = nt7.c();
-                return new woh(c5.b(), (y0b) c5.a(y0b.class), new roh(nt7.c().b(), (joh) obj));
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
+    @Override // o9g, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            int i = this.h;
+            Object[] objArr = this.f;
+            if (i == 1) {
+                Object obj3 = objArr[0];
+                obj3.getClass();
+                if (obj3.equals(obj)) {
+                    obj2 = objArr[1];
+                    obj2.getClass();
+                }
+            } else {
+                Object obj4 = this.e;
+                if (obj4 != null) {
+                    if (obj4 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj4;
+                        int length = bArr.length - 1;
+                        int a = m6i.a(obj.hashCode());
+                        while (true) {
+                            int i2 = a & length;
+                            int i3 = bArr[i2] & 255;
+                            if (i3 == 255) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i3])) {
+                                obj2 = objArr[i3 ^ 1];
+                                break;
+                            }
+                            a = i2 + 1;
+                        }
+                    } else if (obj4 instanceof short[]) {
+                        short[] sArr = (short[]) obj4;
+                        int length2 = sArr.length - 1;
+                        int a2 = m6i.a(obj.hashCode());
+                        while (true) {
+                            int i4 = a2 & length2;
+                            char c = (char) sArr[i4];
+                            if (c == 65535) {
+                                break;
+                            }
+                            if (obj.equals(objArr[c])) {
+                                obj2 = objArr[c ^ 1];
+                                break;
+                            }
+                            a2 = i4 + 1;
+                        }
+                    } else {
+                        int[] iArr = (int[]) obj4;
+                        int length3 = iArr.length - 1;
+                        int a3 = m6i.a(obj.hashCode());
+                        while (true) {
+                            int i5 = a3 & length3;
+                            int i6 = iArr[i5];
+                            if (i6 == -1) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i6])) {
+                                obj2 = objArr[i6 ^ 1];
+                                break;
+                            }
+                            a3 = i5 + 1;
+                        }
+                    }
+                }
+            }
+            if (obj2 != null) {
+                return null;
+            }
+            return obj2;
         }
+        obj2 = null;
+        if (obj2 != null) {
+        }
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.h;
     }
 }

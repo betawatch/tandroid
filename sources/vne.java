@@ -1,43 +1,24 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vne extends yne {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ wne c;
+public class vne {
+    public final String c;
+    public int d;
+    public final /* synthetic */ wne e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-    public vne(wne wneVar) {
-        this.c = wneVar;
+    public vne(wne wneVar, String str) {
+        this.e = wneVar;
+        this.c = str;
+        wneVar.a++;
     }
 
-    @Override // yne, xne
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        yne yneVar = (yne) this.c.e;
-        if (yneVar != null) {
-            yneVar.b();
-        }
-    }
-
-    @Override // xne
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        wne wneVar = this.c;
-        if (i == ((ArrayList) wneVar.c).size()) {
-            yne yneVar = (yne) wneVar.e;
-            if (yneVar != null) {
-                yneVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            wneVar.b = false;
-        }
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : ss6.r(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

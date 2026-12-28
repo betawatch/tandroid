@@ -1,38 +1,43 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iw2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class iw2 extends ag9 {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ContactsActivity c;
 
-    public /* synthetic */ iw2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    public iw2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                break;
+    @Override // ag9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i != 1) {
+            this.b = false;
+            return;
         }
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.H && contactsActivity.y) {
+            nm.x1(contactsActivity.getParentActivity().getCurrentFocus());
+        }
+        this.b = true;
+    }
+
+    @Override // ag9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s == null || contactsActivity.H) {
+            return;
+        }
+        boolean z = i2 > 0;
+        if (i2 != 0 && this.a && (z || this.b)) {
+            contactsActivity.w = !z;
+            contactsActivity.m0();
+        }
+        this.a = true;
     }
 }

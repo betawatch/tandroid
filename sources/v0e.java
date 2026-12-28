@@ -1,31 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v0e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h1e b;
-    public final /* synthetic */ long c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ v0e(h1e h1eVar, long j, byte b) {
-        this.a = b;
-        this.b = h1eVar;
-        this.c = j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class v0e extends TLMethod {
+    public String hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return rad.a(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        h1e h1eVar = this.b;
-        switch (b) {
-            case 0:
-                h1eVar.c.put(j, 0);
-                h1eVar.getNotificationCenter().k(q28.z5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                h1eVar.o(0, j, false);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.importChatInvite";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-560905362);
+        outputSerializedData.writeString(this.hash);
     }
 }

@@ -1,23 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class mxf {
-    public static final /* synthetic */ int a = 0;
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    static {
-        mxf.class.getClassLoader();
+    public static boolean a(z68 z68Var) {
+        String n = z68Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
     }
 
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
         }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = t7f.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                ji6.l("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(z68 z68Var) {
+        int i = z68Var.b;
+        if (a(z68Var)) {
+            return;
+        }
+        z68Var.N(i);
+        throw c78.a("Expected WEBVTT. Got " + z68Var.n(StandardCharsets.UTF_8), null);
     }
 }

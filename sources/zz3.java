@@ -1,124 +1,175 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class zz3 extends View {
-    public final vmd a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public eo0 f;
+public final class zz3 extends View {
+    public vo2 a;
+    public boolean b;
+    public final int c;
+    public cn d;
+    public final a04 e;
+    public ImageReceiver f;
+    public long h;
+    public ImageReceiver n;
+    public final l61 r;
+    public boolean s;
 
-    public zz3(Context context, String str) {
+    public zz3(Context context, a04 a04Var) {
         super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.p0(an.M(22.66f));
-        this.a = new vmd(str, 14.0f, an.o());
-        Drawable e = w50.e(context, R.drawable.arrow_newchat);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+        this.c = b6f.w0;
+        this.r = new l61(this);
+        setPadding(nm.M(2.0f), nm.M(2.0f), nm.M(2.0f), nm.M(2.0f));
+        this.e = a04Var;
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize y = gk4.y(photo.sizes, an.M(48.0f), false, null, true);
-        TLRPC.PhotoSize y2 = gk4.y(photo.sizes, an.M(24.0f), false, y, false);
-        this.c.Y(mz5.i(y, photo), "24_24", mz5.i(y2, photo), "24_24", null, 0L, null, obj, 0);
+    public final void a(TLRPC.Document document, boolean z) {
+        if (this.h != (document == null ? 0L : document.id)) {
+            cn cnVar = this.d;
+            if (cnVar != null) {
+                cnVar.o(this);
+            }
+            if (document == null) {
+                this.b = false;
+                this.h = 0L;
+                this.d = null;
+                return;
+            }
+            this.b = true;
+            this.h = document.id;
+            int i = v04.B1;
+            cn l = cn.l(this.c, crh.e(z ? 1 : 16388) ? 3 : 13, document);
+            this.d = l;
+            if (this.s) {
+                l.b(this);
+            }
+        }
+    }
+
+    public float getScale() {
+        return this.r.a(0.15f);
     }
 
     @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
+    public final void invalidate() {
+        this.e.invalidate();
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.c.H();
+        this.s = true;
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.H();
+        }
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.c.J();
+        this.s = false;
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.o(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.J();
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.c;
-        boolean A = imageReceiver.A();
-        int M = an.M(19.0f) + ((int) Math.ceil(this.a.c)) + an.M(A ? 30.33f : 11.33f);
-        int M2 = an.M(24.0f);
-        int width = (getWidth() - M) / 2;
-        int height = getHeight() / 2;
-        int i = height - (M2 / 2);
-        int i2 = M + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, M2 + i);
-        rect.inset(-an.M(4.0f), -an.M(4.0f));
-        eo0 eo0Var = this.f;
-        if (eo0Var != null) {
-            eo0Var.setBounds(rect);
-            this.f.draw(canvas);
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.g0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.g(canvas);
+            return;
         }
-        if (A) {
-            float M3 = an.M(0.66f) + width;
-            float f = height;
-            float M4 = f - (an.M(22.66f) / 2.0f);
-            float M5 = an.M(23.32f) + width;
-            float M6 = (an.M(22.66f) / 2.0f) + f;
-            RectF rectF = this.e;
-            rectF.set(M3, M4, M5, M6);
-            imageReceiver.j0(rectF);
-            imageReceiver.g(canvas);
-        }
-        this.a.c(width + r2, height, 1.0f, -1, canvas);
-        int M7 = i2 - an.M(17.0f);
-        int M8 = height - an.M(6.0f);
-        int M9 = i2 - an.M(5.0f);
-        int M10 = an.M(6.0f) + height;
-        Drawable drawable = this.b;
-        drawable.setBounds(M7, M8, M9, M10);
-        drawable.draw(canvas);
-    }
-
-    public void setBlurredBackgroundDrawable(eo0 eo0Var) {
-        eo0Var.r(an.M(4.0f));
-        eo0Var.s(an.M(11.0f));
-        this.f = eo0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.b(new tj3(this, str, (byte) 24));
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
         }
     }
 
-    public void setImage(Bitmap bitmap) {
-        this.c.e0(bitmap);
-        invalidate();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
+    }
+
+    public void setDrawable(Drawable drawable) {
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.k0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.V0 = true;
+            if (this.s) {
+                imageReceiver2.H();
+            }
+        }
+        this.f.e0(drawable);
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        this.b = false;
+        if (document == null) {
+            ImageReceiver imageReceiver = this.f;
+            if (imageReceiver != null) {
+                this.h = 0L;
+                imageReceiver.f();
+                return;
+            }
+            return;
+        }
+        long j = this.h;
+        long j2 = document.id;
+        if (j != j2) {
+            this.h = j2;
+            if (this.f == null) {
+                ImageReceiver imageReceiver2 = new ImageReceiver(null);
+                this.f = imageReceiver2;
+                imageReceiver2.k0(7);
+                ImageReceiver imageReceiver3 = this.f;
+                imageReceiver3.V0 = true;
+                if (this.s) {
+                    imageReceiver3.H();
+                }
+            }
+            this.f.n0(!this.b ? this : this.e);
+            TLRPC.PhotoSize y = og4.y(document.thumbs, 90, false, null, false);
+            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
+            if (!crh.e(1)) {
+                str = str.concat("_firstframe");
+            }
+            this.f.X(yt5.b(document), str, yt5.c(y, document), "80_80", null, 0L, null, document, 0);
+        }
     }
 }

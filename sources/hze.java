@@ -1,231 +1,185 @@
 // default package
 
-import android.text.Editable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class hze implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hze extends FrameLayout implements tie {
+    public final wie a;
+    public boolean b;
+    public final eze c;
+    public final TextView d;
+    public final FrameLayout.LayoutParams e;
+    public final fze f;
+    public boolean h;
+    public final ImageView n;
+    public int r;
+    public final sn s;
 
-    public /* synthetic */ hze(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hze(Context context, wie wieVar) {
+        super(context);
+        this.r = -1;
+        this.s = new sn(this, 0L, 320L, h63.h);
+        this.a = wieVar;
+        setClipToPadding(false);
+        setPadding(nm.M(20.0f), 0, nm.M(20.0f), nm.M(16.0f));
+        eze ezeVar = new eze(this, context);
+        this.c = ezeVar;
+        yv7.i(ezeVar);
+        ezeVar.setTextSize(1, 16.0f);
+        ezeVar.setMaxLines(1);
+        ezeVar.setSingleLine();
+        ezeVar.setEllipsize(TextUtils.TruncateAt.END);
+        addView(ezeVar, nqh.c(-2.0f, -1));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        rh4.u(14.0f, 2131751384, 1, textView, null);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(17);
+        Rect rect = new Rect();
+        Paint.FontMetrics fontMetrics = textView.getPaint().getFontMetrics();
+        textView.getPaint().getTextBounds("x", 0, 1, rect);
+        float B = du2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rect.top / 2.0f);
+        int round = Math.round(Math.abs(B) * 2.0f);
+        textView.setPadding(nm.M(8.0f), B < 0.0f ? round : 0, nm.M(8.0f), B <= 0.0f ? 0 : round);
+        cxh.a(textView);
+        Paint.FontMetrics fontMetrics2 = ezeVar.getPaint().getFontMetrics();
+        ezeVar.getPaint().getTextBounds("x", 0, 1, rect);
+        addView(textView, nqh.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-(ezeVar.getIncludeFontPadding() ? fontMetrics2.top : fontMetrics2.ascent))) - nm.M(9.0f)) / nm.p), 0.0f, 0.0f));
+        fze fzeVar = new fze(context);
+        this.f = fzeVar;
+        yv7.i(fzeVar);
+        fzeVar.setTextSize(1, 16.0f);
+        fzeVar.setTextIsSelectable(true);
+        FrameLayout.LayoutParams c = nqh.c(-2.0f, -1);
+        this.e = c;
+        addView(fzeVar, c);
+        ImageView imageView = new ImageView(context);
+        this.n = imageView;
+        imageView.setImageResource(R.drawable.msg_copy);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(ki6.M0(2131751690, null));
+        cxh.a(imageView);
+        addView(imageView, nqh.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
+        imageView.setVisibility(8);
+        updateColors();
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        String str = null;
-        final byte b2 = 1;
-        Object obj = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ((nze) obj).K0();
-                break;
-            case 1:
-                final vze vzeVar = (vze) obj;
-                ArrayList arrayList = vzeVar.w;
-                arrayList.clear();
-                final String trim = editable.toString().trim();
-                Runnable runnable = vzeVar.O;
-                if (runnable != null) {
-                    an.r(runnable);
-                    vzeVar.O = null;
-                }
-                if (vzeVar.I != 0) {
-                    vzeVar.getConnectionsManager().cancelRequest(vzeVar.I, true);
-                    vzeVar.I = 0;
-                }
-                String str2 = WalletEngine2.isValidRecipientAddress(trim) ? trim : null;
-                vzeVar.y = str2;
-                if (str2 == null && trim != null && trim.length() <= 126) {
-                    String lowerCase = trim.toLowerCase(Locale.ROOT);
-                    if (lowerCase.matches("[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*\\.ton")) {
-                        str = lowerCase;
-                    }
-                }
-                vzeVar.H = str;
-                final int i = vzeVar.N + 1;
-                vzeVar.N = i;
-                vzeVar.P = !TextUtils.isEmpty(trim) && vzeVar.y == null;
-                vzeVar.x.g(null, true, false, false, false, 0L, false, 0, i);
-                y71 y71Var = vzeVar.d0;
-                if (y71Var != null) {
-                    y71Var.setEnabled(vzeVar.y != null);
-                }
-                if (!TextUtils.isEmpty(trim) && vzeVar.y == null && vzeVar.H == null) {
-                    vzeVar.r0(trim);
-                    Runnable runnable2 = new Runnable() { // from class: uze
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            vze vzeVar2 = vzeVar;
-                            switch (b4) {
-                                case 0:
-                                    vzeVar2.o0(i, trim);
-                                    break;
-                                default:
-                                    vzeVar2.O = null;
-                                    pca pcaVar = vzeVar2.x;
-                                    int i2 = i;
-                                    pcaVar.h(trim, true, false, false, false, false, 0L, false, 0, i2, 0L, new vfe(vzeVar2, i2, (byte) 7));
-                                    break;
-                            }
-                        }
-                    };
-                    vzeVar.O = runnable2;
-                    an.i3(runnable2, 300L);
-                } else {
-                    arrayList.clear();
-                    vzeVar.a.j3.O(true);
-                    final String str3 = vzeVar.H;
-                    if (str3 != null) {
-                        Runnable runnable3 = new Runnable() { // from class: uze
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b4 = b3;
-                                vze vzeVar2 = vzeVar;
-                                switch (b4) {
-                                    case 0:
-                                        vzeVar2.o0(i, str3);
-                                        break;
-                                    default:
-                                        vzeVar2.O = null;
-                                        pca pcaVar = vzeVar2.x;
-                                        int i2 = i;
-                                        pcaVar.h(str3, true, false, false, false, false, 0L, false, 0, i2, 0L, new vfe(vzeVar2, i2, (byte) 7));
-                                        break;
-                                }
-                            }
-                        };
-                        vzeVar.O = runnable3;
-                        an.i3(runnable3, 300L);
-                    }
-                }
-                vzeVar.x0(true);
-                break;
-            case 2:
-                c0f c0fVar = (c0f) obj;
-                if (c0fVar.N && !TextUtils.equals(editable, c0fVar.O)) {
-                    c0fVar.N = false;
-                }
-                c0fVar.z0();
-                break;
-            case 3:
-                p0f p0fVar = (p0f) obj;
-                if (p0fVar.w && !editable.toString().trim().toLowerCase().matches(".*\\s+.*") && p0fVar.b()) {
-                    p0fVar.setError(false);
-                }
-                p0fVar.e();
-                p0fVar.d();
-                if (p0fVar.a.hasFocus()) {
-                    p0fVar.f(editable.toString().trim().toLowerCase());
-                }
-                Runnable runnable4 = p0fVar.f;
-                if (runnable4 != null) {
-                    runnable4.run();
-                    break;
-                }
-                break;
-            default:
-                tv tvVar = (tv) obj;
-                an.U3(tvVar.N, editable.length() > 0 && tvVar.a0, true);
-                String obj2 = editable.toString();
-                o oVar = tvVar.F0;
-                String lowerCase2 = obj2.toLowerCase();
-                bs7 bs7Var = oVar.a1;
-                if (bs7Var != null) {
-                    an.r(bs7Var);
-                    oVar.a1 = null;
-                }
-                byte b4 = 7;
-                if (!TextUtils.isEmpty(lowerCase2)) {
-                    int i2 = oVar.b1 + 1;
-                    oVar.b1 = i2;
-                    if (!oVar.y0[0].e()) {
-                        bs7 bs7Var2 = new bs7((Object) oVar, (Object) lowerCase2, i2, (byte) 3);
-                        oVar.a1 = bs7Var2;
-                        an.i3(bs7Var2, 400L);
-                        break;
-                    } else {
-                        oVar.b0(true);
-                        if (oVar.y0[0].getWebView() != null) {
-                            cy0 webView = oVar.y0[0].getWebView();
-                            webView.M = new xu(oVar, b4);
-                            webView.findAllAsync(lowerCase2);
-                            oVar.f0();
-                            break;
-                        }
-                    }
-                } else {
-                    oVar.I.clear();
-                    oVar.J = lowerCase2;
-                    oVar.y0[0].c.H.clear();
-                    oVar.b0(false);
-                    boolean e = oVar.y0[0].e();
-                    m[] mVarArr = oVar.y0;
-                    if (!e) {
-                        mVarArr[0].b.n1();
-                        oVar.U(0);
-                    } else if (mVarArr[0].getWebView() != null) {
-                        cy0 webView2 = oVar.y0[0].getWebView();
-                        webView2.M = new xu(oVar, b4);
-                        webView2.findAllAsync("");
-                        oVar.f0();
-                    }
-                    oVar.b1 = -1;
-                    break;
-                }
-                break;
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.F6));
+        hashSet.add(Integer.valueOf(aje.fg));
+        hashSet.add(Integer.valueOf(aje.gg));
+        hashSet.add(Integer.valueOf(aje.xi));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth(), this.s.f(false, this.r));
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.b) {
+            View view = this.h ? this.c : this.f;
+            Paint V0 = aje.V0(this.a);
+            if (V0 == null) {
+                V0 = aje.h0;
+            }
+            Paint paint = V0;
+            if (ki6.a0) {
+                canvas.drawRect(0.0f, getMeasuredHeight() - 1, view.getRight(), getMeasuredHeight(), paint);
+            } else {
+                canvas.drawRect(view.getLeft(), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), paint);
+            }
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.r = getMeasuredHeight();
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        FrameLayout.LayoutParams layoutParams = this.e;
+        layoutParams.bottomMargin = 0;
+        super.onMeasure(makeMeasureSpec, i2);
+        if (this.n.getVisibility() == 0) {
+            Layout layout = this.f.getLayout();
+            if (layout.getLineCount() > 0 && layout.getLineRight(layout.getLineCount() - 1) > layout.getWidth() - nm.M(42.0f)) {
+                layoutParams.bottomMargin = nm.M(26.0f);
+                super.onMeasure(makeMeasureSpec, i2);
+            }
+        }
+        if (getMeasuredHeight() > this.r && !this.h) {
+            this.r = getMeasuredHeight();
+            invalidate();
+        } else {
+            int measuredHeight = getMeasuredHeight();
+            this.r = measuredHeight;
+            this.s.f(true, measuredHeight);
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public void setHandlesColor(int i) {
+        fze fzeVar = this.f;
+        if (Build.VERSION.SDK_INT < 29 || v2i.b()) {
+            return;
+        }
+        try {
+            Drawable textSelectHandleLeft = fzeVar.getTextSelectHandleLeft();
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            textSelectHandleLeft.setColorFilter(i, mode);
+            fzeVar.setTextSelectHandleLeft(textSelectHandleLeft);
+            Drawable textSelectHandle = fzeVar.getTextSelectHandle();
+            textSelectHandle.setColorFilter(i, mode);
+            fzeVar.setTextSelectHandle(textSelectHandle);
+            Drawable textSelectHandleRight = fzeVar.getTextSelectHandleRight();
+            textSelectHandleRight.setColorFilter(i, mode);
+            fzeVar.setTextSelectHandleRight(textSelectHandleRight);
+        } catch (Exception unused) {
+        }
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void h(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void i(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void j(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // tie
+    public final void updateColors() {
+        int i = aje.A6;
+        wie wieVar = this.a;
+        this.c.setTextColor(aje.u0(i, wieVar));
+        int i2 = aje.F6;
+        int u0 = aje.u0(i2, wieVar);
+        TextView textView = this.d;
+        textView.setTextColor(u0);
+        textView.setBackground(aje.Z(nm.M(9.0f), aje.q1(0.1f, aje.u0(i2, wieVar))));
+        int u02 = aje.u0(i, wieVar);
+        fze fzeVar = this.f;
+        fzeVar.setTextColor(u02);
+        fzeVar.setLinkTextColor(aje.u0(i2, wieVar));
+        fzeVar.setHighlightColor(aje.u0(aje.fg, wieVar));
+        setHandlesColor(aje.u0(aje.gg, wieVar));
+        int i3 = aje.xi;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(aje.u0(i3, wieVar), PorterDuff.Mode.SRC_IN);
+        ImageView imageView = this.n;
+        imageView.setColorFilter(porterDuffColorFilter);
+        imageView.setBackground(aje.d0(aje.q1(0.1f, aje.u0(i3, wieVar)), 1, -1));
     }
 }

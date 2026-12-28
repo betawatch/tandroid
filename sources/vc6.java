@@ -1,85 +1,184 @@
 // default package
 
+import android.graphics.RectF;
+import android.os.Bundle;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vc6 implements RequestDelegate {
+public final /* synthetic */ class vc6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ fc6 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+    public final /* synthetic */ ProfileActivity b;
 
-    public /* synthetic */ vc6(LaunchActivity launchActivity, fc6 fc6Var, int i, TL_account.authorizationForm authorizationform, uqc uqcVar, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = fc6Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = uqcVar;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
+    public /* synthetic */ vc6(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        i09 i09Var;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
+        byte b2 = 1;
+        byte b3 = 0;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.I1;
-                an.h3(new y02(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (uqc) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
-                break;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                uqc uqcVar = (uqc) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.I1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                fc6 fc6Var = this.d;
-                if (authorizationform == null) {
-                    an.h3(new a56((Object) launchActivity, (Object) fc6Var, (Object) tL_error, (byte) 9));
-                    break;
-                } else {
-                    hrc hrcVar = new hrc();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(hrcVar, new vc6(launchActivity, fc6Var, i, authorizationform, uqcVar, str2, str3, str4));
+                my8 my8Var = profileActivity.R;
+                if (my8Var != null) {
+                    my8Var.m1(14);
+                    profileActivity.H3(false);
                     break;
                 }
+                break;
+            case 1:
+                my8 my8Var2 = profileActivity.R;
+                if (my8Var2 != null) {
+                    my8Var2.m1(14);
+                    profileActivity.H3(false);
+                    break;
+                }
+                break;
+            case 2:
+                nm.i3(new vc6(profileActivity, b3), 200L);
+                break;
+            case 3:
+                nm.i3(new vc6(profileActivity, b2), 200L);
+                break;
+            case 4:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.H3(true);
+                break;
+            case 5:
+                RectF rectF2 = ProfileActivity.o7;
+                rzc rzcVar = profileActivity.z2;
+                if (rzcVar != null) {
+                    nm.g(xa7.i0(rzcVar.note, false));
+                    u41.b0(profileActivity).i(ki6.M0(2131743643, null)).j();
+                    break;
+                }
+                break;
+            case 6:
+                RectF rectF3 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", profileActivity.h1);
+                bundle.putBoolean("focus_notes", true);
+                profileActivity.presentFragment(new bw2(bundle, profileActivity.D0));
+                break;
+            case 7:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.presentFragment(yv1.ra(profileActivity.h1));
+                break;
+            case 8:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.A3(false);
+                break;
+            case 9:
+                RectF rectF6 = ProfileActivity.o7;
+                profileActivity.presentFragment(new UserInfoActivity());
+                break;
+            case 10:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.A3(true);
+                break;
+            case 11:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.presentFragment(new q28());
+                break;
+            case 12:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.presentFragment(new pj6());
+                break;
+            case 13:
+                RectF rectF10 = ProfileActivity.o7;
+                profileActivity.presentFragment(new mg1(null));
+                break;
+            case 14:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.presentFragment(new UserInfoActivity());
+                break;
+            case 15:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.presentFragment(new v8(3));
+                break;
+            case 16:
+                RectF rectF13 = ProfileActivity.o7;
+                ai0 ai0Var = new ai0();
+                ai0Var.a = true;
+                profileActivity.showAsSheet(new PrivacyControlActivity(11, false), ai0Var);
+                break;
+            case 17:
+                RectF rectF14 = ProfileActivity.o7;
+                profileActivity.k3(true);
+                if (profileActivity.n2.isRunning()) {
+                    profileActivity.n2.cancel();
+                }
+                profileActivity.L3(1.0f);
+                break;
+            case 18:
+                RectF rectF15 = ProfileActivity.o7;
+                profileActivity.N5.setVisibility(8);
+                break;
+            case 19:
+                RectF rectF16 = ProfileActivity.o7;
+                profileActivity.w4(false, false);
+                break;
+            case 20:
+                RectF rectF17 = ProfileActivity.o7;
+                profileActivity.a2();
+                break;
+            case 21:
+                RectF rectF18 = ProfileActivity.o7;
+                my8 my8Var3 = profileActivity.R;
+                if (my8Var3 != null) {
+                    my8Var3.T1(true);
+                    profileActivity.R.H1();
+                    break;
+                }
+                break;
+            case 22:
+                RectF rectF19 = ProfileActivity.o7;
+                if (!profileActivity.a.g0() && (i09Var = profileActivity.d) != null) {
+                    i09Var.f();
+                    break;
+                }
+                break;
+            case 23:
+                RectF rectF20 = ProfileActivity.o7;
+                gj7 messagesController = profileActivity.getMessagesController();
+                long a = profileActivity.a();
+                messagesController.getClass();
+                qbe qbeVar = new qbe();
+                qbeVar.id.add(messagesController.s1(a));
+                ConnectionsManager.getInstance(messagesController.currentAccount).sendRequest(qbeVar, new ld7(messagesController, (byte) 4));
+                break;
+            case 24:
+                RectF rectF21 = ProfileActivity.o7;
+                profileActivity.M1();
+                break;
+            case 25:
+                RectF rectF22 = ProfileActivity.o7;
+                profileActivity.w4(false, false);
+                break;
+            case 26:
+                RectF rectF23 = ProfileActivity.o7;
+                profileActivity.c3();
+                break;
+            case 27:
+                RectF rectF24 = ProfileActivity.o7;
+                profileActivity.getSendMessagesHelper().q0(tfa.c("/start", profileActivity.h1, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
             default:
-                String str6 = LaunchActivity.I1;
-                an.h3(new y02(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
+                RectF rectF25 = ProfileActivity.o7;
+                profileActivity.getClass();
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                bundle2.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new i89(bundle2));
                 break;
         }
-    }
-
-    public /* synthetic */ vc6(LaunchActivity launchActivity, int[] iArr, int i, fc6 fc6Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = fc6Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
     }
 }

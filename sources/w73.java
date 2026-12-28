@@ -1,25 +1,55 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class w73 extends c4 {
-    public static final Parcelable.Creator<w73> CREATOR = new z51((byte) 14);
-    public final Bundle a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class w73 extends x73 {
+    public final /* synthetic */ byte g;
 
-    public w73(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public w73() {
+        this.g = (byte) 0;
+        this.b.put(aje.X5, -14537933);
+        this.b.put(aje.b5, -14537933);
+        this.b.put(aje.U6, -13616313);
+        this.b.put(aje.Y6, -14142917);
+        this.b.put(aje.Z6, -8090220);
+        this.b.put(aje.Li, -14142917);
+        this.b.put(aje.A8, -13616313);
+        this.b.put(aje.B8, -14733761);
+        this.b.put(aje.z8, -1);
+        this.b.put(aje.y8, -1);
+        this.b.put(aje.oj, -231982259);
+        this.b.put(aje.p6, -11683585);
+        this.b.put(aje.o6, -10637330);
+        this.b.put(aje.Q6, -12692893);
+        this.b.put(aje.c7, -15033089);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = s4h.r(parcel, 20293);
-        s4h.b(parcel, 1, this.a);
-        s4h.s(parcel, r);
+    @Override // x73
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
+        switch (b) {
+            case 1:
+                sparseIntArray.put(aje.X6, 352321535);
+                break;
+            case 2:
+                sparseIntArray.append(aje.b5, -14671840);
+                break;
+            case 3:
+                int i = aje.U6;
+                int i2 = aje.b5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(aje.X6, -15264235);
+                sparseIntArray.put(aje.Ie, aje.q1(0.45f, -1));
+                sparseIntArray.put(aje.c5, 352321535);
+                sparseIntArray.put(aje.tf, h(i2));
+                break;
+        }
+    }
+
+    public /* synthetic */ w73(byte b) {
+        this.g = b;
     }
 }

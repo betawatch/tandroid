@@ -1,46 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zv3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final eqd c;
-    public final dqd d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class zv3 {
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final SparseArray j;
 
-    public zv3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        eqd Q0 = fqd.Q0(fqd.p0(themeSettings));
-        this.c = Q0;
-        Q0.getClass();
-        dqd dqdVar = new dqd();
-        eqd.g(dqdVar, themeSettings);
-        dqdVar.b = Q0;
-        this.d = dqdVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (!(wallPaper instanceof TLRPC.TL_wallPaper)) {
-            this.id = -2147483648L;
-            this.dc_id = TLObject.FLAG_31;
-            return;
-        }
-        TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-        this.b = document;
-        this.id = document.id;
-        this.access_hash = document.access_hash;
-        this.file_reference = document.file_reference;
-        this.user_id = document.user_id;
-        this.date = document.date;
-        this.file_name = document.file_name;
-        this.mime_type = document.mime_type;
-        this.size = document.size;
-        this.thumbs = document.thumbs;
-        this.version = document.version;
-        this.dc_id = document.dc_id;
-        this.key = document.key;
-        this.iv = document.iv;
-        this.attributes = document.attributes;
+    public zv3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = sparseArray;
     }
 }

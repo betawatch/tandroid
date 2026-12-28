@@ -1,41 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wj4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk4 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class wj4 extends vo {
+    public final Paint s;
+    public final /* synthetic */ xj4 w;
 
-    public /* synthetic */ wj4(gk4 gk4Var, String str, byte b) {
-        this.a = b;
-        this.b = gk4Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wj4(xj4 xj4Var, Context context) {
+        super(context, false, true, true);
+        this.w = xj4Var;
+        this.s = new Paint(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 7;
-        switch (this.a) {
-            case 0:
-                gk4 gk4Var = this.b;
-                qj4 qj4Var = (qj4) gk4Var.w.remove(this.c);
-                if (qj4Var != null && ((ArrayList) qj4Var.f1.d).remove(qj4Var)) {
-                    Utilities.d.b(new gj4(qj4Var, b));
-                    break;
-                }
-                break;
-            default:
-                gk4 gk4Var2 = this.b;
-                qj4 qj4Var2 = (qj4) gk4Var2.w.remove(this.c);
-                if (qj4Var2 != null && ((ArrayList) qj4Var2.f1.d).remove(qj4Var2)) {
-                    Utilities.d.b(new gj4(qj4Var2, b));
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        xj4 xj4Var = this.w;
+        int a = xj4Var.x.a(xj4Var.w, false);
+        setTextColor(a);
+        int q1 = aje.q1(aje.I.o() ? 0.2f : 0.1f, a);
+        Paint paint = this.s;
+        paint.setColor(q1);
+        RectF rectF = nm.P;
+        rectF.set((getWidth() - getDrawable().c()) - nm.O(9.32f), (getHeight() - nm.O(14.66f)) / 2.0f, getWidth(), (nm.O(14.66f) + getHeight()) / 2.0f);
+        canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
+        super.dispatchDraw(canvas);
     }
 }

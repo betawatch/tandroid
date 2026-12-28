@@ -1,59 +1,115 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class owa {
-    public yd9 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final nwa d;
 
-    public owa(yd9 yd9Var) {
-        this.a = yd9Var;
+    public owa(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : k20.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        nwa nwaVar = new nwa(runnable);
+        this.d = nwaVar;
+        spatializer.addOnSpatializerStateChangedListener(new k60(handler, (byte) 0), nwaVar);
     }
 
-    public static owa a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        kj6 a = yd9.a();
-        String readString = serializedData.readString(false);
-        if (readString == null) {
-            readString = "";
+    public final boolean a(n10 n10Var, dt4 dt4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
         }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        a.f = readString4 != null ? readString4 : "";
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
+        String str = dt4Var.t;
+        int i2 = dt4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
         } else {
-            j = 0;
-            j2 = 0;
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
+            }
+            i = i2;
         }
-        if (i >= 3) {
-            a.o(yd9.f(serializedData.readInt32(false)));
-        } else {
-            a.o(TextUtils.isEmpty(readString4) ? 1 : 2);
+        int i3 = dt4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = t7f.v(i);
         }
-        owa owaVar = new owa(a.c());
-        owaVar.e = j2;
-        owaVar.b = j;
-        owaVar.d = j > 0;
-        return owaVar;
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = dt4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(n10Var.b(), channelMask.build());
+    }
+
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            xr4 xr4Var = dv5.b;
+            return oh9.e;
+        }
+        if (Build.VERSION.SDK_INT < 36) {
+            return dv5.u(Integer.valueOf(yv7.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
+    }
+
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
+    }
+
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
+    }
+
+    public final void e() {
+        nwa nwaVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (nwaVar = this.d) == null || (handler = this.c) == null) {
+            return;
+        }
+        spatializer.removeOnSpatializerStateChangedListener(nwaVar);
+        handler.removeCallbacksAndMessages(null);
     }
 }

@@ -1,27 +1,67 @@
 // default package
 
-import android.text.Editable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h04 implements ege {
-    public final /* synthetic */ n04 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public final class h04 extends q24 {
+    public final /* synthetic */ k04 j0;
 
-    public /* synthetic */ h04(n04 n04Var, int i, int i2) {
-        this.a = n04Var;
-        this.b = i;
-        this.c = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h04(k04 k04Var, Context context, wie wieVar) {
+        super(context, wieVar, false, false, false, true, 0, null, aje.u0(aje.p6, wieVar), false);
+        this.j0 = k04Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        n04 n04Var = this.a;
-        Editable text = n04Var.getText();
-        int i = this.b;
-        text.replace(i, this.c, charSequence);
-        n04Var.setSelection(i, charSequence.length() + i);
+    @Override // q24
+    public final boolean h(int i) {
+        int i2;
+        int paddingTop;
+        n04 n04Var;
+        k04 k04Var = this.j0;
+        a04 a04Var = k04Var.b;
+        j04 j04Var = k04Var.c;
+        o04 o04Var = k04Var.f;
+        int i3 = 0;
+        if (this.d) {
+            return false;
+        }
+        if (o04Var != null && (n04Var = o04Var.h) != null) {
+            if (n04Var.getSelectedCategory() != null) {
+                int i4 = a04.r3;
+                a04Var.I1(0, 0);
+                o04Var.h.R1(null);
+            }
+            o04Var.h.P1();
+            o04Var.b();
+        }
+        if (j04Var != null) {
+            j04Var.D(null);
+        }
+        while (true) {
+            if (i3 >= j04Var.H.size()) {
+                i2 = -1;
+                break;
+            }
+            i2 = j04Var.H.keyAt(i3);
+            if (j04Var.H.valueAt(i3) == i) {
+                break;
+            }
+            i3++;
+        }
+        if (i2 >= 0) {
+            float f = k04Var.n;
+            if (f >= 0.0f) {
+                paddingTop = a04Var.getPaddingTop();
+            } else {
+                f = k04Var.b();
+                k04Var.n = f;
+                paddingTop = a04Var.getPaddingTop();
+            }
+            int M = ((int) (f + paddingTop)) - nm.M(102.0f);
+            int i5 = a04.r3;
+            a04Var.I1(i2, M);
+        }
+        return true;
     }
 }

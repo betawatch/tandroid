@@ -1,81 +1,83 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import j$.time.LocalDate;
+import j$.time.ZoneOffset;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xf implements Runnable {
+public final /* synthetic */ class xf implements sy7, mn0, ve9, we6, nv2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ege e;
-    public final /* synthetic */ long f;
 
-    public /* synthetic */ xf(int i, long j, long j2, ege egeVar, long j3, byte b) {
+    public /* synthetic */ xf(int i, byte b) {
         this.a = b;
         this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = egeVar;
-        this.f = j3;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0070  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        bqd ta3Var;
-        switch (this.a) {
-            case 0:
-                int i = this.b;
-                long j = tfb.v(i, false).m().amount;
-                long j2 = this.c;
-                ege egeVar = this.e;
-                long j3 = this.f;
-                if (j >= j2) {
-                    egeVar.a(Long.valueOf(j3));
-                    break;
-                } else {
-                    Activity v0 = an.v0();
-                    e T = LaunchActivity.T();
-                    if (!PhotoViewer.s0().W0()) {
-                        if (T == null) {
-                            ta3Var = null;
-                        } else if (!T.hasShownSheet()) {
-                            ta3Var = T.getResourceProvider();
-                        }
-                        bqd bqdVar = ta3Var;
-                        if (v0 == null) {
-                            long j4 = this.d;
-                            new mhb(v0, bqdVar, j2, 13, cm3.r(i, j4), new qg(egeVar, j3, (byte) 0), j4).show();
-                            break;
-                        }
-                    }
-                    ta3Var = new ta3();
-                    bqd bqdVar2 = ta3Var;
-                    if (v0 == null) {
-                    }
-                }
+    @Override // nv2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        ap8 ap8Var = (ap8) obj;
+        switch (b) {
+            case 7:
+                ap8Var.e0(i);
+                break;
+            case 8:
+                ap8Var.K(i);
+                break;
+            case 9:
+                ap8Var.n0(i);
                 break;
             default:
-                int i2 = this.b;
-                xf xfVar = new xf(i2, this.c, this.d, this.e, this.f, (byte) 0);
-                if (!tfb.v(i2, false).e) {
-                    tfb v = tfb.v(i2, false);
-                    v.e = false;
-                    v.n(xfVar, false, true);
-                    v.e = true;
-                    break;
-                } else {
-                    xfVar.run();
-                    break;
-                }
+                ap8Var.I0(i);
+                break;
         }
+    }
+
+    @Override // sy7
+    public final String b(int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
+            default:
+                if (i == 0) {
+                    return ki6.M0(2131748170, null);
+                }
+                LocalDate plusDays = LocalDate.now().plusDays(i);
+                int year = plusDays.getYear();
+                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
+                if (year != i2) {
+                    return ki6.D0().x0().format(epochMilli);
+                }
+                return ki6.D0().z0().format(epochMilli) + ", " + ki6.D0().v0().format(epochMilli);
+        }
+    }
+
+    @Override // mn0
+    public final int e(wie wieVar, boolean z) {
+        return ksg.n(crh.e(262144) ? 0.85f : 0.8f, aje.u0(this.b, wieVar), aje.u0(aje.X5, wieVar));
+    }
+
+    @Override // we6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        no8 no8Var = (no8) obj;
+        switch (b) {
+            case 4:
+                no8Var.g(i);
+                break;
+            default:
+                no8Var.c(i);
+                break;
+        }
+    }
+
+    @Override // ve9
+    public final int run() {
+        return this.b;
     }
 }

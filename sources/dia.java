@@ -1,27 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dia implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e10 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ dia(e10 e10Var, byte b) {
-        this.a = b;
-        this.b = e10Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class dia extends vy2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ eia b;
+    public int c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dia(eia eiaVar, vy2 vy2Var) {
+        super(vy2Var);
+        this.b = eiaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e10 e10Var = this.b;
-        switch (b) {
-            case 0:
-                an.J3(((hha) e10Var.j2).h);
-                break;
-            default:
-                e10Var.requestFocus();
-                break;
-        }
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

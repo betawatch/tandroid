@@ -2,96 +2,108 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
 public final class khb extends FrameLayout {
-    public final bqd a;
-    public final Drawable b;
-    public final Drawable c;
-    public final TextView d;
-    public final ip e;
-    public SpannableString f;
-    public boolean h;
-    public int n;
-    public final go r;
+    public final sn a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ cib d;
 
-    public khb(Context context, bqd bqdVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public khb(cib cibVar, Context context) {
         super(context);
-        this.r = new go(this, 0L, 500L, c93.h);
-        this.a = bqdVar;
-        Drawable e = w50.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        hrd.x(this, e, fqd.b5, bqdVar, PorterDuff.Mode.SRC_IN);
-        this.c = w50.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.d = textView;
-        g09.w(textView, 1, 15.0f);
-        hrd.X(textView, fqd.A6, bqdVar);
-        addView(textView, hyg.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
-        ip ipVar = new ip(context, false, false, false);
-        this.e = ipVar;
-        ipVar.setTextSize(an.M(15.0f));
-        hrd.U(ipVar, fqd.t6, bqdVar);
-        ipVar.setGravity(oo6.a0 ? 3 : 5);
-        addView(ipVar, hyg.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+        this.d = cibVar;
+        this.a = new sn(250L, this, h63.h);
+        this.c = new Path();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float f = this.r.f(false, this.n);
-        float f2 = oo6.a0 ? -1.0f : 1.0f;
-        float M = an.M(24.0f);
-        float M2 = an.M(24.0f);
-        float M3 = an.M(2.5f);
-        float width = oo6.a0 ? (getWidth() - an.M(19.0f)) - M : an.M(19.0f);
-        int ceil = (int) Math.ceil(f);
-        while (true) {
-            ceil--;
-            if (ceil < 0) {
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float paddingTop;
+        float y;
+        cib cibVar = this.d;
+        View[] viewPages = cibVar.k1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int i = 0;
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                xhb xhbVar = (xhb) view;
+                float i2 = Utilities.i(1.0f - Math.abs(xhbVar.getTranslationX() / xhbVar.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                kf9 kf9Var = xhbVar.f;
+                FrameLayout frameLayout = xhbVar.e;
+                tb6 tb6Var = xhbVar.h;
+                float f3 = (tb6Var.t || xhbVar.a == 0) ? nm.q.y : f;
+                for (int i3 = 0; i3 < kf9Var.getChildCount(); i3++) {
+                    View childAt = kf9Var.getChildAt(i3);
+                    if (!tb6Var.t) {
+                        if (xhbVar.a != 0) {
+                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                                y = childAt.getTranslationY();
+                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                                paddingTop = frameLayout.getPaddingTop();
+                                y = childAt.getY();
+                            }
+                            f3 = y + paddingTop;
+                            break;
+                        }
+                        if (!(childAt instanceof whb)) {
+                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
+                        }
+                    } else {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f3) {
+                            f3 = nm.V1(f3, y2, alpha);
+                        }
+                    }
+                }
+                this.b = (f3 * i2) + f2;
+                if (xhbVar.getVisibility() == 0) {
+                    xhbVar.k();
+                }
             }
-            float i = Utilities.i(f - ceil, 1.0f, 0.0f);
-            float f3 = (((ceil - 1) - (1.0f - i)) * M3 * f2) + width;
-            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
-            int i2 = (int) f3;
-            int i3 = (int) measuredHeight;
-            int i4 = (int) (f3 + M);
-            int i5 = (int) (measuredHeight + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
+            i++;
+            f = 0.0f;
         }
-        if (this.h) {
-            bqd bqdVar = this.a;
-            Paint c = bqdVar != null ? bqdVar.c("paintDivider") : null;
-            if (c == null) {
-                c = fqd.h0;
-            }
-            canvas.drawRect(oo6.a0 ? 0.0f : an.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(22.0f) : 0), getMeasuredHeight(), c);
+        float f4 = this.a.f(false, this.b <= ((float) nm.m) ? 1.0f : 0.0f);
+        float max = Math.max(nm.m, this.b) - (nm.m * f4);
+        this.b = max;
+        RectF rectF = nm.P;
+        rectF.set(cibVar.v0, max, getWidth() - cibVar.v0, nm.M(8.0f) + getHeight());
+        float Y1 = nm.Y1(f4, nm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, cibVar.K1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        this.d.dismiss();
+        return true;
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(48.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

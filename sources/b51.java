@@ -1,32 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.TextView;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class b51 extends k41 {
-    public final vg0 a;
-    public final TextView b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class b51 {
+    public static final int b = h71.a;
+    public final w41 a;
 
-    public b51(Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        vg0 vg0Var = new vg0(getContext());
-        this.a = vg0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(vg0Var, hyg.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, an.M(8.0f), 0, an.M(8.0f));
-        hrd.X(textView, fqd.qj, bqdVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, hyg.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public b51(byte[] bArr) {
+        bv5 p = dv5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = t7f.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new w41(p.g());
     }
 
-    @Override // t41
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(c51.g);
+        if (binder != null) {
+            try {
+                dv5 a = w41.a(binder);
+                if (a.isEmpty()) {
+                    return t7f.b;
+                }
+                byte[] byteArray = ((Bundle) pph.c(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                cdg.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
+        }
+        return null;
     }
 }

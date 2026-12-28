@@ -1,21 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class sg9 {
-    public final long[] a = new long[TLObject.FLAG_12];
-    public final boolean[] b = new boolean[TLObject.FLAG_12];
-    public final float[] c = new float[TLObject.FLAG_12];
-    public final float[] d = new float[TLObject.FLAG_12];
-    public final float[] e = new float[TLObject.FLAG_12];
-    public final float[] f = new float[TLObject.FLAG_12];
-    public final float[] g = new float[TLObject.FLAG_12];
-    public final float[] h = new float[TLObject.FLAG_12];
-    public final float[] i = new float[TLObject.FLAG_12];
-    public final float[] j = new float[TLObject.FLAG_12];
-    public final int[] k = new int[TLObject.FLAG_12];
-    public final int[] l = new int[TLObject.FLAG_12];
-    public int m;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class sg9 implements Serializable {
+    public int a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

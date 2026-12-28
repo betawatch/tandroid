@@ -1,35 +1,36 @@
 // default package
 
+import android.app.Notification;
+import android.app.PictureInPictureParams;
 import android.content.Context;
-import java.util.ArrayList;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.FilesMigrationService;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ml {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
-
-    public ml(o98 o98Var) {
-        vt7 vt7Var = new vt7();
-        yn2 yn2Var = new yn2((byte) 29);
-        this.c = vt7Var;
-        this.b = new ArrayList();
-        this.a = yn2Var;
-        o98Var.a(new vh(this));
+public abstract /* synthetic */ class ml {
+    public static /* synthetic */ Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            grf.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
-        }
+    public static /* synthetic */ Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
+        return new Notification.Builder(filesMigrationService, str);
     }
 
-    public /* synthetic */ ml(Object obj) {
-        this.b = obj;
+    public static /* synthetic */ PictureInPictureParams.Builder c() {
+        return new PictureInPictureParams.Builder();
+    }
+
+    public static /* synthetic */ SurfaceTexture d() {
+        return new SurfaceTexture(false);
+    }
+
+    public static /* synthetic */ void e() {
+    }
+
+    public static /* synthetic */ void f() {
+    }
+
+    public static /* synthetic */ void g() {
     }
 }

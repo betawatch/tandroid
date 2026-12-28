@@ -1,162 +1,91 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zhe extends TextureView implements TextureView.SurfaceTextureListener {
-    public cke a;
-    public co4 b;
-    public final nm9 c;
-    public int d;
-    public int e;
-    public uqb f;
-    public yhe h;
-    public int n;
-    public int r;
-    public po0 s;
+public final class zhe {
+    public final Bitmap a;
+    public int b;
 
-    public zhe(cke ckeVar, Context context) {
-        super(context);
-        this.c = new nm9();
-        this.a = ckeVar;
-        setSurfaceTextureListener(this);
+    public zhe(Bitmap bitmap) {
+        this.a = bitmap;
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        nm9 nm9Var = this.c;
-        nm9Var.a = f;
-        nm9Var.b = f2;
-        nm9Var.c = f3;
-        nm9Var.d = f4;
+    public static int b(uua uuaVar) {
+        int i = (int) uuaVar.a;
+        int i2 = (int) uuaVar.b;
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i3 = iArr[0];
+        GLES20.glBindTexture(3553, i3);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+        return i3;
     }
 
-    public Bitmap getUiBlurBitmap() {
-        uo0 uo0Var;
-        co4 co4Var = this.b;
-        if (co4Var == null || (uo0Var = co4Var.M) == null) {
-            return null;
-        }
-        synchronized (uo0Var.n) {
-            if (uo0Var.q) {
-                return uo0Var.p;
+    public final void a(boolean z) {
+        Bitmap bitmap;
+        int i = this.b;
+        if (i != 0) {
+            GLES20.glDeleteTextures(1, new int[]{i}, 0);
+            this.b = 0;
+            if (!z || (bitmap = this.a) == null || bitmap.isRecycled()) {
+                return;
             }
-            return null;
+            bitmap.recycle();
         }
     }
 
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b != null || surfaceTexture == null || this.a == null) {
-            return;
+    public final int c() {
+        int i = this.b;
+        if (i != 0) {
+            return i;
         }
-        co4 co4Var = new co4(surfaceTexture, new tjd((Object) this, (byte) 21), this.f, this.s, i, i2);
-        this.b = co4Var;
-        co4Var.f(this.n, this.r);
-        co4 co4Var2 = this.b;
-        po0 po0Var = this.s;
-        uo0 uo0Var = co4Var2.M;
-        if (uo0Var != null) {
-            po0 po0Var2 = uo0Var.t;
-            if (po0Var2 != null && po0Var2.m != null) {
-                po0Var2.m = null;
+        Bitmap bitmap = this.a;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return 0;
+        }
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i2 = iArr[0];
+        this.b = i2;
+        GLES20.glBindTexture(3553, i2);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        try {
+            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
+        } catch (Exception e) {
+            tg4.g(e, true);
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i3 = width * height;
+            int[] iArr2 = new int[i3];
+            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr2[i4];
+                iArr2[i4] = (i5 & (-16711936)) | ((i5 & yv7.d4) << 16) | ((i5 >> 16) & yv7.d4);
             }
-            uo0Var.t = po0Var;
-            if (po0Var != null && po0Var.m != uo0Var) {
-                po0Var.m = uo0Var;
-                po0Var.d();
-            }
+            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
         }
-        int i4 = this.d;
-        byte b = 0;
-        if (i4 != 0 && (i3 = this.e) != 0) {
-            co4 co4Var3 = this.b;
-            co4Var3.getClass();
-            co4Var3.postRunnable(new zn4(co4Var3, i4, i3, b));
+        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
+            int pixel = bitmap.getPixel(0, 0);
+            int i6 = ((-16711936) & pixel) | ((pixel & yv7.d4) << 16) | ((pixel >> 16) & yv7.d4);
+            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
+            allocateDirect.putInt(i6).position(0);
+            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
         }
-        this.b.b(true, true, false);
-        yhe yheVar = this.h;
-        if (yheVar != null) {
-            yheVar.a(this.b);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        co4 co4Var = this.b;
-        if (co4Var == null) {
-            return true;
-        }
-        co4Var.postRunnable(new ao4(co4Var, (byte) 0));
-        this.b = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        co4 co4Var = this.b;
-        if (co4Var != null) {
-            co4Var.postRunnable(new zn4(co4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new u6e(this, (byte) 11));
-        }
-    }
-
-    public void setDelegate(yhe yheVar) {
-        this.h = yheVar;
-        co4 co4Var = this.b;
-        if (co4Var != null) {
-            if (yheVar == null) {
-                co4Var.c(null);
-            } else {
-                yheVar.a(co4Var);
-            }
-        }
-    }
-
-    public void setHDRInfo(uqb uqbVar) {
-        this.f = uqbVar;
-        co4 co4Var = this.b;
-        if (co4Var != null) {
-            co4Var.postRunnable(new dn4(co4Var, uqbVar, (byte) 5));
-        }
-    }
-
-    @Override // android.view.TextureView
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        co4 co4Var = this.b;
-        if (co4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            uo0 uo0Var = co4Var.M;
-            if (uo0Var != null) {
-                Matrix matrix2 = uo0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                uo0Var.c(matrix2);
-                co4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        s1i.a();
+        return this.b;
     }
 }

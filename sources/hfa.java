@@ -1,51 +1,154 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class hfa extends FrameLayout {
-    private final Path a;
-    public final /* synthetic */ jfa b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class hfa {
+    public ArrayList A;
+    public ArrayList B;
+    public ArrayList C;
+    public ArrayList D;
+    public HashMap E;
+    public long F;
+    public int G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public Object K;
+    public final /* synthetic */ vfa L;
+    public final long a;
+    public ArrayList b;
+    public TLMethod c;
+    public TLObject d;
+    public byte e;
+    public String f;
+    public TLRPC.PhotoSize g;
+    public TLObject h;
+    public TLRPC.PhotoSize i;
+    public p3c j;
+    public boolean k;
+    public String l;
+    public xa7 m;
+    public TLRPC.EncryptedChat n;
+    public daf o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean[] s;
+    public TLRPC.InputMedia t;
+    public ArrayList u;
+    public ArrayList v;
+    public ArrayList w;
+    public ArrayList x;
+    public ArrayList y;
+    public ArrayList z;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hfa(jfa jfaVar, Activity activity) {
-        super(activity);
-        this.b = jfaVar;
-        this.a = new Path();
+    public hfa(vfa vfaVar, long j) {
+        this.L = vfaVar;
+        this.a = j;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        jfa jfaVar = this.b;
-        RectF rectF = jfaVar.V;
-        if (view == jfaVar.R || view == jfaVar.y) {
-            canvas.save();
-            canvas.clipRect(0.0f, an.V1(jfaVar.Y, 0.0f, jfaVar.s), getWidth(), an.V1(jfaVar.Z, getHeight(), jfaVar.s));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    public final void a(TLMethod tLMethod, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, hfa hfaVar, boolean z) {
+        ifa ifaVar = new ifa();
+        ifaVar.a = tLMethod;
+        ifaVar.c = arrayList;
+        ifaVar.e = arrayList2;
+        ifaVar.g = hfaVar;
+        ifaVar.f = arrayList3;
+        ifaVar.i = z;
+        ArrayList arrayList4 = this.b;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            this.b = arrayList4;
         }
-        if (view != jfaVar.T) {
-            return super.drawChild(canvas, view, j);
+        arrayList4.add(ifaVar);
+    }
+
+    public final void b(long j) {
+        this.e = (byte) 4;
+        this.F = j;
+        this.x = new ArrayList();
+        this.z = new ArrayList();
+        this.A = new ArrayList();
+        this.B = new ArrayList();
+        this.y = new ArrayList();
+        this.E = new HashMap();
+        this.u = new ArrayList();
+        this.v = new ArrayList();
+        this.w = new ArrayList();
+        this.C = new ArrayList();
+        this.D = new ArrayList();
+    }
+
+    public final void c() {
+        byte b = this.e;
+        int i = yv7.L;
+        vfa vfaVar = this.L;
+        if (b == 4) {
+            for (int i2 = 0; i2 < this.x.size(); i2++) {
+                xa7 xa7Var = (xa7) this.x.get(i2);
+                vfaVar.getMessagesStorage().R0(xa7Var.r1 ? 1 : 0, xa7Var.k);
+                TLRPC.Message message = xa7Var.k;
+                message.send_state = 2;
+                message.errorAllowedPriceStars = 0L;
+                message.errorNewPriceStars = 0L;
+                vfaVar.getNotificationCenter().k(i, Integer.valueOf(xa7Var.j1()));
+                vfaVar.c0(xa7Var.j1());
+                vfaVar.i0(xa7Var.j1(), this.H);
+            }
+            vfaVar.a.remove("group_" + this.F);
+        } else {
+            xl7 messagesStorage = vfaVar.getMessagesStorage();
+            xa7 xa7Var2 = this.m;
+            messagesStorage.R0(xa7Var2.r1 ? 1 : 0, xa7Var2.k);
+            TLRPC.Message message2 = this.m.k;
+            message2.send_state = 2;
+            message2.errorAllowedPriceStars = 0L;
+            message2.errorNewPriceStars = 0L;
+            vfaVar.getNotificationCenter().k(i, Integer.valueOf(this.m.j1()));
+            vfaVar.c0(this.m.j1());
+            vfaVar.i0(this.m.j1(), this.H);
         }
-        canvas.save();
-        if (jfaVar.X == null) {
-            this.a.rewind();
-            this.a.addCircle(rectF.centerX() + jfaVar.R.getX(), rectF.centerY() + jfaVar.R.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-            canvas.clipPath(this.a);
+        d();
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.b;
+        if (arrayList != null) {
+            byte b = this.e;
+            if (b == 4 || b == 0) {
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    ifa ifaVar = (ifa) this.b.get(i);
+                    TLMethod tLMethod = ifaVar.a;
+                    boolean z = tLMethod instanceof TLRPC.TL_messages_sendEncryptedMultiMedia;
+                    vfa vfaVar = this.L;
+                    if (z) {
+                        vfaVar.getSecretChatHelper().k((TLRPC.TL_messages_sendEncryptedMultiMedia) ifaVar.a, this);
+                    } else if (tLMethod instanceof y2e) {
+                        vfaVar.O((y2e) tLMethod, ifaVar.c, ifaVar.e, ifaVar.f, ifaVar.g, ifaVar.i);
+                    } else {
+                        if (tLMethod instanceof TLRPC.TL_messages_sendMedia) {
+                            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLMethod;
+                            if (tL_messages_sendMedia.media instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                vfaVar.O(tL_messages_sendMedia, ifaVar.c, ifaVar.e, ifaVar.f, ifaVar.g, ifaVar.i);
+                            } else {
+                                TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLMethod;
+                                if (tL_messages_sendMedia2.media instanceof TLRPC.TL_inputMediaPoll) {
+                                    vfaVar.O(tL_messages_sendMedia2, ifaVar.c, ifaVar.e, ifaVar.f, ifaVar.g, ifaVar.i);
+                                }
+                            }
+                        }
+                        vfaVar.M(tLMethod, ifaVar.b, ifaVar.d, ifaVar.g, ifaVar.h, null, ifaVar.i);
+                    }
+                }
+                this.b = null;
+            }
         }
-        canvas.clipRect(0.0f, an.V1(jfaVar.Y, 0.0f, jfaVar.s), getWidth(), an.V1(jfaVar.Z, getHeight(), jfaVar.s));
-        canvas.translate(-jfaVar.T.getX(), -jfaVar.T.getY());
-        canvas.translate(jfaVar.R.getX() + rectF.left, jfaVar.R.getY() + rectF.top);
-        canvas.scale(rectF.width() / jfaVar.T.getMeasuredWidth(), rectF.height() / jfaVar.T.getMeasuredHeight(), jfaVar.T.getX(), jfaVar.T.getY());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
     }
 }

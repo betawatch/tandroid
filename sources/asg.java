@@ -1,32 +1,89 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class asg extends c4 {
-    public static final Parcelable.Creator<asg> CREATOR = new wrg(13);
-    public final String a;
-    public final String b;
-    public final String c;
+public final class asg extends g4h {
+    private static final asg zzb;
+    private e5h zzd = qch.e;
 
-    public asg(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    static {
+        asg asgVar = new asg();
+        zzb = asgVar;
+        g4h.k(asg.class, asgVar);
     }
 
-    public final String toString() {
-        return w50.k(uwb.m("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
+    public static trg n() {
+        return (trg) zzb.f();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 1, this.a);
-        s4h.l(parcel, 2, this.b);
-        s4h.l(parcel, 3, this.c);
-        s4h.s(parcel, r);
+    public static void o(asg asgVar, ArrayList arrayList) {
+        e5h e5hVar = asgVar.zzd;
+        if (!((fug) e5hVar).a) {
+            e5hVar = e5hVar.zzd(e5hVar.size() << 1);
+            asgVar.zzd = e5hVar;
+        }
+        Charset charset = l5h.a;
+        int size = arrayList.size();
+        if (e5hVar instanceof ArrayList) {
+            ((ArrayList) e5hVar).ensureCapacity(e5hVar.size() + size);
+        } else if (e5hVar instanceof qch) {
+            qch qchVar = (qch) e5hVar;
+            int i = qchVar.c + size;
+            int length = qchVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
+                    }
+                    qchVar.b = Arrays.copyOf(qchVar.b, length);
+                } else {
+                    qchVar.b = new Object[Math.max(i, 10)];
+                }
+            }
+        }
+        int size2 = e5hVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String p = rh4.p(e5hVar.size() - size2, "Element at index ", " is null.");
+                int size4 = e5hVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 < size2) {
+                        i1g.h(p);
+                        return;
+                    }
+                    e5hVar.remove(size4);
+                }
+            } else {
+                e5hVar.add(obj);
+            }
+        }
+    }
+
+    @Override // g4h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new wch(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", mrg.class});
+        }
+        if (i2 == 3) {
+            return new asg();
+        }
+        if (i2 == 4) {
+            return new trg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

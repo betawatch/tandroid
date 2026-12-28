@@ -1,170 +1,99 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.WindowManager;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
-import com.google.firebase.sessions.FirebaseSessionsRegistrar;
-import java.io.IOException;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.ListView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zq4 implements OnFailureListener, dv2, e4b, f4b, e35, p35, f45, ya5, Continuation {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zq4 extends ListView {
+    public final br4 a;
+    public final LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
 
-    public /* synthetic */ zq4(dr drVar) {
-        this.a = (byte) 28;
+    public zq4(br4 br4Var) {
+        super(br4Var.a);
+        float M = nm.M(16.0f);
+        int[] iArr = new int[8];
+        PathInterpolator pathInterpolator = z85.i;
+        z85.a(pathInterpolator, -16777216, iArr);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, M, 0.0f, 0.0f, iArr, (float[]) null, tileMode);
+        float M2 = nm.M(16.0f);
+        int[] iArr2 = new int[8];
+        z85.a(pathInterpolator, -16777216, iArr2);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, M2, iArr2, (float[]) null, tileMode);
+        this.b = linearGradient2;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = br4Var;
+        setVerticalScrollBarEnabled(false);
     }
 
-    public static /* synthetic */ void d(Object obj, Object obj2) {
-        throw new dyb("Fragment " + obj + obj2);
+    @Override // android.view.View
+    public final boolean awakenScrollBars() {
+        return super.awakenScrollBars();
     }
 
-    public static /* synthetic */ void e(Object obj, Object obj2, String str) {
-        throw new IllegalStateException(str + obj + obj2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.d()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public static /* synthetic */ void f(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
+    @Override // android.widget.ListView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float y = view.getY();
+        float height = y + view.getHeight();
+        boolean z = y < ((float) nm.M(16.0f));
+        boolean z2 = height > ((float) (getHeight() - nm.M(16.0f)));
+        if (!z && !z2) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.saveLayer(0.0f, y, getWidth(), height, null);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (z) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(16.0f), this.c);
+        }
+        if (z2) {
+            canvas.drawRect(0.0f, getHeight() - nm.M(16.0f), getWidth(), getHeight(), this.d);
+        }
+        canvas.restore();
+        return drawChild;
     }
 
-    public static /* synthetic */ void h(String str) {
-        throw new RuntimeException(str);
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        br4 br4Var = this.a;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(br4Var.I.getHeight() - br4Var.H.getHeight(), TLObject.FLAG_30));
     }
 
-    public static /* synthetic */ void i(String str, Object obj, Object obj2, Object obj3, Object obj4) {
-        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
-    }
-
-    @Override // ya5
-    public final void I(int i, int i2, float f, float f2, Matrix matrix) {
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        Matrix matrix = this.e;
         matrix.reset();
-        if (i <= 0 || i2 <= 0 || f <= 0.0f || f2 <= 0.0f) {
-            return;
-        }
-        float f3 = i;
-        float f4 = i2;
-        float max = Math.max(f / f3, f2 / f4);
-        matrix.setScale(max, max);
-        matrix.postTranslate((f - (f3 * max)) * 0.5f, uwb.B(f4, max, f2, 0.5f));
-    }
-
-    @Override // p35
-    public final void a(Object obj, n35 n35Var, int[] iArr) {
-        b35.d((b35) obj, n35Var);
-    }
-
-    @Override // f4b
-    public final void b(Object obj, float f) {
-        lu4 lu4Var = (lu4) obj;
-        switch (this.a) {
-            case 14:
-                WindowManager.LayoutParams layoutParams = lu4Var.g;
-                lu4Var.F = f;
-                layoutParams.x = (int) f;
-                lu4Var.v();
-                break;
-            default:
-                WindowManager.LayoutParams layoutParams2 = lu4Var.g;
-                lu4Var.G = f;
-                layoutParams2.y = (int) f;
-                lu4Var.v();
-                break;
-        }
-    }
-
-    @Override // e35
-    public final boolean c(f17 f17Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // ya5
-    public final long g() {
-        return 0L;
-    }
-
-    @Override // e4b
-    public final float get(Object obj) {
-        lu4 lu4Var = (lu4) obj;
-        switch (this.a) {
-            case 13:
-                return lu4Var.F;
-            default:
-                return lu4Var.G;
-        }
-    }
-
-    @Override // f45
-    public final Object k(Object obj) {
-        v07 v07Var = b35.p0;
-        return 0;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        Bundle bundle = (Bundle) task.getResult(IOException.class);
-        if (bundle == null) {
-            av3.d("SERVICE_NOT_AVAILABLE");
-            return null;
-        }
-        String string = bundle.getString("registration_id");
-        if (string != null) {
-            return string;
-        }
-        String string2 = bundle.getString("unregistered");
-        if (string2 != null) {
-            return string2;
-        }
-        String string3 = bundle.getString("error");
-        if ("RST".equals(string3)) {
-            av3.d("INSTANCE_ID_RESET");
-            return null;
-        }
-        if (string3 != null) {
-            av3.d(string3);
-            return null;
-        }
-        Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-        av3.d("SERVICE_NOT_AVAILABLE");
-        return null;
-    }
-
-    @Override // dv2
-    public final Object x(iq2 iq2Var) {
-        gr4 lambda$getComponents$0;
-        nr4 components$lambda$0;
-        ur4 components$lambda$02;
-        xr4 components$lambda$1;
-        switch (this.a) {
-            case 6:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(iq2Var);
-                return lambda$getComponents$0;
-            case 7:
-            case 9:
-            default:
-                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(iq2Var);
-                return components$lambda$1;
-            case 8:
-                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(iq2Var);
-                return components$lambda$0;
-            case 10:
-                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(iq2Var);
-                return components$lambda$02;
-        }
-    }
-
-    public /* synthetic */ zq4(byte b) {
-        this.a = b;
+        matrix.postTranslate(0.0f, i2 - nm.M(16.0f));
+        this.b.setLocalMatrix(matrix);
     }
 }

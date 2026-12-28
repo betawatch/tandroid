@@ -1,25 +1,9 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class k7h {
-    public static final Object a(Task task, s26 s26Var) {
-        if (!task.isComplete()) {
-            sd1 sd1Var = new sd1(1, hwg.a(s26Var));
-            sd1Var.s();
-            task.addOnCompleteListener(cv3.b, new zk8(sd1Var, (byte) 26));
-            return sd1Var.q();
-        }
-        Exception exception = task.getException();
-        if (exception != null) {
-            throw exception;
-        }
-        if (!task.isCanceled()) {
-            return task.getResult();
-        }
-        throw new CancellationException("Task " + task + " was cancelled normally.");
-    }
+public interface k7h extends List {
+    Object zza();
 }

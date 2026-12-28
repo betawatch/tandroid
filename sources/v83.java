@@ -1,75 +1,45 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class v83 implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w83 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class v83 extends a2 {
+    public final /* synthetic */ byte f;
 
-    public /* synthetic */ v83(w83 w83Var, byte b) {
-        this.a = b;
-        this.b = w83Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ v83(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        w83 w83Var = this.b;
-        switch (b) {
-            case 0:
-                if (w83Var.c < 1.0f) {
-                    w83Var.invalidateSelf();
-                    break;
-                }
+    @Override // a2, g01
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(e());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                mph.f(0, allocate);
+                mph.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                d(writableByteChannel);
                 break;
             default:
-                if (w83Var.c > 0.0f) {
-                    w83Var.invalidateSelf();
-                    break;
-                }
+                super.getBox(writableByteChannel);
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        w83 w83Var = this.b;
-        switch (b) {
-            case 0:
-                if (w83Var.c < 1.0f) {
-                    w83Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
+    @Override // a2, g01
+    public final long getSize() {
+        switch (this.f) {
+            case 1:
+                long b = b();
+                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
             default:
-                if (w83Var.c > 0.0f) {
-                    w83Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        w83 w83Var = this.b;
-        switch (b) {
-            case 0:
-                if (w83Var.c < 1.0f) {
-                    w83Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-            default:
-                if (w83Var.c > 0.0f) {
-                    w83Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
+                return super.getSize();
         }
     }
 }

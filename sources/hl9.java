@@ -1,47 +1,65 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class hl9 implements Comparator {
-    public long a;
+public final /* synthetic */ class hl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ml9 b;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        il9 il9Var = (il9) obj;
-        il9 il9Var2 = (il9) obj2;
-        if (this.a >= 0) {
-            boolean z = il9Var.l;
-            if (z != il9Var2.l) {
-                return z ? -1 : 1;
-            }
-            boolean z2 = il9Var.P;
-            if (z2 != il9Var2.P) {
-                return z2 ? -1 : 1;
-            }
-            if (z2 && (i3 = il9Var.j) != (i4 = il9Var2.j)) {
-                return i3 - i4;
-            }
-            i = il9Var.a.lastDrawnPosition;
-            i2 = il9Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = il9Var.l;
-            if (z3 != il9Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = il9Var.i;
-            int i6 = il9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = il9Var.a.lastDrawnPosition;
-            i2 = il9Var2.a.lastDrawnPosition;
+    public /* synthetic */ hl9(ml9 ml9Var, byte b) {
+        this.a = b;
+        this.b = ml9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ml9 ml9Var = this.b;
+        switch (b) {
+            case 0:
+                dl9 dl9Var = ml9Var.d;
+                if (!dl9Var.l.isEmpty()) {
+                    dl9Var.l.clear();
+                    dl9Var.r();
+                    break;
+                }
+                break;
+            case 1:
+                dl9 dl9Var2 = ml9Var.d;
+                if (!dl9Var2.m.isEmpty()) {
+                    dl9Var2.m.clear();
+                    dl9Var2.r();
+                    break;
+                }
+                break;
+            case 2:
+                dl9 dl9Var3 = ml9Var.d;
+                if (!dl9Var3.n.isEmpty()) {
+                    dl9Var3.n.clear();
+                    dl9Var3.r();
+                    break;
+                }
+                break;
+            case 3:
+                ml9Var.d.w(cl9.b);
+                break;
+            case 4:
+                ml9Var.d.w(cl9.d);
+                break;
+            case 5:
+                ml9Var.d.w(cl9.e);
+                break;
+            default:
+                ja5 ja5Var = ml9Var.e;
+                if (ja5Var != null && !ja5Var.g && !ja5Var.i) {
+                    ja5Var.f();
+                }
+                il9 il9Var = ml9Var.h;
+                if (il9Var != null) {
+                    il9Var.run();
+                    break;
+                }
+                break;
         }
-        return i - i2;
     }
 }

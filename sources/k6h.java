@@ -1,62 +1,58 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class k6h {
-    public static final k6h c = new k6h();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final vv6 a = new vv6((byte) 1);
+public abstract class k6h {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-    public final c7h a(Class cls) {
-        c7h l;
-        Class cls2;
-        Charset charset = lyg.a;
-        if (cls == null) {
-            j9f.i("messageType");
-            return null;
-        }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        c7h c7hVar = (c7h) concurrentHashMap.get(cls);
-        if (c7hVar != null) {
-            return c7hVar;
-        }
-        Class cls3 = j7h.a;
-        if (!sxg.class.isAssignableFrom(cls) && (cls2 = j7h.a) != null && !cls2.isAssignableFrom(cls)) {
-            no6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        x6h zzb = ((a3h) this.a.a).zzb(cls);
-        if ((zzb.d & 2) == 2) {
-            if (sxg.class.isAssignableFrom(cls)) {
-                l = new d5h(j7h.d, kvg.a, zzb.a);
-            } else {
-                q9h q9hVar = j7h.b;
-                bvg bvgVar = kvg.b;
-                if (bvgVar == null) {
-                    ujd.b("Protobuf runtime is not correctly loaded.");
-                    return null;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof k6h) {
+            byte[] bArr = ((f6h) this).b;
+            int length = bArr.length << 3;
+            byte[] bArr2 = ((f6h) ((k6h) obj)).b;
+            if (length == (bArr2.length << 3)) {
+                if (bArr.length == bArr2.length) {
+                    z = true;
+                    for (int i = 0; i < bArr.length; i++) {
+                        z &= bArr[i] == bArr2[i];
+                    }
+                } else {
+                    z = false;
                 }
-                l = new d5h(q9hVar, bvgVar, zzb.a);
+                if (z) {
+                    return true;
+                }
             }
-        } else if (sxg.class.isAssignableFrom(cls)) {
-            l = (zzb.d & 1) == 1 ? w4h.l(zzb, v5h.b, e1h.b, j7h.d, kvg.a, z3h.b) : w4h.l(zzb, v5h.b, e1h.b, j7h.d, null, z3h.b);
-        } else if ((zzb.d & 1) == 1) {
-            y5h y5hVar = v5h.a;
-            o1h o1hVar = e1h.a;
-            q9h q9hVar2 = j7h.b;
-            bvg bvgVar2 = kvg.b;
-            if (bvgVar2 == null) {
-                ujd.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            l = w4h.l(zzb, y5hVar, o1hVar, q9hVar2, bvgVar2, z3h.a);
-        } else {
-            l = w4h.l(zzb, v5h.a, e1h.a, j7h.c, null, z3h.a);
         }
-        c7h c7hVar2 = (c7h) concurrentHashMap.putIfAbsent(cls, l);
-        return c7hVar2 != null ? c7hVar2 : l;
+        return false;
+    }
+
+    public final int hashCode() {
+        byte[] bArr = ((f6h) this).b;
+        if ((bArr.length << 3) >= 32) {
+            int length = bArr.length;
+            if (length >= 4) {
+                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
+            }
+            vce.b(z3i.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
+            return 0;
+        }
+        int i = bArr[0] & 255;
+        for (int i2 = 1; i2 < bArr.length; i2++) {
+            i |= (bArr[i2] & 255) << (i2 << 3);
+        }
+        return i;
+    }
+
+    public final String toString() {
+        byte[] bArr = ((f6h) this).b;
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (byte b : bArr) {
+            char[] cArr = a;
+            sb.append(cArr[(b >> 4) & 15]);
+            sb.append(cArr[b & 15]);
+        }
+        return sb.toString();
     }
 }

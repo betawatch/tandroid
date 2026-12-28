@@ -1,72 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qqh implements xqh {
-    public final mnh a;
-    public final hrh b;
-
-    public qqh(hrh hrhVar, soh sohVar, mnh mnhVar) {
-        this.b = hrhVar;
-        this.a = mnhVar;
-    }
-
-    @Override // xqh
-    public final void a(Object obj) {
-        this.b.getClass();
-        grh grhVar = ((zoh) obj).zzc;
-        if (grhVar.d) {
-            grhVar.d = false;
+public abstract class qqh {
+    public static final void a(kef kefVar, aq aqVar, v96 v96Var) {
+        AutoCloseable autoCloseable;
+        aqVar.getClass();
+        v96Var.getClass();
+        lef lefVar = kefVar.a;
+        synchronized (lefVar.a) {
+            autoCloseable = (AutoCloseable) lefVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // xqh
-    public final void b(Object obj, qoh qohVar) {
-        rw2.u(obj);
-        throw null;
-    }
-
-    @Override // xqh
-    public final boolean c(zoh zohVar, zoh zohVar2) {
-        this.b.getClass();
-        return zohVar.zzc.equals(zohVar2.zzc);
-    }
-
-    @Override // xqh
-    public final void d(Object obj, Object obj2) {
-        yqh.o(this.b, obj, obj2);
-    }
-
-    @Override // xqh
-    public final int e(zoh zohVar) {
-        this.b.getClass();
-        grh grhVar = zohVar.zzc;
-        int i = grhVar.c;
-        if (i != -1) {
-            return i;
+        u1a u1aVar = (u1a) autoCloseable;
+        if (u1aVar == null || u1aVar.c) {
+            return;
         }
-        grhVar.c = 0;
-        return 0;
-    }
-
-    @Override // xqh
-    public final int f(zoh zohVar) {
-        this.b.getClass();
-        zohVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override // xqh
-    public final boolean g(Object obj) {
-        rw2.u(obj);
-        throw null;
-    }
-
-    @Override // xqh
-    public final zoh zzc() {
-        mnh mnhVar = this.a;
-        return mnhVar instanceof zoh ? (zoh) ((zoh) mnhVar).h(4, null) : ((yoh) ((zoh) mnhVar).h(5, null)).b();
+        u1aVar.a(aqVar, v96Var);
+        u96 u96Var = ((fa6) v96Var).b;
+        if (u96Var == u96.b || u96Var.compareTo(u96.d) >= 0) {
+            aqVar.g();
+        } else {
+            v96Var.a(new se3(v96Var, aqVar, (byte) 1));
+        }
     }
 }

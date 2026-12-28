@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kyf implements f68 {
-    public static final kyf a = new kyf();
+import org.telegram.utils.twidget.z;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kyf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lyf b;
+
+    public /* synthetic */ kyf(lyf lyfVar, byte b) {
+        this.a = b;
+        this.b = lyfVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lyf lyfVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = lyfVar.e;
+                if (zVar != null) {
+                    zVar.f(lyfVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = lyfVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(lyfVar.w);
+                    break;
+                }
+                break;
         }
-        throw null;
     }
 }

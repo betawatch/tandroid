@@ -1,15 +1,22 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public abstract class dvg {
-    public static void a() {
-        SharedPreferences.Editor edit = wp7.g1().edit();
-        for (ns5 ns5Var : ns5.values()) {
-            edit.remove(ns5Var.a);
+    public static final Object a(hz2 hz2Var, Object obj, Object obj2, kx4 kx4Var, uy2 uy2Var) {
+        Object c = wfg.c(hz2Var, obj2);
+        try {
+            jya jyaVar = new jya(uy2Var, hz2Var);
+            s2f.a(2, kx4Var);
+            Object invoke = kx4Var.invoke(obj, jyaVar);
+            wfg.a(hz2Var, c);
+            if (invoke == qz2.a) {
+                uy2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            wfg.a(hz2Var, c);
+            throw th;
         }
-        edit.apply();
     }
 }

@@ -1,76 +1,29 @@
 package org.telegram.tgnet.tl;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public class TL_ephemeral {
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static abstract class EphemeralMessage extends TLObject {
-        public int anchor_msg_id;
-        public long chat_instance;
-        public int date;
-        public ArrayList<TLRPC.MessageEntity> entities;
-        public int flags;
-        public TLRPC.Peer from_id;
-        public int id;
-        public boolean invert_media;
-        public TLRPC.MessageMedia media;
-        public String message;
-        public boolean noforwards;
-        public boolean out;
-        public TLRPC.Peer peer_id;
-        public long receiver_id;
-        public TLRPC.ReplyMarkup reply_markup;
-        public TLRPC.MessageReplyHeader reply_to;
-        public j6c rich_message;
-        public int top_msg_id;
-        public boolean transcribed;
-        public ArrayList<TLRPC.TL_transcriptionTimestamp> transcription_timestamps;
-        public long via_bot_id;
-        public boolean welcome;
-
-        public static EphemeralMessage TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (EphemeralMessage) TLObject.TLdeserialize((Class<EphemeralMessage>) EphemeralMessage.class, fromConstructor(i), inputSerializedData, i, z);
-        }
-
-        private static EphemeralMessage fromConstructor(int i) {
-            switch (i) {
-                case TL_ephemeralMessage_layer229_old.constructor /* -1896618863 */:
-                    return new TL_ephemeralMessage_layer229_old();
-                case TL_ephemeralMessage_layer228.constructor /* -641278950 */:
-                    return new TL_ephemeralMessage_layer228();
-                case TL_ephemeralMessage_layer239.constructor /* -584597783 */:
-                    return new TL_ephemeralMessage_layer239();
-                case TL_ephemeralMessage.constructor /* -73705384 */:
-                    return new TL_ephemeralMessage();
-                default:
-                    return null;
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    /* loaded from: classes.dex */
-    public static class TL_editMessage extends s3d {
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    public static class TL_editMessage extends cxd {
         public static final int constructor = 582672693;
         public int flags;
         public boolean invert_media;
-        public TLRPC.InputUser receiver_id;
+        public b9c receiver_id;
         public boolean welcome;
 
-        @Override // s3d, org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+        @Override // cxd, org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
         public String getName() {
             return "ephemeral.editMessage";
         }
 
-        @Override // s3d, org.telegram.tgnet.TLObject
+        @Override // cxd, org.telegram.tgnet.TLObject
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(this.flags, 1, this.message != null);
@@ -120,197 +73,11 @@ public class TL_ephemeral {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class TL_ephemeralMessage extends EphemeralMessage {
-        public static final int constructor = -73705384;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.out = TLObject.hasFlag(readInt32, 1);
-            this.welcome = TLObject.hasFlag(this.flags, 32);
-            this.invert_media = TLObject.hasFlag(this.flags, 128);
-            this.noforwards = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-            this.transcribed = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-            this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            this.receiver_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.top_msg_id = inputSerializedData.readInt32(z);
-            }
-            this.date = inputSerializedData.readInt32(z);
-            this.message = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-                this.transcription_timestamps = Vector.deserialize(inputSerializedData, new qid((byte) 6), z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new sb7((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = j6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                this.chat_instance = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                this.anchor_msg_id = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.out);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.entities != null);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.media != null);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16, this.reply_markup != null);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32, this.welcome);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 64, this.reply_to != null);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 128, this.invert_media);
-            this.flags = flag7;
-            int flag8 = TLObject.setFlag(flag7, 256, this.rich_message != null);
-            this.flags = flag8;
-            int flag9 = TLObject.setFlag(flag8, 512, this.peer_id != null);
-            this.flags = flag9;
-            int flag10 = TLObject.setFlag(flag9, TLObject.FLAG_12, this.noforwards);
-            this.flags = flag10;
-            int flag11 = TLObject.setFlag(flag10, TLObject.FLAG_13, this.transcribed);
-            this.flags = flag11;
-            int flag12 = TLObject.setFlag(flag11, TLObject.FLAG_14, this.transcription_timestamps != null);
-            this.flags = flag12;
-            outputSerializedData.writeInt32(flag12);
-            outputSerializedData.writeInt32(this.id);
-            this.from_id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.receiver_id);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-                Vector.serialize(outputSerializedData, this.transcription_timestamps);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt64(this.chat_instance);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeInt32(this.anchor_msg_id);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class TL_ephemeralMessage_layer228 extends TL_ephemeralMessage {
-        public static final int constructor = -641278950;
-
-        @Override // org.telegram.tgnet.tl.TL_ephemeral.TL_ephemeralMessage, org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.out = TLObject.hasFlag(readInt32, 1);
-            this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.receiver_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.top_msg_id = inputSerializedData.readInt32(z);
-            }
-            this.date = inputSerializedData.readInt32(z);
-            this.message = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new sb7((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.tl.TL_ephemeral.TL_ephemeralMessage, org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.out);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.entities != null);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.media != null);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16, this.reply_markup != null);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 64, this.reply_to != null);
-            this.flags = flag5;
-            outputSerializedData.writeInt32(flag5);
-            outputSerializedData.writeInt32(this.id);
-            this.from_id.serializeToStream(outputSerializedData);
-            this.peer_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.receiver_id);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class TL_ephemeralMessage_layer229_old extends TL_ephemeralMessage {
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    public static class TL_ephemeralMessage_layer229_old extends uzb {
         public static final int constructor = -1896618863;
 
-        @Override // org.telegram.tgnet.tl.TL_ephemeral.TL_ephemeralMessage, org.telegram.tgnet.TLObject
+        @Override // uzb, org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
@@ -318,8 +85,8 @@ public class TL_ephemeral {
             this.welcome = TLObject.hasFlag(this.flags, 32);
             this.invert_media = TLObject.hasFlag(this.flags, 128);
             this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.receiver_id = inputSerializedData.readInt64(z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.top_msg_id = inputSerializedData.readInt32(z);
@@ -327,7 +94,7 @@ public class TL_ephemeral {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new sb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -339,11 +106,11 @@ public class TL_ephemeral {
                 this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = j6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
-        @Override // org.telegram.tgnet.tl.TL_ephemeral.TL_ephemeralMessage, org.telegram.tgnet.TLObject
+        @Override // uzb, org.telegram.tgnet.TLObject
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(this.flags, 1, this.out);
@@ -386,111 +153,6 @@ public class TL_ephemeral {
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.rich_message.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class TL_ephemeralMessage_layer239 extends TL_ephemeralMessage {
-        public static final int constructor = -584597783;
-
-        @Override // org.telegram.tgnet.tl.TL_ephemeral.TL_ephemeralMessage, org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z) & (-24577);
-            this.flags = readInt32;
-            this.out = TLObject.hasFlag(readInt32, 1);
-            this.welcome = TLObject.hasFlag(this.flags, 32);
-            this.invert_media = TLObject.hasFlag(this.flags, 128);
-            this.noforwards = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-            this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            this.receiver_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.top_msg_id = inputSerializedData.readInt32(z);
-            }
-            this.date = inputSerializedData.readInt32(z);
-            this.message = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new sb7((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = j6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                this.chat_instance = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                this.anchor_msg_id = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.tl.TL_ephemeral.TL_ephemeralMessage, org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.out);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.entities != null);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.media != null);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16, this.reply_markup != null);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32, this.welcome);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 64, this.reply_to != null);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 128, this.invert_media);
-            this.flags = flag7;
-            int flag8 = TLObject.setFlag(flag7, 256, this.rich_message != null);
-            this.flags = flag8;
-            int flag9 = TLObject.setFlag(flag8, 512, this.peer_id != null);
-            this.flags = flag9;
-            int flag10 = TLObject.setFlag(flag9, TLObject.FLAG_12, this.noforwards) & (-24577);
-            this.flags = flag10;
-            outputSerializedData.writeInt32(flag10);
-            outputSerializedData.writeInt32(this.id);
-            this.from_id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.receiver_id);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt64(this.chat_instance);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeInt32(this.anchor_msg_id);
             }
         }
     }

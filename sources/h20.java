@@ -1,27 +1,60 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class h20 extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final /* synthetic */ i20 c;
+public abstract class h20 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h20(i20 i20Var, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = i20Var;
-        this.a = contentResolver;
-        this.b = uri;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        this.c.q();
+    public static h20 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new jp6(bufferedInputStream);
+            }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                c38 c38Var = new c38(file);
+                if (c38Var.s) {
+                    return null;
+                }
+                return c38Var;
+            }
+            if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
+                return new tp6(bufferedInputStream, file.length());
+            }
+            c38 c38Var2 = new c38(file);
+            if (c38Var2.s) {
+                return null;
+            }
+            return c38Var2;
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

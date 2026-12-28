@@ -1,315 +1,105 @@
 // default package
 
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hn1 {
-    public final char[] a;
-    public final StringReader b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final String[] h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hn1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ e d;
+    public final /* synthetic */ Serializable e;
 
-    public hn1(String str) {
-        StringReader stringReader = new StringReader(str);
-        str.getClass();
-        this.h = new String[128];
-        if (!stringReader.markSupported()) {
-            no6.j("Must be true");
-            throw null;
-        }
-        this.b = stringReader;
-        this.a = new char[TLObject.FLAG_12];
-        b();
+    public /* synthetic */ hn1(yv1 yv1Var, qzc qzcVar, String str, boolean z, int i) {
+        this.d = yv1Var;
+        this.e = str;
+        this.b = z;
+        this.c = i;
     }
 
-    public static String c(char[] cArr, String[] strArr, int i, int i2) {
-        if (i2 > 12) {
-            return new String(cArr, i, i2);
-        }
-        if (i2 < 1) {
-            return "";
-        }
-        int i3 = 0;
-        int i4 = i;
-        int i5 = 0;
-        int i6 = 0;
-        while (i5 < i2) {
-            i6 = (i6 * 31) + cArr[i4];
-            i5++;
-            i4++;
-        }
-        int length = i6 & (strArr.length - 1);
-        String str = strArr[length];
-        if (str == null) {
-            String str2 = new String(cArr, i, i2);
-            strArr[length] = str2;
-            return str2;
-        }
-        if (i2 == str.length()) {
-            int i7 = i;
-            int i8 = i2;
-            while (true) {
-                int i9 = i8 - 1;
-                if (i8 == 0) {
-                    return str;
-                }
-                int i10 = i7 + 1;
-                int i11 = i3 + 1;
-                if (cArr[i7] != str.charAt(i3)) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Serializable serializable = this.e;
+        int i = this.c;
+        boolean z = this.b;
+        e eVar = this.d;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                yv1 yv1Var = (yv1) eVar;
+                String str = (String) serializable;
+                Pattern pattern = qk.a;
+                if (yv1Var.getParentActivity() != null) {
+                    dz0 j = vs8.j(yv1Var.getParentActivity(), false, 1, null);
+                    j.R = ki6.M0(z ? 2131752117 : 2131752116, null);
+                    j.S = true;
+                    LinearLayout linearLayout = new LinearLayout(yv1Var.getParentActivity());
+                    linearLayout.setOrientation(1);
+                    TextView textView = new TextView(yv1Var.getParentActivity());
+                    linearLayout.addView(textView, nqh.t(-1, -1, 0, 21, 0, 21, 8));
+                    cke.X(textView, aje.A6, null);
+                    textView.setTextSize(1, 16.0f);
+                    textView.setText(nm.X2(ki6.a0("ChatWithAdminMessage", null, 2131752115, str, ki6.s(i, false))));
+                    TextView textView2 = new TextView(yv1Var.getParentActivity());
+                    textView2.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
+                    textView2.setGravity(17);
+                    textView2.setTextSize(1, 14.0f);
+                    textView2.setTypeface(nm.o());
+                    textView2.setText(ki6.M0(2131748916, null));
+                    cke.X(textView2, aje.Bi, null);
+                    int M = nm.M(8.0f);
+                    int i2 = aje.xi;
+                    int v0 = aje.v0(null, i2, false);
+                    int i3 = aje.zi;
+                    int v02 = aje.v0(null, i3, false);
+                    wu9 h0 = aje.h0(M, M, M, M, v0, v02, v02);
+                    yje M2 = cke.M(i2);
+                    yje M3 = cke.M(i3);
+                    textView2.setBackground(h0);
+                    cke.j(textView2, h0, M2, M3, null);
+                    linearLayout.addView(textView2, nqh.t(-1, 48, 0, 16, 12, 16, 8));
+                    j.Q = linearLayout;
+                    j.show();
+                    textView2.setOnClickListener(new ki(j, b2));
                     break;
                 }
-                i7 = i10;
-                i8 = i9;
-                i3 = i11;
-            }
-        }
-        String str3 = new String(cArr, i, i2);
-        strArr[length] = str3;
-        return str3;
-    }
-
-    public final void a() {
-        this.e++;
-    }
-
-    public final void b() {
-        StringReader stringReader = this.b;
-        int i = this.e;
-        if (i >= this.d) {
-            try {
-                stringReader.skip(i);
-                stringReader.mark(TLObject.FLAG_12);
-                int read = stringReader.read(this.a);
-                stringReader.reset();
-                if (read != -1) {
-                    this.c = read;
-                    this.f += this.e;
-                    this.e = 0;
-                    this.g = 0;
-                    if (read > 3072) {
-                        read = 3072;
-                    }
-                    this.d = read;
-                }
-            } catch (IOException e) {
-                throw new ju2(e);
-            }
-        }
-    }
-
-    public final char d() {
-        b();
-        int i = this.e;
-        char c = i >= this.c ? (char) 65535 : this.a[i];
-        this.e = i + 1;
-        return c;
-    }
-
-    public final String e() {
-        char[] cArr;
-        char c;
-        b();
-        int i = this.e;
-        while (true) {
-            int i2 = this.e;
-            int i3 = this.c;
-            cArr = this.a;
-            if (i2 >= i3 || (((c = cArr[i2]) < 'A' || c > 'Z') && ((c < 'a' || c > 'z') && !Character.isLetter(c)))) {
                 break;
-            }
-            this.e++;
-        }
-        return c(cArr, this.h, i, this.e - i);
-    }
-
-    public final String f(char c) {
-        char[] cArr;
-        int i;
-        b();
-        int i2 = this.e;
-        while (true) {
-            int i3 = this.c;
-            cArr = this.a;
-            if (i2 >= i3) {
-                i = -1;
+            default:
+                zm3 zm3Var = (zm3) eVar;
+                ArrayList arrayList = (ArrayList) serializable;
+                String M0 = ki6.M0(2131743356, null);
+                int i4 = aje.pj;
+                SpannableStringBuilder S2 = nm.S2(M0, i4, 0, new nk3(zm3Var, (byte) 19), null);
+                SpannableString spannableString = new SpannableString(">");
+                so2 so2Var = new so2(R.drawable.attach_arrow_right, 0);
+                so2Var.y = aje.v0(null, i4, false);
+                so2Var.L = 0.7f;
+                so2Var.M = 0.7f;
+                so2Var.I = nm.M(12.0f);
+                spannableString.setSpan(so2Var, 0, spannableString.length(), 33);
+                nm.L2(S2, spannableString, ">");
+                u41.b0(zm3Var).I(R.raw.contact_check, ki6.M0(z ? 2131743357 : 2131743358, null), S2).j();
+                gj7.w1(i).V1().f(true, arrayList, new x3f((byte) 0));
+                gj7.w1(i).V1().a();
                 break;
-            }
-            if (c == cArr[i2]) {
-                i = i2 - this.e;
-                break;
-            }
-            i2++;
         }
-        String[] strArr = this.h;
-        if (i != -1) {
-            String c2 = c(cArr, strArr, this.e, i);
-            this.e += i;
-            return c2;
-        }
-        b();
-        int i4 = this.e;
-        String c3 = c(cArr, strArr, i4, this.c - i4);
-        this.e = this.c;
-        return c3;
     }
 
-    public final String g(char... cArr) {
-        int i;
-        char[] cArr2;
-        b();
-        int i2 = this.e;
-        int i3 = this.c;
-        loop0: while (true) {
-            i = this.e;
-            cArr2 = this.a;
-            if (i >= i3) {
-                break;
-            }
-            for (char c : cArr) {
-                int i4 = this.e;
-                if (cArr2[i4] == c) {
-                    i = i4;
-                    break loop0;
-                }
-            }
-            this.e++;
-        }
-        return i > i2 ? c(cArr2, this.h, i2, i - i2) : "";
-    }
-
-    public final String h(char... cArr) {
-        char[] cArr2;
-        b();
-        int i = this.e;
-        int i2 = this.c;
-        while (true) {
-            int i3 = this.e;
-            cArr2 = this.a;
-            if (i3 >= i2 || Arrays.binarySearch(cArr, cArr2[i3]) >= 0) {
-                break;
-            }
-            this.e++;
-        }
-        int i4 = this.e;
-        return i4 > i ? c(cArr2, this.h, i, i4 - i) : "";
-    }
-
-    public final char i() {
-        b();
-        int i = this.e;
-        if (i >= this.c) {
-            return (char) 65535;
-        }
-        return this.a[i];
-    }
-
-    public final boolean j() {
-        b();
-        return this.e >= this.c;
-    }
-
-    public final boolean k(String str) {
-        b();
-        b();
-        int length = str.length();
-        if (length <= this.c - this.e) {
-            for (int i = 0; i < length; i++) {
-                if (str.charAt(i) == this.a[this.e + i]) {
-                }
-            }
-            this.e = str.length() + this.e;
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean l(String str) {
-        b();
-        int length = str.length();
-        if (length <= this.c - this.e) {
-            for (int i = 0; i < length; i++) {
-                if (Character.toUpperCase(str.charAt(i)) == Character.toUpperCase(this.a[this.e + i])) {
-                }
-            }
-            this.e = str.length() + this.e;
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean m(char c) {
-        return !j() && this.a[this.e] == c;
-    }
-
-    public final boolean n(char... cArr) {
-        if (!j()) {
-            b();
-            char c = this.a[this.e];
-            for (char c2 : cArr) {
-                if (c2 == c) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final boolean o() {
-        if (j()) {
-            return false;
-        }
-        char c = this.a[this.e];
-        if (c < 'A' || c > 'Z') {
-            return (c >= 'a' && c <= 'z') || Character.isLetter(c);
-        }
-        return true;
-    }
-
-    public final int p(String str) {
-        b();
-        char charAt = str.charAt(0);
-        int i = this.e;
-        while (i < this.c) {
-            char[] cArr = this.a;
-            if (charAt != cArr[i]) {
-                do {
-                    i++;
-                    if (i >= this.c) {
-                        break;
-                    }
-                } while (charAt != cArr[i]);
-            }
-            int i2 = i + 1;
-            int length = (str.length() + i2) - 1;
-            int i3 = this.c;
-            if (i < i3 && length <= i3) {
-                int i4 = i2;
-                for (int i5 = 1; i4 < length && str.charAt(i5) == cArr[i4]; i5++) {
-                    i4++;
-                }
-                if (i4 == length) {
-                    return i - this.e;
-                }
-            }
-            i = i2;
-        }
-        return -1;
-    }
-
-    public final void q() {
-        this.e--;
-    }
-
-    public final String toString() {
-        int i = this.e;
-        return new String(this.a, i, this.c - i);
+    public /* synthetic */ hn1(zm3 zm3Var, boolean z, int i, ArrayList arrayList) {
+        this.d = zm3Var;
+        this.b = z;
+        this.c = i;
+        this.e = arrayList;
     }
 }

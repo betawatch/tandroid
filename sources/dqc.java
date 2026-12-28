@@ -1,29 +1,61 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class dqc extends TLMethod {
-    public TLRPC.InputUser bot_id;
+public final class dqc extends cqc {
+    public ArrayList<zpb> bid_levels;
+    public int current_round;
+    public int end_date;
+    public int gifts_left;
+    public int last_gift_num;
+    public long min_bid_amount;
+    public int next_round_at;
+    public ArrayList<aqc> rounds;
+    public int start_date;
+    public ArrayList<Long> top_bidders;
+    public int total_rounds;
+    public int version;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "starGiftAuctionState";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.confirmBotConnection";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.version = inputSerializedData.readInt32(z);
+        this.start_date = inputSerializedData.readInt32(z);
+        this.end_date = inputSerializedData.readInt32(z);
+        this.min_bid_amount = inputSerializedData.readInt64(z);
+        this.bid_levels = Vector.deserialize(inputSerializedData, new dpb((byte) 27), z);
+        this.top_bidders = Vector.deserializeLong(inputSerializedData, z);
+        this.next_round_at = inputSerializedData.readInt32(z);
+        this.last_gift_num = inputSerializedData.readInt32(z);
+        this.gifts_left = inputSerializedData.readInt32(z);
+        this.current_round = inputSerializedData.readInt32(z);
+        this.total_rounds = inputSerializedData.readInt32(z);
+        this.rounds = Vector.deserialize(inputSerializedData, new dpb((byte) 28), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1743593320);
-        this.bot_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1998212710);
+        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(this.start_date);
+        outputSerializedData.writeInt32(this.end_date);
+        outputSerializedData.writeInt64(this.min_bid_amount);
+        Vector.serialize(outputSerializedData, this.bid_levels);
+        Vector.serializeLong(outputSerializedData, this.top_bidders);
+        outputSerializedData.writeInt32(this.next_round_at);
+        outputSerializedData.writeInt32(this.last_gift_num);
+        outputSerializedData.writeInt32(this.gifts_left);
+        outputSerializedData.writeInt32(this.current_round);
+        outputSerializedData.writeInt32(this.total_rounds);
+        Vector.serialize(outputSerializedData, this.rounds);
     }
 }

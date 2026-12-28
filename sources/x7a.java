@@ -1,49 +1,63 @@
 // default package
 
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x7a implements Runnable {
+public final /* synthetic */ class x7a implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y7a b;
+    public final /* synthetic */ v9a b;
 
-    public /* synthetic */ x7a(y7a y7aVar, byte b) {
+    public /* synthetic */ x7a(v9a v9aVar, byte b) {
         this.a = b;
-        this.b = y7aVar;
+        this.b = v9aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        y7a y7aVar = this.b;
+        v9a v9aVar = this.b;
         switch (b) {
             case 0:
-                y7aVar.requestLayout();
+                v9aVar.getClass();
+                v9aVar.D(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                q8a q8aVar = v9aVar.e0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v9aVar.setTranslationY((1.0f - floatValue) * nm.M(8.0f));
+                View view = v9aVar.q0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                }
+                g82 g82Var = v9aVar.r0;
+                if (g82Var != null) {
+                    g82Var.setAlpha(floatValue * floatValue);
+                }
+                q8aVar.setAlpha(floatValue);
+                q8aVar.invalidate();
+                v9aVar.invalidate();
+                break;
+            case 2:
+                v9aVar.k();
                 break;
             default:
-                z7a z7aVar = y7aVar.S;
-                OverScroller overScroller = y7aVar.r;
-                if (!overScroller.computeScrollOffset()) {
-                    if (z7aVar.h0 + z7aVar.l0 < a.getCurrentActionBarHeight() + z7aVar.U.b && z7aVar.l0 > (-y7aVar.f())) {
-                        y7aVar.l(-y7aVar.f(), 0.0f, 180.0f);
-                        break;
-                    }
-                } else {
-                    int currY = overScroller.getCurrY();
-                    float f = -y7aVar.f();
-                    float f2 = currY;
-                    y7aVar.k(f2);
-                    if ((f2 > f && currY < 0) || overScroller.isFinished()) {
-                        y7aVar.postOnAnimation(y7aVar.s);
-                        break;
-                    } else {
-                        float min = currY >= 0 ? Math.min(overScroller.getCurrVelocity(), an.M(1200.0f)) : -Math.min(overScroller.getCurrVelocity(), an.M(2400.0f));
-                        overScroller.abortAnimation();
-                        y7aVar.l(currY < 0 ? f : 0.0f, min, 380.0f);
-                        break;
-                    }
+                View view2 = v9aVar.x0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int s = aje.s(aje.u0(aje.A8, v9aVar.d1), ro2.p(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = v9aVar.q0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                }
+                g82 g82Var2 = v9aVar.r0;
+                if (g82Var2 != null) {
+                    g82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                    break;
                 }
                 break;
         }

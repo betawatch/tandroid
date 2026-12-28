@@ -1,157 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class dud implements o67, n67 {
-    public final o67 a;
-    public final long b;
-    public n67 c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public dud(o67 o67Var, long j) {
-        this.a = o67Var;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class dud extends TLMethod {
+    public int add_offset;
+    public int filter_id;
+    private int flags;
+    public long hash;
+    public int limit;
+    public l0c max_position;
+    public l0c min_position;
+    public l0c offset_position;
+    public boolean offset_to_max_read;
+    public n0c settings;
 
-    @Override // o67
-    public final long c(long j) {
-        long j2 = this.b;
-        long c = this.a.c(j == Long.MIN_VALUE ? Long.MIN_VALUE : j - j2);
-        if (c == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        w7d w7dVar;
+        if (i != -1250931436) {
+            w7dVar = i != -945711390 ? null : new y7d();
+        } else {
+            x7d x7dVar = new x7d();
+            x7dVar.messages = new ArrayList<>();
+            x7dVar.chats = new ArrayList<>();
+            x7dVar.users = new ArrayList<>();
+            w7dVar = x7dVar;
         }
-        return c + j2;
+        return (w7d) TLObject.TLdeserialize("feed.FeedMessages", w7dVar, inputSerializedData, i, z);
     }
 
-    @Override // rpa
-    public final void c0(spa spaVar) {
-        n67 n67Var = this.c;
-        n67Var.getClass();
-        n67Var.c0(this);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.getFeed";
     }
 
-    @Override // o67
-    public final long e(fe4[] fe4VarArr, boolean[] zArr, v9a[] v9aVarArr, boolean[] zArr2, long j) {
-        v9a[] v9aVarArr2 = new v9a[v9aVarArr.length];
-        int i = 0;
-        while (true) {
-            v9a v9aVar = null;
-            if (i >= v9aVarArr.length) {
-                break;
-            }
-            cud cudVar = (cud) v9aVarArr[i];
-            if (cudVar != null) {
-                v9aVar = cudVar.a;
-            }
-            v9aVarArr2[i] = v9aVar;
-            i++;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1679650959);
+        int flag = TLObject.setFlag(this.flags, 8, this.offset_to_max_read);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.settings != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.offset_position != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.max_position != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 4, this.min_position != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt32(this.filter_id);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.settings.serializeToStream(outputSerializedData);
         }
-        o67 o67Var = this.a;
-        long j2 = this.b;
-        long e = o67Var.e(fe4VarArr, zArr, v9aVarArr2, zArr2, j - j2);
-        for (int i2 = 0; i2 < v9aVarArr.length; i2++) {
-            v9a v9aVar2 = v9aVarArr2[i2];
-            if (v9aVar2 == null) {
-                v9aVarArr[i2] = null;
-            } else {
-                v9a v9aVar3 = v9aVarArr[i2];
-                if (v9aVar3 == null || ((cud) v9aVar3).a != v9aVar2) {
-                    v9aVarArr[i2] = new cud(v9aVar2, j2);
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.offset_position.serializeToStream(outputSerializedData);
         }
-        return e + j2;
-    }
-
-    @Override // spa
-    public final boolean f() {
-        return this.a.f();
-    }
-
-    @Override // o67
-    public final void g() {
-        String str = ufe.a;
-        this.a.g();
-    }
-
-    @Override // spa
-    public final long h() {
-        long h = this.a.h();
-        if (h == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.max_position.serializeToStream(outputSerializedData);
         }
-        return h + this.b;
-    }
-
-    @Override // o67
-    public final long i(long j, cga cgaVar) {
-        long j2 = this.b;
-        return this.a.i(j - j2, cgaVar) + j2;
-    }
-
-    @Override // o67
-    public final void k() {
-        this.a.k();
-    }
-
-    @Override // o67
-    public final long l(long j) {
-        long j2 = this.b;
-        return this.a.l(j - j2) + j2;
-    }
-
-    @Override // o67
-    public final void m(long j) {
-        this.a.m(j - this.b);
-    }
-
-    @Override // o67
-    public final long o() {
-        long o = this.a.o();
-        if (o == -9223372036854775807L) {
-            return -9223372036854775807L;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.min_position.serializeToStream(outputSerializedData);
         }
-        return o + this.b;
-    }
-
-    @Override // o67
-    public final void q(n67 n67Var, long j) {
-        this.c = n67Var;
-        this.a.q(this, j - this.b);
-    }
-
-    @Override // o67
-    public final j4e r() {
-        return this.a.r();
-    }
-
-    @Override // spa
-    public final boolean s(wn6 wn6Var) {
-        vn6 vn6Var = new vn6();
-        long j = wn6Var.a;
-        vn6Var.b = wn6Var.b;
-        vn6Var.c = wn6Var.c;
-        vn6Var.a = j - this.b;
-        return this.a.s(new wn6(vn6Var));
-    }
-
-    @Override // spa
-    public final long t() {
-        long t = this.a.t();
-        if (t == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return t + this.b;
-    }
-
-    @Override // spa
-    public final void v(long j) {
-        this.a.v(j - this.b);
-    }
-
-    @Override // n67
-    public final void w(o67 o67Var) {
-        n67 n67Var = this.c;
-        n67Var.getClass();
-        n67Var.w(this);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

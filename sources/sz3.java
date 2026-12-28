@@ -1,11 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class sz3 {
-    public static final c93 a = new c93(0.39d, 0.575d, 0.565d, 1.0d);
-    public static final c93 b = new c93(0.445d, 0.05d, 0.55d, 0.95d);
-    public static final c93 c = new c93(0.55d, 0.085d, 0.68d, 0.53d);
-    public static final c93 d = new c93(0.25d, 0.46d, 0.45d, 0.94d);
-    public static final c93 e = new c93(0.455d, 0.03d, 0.515d, 0.955d);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sz3 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v04 b;
+
+    public /* synthetic */ sz3(v04 v04Var, byte b) {
+        this.a = b;
+        this.b = v04Var;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        v04 v04Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                uy0 uy0Var = v04Var.c;
+                boolean z = v04Var.t1;
+                boolean z2 = v04Var.d;
+                if (z != z2) {
+                    v04Var.t1 = z2;
+                    uy0Var.clearAnimation();
+                    float f = 0.0f;
+                    if (v04Var.d) {
+                        int i = nm.q.y;
+                        int i2 = v04Var.e;
+                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - v04Var.w1, (-i2) / 3.0f));
+                    }
+                    uy0Var.animate().translationY(f).setDuration(250L).setInterpolator(ib.w).start();
+                    break;
+                }
+                break;
+            case 1:
+                ms1 ms1Var = v04Var.o1;
+                if (!ms1Var.s() && ms1Var.getCurrentPosition() != num.intValue()) {
+                    ms1Var.E(num.intValue());
+                    u04 u04Var = v04Var.p1;
+                    u04Var.J = num.intValue();
+                    u04Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int intValue = num.intValue();
+                int i3 = v04.B1;
+                v04Var.D0(intValue);
+                break;
+        }
+    }
 }

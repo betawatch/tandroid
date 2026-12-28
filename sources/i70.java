@@ -1,38 +1,38 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class i70 implements mz7 {
+    public static final i70 a = new i70();
+    public static final kf4 b = kf4.c("sdkVersion");
+    public static final kf4 c = kf4.c("model");
+    public static final kf4 d = kf4.c("hardware");
+    public static final kf4 e = kf4.c("device");
+    public static final kf4 f = kf4.c("product");
+    public static final kf4 g = kf4.c("osBuild");
+    public static final kf4 h = kf4.c("manufacturer");
+    public static final kf4 i = kf4.c("fingerprint");
+    public static final kf4 j = kf4.c("locale");
+    public static final kf4 k = kf4.c("country");
+    public static final kf4 l = kf4.c("mccMnc");
+    public static final kf4 m = kf4.c("applicationBuild");
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class i70 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
-    }
-
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
-                }
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-        }
-        return arrayList;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        il ilVar = (il) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ((y90) ilVar).a);
+        y90 y90Var = (y90) ilVar;
+        nz7Var.a(c, y90Var.b);
+        nz7Var.a(d, y90Var.c);
+        nz7Var.a(e, y90Var.d);
+        nz7Var.a(f, y90Var.e);
+        nz7Var.a(g, y90Var.f);
+        nz7Var.a(h, y90Var.g);
+        nz7Var.a(i, y90Var.h);
+        nz7Var.a(j, y90Var.i);
+        nz7Var.a(k, y90Var.j);
+        nz7Var.a(l, y90Var.k);
+        nz7Var.a(m, y90Var.l);
     }
 }

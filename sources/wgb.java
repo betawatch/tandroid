@@ -1,31 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class wgb extends ClickableSpan {
-    public final /* synthetic */ d01[] a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ boolean c;
+public final class wgb extends qe3 {
+    public final /* synthetic */ zgb F;
 
-    public wgb(d01[] d01VarArr, Context context, boolean z) {
-        this.a = d01VarArr;
-        this.b = context;
-        this.c = z;
+    public wgb(zgb zgbVar) {
+        this.F = zgbVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        f31.u(this.b, oo6.M0(this.c ? 2131744380 : 2131744377, null));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        this.F.b.invalidate();
     }
 }

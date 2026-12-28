@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ti3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface ti3 {
+    void k(xi3 xi3Var);
 
-    public ti3(int i, bx4 bx4Var) {
-        this.a = (bx4Var.e & 1) != 0;
-        this.b = dd9.c(i, false);
-    }
+    boolean l();
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        ti3 ti3Var = (ti3) obj;
-        return zt2.a.d(this.b, ti3Var.b).d(this.a, ti3Var.a).f();
-    }
+    void o(xi3 xi3Var);
+
+    void r();
+
+    void u(xi3 xi3Var);
+
+    void v(xi3 xi3Var);
 }

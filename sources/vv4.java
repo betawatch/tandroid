@@ -1,22 +1,29 @@
 // default package
 
-import java.util.Iterator;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vv4 extends wv4 {
-    public final /* synthetic */ Iterable[] a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vv4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ j8d c;
 
-    public vv4(Iterable[] iterableArr) {
-        this.a = iterableArr;
+    public /* synthetic */ vv4(Activity activity, j8d j8dVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = j8dVar;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        uv4 uv4Var = new uv4(this, this.a.length);
-        h76 h76Var = new h76();
-        h76Var.b = g76.e;
-        h76Var.c = uv4Var;
-        return h76Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                e21.u(this.b, this.c.url);
+                break;
+            default:
+                e21.u(this.b, this.c.url);
+                break;
+        }
     }
 }

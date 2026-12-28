@@ -1,71 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class om9 extends FrameLayout {
-    public final kj6 a;
-    public final nj6 b;
-    public final CheckBoxSquare c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class om9 implements Parcelable {
+    public static final Parcelable.Creator<om9> CREATOR = new r37(18);
+    public pr5 a;
 
-    public om9(Context context, bqd bqdVar) {
-        super(context);
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, hyg.d(18, 18.0f, (oo6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        kj6 kj6Var = new kj6(this);
-        this.a = kj6Var;
-        nj6 nj6Var = new nj6(context, kj6Var, bqdVar);
-        this.b = nj6Var;
-        hrd.X(nj6Var, fqd.A6, bqdVar);
-        hrd.G(nj6Var, fqd.D6, bqdVar);
-        nj6Var.setTextSize(1, 15.0f);
-        nj6Var.setMaxLines(2);
-        nj6Var.setGravity((oo6.a0 ? 5 : 3) | 16);
-        nj6Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = oo6.a0;
-        addView(nj6Var, hyg.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
-        setWillNotDraw(false);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        kj6 kj6Var = this.a;
-        if (kj6Var != null) {
-            canvas.save();
-            nj6 nj6Var = this.b;
-            canvas.translate(nj6Var.getLeft(), nj6Var.getTop());
-            if (kj6Var.g(canvas)) {
-                invalidate();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            pr5 pr5Var = this.a;
+            if (pr5Var == null) {
+                pr5Var = new nm9(this);
+                this.a = pr5Var;
             }
-            canvas.restore();
+            parcel.writeStrongBinder(pr5Var.asBinder());
         }
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public void a(int i, Bundle bundle) {
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class b80 implements f68 {
+public final class b80 implements mz7 {
     public static final b80 a = new b80();
-    public static final bj4 b = bj4.c("privacyContext");
-    public static final bj4 c = bj4.c("productIdOrigin");
 
-    @Override // ga4
+    static {
+        kf4.c("clsId");
+    }
+
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, ((sa0) ((lu2) obj)).a);
-        g68Var.a(c, ku2.a);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

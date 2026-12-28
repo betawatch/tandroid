@@ -1,27 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class h35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k35 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ h35(k35 k35Var, byte b) {
-        this.a = b;
-        this.b = k35Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h35 extends View {
+    public final g35 a;
+
+    public h35(Context context) {
+        super(context);
+        g35 g35Var = new g35();
+        this.a = g35Var;
+        g35Var.r = this;
+        g35Var.d.n0(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k35 k35Var = this.b;
-        switch (b) {
-            case 0:
-                k35Var.dismiss();
-                break;
-            default:
-                k35Var.A0();
-                break;
-        }
+    public g35 getDrawable() {
+        return this.a;
+    }
+
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        g35 g35Var = this.a;
+        g35Var.d.J();
+        nn.release((View) null, g35Var.q);
+        g35Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        g35 g35Var = this.a;
+        g35Var.setBounds(paddingLeft, paddingTop, width, height);
+        g35Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        g35 g35Var = this.a;
+        g35Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + g35Var.t, getPaddingBottom() + getPaddingTop() + g35Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        g35 g35Var = this.a;
+        g35Var.m = charSequence;
+        g35Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

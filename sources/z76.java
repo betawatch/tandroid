@@ -1,43 +1,37 @@
 // default package
 
-import sun.misc.Unsafe;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class z76 extends l86 {
-    public final boolean d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z76 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z76() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = cz.a;
-        long j = l86.a;
-        dl2 dl2Var = (dl2) unsafe.getObjectVolatile(this, j);
-        el2 el2Var = dl2Var instanceof el2 ? (el2) dl2Var : null;
-        if (el2Var != null) {
-            l86 j2 = el2Var.j();
-            while (!j2.s()) {
-                dl2 dl2Var2 = (dl2) cz.a.getObjectVolatile(j2, j);
-                el2 el2Var2 = dl2Var2 instanceof el2 ? (el2) dl2Var2 : null;
-                if (el2Var2 != null) {
-                    j2 = el2Var2.j();
+    public /* synthetic */ z76(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                if (tLObject != null) {
+                    nm.h3(new j66(launchActivity, (p3d) tLObject, (byte) 6));
+                    break;
                 }
-            }
-            this.d = z;
+                break;
+            default:
+                String str2 = LaunchActivity.I1;
+                nm.h3(new j66(launchActivity, tLObject, (byte) 1));
+                break;
         }
-        z = false;
-        this.d = z;
-    }
-
-    @Override // l86
-    public final boolean s() {
-        return this.d;
-    }
-
-    @Override // l86
-    public final boolean t() {
-        return true;
     }
 }

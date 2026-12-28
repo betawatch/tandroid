@@ -1,44 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ujh extends zoh {
-    private static final ujh zzb;
-    private int zzd;
-    private hph zze;
-    private hph zzf;
-    private jkh zzg;
+public final class ujh extends c4 {
+    public static final Parcelable.Creator<ujh> CREATOR = new sjh((byte) 11);
+    public final byte a;
+    public final byte b;
+    public final String c;
 
-    static {
-        ujh ujhVar = new ujh();
-        zzb = ujhVar;
-        zoh.e(ujh.class, ujhVar);
+    public ujh(byte b, byte b2, String str) {
+        this.a = b;
+        this.b = b2;
+        this.c = str;
     }
 
-    public ujh() {
-        vqh vqhVar = vqh.d;
-        this.zze = vqhVar;
-        this.zzf = vqhVar;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ujh.class != obj.getClass()) {
+            return false;
+        }
+        ujh ujhVar = (ujh) obj;
+        return this.a == ujhVar.a && this.b == ujhVar.b && this.c.equals(ujhVar.c);
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", skh.class, "zzf", hgh.class, "zzg"});
-        }
-        if (i2 == 3) {
-            return new ujh();
-        }
-        if (i2 == 4) {
-            return new zih(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public final int hashCode() {
+        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return h50.k(du2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.s(parcel, r);
     }
 }

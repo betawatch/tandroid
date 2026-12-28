@@ -1,48 +1,36 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class nrh extends jjf implements Set {
-    public transient nph f;
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+public abstract class nrh {
+    public static int a(pl0 pl0Var, boolean z) {
+        int i = pl0Var.b;
+        int i2 = pl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
+        byte[][] bArr = (byte[][]) pl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
+                if (b2 == b) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b = b2;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
             }
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
-    }
-
-    public final nph l() {
-        nph nphVar = this.f;
-        if (nphVar != null) {
-            return nphVar;
-        }
-        dsh dshVar = new dsh((sff) this);
-        this.f = dshVar;
-        return dshVar;
+        return i3;
     }
 }

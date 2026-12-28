@@ -1,42 +1,60 @@
 // default package
 
-import android.util.Property;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class rp extends Property {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class rp extends c4 {
+    public static final Parcelable.Creator<rp> CREATOR = new l3g((byte) 6);
+    public final ArrayList a;
+    public final boolean b;
+    public final String c;
+    public final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rp(String str, byte b) {
-        super(Float.class, str);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(Integer.class, str);
-                break;
-            default:
-                break;
-        }
+    public rp(ArrayList arrayList, boolean z, String str, String str2) {
+        dvh.h(arrayList);
+        this.a = arrayList;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
     }
 
-    public final void a(Object obj, Float f) {
-        c(obj, f.floatValue());
+    public static rp b(List list, boolean z) {
+        TreeSet treeSet = new TreeSet(u07.h);
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Collections.addAll(treeSet, ((t28) it.next()).a());
+        }
+        return new rp(new ArrayList(treeSet), z, null, null);
     }
 
-    public abstract void b(int i, Object obj);
-
-    public abstract void c(Object obj, float f);
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                c(obj, ((Float) obj2).floatValue());
-                break;
-            default:
-                b(((Integer) obj2).intValue(), obj);
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof rp)) {
+            return false;
         }
+        rp rpVar = (rp) obj;
+        return this.b == rpVar.b && tth.a(this.a, rpVar.a) && tth.a(this.c, rpVar.c) && tth.a(this.d, rpVar.d);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.p(parcel, 1, this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.l(parcel, 3, this.c);
+        wwh.l(parcel, 4, this.d);
+        wwh.s(parcel, r);
     }
 }

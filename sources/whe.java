@@ -1,29 +1,57 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import android.content.ClipData;
+import android.content.Context;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spanned;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class whe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoCapturerDevice b;
-
-    public /* synthetic */ whe(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                break;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                break;
+public final class whe {
+    public static xx2 a(View view, xx2 xx2Var) {
+        CharSequence coerceToStyledText;
+        if (Log.isLoggable("ReceiveContent", 3)) {
+            Log.d("ReceiveContent", "onReceive: " + xx2Var);
         }
+        wx2 wx2Var = xx2Var.a;
+        if (wx2Var.f() == 2) {
+            return xx2Var;
+        }
+        ClipData b = wx2Var.b();
+        int a = wx2Var.a();
+        TextView textView = (TextView) view;
+        Editable editable = (Editable) textView.getText();
+        Context context = textView.getContext();
+        boolean z = false;
+        for (int i = 0; i < b.getItemCount(); i++) {
+            ClipData.Item itemAt = b.getItemAt(i);
+            if ((a & 1) != 0) {
+                coerceToStyledText = itemAt.coerceToText(context);
+                if (coerceToStyledText instanceof Spanned) {
+                    coerceToStyledText = coerceToStyledText.toString();
+                }
+            } else {
+                coerceToStyledText = itemAt.coerceToStyledText(context);
+            }
+            if (coerceToStyledText != null) {
+                if (z) {
+                    editable.insert(Selection.getSelectionEnd(editable), "\n");
+                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
+                } else {
+                    int selectionStart = Selection.getSelectionStart(editable);
+                    int selectionEnd = Selection.getSelectionEnd(editable);
+                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
+                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
+                    Selection.setSelection(editable, max2);
+                    editable.replace(max, max2, coerceToStyledText);
+                    z = true;
+                }
+            }
+        }
+        return null;
     }
 }

@@ -1,100 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class tk8 extends om6 {
-    public final /* synthetic */ gvb l0;
-    public final /* synthetic */ fm8 m0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class tk8 extends Fade {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ PhotoViewer d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk8(fm8 fm8Var, Context context, gvb gvbVar, vub vubVar, View view, FrameLayout frameLayout, gvb gvbVar2) {
-        super(context, gvbVar, vubVar, view, frameLayout);
-        this.m0 = fm8Var;
-        this.l0 = gvbVar2;
+    public tk8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                break;
+            default:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                break;
+        }
     }
 
-    @Override // om6
-    public final void g(long j) {
-        oa8 oa8Var = this.m0.C1;
-        if (oa8Var != null) {
-            ArrayList arrayList = oa8Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((na8) arrayList.get(i)).a == j) {
-                    ((na8) arrayList.get(i)).h = true;
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.U1) {
+                    onAppear.addListener(new gx7(this, (byte) 19));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new ja6(this, (byte) 17));
                 }
-            }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 
-    @Override // om6
-    public final TLRPC.Peer getDefaultSendAs() {
-        wm6 wm6Var = this.l0.E0;
-        if (wm6Var != null) {
-            return wm6Var.l();
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.U1) {
+                    onDisappear.addListener(new gx7(this, (byte) 20));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new ja6(this, (byte) 18));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
-        return null;
-    }
-
-    @Override // om6
-    public final void h(int i, int i2, long j) {
-        oa8 oa8Var = this.m0.C1;
-        if (oa8Var == null) {
-            return;
-        }
-        int i3 = oa8Var.a;
-        ArrayList arrayList = oa8Var.h;
-        arrayList.add(new na8(oa8Var, oa8Var, i3, j, i2, arrayList.size() < 5));
-        oa8Var.invalidate();
-    }
-
-    @Override // om6
-    public final void i() {
-        fm8 fm8Var = this.m0;
-        fm8Var.D1.setCount((int) getStarsCount());
-        fm8Var.D1.setFilled(this.d0 != null);
-    }
-
-    @Override // om6
-    public final void p(boolean z, boolean z2) {
-        if (!z2 || this.j0 != z) {
-            this.j0 = z;
-            ValueAnimator valueAnimator = this.i0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.i0 = null;
-            }
-            cw cwVar = this.c;
-            cwVar.invalidate();
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(cwVar.getAlpha(), z ? 0.0f : 1.0f);
-                this.i0 = ofFloat;
-                ofFloat.addUpdateListener(new jg6(this, (byte) 2));
-                this.i0.addListener(new op4((byte) 10, this, z));
-                this.i0.setDuration(420L);
-                this.i0.setInterpolator(c93.h);
-                this.i0.start();
-            } else {
-                this.a.setAlpha(z ? 0.0f : 0.5f);
-                cwVar.setAlpha(z ? 0.0f : 1.0f);
-            }
-            invalidate();
-        }
-        mr2 mr2Var = this.m0.B1;
-        if (mr2Var != null) {
-            mr2Var.a(z, z2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.m0.q0.setVisibility(i);
     }
 }

@@ -1,27 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mob b;
+import java.util.HashMap;
 
-    public /* synthetic */ kob(mob mobVar, byte b) {
-        this.a = b;
-        this.b = mobVar;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class kob {
+    public final HashMap a = new HashMap();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mob mobVar = this.b;
-        switch (b) {
-            case 0:
-                mobVar.e();
-                break;
-            default:
-                mobVar.b();
-                break;
+    public kob(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
         }
     }
 }

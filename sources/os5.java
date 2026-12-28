@@ -1,156 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.TimeZone;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class os5 extends mce {
-    public final ege e;
-    public ArrayList f = p0g.a(new dq3(this, 19));
-    public final ArrayList h = new ArrayList();
-    public boolean n;
-    public String r;
-    public v3b s;
-    public ilb w;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class os5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public os5(xu xuVar, ege egeVar) {
-        this.e = egeVar;
-    }
-
-    @Override // mce, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        View createView = super.createView(context);
-        this.fragmentView = createView;
-        hrd.h(fqd.U6, getResourceProvider(), createView);
-        this.a.z1();
-        u3b E = this.simpleActionBar.E();
-        getResourceProvider();
-        v3b a = E.a(0, R.drawable.outline_header_search);
-        a.N();
-        a.H0 = new yo0(this);
-        this.s = a;
-        a.setSearchFieldHint(oo6.M0(2131745398, null));
-        this.s.setContentDescription(oo6.M0(2131745398, null));
-        ilb ilbVar = new ilb(context, null, 1, null);
-        this.w = ilbVar;
-        ilbVar.d.setText(oo6.M0(TextUtils.isEmpty(this.r) ? 2131742264 : 2131742263, null));
-        this.w.e.setVisibility(8);
-        this.w.e(false, false);
-        this.w.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(this.w, hyg.c(-1.0f, -1));
-        this.a.setEmptyView(this.w);
-        this.a.l(new ss2(this, (byte) 23));
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final pn9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // mce
-    public final void h0(ArrayList arrayList, kce kceVar) {
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeZone(TimeZone.getDefault());
-        int i = 5;
-        int i2 = 2;
-        if (TextUtils.isEmpty(this.r)) {
-            ArrayList arrayList2 = this.f;
-            if (arrayList2 != null) {
-                int size = arrayList2.size() - 1;
-                int i3 = 0;
-                while (size >= 0) {
-                    g31 g31Var = (g31) this.f.get(size);
-                    calendar.setTimeInMillis(g31Var.b);
-                    int i4 = calendar.get(i) + (calendar.get(i2) * 100) + (calendar.get(1) * 10000);
-                    if (i3 != i4) {
-                        if (i3 != 0) {
-                            arrayList.add(zae.E(null));
-                        }
-                        arrayList.add(zae.v(oo6.u(g31Var.b / 1000, false)));
-                        i3 = i4;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float C = du2.C(getBounds().width(), f, 2.0f, 0.0f);
+                float C2 = du2.C(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + C;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + C2, f2 + floor, f3 + floor + C2, paint);
+                        i3++;
+                        i = i4;
                     }
-                    String str = this.r;
-                    int i5 = eb.b;
-                    zae M = zae.M(eb.class);
-                    M.A = 3;
-                    M.r = false;
-                    M.I = g31Var;
-                    M.n = str;
-                    arrayList.add(M);
-                    size--;
-                    i = 5;
-                    i2 = 2;
                 }
+                return;
             }
-        } else {
-            ArrayList arrayList3 = this.h;
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float C3 = du2.C(getBounds().width(), f4, 2.0f, 0.0f);
+            float C4 = du2.C(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
             int i6 = 0;
-            for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
-                g31 g31Var2 = (g31) arrayList3.get(size2);
-                calendar.setTimeInMillis(g31Var2.b);
-                int i7 = calendar.get(5) + (calendar.get(2) * 100) + (calendar.get(1) * 10000);
-                if (i6 != i7) {
-                    if (i6 != 0) {
-                        arrayList.add(zae.E(null));
-                    }
-                    arrayList.add(zae.v(oo6.u(g31Var2.b / 1000, false)));
-                    i6 = i7;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + C3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + C4, f5 + floor2, f6 + floor2 + C4, paint);
+                    i7 += 2;
                 }
-                String str2 = this.r;
-                int i8 = eb.b;
-                zae M2 = zae.M(eb.class);
-                M2.A = 3;
-                M2.r = false;
-                M2.I = g31Var2;
-                M2.n = str2;
-                arrayList.add(M2);
-            }
-            if (this.n) {
-                arrayList.add(zae.p(32));
-                arrayList.add(zae.p(32));
-                arrayList.add(zae.p(32));
+                i6++;
+                i5 = i7;
             }
         }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        arrayList.add(zae.E(null));
     }
 
-    @Override // mce
-    public final CharSequence i0() {
-        return oo6.M0(2131742266, null);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(32.0f);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(32.0f);
     }
 
-    @Override // mce
-    public final void j0(zae zaeVar, View view) {
-        if (zaeVar.J(eb.class)) {
-            finishFragment();
-            this.e.a((g31) zaeVar.I);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    @Override // mce
-    public final boolean k0(zae zaeVar, View view) {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

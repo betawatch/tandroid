@@ -1,36 +1,69 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import org.telegram.messenger.MediaController;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m30 implements xfe {
+public final class m30 extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y40 b;
+    public final /* synthetic */ j40 b;
 
-    public /* synthetic */ m30(y40 y40Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m30(j40 j40Var, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.b = y40Var;
+        this.b = j40Var;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView;
         byte b = this.a;
-        y40 y40Var = this.b;
+        j40 j40Var = this.b;
         switch (b) {
             case 0:
-                y40Var.Q1 = !((Boolean) obj2).booleanValue();
-                MediaController x = MediaController.x();
-                x7 x7Var = y40Var.P1;
-                float floatValue = ((Float) obj).floatValue();
-                x7Var.getClass();
-                x.k0(true, (floatValue * 2.8f) + 0.2f);
+                View[] viewArr = j40Var.f2;
+                int E = vs8.E(248.0f, i3 - i, 4);
+                for (int i5 = 0; i5 < 5; i5++) {
+                    int M = (E * i5) + nm.M((i5 * 48) + 4);
+                    int M2 = nm.M(9.0f);
+                    View view = viewArr[i5];
+                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
+                }
                 break;
+            case 1:
             default:
-                y40Var.a2.setBackground(new BitmapDrawable((Bitmap) obj));
+                super.onLayout(z, i, i2, i3, i4);
                 break;
+            case 2:
+                super.onLayout(z, i, i2, i3, i4);
+                r7 r7Var = j40Var.N1;
+                if (r7Var != null && (textView = j40Var.S1) != null) {
+                    int left = (textView.getLeft() - nm.M(4.0f)) - r7Var.getMeasuredWidth();
+                    r7Var.layout(left, r7Var.getTop(), r7Var.getMeasuredWidth() + left, r7Var.getBottom());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                j40 j40Var = this.b;
+                if (j40Var.a2.getTag() != null) {
+                    j40Var.M0(false, true);
+                }
+                return true;
+            case 2:
+                return true;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

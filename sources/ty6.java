@@ -1,27 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ty6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
 
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j == -1 || j == 0) {
-            return -9223372036854775807L;
-        }
-        hv7 hv7Var = (hv7) this.d;
-        long j2 = j * hv7Var.g;
-        if (this.b != -1 && (i = this.c) != -1) {
-            j2 -= r5 + i;
-        }
-        if (j2 > 0) {
-            return ufe.e0(hv7Var.d, j2 - 1);
-        }
-        return -9223372036854775807L;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class ty6 {
+    public static MediaDescription a(MediaDescription.Builder builder) {
+        return builder.build();
+    }
+
+    public static MediaDescription.Builder b() {
+        return new MediaDescription.Builder();
+    }
+
+    public static CharSequence c(MediaDescription mediaDescription) {
+        return mediaDescription.getDescription();
+    }
+
+    public static Bundle d(MediaDescription mediaDescription) {
+        return mediaDescription.getExtras();
+    }
+
+    public static Bitmap e(MediaDescription mediaDescription) {
+        return mediaDescription.getIconBitmap();
+    }
+
+    public static Uri f(MediaDescription mediaDescription) {
+        return mediaDescription.getIconUri();
+    }
+
+    public static String g(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaId();
+    }
+
+    public static CharSequence h(MediaDescription mediaDescription) {
+        return mediaDescription.getSubtitle();
+    }
+
+    public static CharSequence i(MediaDescription mediaDescription) {
+        return mediaDescription.getTitle();
+    }
+
+    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void k(MediaDescription.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
+        builder.setIconBitmap(bitmap);
+    }
+
+    public static void m(MediaDescription.Builder builder, Uri uri) {
+        builder.setIconUri(uri);
+    }
+
+    public static void n(MediaDescription.Builder builder, String str) {
+        builder.setMediaId(str);
+    }
+
+    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setSubtitle(charSequence);
+    }
+
+    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

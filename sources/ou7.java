@@ -1,54 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ou7 implements ws7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ou7 extends qe3 {
+    public final /* synthetic */ qu7 F;
 
-    public ou7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public ou7(qu7 qu7Var) {
+        this.F = qu7Var;
     }
 
-    @Override // ws7
-    public final bx4 a() {
-        return null;
+    @Override // qe3
+    public final long K(long j, long j2, long j3) {
+        return (j > 0 ? 150L : 0L) + ((j2 > 0 || j3 > 0) ? 150L : 0L);
     }
 
-    @Override // ws7
-    public final byte[] c() {
-        return null;
+    @Override // qe3
+    public final long L() {
+        return 150L;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // qe3
+    public final void M() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
         }
-        if (obj != null && ou7.class == obj.getClass()) {
-            ou7 ou7Var = (ou7) obj;
-            if (this.a == ou7Var.a && this.b == ou7Var.b && this.c == ou7Var.c && this.d == ou7Var.d && this.e == ou7Var.e) {
-                return true;
-            }
+    }
+
+    @Override // qe3
+    public final void O() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return czg.b(this.e) + ((czg.b(this.d) + ((czg.b(this.c) + ((czg.b(this.b) + ((czg.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
+        }
     }
 
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
-    }
-
-    @Override // ws7
-    public final void b(d67 d67Var) {
+    @Override // qe3
+    public final void Q() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
+        }
     }
 }

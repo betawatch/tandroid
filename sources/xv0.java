@@ -1,67 +1,54 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xv0 implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class xv0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ cx0 d;
+    public final /* synthetic */ ex0 e;
 
-    public /* synthetic */ xv0(Object obj, int i, byte b) {
+    public /* synthetic */ xv0(String[] strArr, int i, cx0 cx0Var, ex0 ex0Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = strArr;
+        this.c = i;
+        this.d = cx0Var;
+        this.e = ex0Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
+        ex0 ex0Var = this.e;
+        cx0 cx0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(((bw0) obj).a).cancelRequest(i, true);
-                break;
-            case 1:
-                ((th1) obj).p0(i);
-                break;
-            case 2:
-                ((ax1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                float f = ChatActivityEnterView.s9;
-                ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 4:
-                bd2 bd2Var = (bd2) obj;
-                bd2Var.S0 = false;
-                bd2Var.b = null;
-                bd2Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                ConnectionsManager.getInstance(((i84) ((f84) obj).c.b).J.g1).cancelRequest(i, true);
-                break;
-            case 6:
-                ConnectionsManager.getInstance(((nl5) obj).m1.a).cancelRequest(i, true);
-                break;
-            case 7:
-                ((vp6) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                ((uea) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 9:
-                ((jtd) obj).l0(i);
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        hx0.t(i, cx0Var, ex0Var, "phone_requested", jSONObject);
+                        break;
+                    } catch (Exception e) {
+                        tg4.g(e, true);
+                    }
+                }
                 break;
             default:
-                efe efeVar = (efe) obj;
-                efeVar.p = false;
-                ConnectionsManager.getInstance(efeVar.b).cancelRequest(i, true);
-                break;
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    hx0.t(i, cx0Var, ex0Var, "write_access_requested", jSONObject2);
+                    break;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                    return;
+                }
         }
     }
 }

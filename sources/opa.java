@@ -1,82 +1,82 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class opa implements n9a {
-    public final n9a a;
-    public final int b;
-    public long c;
-    public final /* synthetic */ ppa d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class opa implements u3a, jq6 {
+    public final /* synthetic */ qpa a;
 
-    public opa(ppa ppaVar, n9a n9aVar, int i) {
-        this.d = ppaVar;
-        this.a = n9aVar;
-        this.b = i;
+    public /* synthetic */ opa(qpa qpaVar) {
+        this.a = qpaVar;
     }
 
-    @Override // n9a
-    public final Surface a() {
-        return this.a.a();
+    @Override // u3a
+    public final xo6 L0() {
+        return null;
     }
 
-    @Override // n9a
-    public final se3 b() {
-        return this.a.b();
-    }
-
-    @Override // n9a
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override // n9a
-    public final int e(Bitmap bitmap, ay2 ay2Var) {
-        return this.a.e(bitmap, ay2Var.a());
-    }
-
-    @Override // n9a
-    public final void f() {
-        ppa ppaVar = this.d;
-        AtomicInteger atomicInteger = ppaVar.k;
-        atomicInteger.decrementAndGet();
-        if (ppaVar.j()) {
-            this.a.f();
-        } else if (atomicInteger.get() == 0) {
-            ppaVar.f.f(new xia(this, (byte) 11));
+    @Override // jq6
+    public final boolean b(kq6 kq6Var, boolean z) {
+        int intValue = ((Integer) kq6Var.getTag()).intValue();
+        qpa qpaVar = this.a;
+        TLObject E = qpaVar.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
         }
+        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+        tL_chatChannelParticipant.user_id = xa7.G1(channelParticipant.peer);
+        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+        tL_chatChannelParticipant.date = channelParticipant.date;
+        return qpaVar.s.s1.h(tL_chatChannelParticipant, true, !z, kq6Var);
     }
 
-    @Override // n9a
-    public final boolean g() {
-        n9a n9aVar = this.a;
-        se3 b = n9aVar.b();
-        b.getClass();
-        if (b.isEndOfStream()) {
-            ppa ppaVar = this.d;
-            ppaVar.k.decrementAndGet();
-            if (!ppaVar.j()) {
-                if (this.b == 1 && ppaVar.p) {
-                    v2h.q(n9aVar.g());
-                } else {
-                    b.clear();
-                    b.e = 0L;
-                }
-                if (ppaVar.k.get() == 0) {
-                    ppaVar.f.f(new xia(this, (byte) 11));
-                }
-                return true;
-            }
-        }
-        v2h.q(n9aVar.g());
+    @Override // u3a
+    public final boolean l1(int i) {
         return true;
     }
 
-    @Override // n9a
-    public final boolean h(long j) {
-        return this.a.h(j);
+    @Override // u3a
+    public final void q(int i) {
+        qpa qpaVar = this.a;
+        qpaVar.f();
+        if (i != 1) {
+            return;
+        }
+        int i2 = qpaVar.r - 1;
+        qpaVar.r = i2;
+        if (i2 != 0) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            uqa uqaVar = qpaVar.s;
+            spa[] spaVarArr = uqaVar.b0;
+            if (i3 >= spaVarArr.length) {
+                return;
+            }
+            spa spaVar = spaVarArr[i3];
+            if (spaVar.y == 7) {
+                if (qpaVar.h == 0) {
+                    spaVar.r.e(false, true);
+                } else {
+                    uqaVar.j(spaVar.h, 0, null);
+                }
+            }
+            i3++;
+        }
+    }
+
+    @Override // u3a
+    public final xo6 r0() {
+        return null;
+    }
+
+    @Override // u3a
+    public final void F1(ArrayList arrayList) {
     }
 }

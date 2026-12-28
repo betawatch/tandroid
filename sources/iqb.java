@@ -1,14 +1,17 @@
 // default package
 
-import android.media.MediaExtractor;
-import java.io.Closeable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public interface iqb {
-    boolean d();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class iqb extends TLObject {
+    public long access_hash;
+    public long id;
+    public String short_name;
+    public String title;
 
-    String k();
-
-    Closeable o(MediaExtractor mediaExtractor);
+    public static iqb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (iqb) TLObject.TLdeserialize("BotApp", i != -1778593322 ? i != 1571189943 ? null : new kqb() : new jqb(), inputSerializedData, i, z);
+    }
 }

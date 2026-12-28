@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-final class zze extends uyb implements j15 {
+final class zze extends dob implements kx4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
@@ -10,37 +10,37 @@ final class zze extends uyb implements j15 {
     final /* synthetic */ String zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zze(zzgr zzgrVar, zzg zzgVar, String str, o13 o13Var) {
-        super(2, o13Var);
+    public zze(zzgr zzgrVar, zzg zzgVar, String str, uy2 uy2Var) {
+        super(2, uy2Var);
         this.zzc = zzgrVar;
         this.zzd = zzgVar;
         this.zze = str;
     }
 
-    @Override // hi0
-    public final o13 create(Object obj, o13 o13Var) {
-        return new zze(this.zzc, this.zzd, this.zze, o13Var);
+    @Override // oh0
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        return new zze(this.zzc, this.zzd, this.zze, uy2Var);
     }
 
-    @Override // j15
+    @Override // kx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zze) create((j23) obj, (o13) obj2)).invokeSuspend(fce.a);
+        return ((zze) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0026, code lost:
     
         if (r5 != r2) goto L10;
      */
-    @Override // hi0
+    @Override // oh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zzb;
-        k23 k23Var = k23.a;
+        qz2 qz2Var = qz2.a;
         if (i == 0) {
-            c4h.b(obj);
+            gwh.b(obj);
             zzgrVar = this.zzc;
             zzg zzgVar = this.zzd;
             String str = this.zze;
@@ -49,15 +49,15 @@ final class zze extends uyb implements j15 {
             obj = zzgVar.zzb(str, this);
         } else {
             if (i != 1) {
-                c4h.b(obj);
+                gwh.b(obj);
                 return obj;
             }
             zzgrVar = (zzgr) this.zza;
-            c4h.b(obj);
+            gwh.b(obj);
         }
         this.zza = null;
         this.zzb = 2;
         Object zza = ((zzhg) obj).zza(zzgrVar.zza(), this);
-        return zza != k23Var ? zza : k23Var;
+        return zza != qz2Var ? zza : qz2Var;
     }
 }

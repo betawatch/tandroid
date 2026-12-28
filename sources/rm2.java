@@ -1,83 +1,359 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rm2 implements pm2, v96, t96 {
-    public static final Map b;
-    public final Class a;
+public final class rm2 {
+    public static final Logger f = Logger.getLogger(rm2.class.getName());
+    public static final boolean g = j5f.e;
+    public u6g a;
+    public final byte[] b;
+    public final int c;
+    public int d;
+    public final q3f e;
 
-    static {
-        int i = 0;
-        List b2 = bq2.b(t05.class, v05.class, j15.class, l15.class, m15.class, n15.class, o15.class, p15.class, q15.class, r15.class, u05.class, w05.class, x05.class, y05.class, z05.class, a15.class, b15.class, c15.class, d15.class, e15.class, g15.class, h15.class, i15.class);
-        ArrayList arrayList = new ArrayList(cq2.d(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i < 0) {
-                throw new ArithmeticException("Index overflow has happened.");
+    public rm2(q3f q3fVar, int i) {
+        if (i < 0) {
+            ji6.l("bufferSize must be >= 0");
+            throw null;
+        }
+        int max = Math.max(i, 20);
+        this.b = new byte[max];
+        this.c = max;
+        this.e = q3fVar;
+    }
+
+    public static int f(String str) {
+        int length;
+        try {
+            length = s7f.a(str);
+        } catch (r7f unused) {
+            length = str.getBytes(py5.a).length;
+        }
+        return h(length) + length;
+    }
+
+    public static int g(int i) {
+        return h(i << 3);
+    }
+
+    public static int h(int i) {
+        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
+    }
+
+    public static int i(long j) {
+        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
+    }
+
+    public final void A(int i, int i2) {
+        C((i << 3) | i2);
+    }
+
+    public final void B(int i, int i2) {
+        k(20);
+        c(i, 0);
+        d(i2);
+    }
+
+    public final void C(int i) {
+        k(5);
+        d(i);
+    }
+
+    public final void D(int i, long j) {
+        k(20);
+        c(i, 0);
+        e(j);
+    }
+
+    public final void E(long j) {
+        k(10);
+        e(j);
+    }
+
+    public final void a(int i) {
+        int i2 = this.d;
+        int i3 = i2 + 1;
+        this.d = i3;
+        byte b = (byte) (i & yv7.d4);
+        byte[] bArr = this.b;
+        bArr[i2] = b;
+        int i4 = i2 + 2;
+        this.d = i4;
+        bArr[i3] = (byte) ((i >> 8) & yv7.d4);
+        int i5 = i2 + 3;
+        this.d = i5;
+        bArr[i4] = (byte) ((i >> 16) & yv7.d4);
+        this.d = i2 + 4;
+        bArr[i5] = (byte) ((i >> 24) & yv7.d4);
+    }
+
+    public final void b(long j) {
+        int i = this.d;
+        int i2 = i + 1;
+        this.d = i2;
+        byte[] bArr = this.b;
+        bArr[i] = (byte) (j & 255);
+        int i3 = i + 2;
+        this.d = i3;
+        bArr[i2] = (byte) ((j >> 8) & 255);
+        int i4 = i + 3;
+        this.d = i4;
+        bArr[i3] = (byte) ((j >> 16) & 255);
+        int i5 = i + 4;
+        this.d = i5;
+        bArr[i4] = (byte) ((j >> 24) & 255);
+        int i6 = i + 5;
+        this.d = i6;
+        bArr[i5] = (byte) (((int) (j >> 32)) & yv7.d4);
+        int i7 = i + 6;
+        this.d = i7;
+        bArr[i6] = (byte) (((int) (j >> 40)) & yv7.d4);
+        int i8 = i + 7;
+        this.d = i8;
+        bArr[i7] = (byte) (((int) (j >> 48)) & yv7.d4);
+        this.d = i + 8;
+        bArr[i8] = (byte) (((int) (j >> 56)) & yv7.d4);
+    }
+
+    public final void c(int i, int i2) {
+        d((i << 3) | i2);
+    }
+
+    public final void d(int i) {
+        boolean z = g;
+        byte[] bArr = this.b;
+        if (z) {
+            while (true) {
+                int i2 = i & (-128);
+                int i3 = this.d;
+                if (i2 == 0) {
+                    this.d = i3 + 1;
+                    j5f.j(bArr, i3, (byte) i);
+                    return;
+                } else {
+                    this.d = i3 + 1;
+                    j5f.j(bArr, i3, (byte) ((i | 128) & yv7.d4));
+                    i >>>= 7;
+                }
             }
-            arrayList.add(new gd8((Class) obj, Integer.valueOf(i)));
-            i = i2;
-        }
-        b = zx6.e(arrayList);
-    }
-
-    public rm2(Class cls) {
-        cls.getClass();
-        this.a = cls;
-    }
-
-    @Override // pm2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (!cls.isLocalClass()) {
-            if (!cls.isArray()) {
-                String b3 = h3g.b(cls.getName());
-                return b3 == null ? cls.getSimpleName() : b3;
+        } else {
+            while (true) {
+                int i4 = i & (-128);
+                int i5 = this.d;
+                if (i4 == 0) {
+                    this.d = i5 + 1;
+                    bArr[i5] = (byte) i;
+                    return;
+                } else {
+                    this.d = i5 + 1;
+                    bArr[i5] = (byte) ((i | 128) & yv7.d4);
+                    i >>>= 7;
+                }
             }
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = h3g.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
+        }
+    }
+
+    public final void e(long j) {
+        boolean z = g;
+        byte[] bArr = this.b;
+        if (z) {
+            while (true) {
+                long j2 = j & (-128);
+                int i = this.d;
+                if (j2 == 0) {
+                    this.d = i + 1;
+                    j5f.j(bArr, i, (byte) j);
+                    return;
+                } else {
+                    this.d = i + 1;
+                    j5f.j(bArr, i, (byte) ((((int) j) | 128) & yv7.d4));
+                    j >>>= 7;
+                }
             }
-            return str == null ? "Array" : str;
+        } else {
+            while (true) {
+                long j3 = j & (-128);
+                int i2 = this.d;
+                if (j3 == 0) {
+                    this.d = i2 + 1;
+                    bArr[i2] = (byte) j;
+                    return;
+                } else {
+                    this.d = i2 + 1;
+                    bArr[i2] = (byte) ((((int) j) | 128) & yv7.d4);
+                    j >>>= 7;
+                }
+            }
         }
-        String simpleName = cls.getSimpleName();
-        Method enclosingMethod = cls.getEnclosingMethod();
-        if (enclosingMethod != null) {
-            return yvb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-        }
-        Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-        if (enclosingConstructor == null) {
-            int g = yvb.g(simpleName, '$', 0, 6);
-            return g == -1 ? simpleName : simpleName.substring(g + 1, simpleName.length());
-        }
-        return yvb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof rm2) && txg.a(this).equals(txg.a((rm2) obj));
+    public final void j() {
+        this.e.a.write(this.b, 0, this.d);
+        this.d = 0;
     }
 
-    public final int hashCode() {
-        return txg.a(this).hashCode();
+    public final void k(int i) {
+        if (this.c - this.d < i) {
+            j();
+        }
     }
 
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public final void l(byte b) {
+        if (this.d == this.c) {
+            j();
+        }
+        int i = this.d;
+        this.d = i + 1;
+        this.b[i] = b;
+    }
+
+    public final void m(byte[] bArr, int i, int i2) {
+        int i3 = this.d;
+        int i4 = this.c;
+        int i5 = i4 - i3;
+        byte[] bArr2 = this.b;
+        if (i5 >= i2) {
+            System.arraycopy(bArr, i, bArr2, i3, i2);
+            this.d += i2;
+            return;
+        }
+        System.arraycopy(bArr, i, bArr2, i3, i5);
+        int i6 = i + i5;
+        int i7 = i2 - i5;
+        this.d = i4;
+        j();
+        if (i7 > i4) {
+            this.e.a.write(bArr, i6, i7);
+        } else {
+            System.arraycopy(bArr, i6, bArr2, 0, i7);
+            this.d = i7;
+        }
+    }
+
+    public final void n(int i, boolean z) {
+        k(11);
+        c(i, 0);
+        byte b = z ? (byte) 1 : (byte) 0;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        this.b[i2] = b;
+    }
+
+    public final void o(int i, g71 g71Var) {
+        A(i, 2);
+        p(g71Var);
+    }
+
+    public final void p(g71 g71Var) {
+        C(g71Var.size());
+        w(g71Var.l(), g71Var.size(), g71Var.b);
+    }
+
+    public final void q(int i, int i2) {
+        k(14);
+        c(i, 5);
+        a(i2);
+    }
+
+    public final void r(int i) {
+        k(4);
+        a(i);
+    }
+
+    public final void s(int i, long j) {
+        k(18);
+        c(i, 1);
+        b(j);
+    }
+
+    public final void t(long j) {
+        k(8);
+        b(j);
+    }
+
+    public final void u(int i, int i2) {
+        k(20);
+        c(i, 0);
+        if (i2 >= 0) {
+            d(i2);
+        } else {
+            e(i2);
+        }
+    }
+
+    public final void v(int i) {
+        if (i >= 0) {
+            C(i);
+        } else {
+            E(i);
+        }
+    }
+
+    public final void w(int i, int i2, byte[] bArr) {
+        m(bArr, i, i2);
+    }
+
+    public final void x(int i, p3 p3Var, j2a j2aVar) {
+        A(i, 2);
+        C(p3Var.a(j2aVar));
+        j2aVar.g(p3Var, this.a);
+    }
+
+    public final void y(int i, String str) {
+        A(i, 2);
+        z(str);
+    }
+
+    public final void z(String str) {
+        try {
+            int length = str.length() * 3;
+            int h = h(length);
+            int i = h + length;
+            int i2 = this.c;
+            if (i > i2) {
+                byte[] bArr = new byte[length];
+                int b = s7f.a.b(str, bArr, 0, length);
+                C(b);
+                m(bArr, 0, b);
+                return;
+            }
+            if (i > i2 - this.d) {
+                j();
+            }
+            int h2 = h(str.length());
+            int i3 = this.d;
+            byte[] bArr2 = this.b;
+            try {
+                if (h2 == h) {
+                    int i4 = i3 + h2;
+                    this.d = i4;
+                    int b2 = s7f.a.b(str, bArr2, i4, i2 - i4);
+                    this.d = i3;
+                    d((b2 - i3) - h2);
+                    this.d = b2;
+                } else {
+                    int a = s7f.a(str);
+                    d(a);
+                    this.d = s7f.a.b(str, bArr2, this.d, a);
+                }
+            } catch (ArrayIndexOutOfBoundsException e) {
+                throw new qm2(e);
+            } catch (r7f e2) {
+                this.d = i3;
+                throw e2;
+            }
+        } catch (r7f e3) {
+            f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
+            byte[] bytes = str.getBytes(py5.a);
+            try {
+                C(bytes.length);
+                w(0, bytes.length, bytes);
+            } catch (IndexOutOfBoundsException e4) {
+                throw new qm2(e4);
+            }
+        }
     }
 }

@@ -1,69 +1,43 @@
 // default package
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n6b implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+public final /* synthetic */ class n6b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g7b b;
 
-    public n6b(Object obj) {
-        this.a = obj;
+    public /* synthetic */ n6b(g7b g7bVar, byte b) {
+        this.a = b;
+        this.b = g7bVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof vae)) {
-            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
-        }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() <= 0 || !(obj instanceof vae)) {
-            if (Build.VERSION.SDK_INT < 28) {
-                if (i > i2) {
-                    i = 0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        e R;
+        e R2;
+        byte b = this.a;
+        g7b g7bVar = this.b;
+        switch (b) {
+            case 0:
+                if (g7bVar.e > 0 && (R = LaunchActivity.R()) != null) {
+                    ai0 ai0Var = new ai0();
+                    ai0Var.a = true;
+                    R.showAsSheet(new s7b(), ai0Var);
+                    break;
                 }
-                if (i3 > i4) {
-                    i5 = i;
-                    i6 = 0;
-                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                break;
+            default:
+                if (g7bVar.e > 0 && (R2 = LaunchActivity.R()) != null) {
+                    ai0 ai0Var2 = new ai0();
+                    ai0Var2.a = true;
+                    R2.showAsSheet(new s7b(), ai0Var2);
+                    break;
                 }
-            }
-            i5 = i;
-            i6 = i3;
-            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                break;
         }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof vae)) {
-            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

@@ -1,27 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class fpf {
-    public static final hg4 a;
-    public static final hg4 b;
-    public static final hg4 c;
-    public static final hg4 d;
-    public static final hg4[] e;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-    static {
-        hg4 hg4Var = new hg4("client_side_logging", 1L);
-        hg4 hg4Var2 = new hg4("cxless_client_minimal", 1L);
-        a = hg4Var2;
-        hg4 hg4Var3 = new hg4("cxless_caf_control", 1L);
-        hg4 hg4Var4 = new hg4("module_flag_control", 1L);
-        b = hg4Var4;
-        hg4 hg4Var5 = new hg4("discovery_hint_supply", 1L);
-        hg4 hg4Var6 = new hg4("relay_casting_set_active_account", 1L);
-        hg4 hg4Var7 = new hg4("analytics_proto_enum_translation", 1L);
-        c = hg4Var7;
-        hg4 hg4Var8 = new hg4("integer_to_integer_map", 1L);
-        d = hg4Var8;
-        e = new hg4[]{hg4Var, hg4Var2, hg4Var3, hg4Var4, hg4Var5, hg4Var6, hg4Var7, hg4Var8, new hg4("relay_casting_set_remote_casting_mode", 1L), new hg4("get_relay_access_token", 1L), new hg4("get_cast_settings", 1L), new hg4("set_bundle_setting", 1L), new hg4("get_client_updated_info", 1L)};
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class fpf extends ky4 {
+    public final /* synthetic */ hpf m0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fpf(hpf hpfVar, Context context) {
+        super(context, 1, 4);
+        this.m0 = hpfVar;
+    }
+
+    @Override // ky4
+    public final void h() {
+        hpf hpfVar = this.m0;
+        if (hpfVar.e == this) {
+            hpfVar.h();
+        }
+    }
+
+    @Override // ky4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override // ky4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.H = round;
+        this.y = round;
+    }
+
+    @Override // ky4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
+        }
+    }
+
+    @Override // ky4, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.m0.y && super.onTouchEvent(motionEvent);
     }
 }

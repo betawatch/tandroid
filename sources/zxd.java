@@ -1,31 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum zxd extends izd {
-    public zxd() {
-        super("Rcdata", 2);
+public final class zxd extends TLMethod {
+    private int flags;
+    public p5c parent_peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new vsc((byte) 4));
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char i = hn1Var.i();
-        if (i == 0) {
-            swdVar.m(this);
-            hn1Var.a();
-            swdVar.f((char) 65533);
-        } else {
-            if (i == '&') {
-                swdVar.a(izd.d);
-                return;
-            }
-            if (i == '<') {
-                swdVar.a(izd.s);
-            } else if (i != 65535) {
-                swdVar.h(hn1Var.g('&', '<', 0));
-            } else {
-                swdVar.g(new kwd());
-            }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getDialogUnreadMarks";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(555754018);
+        int flag = TLObject.setFlag(this.flags, 1, this.parent_peer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
     }
 }

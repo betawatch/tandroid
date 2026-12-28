@@ -1,57 +1,119 @@
 // default package
 
-import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class og9 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wg9 b;
-    public final /* synthetic */ String c;
+public final class og9 implements zf9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final ng9 k;
+    public int b = -1;
+    public final int j = nm.M(80.0f);
+    public final bv6 l = new bv6(this, (byte) 19);
 
-    public /* synthetic */ og9(wg9 wg9Var, String str, byte b) {
-        this.a = b;
-        this.b = wg9Var;
-        this.c = str;
+    public og9(ng9 ng9Var) {
+        this.k = ng9Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        wg9 wg9Var = this.b;
-        ff9 ff9Var = (ff9) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(wg9Var.d, str)) {
-                    boolean z = wg9Var.x0 == null;
-                    wg9Var.x0 = ff9Var;
-                    if (!wg9Var.z0) {
-                        if (!z) {
-                            wg9Var.i1(ff9Var);
-                            break;
-                        } else {
-                            wg9Var.w0.a(ff9Var);
-                            wg9Var.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (TextUtils.equals(wg9Var.e, str)) {
-                    wg9Var.y0 = ff9Var;
-                    if (wg9Var.z0 && wg9Var.A0 && wg9Var.E0) {
-                        wg9Var.E0 = false;
-                        wg9Var.D0 = System.currentTimeMillis() + 60000;
-                        wg9Var.F2 = -1;
-                    }
-                    if (wg9Var.z0) {
-                        wg9Var.i1(ff9Var);
-                        break;
-                    }
-                }
-                break;
+    @Override // zf9
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
+        int U = H != null ? RecyclerView.U(H) : -1;
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        ng9 ng9Var = this.k;
+        bv6 bv6Var = this.l;
+        if (action == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            nm.r(bv6Var);
+            ng9Var.s(false);
+            return;
         }
+        if (action == 2) {
+            if (this.j > -1) {
+                if (y >= 0.0f && y <= this.d) {
+                    this.h = false;
+                    if (!this.g) {
+                        this.g = true;
+                        nm.r(bv6Var);
+                        nm.h3(bv6Var);
+                    }
+                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                } else if (y >= this.e && y <= this.f) {
+                    this.g = false;
+                    if (!this.h) {
+                        this.h = true;
+                        nm.r(bv6Var);
+                        nm.h3(bv6Var);
+                    }
+                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
+                } else if (this.g || this.h) {
+                    nm.r(bv6Var);
+                    this.g = false;
+                    this.h = false;
+                }
+            }
+            if (U == -1 || this.b == U) {
+                return;
+            }
+            this.b = U;
+            ng9Var.q0(H, !ng9Var.J0(U));
+        }
+    }
+
+    @Override // zf9
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
+        if (z) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            nm.r(this.l);
+            this.k.s(false);
+        }
+        return z;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        nm.r(this.l);
+        this.g = false;
+        this.h = false;
+        ng9 ng9Var = this.k;
+        if (!ng9Var.B(i)) {
+            this.c = false;
+            return;
+        }
+        ng9Var.s(true);
+        ng9Var.q0(view, z);
+        this.c = true;
+        this.b = i;
+    }
+
+    @Override // zf9
+    public final void c(boolean z) {
     }
 }

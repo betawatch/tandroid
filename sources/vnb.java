@@ -1,45 +1,44 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vnb implements RequestDelegate {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vnb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public Object b;
+    public Object c;
 
-    public /* synthetic */ vnb(nob nobVar, boolean z, bhd bhdVar, boolean z2) {
-        this.d = nobVar;
-        this.b = z;
-        this.e = bhdVar;
-        this.c = z2;
+    public vnb(r87 r87Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = r87Var;
+        this.b = onMenuItemClickListener;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
             case 0:
-                an.h3(new ab7((nob) obj2, this.b, (bhd) obj, tLObject, this.c));
-                break;
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    wte.l(e);
+                }
+                return z;
             default:
-                an.h3(new nn7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
-                break;
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((r87) this.c).f(menuItem));
         }
     }
 
-    public /* synthetic */ vnb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
+    public /* synthetic */ vnb() {
     }
 }

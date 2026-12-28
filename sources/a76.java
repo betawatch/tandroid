@@ -1,55 +1,37 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import android.content.DialogInterface;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a76 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final /* synthetic */ c76 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a76 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public a76(c76 c76Var) {
-        this.b = c76Var;
+    public /* synthetic */ a76(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        qo9 W;
-        if (this.a) {
-            c76 c76Var = this.b;
-            View m = c76Var.m(motionEvent);
-            z66 z66Var = c76Var.y;
-            if (m == null || (W = c76Var.L.W(m)) == null) {
-                return;
-            }
-            RecyclerView recyclerView = c76Var.L;
-            int f = z66Var.f(recyclerView, W);
-            WeakHashMap weakHashMap = dme.a;
-            if ((z66Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                int pointerId = motionEvent.getPointerId(0);
-                int i = c76Var.x;
-                if (pointerId == i) {
-                    int findPointerIndex = motionEvent.findPointerIndex(i);
-                    float x = motionEvent.getX(findPointerIndex);
-                    float y = motionEvent.getY(findPointerIndex);
-                    c76Var.d = x;
-                    c76Var.e = y;
-                    c76Var.r = 0.0f;
-                    c76Var.n = 0.0f;
-                    if (z66Var.l()) {
-                        c76Var.q(W, 2);
-                    }
-                }
-            }
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                launchActivity.C1 = false;
+                break;
+            case 1:
+                String str2 = LaunchActivity.I1;
+                nm.i3(new q66(launchActivity, (byte) 1), 30000L);
+                break;
+            default:
+                String str3 = LaunchActivity.I1;
+                nm.i3(new q66(launchActivity, b2), 30000L);
+                break;
         }
     }
 }

@@ -2,32 +2,30 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class djd extends TLMethod {
-    public long amount;
-    private int flags;
-    public boolean stake_all;
+public final class djd extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String trait_type;
+    public String value;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (qpc) TLObject.TLdeserialize("walletStakingPrepared", 1050820527 != i ? null : new qpc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.nftAttribute";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "wallet.stake";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.trait_type = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(840788815);
-        int flag = TLObject.setFlag(this.flags, 1, this.stake_all);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(1277096206);
+        outputSerializedData.writeString(this.trait_type);
+        outputSerializedData.writeString(this.value);
     }
 }

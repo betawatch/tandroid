@@ -1,117 +1,75 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class qc8 extends LinearLayout {
-    public final TextView a;
-    public final pc8 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ sc8 r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qc8 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qc8(sc8 sc8Var, Context context) {
-        super(context);
-        this.r = sc8Var;
-        setOrientation(0);
-        int i = fqd.c6;
-        uw5 uw5Var = sc8Var.m1;
-        setBackground(fqd.d0(fqd.u0(i, uw5Var), 2, -1));
-        pc8 pc8Var = new pc8(this, context);
-        this.b = pc8Var;
-        addView(pc8Var, hyg.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = fqd.y8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        hrd.s(imageView2, i2, uw5Var, mode);
-        pc8Var.addView(this.c, hyg.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        hrd.s(this.d, i2, uw5Var, mode);
-        this.d.setVisibility(8);
-        pc8Var.addView(this.d, hyg.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hrd.X(textView, i2, uw5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, hyg.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        hrd.s(imageView4, fqd.b7, uw5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, hyg.o(50, -1));
+    public qc8(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(aje.q1(0.3f, aje.v0(null, aje.Yd, false)));
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
-            return;
+    public final void a(int i) {
+        nc8 nc8Var = (nc8) this.c;
+        if (nc8Var != null) {
+            nc8Var.a = i / 2.0f;
+            nc8Var.d();
+            this.b = i;
         }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                nc8 nc8Var = (nc8) obj;
+                if (nc8Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    nc8Var.setBounds((int) (nm.M(3.0f) + f), i6 - this.b, (int) (f + nm.M(5.0f) + i7), i6 + i7);
+                    nc8Var.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                float M = ((i3 + i5) / 2.0f) + nm.M(1.33f);
+                float M2 = nm.M(6.66f);
+                RectF rectF = nm.P;
+                float f2 = M2 / 2.0f;
+                rectF.set(f, M - f2, this.b + f, M + f2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(aje.q1(0.3f, aje.v0(null, aje.Yd, false)));
+                canvas.drawRoundRect(rectF, f2, f2, paint2);
+                break;
         }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new t40((byte) 7, this, z));
-        this.h.addListener(new v48(this, (byte) 3));
-        this.h.setInterpolator(c93.h);
-        this.h.setDuration(420L);
-        this.h.start();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        sc8 sc8Var = this.r;
-        o8 o8Var = sc8Var.n1;
-        if (o8Var != null && o8Var.isShowing()) {
-            sc8Var.n1.d(true);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return nm.M(3.0f) + nm.M(3.0f) + this.b;
+            default:
+                return this.b;
         }
-        return super.performClick();
     }
 
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    public qc8(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = nm.M(21.0f);
+        this.c = z ? nc8.c(i, i2) : nc8.a(i, i2);
     }
 }

@@ -1,37 +1,28 @@
 // default package
 
-import java.util.Iterator;
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pof extends hlf {
-    public final transient vof h;
-    public final transient sof n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class pof implements Runnable {
+    public final /* synthetic */ qof a;
 
-    public pof(vof vofVar, sof sofVar) {
-        super((byte) 0);
-        this.h = vofVar;
-        this.n = sofVar;
+    public pof(qof qofVar) {
+        this.a = qofVar;
     }
 
-    @Override // jjf
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        qof qofVar = this.a;
+        WeakHashMap weakHashMap = qofVar.e;
+        Collection.-EL.removeIf(weakHashMap.entrySet(), new rf((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            qofVar.a();
+        } else {
+            qofVar.d.postDelayed(this, 250L);
+        }
     }
 }

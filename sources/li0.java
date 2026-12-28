@@ -1,123 +1,56 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class li0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class li0 extends FrameLayout implements q38 {
+    public final wie a;
+    public final kf9 b;
+    public final tb6 c;
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public li0(String str, char[] cArr, byte[] bArr, boolean z) {
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (s36.a[roundingMode2.ordinal()]) {
-                    case 1:
-                        hzg.b((length > 0) & (((length + (-1)) & length) == 0));
-                    case 2:
-                    case 3:
-                        i = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
-                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
-                        break;
-                    default:
-                        we5.i();
-                        break;
-                }
-                this.d = i;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
-                int i2 = 1 << (3 - numberOfTrailingZeros);
-                this.e = i2;
-                this.f = i >> numberOfTrailingZeros;
-                this.c = cArr.length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i2];
-                for (int i3 = 0; i3 < this.f; i3++) {
-                    int i4 = this.d;
-                    RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[fwg.b(i3 << 3, i4)] = true;
-                }
-                this.h = z;
+    public li0(Context context, wie wieVar) {
+        super(context);
+        this.a = wieVar;
+        kf9 kf9Var = new kf9(context, wieVar);
+        this.b = kf9Var;
+        kf9Var.setNestedScrollingEnabled(true);
+        kf9Var.setAdapter(a());
+        tb6 tb6Var = new tb6(1, false);
+        this.c = tb6Var;
+        kf9Var.setLayoutManager(tb6Var);
+        kf9Var.setClipToPadding(false);
+        addView(kf9Var, nqh.c(-1.0f, -1));
+    }
+
+    public of9 a() {
+        return new vc(this, (byte) 6);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Paint V0 = aje.V0(this.a);
+        if (V0 == null) {
+            V0 = aje.h0;
+        }
+        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, V0);
+    }
+
+    @Override // q38
+    public void setOffset(float f) {
+        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
+            kf9 kf9Var = this.b;
+            if (kf9Var.N(0) == null || kf9Var.N(0).a.getTop() != kf9Var.getPaddingTop()) {
+                kf9Var.B0(0);
             }
-            no6.j(jl4.p(length, "x (", ") must be > 0"));
-            i = 0;
-            this.d = i;
-            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
-            int i22 = 1 << (3 - numberOfTrailingZeros2);
-            this.e = i22;
-            this.f = i >> numberOfTrailingZeros2;
-            this.c = cArr.length - 1;
-            this.g = bArr;
-            boolean[] zArr2 = new boolean[i22];
-            while (i3 < this.f) {
-            }
-            this.h = z;
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof li0)) {
-            return false;
-        }
-        li0 li0Var = (li0) obj;
-        return this.h == li0Var.h && Arrays.equals(this.b, li0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public li0(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                no6.j(t5h.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                no6.j(t5h.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    public void setTopOffset(int i) {
+        this.b.setPadding(0, i, 0, 0);
     }
 }

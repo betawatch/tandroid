@@ -1,22 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum wbg implements gyg {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    wbg(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + wbg.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
-    }
+public interface wbg extends IInterface {
 }

@@ -1,21 +1,28 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class v4e extends ShapeDrawable.ShaderFactory {
-    public final /* synthetic */ px5 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class v4e extends TLMethod {
+    public long gift_id;
 
-    public v4e(px5 px5Var) {
-        this.a = px5Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (qed) TLObject.TLdeserialize("payments.CheckCanSendGiftResult", i != -706379148 ? i != 927967149 ? null : new sed() : new red(), inputSerializedData, i, z);
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        px5 px5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, px5Var.a, px5Var.b, Shader.TileMode.CLAMP);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.checkCanSendGift";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1060835895);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

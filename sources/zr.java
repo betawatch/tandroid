@@ -1,37 +1,23 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class zr implements AdapterView.OnItemClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ zr(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+public abstract class zr {
+    public static int a(TextView textView) {
+        return textView.getAutoSizeStepGranularity();
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bs bsVar = (bs) obj;
-                es esVar = bsVar.a0;
-                esVar.setSelection(i);
-                if (esVar.getOnItemClickListener() != null) {
-                    esVar.performItemClick(view, i, bsVar.X.getItemId(i));
-                }
-                bsVar.dismiss();
-                break;
-            default:
-                ((SearchView) obj).m(i);
-                break;
-        }
+    public static void b(TextView textView, int i, int i2, int i3, int i4) {
+        textView.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
+    }
+
+    public static void c(TextView textView, int[] iArr, int i) {
+        textView.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
+    }
+
+    public static boolean d(TextView textView, String str) {
+        return textView.setFontVariationSettings(str);
     }
 }

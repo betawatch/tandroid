@@ -1,98 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.util.Log;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class i5 {
-    public static boolean a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class i5 {
+    public final /* synthetic */ byte a;
+    public final String b;
+    public final String c;
 
-    public static boolean a(int i, TLRPC.User user) {
-        String p;
-        if (user != null && (p = nee.p(user)) != null) {
+    public i5(fj2 fj2Var) {
+        this.a = (byte) 2;
+        Context context = (Context) fj2Var.b;
+        int e = ep2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+        if (e != 0) {
+            this.b = "Unity";
+            String string = context.getResources().getString(e);
+            this.c = string;
+            String i = h50.i("Unity Editor version is: ", string);
+            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                Log.v("FirebaseCrashlytics", i, null);
+                return;
+            }
+            return;
+        }
+        if (context.getAssets() != null) {
             try {
-                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher(wp7.w1(i).r4.p3.f);
-                if (matcher.find()) {
-                    if (p.equalsIgnoreCase(matcher.group(1))) {
-                        return true;
-                    }
+                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
+                if (open != null) {
+                    open.close();
                 }
-            } catch (Exception e) {
-                lk4.g(e, true);
-                return false;
+                this.b = "Flutter";
+                this.c = null;
+                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
+                    return;
+                }
+                return;
+            } catch (IOException unused) {
             }
         }
-        return false;
+        this.b = null;
+        this.c = null;
     }
 
-    public static void b(int i) {
-        if (a || aee.w0 != i) {
-            return;
+    public final String toString() {
+        switch (this.a) {
+            case 4:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
         }
-        Context context = LaunchActivity.N1;
-        if (context == null) {
-            context = a.b;
-        }
-        if (context == null) {
-            return;
-        }
-        e T = LaunchActivity.T();
-        c(i, T != null ? T.getResourceProvider() : null, context);
     }
 
-    public static void c(int i, bqd bqdVar, Context context) {
-        if (a) {
+    public i5(String str, String str2) {
+        this.a = (byte) 1;
+        this.b = str;
+        this.c = str2;
+        if (str.length() > 0) {
             return;
         }
-        byte b = 1;
-        byte b2 = 0;
-        d01 h = dd9.h(1, bqdVar, context, false);
-        bs7 bs7Var = new bs7(i, context, r5, b);
-        LinearLayout j = dd9.j(context, 1);
-        j.setPadding(an.M(16.0f), an.M(20.0f), an.M(16.0f), an.M(8.0f));
-        j.setClipChildren(false);
-        j.setClipToPadding(false);
-        ti9 ti9Var = new ti9(context);
-        ti9Var.f(R.raw.media_forbidden, an.M(115.0f), an.M(115.0f), null);
-        ti9Var.d();
-        j.addView(ti9Var, hyg.t(q28.z1, q28.z1, 17, 0, 0, 0, 9));
-        TextView textView = new TextView(context);
-        g09.w(textView, 1, 20.0f);
-        g09.y(textView, fqd.A6, bqdVar, null, 2131754691);
-        textView.setGravity(17);
-        j.addView(textView, hyg.t(-1, -2, 17, 0, 0, 0, 23));
-        le4 le4Var = new le4(1, bqdVar, context);
-        le4Var.a(R.drawable.msg_block2, oo6.M0(2131754702, null), oo6.M0(2131754703, null));
-        j.addView(le4Var, hyg.t(-1, -2, 17, 0, 0, 0, 0));
-        le4 le4Var2 = new le4(1, bqdVar, context);
-        le4Var2.a(R.drawable.menu_privacy, oo6.M0(2131754700, null), oo6.M0(2131754701, null));
-        j.addView(le4Var2, hyg.t(-1, -2, 17, 0, 0, 0, 0));
-        le4 le4Var3 = new le4(1, bqdVar, context);
-        le4Var3.a(R.drawable.menu_feature_hourglass, oo6.M0(2131754698, null), an.S2(oo6.a0(null, null, 2131754699, oo6.f0(wp7.w1(i).r4.o3.f())), -1, 0, new b1(bs7Var, (byte) 2), null));
-        j.addView(le4Var3, hyg.t(-1, -2, 17, 0, 0, 0, 0));
-        y71 y71Var = new y71(bqdVar, context, true);
-        y71Var.i(oo6.M0(2131754693, null), false, true);
-        y71Var.setOnClickListener(new j1(bs7Var, b));
-        j.addView(y71Var, hyg.t(-1, 48, 7, 0, 13, 0, 4));
-        y71 y71Var2 = new y71(bqdVar, context, false);
-        y71Var2.i(oo6.M0(2131754692, null), false, true);
-        y71Var2.setOnClickListener(new g5(r5, b2));
-        j.addView(y71Var2, hyg.t(-1, 48, 7, 0, 0, 0, 0));
-        h.Q = j;
-        d01[] d01VarArr = {h};
-        h.U0 = false;
-        h.D();
-        a = true;
-        d01VarArr[0].show();
-        d01VarArr[0].setOnDismissListener(new h5(b2));
+        ji6.l("userId should not be empty");
+        throw null;
+    }
+
+    public /* synthetic */ i5(String str, String str2, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
     }
 }

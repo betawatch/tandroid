@@ -1,42 +1,53 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xz3 extends yn9 {
-    public final wz3[] a = new wz3[4];
-    public final ArrayList b = new ArrayList();
+public final class xz3 extends awh {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // yn9
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        wz3[] wz3VarArr = this.a;
-        wz3 wz3Var = wz3VarArr[i];
-        byte b = 0;
-        if (wz3Var != null) {
-            wz3Var.c.removeCallbacks(wz3Var.d);
-            if (wz3Var.e) {
-                wz3Var.e = false;
-                vz3 vz3Var = wz3Var.b;
-                if (vz3Var != null) {
-                    vz3Var.a(wz3Var.a, false);
-                }
-            }
-            wz3Var.f = true;
-        }
-        wz3 wz3Var2 = new wz3(recyclerView, i, new vz3(this, b));
-        wz3VarArr[i] = wz3Var2;
-        return wz3Var2;
+    public /* synthetic */ xz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final float b(int i) {
-        wz3 wz3Var = this.a[i];
-        if (Build.VERSION.SDK_INT < 31 || wz3Var == null || wz3Var.isFinished()) {
-            return 0.0f;
+    @Override // awh
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((a04) obj).m3 = false;
+                break;
+            case 1:
+                ((t54) obj).j0 = false;
+                break;
+            case 2:
+                ((st7) obj).m2();
+                break;
+            case 3:
+                ((g89) obj).w = false;
+                break;
+            default:
+                ((v9a) obj).B1 = false;
+                break;
         }
-        return wz3Var.getDistance();
+    }
+
+    @Override // awh
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((a04) obj).m3 = true;
+                break;
+            case 1:
+                ((t54) obj).j0 = true;
+                break;
+            case 4:
+                ((v9a) obj).B1 = true;
+                break;
+        }
     }
 }

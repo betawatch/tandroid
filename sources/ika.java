@@ -2,27 +2,29 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ika extends yae {
+public final class ika extends c3f {
     public static final /* synthetic */ int b = 0;
 
     static {
-        yae.h(new ika());
+        c3f.h(new ika());
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        jka jkaVar = (jka) view;
-        jkaVar.setUser((TLRPC.User) zaeVar.H);
-        jkaVar.c(zaeVar.e, false);
-        jkaVar.setDivider(z);
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        Object obj = d3fVar.H;
+        if (obj instanceof r09) {
+            r09 r09Var = (r09) obj;
+            ((kka) view).b(d3fVar.m, r09Var.d, r09Var.e, z);
+        } else if (obj instanceof ui7) {
+            ((kka) view).a(d3fVar.m, ((ui7) obj).b, true, z);
+        }
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new jka(context, true, false, bqdVar, false);
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new kka(context);
     }
 }

@@ -1,321 +1,670 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.BubbleActivity;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class my6 extends FrameLayout {
-    public boolean H;
-    public float I;
-    public float J;
-    public boolean K;
-    public float L;
-    public final ArrayList M;
-    public final Rect N;
-    public final int a;
-    public final zbe b;
-    public final jv3 c;
-    public final x07 d;
-    public final ar9 e;
-    public final Bitmap f;
-    public final int h;
-    public final boolean n;
-    public final FrameLayout r;
-    public final TextView s;
-    public final TextView w;
-    public final vc8 x;
-    public w4b y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class my6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ id9 f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ sy6 w;
 
-    public my6(Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, x07 x07Var) {
-        super(context);
-        as8 as8Var = (as8) this;
-        jc5 jc5Var = new jc5(as8Var, (byte) 7);
-        this.M = new ArrayList();
-        this.N = new Rect();
+    /* JADX WARN: Multi-variable type inference failed */
+    public my6(sy6 sy6Var, int i, long j, int i2, long j2, int i3, id9 id9Var, int i4, int i5, int i6, boolean z, int i7) {
+        this.w = sy6Var;
         this.a = i;
-        this.n = context instanceof BubbleActivity;
-        zbe zbeVar = new zbe();
-        this.b = zbeVar;
-        zbeVar.a = new jgg();
-        jv3 jv3Var = new jv3("MaskPaint", true);
-        this.c = jv3Var;
-        this.d = x07Var;
-        this.f = bitmap;
-        this.h = i2;
-        cd8 cd8Var = new cd8(getPaintingSize(), bitmap2, i2, null);
-        cd8Var.G = true;
-        ar9 ar9Var = new ar9(context, cd8Var, bitmap, null, null);
-        this.e = ar9Var;
-        ar9Var.setAlpha(0.0f);
-        ar9Var.setDelegate(new gk3(as8Var, (byte) 22));
-        ar9Var.setUndoStore(zbeVar);
-        ar9Var.setQueue(jv3Var);
-        ar9Var.setVisibility(4);
-        ar9Var.setBrush(new m31());
-        ar9Var.setBrushSize(jc5Var.get());
-        ar9Var.setColor(-65536);
-        addView(ar9Var, hyg.e(-1, -1, 51));
-        vc8 vc8Var = new vc8(context);
-        this.x = vc8Var;
-        vc8Var.b(0.05f, 1.0f);
-        vc8Var.setBrushWeight(jc5Var.get());
-        vc8Var.setRenderView(ar9Var);
-        vc8Var.setValueOverride(jc5Var);
-        vc8Var.setTranslationX(-an.M(18.0f));
-        vc8Var.setAlpha(0.0f);
-        addView(vc8Var, hyg.c(-1.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.r = frameLayout;
-        frameLayout.setAlpha(0.0f);
-        frameLayout.setVisibility(8);
-        addView(frameLayout, hyg.e(-1, 44, 80));
-        TextView textView = new TextView(context);
-        this.s = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(an.o());
-        textView.setBackground(fqd.d0(fqd.q1(0.15f, -1), 3, -1));
-        textView.setPadding(an.M(28.0f), 0, an.M(28.0f), 0);
-        textView.setText(oo6.M0(2131752532, null).toUpperCase());
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        TextView m = g09.m(frameLayout, textView, hyg.d(-2, 44.0f, 3, -8.0f, 0.0f, 0.0f, 0.0f), context);
-        this.w = m;
-        rw2.t(m, 1, 15.0f);
-        int i3 = fqd.ig;
-        f3a d0 = fqd.d0(fqd.q1(0.15f, fqd.v0(null, i3, false)), 3, -1);
-        drd K = hrd.K(0.15f, i3);
-        m.setBackground(d0);
-        hrd.j(m, d0, null, K, null);
-        m.setPadding(an.M(28.0f), 0, an.M(28.0f), 0);
-        m.setText(oo6.M0(2131745508, null).toUpperCase());
-        hrd.X(m, i3, null);
-        m.setGravity(17);
-        frameLayout.addView(m, hyg.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));
+        this.b = j;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
+        this.f = id9Var;
+        this.h = i4;
+        this.n = i5;
+        this.r = i6;
+        this.s = i7;
     }
 
-    private w4b getPaintingSize() {
-        w4b w4bVar = this.y;
-        if (w4bVar != null) {
-            return w4bVar;
-        }
-        Bitmap bitmap = this.f;
-        w4b w4bVar2 = new w4b(bitmap.getWidth(), bitmap.getHeight());
-        w4bVar2.a = 1280.0f;
-        float floor = (float) Math.floor((1280.0f * r0) / r1);
-        w4bVar2.b = floor;
-        if (floor > 1280.0f) {
-            w4bVar2.b = 1280.0f;
-            w4bVar2.a = (float) Math.floor((1280.0f * r1) / r0);
-        }
-        this.y = w4bVar2;
-        return w4bVar2;
-    }
-
-    public final void a(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        ar9 ar9Var = this.e;
-        float translationX = ((x - ar9Var.getTranslationX()) - (getMeasuredWidth() / 2.0f)) / ar9Var.getScaleX();
-        float y = ((motionEvent.getY() - ar9Var.getTranslationY()) - (getMeasuredHeight() / 2.0f)) / ar9Var.getScaleY();
-        double d = translationX;
-        double radians = (float) Math.toRadians(-ar9Var.getRotation());
-        double d2 = y;
-        float measuredWidth = (ar9Var.getMeasuredWidth() / 2.0f) + ((float) ((Math.cos(radians) * d) - (Math.sin(radians) * d2)));
-        float measuredHeight = (ar9Var.getMeasuredHeight() / 2.0f) + ((float) g09.d(radians, d2, Math.sin(radians) * d));
-        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-        obtain.setLocation(measuredWidth, measuredHeight);
-        ar9Var.e(obtain);
-        obtain.recycle();
-    }
-
-    public final void b(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7;
-        float f8;
-        this.I = f2;
-        float f9 = 0.0f + f3;
-        this.J = f9;
-        ar9 ar9Var = this.e;
-        x07 x07Var = this.d;
-        if (x07Var != null) {
-            float f10 = x07Var.c * 1.0f;
-            int measuredWidth = ar9Var.getMeasuredWidth();
-            int measuredHeight = ar9Var.getMeasuredHeight();
-            if (measuredWidth == 0 || measuredHeight == 0) {
-                return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        rcd rcdVar;
+        sy6 sy6Var;
+        int i;
+        int i2;
+        int i3;
+        long j;
+        int i4;
+        int i5;
+        int i6;
+        byte b;
+        long j2;
+        ArrayList arrayList;
+        int i7;
+        ArrayList arrayList2;
+        SQLiteDatabase sQLiteDatabase;
+        boolean B;
+        rcd rcdVar2;
+        id9 id9Var;
+        long j3;
+        int i8;
+        int i9;
+        long j4;
+        int i10;
+        SQLiteDatabase sQLiteDatabase2;
+        id9 id9Var2;
+        int i11;
+        SQLiteCursor queryFinalized;
+        boolean z;
+        boolean z2;
+        int i12;
+        rcd rcdVar3;
+        long j5;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        long j6;
+        String str;
+        String str2;
+        int i13;
+        boolean z3;
+        String str3;
+        String str4;
+        String str5;
+        String str6;
+        int i14;
+        SQLiteCursor queryFinalized2;
+        int i15;
+        int i16;
+        SQLiteCursor queryFinalized3;
+        int i17;
+        boolean z4;
+        int i18;
+        int i19;
+        SQLiteCursor queryFinalized4;
+        int i20;
+        int i21;
+        SQLiteCursor queryFinalized5;
+        int i22;
+        SQLiteCursor queryFinalized6;
+        SQLiteCursor sQLiteCursor;
+        int intValue;
+        int i23;
+        my6 my6Var = this;
+        byte b2 = my6Var.a;
+        int i24 = my6Var.n;
+        long j7 = my6Var.b;
+        sy6 sy6Var2 = my6Var.w;
+        long e = sy6Var2.getUserConfig().e();
+        rcd rcdVar4 = new rcd();
+        boolean z5 = false;
+        try {
+            ArrayList arrayList5 = new ArrayList();
+            try {
+                arrayList = new ArrayList();
+                i7 = b2 + 1;
+                arrayList2 = arrayList5;
+                sQLiteDatabase = sy6Var2.getMessagesStorage().b;
+                B = fj3.B(j7);
+                rcdVar2 = rcdVar4;
+                id9Var = my6Var.f;
+                j3 = e;
+                i8 = my6Var.h;
+                i9 = my6Var.c;
+                j4 = my6Var.d;
+                i10 = my6Var.e;
+            } catch (Exception e2) {
+                e = e2;
+                rcdVar = rcdVar4;
+            } catch (Throwable th) {
+                th = th;
+                rcdVar = rcdVar4;
             }
-            int i = x07Var.k;
-            if (i == 90 || i == 270) {
-                measuredHeight = measuredWidth;
-                measuredWidth = measuredHeight;
+        } catch (Exception e3) {
+            e = e3;
+            rcdVar = rcdVar4;
+            sy6Var = sy6Var2;
+        } catch (Throwable th2) {
+            th = th2;
+            rcdVar = rcdVar4;
+            sy6Var = sy6Var2;
+        }
+        try {
+            if (B) {
+                sQLiteDatabase2 = sQLiteDatabase;
+                id9Var2 = id9Var;
+                if (j4 == 0) {
+                    i11 = i9;
+                    if (i8 != 0) {
+                        Locale locale = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.mid > " + i8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                    } else if (i11 != 0) {
+                        Locale locale2 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.mid < " + i11 + " AND type = " + i10 + " ORDER BY m.mid DESC LIMIT " + i7, new Object[0]);
+                    } else {
+                        Locale locale3 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                    }
+                } else if (i8 != 0) {
+                    Locale locale4 = Locale.US;
+                    queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.topic_id = " + j4 + " AND m.mid > " + i8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                    i11 = i9;
+                } else {
+                    if (i9 != 0) {
+                        Locale locale5 = Locale.US;
+                        StringBuilder sb = new StringBuilder("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = ");
+                        sb.append(j7);
+                        sb.append(" AND m.topic_id = ");
+                        sb.append(j4);
+                        sb.append(" AND m.mid < ");
+                        i12 = i9;
+                        sb.append(i12);
+                        sb.append(" AND type = ");
+                        sb.append(i10);
+                        sb.append(" ORDER BY m.mid DESC LIMIT ");
+                        sb.append(i7);
+                        queryFinalized = sQLiteDatabase2.queryFinalized(sb.toString(), new Object[0]);
+                    } else {
+                        i12 = i9;
+                        Locale locale6 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j7 + " AND m.topic_id = " + j4 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                    }
+                    i11 = i12;
+                }
+                z = false;
+                z2 = true;
+            } else {
+                if (i9 == 0) {
+                    str = " AND m.topic_id = ";
+                    if (j4 != 0) {
+                        Locale locale7 = Locale.US;
+                        StringBuilder sb2 = new StringBuilder("SELECT start FROM media_holes_topics WHERE uid = ");
+                        sb2.append(j7);
+                        sb2.append(" AND topic_id = ");
+                        sb2.append(j4);
+                        str2 = " AND type = ";
+                        sb2.append(str2);
+                        sb2.append(i10);
+                        sb2.append(" AND start IN (0, 1)");
+                        i13 = i8;
+                        queryFinalized5 = sQLiteDatabase.queryFinalized(sb2.toString(), new Object[0]);
+                        i21 = 0;
+                    } else {
+                        str2 = " AND type = ";
+                        i13 = i8;
+                        Locale locale8 = Locale.US;
+                        i21 = 0;
+                        queryFinalized5 = sQLiteDatabase.queryFinalized("SELECT start FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10 + " AND start IN (0, 1)", new Object[0]);
+                    }
+                    if (!queryFinalized5.next()) {
+                        queryFinalized5.dispose();
+                        if (j4 != 0) {
+                            queryFinalized6 = sQLiteDatabase.queryFinalized("SELECT min(mid) FROM media_topics WHERE uid = " + j7 + " AND topic_id = " + j4 + str2 + i10 + " AND mid > 0", new Object[0]);
+                            i22 = 0;
+                        } else {
+                            i22 = 0;
+                            queryFinalized6 = sQLiteDatabase.queryFinalized("SELECT min(mid) FROM media_v4 WHERE uid = " + j7 + str2 + i10 + " AND mid > 0", new Object[0]);
+                        }
+                        SQLiteCursor sQLiteCursor2 = queryFinalized6;
+                        if (!sQLiteCursor2.next() || (intValue = sQLiteCursor2.intValue(i22)) == 0) {
+                            sQLiteCursor = sQLiteCursor2;
+                        } else {
+                            SQLitePreparedStatement executeFast = j4 != 0 ? sQLiteDatabase.executeFast("REPLACE INTO media_holes_topics VALUES(?, ?, ?, ?, ?)") : sQLiteDatabase.executeFast("REPLACE INTO media_holes_v2 VALUES(?, ?, ?, ?)");
+                            executeFast.requery();
+                            executeFast.bindLong(1, j7);
+                            if (j4 != 0) {
+                                executeFast.bindLong(2, j4);
+                                i23 = 3;
+                            } else {
+                                i23 = 2;
+                            }
+                            executeFast.bindInteger(i23, i10);
+                            sQLiteCursor = sQLiteCursor2;
+                            executeFast.bindInteger(i23 + 1, 0);
+                            executeFast.bindInteger(i23 + 2, intValue);
+                            executeFast.step();
+                            executeFast.dispose();
+                        }
+                        queryFinalized5 = sQLiteCursor;
+                    } else if (queryFinalized5.intValue(i21) == 1) {
+                        z3 = true;
+                        queryFinalized5.dispose();
+                    }
+                    z3 = false;
+                    queryFinalized5.dispose();
+                } else {
+                    str = " AND m.topic_id = ";
+                    str2 = " AND type = ";
+                    i13 = i8;
+                    z3 = false;
+                }
+                if (id9Var != null) {
+                    str3 = "INNER JOIN tag_message_id t ON m.mid = t.mid";
+                    str4 = "t.tag = " + (!TextUtils.isEmpty(id9Var.f) ? id9Var.f.hashCode() : id9Var.g) + " AND";
+                } else {
+                    str3 = "";
+                    str4 = "";
+                }
+                z2 = z3;
+                id9Var2 = id9Var;
+                if (i13 != 0) {
+                    String str7 = str4;
+                    if (j4 != 0) {
+                        Locale locale9 = Locale.US;
+                        StringBuilder sb3 = new StringBuilder("SELECT start, end FROM media_holes_topics WHERE uid = ");
+                        sb3.append(j7);
+                        sb3.append(" AND topic_id = ");
+                        sb3.append(j4);
+                        sb3.append(str2);
+                        sb3.append(i10);
+                        sb3.append(" AND start <= ");
+                        i18 = i13;
+                        sb3.append(i18);
+                        sb3.append(" ORDER BY end DESC LIMIT 1");
+                        queryFinalized4 = sQLiteDatabase.queryFinalized(sb3.toString(), new Object[0]);
+                        i19 = 0;
+                    } else {
+                        i18 = i13;
+                        Locale locale10 = Locale.US;
+                        i19 = 0;
+                        queryFinalized4 = sQLiteDatabase.queryFinalized("SELECT start, end FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10 + " AND start <= " + i18 + " ORDER BY end DESC LIMIT 1", new Object[0]);
+                    }
+                    if (queryFinalized4.next()) {
+                        queryFinalized4.intValue(i19);
+                        i20 = queryFinalized4.intValue(1);
+                    } else {
+                        i20 = 0;
+                    }
+                    queryFinalized4.dispose();
+                    if (j4 != 0) {
+                        if (i20 > 1) {
+                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND +m.mid >= " + i20 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            z2 = false;
+                            sQLiteDatabase2 = sQLiteDatabase;
+                        } else {
+                            sQLiteDatabase = sQLiteDatabase;
+                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            sQLiteDatabase2 = sQLiteDatabase;
+                        }
+                    } else if (i20 > 1) {
+                        sQLiteDatabase = sQLiteDatabase;
+                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND +m.mid >= " + i20 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                        z2 = false;
+                        sQLiteDatabase2 = sQLiteDatabase;
+                    } else {
+                        sQLiteDatabase = sQLiteDatabase;
+                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str7 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid < " + i18 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                        sQLiteDatabase2 = sQLiteDatabase;
+                    }
+                } else {
+                    String str8 = str4;
+                    if (i9 != 0) {
+                        if (j4 != 0) {
+                            Locale locale11 = Locale.US;
+                            StringBuilder sb4 = new StringBuilder("SELECT start, end FROM media_holes_topics WHERE uid = ");
+                            sb4.append(j7);
+                            sb4.append(" AND topic_id = ");
+                            sb4.append(j4);
+                            sb4.append(str2);
+                            sb4.append(i10);
+                            sb4.append(" AND end >= ");
+                            i15 = i9;
+                            sb4.append(i15);
+                            sb4.append(" ORDER BY end ASC LIMIT 1");
+                            queryFinalized3 = sQLiteDatabase.queryFinalized(sb4.toString(), new Object[0]);
+                            i16 = 0;
+                        } else {
+                            i15 = i9;
+                            Locale locale12 = Locale.US;
+                            i16 = 0;
+                            queryFinalized3 = sQLiteDatabase.queryFinalized("SELECT start, end FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10 + " AND end >= " + i15 + " ORDER BY end ASC LIMIT 1", new Object[0]);
+                        }
+                        if (queryFinalized3.next()) {
+                            i17 = queryFinalized3.intValue(i16);
+                            queryFinalized3.intValue(1);
+                        } else {
+                            i17 = 0;
+                        }
+                        queryFinalized3.dispose();
+                        if (j4 == 0) {
+                            int i25 = i17;
+                            if (i25 > 1) {
+                                sQLiteDatabase2 = sQLiteDatabase;
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND +m.mid <= " + i25 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                                i9 = i15;
+                                z4 = true;
+                                z = z4;
+                                i11 = i9;
+                            } else {
+                                sQLiteDatabase2 = sQLiteDatabase;
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                                z2 = true;
+                                i9 = i15;
+                                z4 = true;
+                                z = z4;
+                                i11 = i9;
+                            }
+                        } else if (i17 > 1) {
+                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND +m.mid <= " + i17 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                            sQLiteDatabase2 = sQLiteDatabase;
+                            i9 = i15;
+                            z4 = true;
+                            z = z4;
+                            i11 = i9;
+                        } else {
+                            sQLiteDatabase2 = sQLiteDatabase;
+                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str + j4 + " AND +m.mid > 0 AND +m.mid >= " + i15 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                            z2 = true;
+                            i9 = i15;
+                            z4 = true;
+                            z = z4;
+                            i11 = i9;
+                        }
+                    } else {
+                        sQLiteDatabase2 = sQLiteDatabase;
+                        String str9 = str;
+                        if (j4 != 0) {
+                            Locale locale13 = Locale.US;
+                            str5 = " AND m.type = ";
+                            str6 = str9;
+                            queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT max(end) FROM media_holes_topics WHERE uid = " + j7 + " AND topic_id = " + j4 + str2 + i10, new Object[0]);
+                            i14 = 0;
+                        } else {
+                            str5 = " AND m.type = ";
+                            str6 = str9;
+                            Locale locale14 = Locale.US;
+                            i14 = 0;
+                            queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT max(end) FROM media_holes_v2 WHERE uid = " + j7 + str2 + i10, new Object[0]);
+                        }
+                        int intValue2 = queryFinalized2.next() ? queryFinalized2.intValue(i14) : 0;
+                        queryFinalized2.dispose();
+                        if (j4 == 0) {
+                            String str10 = str5;
+                            if (intValue2 > 1) {
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid >= " + intValue2 + str10 + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            } else {
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + " AND +m.mid > 0 AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            }
+                        } else if (intValue2 > 1) {
+                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str6 + j4 + " AND +m.mid >= " + intValue2 + str5 + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                        } else {
+                            sQLiteDatabase2 = sQLiteDatabase2;
+                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j7 + str6 + j4 + " AND +m.mid > 0 AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                        }
+                    }
+                }
+                z4 = false;
+                z = z4;
+                i11 = i9;
             }
-            float max = Math.max(f5 / ((int) (x07Var.e * r5)), f6 / ((int) (x07Var.f * r6)));
-            f7 = f10 * max;
-            float C = uwb.C(x07Var.a, measuredWidth, f, max);
-            float f11 = x07Var.c;
-            f2 += C * f11;
-            f9 += x07Var.b * measuredHeight * f * max * f11;
-            f8 = x07Var.d + i + f4;
-        } else {
-            f7 = this.L * 1.0f;
-            f8 = f4;
-        }
-        float f12 = f * f7;
-        float f13 = Float.isNaN(f12) ? 1.0f : f12;
-        ar9Var.setScaleX(f13);
-        ar9Var.setScaleY(f13);
-        ar9Var.setTranslationX(f2);
-        ar9Var.setTranslationY(f9);
-        ar9Var.setRotation(f8);
-        ar9Var.invalidate();
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x07 x07Var;
-        if (view == this.e && (x07Var = this.d) != null) {
-            canvas.save();
-            r1 = this.n ? 0 : an.m;
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + r1;
-            int measuredWidth = view.getMeasuredWidth();
-            int measuredHeight = view.getMeasuredHeight();
-            int i = x07Var.k;
-            if (i == 90 || i == 270) {
-                measuredHeight = measuredWidth;
-                measuredWidth = measuredHeight;
+            HashSet hashSet = id9Var2 != null ? new HashSet() : null;
+            while (queryFinalized.next()) {
+                try {
+                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                    if (byteBufferValue != null) {
+                        TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        j6 = j3;
+                        TLdeserialize.readAttachPath(byteBufferValue, j6);
+                        byteBufferValue.reuse();
+                        TLdeserialize.id = queryFinalized.intValue(1);
+                        TLdeserialize.dialog_id = j7;
+                        if (fj3.B(j7)) {
+                            TLdeserialize.random_id = queryFinalized.longValue(2);
+                        }
+                        long j8 = TLdeserialize.grouped_id;
+                        if (j8 != 0 && hashSet != null) {
+                            hashSet.add(Long.valueOf(j8));
+                        }
+                        rcdVar3 = rcdVar2;
+                        try {
+                            ArrayList<TLRPC.Message> arrayList6 = rcdVar3.messages;
+                            if (z) {
+                                arrayList6.add(0, TLdeserialize);
+                            } else {
+                                arrayList6.add(TLdeserialize);
+                            }
+                            arrayList3 = arrayList;
+                            arrayList4 = arrayList2;
+                            xl7.d(TLdeserialize, arrayList4, arrayList3, null);
+                        } catch (Exception e4) {
+                            e = e4;
+                            my6Var = this;
+                            rcdVar = rcdVar3;
+                            sy6Var = sy6Var2;
+                            i24 = i24;
+                            try {
+                                rcdVar.messages.clear();
+                                rcdVar.chats.clear();
+                                rcdVar.users.clear();
+                                tg4.f(e);
+                                nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+                                int i26 = my6Var.n;
+                                int i27 = my6Var.s;
+                                j2 = my6Var.b;
+                                byte b3 = my6Var.a;
+                                int i28 = my6Var.h;
+                                int i29 = my6Var.c;
+                                int i30 = my6Var.e;
+                                long j9 = my6Var.d;
+                                i2 = i26;
+                                i3 = my6Var.r ? 1 : 0;
+                                i = i27;
+                                b = b3;
+                                i6 = i28;
+                                i5 = i29;
+                                i4 = i30;
+                                j = j9;
+                                sy6Var.x1(rcdVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+                            } catch (Throwable th3) {
+                                th = th3;
+                                nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+                                sy6Var.x1(rcdVar, my6Var.b, my6Var.a, my6Var.h, my6Var.c, my6Var.e, my6Var.d, my6Var.r ? 1 : 0, my6Var.n, false, my6Var.s);
+                                throw th;
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                            my6Var = this;
+                            rcdVar = rcdVar3;
+                            sy6Var = sy6Var2;
+                            i24 = i24;
+                            nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+                            sy6Var.x1(rcdVar, my6Var.b, my6Var.a, my6Var.h, my6Var.c, my6Var.e, my6Var.d, my6Var.r ? 1 : 0, my6Var.n, false, my6Var.s);
+                            throw th;
+                        }
+                    } else {
+                        arrayList3 = arrayList;
+                        arrayList4 = arrayList2;
+                        rcdVar3 = rcdVar2;
+                        j6 = j3;
+                    }
+                    rcdVar2 = rcdVar3;
+                    j3 = j6;
+                    arrayList2 = arrayList4;
+                    arrayList = arrayList3;
+                } catch (Exception e5) {
+                    e = e5;
+                    rcdVar3 = rcdVar2;
+                    my6Var = this;
+                    rcdVar = rcdVar3;
+                    sy6Var = sy6Var2;
+                    i24 = i24;
+                    rcdVar.messages.clear();
+                    rcdVar.chats.clear();
+                    rcdVar.users.clear();
+                    tg4.f(e);
+                    nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+                    int i262 = my6Var.n;
+                    int i272 = my6Var.s;
+                    j2 = my6Var.b;
+                    byte b32 = my6Var.a;
+                    int i282 = my6Var.h;
+                    int i292 = my6Var.c;
+                    int i302 = my6Var.e;
+                    long j92 = my6Var.d;
+                    i2 = i262;
+                    i3 = my6Var.r ? 1 : 0;
+                    i = i272;
+                    b = b32;
+                    i6 = i282;
+                    i5 = i292;
+                    i4 = i302;
+                    j = j92;
+                    sy6Var.x1(rcdVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+                } catch (Throwable th5) {
+                    th = th5;
+                    rcdVar3 = rcdVar2;
+                    my6Var = this;
+                    rcdVar = rcdVar3;
+                    sy6Var = sy6Var2;
+                    i24 = i24;
+                    nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+                    sy6Var.x1(rcdVar, my6Var.b, my6Var.a, my6Var.h, my6Var.c, my6Var.e, my6Var.d, my6Var.r ? 1 : 0, my6Var.n, false, my6Var.s);
+                    throw th;
+                }
             }
-            int scaleX = (int) ((view.getScaleX() * (measuredWidth * x07Var.e)) / x07Var.c);
-            int scaleY = (int) ((view.getScaleY() * (measuredHeight * x07Var.f)) / x07Var.c);
-            float ceil = ((float) Math.ceil((getMeasuredWidth() - scaleX) / 2.0f)) + this.I;
-            float additionalBottom = (((getAdditionalBottom() + ((getMeasuredHeight() - currentActionBarHeight) - an.M(48.0f))) - scaleY) / 2.0f) + an.M(8.0f) + r1 + this.J;
-            canvas.clipRect(Math.max(0.0f, ceil), Math.max(0.0f, additionalBottom), Math.min(ceil + scaleX, getMeasuredWidth()), Math.min(getMeasuredHeight(), additionalBottom + scaleY));
-            r1 = 1;
+            ArrayList arrayList7 = arrayList;
+            ArrayList arrayList8 = arrayList2;
+            rcdVar3 = rcdVar2;
+            long j10 = j3;
+            queryFinalized.dispose();
+            if (id9Var2 != null && !hashSet.isEmpty()) {
+                Iterator it = hashSet.iterator();
+                while (it.hasNext()) {
+                    Long l = (Long) it.next();
+                    long longValue = l.longValue();
+                    int i31 = 0;
+                    while (true) {
+                        if (i31 >= rcdVar3.messages.size()) {
+                            j5 = j7;
+                            i31 = -1;
+                            break;
+                        } else {
+                            j5 = j7;
+                            if (rcdVar3.messages.get(i31).grouped_id == longValue) {
+                                break;
+                            }
+                            i31++;
+                            j7 = j5;
+                        }
+                    }
+                    if (i31 < 0) {
+                        j7 = j5;
+                    } else {
+                        SQLiteCursor queryFinalized7 = sQLiteDatabase2.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? AND group_id = ? ORDER BY mid DESC", Long.valueOf(j5), l);
+                        ArrayList arrayList9 = new ArrayList();
+                        while (queryFinalized7.next()) {
+                            int intValue3 = queryFinalized7.intValue(1);
+                            NativeByteBuffer byteBufferValue2 = queryFinalized7.byteBufferValue(0);
+                            if (byteBufferValue2 != null) {
+                                Iterator it2 = it;
+                                TLRPC.Message TLdeserialize2 = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                TLdeserialize2.readAttachPath(byteBufferValue2, j10);
+                                byteBufferValue2.reuse();
+                                TLdeserialize2.id = intValue3;
+                                long j11 = j5;
+                                TLdeserialize2.dialog_id = j11;
+                                arrayList9.add(TLdeserialize2);
+                                xl7.d(TLdeserialize2, arrayList8, arrayList7, null);
+                                j5 = j11;
+                                it = it2;
+                            }
+                        }
+                        Iterator it3 = it;
+                        long j12 = j5;
+                        if (z) {
+                            Collections.reverse(arrayList9);
+                        }
+                        rcdVar3.messages.remove(i31);
+                        rcdVar3.messages.addAll(i31, arrayList9);
+                        queryFinalized7.dispose();
+                        j7 = j12;
+                        it = it3;
+                    }
+                }
+            }
+            if (!arrayList8.isEmpty()) {
+                sy6Var2.getMessagesStorage().m0(arrayList8, rcdVar3.users);
+            }
+            if (!arrayList7.isEmpty()) {
+                sy6Var2.getMessagesStorage().S(TextUtils.join(",", arrayList7), rcdVar3.chats);
+            }
+            if (rcdVar3.messages.size() <= b2 || i11 != 0) {
+                z5 = i11 != 0 ? false : z2;
+            } else {
+                rcdVar3.messages.remove(r0.size() - 1);
+            }
+            nm.h3(new lb5((Object) this, (Object) this, i24, (byte) 10));
+            int i32 = this.n;
+            int i33 = this.s;
+            j2 = this.b;
+            byte b4 = this.a;
+            int i34 = this.h;
+            int i35 = this.c;
+            int i36 = this.e;
+            long j13 = this.d;
+            i2 = i32;
+            i3 = this.r ? 1 : 0;
+            i = i33;
+            i6 = i34;
+            i5 = i35;
+            rcdVar = rcdVar3;
+            i4 = i36;
+            j = j13;
+            sy6Var = sy6Var2;
+            b = b4;
+        } catch (Exception e6) {
+            e = e6;
+            my6Var = this;
+            sy6Var = sy6Var2;
+            i24 = i24;
+            rcdVar = rcdVar2;
+            rcdVar.messages.clear();
+            rcdVar.chats.clear();
+            rcdVar.users.clear();
+            tg4.f(e);
+            nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+            int i2622 = my6Var.n;
+            int i2722 = my6Var.s;
+            j2 = my6Var.b;
+            byte b322 = my6Var.a;
+            int i2822 = my6Var.h;
+            int i2922 = my6Var.c;
+            int i3022 = my6Var.e;
+            long j922 = my6Var.d;
+            i2 = i2622;
+            i3 = my6Var.r ? 1 : 0;
+            i = i2722;
+            b = b322;
+            i6 = i2822;
+            i5 = i2922;
+            i4 = i3022;
+            j = j922;
+            sy6Var.x1(rcdVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+        } catch (Throwable th6) {
+            th = th6;
+            my6Var = this;
+            sy6Var = sy6Var2;
+            i24 = i24;
+            rcdVar = rcdVar2;
+            nm.h3(new lb5((Object) my6Var, (Object) my6Var, i24, (byte) 10));
+            sy6Var.x1(rcdVar, my6Var.b, my6Var.a, my6Var.h, my6Var.c, my6Var.e, my6Var.d, my6Var.r ? 1 : 0, my6Var.n, false, my6Var.s);
+            throw th;
         }
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (r1 != 0) {
-            canvas.restore();
-        }
-        return drawChild;
-    }
-
-    public int getAdditionalBottom() {
-        return 0;
-    }
-
-    public int getAdditionalTop() {
-        return 0;
-    }
-
-    public Bitmap getBitmap() {
-        Bitmap c = this.e.c(false, false);
-        int i = this.h;
-        if (i == 0) {
-            return c;
-        }
-        int width = c.getWidth();
-        int height = c.getHeight();
-        if ((i / 90) % 2 != 0) {
-            width = c.getHeight();
-            height = c.getWidth();
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.translate(width / 2.0f, height / 2.0f);
-        canvas.rotate(-i);
-        RectF rectF = an.P;
-        rectF.set((-c.getWidth()) / 2.0f, (-c.getHeight()) / 2.0f, c.getWidth() / 2.0f, c.getHeight() / 2.0f);
-        canvas.drawBitmap(c, (Rect) null, rectF, new Paint(3));
-        c.recycle();
-        return createBitmap;
-    }
-
-    public ar9 getRenderView() {
-        return this.e;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        if (!this.n) {
-            Typeface typeface = an.a;
-        }
-        ar9 ar9Var = this.e;
-        int ceil = (int) Math.ceil((i5 - ar9Var.getMeasuredWidth()) / 2.0f);
-        int measuredHeight = (i6 - ar9Var.getMeasuredHeight()) / 2;
-        ar9Var.layout(ceil, measuredHeight, ar9Var.getMeasuredWidth() + ceil, ar9Var.getMeasuredHeight() + measuredHeight);
-        FrameLayout frameLayout = this.r;
-        frameLayout.layout(0, i6 - frameLayout.getMeasuredHeight(), frameLayout.getMeasuredWidth(), i6);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        this.K = true;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int i3 = an.q.y;
-        Bitmap bitmap = this.f;
-        if (bitmap != null) {
-            f2 = bitmap.getWidth();
-            f = bitmap.getHeight();
-        } else {
-            f = size2;
-            f2 = size;
-        }
-        float f3 = size;
-        float floor = (float) Math.floor((f3 * f) / f2);
-        float f4 = i3;
-        if (floor > f4) {
-            f3 = (float) Math.floor((f2 * f4) / f);
-            floor = f4;
-        }
-        this.e.measure(View.MeasureSpec.makeMeasureSpec((int) f3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) floor, TLObject.FLAG_30));
-        this.L = 1.0f;
-        measureChild(this.x, i, i2);
-        measureChild(this.r, i, i2);
-        this.K = false;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ArrayList arrayList = this.M;
-            arrayList.clear();
-            Rect rect = this.N;
-            arrayList.add(rect);
-            int measuredHeight = (int) (getMeasuredHeight() * 0.3f);
-            rect.set(0, (getMeasuredHeight() - measuredHeight) / 2, an.M(20.0f), (getMeasuredHeight() + measuredHeight) / 2);
-            setSystemGestureExclusionRects(arrayList);
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.K) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setEraser(boolean z) {
-        if (this.H == z) {
-            return;
-        }
-        this.H = z;
-        this.e.setBrush(z ? new k31() : new m31());
+        sy6Var.x1(rcdVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
     }
 }

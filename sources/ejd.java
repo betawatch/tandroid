@@ -1,44 +1,42 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class ejd extends TLMethod {
-    public String app_request_id;
-    public byte[] challenge_answer;
-    public boolean declined;
+public final class ejd extends TLObject {
     private int flags;
-    public int msg_id;
-    public long session_id;
+    public ArrayList<TL_wallet.nftItem> items;
+    public String next_offset;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.nftItems";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "wallet.tonConnectClaimRequest";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.items = Vector.deserialize(inputSerializedData, new dhd((byte) 9), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1723169601);
-        int flag = TLObject.setFlag(this.flags, 2, this.declined);
+        outputSerializedData.writeInt32(2035107951);
+        int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.challenge_answer != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeString(this.app_request_id);
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.items);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.challenge_answer);
+            outputSerializedData.writeString(this.next_offset);
         }
     }
 }

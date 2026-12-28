@@ -1,38 +1,43 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class it2 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final class it2 extends g2 {
+    public static final /* synthetic */ ae3 f;
+    public List e;
 
-    public /* synthetic */ it2(int i, int i2, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+    static {
+        mc4 mc4Var = new mc4(it2.class, "CompositionTimeToSample.java");
+        mc4Var.e(mc4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = mc4Var.e(mc4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((df[]) obj)[0] = null;
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((xfe) obj).a(null, "CANCELLED");
-                break;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = hug.a(lph.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new ht2(hug.a(lph.g(byteBuffer)), byteBuffer.getInt()));
         }
+    }
+
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (ht2 ht2Var : this.e) {
+            byteBuffer.putInt(ht2Var.a);
+            byteBuffer.putInt(ht2Var.b);
+        }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

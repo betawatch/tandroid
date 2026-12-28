@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ux0 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n04 b;
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
 
-    public /* synthetic */ ux0(n04 n04Var, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ux0 implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ux0(Object obj, byte b) {
         this.a = b;
-        this.b = n04Var;
+        this.b = obj;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        n04 n04Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                an.x1(n04Var);
-                an.i3((Runnable) obj, 80L);
-                break;
+                return ((ny0) obj).r(view, windowInsets);
+            case 1:
+                return ((dz0) obj).R(windowInsets);
             default:
-                n04Var.I(((Integer) obj).intValue());
-                break;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

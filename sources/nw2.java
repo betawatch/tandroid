@@ -1,80 +1,103 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import android.content.ContentValues;
+import android.net.Uri;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class nw2 extends ow2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nw2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public nw2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public /* synthetic */ nw2(nxf nxfVar, String str) {
+        this.a = (byte) 9;
+        this.b = str;
     }
 
-    @Override // ow2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
+                return;
+            case 1:
+                ue4.h(this.b).e(0L);
+                return;
+            case 2:
+                String str = this.b;
+                try {
+                    tg4.j().a.write(tg4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    tg4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
+                }
+            case 3:
+                String str2 = this.b;
+                try {
+                    tg4.j().a.write(tg4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    tg4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    tg4.j().a.write(tg4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    tg4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (nm.H1(e3)) {
+                        LaunchActivity.E(1);
+                        return;
+                    }
+                    return;
+                }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (y21.a) {
+                    tg4.b("Refreshed FCM token: " + str4);
+                }
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                ib5 ib5Var = zmh.b;
+                if (ib5Var == null || !str5.equals(ib5Var.d)) {
+                    return;
+                }
+                zmh.b.c("STORAGE_CANCELED");
+                zmh.b.e();
+                return;
+            case 7:
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                yv7.e().k(yv7.p4, str6);
+                return;
+            case 8:
+                nm.g(this.b);
+                return;
+            default:
+                throw null;
         }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
-            return false;
-        }
-        double max = Math.max(this.e, Math.min(this.f, d));
-        if (max == this.i || Math.abs(max - this.i) < this.g) {
-            return false;
-        }
-        this.i = max;
-        editor.putLong(e(), Double.doubleToRawLongBits(max));
-        return true;
     }
 
-    @Override // ow2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h != 2) {
-            return false;
-        }
-        double d = this.i;
-        double d2 = this.d;
-        if (d == d2) {
-            return false;
-        }
-        this.i = d2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // ow2
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
-        }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                lk4.g(e, true);
-                this.i = this.d;
-            }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.i;
+    public /* synthetic */ nw2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

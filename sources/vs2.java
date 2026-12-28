@@ -1,119 +1,243 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.Surface;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vs2 extends LinearLayout implements ypd {
-    public final bqd a;
-    public final ei7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final boolean h;
-    public boolean n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class vs2 implements jtf, j55 {
+    public final Object a;
+    public final Object b;
+    public Object c;
 
-    public vs2(bqd bqdVar, Context context, boolean z) {
-        super(context);
-        this.a = bqdVar;
-        this.h = z;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        ei7 ei7Var = new ei7((byte) 1);
-        this.b = ei7Var;
-        frameLayout.setBackground(ei7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, hyg.e(24, 24, 17));
-        LinearLayout j = dd9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = dd9.l(j, textView, hyg.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = l;
-        l.setGravity(17);
-        l.setMinWidth(an.M(20.66f));
-        l.setPadding(an.M(6.33f), 0, an.M(6.33f), 0);
-        l.setTextSize(1, 16.0f);
-        if (oo6.a0) {
-            addView(l, hyg.j(13.33f, 0.0f));
-            addView(j, hyg.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
-            addView(frameLayout, hyg.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+    public vs2(byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicInteger(0);
+                this.c = new AtomicBoolean(false);
+                this.a = new sm4((byte) 15);
+                break;
+            case 2:
+            default:
+                this.a = new Paint(2);
+                this.b = new wka(Shader.TileMode.REPEAT);
+                this.c = new float[4];
+                break;
+            case 3:
+                this.a = new Paint(2);
+                this.b = new Paint();
+                this.c = new Paint(2);
+                break;
+        }
+    }
+
+    @Override // j55
+    public final void E0() {
+        ((qaf) this.a).f(new rg3(this, (byte) 3), true);
+    }
+
+    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
+        dvh.k(((AtomicInteger) this.b).get() > 0);
+        if (cancellationToken.isCancellationRequested()) {
+            return Tasks.forCanceled();
+        }
+        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        ((sm4) this.a).R(new Runnable() { // from class: x4i
+            @Override // java.lang.Runnable
+            public final void run() {
+                Callable callable2 = callable;
+                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
+                vs2 vs2Var = vs2.this;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) vs2Var.c;
+                CancellationToken cancellationToken2 = cancellationToken;
+                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
+                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
+                try {
+                    if (isCancellationRequested) {
+                        cancellationTokenSource2.cancel();
+                        return;
+                    }
+                    try {
+                        if (!atomicBoolean.get()) {
+                            vs2Var.h();
+                            atomicBoolean.set(true);
+                        }
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                            return;
+                        }
+                        Object call = callable2.call();
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                        } else {
+                            taskCompletionSource2.setResult(call);
+                        }
+                    } catch (RuntimeException e) {
+                        throw new zm7("Internal error has occurred when executing ML Kit tasks", e);
+                    }
+                } catch (Exception e2) {
+                    if (cancellationToken2.isCancellationRequested()) {
+                        cancellationTokenSource2.cancel();
+                    } else {
+                        taskCompletionSource2.setException(e2);
+                    }
+                }
+            }
+        }, new Executor() { // from class: e2i
+            @Override // java.util.concurrent.Executor
+            public final void execute(Runnable runnable) {
+                try {
+                    executor.execute(runnable);
+                } catch (RuntimeException e) {
+                    if (cancellationToken.isCancellationRequested()) {
+                        cancellationTokenSource.cancel();
+                    } else {
+                        taskCompletionSource.setException(e);
+                    }
+                    throw e;
+                }
+            }
+        });
+        return taskCompletionSource.getTask();
+    }
+
+    public final void b(Canvas canvas, Bitmap bitmap, xsf xsfVar) {
+        Paint paint = (Paint) this.c;
+        paint.setShader(null);
+        paint.setColor(-16777216);
+        paint.setAlpha(xsfVar.a);
+        RectF rectF = xsfVar.b;
+        float f = xsfVar.e;
+        float width = bitmap.getWidth() * f;
+        float height = bitmap.getHeight() * f;
+        int floor = (int) Math.floor((rectF.left - xsfVar.f) / width);
+        int ceil = (int) Math.ceil((rectF.right - xsfVar.f) / width);
+        int ceil2 = (int) Math.ceil((rectF.bottom - xsfVar.g) / height);
+        for (int floor2 = (int) Math.floor((rectF.top - xsfVar.g) / height); floor2 < ceil2; floor2++) {
+            for (int i = floor; i < ceil; i++) {
+                canvas.save();
+                canvas.translate((i * width) + xsfVar.f, (floor2 * height) + xsfVar.g);
+                canvas.scale(f, f);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final void c(Canvas canvas, xsf xsfVar) {
+        int i = xsfVar.a;
+        Paint paint = (Paint) this.a;
+        if (i >= 255) {
+            paint.setXfermode(zs2.a);
+            paint.setAlpha(yv7.d4);
         } else {
-            addView(frameLayout, hyg.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
-            addView(j, hyg.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
-            addView(l, hyg.j(0.0f, 13.33f));
+            paint.setXfermode(null);
+            paint.setAlpha(xsfVar.a);
         }
-        updateColors();
-        setUnreadMode(true);
+        canvas.drawRect(xsfVar.b, paint);
     }
 
-    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        this.c.setVisibility(i3 != 0 ? 0 : 8);
-        this.e.setTranslationX(i3 == 0 ? an.M(2.0f) : 0.0f);
-        this.b.b(i, i2);
-        this.d.setImageResource(i3);
-        setTitle(charSequence);
-        setValue(charSequence2);
-        setUnreadMode(z);
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.A6));
-        hashSet.add(Integer.valueOf(fqd.O8));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.e.setText(charSequence);
-    }
-
-    public void setUnreadMode(boolean z) {
-        if (this.n != z) {
-            this.n = z;
-            float f = z ? 13.0f : 16.0f;
-            TextView textView = this.f;
-            textView.setTextSize(1, f);
-            textView.setTypeface(z ? an.o() : null);
-            int i = z ? fqd.Q8 : fqd.h6;
-            bqd bqdVar = this.a;
-            hrd.X(textView, i, bqdVar);
-            textView.setBackground(z ? fqd.Z(an.M(10.33f), fqd.u0(fqd.O8, bqdVar)) : null);
+    public void e() {
+        synchronized (this.b) {
+            rg3 rg3Var = (rg3) this.c;
+            if (rg3Var != null) {
+                ((qaf) this.a).g(rg3Var);
+            }
         }
     }
 
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.f;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
+    public Surface f() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // ypd
-    public final void updateColors() {
-        int i = fqd.A6;
-        bqd bqdVar = this.a;
-        this.e.setTextColor(fqd.u0(i, bqdVar));
-        int u0 = fqd.u0(this.n ? fqd.Q8 : fqd.h6, bqdVar);
-        TextView textView = this.f;
-        textView.setTextColor(u0);
-        textView.setBackground(this.n ? fqd.Z(an.M(10.33f), fqd.u0(fqd.O8, bqdVar)) : null);
-        this.b.b = bqdVar != null ? bqdVar.a() : fqd.I.o();
+    public int g() {
+        return 0;
+    }
+
+    public abstract void h();
+
+    public void i(Bitmap bitmap, jw4 jw4Var, jv2 jv2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void j(int i, long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void k(jw4 jw4Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final void o(rg3 rg3Var) {
+        synchronized (this.b) {
+            this.c = rg3Var;
+        }
+    }
+
+    public void p(up7 up7Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract void q(mf3 mf3Var);
+
+    public final boolean r(Bitmap bitmap, xsf xsfVar) {
+        wka wkaVar = (wka) this.b;
+        boolean c = wkaVar.c(bitmap);
+        wkaVar.d.setLocalMatrix(xsfVar.d);
+        Matrix matrix = xsfVar.d;
+        float[] fArr = (float[]) this.c;
+        wka.d(matrix, fArr);
+        boolean z = false;
+        if (wka.a(fArr[0]) && wka.a(fArr[1])) {
+            z = true;
+        }
+        wkaVar.b(z);
+        return c;
+    }
+
+    public void s() {
+        ((qaf) this.a).f(new rg3(this, (byte) 1), true);
+    }
+
+    public final void t(Executor executor) {
+        dvh.k(((AtomicInteger) this.b).get() > 0);
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        ((sm4) this.a).R(new zx4((Object) this, (Object) taskCompletionSource, (byte) 22), executor);
+        taskCompletionSource.getTask();
+    }
+
+    public void d() {
+    }
+
+    public void l() {
+    }
+
+    public void m() {
+    }
+
+    public void I(m55 m55Var) {
+    }
+
+    public void n(jw4 jw4Var, boolean z) {
+    }
+
+    public vs2(qaf qafVar) {
+        this.a = qafVar;
+        this.b = new Object();
     }
 }

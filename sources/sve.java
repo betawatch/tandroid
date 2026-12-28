@@ -1,34 +1,136 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class sve extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class sve implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final im7 b;
+    public final PowerManager.WakeLock c;
+    public final qve d;
+    public final long e;
 
-    static {
-        yae.h(new sve());
+    public sve(qve qveVar, Context context, im7 im7Var, long j) {
+        this.d = qveVar;
+        this.a = context;
+        this.e = j;
+        this.b = im7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        ((tve) view).a(zaeVar.k, zaeVar.m, zaeVar.n);
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = n;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
+            n = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new tve(context, bqdVar);
+    public static boolean b(Context context, String str, Boolean bool) {
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        boolean z = context.checkCallingOrSelfPermission(str) == 0;
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
     }
 
-    @Override // yae
-    public final boolean f() {
-        return false;
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        synchronized (f) {
+            Boolean bool = h;
+            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
+            h = valueOf;
+            booleanValue = valueOf.booleanValue();
+        }
+        return booleanValue;
     }
 
-    @Override // yae
-    public final boolean g() {
-        return true;
+    public final synchronized boolean d() {
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
+        if (activeNetworkInfo != null) {
+            z = activeNetworkInfo.isConnected();
+        }
+        return z;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        qve qveVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
+        }
+        try {
+            try {
+                try {
+                    qveVar.c(true);
+                    if (!this.b.e()) {
+                        qveVar.c(false);
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (!a(context) || d()) {
+                            if (qveVar.d()) {
+                                qveVar.c(false);
+                            } else {
+                                qveVar.e(this.e);
+                            }
+                            if (c(context)) {
+                                wakeLock.release();
+                                return;
+                            }
+                            return;
+                        }
+                        new rve(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    qveVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
+                }
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                }
+                throw th;
+            }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+        }
     }
 }

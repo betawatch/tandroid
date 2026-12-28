@@ -1,31 +1,34 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class t3d extends TLMethod {
-    public String shortcut;
-    public int shortcut_id;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.editQuickReplyShortcut";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1543519471);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        outputSerializedData.writeString(this.shortcut);
+public final class t3d extends s3d {
+    @Override // s3d, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-65);
+        this.flags = readInt32;
+        this.has_recovery = TLObject.hasFlag(readInt32, 1);
+        this.has_secure_values = TLObject.hasFlag(this.flags, 2);
+        this.has_password = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.current_algo = vhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.srp_B = inputSerializedData.readByteArray(z);
+            this.srp_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.hint = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.email_unconfirmed_pattern = inputSerializedData.readString(z);
+        }
+        this.new_algo = vhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_secure_algo = umc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.secure_random = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pending_reset_date = inputSerializedData.readInt32(z);
+        }
     }
 }

@@ -1,100 +1,87 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class fcb extends Drawable {
-    public Drawable g;
-    public int h;
-    public int i;
-    public final Paint b = new Paint(1);
-    public final Shader[] c = new Shader[2];
-    public final Matrix d = new Matrix();
-    public final go e = new go(1.0f, new ubb((Object) this, (byte) 4), 0, 420, c93.h);
-    public final RectF f = new RectF();
-    public final boolean a = true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fcb implements m7, vl7 {
+    public final /* synthetic */ tcb a;
 
-    public final void a(int i, int i2) {
-        if (this.h == i && this.i == i2) {
-            return;
-        }
-        Shader[] shaderArr = this.c;
-        shaderArr[0] = shaderArr[1];
-        if (this.a) {
-            float M = an.M(340.0f);
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new RadialGradient(0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        } else {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-        this.e.f(true, 0.0f);
-        invalidateSelf();
+    public /* synthetic */ fcb(tcb tcbVar) {
+        this.a = tcbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        rectF.right = rectF.width() + rectF.left;
-        int i = 0;
-        float f = this.e.f(false, 1.0f);
-        while (true) {
-            Shader[] shaderArr = this.c;
-            if (i >= shaderArr.length) {
-                break;
+    @Override // vl7
+    public final void a(String str) {
+        tcb tcbVar = this.a;
+        new sv5(tcbVar.getContext(), tcbVar.h2, null, tcbVar.K0).show();
+    }
+
+    @Override // m7
+    public final void h(int i) {
+        String str;
+        tcb tcbVar = this.a;
+        e eVar = tcbVar.E1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = tcbVar.L1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet == null || !stickerSet.emojis) {
+                str = "https://" + gj7.w1(tcbVar.a).S2 + "/addstickers/" + tcbVar.L1.set.short_name;
+            } else {
+                str = "https://" + gj7.w1(tcbVar.a).S2 + "/addemoji/" + tcbVar.L1.set.short_name;
             }
-            if (shaderArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.d;
-                    matrix.reset();
-                    if (this.a) {
-                        matrix.postTranslate(rectF.centerX(), an.M(145.0f));
-                    } else {
-                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
-                    }
-                    shaderArr[i].setLocalMatrix(matrix);
-                    Shader shader = shaderArr[i];
-                    Paint paint = this.b;
-                    paint.setShader(shader);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+            String str2 = str;
+            byte b = 1;
+            if (i == 1) {
+                Context context = tcbVar.G1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
+                }
+                if (context == null) {
+                    context = tcbVar.getContext();
+                }
+                hcb hcbVar = new hcb(tcbVar, context, str2, str2, tcbVar.K0);
+                if (eVar == null) {
+                    hcbVar.show();
+                    return;
+                }
+                eVar.showDialog(hcbVar);
+                if (eVar instanceof yv1) {
+                    boolean g8 = ((yv1) eVar).g8();
+                    hcbVar.j0 = g8;
+                    hcbVar.h = g8;
+                    return;
+                }
+                return;
+            }
+            byte b2 = 2;
+            if (i == 2) {
+                try {
+                    nm.g(str2);
+                    new u41((FrameLayout) tcbVar.b, tcbVar.K0).k(false).j();
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
                 }
             }
-            i++;
+            if (i == 3) {
+                if (tcbVar.K1) {
+                    tcbVar.B0();
+                    return;
+                } else {
+                    tcbVar.D0();
+                    return;
+                }
+            }
+            if (i == 4) {
+                xcb.c(tcbVar.L1.set, tcbVar.K0, tcbVar.getContext(), new o7b(tcbVar, b));
+            } else if (i == 5) {
+                xcb.b(tcbVar.L1.set, tcbVar.K0, tcbVar.getContext(), new gcb(tcbVar, b2));
+            }
         }
-        if (this.g != null) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), an.M(145.0f));
-            a9b.a(canvas, 0, this.g, rectF.width(), an.M(290.0f), 2.0f, 1.0f);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

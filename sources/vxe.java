@@ -1,81 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vxe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gye b;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ vxe(gye gyeVar, byte b) {
-        this.a = b;
-        this.b = gyeVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vxe implements wp3 {
+    public final /* synthetic */ Integer a;
+    public final /* synthetic */ xa7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+
+    public vxe(Integer num, xa7 xa7Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = xa7Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        txe j;
-        byte b = this.a;
-        gye gyeVar = this.b;
-        switch (b) {
-            case 0:
-                gyeVar.w0 = false;
-                gyeVar.k0 = null;
-                gyeVar.h0();
-                break;
-            case 1:
-                gyeVar.R();
-                break;
-            case 2:
-                fye fyeVar = gyeVar.k0;
-                if (fyeVar != null && !gyeVar.q0) {
-                    if (!gyeVar.y0) {
-                        if (gyeVar.t0 && (j = gyeVar.j(fyeVar)) != null) {
-                            gyeVar.T(j);
-                            break;
-                        }
-                    } else {
-                        gyeVar.r0 = true;
-                        gyeVar.l0 = fyeVar;
-                        gyeVar.F0 = Float.NaN;
-                        gyeVar.I0 = Float.NaN;
-                        gyeVar.G0 = 0.0f;
-                        gyeVar.P0 = false;
-                        gyeVar.H0 = fyeVar.i.b;
-                        fyeVar.q.a(0.0f);
-                        fye fyeVar2 = gyeVar.k0;
-                        dye dyeVar = fyeVar2.l;
-                        dyeVar.d = 260.0f;
-                        dyeVar.e = 0.58f;
-                        dyeVar.b = 1.0f;
-                        long j2 = gyeVar.R0 + 1;
-                        gyeVar.R0 = j2;
-                        fyeVar2.I = j2;
-                        gn gnVar = fyeVar2.c;
-                        gnVar.y0 = true;
-                        gnVar.v0(false);
-                        gyeVar.performHapticFeedback(0);
-                        gyeVar.h0();
-                        break;
-                    }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // wp3
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = xxe.V;
+            Integer num = this.a;
+            hashMap.remove(num);
+            xxe.U.remove(num);
+        }
+        xa7 xa7Var = this.b;
+        if (str == null) {
+            xxe.r(xa7Var);
+            return;
+        }
+        TLRPC.Message message = xa7Var.k;
+        if (z) {
+            nm.i3(new tf(xa7Var, message, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+            return;
+        }
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        message.voiceTranscription = str;
+        message.voiceTranscriptionWords = iArr;
+        message.voiceTranscriptionLocal = true;
+        message.voiceTranscriptionFinal = false;
+        message.voiceTranscriptionOpen = true;
+        xxe.u(xa7Var);
+        yv7.f(this.c).k(yv7.C1, xa7Var, null, null, Boolean.TRUE, Boolean.FALSE);
+    }
+
+    public final void b(boolean z, String str, long j, long j2) {
+        wd1 wd1Var;
+        xa7 xa7Var = this.b;
+        Integer valueOf = Integer.valueOf(xxe.v(xa7Var));
+        if (!z) {
+            xxe.q(valueOf);
+            return;
+        }
+        if (xxe.U.containsKey(valueOf)) {
+            xxe.W.put(valueOf, xa7Var);
+            wd1 wd1Var2 = xxe.X;
+            if (wd1Var2 == null) {
+                e T = LaunchActivity.T();
+                if (T == null || T.getContext() == null) {
+                    return;
                 }
-                break;
-            default:
-                if (gyeVar.u0 && gyeVar.k0 != null) {
-                    gyeVar.u0 = false;
-                    gyeVar.t0 = true;
-                    gyeVar.removeCallbacks(gyeVar.F1);
-                    ((xve) gyeVar.d.b).R();
-                    gyeVar.getParent().requestDisallowInterceptTouchEvent(true);
-                    gyeVar.performHapticFeedback(4);
-                    txe j3 = gyeVar.j(gyeVar.k0);
-                    if (j3 != null) {
-                        j3.o();
-                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
-                    }
-                    gyeVar.h0();
-                    break;
-                }
-                break;
+                wd1 wd1Var3 = new wd1(T, str, new u0b((byte) 9));
+                xxe.X = wd1Var3;
+                wd1Var = wd1Var3;
+            } else {
+                wd1Var = wd1Var2;
+            }
+            wd1Var.h(j, j2, true);
         }
     }
 }

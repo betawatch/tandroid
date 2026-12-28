@@ -1,160 +1,192 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.icu.util.ULocale;
+import android.os.Build;
 import android.text.TextUtils;
-import android.widget.TextView;
+import android.view.inputmethod.InputMethodSubtype;
+import java.util.Currency;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class p63 extends e11 {
-    public final boolean R1;
-    public final r86 S1;
-    public TLRPC.InputPeer T1;
-    public final boolean U1;
-    public String V1;
-    public String W1;
-    public SpannableStringBuilder X1;
-    public kce Y1;
-    public final boolean Z1;
-    public t1 a2;
+public final class p63 {
+    public final int a;
+    public final c b;
+    public boolean c;
+    public ued d;
+    public String e = "en";
+    public String f;
 
-    public p63(e eVar, TLRPC.Peer peer, long j, boolean z, r86 r86Var) {
-        super(eVar, false);
-        this.R1 = false;
-        this.t1 = 0.26f;
-        this.S1 = r86Var;
-        this.U1 = z;
-        Context context = this.b.getContext();
-        TLRPC.Chat O0 = wp7.w1(this.a).O0(Long.valueOf(-j));
-        boolean z2 = O0 != null && O0.creator;
-        this.Z1 = true;
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(an.o());
-        textView.setText(oo6.M0(2131742901, null));
-        hrd.X(textView, fqd.Bi, this.K0);
-        int M = an.M(8.0f);
-        int i = fqd.xi;
-        int u0 = fqd.u0(i, this.K0);
-        int i2 = fqd.X5;
-        int p = fr2.p(fqd.v0(null, i2, false), q28.E1);
-        f3a h0 = fqd.h0(M, M, M, M, u0, p, p);
-        drd M2 = hrd.M(i);
-        drd g = hrd.g(i2, q28.E1);
-        bqd bqdVar = this.K0;
-        textView.setBackground(h0);
-        hrd.j(textView, h0, M2, g, bqdVar);
-        this.b.addView(textView, hyg.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z2 ? 52 : 0) + 12));
-        textView.setOnClickListener(new oe1((Object) this, (Object) peer, (byte) 26));
-        if (z2) {
-            y71 y71Var = new y71(this.K0, context, false);
-            y71Var.setColor(fqd.v0(null, fqd.l7, false));
-            y71Var.d.x(an.o());
-            y71Var.i(oo6.M0(2131748439, null), false, true);
-            y71Var.setOnClickListener(new tq0(this, context, y71Var, j, (byte) 1));
-            this.b.addView(y71Var, hyg.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
+    public p63(c cVar) {
+        this.b = cVar;
+        this.a = cVar.a;
+        try {
+            this.f = a.b.getSharedPreferences("gram_wallet", 0).getString("currency", g());
+        } catch (Exception e) {
+            tg4.e("[gram-wallet] failed to load currency prefs", e);
         }
-        pn9 pn9Var = this.m1;
-        int i3 = this.v0;
-        pn9Var.setPadding(i3, 0, i3, an.M((z2 ? 52 : 0) + 72));
-        kh3 kh3Var = new kh3();
-        kh3Var.m = false;
-        kh3Var.C = false;
-        kh3Var.o(c93.h);
-        kh3Var.n(350L);
-        this.m1.setItemAnimator(kh3Var);
-        D();
-        S0();
-        ved vedVar = new ved();
-        vedVar.peer = wp7.w1(this.a).n1(j);
-        vedVar.revoke = false;
-        ConnectionsManager.getInstance(this.a).sendRequest(vedVar, new sg(this, (byte) 16));
-    }
-
-    @Override // d01
-    public final void C() {
-        TLRPC.InputPeer inputPeer;
-        super.C();
-        r86 r86Var = this.S1;
-        if (r86Var == null || (inputPeer = this.T1) == null) {
+        if (TextUtils.equals(g(), "USD")) {
             return;
         }
-        r86Var.a(inputPeer, this.U1, false, true);
+        f();
     }
 
-    @Override // e11
-    public final on9 C0(pn9 pn9Var) {
-        kce kceVar = new kce(pn9Var, getContext(), this.a, 0, true, new gc2(this, (byte) 15), this.K0);
-        this.Y1 = kceVar;
-        return kceVar;
+    public static void a(LinkedHashSet linkedHashSet, String str) {
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        try {
+            Currency currency = Currency.getInstance(new Locale("", str.toUpperCase(Locale.US)));
+            if (currency != null) {
+                linkedHashSet.add(currency.getCurrencyCode());
+            }
+        } catch (IllegalArgumentException unused) {
+        }
     }
 
-    @Override // e11
-    public final CharSequence F0() {
-        return oo6.M0(2131743887, null);
+    public static void b(LinkedHashSet linkedHashSet, InputMethodSubtype inputMethodSubtype) {
+        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
+            return;
+        }
+        String languageTag = Build.VERSION.SDK_INT >= 24 ? inputMethodSubtype.getLanguageTag() : null;
+        if (TextUtils.isEmpty(languageTag)) {
+            languageTag = inputMethodSubtype.getLocale();
+        }
+        if (TextUtils.isEmpty(languageTag)) {
+            return;
+        }
+        c(linkedHashSet, Locale.forLanguageTag(languageTag.replace('_', '-')));
+    }
+
+    public static void c(LinkedHashSet linkedHashSet, Locale locale) {
+        if (locale == null) {
+            return;
+        }
+        String country = locale.getCountry();
+        if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
+            country = ULocale.addLikelySubtags(ULocale.forLocale(locale)).getCountry();
+        }
+        a(linkedHashSet, country);
+    }
+
+    public static String d(String str, Locale locale) {
+        if (TextUtils.isEmpty(str)) {
+            return str;
+        }
+        int i = 0;
+        while (i < str.length()) {
+            int codePointAt = str.codePointAt(i);
+            int charCount = Character.charCount(codePointAt) + i;
+            if (Character.isLetter(codePointAt)) {
+                return str.substring(0, i) + str.substring(i, charCount).toUpperCase(locale) + str.substring(charCount);
+            }
+            i = charCount;
+        }
+        return str;
+    }
+
+    public static uxb e() {
+        uxb uxbVar = new uxb();
+        uxbVar.currency = "USD";
+        uxbVar.rate = 1.0d;
+        uxbVar.title = ki6.M0(2131742590, null);
+        uxbVar.symbol = "$";
+        uxbVar.thousandsSeparator = ",";
+        uxbVar.decimalSeparator = ".";
+        uxbVar.symbolLeft = true;
+        uxbVar.spaceBetween = false;
+        uxbVar.dropZeros = false;
+        uxbVar.exp = 2;
+        return uxbVar;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [d01, e11, p63] */
-    /* JADX WARN: Type inference failed for: r0v4, types: [d01] */
-    public p63(Context context, int i, ved vedVar, aoc aocVar, qt9 qt9Var, ta3 ta3Var) {
-        int i2;
-        TLRPC.Chat O0;
-        p63 e11Var = new e11(context, (e) null, false, false, (bqd) ta3Var);
-        e11Var.R1 = true;
-        e11Var.t1 = 0.126f;
-        e11Var.S1 = null;
-        e11Var.U1 = false;
-        long m = cm3.m(vedVar.peer);
-        boolean z = qt9Var != null && (m >= 0 || ((O0 = wp7.w1(i).O0(Long.valueOf(-m))) != null && O0.creator));
-        if (qt9Var != null) {
-            e11Var.Z1 = true;
-            y71 y71Var = new y71(ta3Var, context, true);
-            y71Var.i(oo6.M0(2131748441, null), false, true);
-            e11Var.b.addView(y71Var, hyg.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z ? 52 : 0) + 12));
-            y71Var.setOnClickListener(new s91(e11Var, qt9Var, y71Var));
-            if (z) {
-                y71 y71Var2 = new y71(ta3Var, context, false);
-                y71Var2.setColor(fqd.v0(null, fqd.l7, false));
-                y71Var2.d.x(an.o());
-                y71Var2.i(oo6.M0(2131748439, null), false, true);
-                e11Var = this;
-                y71Var2.setOnClickListener(new wf(this, context, i, ta3Var, y71Var2, vedVar, (byte) 3));
-                e11Var.b.addView(y71Var2, hyg.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
+    public final ued f() {
+        Object[] objArr = 0;
+        if (this.d != null) {
+            Locale locale = ki6.D0().y;
+            String language = (locale == null || TextUtils.isEmpty(locale.getLanguage())) ? "en" : locale.getLanguage();
+            if (!TextUtils.equals(this.e, language)) {
+                boolean equals = TextUtils.equals(language, "en");
+                for (int i = 0; i < this.d.rates.size(); i++) {
+                    uxb uxbVar = this.d.rates.get(i);
+                    if (uxbVar != null) {
+                        uxbVar.translatedTitle = null;
+                        if (!equals && !TextUtils.isEmpty(uxbVar.currency)) {
+                            try {
+                                uxbVar.translatedTitle = d(Currency.getInstance(uxbVar.currency).getDisplayName(locale), locale);
+                            } catch (IllegalArgumentException unused) {
+                            }
+                        }
+                    }
+                }
+                this.e = language;
+            }
+        } else {
+            if (this.c) {
+                return null;
+            }
+            this.c = true;
+            ConnectionsManager.getInstance(this.a).sendRequestTyped(new wxd((byte) 4), new lc(objArr == true ? 1 : 0), new fa2(this, (byte) 16));
+        }
+        return this.d;
+    }
+
+    public final String g() {
+        String str = this.f;
+        return str == null ? "USD" : str;
+    }
+
+    public final double h() {
+        String g = g();
+        if (TextUtils.equals(g, "USD")) {
+            return 1.0d;
+        }
+        if (this.d == null) {
+            return 0.0d;
+        }
+        for (int i = 0; i < this.d.rates.size(); i++) {
+            uxb uxbVar = this.d.rates.get(i);
+            if (TextUtils.equals(uxbVar.currency, g)) {
+                return uxbVar.rate;
             }
         }
-        kh3 kh3Var = new kh3();
-        kh3Var.m = false;
-        kh3Var.C = false;
-        kh3Var.o(c93.h);
-        kh3Var.n(350L);
-        e11Var.m1.setItemAnimator(kh3Var);
-        pn9 pn9Var = e11Var.m1;
-        int i3 = e11Var.v0;
-        if (e11Var.Z1) {
-            i2 = an.M(z ? 124.0f : 72.0f);
-        } else {
-            i2 = 0;
+        return 0.0d;
+    }
+
+    public final String i() {
+        String g = g();
+        ued f = f();
+        if (f == null) {
+            return "";
         }
-        pn9Var.setPadding(i3, 0, i3, i2);
-        e11Var.D();
-        e11Var.S0();
-        e11Var.V1 = aocVar.url;
-        e11Var.W1 = aocVar.key;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(e11Var.W1);
-        e11Var.X1 = spannableStringBuilder;
-        xod xodVar = new xod();
-        xodVar.a |= 256;
-        xodVar.b = 0;
-        xodVar.c = spannableStringBuilder.length();
-        e11Var.X1.setSpan(new yod(xodVar, 0), 0, e11Var.X1.length(), 0);
-        e11Var.Y1.O(false);
+        for (int i = 0; i < f.rates.size(); i++) {
+            uxb uxbVar = f.rates.get(i);
+            if (TextUtils.equals(uxbVar.currency, g)) {
+                return TextUtils.isEmpty(uxbVar.translatedTitle) ? uxbVar.title : uxbVar.translatedTitle;
+            }
+        }
+        return "";
+    }
+
+    public final uxb j() {
+        String g = g();
+        if (this.d == null) {
+            if (TextUtils.equals(g, "USD")) {
+                return e();
+            }
+            return null;
+        }
+        for (int i = 0; i < this.d.rates.size(); i++) {
+            uxb uxbVar = this.d.rates.get(i);
+            if (TextUtils.equals(uxbVar.currency, g)) {
+                return uxbVar;
+            }
+        }
+        return null;
     }
 }

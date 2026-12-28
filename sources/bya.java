@@ -1,54 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class bya extends xq {
-    public final /* synthetic */ zxa c;
-    public final /* synthetic */ t0b d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class bya {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
 
-    public bya(t0b t0bVar, zxa zxaVar) {
-        this.d = t0bVar;
-        this.c = zxaVar;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
-    
-        if (r3.getAdapter().d(r9) != 2) goto L11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x001a, code lost:
-    
-        if (r3.d(r9) == 2) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0036, code lost:
-    
-        r1 = 1;
-     */
-    @Override // xq
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(int i) {
-        zxa zxaVar = this.c;
-        int i2 = zxaVar.s.J;
-        un9 adapter = zxaVar.h.getAdapter();
-        t0b t0bVar = this.d;
-        n0b n0bVar = t0bVar.n;
-        kza kzaVar = t0bVar.H;
-        if (adapter != n0bVar) {
-            int C1 = t0bVar.C1(zxaVar.h.getAdapter());
-            cya cyaVar = zxaVar.h;
-            if (C1 == -1) {
-                if (cyaVar.getAdapter() != kzaVar) {
-                    i2 = zxaVar.s.J;
-                } else if (zxaVar.h.getAdapter() == kzaVar && t0bVar.i1[5].a.isEmpty()) {
-                    i2 = zxaVar.s.J;
-                } else {
-                    aya ayaVar = zxaVar.s;
-                    ayaVar.z1();
-                    i2 = ayaVar.R.get(i);
-                }
-            }
-        }
-        return Math.min(i2, zxaVar.s.J);
+    public bya(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = i7;
+        this.h = i8;
+        this.i = i9;
+        this.j = i10;
+        this.k = i11;
     }
 }

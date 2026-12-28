@@ -1,108 +1,184 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.graphics.PointF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class a19 {
-    public static a19 j;
-    public final z09 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public y09 f;
-    public y09 g;
-    public final y09 h;
-    public int i;
+public final class a19 extends View {
+    public static final String[] s = {"🎉", "🎆", "🎈"};
+    public final ProfileActivity a;
+    public x09 b;
+    public x09 c;
+    public final PointF d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public long n;
+    public boolean r;
 
-    public a19() {
-        z09 z09Var = new z09(fqd.uk, fqd.vk, fqd.wk, fqd.xk, null);
-        this.a = z09Var;
-        z09 z09Var2 = new z09(fqd.Ok, fqd.Pk, -1, -1, null);
-        this.b = z09Var.f;
-        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), z09Var);
-        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), z09Var2);
-        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), z09Var);
-        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        z09Var.a();
-        b();
+    public a19(ProfileActivity profileActivity, x09 x09Var) {
+        super(profileActivity.getParentActivity());
+        this.d = new PointF();
+        this.h = 1.0f;
+        this.r = false;
+        this.a = profileActivity;
+        this.b = x09Var;
     }
 
-    public static y09 c(Drawable drawable, z09 z09Var) {
-        if (drawable == null) {
-            return null;
+    public final boolean a() {
+        x09 x09Var = this.b;
+        if (!x09Var.b || this.h < 1.0f) {
+            return false;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        z09Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        z09Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, z09Var.f);
-        z09Var.f.setXfermode(null);
-        int[] iArr = z09Var.l;
-        y09 y09Var = new y09(a.b.getResources(), createBitmap);
-        y09Var.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        y09Var.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return y09Var;
-    }
-
-    public static a19 d() {
-        a19 a19Var = j;
-        if (a19Var != null) {
-            return a19Var;
+        if (x09Var.c.x() != null) {
+            this.b.c.x().J(0, false, false);
+            this.b.c.x().D(true);
         }
-        a19 a19Var2 = new a19();
-        j = a19Var2;
-        return a19Var2;
+        this.r = true;
+        this.h = 0.0f;
+        invalidate();
+        return true;
     }
 
-    public final y09 a(y09 y09Var) {
-        z09 z09Var = this.a;
-        int[] iArr = z09Var.l;
-        int i = iArr[0];
-        int[] iArr2 = y09Var.a;
-        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? y09Var : c(y09Var.b, z09Var);
-    }
-
-    public final void b() {
-        int i = fqd.t9;
-        if (fqd.v0(null, i, false) != this.i) {
-            this.i = fqd.v0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+    public final void b(x09 x09Var) {
+        if (this.b == x09Var || x09Var == null) {
+            return;
         }
-        this.f = a(this.f);
-        this.g = a(this.g);
+        ArrayList arrayList = x09Var.e;
+        if (this.r) {
+            this.c = x09Var;
+            return;
+        }
+        if (this.f) {
+            for (int i = 0; i < this.b.e.size(); i++) {
+                ((z09) this.b.e.get(i)).n0(null);
+            }
+            this.f = false;
+        }
+        x09 x09Var2 = this.b;
+        ArrayList arrayList2 = x09Var2.j;
+        arrayList2.remove(this);
+        if (arrayList2.isEmpty() && x09Var2.i) {
+            x09Var2.b(true);
+            x09Var2.i = false;
+        }
+        this.b = x09Var;
+        if (this.f) {
+            return;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((z09) arrayList.get(i2)).n0(this);
+        }
+        this.f = true;
     }
 
-    public final Paint e() {
-        if (!wp7.w1(aee.w0).T3()) {
-            return this.b;
-        }
-        Paint paint = this.c;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.c = paint;
-        }
-        paint.setColor(fqd.v0(null, fqd.xi, false));
-        return this.c;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.j.add(this);
     }
 
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.f) {
+            for (int i = 0; i < this.b.e.size(); i++) {
+                ((z09) this.b.e.get(i)).n0(null);
+            }
+            this.f = false;
+        }
+        x09 x09Var = this.b;
+        ArrayList arrayList = x09Var.j;
+        arrayList.remove(this);
+        if (arrayList.isEmpty() && x09Var.i) {
+            x09Var.b(true);
+            x09Var.i = false;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.b.b) {
+            boolean z = true;
+            if (!this.f) {
+                for (int i = 0; i < this.b.e.size(); i++) {
+                    ((z09) this.b.e.get(i)).n0(this);
+                }
+                this.f = true;
+                if (!this.e) {
+                    this.e = true;
+                    post(new qy8(this, (byte) 4));
+                }
+            }
+            if (this.r) {
+                long currentTimeMillis = System.currentTimeMillis();
+                this.h = Utilities.i(this.h + (Utilities.k(currentTimeMillis - this.n, 20L, 0L) / 4200.0f), 1.0f, 0.0f);
+                this.n = currentTimeMillis;
+                ProfileActivity profileActivity = this.a;
+                oy8 oy8Var = profileActivity.a;
+                int i2 = profileActivity.Y2;
+                PointF pointF = this.d;
+                float f = 2.0f;
+                if (i2 >= 0) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= oy8Var.getChildCount()) {
+                            break;
+                        }
+                        View childAt = oy8Var.getChildAt(i3);
+                        if (i2 == RecyclerView.U(childAt) && (childAt instanceof dge)) {
+                            vxa vxaVar = ((dge) childAt).a;
+                            pointF.set(vxaVar.getX() + childAt.getX() + oy8Var.getX() + nm.M(12.0f), (vxaVar.getMeasuredHeight() / 2.0f) + vxaVar.getY() + childAt.getY() + oy8Var.getY());
+                            break;
+                        }
+                        i3++;
+                    }
+                }
+                float f2 = rz3.f();
+                this.b.c.g0((getWidth() - nm.M(f2)) / 2.0f, Math.max(0.0f, pointF.y - (nm.M(f2) * 0.5f)), nm.M(f2), nm.M(f2));
+                canvas.save();
+                canvas.scale(-1.0f, 1.0f, getWidth() / 2.0f, 0.0f);
+                this.b.c.g(canvas);
+                this.b.c.setAlpha(1.0f - ((this.h - 0.9f) / 0.1f));
+                canvas.restore();
+                int M = nm.M(110.0f);
+                int size = this.b.d.size() - 1;
+                while (size >= 0) {
+                    z09 z09Var = (z09) this.b.d.get(size);
+                    float f3 = size;
+                    float s2 = nm.s(this.h, f3, this.b.d.size(), 1.8f);
+                    float f4 = M;
+                    float f5 = 0.88f * f4;
+                    boolean z2 = z;
+                    float c = h50.c(f5, this.b.d.size() - 1, getWidth(), f);
+                    float f6 = pointF.x;
+                    float f7 = f;
+                    float f8 = pointF.y;
+                    float f9 = ((c - f6) * s2) + (f5 * f3) + f6;
+                    float pow = f8 - ((f8 + f4) * ((float) Math.pow(this.h, 2.0d)));
+                    float interpolation = h63.h.getInterpolation(Utilities.i(s2 / 0.4f, 1.0f, 0.0f));
+                    float f10 = (f4 / f7) * interpolation;
+                    float f11 = f4 * interpolation;
+                    z09Var.g0(f9 - f10, pow - f10, f11, f11);
+                    z09Var.g(canvas);
+                    size--;
+                    z = z2;
+                    f = f7;
+                }
+                if (this.h < 1.0f) {
+                    invalidate();
+                    return;
+                }
+                this.r = false;
+                b(this.c);
+                this.c = null;
+            }
+        }
     }
 }

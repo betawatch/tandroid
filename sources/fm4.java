@@ -1,178 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fm4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
+public final class fm4 extends FrameLayout implements tie {
+    public hua a;
+    public ImageView b;
+    public vo2 c;
     public int d;
     public int e;
-    public vmd[] f;
-    public RectF[] h;
-    public float n;
-    public ui8 r;
-    public int s;
 
-    public fm4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.H6));
+        hashSet.add(Integer.valueOf(aje.e7));
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        vmd[] vmdVarArr = this.f;
-        int length = vmdVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            vmd vmdVar = vmdVarArr[i3];
-            int i4 = i2;
-            vmdVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += vmdVar.j() + an.M(24.0f);
-            i3++;
-            i2 = i4;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        hua huaVar = this.a;
+        int textHeight = ((i4 - i2) - huaVar.getTextHeight()) / 2;
+        if (ki6.a0) {
+            M = (getMeasuredWidth() - huaVar.getMeasuredWidth()) - nm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        } else {
+            M = nm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
         }
+        huaVar.layout(M, textHeight, huaVar.getMeasuredWidth() + M, huaVar.getMeasuredHeight() + textHeight);
+        int M2 = !ki6.a0 ? nm.M(20.0f) : (i5 - imageView.getMeasuredWidth()) - nm.M(20.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        float f = 4.0f;
-        int M = an.M(4.0f) + dd9.x(24.0f, this.f.length, an.M(4.0f));
-        int i = 0;
-        while (true) {
-            vmd[] vmdVarArr = this.f;
-            if (i >= vmdVarArr.length) {
-                break;
-            }
-            M = (int) (vmdVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - an.M(36.0f)) / 2.0f;
-        float M3 = (an.M(36.0f) + height) / 2.0f;
-        float f2 = (width - M) / 2.0f;
-        float M4 = an.M(16.0f) + f2;
-        RectF rectF = an.P;
-        rectF.set(f2, M2, M + f2, M3);
-        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), this.a);
-        float M5 = f2 + an.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - an.M(16.0f), M2, this.f[i2].j() + M5 + an.M(16.0f), M3);
-            M5 += this.f[i2].j() + an.M(24.0f);
-            i2++;
-            f = f;
-        }
-        an.M(f);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + an.M(r16);
-        float M7 = this.h[j2].left + an.M(r16);
-        float f3 = this.n;
-        float V1 = an.V1(M6, M7, (float) (f3 - Math.floor(f3)));
-        float M8 = this.h[j].right - an.M(r16);
-        float M9 = this.h[j2].right - an.M(r16);
-        float f4 = this.n;
-        float V12 = an.V1(M8, M9, (float) (f4 - Math.floor(f4)));
-        RectF rectF2 = an.P;
-        rectF2.set(V1, (height - an.M(28.0f)) / 2.0f, V12, (an.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, an.M(15.0f), an.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, an.M(15.0f), an.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = nm.a;
+        this.a.measure(vs8.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, nm.M(50.0f));
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yt1 yt1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i >= rectFArr.length) {
-                i = -1;
-                break;
-            }
-            if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
-            }
-            i++;
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            ui8 ui8Var = this.r;
-            if (ui8Var != null && (yt1Var = ui8Var.b.M) != null) {
-                yt1Var.E(i);
+    @Override // tie
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof vo2) {
+                    vo2 vo2Var = (vo2) imageView.getDrawable();
+                    int v0 = aje.v0(null, aje.H6, false);
+                    int v02 = aje.v0(null, aje.e7, false);
+                    if (vo2Var == this.c && v0 == this.d && v02 == this.e) {
+                        return;
+                    }
+                    this.c = vo2Var;
+                    this.d = v0;
+                    this.e = v02;
+                    Drawable drawable = vo2Var.a;
+                    if (drawable != null) {
+                        drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    Drawable drawable2 = vo2Var.b;
+                    if (drawable2 != null) {
+                        drawable2.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
+                    }
+                    imageView.invalidate();
+                }
+            } catch (Exception e) {
+                tg4.g(e, true);
             }
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() != 0 || i < 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
-    }
-
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new vmd[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new vmd(charSequenceArr[i], 14.0f, an.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
     }
 }

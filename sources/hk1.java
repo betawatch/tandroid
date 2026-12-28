@@ -1,145 +1,115 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class hk1 extends FrameLayout implements ypd {
-    public j4b a;
-    public vmd b;
-    public nn c;
-    public bqd d;
-    public boolean e;
-    public int f;
+public final /* synthetic */ class hk1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yk1 b;
 
-    public final void a(int i, int i2, boolean z) {
-        if (i2 < 0) {
-            b(null);
-        } else if (i2 < 7) {
-            this.f = fqd.u0(fqd.l8[i2], this.d);
-        } else {
-            wp7 w1 = wp7.w1(i);
-            np7 np7Var = z ? w1.K3 : w1.L3;
-            b(np7Var != null ? np7Var.d(i2) : null);
+    public /* synthetic */ hk1(yk1 yk1Var, byte b) {
+        this.a = b;
+        this.b = yk1Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final yk1 yk1Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    if (tLObject instanceof ezc) {
+                        nm.h3(new dk1(yk1Var, (byte) 3));
+                        gj7.w1(yk1Var.r0).f4((ezc) tLObject, false);
+                        break;
+                    }
+                } else {
+                    nm.h3(new jk1(tL_error, b2));
+                    break;
+                }
+                break;
+            case 1:
+                nm.h3(new Runnable() { // from class: kk1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        yk1 yk1Var2 = yk1Var;
+                        switch (b3) {
+                            case 0:
+                                if (tLObject2 instanceof egd) {
+                                    egd egdVar = (egd) tLObject2;
+                                    yk1Var2.o1 = z9b.o0(egdVar.top_hours_graph, ki6.M0(2131748036, null), 0, false);
+                                    grc grcVar = egdVar.revenue_graph;
+                                    if (grcVar != null) {
+                                        grcVar.rate = (float) (1.0E7d / egdVar.usd_rate);
+                                    }
+                                    yk1Var2.p1 = z9b.o0(grcVar, ki6.M0(2131748035, null), 2, false);
+                                    m9b m9bVar = yk1Var2.o1;
+                                    if (m9bVar != null) {
+                                        m9bVar.n = true;
+                                    }
+                                    yk1Var2.j1 = egdVar.usd_rate;
+                                    yk1Var2.M(true, egdVar.status);
+                                    yk1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(h63.h).withEndAction(new dk1(yk1Var2, (byte) 6)).start();
+                                    yk1Var2.F();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof egd) {
+                                    yk1Var2.E((egd) tLObject2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: kk1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        yk1 yk1Var2 = yk1Var;
+                        switch (b32) {
+                            case 0:
+                                if (tLObject2 instanceof egd) {
+                                    egd egdVar = (egd) tLObject2;
+                                    yk1Var2.o1 = z9b.o0(egdVar.top_hours_graph, ki6.M0(2131748036, null), 0, false);
+                                    grc grcVar = egdVar.revenue_graph;
+                                    if (grcVar != null) {
+                                        grcVar.rate = (float) (1.0E7d / egdVar.usd_rate);
+                                    }
+                                    yk1Var2.p1 = z9b.o0(grcVar, ki6.M0(2131748035, null), 2, false);
+                                    m9b m9bVar = yk1Var2.o1;
+                                    if (m9bVar != null) {
+                                        m9bVar.n = true;
+                                    }
+                                    yk1Var2.j1 = egdVar.usd_rate;
+                                    yk1Var2.M(true, egdVar.status);
+                                    yk1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(h63.h).withEndAction(new dk1(yk1Var2, (byte) 6)).start();
+                                    yk1Var2.F();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof egd) {
+                                    yk1Var2.E((egd) tLObject2);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        invalidate();
-    }
-
-    public final void b(mp7 mp7Var) {
-        bqd bqdVar = this.d;
-        if (mp7Var != null) {
-            this.f = mp7Var.e(0, bqdVar);
-            return;
-        }
-        int i = fqd.m8;
-        if (an.B(fqd.u0(i, bqdVar)) > 0.8f) {
-            this.f = fqd.u0(fqd.h6, bqdVar);
-        } else if (an.B(fqd.u0(i, bqdVar)) < 0.2f) {
-            this.f = fqd.q1(0.5f, fqd.u0(fqd.u8, bqdVar));
-        } else {
-            this.f = fqd.s(fqd.u0(fqd.X5, bqdVar), fqd.q1(0.7f, xj8.H0(fqd.u0(i, bqdVar))));
-        }
-    }
-
-    public final void c(long j, boolean z, boolean z2) {
-        nn nnVar = this.c;
-        if (j == 0) {
-            nnVar.g(null, z2);
-            if (this.b == null) {
-                this.b = new vmd(oo6.M0(2131752236, null), 16.0f, null);
-            }
-        } else {
-            nnVar.j(j, z2);
-            this.b = null;
-        }
-        nnVar.m(z, z2);
-    }
-
-    public final void d(TLRPC.Document document) {
-        nn nnVar = this.c;
-        if (document == null) {
-            nnVar.g(null, false);
-            if (this.b == null) {
-                this.b = new vmd(oo6.M0(2131752236, null), 16.0f, null);
-            }
-        } else {
-            nnVar.i(document, false);
-            this.b = null;
-        }
-        nnVar.m(false, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        bqd bqdVar = this.d;
-        super.dispatchDraw(canvas);
-        f();
-        nn nnVar = this.c;
-        nnVar.k(Integer.valueOf(this.f));
-        vmd vmdVar = this.b;
-        if (vmdVar != null) {
-            canvas2 = canvas;
-            vmdVar.c((getMeasuredWidth() - this.b.j()) - an.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, fqd.u0(fqd.k6, bqdVar), canvas2);
-        } else {
-            canvas2 = canvas;
-            nnVar.draw(canvas2);
-        }
-        if (this.e) {
-            Paint c = bqdVar != null ? bqdVar.c("paintDivider") : fqd.h0;
-            if (c != null) {
-                canvas2.drawLine(oo6.a0 ? 0.0f : an.M(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(23.0f) : 0), getMeasuredHeight() - 1, c);
-            }
-        }
-    }
-
-    public final void e(int i) {
-        j4b j4bVar = this.a;
-        if (i <= 0) {
-            j4bVar.i(null);
-            return;
-        }
-        j4bVar.i(new ud(i, this.d, getContext(), false));
-        j4bVar.setDrawablePadding(an.M(6.0f));
-    }
-
-    public final void f() {
-        nn nnVar = this.c;
-        nnVar.setBounds((getWidth() - nnVar.s) - an.M(21.0f), (getHeight() - nnVar.s) / 2, getWidth() - an.M(21.0f), (getHeight() + nnVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        j4b j4bVar = this.a;
-        if (j4bVar != null) {
-            j4bVar.setTextColor(fqd.u0(fqd.A6, this.d));
-        }
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

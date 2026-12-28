@@ -1,44 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class dx7 implements qd1, ste {
-    public final sd1 a;
-    public final /* synthetic */ ex7 b;
+public final class dx7 {
+    public static String d;
+    public static cx7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public dx7(ex7 ex7Var, sd1 sd1Var) {
-        this.b = ex7Var;
-        this.a = sd1Var;
+    public dx7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override // ste
-    public final void a(kga kgaVar, int i) {
-        this.a.a(kgaVar, i);
+    public static dx7 c(Context context) {
+        return new dx7(context);
     }
 
-    @Override // qd1
-    public final cy2 b(Object obj, l15 l15Var) {
-        ex7 ex7Var = this.b;
-        rd1 rd1Var = new rd1(ex7Var, this);
-        cy2 E = this.a.E((fce) obj, rd1Var);
-        if (E != null) {
-            ex7.h.set(ex7Var, null);
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return kj0.a(this.b);
         }
-        return E;
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
     }
 
-    @Override // qd1
-    public final void e(Object obj) {
-        this.a.e(obj);
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
     }
 
-    @Override // o13
-    public final b23 getContext() {
-        return this.a.e;
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
     }
 
-    @Override // o13
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
+            this.b.notify(str, i, notification);
+            return;
+        }
+        zw7 zw7Var = new zw7(this.a.getPackageName(), i, str, notification);
+        synchronized (f) {
+            cx7 cx7Var = g;
+            if (cx7Var == null) {
+                cx7Var = new cx7(this.a.getApplicationContext());
+                g = cx7Var;
+            }
+            cx7Var.b.obtainMessage(0, zw7Var).sendToTarget();
+        }
+        this.b.cancel(str, i);
     }
 }

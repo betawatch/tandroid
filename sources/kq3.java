@@ -1,72 +1,45 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kq3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
+public final class kq3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
 
-    public /* synthetic */ kq3(int i, String str, VoIPService voIPService, boolean z) {
-        this.a = (byte) 4;
-        this.e = voIPService;
-        this.b = i;
-        this.d = z;
-        this.c = str;
+    public kq3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        mq1.r(paint, Paint.Style.STROKE, 1.25f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                an.h3(new lq3((qq3) obj2, this.b, (i9d) obj, this.d, tLObject, (byte) 0));
-                break;
-            case 1:
-                an.h3(new lq3((sq3) obj2, this.b, (i9d) obj, this.d, tLObject, (byte) 1));
-                break;
-            case 2:
-                an.h3(new lq3((xoa) obj2, tLObject, (joa) obj, this.d, this.b));
-                break;
-            case 3:
-                an.h3(new lq3((kfb) obj2, (int[]) obj, tLObject, this.b, this.d));
-                break;
-            default:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + nm.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - nm.M(f2));
+        this.b.lineTo(nm.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + nm.M(f2));
+        canvas.drawPath(this.b, paint2);
     }
 
-    public /* synthetic */ kq3(xoa xoaVar, joa joaVar, boolean z, int i) {
-        this.a = (byte) 2;
-        this.e = xoaVar;
-        this.c = joaVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public /* synthetic */ kq3(kfb kfbVar, int[] iArr, int i, boolean z) {
-        this.a = (byte) 3;
-        this.e = kfbVar;
-        this.c = iArr;
-        this.b = i;
-        this.d = z;
-    }
-
-    public /* synthetic */ kq3(kce kceVar, int i, i9d i9dVar, boolean z, byte b) {
-        this.a = b;
-        this.e = kceVar;
-        this.b = i;
-        this.c = i9dVar;
-        this.d = z;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return nm.M(this.c + 3.0f + 1.0f);
     }
 }

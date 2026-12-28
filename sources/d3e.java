@@ -1,128 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class d3e {
-    public final Context a;
-    public final xs7 b;
-    public final sg8 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final b3e g;
-    public final pu d = new pu(0);
-    public boolean f = false;
+public final class d3e extends TLMethod {
+    public p5c peer;
+    public long random_id;
+    public t6c reply_to;
 
-    public d3e(xs7 xs7Var, b3e b3eVar, sg8 sg8Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = xs7Var;
-        this.g = b3eVar;
-        this.c = sg8Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    public static boolean a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            return true;
-        }
-        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sendScreenshotNotification";
     }
 
-    public final void b(p0e p0eVar) {
-        synchronized (this.d) {
-            String str = p0eVar.c;
-            if (this.d.containsKey(str)) {
-                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-                if (taskCompletionSource != null) {
-                    taskCompletionSource.setResult(null);
-                }
-                if (arrayDeque.isEmpty()) {
-                    this.d.remove(str);
-                }
-            }
-        }
-    }
-
-    public final synchronized void c(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d() {
-        p0e a;
-        while (true) {
-            synchronized (this) {
-                a = this.g.a();
-                if (a == null) {
-                    break;
-                }
-            }
-            sg8 sg8Var = this.c;
-            try {
-                String str = a.b;
-                String str2 = a.a;
-                int hashCode = str.hashCode();
-                if (hashCode != 83) {
-                    if (hashCode == 85 && str.equals("U")) {
-                        fr4 fr4Var = (fr4) ((gr4) sg8Var.b);
-                        String str3 = ((rc0) sg8.r(fr4Var.f())).a;
-                        ((FirebaseMessaging) sg8Var.d).a();
-                        sg8Var.V(str2, str3, (String) sg8.r(fr4Var.e()), "unsubscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
-                    }
-                } else {
-                    if (str.equals("S")) {
-                        fr4 fr4Var2 = (fr4) ((gr4) sg8Var.b);
-                        String str4 = ((rc0) sg8.r(fr4Var2.f())).a;
-                        ((FirebaseMessaging) sg8Var.d).a();
-                        sg8Var.V(str2, str4, (String) sg8.r(fr4Var2.e()), "subscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                    }
-                }
-                this.g.c(a);
-                b(a);
-            } catch (IOException e) {
-                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
-                    if (e.getMessage() != null) {
-                        throw e;
-                    }
-                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
-                    return false;
-                }
-                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
-                return false;
-            }
-        }
-        if (a()) {
-            Log.d("FirebaseMessaging", "topic sync succeeded");
-        }
-        return true;
-    }
-
-    public final void e(long j) {
-        this.e.schedule(new f3e(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1589618665);
+        this.peer.serializeToStream(outputSerializedData);
+        this.reply_to.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

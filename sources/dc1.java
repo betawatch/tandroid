@@ -1,32 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class dc1 extends yae {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dc1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ CameraView b;
 
-    static {
-        yae.h(new dc1());
+    public /* synthetic */ dc1(CameraView cameraView, byte b) {
+        this.a = b;
+        this.b = cameraView;
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        ec1 ec1Var = (ec1) view;
-        TLRPC.Chat chat = (TLRPC.Chat) zaeVar.H;
-        View.OnClickListener onClickListener = zaeVar.E;
-        ec1Var.c = chat;
-        ic9 ic9Var = ec1Var.b;
-        ic9Var.setTag(Long.valueOf(chat.id));
-        ec1Var.a.t(chat, null, null, (!xg2.T(chat) || chat.megagroup) ? chat.has_geo ? oo6.M0(2131748281, null) : !xg2.t0(chat) ? oo6.M0(2131748280, null).toLowerCase() : oo6.M0(2131748277, null).toLowerCase() : !xg2.t0(chat) ? oo6.M0(2131752258, null).toLowerCase() : oo6.M0(2131752247, null).toLowerCase(), false, false);
-        ic9Var.setOnClickListener(onClickListener);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new ec1(context);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CameraView cameraView = this.b;
+        switch (b) {
+            case 0:
+                cameraView.lambda$resetCamera$4();
+                break;
+            case 1:
+                cameraView.lambda$new$7();
+                break;
+            case 2:
+                cameraView.lambda$toggleDual$2();
+                break;
+            case 3:
+                cameraView.lambda$switchCamera$3();
+                break;
+            case 4:
+                cameraView.lambda$onSurfaceTextureDestroyed$5();
+                break;
+            case 5:
+                cameraView.onSurfaceTextureUpdatedInternal();
+                break;
+            default:
+                cameraView.lambda$enableDualInternal$0();
+                break;
+        }
     }
 }

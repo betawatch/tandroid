@@ -1,0 +1,16 @@
+// default package
+
+import android.net.Uri;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface tx2 {
+    xx2 build();
+
+    void c(Uri uri);
+
+    void d(int i);
+
+    void setExtras(Bundle bundle);
+}

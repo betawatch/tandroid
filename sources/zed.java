@@ -2,52 +2,82 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zed extends TLMethod {
-    public byte[] block;
-    public TLRPC.InputGroupCall call;
-    public int flags;
-    public String invite_hash;
-    public TLRPC.InputPeer join_as;
-    public boolean muted;
-    public e1c params;
-    public byte[] public_key;
-    public boolean video_stopped;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zed extends yed {
+    private int flags;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.paymentForm";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "phone.joinGroupCall";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_save_credentials = TLObject.hasFlag(readInt32, 4);
+        this.password_missing = TLObject.hasFlag(this.flags, 8);
+        this.form_id = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.photo = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.invoice = u9c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.provider_id = inputSerializedData.readInt64(z);
+        this.url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.native_provider = inputSerializedData.readString(z);
+            this.native_params = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.additional_methods = Vector.deserialize(inputSerializedData, new ncd((byte) 12), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.saved_info = aic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_credentials = Vector.deserialize(inputSerializedData, new ncd((byte) 13), z);
+        }
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1883951017);
-        int flag = TLObject.setFlag(this.flags, 1, this.muted);
+        outputSerializedData.writeInt32(-1610250415);
+        int flag = TLObject.setFlag(this.flags, 4, this.can_save_credentials);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.video_stopped);
+        int flag2 = TLObject.setFlag(flag, 8, this.password_missing);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 2, this.invite_hash != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.call.serializeToStream(outputSerializedData);
-        this.join_as.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.form_id);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        this.invoice.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.provider_id);
+        outputSerializedData.writeString(this.url);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.native_provider);
+            this.native_params.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            Vector.serialize(outputSerializedData, this.additional_methods);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.saved_info.serializeToStream(outputSerializedData);
+        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.invite_hash);
+            Vector.serialize(outputSerializedData, this.saved_credentials);
         }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeBytes(this.public_key);
-            outputSerializedData.writeByteArray(this.block);
-        }
-        this.params.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

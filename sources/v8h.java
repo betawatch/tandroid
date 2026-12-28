@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class v8h {
-    public static final Object a(gba gbaVar, gba gbaVar2, j15 j15Var) {
-        Object iu2Var;
-        Object C;
-        try {
-            oae.a(2, j15Var);
-            iu2Var = j15Var.invoke(gbaVar2, gbaVar);
-        } catch (Throwable th) {
-            iu2Var = new iu2(th, false);
+public final class v8h implements mz7 {
+    public static final v8h a = new v8h();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        k23 k23Var = k23.a;
-        if (iu2Var == k23Var || (C = gbaVar.C(iu2Var)) == blf.b) {
-            return k23Var;
-        }
-        if (C instanceof iu2) {
-            throw ((iu2) C).a;
-        }
-        return blf.a(C);
+        throw null;
     }
 }

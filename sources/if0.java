@@ -1,107 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class if0 implements bga {
-    public final /* synthetic */ byte a;
-    public final long b;
-    public final Object c;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-    public if0(long j, long j2) {
-        this.a = (byte) 2;
-        this.b = j;
-        dga dgaVar = j2 == 0 ? dga.c : new dga(0L, j2);
-        this.c = new aga(dgaVar, dgaVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class if0 extends FrameLayout {
+    public final hf0 a;
+    public boolean b;
+    public boolean c;
+    public d8f d;
+
+    public if0(Activity activity, wie wieVar) {
+        super(activity);
+        hf0 hf0Var = new hf0(this, activity);
+        this.a = hf0Var;
+        hf0Var.setHapticFeedbackEnabled(true);
+        hf0Var.setImageResource(R.drawable.smiles_tab_clear);
+        cke.s(hf0Var, aje.Df, wieVar, PorterDuff.Mode.MULTIPLY);
+        hf0Var.setScaleType(ImageView.ScaleType.CENTER);
+        hf0Var.setContentDescription(ki6.M0(2131754916, null));
+        hf0Var.setFocusable(true);
+        hf0Var.setOnClickListener(new z20((byte) 1));
+        addView(hf0Var, nqh.e(36, 36, 17));
+        int v0 = aje.v0(null, aje.c6, false);
+        int M = nm.M(36.0f);
+        int i = aje.X5;
+        wu9 g0 = aje.g0(M, wieVar != null ? wieVar.h(i) : aje.v0(null, i, false), v0);
+        yje M2 = cke.M(i);
+        hf0Var.setBackground(g0);
+        cke.j(hf0Var, g0, M2, null, wieVar);
+        hf0Var.setOutlineProvider(new av9(18));
+        hf0Var.setElevation(nm.M(1.0f));
+        hf0Var.setClipToOutline(true);
+        setClickable(true);
     }
 
-    @Override // bga
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return true;
-            default:
-                return false;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), TLObject.FLAG_30));
     }
 
-    @Override // bga
-    public final boolean d() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // bga
-    public final aga e(long j) {
-        long j2;
-        long j3;
-        byte b = this.a;
-        int i = 1;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                kf0 kf0Var = (kf0) obj;
-                aga b2 = kf0Var.i[0].b(j);
-                while (true) {
-                    bm2[] bm2VarArr = kf0Var.i;
-                    if (i >= bm2VarArr.length) {
-                        return b2;
-                    }
-                    aga b3 = bm2VarArr[i].b(j);
-                    if (b3.a.b < b2.a.b) {
-                        b2 = b3;
-                    }
-                    i++;
-                }
-            case 1:
-                us4 us4Var = (us4) obj;
-                us4Var.k.getClass();
-                ts4 ts4Var = us4Var.k;
-                long[] jArr = (long[]) ts4Var.b;
-                long[] jArr2 = (long[]) ts4Var.c;
-                int f = ufe.f(jArr, ufe.k((us4Var.e * j) / 1000000, 0L, us4Var.j - 1), false);
-                if (f == -1) {
-                    j3 = 0;
-                    j2 = 0;
-                } else {
-                    j2 = jArr[f];
-                    j3 = jArr2[f];
-                }
-                int i2 = us4Var.e;
-                long j4 = (j2 * 1000000) / i2;
-                long j5 = this.b;
-                dga dgaVar = new dga(j4, j3 + j5);
-                if (j4 == j || f == jArr.length - 1) {
-                    return new aga(dgaVar, dgaVar);
-                }
-                int i3 = f + 1;
-                return new aga(dgaVar, new dga((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
-            default:
-                return (aga) obj;
-        }
-    }
-
-    @Override // bga
-    public final long h() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            case 1:
-                return ((us4) this.c).b();
-            default:
-                return this.b;
-        }
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public if0(long j) {
-        this(j, 0L);
-        this.a = (byte) 2;
-    }
-
-    public /* synthetic */ if0(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public void setOnBackspace(d8f d8fVar) {
+        this.d = d8fVar;
     }
 }

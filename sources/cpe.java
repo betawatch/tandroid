@@ -1,105 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cpe extends rre {
-    private final Path s;
-    public final RectF w;
-    public tq x;
-    public final /* synthetic */ jpe y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public enum cpe implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cpe(Activity activity, boolean z, jpe jpeVar) {
-        super(activity);
-        this.y = jpeVar;
-        this.c = new pp((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        an.i2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public static final Parcelable.Creator<cpe> CREATOR = new sbg((byte) 8);
+    public final String a;
+
+    cpe(String str) {
+        this.a = str;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        jpe jpeVar = this.y;
-        if (!jpeVar.H0 || getAlpha() == 0.0f) {
-            super.dispatchDraw(canvas);
-            return;
+    public static cpe a(String str) {
+        for (cpe cpeVar : values()) {
+            if (str.equals(cpeVar.a)) {
+                return cpeVar;
+            }
         }
-        float scaleX = jpeVar.g0.getScaleX() * jpeVar.g0.getWidth();
-        float scaleY = jpeVar.g0.getScaleY() * jpeVar.g0.getHeight();
-        float x = jpeVar.g0.getX() + ((jpeVar.g0.getWidth() - scaleX) / 2.0f);
-        float y = jpeVar.g0.getY() + ((jpeVar.g0.getHeight() - scaleY) / 2.0f);
-        canvas.save();
-        this.s.rewind();
-        RectF rectF = this.w;
-        rectF.set(x, y, scaleX + x, scaleY + y);
-        float M = an.M(4.0f);
-        this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-        this.s.close();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        throw new dpe(ss6.o("TokenBindingStatus ", str, " not supported"));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        jpe jpeVar = this.y;
-        if (jpeVar.J0 || jpeVar.H0) {
-            return false;
-        }
-        int keyCode = keyEvent.getKeyCode();
-        if (keyCode == 4 && keyEvent.getAction() == 1) {
-            jpeVar.g();
-            return true;
-        }
-        if ((keyCode != 25 && keyCode != 24) || jpeVar.s0 != 15 || (sharedState = VoIPService.getSharedState()) == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        sharedState.stopRinging();
-        return true;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.y.o1) {
-            return;
-        }
-        super.draw(canvas);
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT < 33 || this.x != null) {
-            return;
-        }
-        this.x = t4.j(this, new uoe(this.y, (byte) 14));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        tq tqVar;
-        if (Build.VERSION.SDK_INT >= 33 && (tqVar = this.x) != null) {
-            t4.l(this, tqVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

@@ -1,62 +1,44 @@
 // default package
 
-import java.text.SimpleDateFormat;
-import java.util.Locale;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class zzf {
-    public static final StringBuilder a;
-
-    static {
-        Locale locale = Locale.ROOT;
-        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
-        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
-        a = new StringBuilder(33);
+public class zzf extends yzf {
+    public zzf(g0g g0gVar, WindowInsets windowInsets) {
+        super(g0gVar, windowInsets);
     }
 
-    public static void a(long j, StringBuilder sb) {
-        if (j == 0) {
-            sb.append("0s");
-            return;
+    @Override // d0g
+    public g0g a() {
+        return g0g.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override // d0g
+    public rs3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        sb.ensureCapacity(sb.length() + 27);
-        boolean z = false;
-        if (j < 0) {
-            sb.append("-");
-            if (j != Long.MIN_VALUE) {
-                j = -j;
-            } else {
-                j = Long.MAX_VALUE;
-                z = true;
-            }
+        return new rs3(displayCutout);
+    }
+
+    @Override // xzf, d0g
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (j >= 86400000) {
-            sb.append(j / 86400000);
-            sb.append("d");
-            j %= 86400000;
+        if (!(obj instanceof zzf)) {
+            return false;
         }
-        if (true == z) {
-            j = 25975808;
-        }
-        if (j >= 3600000) {
-            sb.append(j / 3600000);
-            sb.append("h");
-            j %= 3600000;
-        }
-        if (j >= 60000) {
-            sb.append(j / 60000);
-            sb.append("m");
-            j %= 60000;
-        }
-        if (j >= 1000) {
-            sb.append(j / 1000);
-            sb.append("s");
-            j %= 1000;
-        }
-        if (j > 0) {
-            sb.append(j);
-            sb.append("ms");
-        }
+        zzf zzfVar = (zzf) obj;
+        return Objects.equals(this.c, zzfVar.c) && Objects.equals(this.g, zzfVar.g) && xzf.B(this.h, zzfVar.h);
+    }
+
+    @Override // d0g
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

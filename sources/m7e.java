@@ -1,27 +1,34 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m7e implements xb6, wb6 {
-    public final /* synthetic */ z7e a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ x7e c;
+public final class m7e extends TLMethod {
+    public byte[] g_a;
+    public long key_fingerprint;
+    public d6c peer;
+    public cjc protocol;
 
-    public /* synthetic */ m7e(z7e z7eVar, TL_stories.StoryItem storyItem, x7e x7eVar) {
-        this.a = z7eVar;
-        this.b = storyItem;
-        this.c = x7eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ugd.a(inputSerializedData, i, z);
     }
 
-    @Override // xb6
-    public final void a(String str) {
-        an.h3(new nab((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 19));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.confirmCall";
     }
 
-    @Override // wb6
-    public final void n(Exception exc) {
-        an.h3(new znb(this.a, this.b, this.c, (byte) 20));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(788404002);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.g_a);
+        outputSerializedData.writeInt64(this.key_fingerprint);
+        this.protocol.serializeToStream(outputSerializedData);
     }
 }

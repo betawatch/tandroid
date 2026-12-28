@@ -1,348 +1,232 @@
 // default package
 
-import j$.util.Map;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.util.Pair;
+import java.nio.ByteOrder;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.NavigableSet;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xtf extends msf implements NavigableMap, Map {
-    public static final xtf f;
-    public final transient jwf c;
-    public final transient gsf d;
-    public final transient xtf e;
+public final class xtf implements wb4 {
+    public yb4 a;
+    public axe b;
+    public byte c;
+    public long d;
+    public vtf e;
+    public int f;
+    public long g;
 
-    static {
-        jwf E = fuf.E(mvf.b);
-        mqf mqfVar = gsf.n;
-        f = new xtf(E, yvf.w, null);
-    }
-
-    public xtf(jwf jwfVar, gsf gsfVar, xtf xtfVar) {
-        this.c = jwfVar;
-        this.d = gsfVar;
-        this.e = xtfVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static xtf c(TreeMap treeMap) {
-        mvf mvfVar = mvf.b;
-        Comparator comparator = treeMap.comparator();
-        int i = 1;
-        int i2 = 0;
-        boolean z = comparator == null || mvfVar == comparator;
-        Set entrySet = treeMap.entrySet();
-        if (entrySet == null) {
-            Iterator it = entrySet.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            entrySet = arrayList;
-        }
-        Map.Entry[] entryArr = (Map.Entry[]) entrySet.toArray(msf.b);
-        int length = entryArr.length;
-        if (length == 0) {
-            return d(mvfVar);
-        }
-        if (length == 1) {
-            Map.Entry entry = entryArr[0];
-            Objects.requireNonNull(entry);
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Object[] objArr = {key};
-            for (int i3 = 0; i3 < 1; i3++) {
-                if (objArr[i3] == null) {
-                    j9f.i(uwb.i(i3, "at index "));
-                    return null;
-                }
-            }
-            jwf jwfVar = new jwf(gsf.A(1, objArr), mvfVar);
-            Object[] objArr2 = {value};
-            while (i2 < 1) {
-                if (objArr2[i2] == null) {
-                    j9f.i(uwb.i(i2, "at index "));
-                    return null;
-                }
-                i2++;
-            }
-            return new xtf(jwfVar, gsf.A(1, objArr2), null);
-        }
-        Object[] objArr3 = new Object[length];
-        Object[] objArr4 = new Object[length];
-        if (z) {
-            while (i2 < length) {
-                Map.Entry entry2 = entryArr[i2];
-                Objects.requireNonNull(entry2);
-                Object key2 = entry2.getKey();
-                Object value2 = entry2.getValue();
-                ybh.a(key2, value2);
-                objArr3[i2] = key2;
-                objArr4[i2] = value2;
-                i2++;
-            }
-        } else {
-            Arrays.sort(entryArr, 0, length, new d77((byte) 15));
-            Map.Entry entry3 = entryArr[0];
-            Objects.requireNonNull(entry3);
-            Object key3 = entry3.getKey();
-            objArr3[0] = key3;
-            Object value3 = entry3.getValue();
-            objArr4[0] = value3;
-            ybh.a(objArr3[0], value3);
-            while (i < length) {
-                Map.Entry entry4 = entryArr[i - 1];
-                Objects.requireNonNull(entry4);
-                Map.Entry entry5 = entryArr[i];
-                Objects.requireNonNull(entry5);
-                Object key4 = entry5.getKey();
-                Object value4 = entry5.getValue();
-                ybh.a(key4, value4);
-                objArr3[i] = key4;
-                objArr4[i] = value4;
-                if (mvfVar.compare(key3, key4) == 0) {
-                    no6.j(cz6.o("Multiple entries with same key: ", String.valueOf(entry4), " and ", String.valueOf(entry5)));
-                    return null;
-                }
-                i++;
-                key3 = key4;
-            }
-        }
-        return new xtf(new jwf(gsf.A(length, objArr3), mvfVar), gsf.A(length, objArr4), null);
-    }
-
-    public static xtf d(Comparator comparator) {
-        if (mvf.b == comparator) {
-            return f;
-        }
-        jwf E = fuf.E(comparator);
-        mqf mqfVar = gsf.n;
-        return new xtf(E, yvf.w, null);
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry ceilingEntry(Object obj) {
-        return tailMap(obj, true).firstEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object ceilingKey(Object obj) {
-        Map.Entry ceilingEntry = ceilingEntry(obj);
-        if (ceilingEntry == null) {
-            return null;
-        }
-        return ceilingEntry.getKey();
-    }
-
-    @Override // java.util.SortedMap
-    public final Comparator comparator() {
-        return this.c.s;
-    }
-
-    @Override // java.util.NavigableMap
-    public final /* synthetic */ NavigableSet descendingKeySet() {
-        return this.c.descendingSet();
-    }
-
-    @Override // java.util.NavigableMap
-    public final /* bridge */ /* synthetic */ NavigableMap descendingMap() {
-        xtf xtfVar = this.e;
-        if (xtfVar != null) {
-            return xtfVar;
-        }
-        boolean isEmpty = isEmpty();
-        jwf jwfVar = this.c;
-        if (!isEmpty) {
-            return new xtf((jwf) jwfVar.descendingSet(), this.d.y(), this);
-        }
-        Comparator comparator = jwfVar.s;
-        return d((comparator instanceof uvf ? (uvf) comparator : new xpf(comparator)).a());
-    }
-
-    @Override // java.util.NavigableMap
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final xtf headMap(Object obj, boolean z) {
-        obj.getClass();
-        return h(0, this.c.F(obj, z));
-    }
-
-    @Override // java.util.NavigableMap
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final xtf subMap(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.c.s.compare(obj, obj2) <= 0) {
-            return headMap(obj2, z2).tailMap(obj, z);
-        }
-        no6.j(tbh.a("expected fromKey <= toKey but %s > %s", obj, obj2));
-        return null;
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry firstEntry() {
-        if (isEmpty()) {
-            return null;
-        }
-        return (Map.Entry) entrySet().A().get(0);
-    }
-
-    @Override // java.util.SortedMap
-    public final Object firstKey() {
-        return this.c.first();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry floorEntry(Object obj) {
-        return headMap(obj, true).lastEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object floorKey(Object obj) {
-        Map.Entry floorEntry = floorEntry(obj);
-        if (floorEntry == null) {
-            return null;
-        }
-        return floorEntry.getKey();
-    }
-
-    @Override // java.util.NavigableMap
-    /* renamed from: g, reason: merged with bridge method [inline-methods] */
-    public final xtf tailMap(Object obj, boolean z) {
-        obj.getClass();
-        return h(this.c.G(obj, z), this.d.size());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x000d, code lost:
-    
-        if (r4 < 0) goto L6;
-     */
-    @Override // msf, java.util.Map
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01ca  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x01d7  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x022b  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0241  */
+    @Override // wb4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object get(Object obj) {
-        int binarySearch;
-        jwf jwfVar = this.c;
-        if (obj != null) {
-            try {
-                binarySearch = Collections.binarySearch(jwfVar.x, obj, jwfVar.s);
-            } catch (ClassCastException unused) {
+    public final int b(xb4 xb4Var, o31 o31Var) {
+        byte[] bArr;
+        int i;
+        int i2;
+        int H;
+        int i3;
+        this.b.getClass();
+        String str = t7f.a;
+        byte b = this.c;
+        if (b == 0) {
+            evh.q(((sd3) xb4Var).d == 0);
+            int i4 = this.f;
+            if (i4 != -1) {
+                ((sd3) xb4Var).h(i4, false);
+                this.c = (byte) 4;
+                return 0;
             }
-        }
-        binarySearch = -1;
-        if (binarySearch == -1) {
-            return null;
-        }
-        return this.d.get(binarySearch);
-    }
-
-    public final xtf h(int i, int i2) {
-        gsf gsfVar = this.d;
-        if (i == 0) {
-            if (i2 == gsfVar.size()) {
-                return this;
+            sd3 sd3Var = (sd3) xb4Var;
+            if (!agg.a(sd3Var)) {
+                throw c78.a("Unsupported or unrecognized wav file type.", null);
             }
-            i = 0;
+            sd3Var.h((int) (sd3Var.l() - sd3Var.d), false);
+            this.c = (byte) 1;
+            return 0;
         }
-        jwf jwfVar = this.c;
-        return i == i2 ? d(jwfVar.s) : new xtf(jwfVar.H(i, i2), gsfVar.subList(i, i2), null);
-    }
-
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public final /* synthetic */ SortedMap headMap(Object obj) {
-        return headMap(obj, false);
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry higherEntry(Object obj) {
-        return tailMap(obj, false).firstEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object higherKey(Object obj) {
-        Map.Entry higherEntry = higherEntry(obj);
-        if (higherEntry == null) {
-            return null;
+        long j = -1;
+        if (b == 1) {
+            z68 z68Var = new z68(8);
+            ytf a = ytf.a((sd3) xb4Var, z68Var);
+            if (a.a != 1685272116) {
+                ((sd3) xb4Var).f = 0;
+            } else {
+                sd3 sd3Var2 = (sd3) xb4Var;
+                sd3Var2.a(8, false);
+                z68Var.N(0);
+                sd3Var2.i(z68Var.a, 0, 8, false);
+                j = z68Var.p();
+                sd3Var2.h(((int) a.b) + 8, false);
+            }
+            this.d = j;
+            this.c = (byte) 2;
+            return 0;
         }
-        return higherEntry.getKey();
-    }
-
-    @Override // java.util.Map, java.util.SortedMap
-    public final /* synthetic */ Set keySet() {
-        return this.c;
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry lastEntry() {
-        if (isEmpty()) {
-            return null;
+        if (b != 2) {
+            if (b != 3) {
+                if (b != 4) {
+                    vce.a();
+                    return 0;
+                }
+                evh.q(this.g != -1);
+                long j2 = this.g - ((sd3) xb4Var).d;
+                vtf vtfVar = this.e;
+                vtfVar.getClass();
+                return vtfVar.a((sd3) xb4Var, j2) ? -1 : 0;
+            }
+            ((sd3) xb4Var).f = 0;
+            sd3 sd3Var3 = (sd3) xb4Var;
+            ytf b2 = agg.b(1684108385, sd3Var3, new z68(8));
+            sd3Var3.h(8, false);
+            Pair create = Pair.create(Long.valueOf(sd3Var3.d), Long.valueOf(b2.b));
+            this.f = ((Long) create.first).intValue();
+            long longValue = ((Long) create.second).longValue();
+            long j3 = this.d;
+            if (j3 != -1 && longValue == 4294967295L) {
+                longValue = j3;
+            }
+            long j4 = this.f + longValue;
+            this.g = j4;
+            long j5 = sd3Var3.c;
+            if (j5 != -1 && j4 > j5) {
+                cdg.g("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
+                this.g = j5;
+            }
+            vtf vtfVar2 = this.e;
+            vtfVar2.getClass();
+            vtfVar2.c(this.f, this.g);
+            this.c = (byte) 4;
+            return 0;
         }
-        return (Map.Entry) entrySet().A().get(this.d.size() - 1);
-    }
-
-    @Override // java.util.SortedMap
-    public final Object lastKey() {
-        return this.c.last();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry lowerEntry(Object obj) {
-        return headMap(obj, false).lastEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object lowerKey(Object obj) {
-        Map.Entry lowerEntry = lowerEntry(obj);
-        if (lowerEntry == null) {
-            return null;
+        z68 z68Var2 = new z68(16);
+        long j6 = agg.b(1718449184, (sd3) xb4Var, z68Var2).b;
+        evh.q(j6 >= 16);
+        sd3 sd3Var4 = (sd3) xb4Var;
+        sd3Var4.i(z68Var2.a, 0, 16, false);
+        z68Var2.N(0);
+        int t = z68Var2.t();
+        int t2 = z68Var2.t();
+        int s = z68Var2.s();
+        z68Var2.s();
+        int t3 = z68Var2.t();
+        int t4 = z68Var2.t();
+        int i5 = ((int) j6) - 16;
+        if (i5 > 0) {
+            bArr = new byte[i5];
+            sd3Var4.i(bArr, 0, i5, false);
+            if (t == 65534 && i5 == 24) {
+                z68 z68Var3 = new z68(bArr);
+                z68Var3.t();
+                int t5 = z68Var3.t();
+                if (t5 != 0 && t5 != t4) {
+                    throw c78.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
+                }
+                i = z68Var3.s();
+                if ((i >> 18) != 0 || (i != 0 && Integer.bitCount(i) != t2)) {
+                    throw c78.d("Channel mask " + i + " is invalid or does not match channel count " + t2);
+                }
+                int t6 = z68Var3.t();
+                byte[] bArr2 = new byte[14];
+                z68Var3.k(0, 14, bArr2);
+                if (!Arrays.equals(bArr2, agg.a) && !Arrays.equals(bArr2, agg.b)) {
+                    throw c78.d("invalid wav format extension guid");
+                }
+                t = t6;
+                i2 = t;
+                sd3Var4.h((int) (sd3Var4.l() - sd3Var4.d), false);
+                vn2 vn2Var = new vn2();
+                vn2Var.a = t2;
+                vn2Var.b = s;
+                vn2Var.c = t3;
+                vn2Var.d = t4;
+                vn2Var.e = bArr;
+                vn2Var.f = i;
+                if (i2 != 17) {
+                    this.e = new utf(this.a, this.b, vn2Var);
+                } else if (i2 == 6) {
+                    this.e = new wtf(this.a, this.b, vn2Var, "audio/g711-alaw", -1);
+                } else if (i2 == 7) {
+                    this.e = new wtf(this.a, this.b, vn2Var, "audio/g711-mlaw", -1);
+                } else {
+                    if (i2 != 1) {
+                        if (i2 == 3) {
+                            H = t7f.E(t4, ByteOrder.LITTLE_ENDIAN);
+                            i3 = H;
+                            if (i3 == 0) {
+                            }
+                        } else if (i2 != 65534) {
+                            i3 = 0;
+                            if (i3 == 0) {
+                                throw c78.d("Unsupported WAV format type: " + i2);
+                            }
+                            this.e = new wtf(this.a, this.b, vn2Var, "audio/raw", i3);
+                        }
+                    }
+                    H = t7f.H(t4, ByteOrder.LITTLE_ENDIAN);
+                    i3 = H;
+                    if (i3 == 0) {
+                    }
+                }
+                this.c = (byte) 3;
+                return 0;
+            }
+        } else {
+            bArr = t7f.b;
         }
-        return lowerEntry.getKey();
+        i = 0;
+        i2 = t;
+        sd3Var4.h((int) (sd3Var4.l() - sd3Var4.d), false);
+        vn2 vn2Var2 = new vn2();
+        vn2Var2.a = t2;
+        vn2Var2.b = s;
+        vn2Var2.c = t3;
+        vn2Var2.d = t4;
+        vn2Var2.e = bArr;
+        vn2Var2.f = i;
+        if (i2 != 17) {
+        }
+        this.c = (byte) 3;
+        return 0;
     }
 
-    @Override // java.util.NavigableMap
-    public final /* synthetic */ NavigableSet navigableKeySet() {
-        return this.c;
+    @Override // wb4
+    public final boolean c(xb4 xb4Var) {
+        return agg.a((sd3) xb4Var);
     }
 
-    @Override // java.util.NavigableMap
-    public final Map.Entry pollFirstEntry() {
-        throw new UnsupportedOperationException();
+    @Override // wb4
+    public final void d(long j, long j2) {
+        this.c = j == 0 ? (byte) 0 : (byte) 4;
+        vtf vtfVar = this.e;
+        if (vtfVar != null) {
+            vtfVar.b(j2);
+        }
     }
 
-    @Override // java.util.NavigableMap
-    public final Map.Entry pollLastEntry() {
-        throw new UnsupportedOperationException();
+    @Override // wb4
+    public final List e() {
+        xr4 xr4Var = dv5.b;
+        return oh9.e;
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return this.d.size();
+    @Override // wb4
+    public final void f(yb4 yb4Var) {
+        this.a = yb4Var;
+        this.b = yb4Var.X0(0, 1);
+        yb4Var.n0();
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public final /* bridge */ /* synthetic */ SortedMap subMap(Object obj, Object obj2) {
-        return subMap(obj, true, obj2, false);
+    @Override // wb4
+    public final wb4 a() {
+        return this;
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public final /* synthetic */ SortedMap tailMap(Object obj) {
-        return tailMap(obj, true);
-    }
-
-    @Override // java.util.Map, java.util.SortedMap
-    public final /* synthetic */ Collection values() {
-        return this.d;
+    @Override // wb4
+    public final void release() {
     }
 }

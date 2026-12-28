@@ -1,31 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class qm8 implements m28 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ ege b;
-    public final /* synthetic */ m28[] c;
+import android.animation.ValueAnimator;
 
-    public qm8(int i, ege egeVar, m28[] m28VarArr) {
-        this.a = i;
-        this.b = egeVar;
-        this.c = m28VarArr;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qm8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sm8 b;
+
+    public /* synthetic */ qm8(sm8 sm8Var, byte b) {
+        this.a = b;
+        this.b = sm8Var;
     }
 
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = q28.y5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                ege egeVar = this.b;
-                if (egeVar != null) {
-                    egeVar.a(iArr);
-                }
-                q28.e().n(this.c[0], i3);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sm8 sm8Var = this.b;
+        switch (b) {
+            case 0:
+                sm8Var.getClass();
+                sm8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sm8Var.invalidate();
+                break;
+            default:
+                sm8Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sm8Var.invalidate();
+                break;
         }
     }
 }

@@ -1,50 +1,74 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class j0g {
-    public static ByteBuffer a(ByteBuffer... byteBufferArr) {
-        int i = 0;
-        for (ByteBuffer byteBuffer : byteBufferArr) {
-            i += byteBuffer.remaining();
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        for (ByteBuffer byteBuffer2 : byteBufferArr) {
-            allocate.put(byteBuffer2);
-        }
-        allocate.flip();
-        return allocate;
+public class j0g extends t2i {
+    public final WindowInsetsController a;
+    public final Window b;
+
+    public j0g(Window window, p77 p77Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    public static ByteBuffer b(String str, List list) {
-        int i = 8;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            i += ((ByteBuffer) list.get(i2)).remaining();
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        allocate.putInt(i);
-        allocate.put(str.getBytes(StandardCharsets.UTF_8), 0, 4);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            allocate.put((ByteBuffer) list.get(i3));
-        }
-        allocate.flip();
-        return allocate;
+    @Override // t2i
+    public final void a() {
+        this.a.hide(519);
     }
 
-    public static ByteBuffer c(String str, ByteBuffer byteBuffer) {
-        return d(str.getBytes(StandardCharsets.UTF_8), byteBuffer);
+    @Override // t2i
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
     }
 
-    public static ByteBuffer d(byte[] bArr, ByteBuffer byteBuffer) {
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 8);
-        allocate.putInt(byteBuffer.remaining() + 8);
-        allocate.put(bArr, 0, 4);
-        allocate.put(byteBuffer);
-        allocate.flip();
-        return allocate;
+    @Override // t2i
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
+    }
+
+    @Override // t2i
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override // t2i
+    public final void e(boolean z) {
+        if (z) {
+            h(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            i(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
+        }
+    }
+
+    @Override // t2i
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(TLObject.FLAG_12);
+    }
+
+    @Override // t2i
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

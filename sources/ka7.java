@@ -1,203 +1,194 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.RemoteException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ka7 extends Handler {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ ma7 c;
+public abstract class ka7 {
+    public static final char[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ka7(ma7 ma7Var, Looper looper) {
-        super(looper);
-        this.c = ma7Var;
-        this.a = true;
-        this.b = true;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public final void a(boolean z, boolean z2) {
-        boolean z3 = false;
-        this.a = this.a && z;
-        if (this.b && z2) {
-            z3 = true;
-        }
-        this.b = z3;
-        if (hasMessages(1)) {
-            return;
-        }
-        sendEmptyMessage(1);
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        ma7 ma7Var;
-        boolean z;
-        r06 r06Var;
-        pu puVar;
-        int i;
-        l97 l97Var;
-        u4e u4eVar;
-        boolean z2;
-        int i2;
-        ma7 ma7Var2 = this.c;
-        gc7 gc7Var = ma7Var2.g;
-        boolean z3 = true;
-        if (message.what != 1) {
-            j9f.f(message.what, "Invalid message what=");
-            return;
-        }
-        gw8 gw8Var = ma7Var2.s;
-        ma7Var2.t();
-        nud T0 = ma7Var2.t.T0();
-        ma7Var2.t();
-        gw8 c = gw8Var.c(T0, ma7Var2.t.R0(), ma7Var2.s.k);
-        ma7Var2.s = c;
-        boolean z4 = this.a;
-        boolean z5 = this.b;
-        gw8 b0 = gc7Var.b0(c);
-        fa7 fa7Var = gc7Var.b;
-        gw8 a0 = gc7Var.a0(b0);
-        u4e u4eVar2 = a0.F;
-        nud nudVar = a0.j;
-        r06 K = fa7Var.K();
-        pu puVar2 = (pu) fa7Var.c;
-        int i3 = 0;
-        while (i3 < K.size()) {
-            l97 l97Var2 = (l97) K.get(i3);
-            try {
-                if (fa7Var.a0(l97Var2)) {
-                    fa7Var.L0();
-                    kx2 kx2Var = (kx2) puVar2.get(l97Var2);
-                    kx2Var.getClass();
-                    nud nudVar2 = kx2Var.h;
-                    fa7Var.L0();
-                    kx2 kx2Var2 = (kx2) puVar2.get(l97Var2);
-                    kx2Var2.getClass();
-                    u4e u4eVar3 = kx2Var2.i;
-                    boolean z6 = (z4 && nudVar.equals(nudVar2)) ? z3 : false;
-                    if (z5 && u4eVar2.equals(u4eVar3)) {
-                        u4eVar = u4eVar3;
-                        z2 = z3;
-                    } else {
-                        u4eVar = u4eVar3;
-                        z2 = false;
-                    }
-                    m11 T = fa7Var.T(l97Var2);
-                    if (T == null) {
-                        if (!ma7Var2.g(l97Var2)) {
-                            break;
-                        } else {
-                            i2 = 0;
-                        }
-                    } else {
-                        i2 = T.d();
-                    }
-                    fa7Var.L0();
-                    fa7Var.L0();
-                    fa7Var.L0();
-                    kx2 kx2Var3 = (kx2) puVar2.get(l97Var2);
-                    vv8 vv8Var = kx2Var3 != null ? kx2Var3.e : null;
-                    ma7Var2.t();
-                    vv8 a = xzg.a(vv8Var, ma7Var2.t.q());
-                    r06Var = K;
-                    try {
-                        k97 k97Var = l97Var2.e;
-                        k97Var.getClass();
-                        z = z4;
-                        l97Var = l97Var2;
-                        boolean z7 = z6;
-                        ma7Var = ma7Var2;
-                        puVar = puVar2;
-                        int i4 = i2;
-                        i = i3;
-                        try {
-                            k97Var.i(i4, a0, a, z7, z2);
-                            nud nudVar3 = z7 ? nudVar2 : nudVar;
-                            u4e u4eVar4 = z2 ? u4eVar : u4eVar2;
-                            fa7Var.L0();
-                            kx2 kx2Var4 = (kx2) puVar.get(l97Var);
-                            if (kx2Var4 != null) {
-                                kx2Var4.h = nudVar3;
-                                kx2Var4.i = u4eVar4;
-                            }
-                        } catch (DeadObjectException unused) {
-                            gc7Var.b.k0(l97Var);
-                            i3 = i + 1;
-                            z4 = z;
-                            puVar2 = puVar;
-                            K = r06Var;
-                            ma7Var2 = ma7Var;
-                            z3 = true;
-                        } catch (RemoteException e) {
-                            e = e;
-                            flf.h("MediaSessionImpl", "Exception in " + l97Var, e);
-                            i3 = i + 1;
-                            z4 = z;
-                            puVar2 = puVar;
-                            K = r06Var;
-                            ma7Var2 = ma7Var;
-                            z3 = true;
-                        }
-                    } catch (DeadObjectException unused2) {
-                        ma7Var = ma7Var2;
-                        z = z4;
-                        puVar = puVar2;
-                        i = i3;
-                        l97Var = l97Var2;
-                        gc7Var.b.k0(l97Var);
-                        i3 = i + 1;
-                        z4 = z;
-                        puVar2 = puVar;
-                        K = r06Var;
-                        ma7Var2 = ma7Var;
-                        z3 = true;
-                    } catch (RemoteException e2) {
-                        e = e2;
-                        ma7Var = ma7Var2;
-                        z = z4;
-                        puVar = puVar2;
-                        i = i3;
-                        l97Var = l97Var2;
-                        flf.h("MediaSessionImpl", "Exception in " + l97Var, e);
-                        i3 = i + 1;
-                        z4 = z;
-                        puVar2 = puVar;
-                        K = r06Var;
-                        ma7Var2 = ma7Var;
-                        z3 = true;
-                    }
-                } else {
-                    ma7Var = ma7Var2;
-                    z = z4;
-                    r06Var = K;
-                    puVar = puVar2;
-                    i = i3;
-                }
-            } catch (DeadObjectException unused3) {
-                ma7Var = ma7Var2;
-                z = z4;
-                r06Var = K;
-            } catch (RemoteException e3) {
-                e = e3;
-                ma7Var = ma7Var2;
-                z = z4;
-                r06Var = K;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
             }
-            i3 = i + 1;
-            z4 = z;
-            puVar2 = puVar;
-            K = r06Var;
-            ma7Var2 = ma7Var;
-            z3 = true;
+            sb.append(a, 0, i2);
+            i -= i2;
         }
-        boolean z8 = z3;
-        this.a = z8;
-        this.b = z8;
+    }
+
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            g71 g71Var = g71.c;
+            sb.append(zzh.a(new g71(((String) obj).getBytes(py5.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof g71) {
+            sb.append(": \"");
+            sb.append(zzh.a((g71) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof b05) {
+            sb.append(" {");
+            c((b05) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(b05 b05Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = b05Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, du2.n(4, 0, substring), b05.e(method2, b05Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, du2.n(3, 0, substring), b05.e(method, b05Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = b05.e(method4, b05Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof g71 ? e.equals(g71.c) : !(e instanceof p3) ? false : false;
+                                }
+                            }
+                        }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) b05.e(method5, b05Var, new Object[0])).booleanValue();
+                    }
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
+                }
+            }
+            i2 = 3;
+        }
+        v4f v4fVar = b05Var.unknownFields;
+        if (v4fVar != null) {
+            for (int i4 = 0; i4 < v4fVar.a; i4++) {
+                b(sb, i, String.valueOf(v4fVar.b[i4] >>> 3), v4fVar.c[i4]);
+            }
+        }
     }
 }

@@ -1,60 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class rm6 {
-    public final i68 a;
-    public boolean b;
-    public int c = -1;
-    public final /* synthetic */ xw7 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rm6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tm6 b;
 
-    public rm6(xw7 xw7Var, i68 i68Var) {
-        this.d = xw7Var;
-        this.a = i68Var;
+    public /* synthetic */ rm6(tm6 tm6Var, byte b) {
+        this.a = b;
+        this.b = tm6Var;
     }
 
-    public final void a(boolean z) {
-        if (z != this.b) {
-            this.b = z;
-            int i = z ? 1 : -1;
-            xw7 xw7Var = this.d;
-            int i2 = xw7Var.c;
-            xw7Var.c = i + i2;
-            if (!xw7Var.d) {
-                xw7Var.d = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        tm6 tm6Var = this.b;
+        switch (b) {
+            case 0:
+                sa9 sa9Var = tm6Var.e;
+                sa9Var.getAnimatedDrawable().J(0, false, false);
+                sa9Var.d();
+                zl6 zl6Var = tm6Var.a;
+                if (zl6Var != null) {
+                    zl6Var.f[0].requestFocus();
+                    break;
+                }
+                break;
+            case 1:
+                tm6Var.x = false;
                 while (true) {
-                    try {
-                        int i3 = xw7Var.c;
-                        if (i2 == i3) {
-                            break;
-                        }
-                        boolean z2 = i2 == 0 && i3 > 0;
-                        boolean z3 = i2 > 0 && i3 == 0;
-                        if (z2) {
-                            xw7Var.e();
-                        } else if (z3) {
-                            xw7Var.f();
-                        }
-                        i2 = i3;
-                    } finally {
-                        xw7Var.d = false;
+                    hm2[] hm2VarArr = tm6Var.a.f;
+                    if (i >= hm2VarArr.length) {
+                        break;
+                    } else {
+                        hm2VarArr[i].B(0.0f);
+                        i++;
                     }
                 }
-            }
-            if (this.b) {
-                xw7Var.c(this);
-            }
+            case 2:
+                tm6Var.postDelayed(new rm6(tm6Var, (byte) 3), 150L);
+                rm6 rm6Var = tm6Var.y;
+                tm6Var.removeCallbacks(rm6Var);
+                tm6Var.postDelayed(rm6Var, 3000L);
+                tm6Var.x = true;
+                break;
+            default:
+                zl6 zl6Var2 = tm6Var.a;
+                zl6Var2.e = false;
+                zl6Var2.f[0].requestFocus();
+                while (true) {
+                    hm2[] hm2VarArr2 = zl6Var2.f;
+                    if (i >= hm2VarArr2.length) {
+                        break;
+                    } else {
+                        hm2VarArr2[i].B(0.0f);
+                        i++;
+                    }
+                }
         }
-    }
-
-    public boolean d(dg6 dg6Var) {
-        return false;
-    }
-
-    public boolean e() {
-        return true;
-    }
-
-    public void c() {
     }
 }

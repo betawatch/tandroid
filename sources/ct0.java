@@ -1,26 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ct0 extends at0 {
-    public final byte a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+import android.view.View;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ct0(int i, int i2, int i3) {
-        this.a = i;
-        this.c = i2;
-        this.b = i3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ct0 extends c3f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        c3f.h(new ct0());
     }
 
-    @Override // at0
-    public final int c() {
-        return this.b;
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        dt0 dt0Var = (dt0) view;
+        a0f a0fVar = (a0f) d3fVar.H;
+        dt0Var.a.setText(a0fVar.b);
+        dt0Var.b.setText(a0fVar.c);
+        if (dt0Var.c != z) {
+            dt0Var.invalidate();
+        }
+        dt0Var.c = z;
+        dt0Var.setWillNotDraw(!z);
     }
 
-    @Override // at0
-    public final String d() {
-        return oo6.M0(this.c, null);
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new dt0(context);
     }
 }

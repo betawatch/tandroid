@@ -1,39 +1,35 @@
 // default package
 
-import sun.misc.Unsafe;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ov3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pv3 b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ov3 extends gba {
-    public static final /* synthetic */ long f = cz.a.objectFieldOffset(ov3.class.getDeclaredField("_decision$volatile"));
-    private volatile /* synthetic */ int _decision$volatile;
-
-    @Override // gba, l86
-    public final void f(Object obj) {
-        g(obj);
+    public /* synthetic */ ov3(pv3 pv3Var, byte b) {
+        this.a = b;
+        this.b = pv3Var;
     }
 
-    @Override // gba, l86
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    m9f.a(hwg.a(this.e), xjg.a(obj));
-                    return;
-                } else {
-                    ujd.b("Already resumed");
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pv3 pv3Var = this.b;
+        switch (b) {
+            case 0:
+                if (pv3Var.O > 0) {
+                    pv3Var.dualToggleShape();
+                    try {
+                        pv3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
                 }
-            }
-            ov3 ov3Var = this;
-            if (unsafe.compareAndSwapInt(ov3Var, j, 0, 2)) {
-                return;
-            } else {
-                this = ov3Var;
-            }
+                break;
+            default:
+                pv3Var.focusToPoint((int) pv3Var.M, (int) pv3Var.N);
+                break;
         }
     }
 }

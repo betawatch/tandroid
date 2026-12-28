@@ -1,225 +1,253 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ArgbEvaluator;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.transition.ChangeBounds;
-import android.transition.TransitionValues;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class a6 extends ChangeBounds {
+public final class a6 extends FrameLayout {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ a6(byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a6(Context context, int i, String str, CharSequence charSequence, wie wieVar) {
+        super(context);
+        this.a = (byte) 5;
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int i2 = aje.A6;
+        cke.s(imageView, i2, wieVar, PorterDuff.Mode.SRC_IN);
+        imageView.setImageResource(i);
+        addView(imageView, nqh.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        kd6 kd6Var = new kd6(context, null);
+        kd6Var.setTypeface(nm.o());
+        kd6Var.setTextSize(1, 14.0f);
+        cke.X(kd6Var, i2, wieVar);
+        int i3 = aje.Rc;
+        cke.G(kd6Var, i3, wieVar);
+        kd6Var.setText(str);
+        linearLayout.addView(kd6Var, nqh.t(-1, -2, 55, 0, 0, 0, 2));
+        kd6 kd6Var2 = new kd6(context, null);
+        kd6Var2.setTextSize(1, 14.0f);
+        cke.X(kd6Var2, aje.s6, wieVar);
+        cke.G(kd6Var2, i3, wieVar);
+        kd6Var2.setText(charSequence);
+        linearLayout.addView(kd6Var2, nqh.t(-1, -2, 55, 0, 0, 0, 0));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 28:
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 16:
+                return false;
+            case 19:
+                if (getAlpha() <= 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                int intrinsicHeight = aje.c3.getIntrinsicHeight();
+                aje.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                aje.c3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), aje.d2);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 20:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null && pe2.W(sharedInstance.getChat())) {
+                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131742912, null)));
+                    break;
+                } else {
+                    accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131742795, null)));
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+            case 15:
+                break;
+            case 26:
+                super.onLayout(z, i, i2, i3, i4);
+                if (getParent() instanceof View) {
+                    float min = Math.min(((View) getParent()).getHeight() / getHeight(), 1.0f);
+                    setPivotX(getWidth() / 2.0f);
+                    setPivotY(((FrameLayout.LayoutParams) getLayoutParams()).gravity == 17 ? getHeight() / 2.0f : 0.0f);
+                    setScaleX(min);
+                    setScaleY(min);
+                    break;
+                }
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+                break;
+            case 1:
+            case 3:
+            case 6:
+            case 16:
+            case 17:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
+                break;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
+                break;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), nm.M(325.0f)), View.MeasureSpec.getMode(i)), i2);
+                break;
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+            case 8:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), TLObject.FLAG_30));
+                break;
+            case 9:
+                super.onMeasure(i, i2);
+                break;
+            case 10:
+                super.onMeasure(i, i2);
+                break;
+            case 11:
+                super.onMeasure(i, i2);
+                break;
+            case 12:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 13:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(12.0f), TLObject.FLAG_30));
+                break;
+            case 14:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(86.0f), TLObject.FLAG_30));
+                break;
+            case 15:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+                break;
+            case 18:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(120.0f), TLObject.FLAG_30));
+                break;
+            case 24:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 22:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 21:
+                super.setTranslationY(f);
+                setPadding(0, 0, (int) f, 0);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a6(int i, Context context, String str) {
+        super(context);
+        this.a = (byte) 25;
+        setPadding(0, nm.M(7.0f), 0, nm.M(7.0f));
+        ImageView l = rh4.l(context, i);
+        l.setScaleType(ImageView.ScaleType.CENTER);
+        int i2 = aje.d5;
+        cke.s(l, i2, null, PorterDuff.Mode.MULTIPLY);
+        boolean z = ki6.a0;
+        addView(l, nqh.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        cke.X(textView, i2, null);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(ki6.a0 ? 5 : 3);
+        textView.setText(str);
+        boolean z2 = ki6.a0;
+        addView(textView, nqh.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ a6(Context context, byte b) {
+        super(context);
         this.a = b;
     }
 
-    @Override // android.transition.ChangeBounds, android.transition.Transition
-    public final void captureEndValues(TransitionValues transitionValues) {
-        switch (this.a) {
-            case 0:
-                super.captureEndValues(transitionValues);
-                View view = transitionValues.view;
-                if (view instanceof j4b) {
-                    transitionValues.values.put("text_size", Float.valueOf(((j4b) view).getTextPaint().getTextSize()));
-                    break;
-                }
-                break;
-            default:
-                super.captureEndValues(transitionValues);
-                View view2 = transitionValues.view;
-                if (view2 instanceof na4) {
-                    int i = ((na4) view2).n;
-                    int i2 = ((na4) view2).r;
-                    int i3 = ((na4) view2).s;
-                    int i4 = ((na4) view2).w;
-                    transitionValues.values.put("back_color_end_close", Integer.valueOf(i));
-                    transitionValues.values.put("round_end_close", Integer.valueOf(i2));
-                    transitionValues.values.put("decline_call_alpha_end_close", Integer.valueOf(i3));
-                    transitionValues.values.put("close_text_alpha_end_close", Integer.valueOf(i4));
-                    break;
-                }
-                break;
-        }
+    private final void a(boolean z, int i, int i2, int i3, int i4) {
     }
 
-    @Override // android.transition.ChangeBounds, android.transition.Transition
-    public final void captureStartValues(TransitionValues transitionValues) {
-        switch (this.a) {
-            case 0:
-                super.captureStartValues(transitionValues);
-                View view = transitionValues.view;
-                if (view instanceof j4b) {
-                    transitionValues.values.put("text_size", Float.valueOf(((j4b) view).getTextPaint().getTextSize()));
-                    break;
-                }
-                break;
-            default:
-                super.captureStartValues(transitionValues);
-                View view2 = transitionValues.view;
-                if (view2 instanceof na4) {
-                    int i = ((na4) view2).n;
-                    int i2 = ((na4) view2).r;
-                    int i3 = ((na4) view2).s;
-                    int i4 = ((na4) view2).w;
-                    transitionValues.values.put("back_color_end_close", Integer.valueOf(i));
-                    transitionValues.values.put("round_end_close", Integer.valueOf(i2));
-                    transitionValues.values.put("decline_call_alpha_end_close", Integer.valueOf(i3));
-                    transitionValues.values.put("close_text_alpha_end_close", Integer.valueOf(i4));
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.transition.ChangeBounds, android.transition.Transition
-    public final Animator createAnimator(ViewGroup viewGroup, final TransitionValues transitionValues, TransitionValues transitionValues2) {
-        final byte b = 0;
-        final byte b2 = 1;
-        switch (this.a) {
-            case 0:
-                if (transitionValues != null && (transitionValues.view instanceof j4b)) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    if (transitionValues2 != null) {
-                        Animator createAnimator = super.createAnimator(viewGroup, transitionValues, transitionValues2);
-                        float floatValue = ((Float) transitionValues.values.get("text_size")).floatValue() / ((Float) transitionValues2.values.get("text_size")).floatValue();
-                        transitionValues.view.setScaleX(floatValue);
-                        transitionValues.view.setScaleY(floatValue);
-                        if (createAnimator != null) {
-                            animatorSet.playTogether(createAnimator);
-                        }
-                    }
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(transitionValues.view, (Property<View, Float>) View.SCALE_X, 1.0f));
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(transitionValues.view, (Property<View, Float>) View.SCALE_Y, 1.0f));
-                    animatorSet.addListener(new z5(transitionValues, (byte) 0));
-                    break;
-                } else {
-                    break;
-                }
-                break;
-            default:
-                if (transitionValues != null && transitionValues2 != null && (transitionValues.view instanceof na4)) {
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    Animator createAnimator2 = super.createAnimator(viewGroup, transitionValues, transitionValues2);
-                    if (createAnimator2 != null) {
-                        animatorSet2.playTogether(createAnimator2);
-                    }
-                    Integer num = (Integer) transitionValues.values.get("back_color_end_close");
-                    Integer num2 = (Integer) transitionValues2.values.get("back_color_end_close");
-                    Integer num3 = (Integer) transitionValues.values.get("round_end_close");
-                    Integer num4 = (Integer) transitionValues2.values.get("round_end_close");
-                    Integer num5 = (Integer) transitionValues.values.get("decline_call_alpha_end_close");
-                    Integer num6 = (Integer) transitionValues2.values.get("decline_call_alpha_end_close");
-                    Integer num7 = (Integer) transitionValues.values.get("close_text_alpha_end_close");
-                    Integer num8 = (Integer) transitionValues2.values.get("close_text_alpha_end_close");
-                    ValueAnimator valueAnimator = new ValueAnimator();
-                    valueAnimator.setIntValues(num.intValue(), num2.intValue());
-                    valueAnimator.setEvaluator(new ArgbEvaluator());
-                    valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ma4
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b3 = b;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b3) {
-                                case 0:
-                                    ((na4) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((na4) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((na4) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((na4) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(valueAnimator);
-                    ValueAnimator ofInt = ValueAnimator.ofInt(num3.intValue(), num4.intValue());
-                    ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ma4
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b3 = b2;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b3) {
-                                case 0:
-                                    ((na4) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((na4) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((na4) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((na4) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(ofInt);
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(num5.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue());
-                    final byte b3 = 2;
-                    ofInt2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ma4
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b32 = b3;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b32) {
-                                case 0:
-                                    ((na4) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((na4) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((na4) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((na4) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(ofInt2);
-                    ValueAnimator ofInt3 = ValueAnimator.ofInt(num7.intValue(), num7.intValue(), (int) (num8.intValue() * 0.25f), (int) (num8.intValue() * 0.5f), (int) (num8.intValue() * 0.75f), num8.intValue());
-                    final byte b4 = 3;
-                    ofInt3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ma4
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                            byte b32 = b4;
-                            TransitionValues transitionValues3 = transitionValues;
-                            switch (b32) {
-                                case 0:
-                                    ((na4) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 1:
-                                    ((na4) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                case 2:
-                                    ((na4) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                                default:
-                                    ((na4) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
-                                    break;
-                            }
-                        }
-                    });
-                    animatorSet2.playTogether(ofInt3);
-                    animatorSet2.addListener(new z5(transitionValues, (byte) 1));
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.createAnimator(viewGroup, transitionValues, transitionValues2);
+    private final void b(boolean z, int i, int i2, int i3, int i4) {
     }
 }

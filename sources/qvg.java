@@ -1,100 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class qvg extends jcg {
-    private static final qvg zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-    private String zzg = "";
-    private int zzh;
-    private long zzi;
-    private long zzj;
-    private boolean zzk;
-    private int zzl;
-    private int zzm;
-    private long zzn;
+public final class qvg extends c4 {
+    public static final Parcelable.Creator<qvg> CREATOR = new u0h((byte) 2);
+    public final fdi a;
+    public byte[] b;
+    public final int[] c;
+    public final String[] d;
+    public final int[] e;
+    public final byte[][] f;
+    public final ta4[] h;
+    public final boolean n;
+    public final ueh r;
 
-    static {
-        qvg qvgVar = new qvg();
-        zzb = qvgVar;
-        jcg.k(qvg.class, qvgVar);
+    public qvg(fdi fdiVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, ta4[] ta4VarArr) {
+        this.a = fdiVar;
+        this.b = bArr;
+        this.c = iArr;
+        this.d = strArr;
+        this.r = null;
+        this.e = iArr2;
+        this.f = bArr2;
+        this.h = ta4VarArr;
+        this.n = z;
     }
 
-    public static /* synthetic */ void n(qvg qvgVar, int i) {
-        qvgVar.zzd |= 128;
-        qvgVar.zzl = i;
-    }
-
-    public static /* synthetic */ void o(qvg qvgVar, int i) {
-        qvgVar.zzd |= 256;
-        qvgVar.zzm = i;
-    }
-
-    public static /* synthetic */ void p(qvg qvgVar, int i) {
-        qvgVar.zzd |= 8;
-        qvgVar.zzh = i;
-    }
-
-    public static /* synthetic */ void q(qvg qvgVar, long j) {
-        qvgVar.zzd |= 16;
-        qvgVar.zzi = j;
-    }
-
-    public static /* synthetic */ void r(qvg qvgVar, long j) {
-        qvgVar.zzd |= 32;
-        qvgVar.zzj = j;
-    }
-
-    public static /* synthetic */ void s(qvg qvgVar) {
-        qvgVar.zzd |= 512;
-        qvgVar.zzn = 772604006L;
-    }
-
-    public static /* synthetic */ void t(qvg qvgVar, String str) {
-        str.getClass();
-        qvgVar.zzd |= 4;
-        qvgVar.zzg = str;
-    }
-
-    public static /* synthetic */ void u(qvg qvgVar) {
-        qvgVar.zzd |= 64;
-        qvgVar.zzk = false;
-    }
-
-    public static /* synthetic */ void v(qvg qvgVar) {
-        qvgVar.zzd |= 1;
-        qvgVar.zze = "8.0.0";
-    }
-
-    public static /* synthetic */ void w(qvg qvgVar, String str) {
-        qvgVar.zzd |= 2;
-        qvgVar.zzf = str;
-    }
-
-    public static fvg x() {
-        return (fvg) zzb.f();
-    }
-
-    @Override // jcg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 == 2) {
-            return new alg(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        if (obj instanceof qvg) {
+            qvg qvgVar = (qvg) obj;
+            if (tth.a(this.a, qvgVar.a) && Arrays.equals(this.b, qvgVar.b) && Arrays.equals(this.c, qvgVar.c) && Arrays.equals(this.d, qvgVar.d) && tth.a(this.r, qvgVar.r) && tth.a(null, null) && tth.a(null, null) && Arrays.equals(this.e, qvgVar.e) && Arrays.deepEquals(this.f, qvgVar.f) && Arrays.equals(this.h, qvgVar.h) && this.n == qvgVar.n) {
+                return true;
+            }
         }
-        if (i2 == 3) {
-            return new qvg();
-        }
-        if (i2 == 4) {
-            return new fvg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.r, null, null, this.e, this.f, this.h, Boolean.valueOf(this.n)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LogEventParcelable[");
+        sb.append(this.a);
+        sb.append(", LogEventBytes: ");
+        byte[] bArr = this.b;
+        sb.append(bArr == null ? null : new String(bArr));
+        sb.append(", TestCodes: ");
+        sb.append(Arrays.toString(this.c));
+        sb.append(", MendelPackages: ");
+        sb.append(Arrays.toString(this.d));
+        sb.append(", LogEvent: ");
+        sb.append(this.r);
+        sb.append(", ExtensionProducer: null, VeProducer: null, ExperimentIDs: ");
+        sb.append(Arrays.toString(this.e));
+        sb.append(", ExperimentTokens: ");
+        sb.append(Arrays.toString(this.f));
+        sb.append(", ExperimentTokensParcelables: ");
+        sb.append(Arrays.toString(this.h));
+        sb.append(", AddPhenotypeExperimentTokens: ");
+        sb.append(this.n);
+        sb.append("]");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 2, this.a, i);
+        wwh.c(parcel, 3, this.b);
+        wwh.g(parcel, 4, this.c);
+        wwh.m(parcel, 5, this.d);
+        wwh.g(parcel, 6, this.e);
+        wwh.d(parcel, 7, this.f);
+        wwh.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        wwh.o(parcel, 9, this.h, i);
+        wwh.s(parcel, r);
+    }
+
+    public qvg(fdi fdiVar, ueh uehVar) {
+        this.a = fdiVar;
+        this.r = uehVar;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
+        this.h = null;
+        this.n = true;
     }
 }

@@ -1,77 +1,49 @@
 // default package
 
-import android.content.IntentFilter;
-import android.os.Bundle;
-import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class s77 {
-    public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class s77 implements Comparator {
+    public final /* synthetic */ xo6 a;
+    public final /* synthetic */ ArrayList b;
 
-    public s77(String str, String str2) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        if (str == null) {
-            j9f.i("id must not be null");
-            throw null;
-        }
-        bundle.putString("id", str);
-        if (str2 != null) {
-            bundle.putString("name", str2);
-        } else {
-            j9f.i("name must not be null");
-            throw null;
-        }
+    public s77(xo6 xo6Var, ArrayList arrayList) {
+        this.a = xo6Var;
+        this.b = arrayList;
     }
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList == null) {
-            no6.j("filters must not be null");
-            return;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        long j = tLObject instanceof qzc ? ((qzc) tLObject).id : -((tub) tLObject).id;
+        long j2 = tLObject2 instanceof qzc ? ((qzc) tLObject2).id : -((tub) tLObject2).id;
+        xo6 xo6Var = this.a;
+        if (xo6Var.h(j) >= 0 && xo6Var.h(j2) >= 0) {
+            return 0;
         }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            IntentFilter intentFilter = (IntentFilter) obj;
-            if (intentFilter != null) {
-                ArrayList arrayList2 = this.c;
-                if (!arrayList2.contains(intentFilter)) {
-                    arrayList2.add(intentFilter);
+        if (xo6Var.h(j) < 0) {
+            if (xo6Var.h(j2) >= 0) {
+                return 1;
+            }
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(valueOf);
+            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+            if (indexOf == -1) {
+                return indexOf2 != -1 ? 1 : 0;
+            }
+            if (indexOf2 != -1) {
+                if (indexOf >= indexOf2) {
+                    return indexOf == indexOf2 ? 0 : 1;
                 }
+            } else if (indexOf2 != -1) {
+                return 0;
             }
         }
-    }
-
-    public final t77 b() {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
-        Bundle bundle = this.a;
-        bundle.putParcelableArrayList("controlFilters", arrayList);
-        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
-        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
-        return new t77(bundle);
-    }
-
-    public s77(t77 t77Var) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        this.a = new Bundle(t77Var.a);
-        this.b = t77Var.c();
-        this.c = t77Var.b();
-        this.d = t77Var.a();
+        return -1;
     }
 }

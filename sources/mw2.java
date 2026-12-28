@@ -1,31 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class mw2 extends lw2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.provider.ContactsContract;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-    public final nw2 u(zw2 zw2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        nw2 nw2Var = new nw2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(zw2Var, nw2Var);
-        return nw2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mw2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hx2 b;
+
+    public /* synthetic */ mw2(hx2 hx2Var, byte b) {
+        this.a = b;
+        this.b = hx2Var;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
+    private final void a() {
+        hx2 hx2Var = this.b;
+        if (hx2Var.i0.isEmpty() && !hx2Var.h) {
+            hx2Var.A(0L, true);
+            return;
+        }
+        synchronized (hx2Var.c) {
+            hx2Var.b = false;
         }
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    private final void b() {
+        hx2 hx2Var = this.b;
+        synchronized (hx2Var.c) {
+            hx2Var.b = false;
+        }
+        hx2Var.getNotificationCenter().k(yv7.N, new Object[0]);
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z = true;
+        byte b = 0;
+        switch (this.a) {
+            case 0:
+                hx2 hx2Var = this.b;
+                AccountManager accountManager = AccountManager.get(a.b);
+                try {
+                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
+                    for (int i = 0; i < accountsByType.length; i++) {
+                        Account account = accountsByType[i];
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < 4) {
+                                qzc f = b6f.h(i2).f();
+                                if (f != null) {
+                                    if (account.name.equals("" + f.id)) {
+                                        if (i2 == hx2Var.currentAccount) {
+                                            hx2Var.a = account;
+                                        }
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                try {
+                                    accountManager.removeAccount(accountsByType[i], null, null);
+                                } catch (Exception unused) {
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable unused2) {
+                }
+                if (hx2Var.getUserConfig().o()) {
+                    synchronized (hx2Var.c) {
+                        if (!hx2Var.b) {
+                            hx2Var.b = true;
+                            Utilities.d.b(new mw2(hx2Var, (byte) 5));
+                        }
+                    }
+                    if (hx2Var.a == null) {
+                        try {
+                            Account account2 = new Account("" + hx2Var.getUserConfig().e(), "org.telegram.messenger");
+                            hx2Var.a = account2;
+                            accountManager.addAccountExplicitly(account2, "", null);
+                            return;
+                        } catch (Exception unused3) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                hx2 hx2Var2 = this.b;
+                if (y21.a) {
+                    tg4.b("force import contacts");
+                }
+                hx2Var2.F(new HashMap(), true, true, true, true, false, false);
+                return;
+            case 2:
+                this.b.A(0L, false);
+                return;
+            case 3:
+                hx2 hx2Var3 = this.b;
+                if (hx2Var3.e()) {
+                    if (y21.a) {
+                        tg4.b("detected contacts change");
+                    }
+                    hx2Var3.F(hx2.q(hx2Var3.c0), true, false, true, false, true, false);
+                    return;
+                }
+                return;
+            case 4:
+                hx2 hx2Var4 = this.b;
+                hx2Var4.s = false;
+                hx2Var4.q0 = 0;
+                return;
+            case 5:
+                a();
+                return;
+            case 6:
+                hx2 hx2Var5 = this.b;
+                try {
+                    if (hx2.w()) {
+                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new fx2(hx2Var5));
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused4) {
+                    return;
+                }
+            case 7:
+                b();
+                return;
+            case 8:
+                xl7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new tk7(messagesStorage, z, b));
+                return;
+            default:
+                hx2 hx2Var6 = this.b;
+                hx2Var6.n = true;
+                hx2Var6.getNotificationCenter().k(25, new Object[0]);
+                return;
+        }
     }
 }

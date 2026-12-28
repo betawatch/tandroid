@@ -1,36 +1,52 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.ui.ProfileActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class n69 extends Paint {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class n69 extends c4 {
+    public static final Parcelable.Creator<n69> CREATOR = new f7g((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n69(Object obj, byte b) {
-        super(1);
-        this.a = b;
-        this.b = obj;
+    public n69(String str, String str2, String str3) {
+        dvh.h(str);
+        this.a = str;
+        dvh.h(str2);
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override // android.graphics.Paint
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.setAlpha(i);
-                ((ProfileActivity) obj).fragmentView.invalidate();
-                break;
-            default:
-                super.setAlpha(i);
-                a5a a5aVar = (a5a) obj;
-                a5aVar.a.setAlpha(Math.round(i * 0.2f));
-                a5aVar.invalidate();
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof n69)) {
+            return false;
         }
+        n69 n69Var = (n69) obj;
+        return tth.a(this.a, n69Var.a) && tth.a(this.b, n69Var.b) && tth.a(this.c, n69Var.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return h50.k(sb, this.c, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.s(parcel, r);
     }
 }

@@ -1,124 +1,62 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o48 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class f48 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public /* synthetic */ f48(o48 o48Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = o48Var;
-        this.c = j;
-        this.d = i;
+    public f48(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00cf  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x010f  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        boolean z2;
-        byte b = this.a;
-        int i2 = this.d;
-        long j = this.c;
-        o48 o48Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dv6 dv6Var = o48Var.c;
-                ArrayList arrayList = o48Var.a;
-                dv6 dv6Var2 = o48Var.I;
-                n48 n48Var = (n48) dv6Var2.f(j);
-                if (n48Var != null) {
-                    HashMap hashMap = n48Var.c;
-                    hashMap.remove(Integer.valueOf(i2));
-                    if (hashMap.isEmpty()) {
-                        dv6Var2.l(j);
-                        o48Var.H.remove(n48Var);
-                        ms7 messagesStorage = o48Var.getMessagesStorage();
-                        messagesStorage.a.b(new nr7(messagesStorage, j, b2));
-                        z = true;
-                        i = 0;
-                        while (i < arrayList.size()) {
-                            hh7 hh7Var = (hh7) arrayList.get(i);
-                            if (hh7Var != null && hh7Var.N && hh7Var.i1() == i2) {
-                                arrayList.remove(i);
-                                i--;
-                                SparseArray sparseArray = (SparseArray) dv6Var.f(hh7.E0(hh7Var.k));
-                                if (sparseArray != null) {
-                                    sparseArray.remove(hh7Var.i1());
-                                    if (sparseArray.size() <= 0) {
-                                        dv6Var.l(hh7.E0(hh7Var.k));
-                                    }
-                                }
-                                z = true;
-                            }
-                            i++;
-                        }
-                        if (!z) {
-                            o48Var.Z(false);
-                            break;
-                        }
-                    } else {
-                        ms7 messagesStorage2 = o48Var.getMessagesStorage();
-                        messagesStorage2.a.b(new qq7(messagesStorage2, n48Var, (byte) 12));
-                    }
-                }
-                z = false;
-                i = 0;
-                while (i < arrayList.size()) {
-                }
-                if (!z) {
-                }
-                break;
-            default:
-                dv6 dv6Var3 = o48Var.c;
-                ArrayList arrayList2 = o48Var.a;
-                dv6 dv6Var4 = o48Var.I;
-                n48 n48Var2 = (n48) dv6Var4.f(j);
-                if (n48Var2 != null) {
-                    dv6Var4.l(j);
-                    o48Var.H.remove(n48Var2);
-                    ms7 messagesStorage3 = o48Var.getMessagesStorage();
-                    messagesStorage3.a.b(new nr7(messagesStorage3, j, b2));
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    hh7 hh7Var2 = (hh7) arrayList2.get(i3);
-                    if (hh7Var2 != null && hh7Var2.N && hh7Var2.i1() <= i2) {
-                        arrayList2.remove(i3);
-                        i3--;
-                        SparseArray sparseArray2 = (SparseArray) dv6Var3.f(hh7.E0(hh7Var2.k));
-                        if (sparseArray2 != null) {
-                            sparseArray2.remove(hh7Var2.i1());
-                            if (sparseArray2.size() <= 0) {
-                                dv6Var3.l(hh7.E0(hh7Var2.k));
-                            }
-                        }
-                        z2 = true;
-                    }
-                    i3++;
-                }
-                if (z2) {
-                    o48Var.Z(false);
-                    o48Var.d0();
-                    break;
-                }
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, nm.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int E = vs8.E(16.0f, getHeight(), 2);
+            boolean z = ki6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(nm.M(7.0f), E, nm.M(23.0f), nm.M(16.0f) + E);
+            } else {
+                drawable.setBounds(getWidth() - nm.M(23.0f), E, getWidth() - nm.M(7.0f), nm.M(16.0f) + E);
+            }
+            this.b.draw(canvas);
         }
+    }
+
+    public void setCurrent(boolean z) {
+        this.a = z;
+        if (z) {
+            setPadding(nm.M(ki6.a0 ? 27.0f : 12.0f), nm.M(6.0f), nm.M(ki6.a0 ? 12.0f : 27.0f), nm.M(6.0f));
+            setBackground(sie.d(0, sie.b(1090519039), nm.M(32.0f)));
+        } else {
+            setPadding(nm.M(24.0f), nm.M(14.0f), nm.M(24.0f), nm.M(14.0f));
+            setBackground(sie.d(0, sie.b(-14145495), 0.0f));
+        }
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

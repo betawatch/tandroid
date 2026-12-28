@@ -1,88 +1,182 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import j$.util.List;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.zip.CRC32;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class goe extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
-
-    public goe(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class goe {
+    public static void a(a1c a1cVar, a1c a1cVar2) {
+        if ((a1cVar2 instanceof j1c) && (a1cVar instanceof j1c)) {
+            j1c j1cVar = (j1c) a1cVar2;
+            j1c j1cVar2 = (j1c) a1cVar;
+            int i = j1cVar.flags;
+            if ((i & 16) == 0 && (j1cVar2.flags & 16) != 0 && j1cVar.id == j1cVar2.id) {
+                j1cVar.stream_dc_id = j1cVar2.stream_dc_id;
+                j1cVar.flags = i | 16;
+            }
+            if (j1cVar.min) {
+                j1cVar.can_change_join_muted = j1cVar2.can_change_join_muted;
+                j1cVar.can_start_video = j1cVar2.can_start_video;
+                j1cVar.creator = j1cVar2.creator;
+                j1cVar.can_change_messages_enabled = j1cVar2.can_change_messages_enabled;
+            }
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
+    public static void b(ojc ojcVar, long j) {
+        if (ojcVar != null) {
+            int size = ojcVar.answers.size();
+            for (int i = 0; i < size; i++) {
+                ojcVar.answers.get(i).unshuffled_index = i;
+            }
+            if (ojcVar.creator || !ojcVar.shuffle_answers) {
+                return;
+            }
+            CRC32 crc32 = new CRC32();
+            int size2 = ojcVar.answers.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                TLRPC.PollAnswer pollAnswer = ojcVar.answers.get(i2);
+                if (pollAnswer.option != null) {
+                    crc32.reset();
+                    String l = Long.toString(j);
+                    Charset charset = StandardCharsets.UTF_8;
+                    crc32.update(l.getBytes(charset));
+                    crc32.update(pollAnswer.option);
+                    crc32.update(Long.toString(ojcVar.id).getBytes(charset));
+                    pollAnswer.shuffle_hash = crc32.getValue();
+                }
+            }
+            ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(ojcVar.answers);
+            ojcVar.shuffled_answers = arrayList;
+            List.-EL.sort(arrayList, new v5a((byte) 21));
+        }
+    }
+
+    public static ArrayList c(Class cls, java.util.List list) {
+        ArrayList arrayList = new ArrayList();
+        if (list != null) {
+            for (Object obj : list) {
+                if (cls.isInstance(obj)) {
+                    arrayList.add(cls.cast(obj));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public static Object d(ArrayList arrayList, Class cls) {
+        if (arrayList == null) {
+            return null;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (cls.isInstance(obj)) {
+                return cls.cast(obj);
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Document e(TL_stars.StarGift starGift) {
+        TLRPC.Document document = starGift.sticker;
+        ArrayList<fpc> arrayList = starGift.attributes;
+        if (arrayList != null && document == null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                fpc fpcVar = arrayList.get(i);
+                i++;
+                fpc fpcVar2 = fpcVar;
+                if (fpcVar2 instanceof tpc) {
+                    return ((tpc) fpcVar2).document;
+                }
+            }
+        }
+        return document;
+    }
+
+    public static String f(uwb uwbVar) {
+        if (uwbVar instanceof vwb) {
+            return ((vwb) uwbVar).emoticon;
+        }
+        if (uwbVar instanceof wwb) {
+            return ((wwb) uwbVar).gift.title;
+        }
+        return null;
+    }
+
+    public static boolean g(Object obj, Class... clsArr) {
+        if (obj != null) {
+            for (Class cls : clsArr) {
+                if (cls.isInstance(obj)) {
+                    return true;
+                }
+            }
         }
         return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt.getVisibility() != 8) {
-                    int i6 = this.c;
-                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
-                }
+    public static TLRPC.InputMedia h(TLRPC.MessageMedia messageMedia) {
+        TLRPC.InputMedia tL_inputMediaGeoPoint;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaVenue();
+            tL_inputMediaGeoPoint.address = messageMedia.address;
+            tL_inputMediaGeoPoint.title = messageMedia.title;
+            tL_inputMediaGeoPoint.provider = messageMedia.provider;
+            tL_inputMediaGeoPoint.venue_id = messageMedia.venue_id;
+            tL_inputMediaGeoPoint.venue_type = "";
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaGeoLive) {
+            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoLive();
+            tL_inputMediaGeoPoint.period = messageMedia.period;
+            int i = tL_inputMediaGeoPoint.flags;
+            int i2 = i | 2;
+            tL_inputMediaGeoPoint.flags = i2;
+            int i3 = messageMedia.heading;
+            if (i3 != 0) {
+                tL_inputMediaGeoPoint.heading = i3;
+                i2 = i | 6;
+                tL_inputMediaGeoPoint.flags = i2;
             }
+            int i4 = messageMedia.proximity_notification_radius;
+            if (i4 != 0) {
+                tL_inputMediaGeoPoint.proximity_notification_radius = i4;
+                tL_inputMediaGeoPoint.flags = i2 | 8;
+            }
+        } else {
+            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoPoint();
+        }
+        g4c g4cVar = new g4c((byte) 0);
+        tL_inputMediaGeoPoint.geo_point = g4cVar;
+        t0c t0cVar = messageMedia.geo;
+        g4cVar.lat = t0cVar.lat;
+        g4cVar._long = t0cVar._long;
+        return tL_inputMediaGeoPoint;
+    }
+
+    public static void i(String str, ArrayList arrayList) {
+        int i;
+        int i2;
+        if (arrayList == null || arrayList.isEmpty()) {
             return;
         }
-        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < getChildCount(); i8++) {
-            View childAt2 = getChildAt(i8);
-            if (childAt2.getVisibility() != 8) {
-                int i9 = i7 * measuredWidth;
-                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
-                i7++;
+        a.l();
+        int length = str != null ? str.length() : 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            TLRPC.MessageEntity messageEntity = (TLRPC.MessageEntity) arrayList.get(i3);
+            if (messageEntity == null || (i = messageEntity.offset) < 0 || i > length || (i2 = messageEntity.length) <= 0 || i2 > length - i) {
+                arrayList.clear();
+                return;
             }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
-        }
-        this.b = an.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
-                }
-            }
-        }
-        setMeasuredDimension(size, Math.max(i4, an.M(80.0f)));
-    }
-
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
     }
 }

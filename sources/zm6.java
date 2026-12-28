@@ -1,33 +1,47 @@
 // default package
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zm6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an6 b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class zm6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final k46 d = new k46(this, (byte) 12);
-    public final /* synthetic */ an6 e;
-
-    public zm6(an6 an6Var) {
-        this.e = an6Var;
+    public /* synthetic */ zm6(an6 an6Var, byte b) {
+        this.a = b;
+        this.b = an6Var;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            an.h3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        an6 an6Var = this.b;
+        switch (b) {
+            case 0:
+                bn6 bn6Var = an6Var.d;
+                if (an6Var.b) {
+                    boolean z = bn6Var.Q;
+                    pa9 pa9Var = bn6Var.P;
+                    qj1 qj1Var = bn6Var.n;
+                    if (z && System.currentTimeMillis() - an6Var.a >= 10000) {
+                        qj1Var.setAnimation(pa9Var);
+                        pa9Var.J(0, false, false);
+                        pa9Var.v0 = new zm6(an6Var, (byte) 1);
+                        qj1Var.d();
+                        an6Var.a = System.currentTimeMillis();
+                    }
+                    qj1Var.postDelayed(an6Var.c, 1000L);
+                    break;
+                }
+                break;
+            case 1:
+                nm.h3(new zm6(an6Var, (byte) 2));
+                break;
+            default:
+                bn6 bn6Var2 = an6Var.d;
+                pa9 pa9Var2 = bn6Var2.O;
+                pa9Var2.J(0, false, false);
+                bn6Var2.n.setAnimation(pa9Var2);
+                break;
         }
     }
 }

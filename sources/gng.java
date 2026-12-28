@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.concurrent.Executor;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class gng implements f68 {
-    public static final gng a = new gng();
+public final class gng implements Executor {
+    public static final gng a;
+    public static final /* synthetic */ gng[] b;
 
     static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)));
+        gng gngVar = new gng("INSTANCE", 0);
+        a = gngVar;
+        b = new gng[]{gngVar};
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static gng[] values() {
+        return (gng[]) b.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

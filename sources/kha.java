@@ -1,70 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.Switch;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kha extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ bqd e;
-    public final /* synthetic */ Integer f;
-    public final /* synthetic */ pia h;
+public final class kha implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kha(pia piaVar, Context context, boolean z, boolean z2, bqd bqdVar, Integer num) {
-        super(context);
-        this.h = piaVar;
-        this.c = z;
-        this.d = z2;
-        this.e = bqdVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+    public /* synthetic */ kha(KeyEvent.Callback callback, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        pia piaVar = this.h;
-        if (!piaVar.U0) {
-            super.dispatchDraw(canvas);
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        String str;
+        int i;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                ((Switch) ((f02) obj2).f).c(!r10.h, true);
+                ((aqb) obj).encrypted_requests_disabled = !r10.h;
+                ((lha) callback).A0();
+                break;
+            case 1:
+                ((Switch) ((f02) obj2).f).c(!r10.h, true);
+                ((aqb) obj).call_requests_disabled = !r10.h;
+                ((lha) callback).A0();
+                break;
+            default:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) callback;
+                ImageView imageView = chatActivityEnterView.A2;
+                yv1 yv1Var = (yv1) obj2;
+                if (yv1Var != null) {
+                    chatActivityEnterView.Y2 = !chatActivityEnterView.Y2;
+                    z53 z53Var = chatActivityEnterView.i0;
+                    if (z53Var == null) {
+                        z53Var = new z53((Activity) obj, R.drawable.input_notify_on);
+                        chatActivityEnterView.i0 = z53Var;
+                    }
+                    z53Var.a(chatActivityEnterView.Y2, true);
+                    imageView.setImageDrawable(chatActivityEnterView.i0);
+                    gj7.w1(chatActivityEnterView.U).c4.edit().putBoolean("silent_" + chatActivityEnterView.I3, chatActivityEnterView.Y2).commit();
+                    xx7.n(chatActivityEnterView.U).c0(chatActivityEnterView.I3, yv1Var.b(), true);
+                    yv1Var.o6();
+                    UndoView undoView = yv1Var.R3;
+                    if (undoView != null) {
+                        undoView.j(!chatActivityEnterView.Y2 ? 54 : 55, 0L, null);
+                    }
+                    if (chatActivityEnterView.Y2) {
+                        str = "AccDescrChanSilentOn";
+                        i = 2131754902;
+                    } else {
+                        str = "AccDescrChanSilentOff";
+                        i = 2131754903;
+                    }
+                    imageView.setContentDescription(ki6.M0(i, str));
+                    chatActivityEnterView.F2(true);
+                    break;
+                }
+                break;
         }
-        if (!this.c) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        canvas.save();
-        boolean z = this.d;
-        Paint paint = this.b;
-        if (z) {
-            fqd.m(paint);
-        }
-        paint.setColor(fqd.u0(fqd.A8, this.e));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + an.M(20.0f);
-        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-        if (piaVar.l()) {
-            rectF = an.P;
-            rectF.set((width - (piaVar.e1 * width)) + getPaddingLeft(), jl4.z(1.0f, piaVar.f1, height, getPaddingTop()), ((width2 - width) * piaVar.e1) + getPaddingLeft() + width, getPaddingTop() + height);
-        } else {
-            rectF = an.P;
-            rectF.set((width - (piaVar.e1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * piaVar.e1) + getPaddingLeft() + width, (height * piaVar.f1) + getPaddingTop());
-        }
-        this.a.rewind();
-        this.a.addRoundRect(rectF, an.M(12.0f), an.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 }

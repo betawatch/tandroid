@@ -1,37 +1,39 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import java.io.File;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class t93 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final /* synthetic */ w93 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class t93 extends x56 implements uw4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ oa3 c;
 
-    public t93(w93 w93Var) {
-        this.d = w93Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t93(oa3 oa3Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = oa3Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        w93 w93Var = this.d;
-        float V1 = an.V1(w93Var.e, an.M(8.0f), w93Var.j);
-        float measuredWidth = view.getMeasuredWidth();
-        float measuredHeight = view.getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        RectF rectF2 = w93Var.f;
-        float f = w93Var.j;
-        RectF rectF3 = this.c;
-        an.Z1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, V1);
+    @Override // uw4
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                return ((yh4) this.c.j.getValue()).c;
+            default:
+                vh4 vh4Var = this.c.a;
+                File canonicalFile = ((File) vh4Var.c.invoke()).getCanonicalFile();
+                synchronized (vh4.e) {
+                    String absolutePath = canonicalFile.getAbsolutePath();
+                    LinkedHashSet linkedHashSet = vh4.d;
+                    if (linkedHashSet.contains(absolutePath)) {
+                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
+                    }
+                    absolutePath.getClass();
+                    linkedHashSet.add(absolutePath);
+                }
+                return new yh4(canonicalFile, vh4Var.a, (ny5) vh4Var.b.invoke(canonicalFile), new uh4(canonicalFile, (byte) 0));
+        }
     }
 }

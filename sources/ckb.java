@@ -1,22 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ckb {
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public boolean p;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ckb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ekb b;
+
+    public /* synthetic */ ckb(ekb ekbVar, byte b) {
+        this.a = b;
+        this.b = ekbVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ekb ekbVar = this.b;
+        switch (b) {
+            case 0:
+                qkb qkbVar = ekbVar.m0;
+                qkbVar.b0 = 0.0f;
+                qkbVar.V();
+                break;
+            default:
+                qkb qkbVar2 = ekbVar.m0;
+                qkbVar2.a0 = 0.0f;
+                qkbVar2.d0 = 0.0f;
+                qkbVar2.V();
+                break;
+        }
+    }
 }

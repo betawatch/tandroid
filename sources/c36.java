@@ -1,34 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.s;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class c36 extends AnimatorListenerAdapter {
+public final /* synthetic */ class c36 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
+    public final /* synthetic */ g36 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ c36(s sVar, byte b) {
+    public /* synthetic */ c36(g36 g36Var, boolean z, byte b) {
         this.a = b;
-        this.b = sVar;
+        this.b = g36Var;
+        this.c = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        s sVar = this.b;
+        boolean z = this.c;
+        g36 g36Var = this.b;
         switch (b) {
             case 0:
-                sVar.postDelayed(new x26(sVar, (byte) 2), 1500L);
+                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
                 break;
             default:
-                if (animator == sVar.h0) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    break;
-                }
+                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
                 break;
         }
     }

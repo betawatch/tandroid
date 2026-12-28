@@ -2,64 +2,51 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.Matrix;
 import android.view.View;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ep4 extends View implements ypd {
-    public final hp a;
-    public eo0 b;
-    public String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ep4 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ip4 b;
 
-    public ep4(Activity activity) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ep4(ip4 ip4Var, Activity activity, byte b) {
         super(activity);
-        hp hpVar = new hp(true, false, false);
-        this.a = hpVar;
-        hpVar.u(-1);
-        hpVar.b = 17;
-        hpVar.x(an.o());
-        hpVar.w(an.M(14.0f));
-        hpVar.setCallback(this);
+        this.a = b;
+        this.b = ip4Var;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        hp hpVar = this.a;
-        int O = (int) (an.O(30.0f) + hpVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        eo0 eo0Var = this.b;
-        if (eo0Var != null) {
-            eo0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
-        }
-        hpVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        eo0 eo0Var = this.b;
-        if (eo0Var != null) {
-            eo0Var.updateColors();
-            invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        ip4 ip4Var = this.b;
+        switch (b) {
+            case 0:
+                ip4Var.q.reset();
+                ip4Var.b(canvas, true);
+                break;
+            default:
+                Matrix matrix = ip4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + nm.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                ip4Var.b(canvas, false);
+                break;
         }
     }
 
     @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

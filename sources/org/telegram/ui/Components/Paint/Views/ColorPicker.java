@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public class ColorPicker extends FrameLayout {
     public static final int[] d = {-1431751, -2409774, -13610525, -11942419, -8337308, -205211, -223667, -16777216, -1};
@@ -52,7 +52,7 @@ public class ColorPicker extends FrameLayout {
         int green2 = Color.green(i4);
         int blue = Color.blue(i3);
         int blue2 = Color.blue(i4);
-        return Color.argb(q28.d4, Math.min(q28.d4, (int) (((red2 - red) * min) + red)), Math.min(q28.d4, (int) (((green2 - green) * min) + green)), Math.min(q28.d4, (int) (((blue2 - blue) * min) + blue)));
+        return Color.argb(yv7.d4, Math.min(yv7.d4, (int) (((red2 - red) * min) + red)), Math.min(yv7.d4, (int) (((green2 - green) * min) + green)), Math.min(yv7.d4, (int) (((blue2 - blue) * min) + blue)));
     }
 
     private void setDraggingFactor(float f) {
@@ -68,19 +68,19 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public ezb getSwatch() {
-        return new ezb(this.a, this.b, a(this.a));
+    public nob getSwatch() {
+        return new nob(this.a, this.b, a(this.a));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.drawRoundRect(null, an.M(6.0f), an.M(6.0f), null);
+        canvas.drawRoundRect(null, nm.M(6.0f), nm.M(6.0f), null);
         throw null;
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        new LinearGradient(an.M(56.0f), 0.0f, (i3 - i) - an.M(56.0f), 0.0f, d, e, Shader.TileMode.REPEAT);
+        new LinearGradient(nm.M(56.0f), 0.0f, (i3 - i) - nm.M(56.0f), 0.0f, d, e, Shader.TileMode.REPEAT);
         throw null;
     }
 
@@ -103,9 +103,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(ezb ezbVar) {
-        setLocation(ezbVar.b);
-        setWeight(ezbVar.c);
+    public void setSwatch(nob nobVar) {
+        setLocation(nobVar.b);
+        setWeight(nobVar.c);
     }
 
     public void setUndoEnabled(boolean z) {
@@ -117,6 +117,6 @@ public class ColorPicker extends FrameLayout {
         invalidate();
     }
 
-    public void setDelegate(qq2 qq2Var) {
+    public void setDelegate(co2 co2Var) {
     }
 }

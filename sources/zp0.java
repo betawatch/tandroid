@@ -1,26 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.concurrent.CountDownLatch;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zp0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oq0 b;
+    public final /* synthetic */ hq0 b;
 
-    public /* synthetic */ zp0(oq0 oq0Var, byte b) {
+    public /* synthetic */ zp0(hq0 hq0Var, byte b) {
         this.a = b;
-        this.b = oq0Var;
+        this.b = hq0Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        oq0 oq0Var = this.b;
+        byte b2 = 0;
+        hq0 hq0Var = this.b;
         switch (b) {
             case 0:
-                oq0Var.a(null);
+                hq0Var.k0 = false;
+                hq0Var.R0(true);
+                break;
+            case 1:
+                CountDownLatch countDownLatch = new CountDownLatch(2);
+                hq0Var.N0(countDownLatch, null);
+                hq0Var.O0(countDownLatch, null);
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                }
+                yv7.f(hq0Var.W).d(new zp0(hq0Var, (byte) 4));
+                break;
+            case 2:
+                hq0Var.k0 = false;
+                hq0Var.R0(true);
+                break;
+            case 3:
+                hq0Var.k0 = false;
+                hq0Var.R0(true);
                 break;
             default:
-                an.h3(new zp0(oq0Var, (byte) 0));
+                nm.h3(new zp0(hq0Var, b2));
                 break;
         }
     }

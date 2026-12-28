@@ -1,57 +1,115 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xk5 extends go9 {
-    public final /* synthetic */ nl5 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xk5 extends g2 {
+    public static final /* synthetic */ ae3 H;
+    public static final /* synthetic */ ae3 I;
+    public static final /* synthetic */ ae3 J;
+    public static final /* synthetic */ ae3 x;
+    public static final /* synthetic */ ae3 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
+    public boolean s;
+    public long w;
 
-    public xk5(nl5 nl5Var) {
-        this.a = nl5Var;
+    static {
+        mc4 mc4Var = new mc4(xk5.class, "HandlerBox.java");
+        x = mc4Var.e(mc4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = mc4Var.e(mc4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        H = mc4Var.e(mc4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        I = mc4Var.e(mc4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        mc4Var.e(mc4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        J = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override // go9
-    public final void a(RecyclerView recyclerView, int i) {
-        zm9 zm9Var;
-        nl5 nl5Var = this.a;
-        wk5 wk5Var = nl5Var.I1;
-        if (i != 0) {
-            ms5 ms5Var = nl5Var.e2;
-            if (ms5Var != null) {
-                ms5Var.a();
-            }
-            ms5 ms5Var2 = nl5Var.f2;
-            if (ms5Var2 != null) {
-                ms5Var2.a();
-                return;
-            }
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = lph.g(byteBuffer);
+        this.e = lph.b(byteBuffer);
+        this.h = lph.g(byteBuffer);
+        this.n = lph.g(byteBuffer);
+        this.r = lph.g(byteBuffer);
+        if (byteBuffer.remaining() <= 0) {
+            this.s = false;
             return;
         }
-        float M = nl5Var.r2 - an.M(74.0f);
-        wk5Var.getChildAt(0);
-        if (M + nl5Var.u0 >= a.getCurrentActionBarHeight() || !wk5Var.canScrollVertically(1) || (zm9Var = (zm9) wk5Var.N(0)) == null) {
-            return;
-        }
-        View view = zm9Var.a;
-        if (view.getTop() > 0) {
-            wk5Var.C0(0, view.getTop(), null);
+        byte[] bArr = new byte[byteBuffer.remaining()];
+        byteBuffer.get(bArr);
+        try {
+            String str = new String(bArr, "UTF-8");
+            this.f = str;
+            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
+                this.s = false;
+            } else {
+                this.f = du2.n(1, 0, this.f);
+                this.s = true;
+            }
+        } catch (UnsupportedEncodingException e) {
+            throw new Error(e);
         }
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        vg2 vg2Var;
-        nl5 nl5Var = this.a;
-        if (nl5Var.I1.getChildCount() <= 0 || (vg2Var = nl5Var.S2) == null) {
-            return;
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(p06.e(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
+        if (str != null) {
+            byteBuffer.put(q1i.a(str));
         }
-        if (!vg2Var.u && !vg2Var.t && nl5Var.Q1.M0() > nl5Var.H1.J - 5) {
-            nl5Var.S2.l(false);
+        if (this.s) {
+            byteBuffer.put((byte) 0);
         }
-        nl5Var.B1();
-        nl5Var.b.invalidate();
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        boolean z = this.s;
+        String str = this.f;
+        return z ? q1i.b(str) + 25 : q1i.b(str) + 24;
+    }
+
+    public final String toString() {
+        fha b = mc4.b(J, this, this);
+        hk9.a().getClass();
+        hk9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        mq1.q(mc4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        mq1.q(mc4.b(I, this, this));
+        return h50.k(sb, this.f, "]");
     }
 }

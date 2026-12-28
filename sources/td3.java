@@ -1,459 +1,135 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
-import android.text.style.RelativeSizeSpan;
-import android.view.View;
+import android.net.Uri;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class td3 extends pn9 {
-    public static final /* synthetic */ int A3 = 0;
-    public boolean i3;
-    public int j3;
-    public final vh6 k3;
-    public final rd3 l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final float[] o3;
-    public final int[] p3;
-    public final ArrayList q3;
-    public sd3[] r3;
-    public sd3[] s3;
-    public final boolean[] t3;
-    public long u3;
-    public long v3;
-    public long w3;
-    public boolean x3;
-    public qd3 y3;
-    public final /* synthetic */ wd3 z3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class td3 implements zb4 {
+    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
+    public static final fj2 f = new fj2(new hc3((byte) 17));
+    public static final fj2 h = new fj2(new hc3((byte) 18));
+    public oh9 a;
+    public egi b = new egi(18);
+    public boolean c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public td3(wd3 wd3Var, Activity activity) {
-        super(activity, null);
-        da5 da5Var;
-        this.z3 = wd3Var;
-        this.i3 = false;
-        this.j3 = 0;
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new float[7];
-        this.p3 = new int[7];
-        this.q3 = new ArrayList();
-        this.t3 = new boolean[7];
-        da5Var = ((e) wd3Var).glassEngine;
-        da5Var.b(this);
-        setClipToPadding(false);
-        setCaptureSectionsDecoratorAllowed(true);
-        vh6 vh6Var = new vh6();
-        this.k3 = vh6Var;
-        setLayoutManager(vh6Var);
-        rd3 rd3Var = new rd3(this, (byte) 0);
-        this.l3 = rd3Var;
-        setAdapter(rd3Var);
-        z1();
-        setOnItemClickListener(new t(this, (byte) 20));
-        kh3 kh3Var = new kh3();
-        kh3Var.n(220L);
-        kh3Var.o(c93.h);
-        kh3Var.C = false;
-        kh3Var.m = false;
-        setItemAnimator(kh3Var);
-        wi0.i(this, wd3Var.h, wd3Var.n, an.M(42.0f) + a.getCurrentActionBarHeight(), 0);
-    }
-
-    public final long I1(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6 = this.j3;
-        wd3 wd3Var = this.z3;
-        if (i6 == 1 || i6 == 2 || i6 == 3) {
-            i2 = ((e) wd3Var).currentAccount;
-            return jkb.c(i2).d(this.j3 - 1, i);
-        }
-        i3 = ((e) wd3Var).currentAccount;
-        long d = jkb.c(i3).d(0, i);
-        i4 = ((e) wd3Var).currentAccount;
-        long d2 = jkb.c(i4).d(1, i) + d;
-        i5 = ((e) wd3Var).currentAccount;
-        return jkb.c(i5).d(2, i) + d2;
-    }
-
-    public final long J1() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5 = this.j3;
-        wd3 wd3Var = this.z3;
-        if (i5 == 1 || i5 == 2 || i5 == 3) {
-            i = ((e) wd3Var).currentAccount;
-            return jkb.c(i).h[this.j3 - 1];
-        }
-        i2 = ((e) wd3Var).currentAccount;
-        long j = jkb.c(i2).h[0];
-        i3 = ((e) wd3Var).currentAccount;
-        long j2 = jkb.c(i3).h[1];
-        i4 = ((e) wd3Var).currentAccount;
-        long[] jArr = {j, j2, jkb.c(i4).h[2]};
-        long j3 = Long.MAX_VALUE;
-        for (int i6 = 0; i6 < 3; i6++) {
-            long j4 = jArr[i6];
-            if (j3 > j4) {
-                j3 = j4;
-            }
-        }
-        return j3;
-    }
-
-    public final long K1(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6 = this.j3;
-        wd3 wd3Var = this.z3;
-        if (i6 == 1 || i6 == 2 || i6 == 3) {
-            i2 = ((e) wd3Var).currentAccount;
-            return jkb.c(i2).e(this.j3 - 1, i);
-        }
-        i3 = ((e) wd3Var).currentAccount;
-        long e = jkb.c(i3).e(0, i);
-        i4 = ((e) wd3Var).currentAccount;
-        long e2 = jkb.c(i4).e(1, i) + e;
-        i5 = ((e) wd3Var).currentAccount;
-        return jkb.c(i5).e(2, i) + e2;
-    }
-
-    public final void L1() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        this.u3 = I1(6) + K1(6);
-        this.v3 = I1(6);
-        this.w3 = K1(6);
-        if (this.r3 == null) {
-            this.r3 = new sd3[7];
-        }
-        if (this.s3 == null) {
-            this.s3 = new sd3[7];
-        }
-        int i14 = 0;
-        while (true) {
-            int[] iArr = wd3.y;
-            int length = iArr.length;
-            float[] fArr = this.o3;
-            if (i14 >= length) {
-                Arrays.sort(this.r3, new u43((byte) 3));
-                an.f3(fArr, this.p3);
-                Arrays.fill(this.t3, true);
-                return;
-            }
-            int i15 = iArr[i14];
-            long I1 = I1(i15) + K1(i15);
-            sd3[] sd3VarArr = this.s3;
-            sd3[] sd3VarArr2 = this.r3;
-            long I12 = I1(iArr[i14]);
-            long K1 = K1(iArr[i14]);
-            int i16 = iArr[i14];
-            int i17 = this.j3;
-            wd3 wd3Var = this.z3;
-            if (i17 == 1 || i17 == 2) {
-                i = 2;
-            } else {
-                i = 2;
-                if (i17 != 3) {
-                    i11 = ((e) wd3Var).currentAccount;
-                    int i18 = jkb.c(i11).f[0][i16];
-                    i12 = ((e) wd3Var).currentAccount;
-                    int i19 = jkb.c(i12).f[1][i16] + i18;
-                    i13 = ((e) wd3Var).currentAccount;
-                    i3 = jkb.c(i13).f[2][i16] + i19;
-                    i4 = iArr[i14];
-                    i5 = this.j3;
-                    if (i5 != 1 || i5 == i || i5 == 3) {
-                        i6 = ((e) wd3Var).currentAccount;
-                        i7 = jkb.c(i6).e[this.j3 - 1][i4];
-                    } else {
-                        i8 = ((e) wd3Var).currentAccount;
-                        int i20 = jkb.c(i8).e[0][i4];
-                        i9 = ((e) wd3Var).currentAccount;
-                        int i21 = jkb.c(i9).e[1][i4] + i20;
-                        i10 = ((e) wd3Var).currentAccount;
-                        i7 = jkb.c(i10).e[2][i4] + i21;
-                    }
-                    sd3 sd3Var = new sd3();
-                    sd3Var.d = i14;
-                    sd3Var.c = I1;
-                    sd3Var.b = true;
-                    sd3Var.e = I12;
-                    sd3Var.g = i3;
-                    sd3Var.f = K1;
-                    sd3Var.h = i7;
-                    sd3VarArr2[i14] = sd3Var;
-                    sd3VarArr[i14] = sd3Var;
-                    fArr[i14] = I1 / this.u3;
-                    i14++;
-                }
-            }
-            i2 = ((e) wd3Var).currentAccount;
-            i3 = jkb.c(i2).f[this.j3 - 1][i16];
-            i4 = iArr[i14];
-            i5 = this.j3;
-            if (i5 != 1) {
-            }
-            i6 = ((e) wd3Var).currentAccount;
-            i7 = jkb.c(i6).e[this.j3 - 1][i4];
-            sd3 sd3Var2 = new sd3();
-            sd3Var2.d = i14;
-            sd3Var2.c = I1;
-            sd3Var2.b = true;
-            sd3Var2.e = I12;
-            sd3Var2.g = i3;
-            sd3Var2.f = K1;
-            sd3Var2.h = i7;
-            sd3VarArr2[i14] = sd3Var2;
-            sd3VarArr[i14] = sd3Var2;
-            fArr[i14] = I1 / this.u3;
-            i14++;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x009b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ff  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00aa  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void M1(boolean z) {
-        int i;
-        String str;
-        int i2;
-        String M0;
-        SpannableString spannableString;
-        int i3;
-        SpannableString spannableString2;
-        char c;
-        boolean z2;
-        CharSequence concat;
-        ArrayList arrayList = this.m3;
-        arrayList.clear();
-        ArrayList arrayList2 = this.n3;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new od3(0, false));
-        long j = 0;
-        int i4 = 1;
-        String a0 = this.u3 > 0 ? oo6.a0(null, null, 2131742154, oo6.D0().y0().format(J1())) : oo6.a0(null, null, 2131747758, oo6.D0().y0().format(J1()));
-        arrayList2.add(new od3(1, a0));
-        ArrayList arrayList3 = new ArrayList();
-        int i5 = 0;
-        while (true) {
-            sd3[] sd3VarArr = this.r3;
-            if (i5 >= sd3VarArr.length) {
+    public final void a(int i, ArrayList arrayList) {
+        switch (i) {
+            case 0:
+                arrayList.add(new f4());
                 break;
-            }
-            sd3 sd3Var = sd3VarArr[i5];
-            long j2 = j;
-            long j3 = sd3Var.c;
-            int i6 = sd3Var.d;
-            if (this.x3) {
-                c = 2;
-            } else {
-                c = 2;
-                if (!this.q3.contains(Integer.valueOf(i6))) {
-                    z2 = false;
-                    if (j3 <= j2 || z2) {
-                        int i7 = this.p3[i6];
-                        SpannableString spannableString3 = new SpannableString(i7 > 0 ? String.format("<%d%%", 1) : String.format("%d%%", Integer.valueOf(i7)));
-                        spannableString3.setSpan(new wae(an.o()), 0, spannableString3.length(), 33);
-                        spannableString3.setSpan(new RelativeSizeSpan(0.8f), 0, spannableString3.length(), 33);
-                        spannableString3.setSpan(new nd3(), 0, spannableString3.length(), 33);
-                        int i8 = wd3.w[i6];
-                        int[] iArr = wd3.r[i6];
-                        int i9 = iArr[0];
-                        int i10 = iArr[1];
-                        if (j3 != j2) {
-                            concat = oo6.M0(wd3.x[i6], null);
-                        } else {
-                            CharSequence[] charSequenceArr = new CharSequence[3];
-                            charSequenceArr[0] = oo6.M0(wd3.x[i6], null);
-                            charSequenceArr[1] = "  ";
-                            charSequenceArr[c] = spannableString3;
-                            concat = TextUtils.concat(charSequenceArr);
-                        }
-                        arrayList3.add(new od3(i5, i8, i9, i10, concat, an.j0(j3, false, false)));
-                    }
-                    i5++;
-                    j = j2;
-                }
-            }
-            z2 = true;
-            if (j3 <= j2) {
-            }
-            int i72 = this.p3[i6];
-            SpannableString spannableString32 = new SpannableString(i72 > 0 ? String.format("<%d%%", 1) : String.format("%d%%", Integer.valueOf(i72)));
-            spannableString32.setSpan(new wae(an.o()), 0, spannableString32.length(), 33);
-            spannableString32.setSpan(new RelativeSizeSpan(0.8f), 0, spannableString32.length(), 33);
-            spannableString32.setSpan(new nd3(), 0, spannableString32.length(), 33);
-            int i82 = wd3.w[i6];
-            int[] iArr2 = wd3.r[i6];
-            int i92 = iArr2[0];
-            int i102 = iArr2[1];
-            if (j3 != j2) {
-            }
-            arrayList3.add(new od3(i5, i82, i92, i102, concat, an.j0(j3, false, false)));
-            i5++;
-            j = j2;
-        }
-        long j4 = j;
-        if (!arrayList3.isEmpty()) {
-            SpannableString spannableString4 = new SpannableString("^");
-            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_upload).mutate();
-            int i11 = fqd.A6;
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            bqd bqdVar = this.r2;
-            hrd.x(this, mutate, i11, bqdVar, mode);
-            mutate.setBounds(0, an.M(2.0f), an.M(16.0f), an.M(18.0f));
-            spannableString4.setSpan(new ImageSpan(mutate, 2), 0, 1, 33);
-            SpannableString spannableString5 = new SpannableString("v");
-            Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.msg_mini_download).mutate();
-            hrd.x(this, mutate2, i11, bqdVar, mode);
-            mutate2.setBounds(0, an.M(2.0f), an.M(16.0f), an.M(18.0f));
-            spannableString5.setSpan(new ImageSpan(mutate2, 2), 0, 1, 33);
-            int i12 = 0;
-            while (i12 < arrayList3.size()) {
-                int i13 = ((od3) arrayList3.get(i12)).h;
-                if (i13 < 0 || this.t3[i13]) {
-                    spannableString = spannableString4;
-                    i3 = i4;
-                    spannableString2 = spannableString5;
+            case 1:
+                arrayList.add(new h4());
+                break;
+            case 2:
+                arrayList.add(new mb(1));
+                break;
+            case 3:
+                arrayList.add(new wk(1));
+                break;
+            case 4:
+                wb4 J = f.J(0);
+                if (J == null) {
+                    arrayList.add(new wo4());
+                    break;
                 } else {
-                    sd3 sd3Var2 = this.r3[i13];
-                    int[] iArr3 = wd3.y;
-                    int i14 = sd3Var2.d;
-                    int i15 = sd3Var2.g;
-                    int i16 = sd3Var2.h;
-                    spannableString2 = spannableString5;
-                    long j5 = sd3Var2.f;
-                    spannableString = spannableString4;
-                    long j6 = sd3Var2.e;
-                    int i17 = iArr3[i14];
-                    if (i17 == 0) {
-                        if (j5 > j4 || i16 > 0) {
-                            i12++;
-                            arrayList3.add(i12, od3.b(oo6.H(',', "OutgoingCallsCount", i16), an.j0(j5, false, false)));
-                        }
-                        if (j6 > j4 || i15 > 0) {
-                            i12++;
-                            arrayList3.add(i12, od3.b(oo6.H(',', "IncomingCallsCount", i15), an.j0(j6, false, false)));
-                        }
-                    } else if (i17 != 1) {
-                        if (j5 > j4 || i16 > 0) {
-                            i12++;
-                            arrayList3.add(i12, od3.b(TextUtils.concat(spannableString, " ", an.X2(oo6.H(',', "FilesSentCount", i16))), an.j0(j5, false, false)));
-                        }
-                        if (j6 > j4 || i15 > 0) {
-                            i12++;
-                            arrayList3.add(i12, od3.b(TextUtils.concat(spannableString2, " ", an.X2(oo6.H(',', "FilesReceivedCount", i15))), an.j0(j6, false, false)));
-                        }
-                    } else {
-                        if (j5 > j4 || i16 > 0) {
-                            i12++;
-                            arrayList3.add(i12, od3.b(TextUtils.concat(spannableString, " ", oo6.M0(2131752594, null)), an.j0(j5, false, false)));
-                        }
-                        if (j6 > j4 || i15 > 0) {
-                            i12++;
-                            i3 = 1;
-                            arrayList3.add(i12, od3.b(TextUtils.concat(spannableString2, " ", oo6.M0(2131752595, null)), an.j0(j6, false, false)));
-                        }
-                    }
-                    i3 = 1;
+                    arrayList.add(J);
+                    break;
                 }
-                i12 += i3;
-                spannableString5 = spannableString2;
-                spannableString4 = spannableString;
-                i4 = 1;
-            }
-            arrayList2.addAll(arrayList3);
-            if (!this.x3) {
-                arrayList2.add(new od3(3, oo6.M0(2131751598, null).concat("\n")));
-            }
-        }
-        if (!this.x3) {
-            arrayList2.add(new od3(4, oo6.M0(2131743420, null)));
-            arrayList2.add(new od3(-1, R.drawable.msg_filled_data_sent, -11565578, -13276952, oo6.M0(2131752594, null), an.j0(this.w3, false, false)));
-            arrayList2.add(new od3(-1, R.drawable.msg_filled_data_received, -11154873, -14175180, oo6.M0(2131752595, null), an.j0(this.v3, false, false)));
-        }
-        if (arrayList3.isEmpty()) {
-            i = 3;
-        } else {
-            i = 3;
-            arrayList2.add(new od3(3, a0));
-        }
-        if (this.j3 != 0) {
-            if (arrayList3.isEmpty()) {
-                arrayList2.add(new od3(i, false));
-            }
-            arrayList2.add(new od3(-2, R.drawable.msg_download_settings, -11565578, -13276952, oo6.M0(2131753725, null), null));
-            int i18 = this.j3;
-            if (i18 != 1) {
-                i2 = 3;
-                if (i18 != 3) {
-                    str = null;
-                    M0 = oo6.M0(2131753722, null);
-                } else {
-                    str = null;
-                    M0 = oo6.M0(2131753723, null);
+            case 5:
+                arrayList.add(new as4());
+                break;
+            case 6:
+                arrayList.add(new qs6(this.b, 0));
+                break;
+            case 7:
+                arrayList.add(new co7(1));
+                break;
+            case 8:
+                egi egiVar = this.b;
+                int g = 512 | hw4.g(3);
+                xr4 xr4Var = dv5.b;
+                arrayList.add(new hw4(egiVar, g, null, oh9.e, null));
+                arrayList.add(new ko7(this.b, 0 | yv7.p2));
+                break;
+            case 9:
+                arrayList.add(new wz7());
+                break;
+            case 10:
+                arrayList.add(new g69());
+                break;
+            case 11:
+                if (this.a == null) {
+                    xr4 xr4Var2 = dv5.b;
+                    this.a = oh9.e;
                 }
-            } else {
-                str = null;
-                i2 = 3;
-                M0 = oo6.M0(2131753724, null);
-            }
-            arrayList2.add(new od3(i2, M0));
-        } else {
-            str = null;
-        }
-        if (!arrayList3.isEmpty()) {
-            arrayList2.add(new od3(5, oo6.M0(2131745652, str)));
-        }
-        arrayList2.add(new od3(3, false));
-        rd3 rd3Var = this.l3;
-        if (rd3Var != null) {
-            if (z) {
-                rd3Var.E(arrayList, arrayList2);
-            } else {
-                rd3Var.f();
-            }
+                arrayList.add(new m1f(1, 0, this.b, new aoe(0L), new ne(0, this.a, (byte) 5)));
+                break;
+            case 12:
+                xtf xtfVar = new xtf();
+                xtfVar.c = (byte) 0;
+                xtfVar.d = -1L;
+                xtfVar.f = -1;
+                xtfVar.g = -1L;
+                arrayList.add(xtfVar);
+                break;
+            case 14:
+                arrayList.add(new km5(this.c ? 1 : 0, (byte) 1));
+                break;
+            case 15:
+                wb4 J2 = h.J(new Object[0]);
+                if (J2 != null) {
+                    arrayList.add(J2);
+                    break;
+                }
+                break;
+            case 16:
+                arrayList.add(new re0(0, this.b));
+                break;
+            case 17:
+                arrayList.add(new zn0((byte) 1));
+                break;
+            case 18:
+                arrayList.add(new ue0((byte) 1));
+                break;
+            case 19:
+                arrayList.add(new zn0((byte) 0));
+                break;
+            case 20:
+                arrayList.add(new km5(this.d ? 1 : 0, (byte) 0));
+                break;
+            case 21:
+                arrayList.add(new ue0((byte) 0));
+                break;
         }
     }
 
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    public final synchronized void b() {
+    }
+
+    @Override // zb4
+    public final synchronized wb4[] i(Uri uri, Map map) {
+        ArrayList arrayList;
+        int[] iArr = e;
+        arrayList = new ArrayList(21);
+        List list = (List) map.get("Content-Type");
+        int a = xkh.a((list == null || list.isEmpty()) ? null : (String) list.get(0));
+        if (a != -1) {
+            a(a, arrayList);
+        }
+        int b = xkh.b(uri);
+        if (b != -1 && b != a) {
+            a(b, arrayList);
+        }
+        for (int i = 0; i < 21; i++) {
+            int i2 = iArr[i];
+            if (i2 != a && i2 != b) {
+                a(i2, arrayList);
+            }
+        }
+        return (wb4[]) arrayList.toArray(new wb4[0]);
     }
 }

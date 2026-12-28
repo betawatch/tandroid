@@ -1,34 +1,16 @@
 // default package
 
-import java.nio.ByteBuffer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vh3 extends qe3 {
+    public final /* synthetic */ xh3 F;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vh3 implements fx7 {
-    public static final String b = r05.a;
-    public final j16 a;
-
-    public vh3(j16 j16Var) {
-        this.a = j16Var;
+    public vh3(xh3 xh3Var) {
+        this.F = xh3Var;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // fx7
-    public final void g(ws7 ws7Var) {
-        this.a.g(ws7Var);
-    }
-
-    @Override // fx7
-    public final void h(int i, ByteBuffer byteBuffer, q31 q31Var) {
-        this.a.h(i, byteBuffer, q31Var);
-    }
-
-    @Override // fx7
-    public final int k(bx4 bx4Var) {
-        return this.a.k(bx4Var);
+    @Override // qe3
+    public final void P(kg9 kg9Var) {
+        this.F.b.invalidate();
     }
 }

@@ -1,136 +1,102 @@
 // default package
 
-import android.view.SurfaceView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class fvb extends VideoPlayerHolderBase {
-    public boolean a;
-    public final /* synthetic */ gvb b;
-
-    public fvb(gvb gvbVar, SurfaceView surfaceView, yub yubVar) {
-        this.b = gvbVar;
-        if (gvbVar.a) {
-            with(surfaceView);
-        } else {
-            with(yubVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fvb extends wub {
+    @Override // wub, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1073741825);
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.can_view_stats = TLObject.hasFlag(this.flags, TLObject.FLAG_20);
+        this.blocked = TLObject.hasFlag(this.flags, TLObject.FLAG_22);
+        this.id = inputSerializedData.readInt64(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        return this.b.p1;
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        gvb gvbVar = this.b;
-        s50 s50Var = gvbVar.J0;
-        if (s50Var != null) {
-            s50Var.a = true;
-            this.firstFrameRendered = true;
-            s50Var.m();
-            if (!this.paused || gvbVar.G0 == null) {
-                return;
-            }
-            prepareStub();
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        if (i == 3 || i == 2) {
-            if (this.firstFrameRendered && i == 2) {
-                this.a = true;
-                final byte b = 0;
-                an.h3(new Runnable(this) { // from class: evb
-                    public final /* synthetic */ fvb b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        fvb fvbVar = this.b;
-                        switch (b2) {
-                            case 0:
-                                fm8 x = fvbVar.b.x();
-                                if (x != null) {
-                                    em8 em8Var = x.s1;
-                                    if (em8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(x.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        w50.q(em8Var.a.id, sb);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                fm8 x2 = fvbVar.b.x();
-                                if (x2 != null) {
-                                    em8 em8Var2 = x2.s1;
-                                    if (em8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(x2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        w50.q(em8Var2.a.id, sb2);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-            }
-            if (this.a && i == 3) {
-                this.a = false;
-                final byte b2 = 1;
-                an.h3(new Runnable(this) { // from class: evb
-                    public final /* synthetic */ fvb b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        fvb fvbVar = this.b;
-                        switch (b22) {
-                            case 0:
-                                fm8 x = fvbVar.b.x();
-                                if (x != null) {
-                                    em8 em8Var = x.s1;
-                                    if (em8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(x.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        w50.q(em8Var.a.id, sb);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                fm8 x2 = fvbVar.b.x();
-                                if (x2 != null) {
-                                    em8 em8Var2 = x2.s1;
-                                    if (em8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(x2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        w50.q(em8Var2.a.id, sb2);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-            }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.online_count = inputSerializedData.readInt32(z);
+        }
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_23)) {
+            this.exported_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.bot_info = Vector.deserialize(inputSerializedData, new wbe((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt64(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.linked_chat_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = iub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
+        }
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.pending_suggestions = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 67108864)) {
+            this.groupcall_default_join_as = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_27)) {
+            this.theme_emoticon = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_28)) {
+            this.requests_pending = inputSerializedData.readInt32(z);
+            this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_29)) {
+            this.default_send_as = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 }

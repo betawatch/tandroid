@@ -1,42 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.messenger.video.AudioConversions;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class gm0 extends TLObject {
-    public static final /* synthetic */ int b = 0;
-    public ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class gm0 extends i20 {
+    public final long b;
+    public int c;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (readInt32 != 481674261) {
-            if (z) {
-                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
-            }
-            return;
-        }
-        int readInt322 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt322; i++) {
-            ArrayList arrayList = this.a;
-            int readInt323 = inputSerializedData.readInt32(z);
-            arrayList.add((d1c) TLObject.TLdeserialize("contactBirthday", 496600883 != readInt323 ? null : new d1c(), inputSerializedData, readInt323, z));
-        }
+    public gm0(long j) {
+        this.b = j;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(290452237);
-        outputSerializedData.writeInt32(Vector.constructor);
-        int size = this.a.size();
-        outputSerializedData.writeInt32(size);
-        for (int i = 0; i < size; i++) {
-            ((d1c) this.a.get(i)).serializeToStream(outputSerializedData);
+    @Override // i20
+    public final short a() {
+        if (c()) {
+            this.c--;
+            return (short) 0;
         }
+        fn4.g("Audio input has no remaining value.");
+        return (short) 0;
+    }
+
+    @Override // i20
+    public final boolean c() {
+        return this.c > 0;
+    }
+
+    @Override // i20
+    public final void d() {
+        this.c = 0;
+    }
+
+    @Override // i20
+    public final void e(int i, int i2) {
+        this.c = AudioConversions.usToShorts(this.b, i, i2);
     }
 }

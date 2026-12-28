@@ -1,30 +1,18 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nz0 b;
-
-    public /* synthetic */ ly0(nz0 nz0Var, byte b) {
-        this.a = b;
-        this.b = nz0Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nz0 nz0Var = this.b;
-        switch (b) {
-            case 0:
-                nz0Var.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nz0Var.h();
-                break;
-            default:
-                nz0Var.I.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+public final class ly0 extends j32 {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (nm.S1() && !nm.E && !nm.R1()) {
+            Point point = nm.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
     }
 }

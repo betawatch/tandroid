@@ -1,21 +1,131 @@
 // default package
 
-import android.view.View;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mm implements View.OnLayoutChangeListener {
-    public final /* synthetic */ pn9 a;
-    public final /* synthetic */ Runnable b;
+public final class mm {
+    public int c;
+    public final ArrayList a = new ArrayList();
+    public String b = "";
+    public boolean d = true;
 
-    public mm(pn9 pn9Var, Runnable runnable) {
-        this.a = pn9Var;
-        this.b = runnable;
+    public final String a(boolean z) {
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return "";
+        }
+        String substring = this.b.substring(0, indexOf);
+        if (this.c == 20) {
+            String[] split = substring.substring(2).split(";");
+            return z ? split[0] : split.length > 1 ? split[split.length - 1] : "";
+        }
+        String[] split2 = substring.split(";");
+        for (int i = 0; i < split2.length; i++) {
+            if (split2[i].indexOf(61) < 0) {
+                substring = split2[i];
+            }
+        }
+        return substring;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final String[] b() {
+        byte[] I;
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return new String[0];
+        }
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
+                }
+            }
+        }
+        String[] split2 = substring2.split(";");
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i]) && str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = nm.I(nm.k1(split2[i]))) != null && I.length != 0) {
+                try {
+                    split2[i] = new String(I, str2);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        return split2;
+    }
+
+    public final String c(boolean z) {
+        byte[] I;
+        StringBuilder sb = new StringBuilder();
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return "";
+        }
+        if (sb.length() > 0) {
+            sb.append(", ");
+        }
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
+                }
+            }
+        }
+        String[] split2 = substring2.split(";");
+        boolean z2 = false;
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i])) {
+                if (str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = nm.I(nm.k1(split2[i]))) != null && I.length != 0) {
+                    try {
+                        split2[i] = new String(I, str2);
+                    } catch (Exception unused) {
+                    }
+                }
+                if (z2 && sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(split2[i]);
+                if (!z2) {
+                    z2 = split2[i].length() > 0;
+                }
+            }
+        }
+        if (z) {
+            int i2 = this.c;
+            if (i2 == 0) {
+                return sf8.g().f(sb.toString());
+            }
+            if (i2 == 5) {
+                String[] split3 = sb.toString().split("T");
+                if (split3.length > 0) {
+                    String[] split4 = split3[0].split("-");
+                    if (split4.length == 3) {
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.set(1, Utilities.A(split4[0]).intValue());
+                        calendar.set(2, Utilities.A(split4[1]).intValue() - 1);
+                        calendar.set(5, Utilities.A(split4[2]).intValue());
+                        return ki6.D0().C0().format(calendar.getTime());
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

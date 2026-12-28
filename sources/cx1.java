@@ -1,100 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class cx1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final /* synthetic */ qx1 c;
+public final /* synthetic */ class cx1 implements InputFilter {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx1(qx1 qx1Var, Context context) {
-        super(context);
-        this.c = qx1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
+    public /* synthetic */ cx1(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        qx1 qx1Var = this.c;
-        arrayList.add(qx1Var.d2);
-        arrayList.add(qx1Var.E0);
-        arrayList.add(qx1Var.d0);
-        arrayList.add(qx1Var.d4);
-        arrayList.add(qx1Var.b2);
-        arrayList.add(qx1Var.q3);
-        arrayList.add(qx1Var.e0);
-        arrayList.add(qx1Var.C1);
-        arrayList.add(qx1Var.Y);
-        arrayList.add(qx1Var.k2);
-        arrayList.removeAll(Collections.singleton(null));
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qx1 qx1Var = this.c;
-        qx1Var.Id = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
-        }
-        arrayList.clear();
-        qx1Var.Id = false;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        qx1 qx1Var = this.c;
-        qx1Var.Id = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
-            }
-        }
-        qx1Var.Id = false;
-    }
-
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                for (int i5 = i; i5 < i2; i5++) {
+                    char charAt = charSequence.charAt(i5);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
+                }
+                return sb;
+            default:
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (dsf.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i6 = 0; i6 < sb3.length(); i6++) {
+                    char charAt3 = sb3.charAt(i6);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                }
+                if (sb3.startsWith("00")) {
+                    return spanned.subSequence(i3, i4);
+                }
+                return null;
         }
     }
 }

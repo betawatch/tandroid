@@ -1,25 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum eyd extends izd {
-    public eyd() {
-        super("MarkupDeclarationOpen", 43);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class eyd extends TLMethod {
+    public int from_version;
+    public String lang_code;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (hzb) TLObject.TLdeserialize("emojiKeywordsDifference", 1556570557 != i ? null : new hzb(), inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        if (hn1Var.k("--")) {
-            swdVar.n.s();
-            swdVar.c = izd.l0;
-        } else if (hn1Var.l("DOCTYPE")) {
-            swdVar.c = izd.r0;
-        } else if (hn1Var.k("[CDATA[")) {
-            swdVar.e();
-            swdVar.c = izd.H0;
-        } else {
-            swdVar.m(this);
-            swdVar.a(izd.j0);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getEmojiKeywordsDifference";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(352892591);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
     }
 }

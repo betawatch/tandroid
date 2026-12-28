@@ -1,62 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class im implements PixelCopy.OnPixelCopyFinishedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class im extends CharacterStyle {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ wie c;
 
-    public /* synthetic */ im(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public im(boolean z, int i, wie wieVar) {
+        this.a = z;
+        this.b = i;
+        this.c = wieVar;
     }
 
-    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
-    public final void onPixelCopyFinished(int i) {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = (boolean[]) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                zArr[0] = i == 0;
-                countDownLatch.countDown();
-                break;
-            case 1:
-                iu0 iu0Var = (iu0) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                iu0Var.getClass();
-                if (i == 0) {
-                    float f = 0.0f;
-                    for (int i2 = 0; i2 < 16; i2++) {
-                        for (int i3 = 0; i3 < 4; i3++) {
-                            f += an.B(bitmap.getPixel(i2, i3));
-                        }
-                    }
-                    float f2 = f / 64.0f;
-                    bitmap.recycle();
-                    if (Math.abs(f2 - iu0Var.r) >= 0.02f) {
-                        iu0Var.r = f2;
-                        iu0Var.checkSystemBarColors();
-                        break;
-                    }
-                }
-                break;
-            default:
-                ox6 ox6Var = (ox6) this.b;
-                Bitmap bitmap2 = (Bitmap) this.c;
-                ox6Var.h = false;
-                if (!ox6Var.i && i == 0) {
-                    ox6Var.f = ox6Var.e;
-                    ox6Var.e = bitmap2;
-                    ox6Var.a.run();
-                    break;
-                }
-                break;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(nm.o());
         }
+        textPaint.setColor(aje.u0(this.b, this.c));
     }
 }

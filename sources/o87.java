@@ -1,45 +1,24 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.view.ActionProvider;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class o87 extends p87 {
-    public final Object a = new Object();
-    public Executor b;
-    public al3 c;
-    public t77 d;
-    public ArrayList e;
+public final class o87 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public ae3 b;
 
-    public String j() {
-        return null;
+    public o87(r87 r87Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
-    public String k() {
-        return null;
-    }
-
-    public final void l(t77 t77Var, ArrayList arrayList) {
-        if (t77Var == null) {
-            j9f.i("groupRoute must not be null");
-            return;
-        }
-        synchronized (this.a) {
-            Executor executor = this.b;
-            if (executor != null) {
-                executor.execute(new m87(this, this.c, t77Var, arrayList, (byte) 1));
-            } else {
-                this.d = t77Var;
-                this.e = new ArrayList(arrayList);
-            }
+    @Override // android.view.ActionProvider.VisibilityListener
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        ae3 ae3Var = this.b;
+        if (ae3Var != null) {
+            j87 j87Var = ((n87) ae3Var.b).n;
+            j87Var.h = true;
+            j87Var.p(true);
         }
     }
-
-    public abstract void m(String str);
-
-    public abstract void n(String str);
-
-    public abstract void o(List list);
 }

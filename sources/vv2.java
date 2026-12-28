@@ -1,17 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vv2 {
-    public int a;
-    public final int b;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public vv2(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vv2 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ vv2(bw2 bw2Var, TLRPC.FileLocation fileLocation, p3c p3cVar, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = bw2Var;
+        this.d = fileLocation;
+        this.f = p3cVar;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
-    public final String toString() {
-        return "Entry{count=" + this.a + ", offset=" + this.b + '}';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                ((bw2) obj5).o0((TLRPC.FileLocation) obj4, (p3c) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                break;
+            default:
+                sy6 sy6Var = (sy6) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        sy6Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                    }
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ vv2(sy6 sy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = sy6Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

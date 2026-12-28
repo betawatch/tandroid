@@ -1,20 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mx1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ lu7 a;
+public final /* synthetic */ class mx1 implements a8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ long c;
 
-    public mx1(lu7 lu7Var) {
-        this.a = lu7Var;
+    public /* synthetic */ mx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        super.onAnimationEnd(animator);
-        this.a.u(1.0f);
+    @Override // a8f
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        long j = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                float f = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.I1((ylc) obj);
+                if (!chatActivityEnterView.e() || num.intValue() != 0) {
+                    chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
+                    break;
+                } else {
+                    qk.I(chatActivityEnterView.G3, j, new jy1(chatActivityEnterView), chatActivityEnterView.N4);
+                    break;
+                }
+                break;
+            default:
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                float f2 = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.I0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.R2 == null) {
+                    if (!chatActivityEnterView2.e() || num3.intValue() != 0) {
+                        chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
+                        break;
+                    } else {
+                        qk.I(chatActivityEnterView2.G3, j, new gy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
+                        break;
+                    }
+                } else {
+                    chatActivityEnterView2.x0();
+                    break;
+                }
+                break;
+        }
     }
 }

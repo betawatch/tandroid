@@ -1,21 +1,186 @@
 // default package
 
-import java.util.List;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface lf4 {
-    lf4 a();
+public final class lf4 {
+    public static final /* synthetic */ int c = 0;
+    public final qva a = qva.g();
+    public boolean b;
 
-    int b(mf4 mf4Var, p41 p41Var);
+    static {
+        new lf4(0);
+    }
 
-    boolean c(mf4 mf4Var);
+    public lf4(int i) {
+        a();
+        a();
+    }
 
-    void d(long j, long j2);
+    public static void b(rm2 rm2Var, t0g t0gVar, int i, Object obj) {
+        if (t0gVar == t0g.d) {
+            rm2Var.A(i, 3);
+            ((p3) obj).b(rm2Var);
+            rm2Var.A(i, 4);
+        }
+        rm2Var.A(i, t0gVar.b);
+        switch (t0gVar.ordinal()) {
+            case 0:
+                rm2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
+                break;
+            case 1:
+                rm2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
+                break;
+            case 2:
+                rm2Var.E(((Long) obj).longValue());
+                break;
+            case 3:
+                rm2Var.E(((Long) obj).longValue());
+                break;
+            case 4:
+                rm2Var.v(((Integer) obj).intValue());
+                break;
+            case 5:
+                rm2Var.t(((Long) obj).longValue());
+                break;
+            case 6:
+                rm2Var.r(((Integer) obj).intValue());
+                break;
+            case 7:
+                rm2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
+                break;
+            case 8:
+                if (!(obj instanceof g71)) {
+                    rm2Var.z((String) obj);
+                    break;
+                } else {
+                    rm2Var.p((g71) obj);
+                    break;
+                }
+            case 9:
+                ((p3) obj).b(rm2Var);
+                break;
+            case 10:
+                p3 p3Var = (p3) obj;
+                rm2Var.C(((b05) p3Var).a(null));
+                p3Var.b(rm2Var);
+                break;
+            case 11:
+                if (!(obj instanceof g71)) {
+                    byte[] bArr = (byte[]) obj;
+                    int length = bArr.length;
+                    rm2Var.C(length);
+                    rm2Var.m(bArr, 0, length);
+                    break;
+                } else {
+                    rm2Var.p((g71) obj);
+                    break;
+                }
+            case 12:
+                rm2Var.C(((Integer) obj).intValue());
+                break;
+            case 13:
+                rm2Var.v(((Integer) obj).intValue());
+                break;
+            case 14:
+                rm2Var.r(((Integer) obj).intValue());
+                break;
+            case 15:
+                rm2Var.t(((Long) obj).longValue());
+                break;
+            case 16:
+                int intValue = ((Integer) obj).intValue();
+                rm2Var.C((intValue << 1) ^ (intValue >> 31));
+                break;
+            case 17:
+                long longValue = ((Long) obj).longValue();
+                rm2Var.E((longValue << 1) ^ (longValue >> 63));
+                break;
+        }
+    }
 
-    List e();
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        qva qvaVar = this.a;
+        int size = qvaVar.a.size();
+        for (int i = 0; i < size; i++) {
+            Map.Entry d = qvaVar.d(i);
+            if (d.getValue() instanceof b05) {
+                b05 b05Var = (b05) d.getValue();
+                b05Var.getClass();
+                f59 f59Var = f59.c;
+                f59Var.getClass();
+                f59Var.a(b05Var.getClass()).c(b05Var);
+                b05Var.h();
+            }
+        }
+        if (!qvaVar.c) {
+            if (qvaVar.a.size() > 0) {
+                qvaVar.d(0).getKey().getClass();
+                wte.g();
+                return;
+            } else {
+                Iterator it = qvaVar.e().iterator();
+                if (it.hasNext()) {
+                    ((Map.Entry) it.next()).getKey().getClass();
+                    wte.g();
+                    return;
+                }
+            }
+        }
+        if (!qvaVar.c) {
+            qvaVar.b = qvaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(qvaVar.b);
+            qvaVar.e = qvaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(qvaVar.e);
+            qvaVar.c = true;
+        }
+        this.b = true;
+    }
 
-    void f(nf4 nf4Var);
+    public final Object clone() {
+        lf4 lf4Var = new lf4();
+        qva qvaVar = this.a;
+        if (qvaVar.a.size() > 0) {
+            Map.Entry d = qvaVar.d(0);
+            if (d.getKey() != null) {
+                wte.g();
+                return null;
+            }
+            d.getValue();
+            throw null;
+        }
+        Iterator it = qvaVar.e().iterator();
+        if (!it.hasNext()) {
+            return lf4Var;
+        }
+        Map.Entry entry = (Map.Entry) it.next();
+        if (entry.getKey() != null) {
+            wte.g();
+            return null;
+        }
+        entry.getValue();
+        throw null;
+    }
 
-    void release();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof lf4) {
+            return this.a.equals(((lf4) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public lf4() {
+    }
 }

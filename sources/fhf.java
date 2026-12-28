@@ -1,35 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fhf extends c4 {
-    public static final Parcelable.Creator<fhf> CREATOR = new kff((byte) 18);
-    public final String a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fhf implements RendererCommon.RendererEvents {
+    public final /* synthetic */ lhf a;
 
-    public fhf(String str) {
-        t2h.h(str);
-        this.a = str;
+    public fhf(lhf lhfVar) {
+        this.a = lhfVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fhf) {
-            return this.a.equals(((fhf) obj).a);
-        }
-        return false;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        nm.h3(new ehf(this, (byte) 0));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 1, this.a);
-        s4h.s(parcel, r);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        nm.h3(new u0b((byte) 12));
     }
 }

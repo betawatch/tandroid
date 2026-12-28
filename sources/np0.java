@@ -1,38 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class np0 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ TLRPC.Chat b;
+public class np0 extends gh0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
 
-    public /* synthetic */ np0(hdb hdbVar, TLRPC.Chat chat) {
-        this.b = chat;
+    public np0(Context context, wie wieVar) {
+        super(context, wieVar);
+        this.d.setTypeface(nm.o());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.b;
-        switch (b) {
-            case 0:
-                if (chat != null) {
-                    ti0 ti0Var = new ti0();
-                    ti0Var.a = true;
-                    LaunchActivity.R().showAsSheet(new fr0(-chat.id), ti0Var);
-                    break;
-                }
-                break;
-            default:
-                hdb.h2(fkb.m0(chat, true));
-                break;
-        }
+    @Override // gh0
+    public final boolean b() {
+        return !(this instanceof op0);
     }
 
-    public /* synthetic */ np0(TLRPC.Chat chat) {
-        this.b = chat;
+    @Override // gh0
+    public void d() {
+        this.c.setLayoutParams(nqh.d(40, 40.0f, (ki6.a0 ? 5 : 3) | 16, 57.0f, 0.0f, 57.0f, 0.0f));
+        boolean z = ki6.a0;
+        this.d.setLayoutParams(nqh.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 109.0f, 0.0f, z ? 109.0f : 20.0f, 0.0f));
+        boolean z2 = ki6.a0;
+        this.e.setLayoutParams(nqh.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 109.0f, 0.0f, z2 ? 109.0f : 20.0f, 0.0f));
+        this.f.setLayoutParams(nqh.d(22, 22.0f, (ki6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

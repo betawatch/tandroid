@@ -1,59 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-import org.telegram.ui.PhotoViewer;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tq3 implements ViewSwitcher.ViewFactory {
+public final /* synthetic */ class tq3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ File b;
 
-    public /* synthetic */ tq3(Object obj, byte b) {
+    public /* synthetic */ tq3(File file, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = file;
     }
 
-    @Override // android.widget.ViewSwitcher.ViewFactory
-    public final View makeView() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int c;
         byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
+        File file = this.b;
         switch (b) {
             case 0:
-                TextView textView = new TextView((Context) obj);
-                hrd.X(textView, fqd.a9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setLineSpacing(an.M(2.0f), 1.0f);
-                return textView;
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences g1 = gj7.g1();
+                boolean z = true;
+                long[] jArr = {0};
+                try {
+                    CountDownLatch e = cr3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    xsc f = cr3.f(cr3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        tg4.b("Dictation: tinylid: not on the server");
+                    }
+                    if (cr3.i(f, file)) {
+                        tg4.b("Dictation: tinylid: a newer model on the server, updating");
+                    }
+                    c = cr3.c(f, file, true, new zn2(jArr, (byte) 29));
+                    if (c >= 0) {
+                        g1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    z = false;
+                }
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
+                    try {
+                        DictationLid.a.execute(new tq3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            tg4.e("Dictation: tinylid: download failed", th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.h();
+                            DictationAsr.g0("tinylid.bin");
+                        }
+                    }
+                    return;
+                }
+                return;
             case 1:
-                TextView textView2 = new TextView((Context) obj);
-                textView2.setPadding(an.M(16.0f), an.M(12.0f), an.M(16.0f), an.M(12.0f));
-                textView2.setTextSize(1, 16.0f);
-                hrd.X(textView2, fqd.A6, null);
-                hrd.D(textView2, fqd.B6, null);
-                textView2.setMaxLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((oo6.a0 ? 5 : 3) | 1);
-                return textView2;
+                DictationLid.g(file);
+                return;
             case 2:
-                TextView textView3 = new TextView((Context) obj);
-                hrd.X(textView3, fqd.x6, null);
-                textView3.setGravity(1);
-                textView3.setLineSpacing(an.M(2.0f), 1.0f);
-                textView3.setTextSize(1, 15.0f);
-                return textView3;
+                DictationLid.g(file);
+                DictationLid.h = false;
+                DictationLid.h();
+                return;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                return new ps8(photoViewer.I, photoViewer.X1, photoViewer.U, new yp8(photoViewer, (byte) 0), new ou6(photoViewer, b2));
+                OpusDred.lambda$loadDocument$10(file);
+                return;
         }
     }
 }

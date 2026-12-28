@@ -3,31 +3,91 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class c extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ o b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c(o oVar, int i) {
-        this.b = oVar;
-        this.a = i;
+    public c(ArticleViewer$WindowView articleViewer$WindowView, boolean z) {
+        this.c = articleViewer$WindowView;
+        this.b = z;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        o oVar = this.b;
-        oVar.y0[1].a();
-        oVar.y0[1].setVisibility(8);
-        oVar.T0.Q(oVar.y0[0].b);
-        hod hodVar = oVar.T0;
-        m[] mVarArr = oVar.y0;
-        hodVar.z0 = mVarArr[0].d;
-        boolean z = this.a;
-        mVarArr[z ? 1 : 0].setBackgroundDrawable(null);
-        oVar.y0[z ? 1 : 0].setLayerType(0, null);
-        oVar.z0 = null;
-        oVar.j0.f = false;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = null;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                l lVar = (l) obj;
+                lVar.y0[1].a();
+                lVar.y0[1].setVisibility(8);
+                lVar.T0.Q(lVar.y0[0].b);
+                che cheVar = lVar.T0;
+                k[] kVarArr = lVar.y0;
+                cheVar.z0 = kVarArr[0].d;
+                kVarArr[z ? 1 : 0].setBackgroundDrawable(null);
+                lVar.y0[z ? 1 : 0].setLayerType(0, null);
+                lVar.z0 = null;
+                lVar.j0.f = false;
+                break;
+            default:
+                ArticleViewer$WindowView articleViewer$WindowView = (ArticleViewer$WindowView) obj;
+                l lVar2 = articleViewer$WindowView.L;
+                if (articleViewer$WindowView.e) {
+                    lVar2.y0[0].setBackgroundDrawable(null);
+                    if (!z) {
+                        k[] kVarArr2 = lVar2.y0;
+                        k kVar = kVarArr2[1];
+                        kVarArr2[1] = kVarArr2[0];
+                        kVarArr2[0] = kVar;
+                        lVar2.l0.i();
+                        lVar2.e1.a(lVar2.y0[0].getBackgroundColor(), true);
+                        lVar2.f1.a(lVar2.y0[1].getBackgroundColor(), true);
+                        ay ayVar = lVar2.O;
+                        if (ayVar != null) {
+                            ayVar.z();
+                        }
+                        obj2 = rh4.n(1, lVar2.h0);
+                        lVar2.T0.Q(lVar2.y0[0].b);
+                        che cheVar2 = lVar2.T0;
+                        cheVar2.z0 = lVar2.y0[0].d;
+                        cheVar2.e(true);
+                        lVar2.g0(false);
+                        lVar2.d0();
+                    }
+                    lVar2.y0[1].a();
+                    lVar2.y0[1].setVisibility(8);
+                    if (obj2 instanceof ix) {
+                        ((ix) obj2).a();
+                    }
+                    if (obj2 instanceof j2d) {
+                        jvf.o((j2d) obj2);
+                    }
+                } else if (!z) {
+                    ay ayVar2 = lVar2.O;
+                    if (ayVar2 != null) {
+                        ayVar2.release();
+                        lVar2.p();
+                    } else {
+                        lVar2.S();
+                        lVar2.K();
+                    }
+                }
+                articleViewer$WindowView.e = false;
+                articleViewer$WindowView.d = false;
+                lVar2.Y0 = false;
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public c(l lVar, int i) {
+        this.c = lVar;
+        this.b = i;
     }
 }

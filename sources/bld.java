@@ -1,37 +1,37 @@
 // default package
 
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class bld extends ViewGroup.MarginLayoutParams {
-    public dld a;
-    public dld b;
+public final class bld extends TLMethod {
+    public long hash;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bld() {
-        super(-2, -2);
-        dld dldVar = dld.e;
-        this.a = dldVar;
-        this.b = dldVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = dldVar;
-        this.b = dldVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        g4d g4dVar;
+        if (i != -1041683259) {
+            g4dVar = i != -67704655 ? null : new i4d();
+        } else {
+            h4d h4dVar = new h4d();
+            h4dVar.ringtones = new ArrayList<>();
+            g4dVar = h4dVar;
+        }
+        return (g4d) TLObject.TLdeserialize("account.SavedRingtones", g4dVar, inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bld.class != obj.getClass()) {
-            return false;
-        }
-        bld bldVar = (bld) obj;
-        return this.b.equals(bldVar.b) && this.a.equals(bldVar.a);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.getSavedRingtones";
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-510647672);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

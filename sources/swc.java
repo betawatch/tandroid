@@ -1,55 +1,34 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class swc extends TLMethod {
-    public String about;
-    public String address;
-    public boolean broadcast;
-    public int flags;
-    public boolean for_import;
-    public boolean forum;
-    public TLRPC.InputGeoPoint geo_point;
-    public boolean megagroup;
-    public String title;
-    public int ttl_period;
+public final class swc extends zsc {
+    public cic peer;
+    public ArrayList<Long> recent_requesters;
+    public int requests_pending;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updatePendingJoinRequests";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.createChannel";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requests_pending = inputSerializedData.readInt32(z);
+        this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1862244601);
-        int flag = TLObject.setFlag(this.flags, 1, this.broadcast);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.megagroup);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.for_import);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 32, this.forum);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.about);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.geo_point.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.address);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.ttl_period);
-        }
+        outputSerializedData.writeInt32(1885586395);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.requests_pending);
+        Vector.serializeLong(outputSerializedData, this.recent_requesters);
     }
 }

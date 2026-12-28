@@ -1,34 +1,88 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ts7 extends JSONObject {
-    public ts7(p pVar, byte b) {
+public final /* synthetic */ class ts7 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st7 b;
+
+    public /* synthetic */ ts7(st7 st7Var, byte b) {
+        this.a = b;
+        this.b = st7Var;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        nt7 nt7Var;
+        byte b = this.a;
+        byte b2 = 4;
+        st7 st7Var = this.b;
         switch (b) {
-            case 4:
-                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
-                Object obj = pVar.Q0;
-                if (obj == null) {
-                    ts7 ts7Var = new ts7();
-                    ts7Var.put("gateway", "stripe");
-                    ts7Var.put("stripe:publishableKey", pVar.n0);
-                    ts7Var.put("stripe:version", "3.5.0");
-                    put("parameters", ts7Var);
-                    break;
-                } else {
-                    put("parameters", obj);
+            case 0:
+                if (((Boolean) obj).booleanValue() && !st7Var.h) {
+                    nm.i3(new ss7(st7Var, b2), 420L);
                     break;
                 }
+                break;
+            case 1:
+                if (((Boolean) obj).booleanValue() && !st7Var.h) {
+                    nm.i3(new ss7(st7Var, b2), 420L);
+                    st7Var.y1(1, true);
+                    break;
+                }
+                break;
+            case 2:
+                Integer num = (Integer) obj;
+                num.getClass();
+                HashSet hashSet = st7Var.d;
+                if (!st7Var.f) {
+                    if (!hashSet.remove(num)) {
+                        hashSet.add(num);
+                    }
+                    st7Var.g2(st7Var.b[0]);
+                    st7Var.h2(true);
+                    break;
+                }
+                break;
+            case 3:
+                st7Var.u1((String) obj);
+                break;
+            case 4:
+                st7Var.getClass();
+                Integer A = Utilities.A((String) obj);
+                HashSet hashSet2 = st7Var.o0;
+                if (!hashSet2.remove(A)) {
+                    hashSet2.add(A);
+                }
+                st7Var.g2(st7Var.b[1]);
+                st7Var.h2(true);
+                break;
+            case 5:
+                TLRPC.Message message = (TLRPC.Message) obj;
+                if (!st7Var.h && (nt7Var = st7Var.b[0].h) != null) {
+                    for (int i = 0; i < nt7Var.getChildCount(); i++) {
+                        View childAt = nt7Var.getChildAt(i);
+                        if (childAt instanceof xd4) {
+                            xd4 xd4Var = (xd4) childAt;
+                            if (xd4Var.getMessage() != null && xd4Var.getMessage().k == message) {
+                                xd4Var.D(true);
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
             default:
-                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
-                ts7 ts7Var2 = new ts7();
-                ts7Var2.put("protocolVersion", "ECv2");
-                ts7Var2.put("publicKey", pVar.O0);
-                put("parameters", ts7Var2);
+                HashSet hashSet3 = st7Var.x0;
+                hashSet3.clear();
+                hashSet3.addAll((HashSet) obj);
+                st7Var.g2(st7Var.b[0]);
+                st7Var.h2(true);
                 break;
         }
     }

@@ -1,63 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zqd extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ard b;
+public final class zqd extends TLMethod {
+    public h2c channel;
+    public nub filter;
+    public long hash;
+    public int limit;
+    public int offset;
 
-    public /* synthetic */ zqd(ard ardVar, byte b) {
-        this.a = b;
-        this.b = ardVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (l6d) TLObject.TLdeserialize("channels.ChannelParticipants", i != -1699676497 ? i != -266911767 ? null : new n6d() : new m6d(), inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ard ardVar = this.b;
-        switch (b) {
-            case 0:
-                if (ardVar.H == animator) {
-                    ardVar.H = null;
-                    Bitmap bitmap = ardVar.n;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        ardVar.n = null;
-                    }
-                    if (ardVar.w >= 0) {
-                        ardVar.w = -1;
-                        ardVar.requestLayout();
-                    }
-                    ardVar.invalidate();
-                    break;
-                }
-                break;
-            default:
-                if (ardVar.h == animator) {
-                    ardVar.h = null;
-                    ftd ftdVar = ardVar.a;
-                    if (ftdVar.J != null) {
-                        ftdVar.J = null;
-                        og0 og0Var = ftdVar.b;
-                        if (og0Var != null) {
-                            og0Var.dispose();
-                            ftdVar.b = null;
-                        }
-                        ftdVar.d = null;
-                        ftdVar.h = false;
-                        ftdVar.invalidate();
-                    }
-                    if (ardVar.w >= 0) {
-                        ardVar.w = -1;
-                        ardVar.requestLayout();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.getParticipants";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2010044880);
+        this.channel.serializeToStream(outputSerializedData);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

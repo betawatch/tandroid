@@ -1,46 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ml9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public final class ml9 implements uv7 {
+    public final int a;
+    public final long b;
+    public final f5b c;
+    public final dl9 d;
+    public ja5 e;
+    public final hl9 f = new hl9(this, (byte) 6);
+    public il9 h;
+    public boolean n;
 
-    public /* synthetic */ ml9(long j, e eVar) {
+    public ml9(int i, long j) {
+        this.a = i;
         this.b = j;
-        this.c = eVar;
+        f5b f5bVar = new f5b(i, 0L, false);
+        this.c = f5bVar;
+        f5bVar.p = j;
+        dl9 dl9Var = new dl9(i, j, new gb7(this, (byte) 29));
+        dl9Var.y = true;
+        this.d = dl9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(fkb.m0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
+    public final void a() {
+        if (this.n) {
+            return;
+        }
+        yv7.f(this.a).b(this, yv7.M3);
+        this.c.a();
+        this.d.q(false);
+        if (gj7.w1(this.a).r4.C0.f) {
+            ja5 D = c.F(this.a).D();
+            this.e = D;
+            hl9 hl9Var = this.f;
+            ArrayList arrayList = D.d;
+            if (!arrayList.contains(hl9Var)) {
+                arrayList.add(hl9Var);
+            }
+            this.e.f();
+        }
+        this.n = true;
+    }
+
+    public final void b() {
+        if (this.n) {
+            yv7.f(this.a).n(this, yv7.M3);
+            this.c.f();
+            this.d.i();
+            ja5 ja5Var = this.e;
+            if (ja5Var != null) {
+                ja5Var.d.remove(this.f);
+                this.e = null;
+            }
+            this.n = false;
         }
     }
 
-    public /* synthetic */ ml9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        il9 il9Var;
+        if (i == yv7.M3 && objArr[1] == this.c && (il9Var = this.h) != null) {
+            il9Var.run();
+        }
     }
 }

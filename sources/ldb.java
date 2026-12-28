@@ -1,108 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadioButton;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ldb extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
-    public final Drawable c;
-    public final ip d;
-    public final ip e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public TL_stars.TL_starsGiveawayOption r;
-    public int s;
-    public final go w;
+public final /* synthetic */ class ldb implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public ldb(Context context, bqd bqdVar) {
-        super(context);
-        this.w = new go(this, 0L, 500L, c93.h);
-        Drawable e = w50.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        hrd.x(this, e, fqd.b5, bqdVar, PorterDuff.Mode.SRC_IN);
-        this.c = w50.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        ip ipVar = new ip(context, false, false, false);
-        this.d = ipVar;
-        hrd.U(ipVar, fqd.A6, bqdVar);
-        ipVar.setTypeface(an.o());
-        ipVar.setTextSize(an.M(16.0f));
-        addView(ipVar, hyg.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new xn6(an.M(90.0f), ipVar), 0, 1, 33);
-        ip ipVar2 = new ip(context, false, true, true);
-        this.e = ipVar2;
-        int i = fqd.t6;
-        hrd.U(ipVar2, i, bqdVar);
-        ipVar2.setTextSize(an.M(13.0f));
-        addView(ipVar2, hyg.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new xn6(an.M(70.0f), ipVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        hrd.X(textView, i, bqdVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, hyg.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(an.M(20.0f));
-        hrd.O(radioButton, fqd.d7, fqd.y5, bqdVar);
-        addView(radioButton, hyg.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+    public /* synthetic */ ldb(deb debVar, boolean z, iae iaeVar, boolean z2) {
+        this.d = debVar;
+        this.b = z;
+        this.e = iaeVar;
+        this.c = z2;
     }
 
-    public TL_stars.TL_starsGiveawayOption getOption() {
-        return this.r;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float f = this.w.f(false, this.s);
-        float M = an.M(24.0f);
-        float M2 = an.M(24.0f);
-        float M3 = an.M(2.5f);
-        float M4 = an.M(64.0f);
-        float M5 = an.M(8.0f);
-        for (int ceil = ((int) Math.ceil(f)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(f - ceil, 1.0f, 0.0f);
-            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f2;
-            int i3 = (int) M5;
-            int i4 = (int) (f2 + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                nm.h3(new r47((deb) obj2, this.b, (iae) obj, tLObject, this.c));
+                break;
+            default:
+                nm.h3(new ug7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                break;
         }
-        this.d.setTranslationX((M3 * f) + an.M(22.0f));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
+    public /* synthetic */ ldb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

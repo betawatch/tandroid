@@ -1,55 +1,35 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qre {
-    public float a;
-    public float b;
-
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = pre.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
-        }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        le8.d();
-        return 0.0f;
+public enum qre extends vre {
+    public qre() {
+        super("CdataSection", 66);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        String c;
+        StringBuilder sb = fpeVar.h;
+        String[] strArr = xl1Var.h;
+        char[] cArr = xl1Var.a;
+        int p = xl1Var.p("]]>");
+        if (p != -1) {
+            c = xl1.c(cArr, strArr, xl1Var.e, p);
+            xl1Var.e += p;
+        } else {
+            xl1Var.b();
+            int i = xl1Var.e;
+            c = xl1.c(cArr, strArr, i, xl1Var.c - i);
+            xl1Var.e = xl1Var.c;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
-            }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
+        sb.append(c);
+        if (xl1Var.k("]]>") || xl1Var.j()) {
+            String sb2 = sb.toString();
+            toe toeVar = new toe(5, (byte) 2);
+            toeVar.e = sb2;
+            fpeVar.g(toeVar);
+            fpeVar.c = vre.a;
         }
-        return displaySize;
     }
 }

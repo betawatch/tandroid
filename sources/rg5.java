@@ -1,48 +1,133 @@
 // default package
 
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class rg5 {
-    public final TL_wallet.tonConnectSession a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final tg5 f;
-    public final byte[] g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final int l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public Runnable r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rg5 extends jf9 {
+    public ne2 c;
+    public final int d;
+    public ArrayList h;
+    public we5 n;
+    public final mg5 r;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public boolean s = false;
 
-    public rg5(spc spcVar, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
-        this.a = spcVar.session;
-        this.b = tonconnectrequest.msg_id;
-        this.c = tonconnectrequest.expires;
-        tonconnectrequest.body.clone();
-        this.i = tonconnectrequest.trace_id;
-        this.d = jSONObject.getString("id");
-        this.e = jSONObject.optString("method");
-        int optInt = jSONObject.optInt("errorCode", -1);
-        this.l = optInt;
-        String str2 = null;
-        this.j = jSONObject.optString("errorMessage", null);
-        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new tg5(jSONObject.getJSONObject("transaction"));
-        if (optInt < 0 && jSONObject.has("data")) {
-            str2 = jSONObject.getJSONObject("data").toString();
+    public rg5(ne2 ne2Var, int i, mg5 mg5Var) {
+        this.c = ne2Var;
+        this.d = i;
+        this.r = mg5Var;
+    }
+
+    @Override // jf9
+    public final boolean D(kg9 kg9Var) {
+        return false;
+    }
+
+    public final void E(ArrayList arrayList, we5 we5Var) {
+        this.h = arrayList;
+        this.n = we5Var;
+    }
+
+    public final void F(ov ovVar, boolean z) {
+        this.s = z;
+        for (int i = 0; i < ovVar.getChildCount(); i++) {
+            View childAt = ovVar.getChildAt(i);
+            if (childAt instanceof qg5) {
+                qg5 qg5Var = (qg5) childAt;
+                if (qg5Var.getVideoParticipant() != null) {
+                    qg5Var.b(z);
+                }
+            }
         }
-        this.k = str2;
-        this.h = str;
-        this.g = (byte[]) bArr.clone();
+    }
+
+    public final void G(kf9 kf9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.f;
+        if (!z) {
+            arrayList2.clear();
+            ne2 ne2Var = this.c;
+            if (!ne2Var.b.rtmp_stream) {
+                arrayList2.addAll(ne2Var.g);
+            }
+            arrayList.clear();
+            ne2 ne2Var2 = this.c;
+            if (!ne2Var2.b.rtmp_stream) {
+                arrayList.addAll(ne2Var2.f);
+            }
+            f();
+            return;
+        }
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        ArrayList arrayList4 = new ArrayList(arrayList);
+        arrayList2.clear();
+        ne2 ne2Var3 = this.c;
+        if (!ne2Var3.b.rtmp_stream) {
+            arrayList2.addAll(ne2Var3.g);
+        }
+        arrayList.clear();
+        ne2 ne2Var4 = this.c;
+        if (!ne2Var4.b.rtmp_stream) {
+            arrayList.addAll(ne2Var4.f);
+        }
+        s2f.b(new og5(this, arrayList4, arrayList3), true).c(this);
+        nm.a4(kf9Var);
+    }
+
+    @Override // of9
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        d1c d1cVar;
+        oe2 oe2Var;
+        qg5 qg5Var = (qg5) kg9Var.a;
+        oe2 oe2Var2 = qg5Var.f;
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            oe2Var = (oe2) arrayList.get(i);
+            d1cVar = ((oe2) arrayList.get(i)).a;
+        } else {
+            int size = i - arrayList.size();
+            ArrayList arrayList2 = this.f;
+            if (size >= arrayList2.size()) {
+                return;
+            }
+            d1cVar = (d1c) arrayList2.get(i - arrayList.size());
+            oe2Var = null;
+        }
+        qg5Var.e(oe2Var, d1cVar);
+        if (oe2Var2 != null && !oe2Var2.equals(oe2Var) && qg5Var.O && qg5Var.getRenderer() != null) {
+            qg5Var.b(false);
+            if (oe2Var != null) {
+                qg5Var.b(true);
+                return;
+            }
+            return;
+        }
+        if (qg5Var.O) {
+            if (qg5Var.getRenderer() == null && oe2Var != null && this.s) {
+                qg5Var.b(true);
+            } else {
+                if (qg5Var.getRenderer() == null || oe2Var != null) {
+                    return;
+                }
+                qg5Var.b(false);
+            }
+        }
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        return new ue9(new qg5(this, viewGroup.getContext()));
     }
 }

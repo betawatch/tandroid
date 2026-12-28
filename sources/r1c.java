@@ -1,38 +1,30 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class r1c extends TLObject {
-    public int from_version;
-    public ArrayList<o1c> keywords = new ArrayList<>();
-    public String lang_code;
-    public int version;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "emojiKeywordsDifference";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.lang_code = inputSerializedData.readString(z);
-        this.from_version = inputSerializedData.readInt32(z);
-        this.version = inputSerializedData.readInt32(z);
-        this.keywords = Vector.deserialize(inputSerializedData, new uzb((byte) 2), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1556570557);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
-        outputSerializedData.writeInt32(this.version);
-        Vector.serialize(outputSerializedData, this.keywords);
+public abstract class r1c extends TLObject {
+    public static r1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject t1cVar;
+        switch (i) {
+            case 125026432:
+                t1cVar = new t1c();
+                break;
+            case 235681199:
+                t1cVar = new u1c();
+                break;
+            case 530584407:
+                t1cVar = new v1c();
+                break;
+            case 535407039:
+                t1cVar = new s1c();
+                break;
+            default:
+                t1cVar = null;
+                break;
+        }
+        return (r1c) TLObject.TLdeserialize("InputAiComposeTone", t1cVar, inputSerializedData, i, z);
     }
 }

@@ -1,64 +1,189 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class mp2 extends FrameLayout {
-    public final fy a;
-    public ip2 b;
-    public ege c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class mp2 extends e implements uv7 {
+    public z65 a;
+    public long b;
+    public tub c;
+    public qzc d;
+    public FrameLayout e;
+    public t4f f;
+    public lp2 h;
+    public ArrayList n;
+    public fha r;
 
-    public mp2(Activity activity, ft4 ft4Var) {
-        super(activity);
-        fy fyVar = new fy(this, activity);
-        this.a = fyVar;
-        fyVar.setAdapter(new kp2(this, activity, ft4Var, (byte) 0));
-        fyVar.setLayoutManager(new vh6(0, false));
-        fyVar.setClipToPadding(false);
-        fyVar.setVisibility(8);
-        fyVar.setWillNotDraw(false);
-        fyVar.setOnItemClickListener(new t(this, (byte) 15));
-        addView(fyVar, hyg.c(56.0f, -1));
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setBackButtonDrawable(new ff0(false));
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setActionBarMenuOnItemClick(new fi2(this, (byte) 1));
+        z65 z65Var = new z65();
+        z65Var.a(getThemedColor(aje.X5));
+        this.a = z65Var;
+        kn0 kn0Var = new kn0(z65Var, z65Var, z65Var);
+        this.actionBar.setBackground(null);
+        this.actionBar.U(kn0Var, ksg.p(this.resourceProvider), false);
+        this.actionBar.U0 = true;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        cke.h(aje.U6, null, frameLayout);
+        lp2 lp2Var = new lp2(context, this.resourceProvider);
+        this.h = lp2Var;
+        lp2Var.setTitle(ki6.M0(2131751770, null));
+        this.h.setSubtitle(ki6.M0(this.d != null ? 2131751856 : pe2.V(this.c) ? 2131751855 : 2131751854, null));
+        this.h.setTag(-33024);
+        qzc qzcVar = this.d;
+        if (qzcVar != null) {
+            this.h.a.g(qzcVar, new sd0(0, this.d));
+        } else {
+            tub tubVar = this.c;
+            if (tubVar != null) {
+                this.h.a.g(tubVar, new sd0(this.c));
+            }
+        }
+        t4f t4fVar = new t4f(this, new hp2(this, (byte) 0), new ip2(this), new jp2(this, (byte) 0));
+        this.f = t4fVar;
+        t4fVar.setClipToPadding(false);
+        t4f t4fVar2 = this.f;
+        o4f o4fVar = t4fVar2.j3;
+        o4fVar.r = false;
+        o4fVar.s = true;
+        t4fVar2.z1();
+        this.e.addView(this.f, nqh.c(-1.0f, -1));
+        this.e.addView(this.actionBar, nqh.e(-1, -2, 48));
+        FrameLayout frameLayout2 = this.e;
+        this.fragmentView = frameLayout2;
+        return frameLayout2;
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.V) {
+            vub vubVar = (vub) objArr[0];
+            long j = vubVar.id;
+            View K1 = this.f.K1((int) (j ^ (j >>> 32)));
+            if (!(K1 instanceof t39)) {
+                this.f.j3.O(false);
+                return;
+            }
+            t39 t39Var = (t39) K1;
+            ArrayList<mxb> arrayList = vubVar.linked_peers;
+            t39Var.setSubLabel(ki6.G(arrayList != null ? arrayList.size() : 0, "Chats", new Object[0]));
         }
-        if (this.e == z) {
+    }
+
+    public final void h0(String str, boolean z) {
+        if (!pe2.T(this.c) && this.d == null) {
+            ze zeVar = new ze(3, null, getParentActivity());
+            zeVar.r(250L);
+            getMessagesController().R(getParentActivity(), -this.b, this, new rh(this, zeVar, str, z, (byte) 2), null);
             return;
         }
-        this.e = z;
-        fy fyVar = this.a;
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            fyVar.invalidate();
-            fyVar.setVisibility(z ? 0 : 8);
-            return;
+        gj7 messagesController = getMessagesController();
+        long j = this.b;
+        hp2 hp2Var = new hp2(this, (byte) 1);
+        messagesController.getClass();
+        qsd qsdVar = new qsd();
+        qsdVar.title = str;
+        qsdVar.peer = messagesController.n1(j);
+        qsdVar.hidden = z;
+        messagesController.getConnectionsManager().sendRequestTypedAndProcessUpdates(qsdVar, new lc((byte) 0), new iz4(hp2Var, (byte) 20));
+    }
+
+    public final void i0(long j, boolean z) {
+        if (pe2.T(this.c) || this.d != null) {
+            int i = this.currentAccount;
+            long j2 = -this.b;
+            gj7.w1(i).d3(-j2, j, false, z, new j00(this, j2, (byte) 1));
+        } else {
+            ze zeVar = new ze(3, null, getParentActivity());
+            zeVar.r(250L);
+            getMessagesController().R(getParentActivity(), -this.b, this, new kp2(this, zeVar, j, z, (byte) 0), null);
         }
-        fyVar.setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new uu1(this, (byte) 17));
-        this.f.addListener(new a8((byte) 20, (Object) this, z));
-        this.f.setInterpolator(c93.h);
-        this.f.setDuration(340L);
-        this.f.start();
     }
 
-    public void setOnLayoutClick(ege egeVar) {
-        this.c = egeVar;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public void setSelected(ip2 ip2Var) {
-        this.b = ip2Var;
-        an.a4(this.a);
+    public final void j0(d3f d3fVar) {
+        mp2 mp2Var;
+        if (d3fVar.d == 1) {
+            mp2Var = this;
+            qk.O(getParentActivity(), mp2Var, ki6.M0(2131751829, null), null, ki6.M0(2131751830, null), null, ConnectionsManager.DEFAULT_DATACENTER_ID, ki6.M0(2131751676, null), this.resourceProvider, new ip2(this));
+        } else {
+            mp2Var = this;
+        }
+        Object obj = d3fVar.H;
+        if (obj instanceof tub) {
+            tub tubVar = (tub) obj;
+            mp2Var.getMessagesController().O0(Long.valueOf(-mp2Var.b));
+            mp2Var.showDialog(new fp2(mp2Var.getParentActivity(), tubVar, mp2Var.b, new av1(mp2Var, tubVar, (byte) 10)));
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = this.arguments.getLong("dialog_id", 0L);
+        this.c = getMessagesController().O0(Long.valueOf(-this.b));
+        this.d = getMessagesController().b2(Long.valueOf(this.b));
+        this.n = getMessagesController().O4;
+        gj7 messagesController = getMessagesController();
+        mg2 mg2Var = new mg2(this, (byte) 26);
+        int i = this.classGuid;
+        messagesController.getClass();
+        messagesController.getConnectionsManager().bindRequestToGuid(messagesController.getConnectionsManager().sendRequestTyped(new hkd((byte) 20), new lc((byte) 0), new yf7(messagesController, mg2Var, (byte) 1)), i);
+        yv7 notificationCenter = getNotificationCenter();
+        notificationCenter.getClass();
+        fha fhaVar = new fha(notificationCenter, this);
+        fhaVar.b(yv7.V);
+        this.r = fhaVar;
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        fha fhaVar = this.r;
+        if (fhaVar != null) {
+            fhaVar.a();
+            this.r = null;
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        super.onInsets(i, i2, i3, i4);
+        this.f.setPadding(0, i2, 0, i4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            z65 z65Var = this.a;
+            if (z65Var != null) {
+                z65Var.a(getThemedColor(aje.X5));
+            }
+            a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.invalidate();
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 }

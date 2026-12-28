@@ -1,19 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class dig implements f68 {
-    public static final dig a = new dig();
+import java.util.Iterator;
+import java.util.Set;
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class dig extends sgg implements Set, j$.util.Set {
+    public transient khg b;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        throw null;
+        return i;
+    }
+
+    @Override // sgg
+    public khg k() {
+        khg khgVar = this.b;
+        if (khgVar != null) {
+            return khgVar;
+        }
+        khg n = n();
+        this.b = n;
+        return n;
+    }
+
+    public khg n() {
+        Object[] array = toArray(sgg.a);
+        xgg xggVar = khg.b;
+        return khg.o(array.length, array);
     }
 }

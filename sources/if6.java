@@ -1,221 +1,274 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.net.Uri;
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class if6 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class if6 extends FrameLayout implements tie {
+    public final /* synthetic */ kf6 H;
+    public final cj0 a;
+    public final SpannableStringBuilder b;
+    public final li2 c;
+    public final TextView d;
+    public final li2 e;
+    public final TextView f;
+    public final a7a h;
+    public final gf6 n;
+    public boolean r;
+    public float s;
+    public ValueAnimator w;
+    public float x;
+    public ValueAnimator y;
 
-    static {
-        d16.t("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", "android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public if6(kf6 kf6Var, Context context) {
+        super(context);
+        this.H = kf6Var;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setGravity(ki6.a0 ? 5 : 3);
+        linearLayout.setImportantForAccessibility(4);
+        TextView textView = new TextView(context);
+        boolean z = true;
+        du2.t(textView, 1, 15.0f);
+        int i = aje.F6;
+        cke.X(textView, i, null);
+        textView.setGravity(ki6.a0 ? 5 : 3);
+        textView.setText(ki6.N0("LiteBatteryTitle"));
+        linearLayout.addView(textView, nqh.r(-2, -2, 16));
+        li2 li2Var = new li2(context, z, false, 0 == true ? 1 : 0);
+        li2Var.w = aje.Z(nm.M(4.0f), aje.q1(0.15f, aje.v0(null, i, false)));
+        this.c = li2Var;
+        li2Var.setTypeface(nm.o());
+        li2Var.setPadding(nm.M(5.33f), nm.M(2.0f), nm.M(5.33f), nm.M(2.0f));
+        li2Var.setTextSize(nm.M(12.0f));
+        cke.U(li2Var, i, null);
+        linearLayout.addView(li2Var, nqh.t(-2, 17, 16, 6, 1, 0, 0));
+        addView(linearLayout, nqh.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
+        a7a a7aVar = new a7a(null, context, true);
+        this.h = a7aVar;
+        a7aVar.setReportChanges(true);
+        a7aVar.setDelegate(new ae3(this, (byte) 18));
+        a7aVar.setProgress(crh.c() / 100.0f);
+        a7aVar.setImportantForAccessibility(2);
+        addView(a7aVar, nqh.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setImportantForAccessibility(4);
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        int i2 = aje.s6;
+        textView2.setTextColor(aje.v0(null, i2, false));
+        textView2.setGravity(3);
+        textView2.setText(ki6.M0(2131748513, null));
+        frameLayout.addView(textView2, nqh.e(-2, -2, 19));
+        li2 li2Var2 = new li2(this, context);
+        this.e = li2Var2;
+        li2Var2.b(0.45f, 240L, h63.h);
+        li2Var2.setGravity(1);
+        li2Var2.setTextSize(nm.M(13.0f));
+        cke.U(li2Var2, aje.h6, null);
+        frameLayout.addView(li2Var2, nqh.e(-2, -2, 17));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
+        this.b = spannableStringBuilder;
+        cj0 cj0Var = new cj0();
+        this.a = cj0Var;
+        cj0Var.a = li2Var2.getPaint();
+        cj0Var.f = nm.M(1.5f);
+        cj0Var.setBounds(nm.M(3.0f), nm.M(-20.0f), nm.M(23.0f), 0);
+        spannableStringBuilder.setSpan(new ImageSpan(cj0Var, 0), 0, spannableStringBuilder.length(), 33);
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTextColor(aje.v0(null, i2, false));
+        textView3.setGravity(5);
+        textView3.setText(ki6.M0(2131748512, null));
+        frameLayout.addView(textView3, nqh.e(-2, -2, 21));
+        addView(frameLayout, nqh.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
+        this.n = new gf6(this, 0 == true ? 1 : 0);
+        a();
     }
 
-    public static long a(int i) {
-        switch (i) {
-            case 0:
-                return 0L;
-            case 1:
-                return 1L;
-            case 2:
-                return 2L;
-            case 3:
-                return 3L;
-            case 4:
-                return 4L;
-            case 5:
-                return 5L;
-            case 6:
-                return 6L;
-            default:
-                no6.j(uwb.i(i, "Unrecognized FolderType: "));
-                return 0L;
+    public final void a() {
+        int c = crh.c();
+        li2 li2Var = this.e;
+        li2Var.a();
+        final byte b = 0;
+        final byte b2 = 1;
+        if (c <= 0) {
+            li2Var.c(ki6.M0(2131748515, null), !ki6.a0, true);
+        } else if (c >= 100) {
+            li2Var.c(ki6.M0(2131748514, null), !ki6.a0, true);
+        } else {
+            float f = c;
+            this.a.a(true, f / 100.0f);
+            li2Var.c(nm.L2(ki6.M0(2131748506, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f))), this.b), "%s"), !ki6.a0, true);
         }
-    }
+        String upperCase = ki6.M0(crh.f() ? 2131748512 : 2131748513, null).toUpperCase();
+        li2 li2Var2 = this.c;
+        li2Var2.setText(upperCase);
+        boolean z = c > 0 && c < 100;
+        if (z != this.r) {
+            this.r = z;
+            li2Var2.clearAnimation();
+            vs8.u(li2Var2.animate().alpha(z ? 1.0f : 0.0f), h63.h, 220L);
+        }
+        float f2 = c >= 100 ? 1.0f : 0.0f;
+        if (this.s != f2) {
+            this.s = f2;
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, f2);
+            this.w = ofFloat;
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ff6
+                public final /* synthetic */ if6 b;
 
-    public static g67 b(f67 f67Var, String str, Uri uri, long j, Bitmap bitmap) {
-        Long l;
-        gk3 gk3Var = new gk3((byte) 24);
-        gk3Var.O("android.media.metadata.MEDIA_ID", str);
-        CharSequence charSequence = f67Var.a;
-        Bundle bundle = f67Var.K;
-        Integer num = f67Var.q;
-        Uri uri2 = f67Var.n;
-        if (charSequence != null) {
-            gk3Var.P(charSequence, "android.media.metadata.TITLE");
-        }
-        CharSequence charSequence2 = f67Var.e;
-        if (charSequence2 != null) {
-            gk3Var.P(charSequence2, "android.media.metadata.DISPLAY_TITLE");
-        }
-        CharSequence charSequence3 = f67Var.f;
-        if (charSequence3 != null) {
-            gk3Var.P(charSequence3, "android.media.metadata.DISPLAY_SUBTITLE");
-        }
-        CharSequence charSequence4 = f67Var.g;
-        if (charSequence4 != null) {
-            gk3Var.P(charSequence4, "android.media.metadata.DISPLAY_DESCRIPTION");
-        }
-        CharSequence charSequence5 = f67Var.b;
-        if (charSequence5 != null) {
-            gk3Var.P(charSequence5, "android.media.metadata.ARTIST");
-        }
-        CharSequence charSequence6 = f67Var.c;
-        if (charSequence6 != null) {
-            gk3Var.P(charSequence6, "android.media.metadata.ALBUM");
-        }
-        CharSequence charSequence7 = f67Var.d;
-        if (charSequence7 != null) {
-            gk3Var.P(charSequence7, "android.media.metadata.ALBUM_ARTIST");
-        }
-        if (f67Var.u != null) {
-            gk3Var.M(r7.intValue(), "android.media.metadata.YEAR");
-        }
-        CharSequence charSequence8 = f67Var.A;
-        if (charSequence8 != null) {
-            gk3Var.P(charSequence8, "android.media.metadata.WRITER");
-        }
-        CharSequence charSequence9 = f67Var.B;
-        if (charSequence9 != null) {
-            gk3Var.P(charSequence9, "android.media.metadata.COMPOSER");
-        }
-        if (uri != null) {
-            gk3Var.O("android.media.metadata.MEDIA_URI", uri.toString());
-        }
-        if (uri2 != null) {
-            gk3Var.O("android.media.metadata.DISPLAY_ICON_URI", uri2.toString());
-            gk3Var.O("android.media.metadata.ALBUM_ART_URI", uri2.toString());
-            gk3Var.O("android.media.metadata.ART_URI", uri2.toString());
-        }
-        if (bitmap != null) {
-            gk3Var.L("android.media.metadata.DISPLAY_ICON", bitmap);
-            gk3Var.L("android.media.metadata.ALBUM_ART", bitmap);
-        }
-        if (num != null && num.intValue() != -1) {
-            gk3Var.M(a(num.intValue()), "android.media.metadata.BT_FOLDER_TYPE");
-        }
-        if (j == -9223372036854775807L && (l = f67Var.h) != null) {
-            j = l.longValue();
-        }
-        if (j == -9223372036854775807L) {
-            j = -1;
-        }
-        gk3Var.M(j, "android.media.metadata.DURATION");
-        kj9 d = d(f67Var.i);
-        if (d != null) {
-            gk3Var.N("android.media.metadata.USER_RATING", d);
-        }
-        kj9 d2 = d(f67Var.j);
-        if (d2 != null) {
-            gk3Var.N("android.media.metadata.RATING", d2);
-        }
-        if (f67Var.J != null) {
-            gk3Var.M(r6.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
-        }
-        if (bundle != null) {
-            for (String str2 : bundle.keySet()) {
-                Object obj = bundle.get(str2);
-                if (obj == null || (obj instanceof CharSequence)) {
-                    gk3Var.P((CharSequence) obj, str2);
-                } else if ((obj instanceof Byte) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long)) {
-                    gk3Var.M(((Number) obj).longValue(), str2);
+                {
+                    this.b = this;
                 }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                    byte b3 = b;
+                    if6 if6Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            TextView textView = if6Var.f;
+                            int v0 = aje.v0(null, aje.s6, false);
+                            int v02 = aje.v0(null, aje.h6, false);
+                            float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                            if6Var.s = floatValue;
+                            textView.setTextColor(ro2.f(floatValue, v0, v02));
+                            break;
+                        default:
+                            TextView textView2 = if6Var.d;
+                            int v03 = aje.v0(null, aje.s6, false);
+                            int v04 = aje.v0(null, aje.h6, false);
+                            float floatValue2 = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                            if6Var.x = floatValue2;
+                            textView2.setTextColor(ro2.f(floatValue2, v03, v04));
+                            break;
+                    }
+                }
+            });
+            this.w.addListener(new hf6(this, f2, (byte) 0));
+            this.w.setInterpolator(h63.h);
+            this.w.setDuration(320L);
+            this.w.start();
+        }
+        float f3 = c <= 0 ? 1.0f : 0.0f;
+        if (this.x != f3) {
+            this.x = f3;
+            ValueAnimator valueAnimator2 = this.y;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.y = null;
+            }
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.x, f3);
+            this.y = ofFloat2;
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ff6
+                public final /* synthetic */ if6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
+                    byte b3 = b2;
+                    if6 if6Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            TextView textView = if6Var.f;
+                            int v0 = aje.v0(null, aje.s6, false);
+                            int v02 = aje.v0(null, aje.h6, false);
+                            float floatValue = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                            if6Var.s = floatValue;
+                            textView.setTextColor(ro2.f(floatValue, v0, v02));
+                            break;
+                        default:
+                            TextView textView2 = if6Var.d;
+                            int v03 = aje.v0(null, aje.s6, false);
+                            int v04 = aje.v0(null, aje.h6, false);
+                            float floatValue2 = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                            if6Var.x = floatValue2;
+                            textView2.setTextColor(ro2.f(floatValue2, v03, v04));
+                            break;
+                    }
+                }
+            });
+            this.y.addListener(new hf6(this, f3, (byte) 1));
+            this.y.setInterpolator(h63.h);
+            this.y.setDuration(320L);
+            this.y.start();
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.s6));
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.n.onInitializeAccessibilityNodeInfo(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(112.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onPopulateAccessibilityEvent(accessibilityEvent);
+        this.n.onPopulateAccessibilityEvent(this, accessibilityEvent);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return this.n.performAccessibilityAction(this, i, bundle);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        ValueAnimator valueAnimator;
+        TextView textView = this.f;
+        if (textView != null) {
+            try {
+                ValueAnimator valueAnimator2 = this.w;
+                if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
+                    textView.setTextColor(ro2.f(this.s, aje.v0(null, aje.s6, false), aje.v0(null, aje.h6, false)));
+                }
+            } catch (Exception e) {
+                tg4.g(e, true);
+                return;
             }
         }
-        return new g67((Bundle) gk3Var.b);
-    }
-
-    public static ij9 c(kj9 kj9Var) {
-        if (kj9Var == null) {
-            return null;
+        TextView textView2 = this.d;
+        if (textView2 != null && ((valueAnimator = this.y) == null || !valueAnimator.isRunning())) {
+            textView2.setTextColor(ro2.f(this.x, aje.v0(null, aje.s6, false), aje.v0(null, aje.h6, false)));
         }
-        float f = kj9Var.b;
-        int i = kj9Var.a;
-        switch (i) {
-            case 1:
-                if (kj9Var.b()) {
-                    return new vr5(i == 1 && f == 1.0f);
-                }
-                return new vr5();
-            case 2:
-                if (kj9Var.b()) {
-                    return new wtd(i == 2 && f == 1.0f);
-                }
-                return new wtd();
-            case 3:
-                return kj9Var.b() ? new pdb(3, kj9Var.a()) : new pdb(3);
-            case 4:
-                return kj9Var.b() ? new pdb(4, kj9Var.a()) : new pdb(4);
-            case 5:
-                return kj9Var.b() ? new pdb(5, kj9Var.a()) : new pdb(5);
-            case 6:
-                if (!kj9Var.b()) {
-                    return new lm8();
-                }
-                if (i != 6 || !kj9Var.b()) {
-                    f = -1.0f;
-                }
-                return new lm8(f);
-            default:
-                return null;
+        li2 li2Var = this.c;
+        if (li2Var != null) {
+            li2Var.invalidate();
         }
-    }
-
-    public static kj9 d(ij9 ij9Var) {
-        if (ij9Var != null) {
-            int e = e(ij9Var);
-            if (!ij9Var.b()) {
-                switch (e) {
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                        return new kj9(e, -1.0f);
-                    default:
-                        return null;
-                }
-            }
-            switch (e) {
-                case 1:
-                    return new kj9(1, ((vr5) ij9Var).c ? 1.0f : 0.0f);
-                case 2:
-                    return new kj9(2, ((wtd) ij9Var).c ? 1.0f : 0.0f);
-                case 3:
-                case 4:
-                case 5:
-                    return kj9.d(((pdb) ij9Var).c, e);
-                case 6:
-                    return kj9.c(((lm8) ij9Var).b);
-            }
-        }
-        return null;
-    }
-
-    public static int e(ij9 ij9Var) {
-        if (ij9Var instanceof vr5) {
-            return 1;
-        }
-        if (ij9Var instanceof wtd) {
-            return 2;
-        }
-        if (!(ij9Var instanceof pdb)) {
-            return ij9Var instanceof lm8 ? 6 : 0;
-        }
-        int i = ((pdb) ij9Var).b;
-        int i2 = 3;
-        if (i != 3) {
-            i2 = 4;
-            if (i != 4) {
-                i2 = 5;
-                if (i != 5) {
-                    return 0;
-                }
-            }
-        }
-        return i2;
     }
 }

@@ -1,37 +1,35 @@
 // default package
 
-import android.view.View;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public interface sy9 {
-    void A0();
+public final class sy9 implements vz9 {
+    public final ty9 a;
+    public final vz9 b;
 
-    void H0(ry9 ry9Var, View view);
+    public sy9(ty9 ty9Var, vz9 vz9Var) {
+        this.a = ty9Var;
+        this.b = vz9Var;
+    }
 
-    void L(int i);
+    @Override // vz9
+    public final void a(int i, int i2) {
+        if (this.a.Z != i || this.a.a0 != i2) {
+            this.a.Z = i;
+            this.a.a0 = i2;
+            nm.h3(new vm9(this, (byte) 17));
+        }
+        this.b.a(i, i2);
+    }
 
-    void O();
+    @Override // vz9
+    public final boolean b() {
+        return this.b.b();
+    }
 
-    void V();
-
-    void Y(jw9 jw9Var, boolean z);
-
-    void d0();
-
-    void f0(jn0 jn0Var);
-
-    void h0(int i);
-
-    void l0(ty9 ty9Var, View view);
-
-    boolean o(float f);
-
-    void onContentChanged();
-
-    void p0();
-
-    void q(q2a q2aVar, String str);
-
-    w66 z0(View view);
+    @Override // vz9
+    public final Surface getSurface() {
+        return this.b.getSurface();
+    }
 }

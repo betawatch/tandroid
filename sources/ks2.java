@@ -1,104 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ks2 extends FrameLayout implements ypd {
-    public final bqd a;
-    public final vg0 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class ks2 extends Activity implements da6, l46 {
+    public final fa6 a = new fa6(this);
 
-    public ks2(Context context, bqd bqdVar) {
-        super(context);
-        this.a = bqdVar;
-        vg0 vg0Var = new vg0(context);
-        this.b = vg0Var;
-        vg0Var.setRoundRadius(an.M(9.0f));
-        addView(vg0Var, hyg.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, hyg.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, hyg.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, hyg.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.msg_inputarrow);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, hyg.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        updateColors();
-    }
-
-    public final void a(int i, TLRPC.Chat chat) {
-        if (chat == null) {
-            return;
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (fef.d(decorView, keyEvent)) {
+            return true;
         }
-        TLRPC.ChatFull P0 = wp7.w1(i).P0(chat.id);
-        setTitle(cm3.t(chat));
-        setSubtitle(oo6.G(P0 != null ? P0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
-        this.b.g(chat, new je0(chat));
+        return aqh.a(this, decorView, this, keyEvent);
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.t6));
-        hashSet.add(Integer.valueOf(fqd.A6));
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (fef.d(decorView, keyEvent)) {
+            return true;
+        }
+        return super.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable drawable = fqd.P0;
-        vg0 vg0Var = this.b;
-        rx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
-        super.dispatchDraw(canvas);
+    @Override // l46
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(60.0f), TLObject.FLAG_30));
+    @Override // android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = xj9.b;
+        vj9.b(this);
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        int i = fqd.t6;
-        bqd bqdVar = this.a;
-        this.e.setColorFilter(fqd.u0(i, bqdVar));
-        this.c.setTextColor(fqd.u0(fqd.A6, bqdVar));
-        this.d.setTextColor(fqd.u0(i, bqdVar));
+    @Override // android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        fa6 fa6Var = this.a;
+        fa6Var.d("setCurrentState");
+        fa6Var.f(u96.c);
+        super.onSaveInstanceState(bundle);
     }
 }

@@ -1,26 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jd5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ld5 b;
+import android.os.Bundle;
+import java.io.Serializable;
 
-    public /* synthetic */ jd5(ld5 ld5Var, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jd5 implements re, b8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kd5 b;
+
+    public /* synthetic */ jd5(kd5 kd5Var, byte b) {
         this.a = b;
-        this.b = ld5Var;
+        this.b = kd5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // b8f
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        d3f d3fVar = (d3f) obj;
+        kd5 kd5Var = this.b;
+        if (kd5Var.c.h(d3fVar)) {
+            return;
+        }
+        int i = d3fVar.d;
+        if (i == 2 || d3fVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", kd5Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            kd5Var.presentFragment(new yv1(bundle));
+            return;
+        }
+        if (i == 1) {
+            kd5Var.r = !kd5Var.r;
+            kd5Var.b.j3.O(true);
+            kd5Var.h0(true);
+        } else {
+            if (i == 3) {
+                k61 k61Var = kd5Var.c;
+                kd5Var.s = true;
+                k61Var.h = true;
+                kd5Var.b.j3.O(true);
+                kd5Var.h0(true);
+                return;
+            }
+            if (i == 4) {
+                k61 k61Var2 = kd5Var.c;
+                kd5Var.s = false;
+                k61Var2.h = false;
+                kd5Var.b.j3.O(true);
+                kd5Var.h0(true);
+            }
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        ld5 ld5Var = this.b;
+        kd5 kd5Var = this.b;
         switch (b) {
             case 0:
-                md5.d(ld5Var);
+                kd5Var.k0();
                 break;
             default:
-                md5.d(ld5Var);
+                kd5Var.finishFragment();
                 break;
         }
     }

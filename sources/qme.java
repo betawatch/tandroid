@@ -1,44 +1,24 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class qme implements View.OnAttachStateChangeListener {
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        pme a;
-        rme rmeVar = (rme) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (rmeVar == null || (a = j9h.a(view, rmeVar)) == null) {
-            return;
-        }
-        ArrayList arrayList = rmeVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((cp9) a.a.c).add((v95) obj);
-        }
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qme extends c4 {
+    public static final Parcelable.Creator<qme> CREATOR = new sjh(23);
+    public long a;
+    public long b;
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        pme pmeVar;
-        rme rmeVar = (rme) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (rmeVar == null || (pmeVar = rmeVar.b) == null) {
-            return;
-        }
-        ArrayList arrayList = rmeVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((cp9) pmeVar.a.c).remove((v95) obj);
-        }
-        rmeVar.b = null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        long j = this.a;
+        wwh.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        wwh.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        wwh.s(parcel, r);
     }
 }

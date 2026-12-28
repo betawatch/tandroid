@@ -1,104 +1,78 @@
 // default package
 
-import android.os.Build;
-import android.text.PrecomputedText;
-import android.text.TextDirectionHeuristic;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lz8 {
-    public final TextPaint a;
-    public final TextDirectionHeuristic b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lz8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ProfileActivity c;
 
-    public lz8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
-        }
-        this.a = textPaint;
-        this.b = textDirectionHeuristic;
-        this.c = i;
-        this.d = i2;
+    public /* synthetic */ lz8(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.j0 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        if (!(obj instanceof lz8)) {
-            return false;
-        }
-        lz8 lz8Var = (lz8) obj;
-        int i = lz8Var.c;
-        TextPaint textPaint = lz8Var.a;
-        if (this.c != i || this.d != lz8Var.d) {
-            return false;
-        }
-        TextPaint textPaint2 = this.a;
-        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
-            return false;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
-                return false;
-            }
-        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
-            return false;
-        }
-        if (textPaint2.getTypeface() == null) {
-            if (textPaint.getTypeface() != null) {
-                return false;
-            }
-        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
-            return false;
-        }
-        return this.b == lz8Var.b;
     }
 
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        TextDirectionHeuristic textDirectionHeuristic = this.b;
-        int i2 = this.d;
-        int i3 = this.c;
-        TextPaint textPaint = this.a;
-        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{");
-        StringBuilder sb2 = new StringBuilder("textSize=");
-        TextPaint textPaint = this.a;
-        sb2.append(textPaint.getTextSize());
-        sb.append(sb2.toString());
-        sb.append(", textScaleX=" + textPaint.getTextScaleX());
-        sb.append(", textSkewX=" + textPaint.getTextSkewX());
-        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
-        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 24) {
-            sb.append(", textLocale=" + textPaint.getTextLocales());
-        } else {
-            sb.append(", textLocale=" + textPaint.getTextLocale());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        oi5 oi5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.D4(z);
+                profileActivity.b0.setClickable(true);
+                if (z) {
+                    tta ttaVar = profileActivity.X0;
+                    if (ttaVar.J.getWidth() != 0 && !ttaVar.e.isFocused()) {
+                        ttaVar.e.requestFocus();
+                        nm.J3(ttaVar.e);
+                    }
+                }
+                profileActivity.k3(true);
+                profileActivity.Z1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.g5 = true;
+                    profileActivity.G3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    nm.a3(parentActivity, i);
+                    profileActivity.S.setPreventMoving(false);
+                    break;
+                }
+                break;
+            default:
+                if (profileActivity.j0 != null && (oi5Var = profileActivity.k0) != null) {
+                    if (!z) {
+                        oi5Var.setVisibility(4);
+                    }
+                    profileActivity.j0 = null;
+                    break;
+                }
+                break;
         }
-        sb.append(", typeface=" + textPaint.getTypeface());
-        if (i >= 26) {
-            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
-        }
-        sb.append(", textDir=" + this.b);
-        sb.append(", breakStrategy=" + this.c);
-        sb.append(", hyphenationFrequency=" + this.d);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    public lz8(PrecomputedText.Params params) {
-        this.a = params.getTextPaint();
-        this.b = params.getTextDirection();
-        this.c = params.getBreakStrategy();
-        this.d = params.getHyphenationFrequency();
     }
 }

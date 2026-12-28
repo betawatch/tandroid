@@ -1,86 +1,67 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class se3 extends p31 {
-    public bx4 a;
-    public final y83 b = new y83();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+public final class se3 implements aa6 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        y57.a("media3.decoder");
+    public se3(Object obj) {
+        this.a = (byte) 2;
+        this.b = obj;
+        hk2 hk2Var = hk2.c;
+        Class<?> cls = obj.getClass();
+        fk2 fk2Var = (fk2) hk2Var.a.get(cls);
+        this.c = fk2Var == null ? hk2Var.a(cls, null) : fk2Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public se3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
-    }
-
-    public final ByteBuffer a(int i) {
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        throw new re3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
-    }
-
-    public final void b(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
-    }
-
-    public final void c() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
+    @Override // aa6
+    public final void b(da6 da6Var, t96 t96Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                d14 d14Var = (d14) obj;
+                int i = re3.a[t96Var.ordinal()];
+                if (i == 3) {
+                    (Build.VERSION.SDK_INT >= 28 ? ot2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new bx((byte) 7), 500L);
+                    d14Var.a.b(d14Var);
+                } else if (i == 7) {
+                    ji6.l("ON_ANY must not been send by anybody");
+                    break;
+                }
+                aa6 aa6Var = (aa6) obj2;
+                if (aa6Var != null) {
+                    aa6Var.b(da6Var, t96Var);
+                    break;
+                }
+                break;
+            case 1:
+                if (t96Var == t96.ON_START) {
+                    ((v96) obj).b(this);
+                    ((aq) obj2).g();
+                    break;
+                }
+                break;
+            default:
+                HashMap hashMap = ((fk2) obj2).a;
+                fk2.a((List) hashMap.get(t96Var), da6Var, t96Var, obj);
+                fk2.a((List) hashMap.get(t96.ON_ANY), da6Var, t96Var, obj);
+                break;
         }
     }
 
-    @Override // p31
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
+    public /* synthetic */ se3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

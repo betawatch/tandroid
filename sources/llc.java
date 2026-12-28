@@ -1,24 +1,43 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class llc extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
+public final class llc extends TLObject {
+    public int flags;
+    public boolean live;
+    public int max_id;
+
     public static llc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        nlc nlcVar;
-        if (i == -1334846497) {
-            nlcVar = new nlc();
-        } else if (i != -352454890) {
-            nlcVar = null;
-        } else {
-            mlc mlcVar = new mlc();
-            mlcVar.reactions = new ArrayList<>();
-            nlcVar = mlcVar;
+        return (llc) TLObject.TLdeserialize("recentStory", 1897752877 != i ? null : new llc(), inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "recentStory";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.live = TLObject.hasFlag(readInt32, 1);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.max_id = inputSerializedData.readInt32(z);
         }
-        return (llc) TLObject.TLdeserialize("messages.Reactions", nlcVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1897752877);
+        int flag = TLObject.setFlag(this.flags, 1, this.live);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.max_id);
+        }
     }
 }

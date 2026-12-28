@@ -1,28 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class x95 implements Runnable {
-    public int a;
-    public int b;
-    public final /* synthetic */ mfa c;
-    public final /* synthetic */ da5 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x95 implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w7f b;
 
-    public x95(da5 da5Var, mfa mfaVar) {
-        this.d = da5Var;
-        this.c = mfaVar;
+    public /* synthetic */ x95(w7f w7fVar, byte b) {
+        this.a = b;
+        this.b = w7fVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        mfa mfaVar = this.c;
-        int scrollX = mfaVar.getScrollX();
-        int scrollY = mfaVar.getScrollY();
-        da5 da5Var = this.d;
-        da5Var.k = (scrollX - this.a) + da5Var.k;
-        da5Var.l = (scrollY - this.b) + da5Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        da5Var.g++;
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                w7fVar.a((oa5) obj, (String) obj2);
+                break;
+            default:
+                w7fVar.a((Long) obj, (Boolean) obj2);
+                break;
+        }
     }
 }

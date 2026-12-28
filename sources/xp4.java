@@ -1,65 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.app.Activity;
+import android.widget.Toast;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xp4 extends FrameLayout implements ypd {
-    public TextView a;
-    public TextView b;
-    public ic9 c;
-    public boolean d;
-    public g1c e;
+public final /* synthetic */ class xp4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cq4 b;
 
-    public g1c getSuggestedFilter() {
-        return this.e;
+    public /* synthetic */ xp4(cq4 cq4Var, byte b) {
+        this.a = b;
+        this.b = cq4Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, fqd.h0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cq4 cq4Var = this.b;
+        switch (b) {
+            case 0:
+                fna.L();
+                Toast.makeText(cq4Var.getContext(), ki6.M0(fna.F0 ? 2131751541 : 2131751542, null), 0).show();
+                break;
+            case 1:
+                ProfileActivity.J3((Activity) cq4Var.getContext(), false);
+                break;
+            default:
+                cq4Var.n = true;
+                try {
+                    cq4Var.performHapticFeedback(0);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setText(this.c.getText());
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(64.0f));
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        TextView textView = this.a;
-        ic9 ic9Var = this.c;
-        measureChildWithMargins(textView, i, ic9Var.getMeasuredWidth(), i2, 0);
-        measureChildWithMargins(this.b, i, ic9Var.getMeasuredWidth(), i2, 0);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.c.setOnClickListener(onClickListener);
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            this.c.setProgressColor(fqd.v0(null, fqd.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

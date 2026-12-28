@@ -1,42 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q2e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a3e b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ q2e(a3e a3eVar, byte b) {
-        this.a = b;
-        this.b = a3eVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class q2e extends TLMethod {
+    public boolean broadcasts_only;
+    public h2c community;
+    public agc filter;
+    public int flags;
+    public int folder_id;
+    public boolean groups_only;
+    public int limit;
+    public int max_date;
+    public int min_date;
+    public int offset_id;
+    public p5c offset_peer;
+    public int offset_rate;
+    public String q;
+    public boolean users_only;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        vh6 vh6Var;
-        byte b = this.a;
-        a3e a3eVar = this.b;
-        switch (b) {
-            case 0:
-                a3eVar.S = null;
-                a3eVar.j();
-                break;
-            default:
-                long j = a3eVar.b;
-                if (!a3eVar.d && a3eVar.y > 0.0f && (vh6Var = (vh6) a3eVar.r.getLayoutManager()) != null && vh6Var.M0() >= a3eVar.s.c.size() - 3) {
-                    if (!a3eVar.i()) {
-                        h1e h1eVar = wp7.w1(a3eVar.a).m4;
-                        long j2 = -j;
-                        if (!h1eVar.f(j2)) {
-                            h1eVar.p(j2);
-                            break;
-                        }
-                    } else {
-                        a3eVar.j();
-                        break;
-                    }
-                }
-                break;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.searchGlobal";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1629922364);
+        int flag = TLObject.setFlag(this.flags, 2, this.broadcasts_only);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.groups_only);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.users_only);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.community != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.folder_id);
         }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.community.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.q);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.min_date);
+        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(this.offset_rate);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

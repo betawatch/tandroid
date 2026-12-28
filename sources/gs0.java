@@ -1,138 +1,30 @@
 // default package
 
-import android.app.DownloadManager;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class gs0 {
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public final Context a;
-    public final int b;
-    public final long c;
-    public final DownloadManager d;
-    public final ArrayList e = new ArrayList();
-    public fs0 f;
-
-    public gs0(Context context, int i, long j) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = (DownloadManager) context.getSystemService("download");
-        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
-        if (stringSet != null) {
-            Iterator<String> it = stringSet.iterator();
-            while (it.hasNext()) {
-                try {
-                    fs0 fs0Var = new fs0(this, new JSONObject(it.next()));
-                    File file = fs0Var.d;
-                    if (file != null && file.exists()) {
-                        this.e.add(fs0Var);
-                    }
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                }
-            }
-        }
-    }
-
-    public static void a() {
-        Context context = a.b;
-        if (context == null) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class gs0 {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void a(e eVar, int i, qzc qzcVar) {
+        if (eVar == null || qzcVar == null) {
             return;
         }
-        for (int i = 0; i < 4; i++) {
-            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
+        String r = n6f.r(qzcVar);
+        byte b = 0;
+        Object[] objArr = 0;
+        if (!qzcVar.bot || !qzcVar.bot_can_edit) {
+            u41.b0(eVar).t(nm.X2(ki6.a0(null, null, 2131753007, r)), null).j();
+            return;
         }
-        g.clear();
-    }
-
-    public static gs0 c(Context context, int i, long j) {
-        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
-        HashMap hashMap = g;
-        gs0 gs0Var = (gs0) hashMap.get(pair);
-        if (gs0Var != null) {
-            return gs0Var;
-        }
-        gs0 gs0Var2 = new gs0(context, i, j);
-        hashMap.put(pair, gs0Var2);
-        return gs0Var2;
-    }
-
-    public final void b(String str, String str2) {
-        fs0 d = d(str);
-        if (d != null) {
-            this.f = d;
-            d.k = true;
-            e();
-        } else {
-            fs0 fs0Var = new fs0(this, str, str2);
-            this.f = fs0Var;
-            fs0Var.l = false;
-            this.e.add(fs0Var);
-            f();
-            e();
-        }
-    }
-
-    public final fs0 d(String str) {
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            fs0 fs0Var = (fs0) obj;
-            if (TextUtils.equals(fs0Var.b, str) && fs0Var.h) {
-                return fs0Var;
-            }
-        }
-        return null;
-    }
-
-    public final void e() {
-        q28.f(this.b).k(q28.Q3, new Object[0]);
-    }
-
-    public final void f() {
-        int i = 0;
-        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
-        edit.clear();
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            fs0 fs0Var = (fs0) obj;
-            fs0Var.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", fs0Var.b);
-                jSONObject.put("file_name", fs0Var.c);
-                jSONObject.put("size", fs0Var.g);
-                File file = fs0Var.d;
-                jSONObject.put("path", file == null ? null : file.getAbsolutePath());
-                jSONObject.put("done", fs0Var.h);
-                jSONObject.put("mime", fs0Var.e);
-            } catch (Exception e) {
-                lk4.g(e, true);
-            }
-            hashSet.add(jSONObject.toString());
-        }
-        edit.putStringSet(String.valueOf(this.c), hashSet);
-        edit.apply();
+        String M0 = ki6.M0(2131753006, null);
+        String M02 = ki6.M0(2131748816, null);
+        fs0 fs0Var = new fs0(i, qzcVar, b);
+        z35 z35Var = z35.r2;
+        bl2 bl2Var = new bl2((byte) 14, (boolean) (objArr == true ? 1 : 0));
+        bl2Var.c = M0;
+        bl2Var.d = M02;
+        bl2Var.b = fs0Var;
+        z35.b1(eVar, false, null, bl2Var);
     }
 }

@@ -1,115 +1,207 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kh9 extends FrameLayout implements ypd {
-    public final je0 a;
-    public final ImageReceiver b;
-    public final TextView c;
-    public final TextView d;
-    public final vk2 e;
-    private final Path f;
-    public final Paint h;
-    public final bqd n;
-    public final int[] r;
-    public boolean s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class kh9 extends g27 implements ServiceConnection {
+    public static final /* synthetic */ int K = 0;
+    public eh9 H;
+    public boolean I;
+    public tb9 J;
+    public final ComponentName r;
+    public final gh9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public kh9(Context context, bqd bqdVar) {
-        super(context);
-        this.a = new je0((bqd) null);
-        this.b = new ImageReceiver(this);
-        this.f = new Path();
-        this.h = new Paint(1);
-        this.r = new int[1];
-        this.n = bqdVar;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        hrd.X(textView, fqd.A6, bqdVar);
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 16.0f);
-        boolean z = oo6.a0;
-        addView(textView, hyg.d(-1, -2.0f, 7, z ? 40.0f : 78.0f, 10.33f, z ? 78.0f : 40.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setLines(2);
-        textView2.setEllipsize(truncateAt);
-        hrd.X(textView2, fqd.t6, bqdVar);
-        textView2.setTextSize(1, 15.0f);
-        boolean z2 = oo6.a0;
-        addView(textView2, hyg.d(-1, -2.0f, 7, z2 ? 40.0f : 78.0f, 32.0f, z2 ? 78.0f : 40.0f, 0.0f));
-        vk2 vk2Var = new vk2(21, bqdVar, getContext());
-        this.e = vk2Var;
-        vk2Var.b(-1, fqd.X5, fqd.e7);
-        vk2Var.setDrawUnchecked(false);
-        vk2Var.setDrawBackgroundAsArc(3);
-        addView(vk2Var, hyg.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = oo6.a0 ? getMeasuredWidth() - an.M(65.0f) : an.M(9.0f);
-        float M = an.M(11.33f);
-        float M2 = an.M(56.0f);
-        float M3 = an.M(56.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(measuredWidth, M, M2, M3);
-        imageReceiver.g(canvas);
-        super.onDraw(canvas);
-        canvas.drawPath(this.f, this.h);
-        if (this.s) {
-            Paint V0 = fqd.V0(this.n);
-            if (V0 == null) {
-                V0 = fqd.h0;
+    public kh9(Context context, ComponentName componentName) {
+        super(context, new yd3((Object) componentName, (byte) 29));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new gh9();
+    }
+
+    @Override // g27
+    public final e27 c(String str) {
+        if (str == null) {
+            ji6.l("initialMemberRouteId cannot be null.");
+            return null;
+        }
+        ys4 ys4Var = (ys4) this.n;
+        if (ys4Var != null) {
+            List list = ys4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((j17) list.get(i)).d().equals(str)) {
+                    ih9 ih9Var = new ih9(this, str);
+                    this.w.add(ih9Var);
+                    if (this.I) {
+                        ih9Var.b(this.H);
+                    }
+                    r();
+                    return ih9Var;
+                }
             }
-            canvas.drawRect(an.M(oo6.a0 ? 0.0f : 78.0f), getMeasuredHeight() - 1, getWidth() - an.M(oo6.a0 ? 78.0f : 0.0f), getMeasuredHeight(), V0);
         }
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(78.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.h;
-        paint.setStyle(style);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(an.O(1.66f));
-        paint.setColor(fqd.q1(0.85f, fqd.u0(fqd.t6, this.n)));
-        this.f.rewind();
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = oo6.a0 ? an.O(29.66f) : getMeasuredWidth() - an.O(24.33f);
-        this.f.moveTo(O, measuredHeight - an.O(5.66f));
-        this.f.lineTo((an.O(5.33f) * (oo6.a0 ? -1 : 1)) + O, measuredHeight);
-        this.f.lineTo(O, an.O(5.66f) + measuredHeight);
+    @Override // g27
+    public final f27 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        ji6.l("routeId cannot be null");
+        return null;
     }
 
-    @Override // ypd
-    public final void updateColors() {
+    @Override // g27
+    public final f27 e(String str, String str2) {
+        if (str == null) {
+            ji6.l("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return o(str, str2);
+        }
+        ji6.l("routeGroupId cannot be null");
+        return null;
+    }
+
+    @Override // g27
+    public final void f(l17 l17Var) {
+        if (this.I) {
+            eh9 eh9Var = this.H;
+            int i = eh9Var.d;
+            eh9Var.d = i + 1;
+            eh9Var.b(10, i, 0, l17Var != null ? l17Var.a : null, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        if (this.y) {
+            return;
+        }
+        Intent intent = new Intent("android.media.MediaRouteProviderService");
+        intent.setComponent(this.r);
         try {
-            this.h.setColor(fqd.q1(0.85f, fqd.u0(fqd.t6, this.n)));
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
+            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
+        } catch (SecurityException unused) {
         }
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    public final jh9 o(String str, String str2) {
+        ys4 ys4Var = (ys4) this.n;
+        if (ys4Var == null) {
+            return null;
+        }
+        List list = ys4Var.b;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            if (((j17) list.get(i)).d().equals(str)) {
+                jh9 jh9Var = new jh9(this, str, str2);
+                this.w.add(jh9Var);
+                if (this.I) {
+                    jh9Var.b(this.H);
+                }
+                r();
+                return jh9Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (this.y) {
+            p();
+            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        eh9 eh9Var = new eh9(this, messenger);
+                        int i = eh9Var.d;
+                        eh9Var.d = i + 1;
+                        eh9Var.h = i;
+                        if (eh9Var.b(1, i, 4, null, null)) {
+                            try {
+                                eh9Var.a.getBinder().linkToDeath(eh9Var, 0);
+                                this.H = eh9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                eh9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.H != null) {
+            g(null);
+            this.I = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((fh9) arrayList.get(i)).c();
+            }
+            eh9 eh9Var = this.H;
+            eh9Var.b(2, 0, 0, null, null);
+            eh9Var.b.b.clear();
+            eh9Var.a.getBinder().unlinkToDeath(eh9Var, 0);
+            eh9Var.r.s.post(new dh9(eh9Var, (byte) 0));
+            this.H = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (!this.x || (((l17) this.h) == null && this.w.isEmpty())) {
+            q();
+        } else {
+            n();
+        }
+    }
+
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

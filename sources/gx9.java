@@ -1,18 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+import java.io.File;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class gx9 {
-    public static final gx9 e = new gx9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final Context a;
+    public final rx5 b;
+    public File c;
+    public ix9 d;
+    public mx9 e;
+    public jx9 f;
+    public kx9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public boolean k;
+    public mk4 l;
+    public gfe m;
+    public lx5 n;
 
-    public gx9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public gx9(Context context, rx5 rx5Var) {
+        this.a = context;
+        this.b = rx5Var;
     }
 }

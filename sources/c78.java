@@ -1,31 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class c78 implements pd1 {
-    public final sy4 a;
-    public final /* synthetic */ d78 b;
+import java.io.IOException;
 
-    public c78(d78 d78Var, sy4 sy4Var) {
-        this.b = d78Var;
-        this.a = sy4Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class c78 extends IOException {
+    public final boolean a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public c78(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // pd1
-    public final void cancel() {
-        d78 d78Var = this.b;
-        ju juVar = d78Var.b;
-        sy4 sy4Var = this.a;
-        juVar.remove(sy4Var);
-        if (g46.a(d78Var.c, sy4Var)) {
-            sy4Var.a();
-            d78Var.c = null;
-        }
-        sy4Var.b.remove(this);
-        t05 t05Var = sy4Var.c;
-        if (t05Var != null) {
-            t05Var.invoke();
-        }
-        sy4Var.c = null;
+    public static c78 a(String str, Exception exc) {
+        return new c78(str, exc, true, 1);
+    }
+
+    public static c78 b(String str, Exception exc) {
+        return new c78(str, exc, true, 4);
+    }
+
+    public static c78 c(String str) {
+        return new c78(str, null, true, 8);
+    }
+
+    public static c78 d(String str) {
+        return new c78(str, null, false, 1);
+    }
+
+    @Override // java.lang.Throwable
+    public String getMessage() {
+        String message = super.getMessage();
+        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return emb.k(sb, this.b, "}");
     }
 }

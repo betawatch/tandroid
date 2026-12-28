@@ -1,65 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class yo8 implements tn8 {
-    public final /* synthetic */ la2 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class yo8 {
+    public final xo8 a;
+    public final oa4 b;
+    public byte c;
+    public Object d;
+    public final Looper e;
+    public boolean f;
 
-    public yo8(la2 la2Var) {
-        this.a = la2Var;
+    public yo8(oa4 oa4Var, xo8 xo8Var, cne cneVar, int i, Looper looper) {
+        this.b = oa4Var;
+        this.a = xo8Var;
+        this.e = looper;
     }
 
-    public final void a() {
-        qx1 qx1Var;
-        TLRPC.Chat chat;
-        bp8 bp8Var = (bp8) this.a.e;
-        if (!bp8Var.M || (qx1Var = bp8Var.Y) == null || (chat = qx1Var.e) == null || xg2.N(chat) || !chat.slowmode_enabled || bp8Var.a0 == 2) {
-            return;
-        }
-        dl.r0(bp8Var, oo6.M0(2131744837, null), oo6.M0(2131744830, null), null);
-        if (bp8Var.a0 == 1) {
-            bp8Var.a0 = (byte) 2;
-        }
+    public final synchronized void a(boolean z) {
+        notifyAll();
     }
 
-    @Override // tn8
-    public final void c(un8 un8Var) {
-        boolean z;
-        int intValue = ((Integer) un8Var.getTag()).intValue();
-        bp8 bp8Var = (bp8) this.a.e;
-        v07 v07Var = bp8Var.N;
-        int i = -1;
-        if (v07Var != null) {
-            f17 f17Var = (f17) v07Var.e.get(intValue);
-            boolean containsKey = bp8Var.b.containsKey(Integer.valueOf(f17Var.C));
-            z = !containsKey;
-            if (!containsKey && bp8Var.L > 0 && bp8Var.b.size() >= bp8Var.L) {
-                a();
-                return;
-            }
-            if (bp8Var.e && !containsKey) {
-                i = bp8Var.c.size();
-            }
-            un8Var.e(i, z, true);
-            bp8Var.j0(intValue, f17Var);
+    public final void b() {
+        evh.q(!this.f);
+        this.f = true;
+        oa4 oa4Var = this.b;
+        if (!oa4Var.d0 && oa4Var.r.getThread().isAlive()) {
+            oa4Var.h.c(14, this).b();
         } else {
-            an.x1(bp8Var.getParentActivity().getCurrentFocus());
-            j17 j17Var = (j17) bp8Var.f.get(intValue);
-            boolean containsKey2 = bp8Var.b.containsKey(j17Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && bp8Var.L > 0 && bp8Var.b.size() >= bp8Var.L) {
-                a();
-                return;
-            }
-            if (bp8Var.e && !containsKey2) {
-                i = bp8Var.c.size();
-            }
-            un8Var.e(i, z, true);
-            bp8Var.j0(intValue, j17Var);
+            cdg.g("ExoPlayerImplInternal", "Ignoring messages sent after release.");
+            a(false);
         }
-        bp8Var.v0(z ? 1 : 2);
-        bp8Var.w0.u();
     }
 }

@@ -1,73 +1,137 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.graphics.PointF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vb6 extends FrameLayout {
-    public final RadioButton a;
-    public final TextView b;
-    public final TextView c;
-    public boolean d;
-    public lo6 e;
-    public final byte f;
+public class vb6 extends gg9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
 
-    public vb6(Context context) {
-        super(context);
-        this.f = (byte) 62;
-        if (fqd.h0 == null) {
-            fqd.O(context);
+    /* JADX WARN: Multi-variable type inference failed */
+    public vb6(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
+    }
+
+    @Override // gg9
+    public final PointF a(int i) {
+        vf9 vf9Var = this.c;
+        if (vf9Var instanceof tb6) {
+            return ((tb6) vf9Var).D0(i);
         }
-        setWillNotDraw(false);
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(an.M(20.0f));
-        hrd.O(radioButton, fqd.x5, fqd.y5, null);
-        boolean z = oo6.a0;
-        addView(radioButton, hyg.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        hrd.X(textView, fqd.d5, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((oo6.a0 ? 5 : 3) | 16);
-        boolean z2 = oo6.a0;
-        addView(textView, hyg.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        hrd.X(textView2, fqd.l5, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((oo6.a0 ? 5 : 3) | 16);
-        boolean z3 = oo6.a0;
-        addView(textView2, hyg.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
+        return null;
     }
 
-    public lo6 getCurrentLocale() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            boolean z = oo6.a0;
-            byte b = this.f;
-            canvas.drawLine(z ? 0.0f : an.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(b - 3) : 0), getMeasuredHeight() - 1, fqd.h0);
+    @Override // gg9
+    public final void d(int i, int i2, fg9 fg9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                fg9Var.d = this.a;
+                h();
+            } else {
+                gg9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                fg9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+    @Override // gg9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // gg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, fg9 fg9Var) {
+        int i;
+        int ceil;
+        vf9 vf9Var = this.c;
+        if (vf9Var != null && vf9Var.e()) {
+            wf9 wf9Var = (wf9) view.getLayoutParams();
+            int y = vf9.y(view) - ((ViewGroup.MarginLayoutParams) wf9Var).topMargin;
+            int v = vf9.v(view) + ((ViewGroup.MarginLayoutParams) wf9Var).bottomMargin;
+            int B = (vf9Var.n - vf9Var.B()) - vf9Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? vf9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (vf9Var.E() + this.p) - nm.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
+            }
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                fg9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
+            } else {
+                i();
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
+        }
+    }
+
+    @Override // gg9
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vb6(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

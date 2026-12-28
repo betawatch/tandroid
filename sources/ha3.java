@@ -1,89 +1,72 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ha3 extends Binder implements IInterface {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
+public final class ha3 extends dob implements ww4 {
+    public Throwable a;
+    public byte b;
+    public final /* synthetic */ oa3 c;
 
-    public ha3(gph gphVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ha3(oa3 oa3Var, uy2 uy2Var) {
+        super(1, uy2Var);
+        this.c = oa3Var;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
+    @Override // oh0
+    public final uy2 create(uy2 uy2Var) {
+        return new ha3(this.c, uy2Var);
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        byte b = 4;
-        switch (this.a) {
-            case 0:
-                Handler handler = (Handler) this.b;
-                if (i == 2) {
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    handler.post(new px(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
-                    parcel2.writeNoException();
-                    break;
-                } else {
-                    byte b2 = 3;
-                    if (i == 3) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new px(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
-                        parcel2.writeNoException();
-                        break;
-                    } else if (i == 4) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new px(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
-                        parcel2.writeNoException();
-                        break;
-                    } else {
-                        byte b3 = 5;
-                        if (i == 5) {
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            handler.post(new px(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
-                            parcel2.writeNoException();
-                            break;
-                        } else if (i == 1598968902) {
-                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                            break;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            default:
-                if (i <= 16777215) {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                } else if (super.onTransact(i, parcel, parcel2, i2)) {
-                }
-                if (i == 1) {
-                    ((ljh) this.b).a((Status) yqf.a(parcel, Status.CREATOR));
-                    break;
-                } else if (i == 2) {
-                    break;
-                } else if (i == 4) {
-                    break;
-                }
-                break;
+    @Override // ww4
+    public final Object invoke(Object obj) {
+        return ((ha3) create((uy2) obj)).invokeSuspend(j4f.a);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
+    
+        if (r7 != r4) goto L14;
+     */
+    @Override // oh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Throwable th;
+        n8b n8bVar;
+        byte b = this.b;
+        oa3 oa3Var = this.c;
+        qz2 qz2Var = qz2.a;
+        try {
+        } catch (Throwable th2) {
+            ny5 c = oa3Var.c();
+            this.a = th2;
+            this.b = (byte) 2;
+            Object b2 = c.b(this);
+            if (b2 != qz2Var) {
+                obj = b2;
+                th = th2;
+            }
+            return qz2Var;
         }
-        return true;
-    }
-
-    public ha3(ljh ljhVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = ljhVar;
+        if (b == 0) {
+            gwh.b(obj);
+            this.b = (byte) 1;
+            obj = oa3Var.h(true, this);
+        } else {
+            if (b != 1) {
+                if (b != 2) {
+                    vce.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                th = this.a;
+                gwh.b(obj);
+                n8bVar = new md9(((Number) obj).intValue(), th);
+                return new m68(n8bVar, Boolean.TRUE);
+            }
+            gwh.b(obj);
+        }
+        n8bVar = (n8b) obj;
+        return new m68(n8bVar, Boolean.TRUE);
     }
 }

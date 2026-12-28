@@ -1,29 +1,37 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class roh implements poh {
-    public final ArrayList a;
+public final class roh extends c4 {
+    public static final Parcelable.Creator<roh> CREATOR = new sjh((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
 
-    public roh(Context context, joh johVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        johVar.getClass();
-        arrayList.add(new bph(context, johVar));
+    public roh(int i, int i2, float f, int i3) {
+        if (i != 1) {
+            ji6.l("Unknown language.");
+            throw null;
+        }
+        this.a = i2;
+        this.b = f;
+        this.c = i3;
     }
 
-    @Override // poh
-    public final void a(rz rzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((poh) obj).a(rzVar);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        wwh.s(parcel, r);
     }
 }

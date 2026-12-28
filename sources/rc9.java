@@ -1,46 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class rc9 implements ic7 {
-    public final bc3 a;
-    public final yb8 b;
-    public final s63 c;
-    public final jgg d;
-    public final int e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rc9 extends ImageReceiver {
+    public final /* synthetic */ byte Q1;
 
-    public rc9(bc3 bc3Var, pg3 pg3Var) {
-        yb8 yb8Var = new yb8(pg3Var, (byte) 25);
-        s63 s63Var = new s63((byte) 3);
-        jgg jggVar = new jgg();
-        this.a = bc3Var;
-        this.b = yb8Var;
-        this.c = s63Var;
-        this.d = jggVar;
-        this.e = TLObject.FLAG_20;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rc9(View view, byte b) {
+        super(view);
+        this.Q1 = b;
     }
 
-    @Override // ic7
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final sc9 d(x57 x57Var) {
-        x57Var.b.getClass();
-        return new sc9(x57Var, this.a, this.b, this.c.q(x57Var), this.d, this.e, null);
-    }
-
-    @Override // ic7
-    public final ic7 a() {
-        return this;
-    }
-
-    @Override // ic7
-    public final ic7 c() {
-        return this;
-    }
-
-    @Override // ic7
-    public final ic7 b(nch nchVar) {
-        return this;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.Q1) {
+            case 0:
+                if (drawable instanceof pa9) {
+                    ((pa9) drawable).J(0, false, true);
+                }
+                return super.f0(drawable, str, i, z, i2);
+            default:
+                boolean f0 = super.f0(drawable, str, i, z, i2);
+                if (f0 && (drawable instanceof pa9)) {
+                    pa9 pa9Var = (pa9) drawable;
+                    pa9Var.J(0, false, true);
+                    pa9Var.stop();
+                }
+                return f0;
+        }
     }
 }

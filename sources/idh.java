@@ -1,21 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class idh {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public /* synthetic */ idh(mzg mzgVar) {
-        this.a = mzgVar.a;
-        this.b = mzgVar.b;
-        this.c = mzgVar.c;
-        this.d = mzgVar.d;
-        this.e = mzgVar.e;
-        this.f = mzgVar.f;
+public abstract class idh {
+    public static final ek2 a(uga ugaVar) {
+        ugaVar.getClass();
+        if (ugaVar instanceof vga) {
+            return a(((vga) ugaVar).a);
+        }
+        return null;
     }
 }

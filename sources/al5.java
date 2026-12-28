@@ -1,106 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.os.Build;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class al5 extends Dialog {
-    public final dd a;
-    public final wb b;
-    public Bitmap c;
-    public Paint d;
-    public BitmapShader e;
-    public final Matrix f;
-    public float h;
-    public ValueAnimator n;
-    public boolean r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class al5 {
+    private static volatile Choreographer choreographer;
 
-    public al5(LaunchActivity launchActivity, wb wbVar) {
-        super(launchActivity, R.style.TransparentDialog);
-        this.f = new Matrix();
-        this.b = wbVar;
-        wbVar.setVisibility(4);
-        an.n2(new de5((Object) this, (Object) wbVar, (byte) 9), 14.0f);
-        dd ddVar = new dd(this, launchActivity, wbVar);
-        this.a = ddVar;
-        ddVar.setOnClickListener(new s75(this, (byte) 2));
-    }
-
-    public final void a(float f, zk5 zk5Var) {
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.n = null;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.n = ofFloat;
-        ofFloat.addUpdateListener(new fh4((Object) this, (byte) 18));
-        this.n.addListener(new ct4(this, f, zk5Var, (byte) 1));
-        this.n.setDuration(420L);
-        this.n.setInterpolator(c93.h);
-        this.n.start();
-    }
-
-    public final /* synthetic */ void b() {
-        super.dismiss();
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        a(0.0f, new zk5(this, (byte) 0));
+    static {
+        Object im9Var;
         try {
-            WindowManager.LayoutParams attributes = getWindow().getAttributes();
-            attributes.flags |= 16;
-            getWindow().setAttributes(attributes);
-        } catch (Exception e) {
-            lk4.g(e, true);
+            im9Var = new zk5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            im9Var = new im9(th);
+        }
+        if (im9Var instanceof im9) {
+            im9Var = null;
         }
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = q28.D1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.softInputMode = 48;
-        attributes.flags = (-2013069056) | i;
-        boolean z = z31.a;
-        attributes.flags = i | (-2013060864);
-        an.j2();
-        attributes.flags |= 1152;
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT < 28) {
+            try {
+                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+            } catch (NoSuchMethodException unused) {
+                return new Handler(looper);
+            }
         }
-        window.setAttributes(attributes);
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        a(1.0f, null);
-        an.i3(new zk5(this, (byte) 1), 16L);
+        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        invoke.getClass();
+        return (Handler) invoke;
     }
 }

@@ -1,80 +1,133 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.app.BroadcastOptions;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class gy9 implements xz9 {
-    public final /* synthetic */ ed7 a;
-    public final /* synthetic */ jn0 b;
-    public final /* synthetic */ uy9 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class gy9 {
+    public static int h;
+    public static PendingIntent i;
+    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
+    public final Context b;
+    public final zii c;
+    public final ScheduledThreadPoolExecutor d;
+    public Messenger f;
+    public mpg g;
+    public final wta a = new wta(0);
+    public final Messenger e = new Messenger(new pji(this, Looper.getMainLooper()));
 
-    public gy9(uy9 uy9Var, ed7 ed7Var, jn0 jn0Var) {
-        this.c = uy9Var;
-        this.a = ed7Var;
-        this.b = jn0Var;
+    public gy9(Context context) {
+        this.b = context;
+        this.c = new zii(context);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new zy7("fcm-rpc-timeout-executor"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = scheduledThreadPoolExecutor;
     }
 
-    @Override // xz9
-    public final void a() {
-        ed7 ed7Var = this.a;
-        ed7Var.a = (byte) 3;
-        uy9 uy9Var = this.c;
-        uy9Var.k4.remove(ed7Var);
-        ArrayList arrayList = uy9Var.w3;
-        int indexOf = arrayList.indexOf(this.b);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-            uy9Var.j3.O(true);
+    public static synchronized void a(Context context, Intent intent) {
+        synchronized (gy9.class) {
+            PendingIntent pendingIntent = i;
+            if (pendingIntent == null) {
+                Intent intent2 = new Intent();
+                intent2.setPackage("com.google.example.invalidpackage");
+                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, gdi.a);
+                i = pendingIntent;
+            }
+            intent.putExtra("app", pendingIntent);
         }
-        uy9Var.s3.onContentChanged();
     }
 
-    @Override // xz9
-    public final void f(TLRPC.Document document) {
-        ed7 ed7Var = this.a;
-        ed7Var.h = document;
-        ed7Var.i = document;
-        ed7Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockAudio) {
-            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+    public static synchronized String c() {
+        String num;
+        synchronized (gy9.class) {
+            int i2 = h;
+            h = i2 + 1;
+            num = Integer.toString(i2);
         }
-        uy9 uy9Var = this.c;
-        uy9Var.k4.remove(ed7Var);
-        uy9Var.j3.O(false);
-        uy9Var.s3.onContentChanged();
+        return num;
     }
 
-    @Override // xz9
-    public final void g(float f) {
-        this.a.f = f;
-        jn0 jn0Var = this.b;
-        uy9 uy9Var = this.c;
-        View L1 = uy9Var.L1(jn0Var);
-        if (L1 instanceof fv9) {
-            ((fv9) L1).o(false);
-            L1.invalidate();
+    public final void b(String str, Bundle bundle) {
+        wta wtaVar = this.a;
+        synchronized (wtaVar) {
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) wtaVar.remove(str);
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(bundle);
+                return;
+            }
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
+            sb.append("Missing callback for ");
+            sb.append(str);
+            Log.w("Rpc", sb.toString());
         }
-        uy9Var.s3.onContentChanged();
     }
 
-    @Override // xz9
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override // xz9
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // xz9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // xz9
-    public final void b(int i, int i2) {
+    public final Task d(Bundle bundle) {
+        String c = c();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        wta wtaVar = this.a;
+        synchronized (wtaVar) {
+            wtaVar.put(c, taskCompletionSource);
+        }
+        Intent intent = new Intent();
+        intent.setPackage("com.google.android.gms");
+        byte b = 2;
+        if (this.c.a() == 2) {
+            intent.setAction("com.google.iid.TOKEN_REQUEST");
+        } else {
+            intent.setAction("com.google.android.c2dm.intent.REGISTER");
+        }
+        intent.putExtras(bundle);
+        a(this.b, intent);
+        intent.putExtra("kid", ss6.q("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        }
+        intent.putExtra("google.messenger", this.e);
+        if (this.f != null || this.g != null) {
+            Message obtain = Message.obtain();
+            obtain.obj = intent;
+            try {
+                Messenger messenger = this.f;
+                if (messenger != null) {
+                    messenger.send(obtain);
+                } else {
+                    this.g.a.send(obtain);
+                }
+            } catch (RemoteException unused) {
+                if (Log.isLoggable("Rpc", 3)) {
+                    Log.d("Rpc", "Messenger failed, fallback to startService");
+                }
+            }
+            taskCompletionSource.getTask().addOnCompleteListener(cs3.d, new y7g((byte) 0, this, this.d.schedule(new u5g(taskCompletionSource, b), 30L, TimeUnit.SECONDS), c));
+            return taskCompletionSource.getTask();
+        }
+        int a = this.c.a();
+        Context context = this.b;
+        if (a != 2) {
+            context.startService(intent);
+        } else if (Build.VERSION.SDK_INT < 34) {
+            context.sendBroadcast(intent);
+        } else {
+            context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
+        }
+        taskCompletionSource.getTask().addOnCompleteListener(cs3.d, new y7g((byte) 0, this, this.d.schedule(new u5g(taskCompletionSource, b), 30L, TimeUnit.SECONDS), c));
+        return taskCompletionSource.getTask();
     }
 }

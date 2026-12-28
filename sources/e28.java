@@ -1,395 +1,221 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PasskeysActivity;
-import org.telegram.ui.p;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e28 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class e28 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public /* synthetic */ e28(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public e28(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:106:0x01d2  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x01e0  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x0179  */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0160  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0188  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x019d A[LOOP:1: B:93:0x0197->B:95:0x019d, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x01b3  */
-    @Override // java.lang.Runnable
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
+    public static e28 c(TL_wallet.walletTransaction wallettransaction) {
         int i;
-        eqd Q0;
-        String[] strArr;
-        SparseIntArray T0;
-        int[] iArr;
-        int i2;
-        dqd i3;
-        qj8 qj8Var;
-        boolean z;
-        Drawable drawable;
-        int i4;
+        long j;
+        TL_wallet.nftItem nftitem;
+        if (wallettransaction == null) {
+            return null;
+        }
+        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+        if (!(walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnchainGift)) {
+            return null;
+        }
+        TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = ((TL_wallet.walletTransactionPeerOnchainGift) walletTransactionPeer).action;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionBuy) {
+            long j2 = wallettransaction.amount;
+            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
+            long abs = Math.abs(j2);
+            if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
+                TL_stars.StarGift starGift = nftitem.gift;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    i = d28.h((TL_stars.TL_starGiftUnique) starGift);
+                    if (i > 0 || i >= 10000) {
+                        j = 0;
+                    } else {
+                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
+                        j = abs - wallettransaction.amount;
+                    }
+                    return new e28(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749403 : 2131749395);
+                }
+            }
+            i = -1;
+            if (i > 0) {
+            }
+            j = 0;
+            return new e28(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749403 : 2131749395);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionChangePrice) {
+            TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = (TL_wallet.walletOnchainGiftActionChangePrice) walletOnchainGiftAction;
+            boolean hasOldPrice = walletonchaingiftactionchangeprice.hasOldPrice();
+            long j3 = wallettransaction.amount;
+            if (!hasOldPrice) {
+                return new e28(3, R.drawable.wallet_transaction_out, false, -1, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+            }
+            e28 e28Var = new e28(9, R.drawable.wallet_transaction_reprice, true, 0, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+            e28Var.i = walletonchaingiftactionchangeprice.old_price;
+            return e28Var;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionDelist) {
+            return new e28(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
+            long j4 = wallettransaction.amount;
+            return new e28(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742462);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
+            boolean z = walletonchaingiftactionofferaccept.buyer;
+            long j5 = wallettransaction.amount;
+            if (z) {
+                return new e28(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price + walletonchaingiftactionofferaccept.service_fee), walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749395);
+            }
+            return new e28(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749403);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = (TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction;
+            e28 d = d(6, wallettransaction, walletonchaingiftactionoffercancel.refund_amount, walletonchaingiftactionoffercancel.price, walletonchaingiftactionoffercancel.fine, walletonchaingiftactionoffercancel.counterparty_address);
+            d.k = (walletonchaingiftactionoffercancel.flags & 4) != 0;
+            return d;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            TL_wallet.walletOnchainGiftActionOfferDecline walletonchaingiftactionofferdecline = (TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction;
+            return d(7, wallettransaction, walletonchaingiftactionofferdecline.refund_amount, walletonchaingiftactionofferdecline.price, 0L, walletonchaingiftactionofferdecline.counterparty_address);
+        }
+        if (!(walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire)) {
+            return null;
+        }
+        TL_wallet.walletOnchainGiftActionOfferExpire walletonchaingiftactionofferexpire = (TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction;
+        return d(8, wallettransaction, walletonchaingiftactionofferexpire.refund_amount, walletonchaingiftactionofferexpire.price, 0L, walletonchaingiftactionofferexpire.counterparty_address);
+    }
+
+    public static e28 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4 = wallettransaction.amount;
+        return new e28(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742462);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return s7b.j1(true, ki6.a0(null, null, i, "⭐️ " + c.u(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
         byte b = this.a;
-        Object obj = this.b;
+        long j = this.e;
+        long j2 = this.f;
         switch (b) {
             case 0:
-                try {
-                    a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
-                    break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
                 }
+                return f(2131742503, j2);
             case 1:
-                ((NotificationsSettingsActivity) obj).I0();
-                break;
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742492, j2);
             case 2:
-                q28.f(((d58) obj).a).k(45, new Object[0]);
-                break;
+                return f(2131742502, Math.abs(j));
             case 3:
-                ((zb2) obj).V();
-                break;
+                return j2 != 0 ? f(2131742496, j2) : ki6.M0(2131742497, null);
             case 4:
-                ((OldVideoPlayerRewinder) obj).lambda$incrementRewindCount$0();
-                break;
+                return ki6.M0(2131742495, null);
             case 5:
-                ((z88) obj).run();
-                break;
+                return ki6.M0(2131742498, null);
             case 6:
-                EditTextBoldCursor editTextBoldCursor = ((c98) obj).m1;
-                editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
-                break;
+                return ki6.M0(2131742501, null);
             case 7:
-                j98 j98Var = (j98) obj;
-                j98Var.a.j3.O(true);
-                j98Var.i0(true);
-                break;
+                return ki6.M0(2131742500, null);
             case 8:
-                ((la8) obj).c();
-                break;
+                return ki6.M0(2131742499, null);
             case 9:
-                d79 d79Var = ((bd8) obj).b.a;
-                if (d79Var != null) {
-                    d79Var.n2();
-                    break;
-                }
-                break;
-            case 10:
-                cd8 cd8Var = ((bd8) obj).b;
-                if (cd8Var.d == null) {
-                    cd8Var.L = null;
-                    break;
-                } else {
-                    int currentColor = cd8Var.f.getCurrentColor();
-                    cd8Var.l(cd8Var.b, false, false);
-                    rz d = cd8Var.d(cd8Var.b, currentColor, new RectF(cd8Var.h));
-                    cd8Var.b();
-                    kua kuaVar = cd8Var.d;
-                    RectF rectF = new RectF();
-                    cd8Var.h = rectF;
-                    kuaVar.a(rectF);
-                    cd8Var.p(cd8Var.e(kuaVar, currentColor, new RectF(cd8Var.h)), false);
-                    cd8Var.p(d, false);
-                    cd8Var.e(kuaVar, currentColor, null);
-                    cd8Var.d = null;
-                    cd8Var.J = 0.0f;
-                    cd8Var.L = null;
-                    break;
-                }
-            case 11:
-                ((PasscodeActivity) ((es6) obj).n).D0();
-                break;
-            case 12:
-                try {
-                    ((oe8) obj).d.Q.performHapticFeedback(3, 2);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 13:
-                ((PasskeysActivity) obj).i0();
-                break;
-            case 14:
-                ((cg8) obj).a.finishFragment();
-                break;
-            case 15:
-                dl.u0(((hg8) obj).e.getParentActivity(), oo6.M0(2131743269, null), true);
-                break;
-            case 16:
-                double currentTimeMillis = System.currentTimeMillis();
-                ng8 ng8Var = (ng8) ((t34) obj).b;
-                double d2 = currentTimeMillis - ng8Var.K;
-                ng8Var.K = currentTimeMillis;
-                int i5 = (int) (ng8Var.I - d2);
-                ng8Var.I = i5;
-                if (i5 <= 1000) {
-                    ng8Var.r.setVisibility(0);
-                    ng8Var.n.setVisibility(8);
-                    ng8Var.q();
-                    break;
-                }
-                break;
-            case 17:
-                mg8 mg8Var = (mg8) obj;
-                ng8 ng8Var2 = mg8Var.a;
-                int i6 = ng8Var2.H;
-                og8 og8Var = ng8Var2.s;
-                ac acVar = ng8Var2.n;
-                if (i6 >= 1000) {
-                    int i7 = i6 / 1000;
-                    int i8 = i7 / 60;
-                    int i9 = i7 - (i8 * 60);
-                    int i10 = ng8Var2.Q;
-                    if (i10 == 4 || i10 == 3) {
-                        acVar.setText(oo6.a0("CallText", null, 2131752544, Integer.valueOf(i8), Integer.valueOf(i9)));
-                    } else if (i10 == 2) {
-                        acVar.setText(oo6.a0("SmsText", null, 2131744822, Integer.valueOf(i8), Integer.valueOf(i9)));
-                    }
-                    if (og8Var != null) {
-                        og8Var.c = 1.0f - (ng8Var2.H / ng8Var2.T);
-                        og8Var.invalidate();
-                        break;
-                    }
-                } else {
-                    if (og8Var != null) {
-                        og8Var.c = 1.0f;
-                        og8Var.invalidate();
-                    }
-                    ng8Var2.r();
-                    int i11 = ng8Var2.P;
-                    if (i11 == 3) {
-                        an.C3(false);
-                        q28.e().n(ng8Var2, q28.q4);
-                        ng8Var2.M = false;
-                        ng8Var2.q();
-                        ng8Var2.s();
-                        break;
-                    } else if (i11 == 2 || i11 == 4) {
-                        int i12 = ng8Var2.Q;
-                        if (i12 == 4) {
-                            acVar.setText(oo6.M0(2131752540, null));
-                        } else if (i12 == 2) {
-                            acVar.setText(oo6.M0(2131745133, null));
-                        } else if (i12 == 3) {
-                            an.D3(false);
-                            q28.e().n(ng8Var2, q28.p4);
-                            ng8Var2.M = false;
-                            ng8Var2.q();
-                            ng8Var2.s();
-                            break;
-                        }
-                        ng8Var2.o();
-                        lvc lvcVar = new lvc();
-                        lvcVar.phone_number = ng8Var2.a;
-                        lvcVar.phone_code_hash = ng8Var2.b;
-                        i = ((e) ng8Var2.U).currentAccount;
-                        ConnectionsManager.getInstance(i).sendRequest(lvcVar, new jk5(mg8Var, (byte) 16), 2);
-                        break;
-                    }
-                }
-                break;
-            case 18:
-                f31.u(((di8) obj).c.getParentActivity(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
-            case 19:
-                p pVar = (p) ((jc5) obj).b;
-                pVar.q0();
-                pVar.V0(true, false);
-                pVar.R0(false);
-                break;
-            case 20:
-                f31.u(((di8) obj).c.getParentActivity(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
-            case 21:
-                xj8 xj8Var = (xj8) obj;
-                xj8Var.W = !xj8Var.W;
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                String str = "Blue";
-                String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                if (fqd.Q0(string) == null || fqd.Q0(string).o()) {
-                    string = "Blue";
-                }
-                String str2 = "Dark Blue";
-                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                if (fqd.Q0(string2) == null || !fqd.Q0(string2).o()) {
-                    string2 = "Dark Blue";
-                }
-                eqd eqdVar = fqd.I;
-                if (string.equals(string2)) {
-                    if (eqdVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                        str2 = string2;
-                        Q0 = !xj8Var.W ? fqd.Q0(str2) : fqd.Q0(str);
-                        xj8Var.w.clear();
-                        strArr = new String[1];
-                        String str3 = Q0.d;
-                        T0 = str3 == null ? fqd.T0(null, str3, strArr) : fqd.T0(new File(Q0.b), null, strArr);
-                        iArr = fqd.Zl;
-                        if (iArr != null) {
-                            for (int i13 = 0; i13 < iArr.length; i13++) {
-                                xj8Var.w.put(i13, iArr[i13]);
-                            }
-                        }
-                        for (i2 = 0; i2 < T0.size(); i2++) {
-                            xj8Var.w.put(T0.keyAt(i2), T0.valueAt(i2));
-                        }
-                        i3 = Q0.i(false);
-                        if (i3 != null) {
-                            i3.d(T0, xj8Var.w);
-                        }
-                        qj8Var = xj8Var.h;
-                        if (qj8Var != null && qj8Var.w != null) {
-                            iq2 G = fqd.G(Q0, xj8Var.w, strArr[0], 0, true);
-                            lj8 lj8Var = xj8Var.h.w;
-                            drawable = (BitmapDrawable) G.c;
-                            if (drawable == null) {
-                                drawable = (Drawable) G.b;
-                            }
-                            lj8Var.setOverrideBackground(drawable);
-                        }
-                        z = xj8Var.W;
-                        if (xj8Var.e0 != z) {
-                            xj8Var.e0 = z;
-                            qi9 qi9Var = xj8Var.X;
-                            qi9Var.L(z ? qi9Var.e[0] : 0);
-                            qi9 qi9Var2 = xj8Var.X;
-                            if (qi9Var2 != null) {
-                                qi9Var2.start();
-                            }
-                        }
-                        xj8Var.R0();
-                        break;
-                    }
-                } else {
-                    str2 = string2;
-                }
-                str = string;
-                if (!xj8Var.W) {
-                }
-                xj8Var.w.clear();
-                strArr = new String[1];
-                String str32 = Q0.d;
-                if (str32 == null) {
-                }
-                iArr = fqd.Zl;
-                if (iArr != null) {
-                }
-                while (i2 < T0.size()) {
-                }
-                i3 = Q0.i(false);
-                if (i3 != null) {
-                }
-                qj8Var = xj8Var.h;
-                if (qj8Var != null) {
-                    iq2 G2 = fqd.G(Q0, xj8Var.w, strArr[0], 0, true);
-                    lj8 lj8Var2 = xj8Var.h.w;
-                    drawable = (BitmapDrawable) G2.c;
-                    if (drawable == null) {
-                    }
-                    lj8Var2.setOverrideBackground(drawable);
-                }
-                z = xj8Var.W;
-                if (xj8Var.e0 != z) {
-                }
-                xj8Var.R0();
-                break;
-            case 22:
-                oj8 oj8Var = (oj8) obj;
-                qj8 qj8Var2 = oj8Var.c;
-                wj8 wj8Var = qj8Var2.I;
-                xj8 xj8Var2 = qj8Var2.t0;
-                if (wj8Var != null && qj8Var2.P.size() > 1) {
-                    wj8Var.a(1, true);
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) qj8Var2.Q.get(1);
-                    qj8Var2.O = starGift;
-                    kt9 kt9Var = qj8Var2.N;
-                    if (starGift == null) {
-                        if (kt9Var != null) {
-                            kt9Var.i();
-                            qj8Var2.N = null;
-                        }
-                    } else if (kt9Var == null || !kt9Var.k(starGift.id)) {
-                        i4 = ((e) xj8Var2).currentAccount;
-                        kt9 kt9Var2 = new kt9(i4, qj8Var2.O.id, new sh7(oj8Var, (byte) 13));
-                        kt9Var2.x = true;
-                        qj8Var2.N = kt9Var2;
-                        kt9Var2.q(false);
-                    }
-                    qj8Var2.e();
-                    (xj8Var2.M.getCurrentPosition() == 1 ? xj8Var2.n : xj8Var2.h).d();
-                    break;
-                }
-                break;
-            case 23:
-                ((jl8) obj).a.E0();
-                break;
-            case 24:
-                fm8 fm8Var = ((ml8) obj).y;
-                bm8 bm8Var = fm8Var.u1;
-                if (bm8Var != null) {
-                    if (!fm8Var.x1 && !fm8Var.y1 && !fm8Var.z1) {
-                        gvb gvbVar = ((xub) bm8Var).d;
-                        if (!gvbVar.r0.getCurrentPeerView().T0(true) && !gvbVar.r0.E(true)) {
-                            gvbVar.o(true);
-                            break;
-                        }
-                    } else if (fm8Var.s1.e) {
-                        ((fvb) fm8Var.q2.c).loopBack();
-                        break;
-                    } else {
-                        fm8Var.A0 = 0L;
-                        break;
-                    }
-                }
-                break;
-            case 25:
-                ((nm8) obj).m1.start();
-                break;
-            case 26:
-                ((un8) obj).a.invalidate();
-                break;
-            case 27:
-                co4 co4Var = ((oo8) obj).c.p0;
-                if (co4Var != null) {
-                    co4Var.b(false, true, false);
-                    break;
-                }
-                break;
-            case 28:
-                qo8 qo8Var = (qo8) obj;
-                qo8Var.r = false;
-                qo8Var.invalidate();
-                break;
+                return f(2131742494, j2);
             default:
-                bp8 bp8Var = (bp8) ((yo0) obj).c;
-                bp8Var.o0(bp8Var.T.getSearchField());
-                break;
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return ki6.M0(2131742489, null);
+            case 1:
+                return ki6.M0(2131742486, null);
+            case 2:
+                return ki6.M0(2131742491, null);
+            case 3:
+                return ki6.M0(2131742488, null);
+            case 4:
+                return ki6.M0(2131742487, null);
+            case 5:
+                return ki6.M0(2131742498, null);
+            case 6:
+                return ki6.M0(2131742501, null);
+            case 7:
+                return ki6.M0(2131742500, null);
+            case 8:
+                return ki6.M0(2131742499, null);
+            case 9:
+                return ki6.M0(2131742490, null);
+            default:
+                return "";
         }
     }
 }

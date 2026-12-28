@@ -10,42 +10,42 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.common.PlayCoreDialogWrapperActivity;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-final class as extends abf {
+final class as extends z2g {
     final TaskCompletionSource a;
-    final s9f b;
-    private final bbf c;
+    final r1g b;
+    private final a3g c;
     private final String d;
     private final k e;
     private final Activity f;
 
-    public as(Context context, k kVar, Activity activity, TaskCompletionSource taskCompletionSource, s9f s9fVar) {
+    public as(Context context, k kVar, Activity activity, TaskCompletionSource taskCompletionSource, r1g r1gVar) {
         super("com.google.android.play.core.integrity.protocol.IRequestDialogCallback");
-        this.c = new bbf("RequestDialogCallbackImpl");
+        this.c = new a3g("RequestDialogCallbackImpl");
         this.d = context.getPackageName();
         this.e = kVar;
         this.a = taskCompletionSource;
         this.f = activity;
-        this.b = s9fVar;
+        this.b = r1gVar;
     }
 
-    @Override // abf
+    @Override // z2g
     public final void b(Bundle bundle) {
         this.b.d(this.a);
         this.c.b("onRequestDialog(%s)", this.d);
-        aq a = this.e.a(bundle);
+        np a = this.e.a(bundle);
         if (a != null) {
             this.a.trySetException(a);
             return;
         }
         PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("dialog.intent");
         if (pendingIntent == null) {
-            bbf bbfVar = this.c;
+            a3g a3gVar = this.c;
             Object[] objArr = {this.d};
-            bbfVar.getClass();
+            a3gVar.getClass();
             if (Log.isLoggable("PlayCore", 6)) {
-                Log.e("PlayCore", bbf.d(bbfVar.a, "onRequestDialog(%s): got null dialog intent", objArr));
+                Log.e("PlayCore", a3g.d(a3gVar.a, "onRequestDialog(%s): got null dialog intent", objArr));
             }
             this.a.trySetResult(0);
             return;
@@ -54,11 +54,11 @@ final class as extends abf {
         intent.putExtra("confirmation_intent", pendingIntent);
         intent.setFlags(TLObject.FLAG_29);
         intent.putExtra("result_receiver", new ar(this, this.b.a()));
-        bbf bbfVar2 = this.c;
+        a3g a3gVar2 = this.c;
         Object[] objArr2 = new Object[0];
-        bbfVar2.getClass();
+        a3gVar2.getClass();
         if (Log.isLoggable("PlayCore", 3)) {
-            Log.d("PlayCore", bbf.d(bbfVar2.a, "Starting dialog intent...", objArr2));
+            Log.d("PlayCore", a3g.d(a3gVar2.a, "Starting dialog intent...", objArr2));
         }
         this.f.startActivityForResult(intent, 0);
     }

@@ -1,48 +1,28 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.WallpapersListActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y9e implements dn9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class y9e extends TLMethod {
+    public String title;
 
-    public /* synthetic */ y9e(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (jhd) TLObject.TLdeserialize("stickers.suggestedShortName", -2046910401 != i ? null : new jhd(), inputSerializedData, i, z);
     }
 
-    @Override // dn9
-    public final void e(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((TwoStepVerificationActivity) obj).s0(i);
-                break;
-            case 1:
-                ((WallpapersListActivity) obj).L0(i);
-                break;
-            default:
-                u1f u1fVar = (u1f) obj;
-                String M0 = oo6.M0(2131753692, null);
-                StringBuilder l = w50.l(M0, " ");
-                String[] strArr = WallpapersListActivity.n0;
-                l.append(oo6.M0(WallpapersListActivity.o0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(l.toString());
-                spannableString.setSpan(new ForegroundColorSpan(fqd.v0(null, fqd.v8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = u1fVar.I;
-                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.N.setSearchFieldHint(null);
-                wallpapersListActivity.N.P("", true);
-                u1fVar.n = strArr[i];
-                u1fVar.E("", true);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stickers.suggestShortName";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1303364867);
+        outputSerializedData.writeString(this.title);
     }
 }

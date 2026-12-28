@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 final class s {
-    private final faf a;
-    private final faf b;
-    private final faf c;
-    private final faf d;
-    private final faf e;
+    private final e2g a;
+    private final e2g b;
+    private final e2g c;
+    private final e2g d;
+    private final e2g e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            j9f.i("instance cannot be null");
+            i1g.h("instance cannot be null");
             throw null;
         }
-        rq4 rq4Var = new rq4(context);
-        this.a = rq4Var;
+        sl0 sl0Var = new sl0(context, false);
+        this.a = sl0Var;
         adVar = ac.a;
-        baf b = baf.b(adVar);
+        a2g b = a2g.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(rq4Var, mVar);
+        au auVar = new au(sl0Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        baf b2 = baf.b(new al(rq4Var, b, auVar, mVar2));
+        a2g b2 = a2g.b(new al(sl0Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = baf.b(new ab(b2));
+        this.e = a2g.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

@@ -1,34 +1,43 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vb8 implements m8, age {
-    public final /* synthetic */ sc8 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vb8 extends xb8 {
+    public int K;
+    public final /* synthetic */ uc8 L;
 
-    public /* synthetic */ vb8(sc8 sc8Var) {
-        this.a = sc8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb8(uc8 uc8Var, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.L = uc8Var;
+        this.K = 0;
     }
 
-    @Override // age
-    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
-        sc8 sc8Var = this.a;
-        sc8Var.V1 = true;
-        lc8 e0 = sc8Var.e0(obj, document);
-        if (bool.booleanValue()) {
-            e0.setScale(1.5f);
+    @Override // xb8
+    public final void a() {
+        uc8 uc8Var = this.L;
+        if (uc8Var.getParentActivity() != null) {
+            nm.p3(uc8Var.getParentActivity(), uc8Var.isLightStatusBar());
         }
-        sc8Var.U(e0);
-    }
-
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        sc8 sc8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (sc8Var = this.a).n1) != null && o8Var.isShowing()) {
-            sc8Var.n1.d(true);
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.K != actionBarButtonColor) {
+            ImageView imageView = uc8Var.N;
+            if (imageView != null) {
+                this.K = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = uc8Var.O;
+            if (imageView2 != null) {
+                this.K = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
         }
+        uc8Var.S0();
+        uc8Var.L0();
     }
 }

@@ -1,31 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class g3h {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final wrh e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class g3h extends oph {
+    private static final g3h zzd;
+    private static volatile eyh zze;
+    private mrh zzc = wyh.d;
 
-    public /* synthetic */ g3h(u2h u2hVar) {
-        this.a = u2hVar.a;
-        this.b = u2hVar.b;
-        this.c = u2hVar.c;
-        this.d = u2hVar.d;
-        this.e = (wrh) u2hVar.k;
-        this.f = u2hVar.e;
-        this.g = u2hVar.f;
-        this.h = u2hVar.g;
-        this.i = u2hVar.h;
-        this.j = u2hVar.i;
-        this.k = u2hVar.j;
+    static {
+        g3h g3hVar = new g3h();
+        zzd = g3hVar;
+        oph.g(g3h.class, g3hVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [eyh, java.lang.Object] */
+    @Override // oph
+    public final Object d(int i) {
+        eyh eyhVar;
+        switch (p4h.a[i - 1]) {
+            case 1:
+                return new g3h();
+            case 2:
+                return new d3h(zzd);
+            case 3:
+                return new tyh(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", y3h.class});
+            case 4:
+                return zzd;
+            case 5:
+                eyh eyhVar2 = zze;
+                if (eyhVar2 != null) {
+                    return eyhVar2;
+                }
+                synchronized (g3h.class) {
+                    eyh eyhVar3 = zze;
+                    eyhVar = eyhVar3;
+                    if (eyhVar3 == null) {
+                        ?? jphVar = new jph();
+                        zze = jphVar;
+                        eyhVar = jphVar;
+                    }
+                }
+                return eyhVar;
+            case 6:
+                return (byte) 1;
+            default:
+                i1g.a();
+            case 7:
+                return null;
+        }
     }
 }

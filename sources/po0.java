@@ -1,131 +1,46 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class po0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Object f;
-    public EGLContext g;
-    public final Object h;
-    public int i;
-    public aub j;
-    public Object k;
-    public Object l;
-    public uo0 m;
-    public final xk0 n;
-    public Bitmap o;
-    public int p;
+public final /* synthetic */ class po0 implements sy7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Calendar c;
+    public final /* synthetic */ int d;
 
-    public po0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new xk0(0, new f00(this, (byte) 16));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
+    public /* synthetic */ po0(long j, Calendar calendar, int i, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
+    }
+
+    @Override // sy7
+    public final String b(int i) {
+        byte b = this.a;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return ki6.M0(2131748170, "MessageScheduleToday");
                 }
-            }
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                return calendar.get(1) == i2 ? ki6.D0().v0().format(j2) : ki6.D0().x0().format(j2);
+            default:
+                if (i == 0) {
+                    return ki6.M0(2131748170, null);
+                }
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) != i2) {
+                    return ki6.D0().x0().format(j3);
+                }
+                return ki6.D0().z0().format(j3) + " " + ki6.D0().v0().format(j3);
         }
-        view.addOnAttachStateChangeListener(new ke(this, (byte) 3));
-    }
-
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
-        }
-    }
-
-    public final Bitmap b() {
-        Bitmap bitmap;
-        uo0 uo0Var = this.m;
-        if (uo0Var == null) {
-            return this.o;
-        }
-        synchronized (uo0Var.n) {
-            bitmap = !uo0Var.q ? null : uo0Var.p;
-        }
-        return bitmap == null ? this.o : bitmap;
-    }
-
-    public final boolean c() {
-        return this.l != null;
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((to0) obj).b.invalidate();
-        }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
-    }
-
-    public final void e() {
-        uo0 uo0Var = this.m;
-        if (uo0Var != null) {
-            synchronized (uo0Var.n) {
-                uo0Var.q = false;
-            }
-        }
-    }
-
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
-    }
-
-    public final void g(aub aubVar, Object obj) {
-        this.j = aubVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj == null || Build.VERSION.SDK_INT < 31) {
-            this.l = null;
-            return;
-        }
-        RenderNode renderNode = (RenderNode) obj;
-        RenderNode renderNode2 = new RenderNode("blurRenderNode");
-        renderNode2.setRenderEffect(RenderEffect.createBlurEffect(an.M(35.0f), an.M(35.0f), Shader.TileMode.CLAMP));
-        renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-        RecordingCanvas beginRecording = renderNode2.beginRecording();
-        beginRecording.drawColor(-14737633);
-        beginRecording.drawRenderNode(renderNode);
-        renderNode2.endRecording();
-        this.l = renderNode2;
     }
 }

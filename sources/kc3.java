@@ -1,9 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface kc3 {
-    Object a(j15 j15Var, p13 p13Var);
+import java.nio.ByteBuffer;
 
-    bv4 getData();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class kc3 {
+    public final long a;
+    public final long b;
+    public final Comparable c;
+
+    public kc3(long j, long j2, String str) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+    }
+
+    public kc3(ByteBuffer byteBuffer, long j, long j2) {
+        this.c = byteBuffer;
+        this.a = j;
+        this.b = j2;
+    }
 }

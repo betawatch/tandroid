@@ -1,133 +1,141 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.util.Log;
+import java.util.ArrayDeque;
 import java.util.Arrays;
-import java.util.List;
+import java.util.concurrent.Callable;
+import org.webrtc.EglBase;
+import org.webrtc.EglThread;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class i93 implements dxb {
-    public static final z71 c = new z71(new i61(3), dy7.b);
-    public final r06 a;
-    public final long[] b;
+public final /* synthetic */ class i93 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public i93(up9 up9Var) {
-        long j;
-        int i = up9Var.d;
-        long j2 = -9223372036854775807L;
-        int i2 = 0;
-        if (i == 1) {
-            uv4 listIterator = up9Var.listIterator(0);
-            Object next = listIterator.next();
-            if (listIterator.hasNext()) {
-                StringBuilder sb = new StringBuilder("expected one element but was: <");
-                sb.append(next);
-                while (i2 < 4 && listIterator.hasNext()) {
-                    sb.append(", ");
-                    sb.append(listIterator.next());
-                    i2++;
-                }
-                if (listIterator.hasNext()) {
-                    sb.append(", ...");
-                }
-                sb.append('>');
-                throw new IllegalArgumentException(sb.toString());
-            }
-            h93 h93Var = (h93) next;
-            long j3 = h93Var.b;
-            long j4 = h93Var.c;
-            long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            r06 r06Var = h93Var.a;
-            if (j4 == -9223372036854775807L) {
-                this.a = r06.u(r06Var);
-                this.b = new long[]{j5};
-                return;
-            } else {
-                uv4 uv4Var = r06.b;
-                this.a = r06.v(r06Var, up9.e);
-                this.b = new long[]{j5, j4 + j5};
-                return;
-            }
-        }
-        long[] jArr = new long[i << 1];
-        this.b = jArr;
-        Arrays.fill(jArr, Long.MAX_VALUE);
-        ArrayList arrayList = new ArrayList();
-        up9 x = r06.x(c, up9Var);
+    public /* synthetic */ i93(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        EglBase.EglConnection lambda$create$0;
+        String str;
+        ServiceInfo serviceInfo;
+        String str2;
+        String str3;
+        int i;
+        ComponentName startService;
+        int i2 = -1;
         int i3 = 0;
-        while (i2 < x.d) {
-            h93 h93Var2 = (h93) x.get(i2);
-            long j6 = h93Var2.b;
-            long j7 = h93Var2.c;
-            r06 r06Var2 = h93Var2.a;
-            j6 = j6 == j2 ? 0L : j6;
-            long j8 = j6 + j7;
-            if (i3 != 0) {
-                int i4 = i3 - 1;
-                long j9 = this.b[i4];
-                if (j9 >= j6) {
-                    if (j9 == j6 && ((r06) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, r06Var2);
-                        j = j2;
-                    } else {
-                        j = j2;
-                        flf.g("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
-                        this.b[i4] = j6;
-                        arrayList.set(i4, r06Var2);
+        switch (this.a) {
+            case 0:
+                j93 j93Var = (j93) this.b;
+                byte[] bArr = (byte[]) this.c;
+                return vz.h(bArr, bArr.length, j93Var.c, j93Var.d);
+            case 1:
+                j93 j93Var2 = (j93) this.b;
+                Uri uri = (Uri) this.c;
+                h93 createDataSource = j93Var2.b.createDataSource();
+                BitmapFactory.Options options = j93Var2.c;
+                int i4 = j93Var2.d;
+                try {
+                    n93 n93Var = new n93(0L, uri);
+                    zc3 zc3Var = (zc3) createDataSource;
+                    zc3Var.open(n93Var);
+                    byte[] bArr2 = new byte[1024];
+                    int i5 = 0;
+                    while (i3 != -1) {
+                        if (i5 == bArr2.length) {
+                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
+                        }
+                        i3 = zc3Var.read(bArr2, i5, bArr2.length - i5);
+                        if (i3 != -1) {
+                            i5 += i3;
+                        }
                     }
-                    if (j7 == j) {
-                        this.b[i3] = j8;
-                        arrayList.add(up9.e);
-                        i3++;
-                    }
-                    i2++;
-                    j2 = j;
+                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
+                    Bitmap h = vz.h(copyOf, copyOf.length, options, i4);
+                    zc3Var.close();
+                    return h;
+                } catch (Throwable th) {
+                    ((zc3) createDataSource).close();
+                    throw th;
                 }
-            }
-            j = j2;
-            this.b[i3] = j6;
-            arrayList.add(r06Var2);
-            i3++;
-            if (j7 == j) {
-            }
-            i2++;
-            j2 = j;
+            case 2:
+                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
+                return lambda$create$0;
+            default:
+                Context context = (Context) this.b;
+                Intent intent = (Intent) this.c;
+                fha r = fha.r();
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Starting service");
+                }
+                ((ArrayDeque) r.e).offer(intent);
+                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
+                intent2.setPackage(context.getPackageName());
+                synchronized (r) {
+                    str = (String) r.b;
+                    if (str == null) {
+                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
+                        str = null;
+                        if (resolveService == null || (serviceInfo = resolveService.serviceInfo) == null) {
+                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
+                        } else if (!context.getPackageName().equals(serviceInfo.packageName) || (str2 = serviceInfo.name) == null) {
+                            Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
+                        } else {
+                            if (str2.startsWith(".")) {
+                                str3 = context.getPackageName() + serviceInfo.name;
+                                r.b = str3;
+                            } else {
+                                str3 = serviceInfo.name;
+                                r.b = str3;
+                            }
+                            str = str3;
+                        }
+                    }
+                }
+                if (str != null) {
+                    if (Log.isLoggable("FirebaseMessaging", 3)) {
+                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
+                    }
+                    intent2.setClassName(context.getPackageName(), str);
+                }
+                try {
+                    if (r.x(context)) {
+                        startService = xfg.d(context, intent2);
+                    } else {
+                        startService = context.startService(intent2);
+                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
+                    }
+                    if (startService == null) {
+                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
+                        i2 = 404;
+                    }
+                } catch (IllegalStateException e) {
+                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
+                    i = 402;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                } catch (SecurityException e2) {
+                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
+                    i = 401;
+                    i2 = i;
+                    return Integer.valueOf(i2);
+                }
+                return Integer.valueOf(i2);
         }
-        this.a = r06.q(arrayList);
-    }
-
-    @Override // dxb
-    public final List C(long j) {
-        int f = ufe.f(this.b, j, false);
-        if (f != -1) {
-            return (r06) this.a.get(f);
-        }
-        uv4 uv4Var = r06.b;
-        return up9.e;
-    }
-
-    @Override // dxb
-    public final int Q() {
-        return this.a.size();
-    }
-
-    @Override // dxb
-    public final int d(long j) {
-        int b = ufe.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
-        }
-        return -1;
-    }
-
-    @Override // dxb
-    public final long u(int i) {
-        v2h.f(i < this.a.size());
-        return this.b[i];
     }
 }

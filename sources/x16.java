@@ -1,7 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface x16 {
-    void a(String str, cw6 cw6Var);
+public final class x16 extends x1 {
+    public final w16 a = new w16();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
+
+    public x16(int i) {
+        this.c = i;
+    }
+
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override // x1
+    public final void d() {
+        this.a.g = this.b.toString();
+    }
+
+    @Override // x1
+    public final im0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final km2 h(bt3 bt3Var) {
+        int i;
+        int i2 = bt3Var.e;
+        String str = bt3Var.a;
+        int length = str.length();
+        if (bt3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 >= length) {
+                    i = length - i2;
+                    break;
+                }
+                if ('$' != str.charAt(i3)) {
+                    i = i3 - i2;
+                    break;
+                }
+                i3++;
+            }
+            int i4 = this.c;
+            if (i == i4 && juh.b(' ', str, i2 + i4, length) == length) {
+                return new km2(-1, -1, true);
+            }
+        }
+        return km2.a(bt3Var.b);
+    }
 }

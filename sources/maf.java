@@ -1,32 +1,12 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class maf extends c4 {
-    public static final Parcelable.Creator<maf> CREATOR = new aa7((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
-
-    public maf(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        s4h.l(parcel, 2, this.b);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        s4h.s(parcel, r);
+public final /* synthetic */ class maf implements Callable {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        return Thread.currentThread();
     }
 }

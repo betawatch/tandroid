@@ -1,13 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class w8a {
-    public final String a;
-    public final String b;
-
-    public w8a(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface w8a {
 }

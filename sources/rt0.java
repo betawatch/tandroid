@@ -1,183 +1,147 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.app.Activity;
+import android.content.Context;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rt0 extends xq {
-    public final /* synthetic */ byte c;
+public final /* synthetic */ class rt0 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ rt0(Object obj, byte b) {
-        this.c = b;
-        this.d = obj;
+    public /* synthetic */ rt0(int i, ze zeVar, Context context, long j, wie wieVar, sv0 sv0Var, p pVar) {
+        this.b = i;
+        this.d = zeVar;
+        this.e = context;
+        this.c = j;
+        this.f = wieVar;
+        this.g = sv0Var;
+        this.h = pVar;
     }
 
-    @Override // xq
-    public final int i(int i) {
-        int i2;
-        hh7 hh7Var;
-        ch7 D7;
-        int i3;
-        zg7 e;
-        hh7 hh7Var2;
-        ch7 c;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        byte b = this.c;
-        Object obj = this.d;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        Object obj4 = this.f;
+        Object obj5 = this.d;
         switch (b) {
             case 0:
-                ((yt0) obj).n.getClass();
-                return 1;
+                nm.h3(new tt0(tLObject, this.b, (ze) obj5, (Context) obj3, this.c, (wie) obj4, (sv0) obj2, (p) obj));
+                break;
             case 1:
-                qx1 qx1Var = (qx1) obj;
-                yv1 yv1Var = qx1Var.H0;
-                int i9 = yv1Var.N;
-                if (i < i9 || i >= yv1Var.O || (i2 = i - i9) < 0 || i2 >= yv1Var.G().size() || (D7 = qx1Var.D7((hh7Var = (hh7) qx1Var.H0.G().get(i2)))) == null) {
-                    return 1000;
-                }
-                return D7.e(hh7Var).i;
+                nm.h3(new tt0(this.b, tL_error, (iu0) obj5, (y2c) obj3, (TwoStepVerificationActivity) obj4, (v00) obj2, (e) obj, this.c));
+                break;
             case 2:
-                q52 q52Var = (q52) obj;
-                int i10 = q52Var.N;
-                byte b2 = q52Var.Q;
-                return i10 + (i % b2 != b2 - 1 ? an.M(5.0f) : 0);
+                mg5 mg5Var = (mg5) obj5;
+                HashSet hashSet = (HashSet) obj3;
+                AtomicInteger atomicInteger = (AtomicInteger) obj4;
+                ne2 ne2Var = (ne2) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof ezc;
+                long j = this.c;
+                if (z) {
+                    ezc ezcVar = (ezc) tLObject;
+                    gj7.w1(mg5Var.a).f4(ezcVar, false);
+                    nm.h3(new ng2(mg5Var, ezcVar, j, (byte) 26));
+                } else {
+                    mg5Var.getClass();
+                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+                        hashSet.add(Long.valueOf(j));
+                    }
+                }
+                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
+                    nm.h3(new ke5((Object) mg5Var, (Object) hashSet, (Object) ne2Var, (Object) str, (byte) 0));
+                    break;
+                }
+                break;
             case 3:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                int d = chatAttachAlertPhotoLayout.V.d(i);
-                if (d == 2 || d == 7 || d == 8) {
-                    return chatAttachAlertPhotoLayout.U.J;
-                }
-                return 1;
-            case 4:
-                f34 f34Var = (f34) obj;
-                if (f34Var.Y.c.E(i) == null) {
-                    return f34Var.J;
-                }
-                f34Var.z1();
-                return f34Var.R.get(i);
-            case 5:
-                m34 m34Var = (m34) obj;
-                if (m34Var.c.d(i) != 2) {
-                    return m34Var.h;
-                }
-                return 1;
-            case 6:
-                o84 o84Var = (o84) obj;
-                i94 i94Var = o84Var.Y;
-                if (i == 0) {
-                    i94Var.r0.getClass();
-                }
-                un9 adapter = i94Var.l0.getAdapter();
-                n84 n84Var = i94Var.n0;
-                if (adapter == n84Var && n84Var.y.isEmpty()) {
-                    return o84Var.J;
-                }
-                i94Var.r0.getClass();
-                o84Var.z1();
-                return o84Var.R.get(i);
-            case 7:
-                return (i == 0 || i == 1 || i == ((b35) obj).f.b() - 1) ? 3 : 1;
-            case 8:
-                w85 w85Var = (w85) obj;
-                ve4 ve4Var = w85Var.b2;
-                kce kceVar = w85Var.S1;
-                if (kceVar == null || i == 0) {
-                    return ve4Var.J;
-                }
-                zae G = kceVar.G(i - 1);
-                return (G == null || (i3 = G.v) == -1) ? ve4Var.J : i3;
-            case 9:
-                kc8 kc8Var = (kc8) obj;
-                int size = (kc8Var.x0.size() - 1) - i;
-                ch7 ch7Var = kc8Var.y0;
-                if (ch7Var == null || size < 0 || size >= ch7Var.d.size() || (e = ch7Var.e((hh7) ch7Var.d.get(size))) == null) {
-                    return 1000;
-                }
-                return e.i;
-            case 10:
-                di7 di7Var = (di7) obj;
-                if (i < 0 || i >= di7Var.r.f.size() || (c = di7Var.c((hh7Var2 = (hh7) di7Var.r.f.get(i)))) == null) {
-                    return 1000;
-                }
-                return c.e(hh7Var2).i;
-            case 11:
-                hj7 hj7Var = (hj7) obj;
-                ArrayList arrayList = hj7Var.Q;
-                hh7 hh7Var3 = (hh7) arrayList.get((arrayList.size() - 1) - i);
-                ch7 j = hj7Var.j(hh7Var3);
-                if (j != null) {
-                    return j.e(hh7Var3).i;
-                }
-                return 1000;
-            case 12:
-                qj8 qj8Var = (qj8) obj;
-                return ((i < qj8Var.f0 || i >= qj8Var.g0) && (i < qj8Var.h0 || i >= qj8Var.i0)) ? 3 : 1;
-            case 13:
-                bp8 bp8Var = (bp8) obj;
-                if (bp8Var.P.d(i) == 1 || bp8Var.c0 || (bp8Var.N == null && TextUtils.isEmpty(bp8Var.w))) {
-                    return bp8Var.Q.J;
-                }
-                int i11 = bp8Var.V;
-                byte b3 = bp8Var.k0;
-                return i11 + (i % b3 != b3 - 1 ? an.M(2.0f) : 0);
-            case 14:
-                gg9 gg9Var = (gg9) obj;
-                if (gg9Var.e.d(i) == 0) {
-                    return gg9Var.r;
-                }
-                return 1;
-            case 15:
-                zae G2 = ((ut9) obj).g2.G(i - 1);
-                if (G2 == null || (i4 = G2.v) == -1) {
-                    return 3;
-                }
-                return i4;
-            case 16:
-                lja ljaVar = (lja) obj;
-                ve4 ve4Var2 = ljaVar.U1;
-                kce kceVar2 = ljaVar.a2;
-                if (kceVar2 == null) {
-                    return ve4Var2.J;
-                }
-                zae G3 = kceVar2.G(i - 1);
-                return (G3 == null || (i5 = G3.v) == -1) ? ve4Var2.J : i5;
-            case 17:
-                oja ojaVar = (oja) obj;
-                ve4 ve4Var3 = ojaVar.R1;
-                kce kceVar3 = ojaVar.X1;
-                if (kceVar3 == null) {
-                    return ve4Var3.J;
-                }
-                zae G4 = kceVar3.G(i - 1);
-                return (G4 == null || (i6 = G4.v) == -1) ? ve4Var3.J : i6;
-            case 18:
-                j9b j9bVar = (j9b) obj;
-                ve4 ve4Var4 = j9bVar.b2;
-                e9b e9bVar = j9bVar.e2;
-                if (e9bVar == null || i == 0) {
-                    return ve4Var4.J;
-                }
-                zae G5 = e9bVar.G(i - 1);
-                return (G5 == null || (i7 = G5.v) == -1) ? ve4Var4.J : i7;
-            case 19:
-                cnb cnbVar = (cnb) obj;
-                if ((cnbVar.P1 == null || !(cnbVar.m1.e.get(i) instanceof Integer)) && i != cnbVar.m1.h) {
-                    return 1;
-                }
-                return cnbVar.m1.d;
+                String str2 = LaunchActivity.I1;
+                nm.h3(new tt0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (qzc) obj2, (String) obj, this.c));
+                break;
             default:
-                zae G6 = ((wce) obj).V1.G(i - 1);
-                if (G6 == null || (i8 = G6.v) == -1) {
-                    return 3;
+                Activity activity = (Activity) obj5;
+                wie wieVar = (wie) obj4;
+                byte[] bArr = (byte[]) obj3;
+                yv1 yv1Var = (yv1) obj2;
+                xa7 xa7Var = (xa7) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        nm.i3(new mj9(yv1Var, activity, wieVar, xa7Var, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof r6d)) {
+                    if (!(tLObject instanceof s6d)) {
+                        if (tLObject instanceof q6d) {
+                            nm.i3(new en1(yv1Var, i, xa7Var), 200L);
+                            break;
+                        }
+                    } else {
+                        nm.i3(new mj9(yv1Var, activity, wieVar, xa7Var, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    nm.h3(new aw6(tLObject, (Object) activity, (Object) wieVar, this.c, (Object) bArr, (Object) yv1Var, (Object) xa7Var, (byte) 4));
+                    break;
                 }
-                return i8;
+                break;
         }
+    }
+
+    public /* synthetic */ rt0(int i, iu0 iu0Var, y2c y2cVar, TwoStepVerificationActivity twoStepVerificationActivity, v00 v00Var, e eVar, long j) {
+        this.b = i;
+        this.d = iu0Var;
+        this.e = y2cVar;
+        this.f = twoStepVerificationActivity;
+        this.g = v00Var;
+        this.h = eVar;
+        this.c = j;
+    }
+
+    public /* synthetic */ rt0(mg5 mg5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ne2 ne2Var, String str) {
+        this.d = mg5Var;
+        this.c = j;
+        this.e = hashSet;
+        this.f = atomicInteger;
+        this.b = i;
+        this.g = ne2Var;
+        this.h = str;
+    }
+
+    public /* synthetic */ rt0(Activity activity, wie wieVar, long j, byte[] bArr, yv1 yv1Var, xa7 xa7Var, int i) {
+        this.d = activity;
+        this.f = wieVar;
+        this.c = j;
+        this.e = bArr;
+        this.g = yv1Var;
+        this.h = xa7Var;
+        this.b = i;
+    }
+
+    public /* synthetic */ rt0(LaunchActivity launchActivity, int i, String str, String str2, qzc qzcVar, String str3, long j) {
+        this.d = launchActivity;
+        this.b = i;
+        this.e = str;
+        this.f = str2;
+        this.g = qzcVar;
+        this.h = str3;
+        this.c = j;
     }
 }

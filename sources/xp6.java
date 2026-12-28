@@ -1,65 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class xp6 extends hj0 {
-    public final Context x;
-    public final bqd y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class xp6 {
+    public static final zk5 a;
 
-    public xp6(bqd bqdVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = bqdVar;
-        new ht4(context, null).setIsSingleCell(true);
-    }
-
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return true;
-    }
-
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
-            return null;
+    static {
+        Object obj;
+        int i = ipb.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-    }
-
-    @Override // un9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        int i2 = qo9Var.f;
-        View view = qo9Var.a;
-        if (i2 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            ((zp6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
-        } else if (i2 == 1) {
-            ((kh5) view).setText(oo6.M0(2131748391, null));
+        try {
+            byte b = 1;
+            Iterator it = Arrays.asList(new jl()).iterator();
+            it.getClass();
+            Iterator it2 = qga.a(new kv2(new rga(it, b))).iterator();
+            if (it2.hasNext()) {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((jl) next).getClass();
+                    do {
+                        ((jl) it2.next()).getClass();
+                    } while (it2.hasNext());
+                }
+                obj = next;
+            } else {
+                obj = null;
+            }
+            if (((jl) obj) == null) {
+                vce.b("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+                return;
+            }
+            Looper mainLooper = Looper.getMainLooper();
+            if (mainLooper != null) {
+                a = new zk5(al5.a(mainLooper), false);
+            } else {
+                vce.b("The main looper is not available");
+            }
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
-    }
-
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        bqd bqdVar = this.y;
-        Context context = this.x;
-        return new zm9(i == 0 ? new zp6(context, bqdVar) : new kh5(context, bqdVar));
     }
 }

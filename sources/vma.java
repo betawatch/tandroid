@@ -1,102 +1,201 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii0 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ TLObject n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ int s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class vma extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    public /* synthetic */ vma(wp7 wp7Var, TLRPC.User user, int i, boolean z, TLRPC.UserFull userFull, ArrayList arrayList, HashMap hashMap, int i2, boolean z2) {
-        this.a = (byte) 2;
-        this.b = wp7Var;
-        this.f = user;
-        this.e = i;
-        this.d = z;
-        this.n = userFull;
-        this.c = arrayList;
-        this.r = hashMap;
-        this.s = i2;
-        this.h = z2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.f;
-        ii0 ii0Var = this.b;
-        switch (b) {
-            case 0:
-                xoa xoaVar = (xoa) ii0Var;
-                xoaVar.getMessagesStorage().a.b(new vma(xoaVar, this.c, this.d ? 1 : 0, this.e, (TLRPC.Message) tLObject2, this.h ? 1 : 0, (TLRPC.Message) tLObject, (hh7) obj, this.s, (byte) 1));
-                break;
-            case 1:
-                xoa xoaVar2 = (xoa) ii0Var;
-                ms7 messagesStorage = xoaVar2.getMessagesStorage();
-                ArrayList arrayList = this.c;
-                boolean z = this.d;
-                messagesStorage.o1(arrayList, true, false, false, 0, false, z ? 1 : 0, 0L);
-                an.h3(new hna(xoaVar2, this.e, (TLRPC.Message) tLObject2, this.h ? 1 : 0, z ? 1 : 0, (TLRPC.Message) tLObject, (hh7) obj, this.s));
-                break;
-            default:
-                wp7 wp7Var = (wp7) ii0Var;
-                TLRPC.User user = (TLRPC.User) tLObject2;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) tLObject;
-                HashMap hashMap = (HashMap) obj;
-                dv6 dv6Var = wp7Var.g1;
-                LongSparseIntArray longSparseIntArray = wp7Var.C0;
-                if (System.currentTimeMillis() - wp7Var.n1.get(user.id, 0L) > (user.bot ? 5000 : 60000)) {
-                    wp7Var.k3(user, this.e, this.d, null);
-                }
-                if (userFull != null) {
-                    if (dv6Var.f(user.id) == null) {
-                        dv6Var.k(user.id, userFull);
-                        wp7Var.o4.O(user.id);
-                        tfb.v(wp7Var.currentAccount, false).N(userFull);
-                        int indexOfKey = longSparseIntArray.indexOfKey(user.id);
-                        if (userFull.blocked) {
-                            if (indexOfKey < 0) {
-                                longSparseIntArray.put(user.id, 1);
-                                wp7Var.getNotificationCenter().k(46, new Object[0]);
-                            }
-                        } else if (indexOfKey >= 0) {
-                            longSparseIntArray.removeAt(indexOfKey);
-                            wp7Var.getNotificationCenter().k(46, new Object[0]);
-                        }
-                    }
-                    wp7Var.getNotificationCenter().k(70, Long.valueOf(user.id), userFull);
-                }
-                wp7Var.getNotificationCenter().k(71, Long.valueOf(user.id), this.c, hashMap, Integer.valueOf(this.s), Boolean.valueOf(this.h));
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public vma(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = h50.e(context, R.drawable.filled_extend_location);
+            this.d = h50.e(context, R.drawable.smallanimationpinleft);
+            this.e = h50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 5) {
+            this.c = h50.e(context, R.drawable.filled_stop_location);
+            this.d = h50.e(context, R.drawable.smallanimationpinleft);
+            this.e = h50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 1) {
+            this.c = h50.e(context, R.drawable.smallanimationpin);
+            this.d = h50.e(context, R.drawable.smallanimationpinleft);
+            this.e = h50.e(context, R.drawable.smallanimationpinright);
+        } else {
+            this.c = h50.e(context, R.drawable.animationpin);
+            this.d = h50.e(context, R.drawable.animationpinleft);
+            this.e = h50.e(context, R.drawable.animationpinright);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ vma(xoa xoaVar, ArrayList arrayList, int i, int i2, TLRPC.Message message, int i3, TLRPC.Message message2, hh7 hh7Var, int i4, byte b) {
-        this.a = b;
-        this.b = xoaVar;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-        this.f = message;
-        this.h = i3;
-        this.n = message2;
-        this.r = hh7Var;
-        this.s = i4;
+    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float[] fArr;
+        int M;
+        int M2;
+        int M3;
+        int M4;
+        int h;
+        int i;
+        int i2;
+        int M5;
+        Drawable drawable = this.c;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        byte b = 3;
+        byte b2 = 5;
+        byte b3 = 1;
+        byte b4 = 2;
+        byte b5 = this.f;
+        byte b6 = 4;
+        int M6 = (b5 == 4 || b5 == 5) ? nm.M(24.0f) : b5 == 3 ? nm.M(44.0f) : b5 == 2 ? nm.M(32.0f) : b5 == 1 ? nm.M(30.0f) : nm.M(120.0f);
+        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
+        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
+        int i3 = intrinsicWidth + intrinsicWidth2;
+        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
+        drawable.draw(canvas);
+        int i4 = 0;
+        while (true) {
+            fArr = this.b;
+            if (i4 >= b4) {
+                break;
+            }
+            float f = fArr[i4];
+            if (f >= 0.0f) {
+                float f2 = (f * 0.5f) + 0.5f;
+                if (b5 == b6 || b5 == b2) {
+                    M = nm.M(2.5f * f2);
+                    M2 = nm.M(f2 * 6.5f);
+                    int M7 = nm.M(fArr[i4] * 6.0f);
+                    M3 = (nm.M(3.0f) + intrinsicWidth2) - M7;
+                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(2.0f);
+                    h = mq1.h(3.0f, i3, M7);
+                } else {
+                    if (b5 == b) {
+                        M5 = nm.M(5.0f * f2);
+                        M2 = nm.M(f2 * 18.0f);
+                        int M8 = nm.M(fArr[i4] * 15.0f);
+                        M3 = (nm.M(2.0f) + intrinsicWidth2) - M8;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(7.0f);
+                        i2 = mq1.h(2.0f, i3, M8);
+                    } else if (b5 == b4) {
+                        M5 = nm.M(5.0f * f2);
+                        M2 = nm.M(f2 * 18.0f);
+                        int M9 = nm.M(fArr[i4] * 15.0f);
+                        M3 = (nm.M(2.0f) + intrinsicWidth2) - M9;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        i2 = mq1.h(2.0f, i3, M9);
+                    } else if (b5 == b3) {
+                        M = nm.M(2.5f * f2);
+                        M2 = nm.M(f2 * 6.5f);
+                        int M10 = nm.M(fArr[i4] * 6.0f);
+                        M3 = (nm.M(7.0f) + intrinsicWidth2) - M10;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        h = mq1.h(7.0f, i3, M10);
+                    } else {
+                        M5 = nm.M(5.0f * f2);
+                        M2 = nm.M(f2 * 18.0f);
+                        int M11 = nm.M(fArr[i4] * 15.0f);
+                        M3 = (nm.M(42.0f) + intrinsicWidth2) - M11;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(7.0f);
+                        i2 = mq1.h(42.0f, i3, M11);
+                    }
+                    i = M5;
+                    float f3 = fArr[i4];
+                    int y = (int) ((f3 >= 0.5f ? f3 / 0.5f : rh4.y(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                    Drawable drawable2 = this.d;
+                    drawable2.setAlpha(y);
+                    int i5 = M4 - M2;
+                    int i6 = M4 + M2;
+                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
+                    drawable2.draw(canvas);
+                    Drawable drawable3 = this.e;
+                    drawable3.setAlpha(y);
+                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
+                    drawable3.draw(canvas);
+                }
+                int i7 = h;
+                i = M;
+                i2 = i7;
+                float f32 = fArr[i4];
+                int y2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : rh4.y(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                Drawable drawable22 = this.d;
+                drawable22.setAlpha(y2);
+                int i52 = M4 - M2;
+                int i62 = M4 + M2;
+                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
+                drawable22.draw(canvas);
+                Drawable drawable32 = this.e;
+                drawable32.setAlpha(y2);
+                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
+                drawable32.draw(canvas);
+            }
+            i4++;
+            b = 3;
+            b2 = 5;
+            b3 = 1;
+            b4 = 2;
+            b6 = 4;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (j > 16) {
+            j = 16;
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (fArr[i8] >= 1.0f) {
+                fArr[i8] = 0.0f;
+            }
+            float f4 = (j / 1300.0f) + fArr[i8];
+            fArr[i8] = f4;
+            if (f4 > 1.0f) {
+                fArr[i8] = 1.0f;
+            }
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? nm.M(42.0f) : b == 3 ? nm.M(100.0f) : b == 2 ? nm.M(74.0f) : b == 1 ? nm.M(40.0f) : nm.M(180.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? nm.M(42.0f) : b == 3 ? nm.M(100.0f) : b == 2 ? nm.M(74.0f) : b == 1 ? nm.M(40.0f) : nm.M(120.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

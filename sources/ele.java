@@ -1,78 +1,29 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ele extends View {
-    public final Paint a;
-    public final hp b;
-    public boolean c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ele extends rma {
+    public final /* synthetic */ uv8 T2;
 
-    public ele(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(TLObject.FLAG_31);
-        hp hpVar = new hp(false, true, true);
-        this.b = hpVar;
-        hpVar.n(0.2f, 200L, c93.h);
-        hpVar.w(an.M(13.0f));
-        hpVar.u(-1);
-        hpVar.x(an.o());
-        hpVar.setCallback(this);
-        hpVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (TextUtils.equals(sb, hpVar.i)) {
-            return;
-        }
-        hpVar.a();
-        hpVar.t(sb, false, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ele(uv8 uv8Var, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.T2 = uv8Var;
     }
 
-    public final void a(boolean z) {
-        if (this.c || !z) {
-            this.c = false;
-            animate().cancel();
-            if (z) {
-                g09.u(animate().translationY(an.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), c93.h, 220L);
-                return;
+    @Override // rma
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = xo6Var.m();
+            ple pleVar = (ple) this.T2.b;
+            if (m == 1) {
+                pleVar.q0.m(((yxb) xo6Var.n(0)).id, Integer.valueOf(i), 61);
+            } else {
+                pleVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(xo6Var.m()), null, null);
             }
-            setTranslationY(an.M(6.0f));
-            setScaleX(0.8f);
-            setScaleY(0.8f);
-            setAlpha(0.0f);
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        hp hpVar = this.b;
-        float c = hpVar.c();
-        RectF rectF = an.P;
-        rectF.set(((getWidth() - c) / 2.0f) - an.M(6.0f), an.M(2.0f), ((getWidth() + c) / 2.0f) + an.M(6.0f), an.M(23.0f));
-        canvas.drawRoundRect(rectF, an.M(5.0f), an.M(5.0f), this.a);
-        hpVar.setBounds((int) rectF.left, ((int) rectF.top) - an.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hpVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(25.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -3,36 +3,52 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class s3c extends q3c {
-    public byte[] file_hash;
-    public long id;
-    public String md5_checksum;
-    public int parts;
-    public byte[] secret;
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ s3c(byte b) {
+        this.a = b;
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputSecureFileUploaded";
+        switch (this.a) {
+            case 0:
+                return "inputEncryptedFileLocation";
+            default:
+                return "inputSecureFileLocation";
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.parts = inputSerializedData.readInt32(z);
-        this.md5_checksum = inputSerializedData.readString(z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.secret = inputSerializedData.readByteArray(z);
+        switch (this.a) {
+            case 0:
+                this.id = inputSerializedData.readInt64(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                break;
+            default:
+                this.id = inputSerializedData.readInt64(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                break;
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(859091184);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt32(this.parts);
-        outputSerializedData.writeString(this.md5_checksum);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeByteArray(this.secret);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-182231723);
+                outputSerializedData.writeInt64(this.id);
+                outputSerializedData.writeInt64(this.access_hash);
+                break;
+            default:
+                outputSerializedData.writeInt32(-876089816);
+                outputSerializedData.writeInt64(this.id);
+                outputSerializedData.writeInt64(this.access_hash);
+                break;
+        }
     }
 }

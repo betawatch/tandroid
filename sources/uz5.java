@@ -1,90 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class uz5 extends ReplacementSpan {
-    public final Paint a;
-    public final ImageReceiver b;
-    public final float c;
-    public float d;
-    public final View e;
-    public boolean f;
-    public float h;
-    public int n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uz5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vz5 b;
 
-    public uz5(float f, int i, View view) {
-        ke keVar = new ke(this, (byte) 11);
-        this.f = true;
-        this.n = q28.d4;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.b = imageReceiver;
-        imageReceiver.d = i;
-        this.c = f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setShadowLayer(an.M(1.0f), 0.0f, an.M(0.66f), 855638016);
-        View view2 = this.e;
-        if (view2 != view) {
-            if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(keVar);
-                if (this.e.isAttachedToWindow() && !view.isAttachedToWindow()) {
-                    imageReceiver.J();
-                }
-            }
-            View view3 = this.e;
-            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
-                imageReceiver.H();
-            }
-            this.e = view;
-            imageReceiver.o0(view);
-            if (view != null) {
-                view.addOnAttachStateChangeListener(keVar);
-            }
-        }
+    public /* synthetic */ uz5(vz5 vz5Var, byte b) {
+        this.a = b;
+        this.b = vz5Var;
     }
 
-    public final void a(float f) {
-        float M = an.M(f);
-        this.d = M;
-        this.b.p0((int) M);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z = this.f;
-        Paint paint2 = this.a;
-        if (z && this.n != paint.getAlpha()) {
-            int alpha = paint.getAlpha();
-            this.n = alpha;
-            paint2.setAlpha(alpha);
-            paint2.setShadowLayer(an.M(1.0f), 0.0f, an.M(0.66f), fqd.q1(this.n / 255.0f, 855638016));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        vz5 vz5Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new oz5(vz5Var, tL_error, tLObject, (byte) 1));
+                break;
+            default:
+                nm.h3(new va5(vz5Var, tL_error, (byte) 24));
+                break;
         }
-        float f2 = this.h + f;
-        float f3 = this.c;
-        float M = (((i3 + i5) / 2.0f) + 0.0f) - (an.M(f3) / 2.0f);
-        if (this.f) {
-            RectF rectF = an.P;
-            rectF.set(f2, M, an.M(f3) + f2, an.M(f3) + M);
-            float f4 = this.d;
-            canvas.drawRoundRect(rectF, f4, f4, paint2);
-        }
-        float M2 = an.M(f3);
-        float M3 = an.M(f3);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(f2, M, M2, M3);
-        imageReceiver.setAlpha(paint.getAlpha() / 255.0f);
-        imageReceiver.g(canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(this.c);
     }
 }

@@ -1,73 +1,63 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cze implements xfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nze b;
-
-    public /* synthetic */ cze(nze nzeVar, byte b) {
-        this.a = b;
-        this.b = nzeVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cze extends c3f {
+    static {
+        c3f.h(new cze());
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        nze nzeVar = this.b;
-        switch (b) {
-            case 0:
-                nzeVar.y0((TL_wallet.walletUserAddress) obj);
-                break;
-            case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    nzeVar.i0 = wallettransaction.fee;
-                    nzeVar.L0();
-                    break;
-                }
-                break;
-            case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                nzeVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    nzeVar.e = walletuseraddress;
-                    if (walletuseraddress != null) {
-                        nzeVar.h = walletuseraddress.address;
-                    }
-                    za zaVar = nzeVar.a;
-                    if (zaVar != null) {
-                        zaVar.j3.O(true);
-                    }
-                    nzeVar.K0();
-                    nzeVar.A0();
-                    vye vyeVar = nzeVar.w;
-                    if (vyeVar != null) {
-                        vyeVar.a(nzeVar.h, nzeVar.f);
-                        break;
-                    }
-                } else {
-                    nzeVar.finishFragment();
-                    break;
-                }
-                break;
-            case 3:
-                nzeVar.k0 = (String) obj;
-                nzeVar.l0 = ((Boolean) obj2).booleanValue();
-                nzeVar.T.setText(nzeVar.k0);
-                nzeVar.T.setVisibility(TextUtils.isEmpty(nzeVar.k0) ? 8 : 0);
-                nzeVar.M0();
-                break;
-            default:
-                nzeVar.k0 = (String) obj;
-                nzeVar.l0 = ((Boolean) obj2).booleanValue();
-                nzeVar.T.setText(nzeVar.k0);
-                nzeVar.T.setVisibility(TextUtils.isEmpty(nzeVar.k0) ? 8 : 0);
-                nzeVar.M0();
-                break;
-        }
+    public static d3f i(int i, String str, String str2, String str3, aze azeVar) {
+        return j(i, str, str2, str3, azeVar, false, null, null);
+    }
+
+    public static d3f j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, a0 a0Var) {
+        d3f M = d3f.M(cze.class);
+        M.d = i;
+        M.m = str;
+        M.n = str2;
+        M.o = str3;
+        M.E = onClickListener;
+        M.e = z;
+        M.F = onClickListener2;
+        M.H = a0Var;
+        return M;
+    }
+
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        dze dzeVar = (dze) view;
+        CharSequence charSequence = d3fVar.m;
+        CharSequence charSequence2 = d3fVar.n;
+        CharSequence charSequence3 = d3fVar.o;
+        View.OnClickListener onClickListener = d3fVar.E;
+        boolean z2 = d3fVar.e;
+        View.OnClickListener onClickListener2 = d3fVar.F;
+        Object obj = d3fVar.H;
+        dzeVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
+    }
+
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        return TextUtils.equals(d3fVar.m, d3fVar2.m) && TextUtils.equals(d3fVar.n, d3fVar2.n) && TextUtils.equals(d3fVar.o, d3fVar2.o) && d3fVar.F == d3fVar2.F;
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new dze(context, wieVar);
+    }
+
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d;
+    }
+
+    @Override // c3f
+    public final boolean f() {
+        return false;
     }
 }

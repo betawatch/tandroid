@@ -1,25 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x5e implements xb6, wb6 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ xfe c;
+public final class x5e extends TLMethod {
+    public long hash;
 
-    public /* synthetic */ x5e(xfe xfeVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = xfeVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1359565892) {
+            tLObject = i != -617358640 ? null : new lfd();
+        } else {
+            kfd kfdVar = new kfd();
+            kfdVar.auctions = new ArrayList<>();
+            kfdVar.users = new ArrayList<>();
+            kfdVar.chats = new ArrayList<>();
+            tLObject = kfdVar;
+        }
+        return (jfd) TLObject.TLdeserialize("payments.StarGiftActiveAuctions", tLObject, inputSerializedData, i, z);
     }
 
-    @Override // xb6
-    public final void a(String str) {
-        o6e.z0(this.a, str, this.b, this.c);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGiftActiveAuctions";
     }
 
-    @Override // wb6
-    public final void n(Exception exc) {
-        o6e.z0(this.a, "en", this.b, this.c);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1513074355);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

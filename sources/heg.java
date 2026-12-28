@@ -1,15 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class heg {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class heg implements bi1 {
+    public final czf a;
 
-    public heg(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    public heg(czf czfVar) {
+        this.a = czfVar;
+    }
+
+    @Override // bi1
+    public final void a(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    @Override // bi1
+    public final void b(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    @Override // bi1
+    public final void c(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    @Override // bi1
+    public final void d(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && heg.class == obj.getClass() && this.a == ((heg) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

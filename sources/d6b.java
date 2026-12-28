@@ -1,80 +1,61 @@
 // default package
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import javax.net.SocketFactory;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class d6b extends Thread {
-    public final e4f a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final re e;
-    public final re f;
+public final /* synthetic */ class d6b implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ w7f c;
+    public final /* synthetic */ v61 d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ dz0[] f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d6b(e4f e4fVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, re reVar, re reVar2) {
-        this.a = e4fVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = reVar;
-        this.f = reVar2;
+    public /* synthetic */ d6b(boolean[] zArr, w7f w7fVar, v61 v61Var, EditTextBoldCursor editTextBoldCursor, dz0[] dz0VarArr) {
+        this.b = zArr;
+        this.c = w7fVar;
+        this.d = v61Var;
+        this.e = editTextBoldCursor;
+        this.f = dz0VarArr;
     }
 
-    public final void a(Exception exc) {
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                return;
-            }
-            this.a.N(exc);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    public final void b(Socket socket) {
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                return;
-            }
-            this.a.O(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        boolean z;
-        Socket socket = null;
-        try {
-            re reVar = this.e;
-            if (reVar != null) {
-                ((CountDownLatch) reVar.c).await(reVar.b, TimeUnit.MILLISECONDS);
-            }
-            e4f e4fVar = this.a;
-            synchronized (e4fVar) {
-                z = ((Socket) e4fVar.d) != null;
-            }
-            if (z) {
-                return;
-            }
-            Socket createSocket = this.b.createSocket();
-            int i = u8a.a;
-            createSocket.connect(this.c, this.d);
-            b(createSocket);
-        } catch (Exception e) {
-            a(e);
-            if (0 != 0) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        dz0[] dz0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        v61 v61Var = this.d;
+        w7f w7fVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    v61Var.setLoading(true);
+                    w7fVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new f6b(editTextBoldCursor, dz0VarArr, (byte) 2));
+                    break;
                 }
-            }
+                break;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    v61Var.setLoading(true);
+                    w7fVar.a(0L, new xna(zArr, editTextBoldCursor, dz0VarArr, (byte) 21));
+                    break;
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ d6b(boolean[] zArr, w7f w7fVar, EditTextBoldCursor editTextBoldCursor, v61 v61Var, dz0[] dz0VarArr) {
+        this.b = zArr;
+        this.c = w7fVar;
+        this.e = editTextBoldCursor;
+        this.d = v61Var;
+        this.f = dz0VarArr;
     }
 }

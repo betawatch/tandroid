@@ -1,22 +1,18 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ir6 {
-    public static ir6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            yl ylVar = new yl((byte) 0);
-            ylVar.b = simpleName;
-            return ylVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        yl ylVar2 = new yl((byte) 1);
-        ylVar2.b = Logger.getLogger(simpleName2);
-        return ylVar2;
+public final class ir6 implements gx4 {
+    public final /* synthetic */ bf3 a;
+    public final /* synthetic */ Object b;
+
+    public ir6(bf3 bf3Var, Object obj) {
+        this.a = bf3Var;
+        this.b = obj;
     }
 
-    public abstract void b(String str);
+    @Override // gx4
+    public final Object apply(Object obj) {
+        return ((gx4) this.a.b).apply(obj);
+    }
 }

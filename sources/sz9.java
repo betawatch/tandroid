@@ -1,43 +1,11 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class sz9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
-
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (sz9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
-                }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
-                }
-            }
-        }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class sz9 extends ft6 {
+    @Override // ft6, lt6
+    public final ac3 M(it6 it6Var, dt4 dt4Var, dt4 dt4Var2, boolean z) {
+        ac3 M = super.M(it6Var, dt4Var, dt4Var2, z);
+        return M.d == 1 ? new ac3(it6Var.a, dt4Var, dt4Var2, 3, 0) : M;
     }
 }

@@ -1,381 +1,241 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vr7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Cloneable h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
+public final class vr7 {
+    public ViewParent a;
+    public ViewParent b;
+    public final ViewGroup c;
+    public boolean d;
+    public int[] e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ vr7(ms7 ms7Var, int i, ArrayList arrayList, int i2, dv6 dv6Var, dv6 dv6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.d = ms7Var;
-        this.c = i;
-        this.e = arrayList;
-        this.b = i2;
-        this.n = dv6Var;
-        this.r = dv6Var2;
-        this.f = arrayList2;
-        this.h = arrayList3;
-        this.s = countDownLatch;
+    public vr7(ViewGroup viewGroup) {
+        this.c = viewGroup;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x02c7  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x02d1  */
-    /* JADX WARN: Type inference failed for: r1v2, types: [ii0, ms7] */
-    /* JADX WARN: Type inference failed for: r2v0 */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v2, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r2v21 */
-    /* JADX WARN: Type inference failed for: r2v22 */
-    /* JADX WARN: Type inference failed for: r2v7, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    /* JADX WARN: Type inference failed for: r4v15 */
-    /* JADX WARN: Type inference failed for: r4v18 */
-    /* JADX WARN: Type inference failed for: r4v19 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v6 */
-    /* JADX WARN: Type inference failed for: r4v8 */
-    /* JADX WARN: Type inference failed for: r4v9, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r6v18, types: [java.lang.Object, org.telegram.tgnet.TLRPC$Message] */
-    /* JADX WARN: Type inference failed for: r7v2, types: [org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.NativeByteBuffer] */
-    /* JADX WARN: Type inference failed for: r8v1, types: [dv6] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        CountDownLatch countDownLatch;
-        ?? r2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        SQLiteCursor sQLiteCursor;
-        ?? queryFinalized;
-        boolean z;
-        byte b = this.a;
-        ?? r22 = 0;
-        int i = 1;
-        SQLiteCursor sQLiteCursor2 = null;
-        Object obj = this.s;
-        int i2 = this.c;
-        Object obj2 = this.r;
-        boolean z2 = this.b;
-        Object obj3 = this.n;
-        Cloneable cloneable = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
-        switch (b) {
-            case 0:
-                ?? r1 = (ms7) obj6;
-                ArrayList arrayList3 = (ArrayList) obj5;
-                dv6 dv6Var = (dv6) obj3;
-                ?? r8 = (dv6) obj2;
-                ArrayList arrayList4 = (ArrayList) obj4;
-                ArrayList arrayList5 = (ArrayList) cloneable;
-                CountDownLatch countDownLatch2 = (CountDownLatch) obj;
-                try {
-                    arrayList = new ArrayList();
-                    arrayList2 = new ArrayList();
-                    try {
-                        SQLiteDatabase sQLiteDatabase = r1.b;
-                        Locale locale = Locale.US;
-                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
-                        while (queryFinalized.next()) {
-                            try {
-                                countDownLatch = countDownLatch2;
-                                try {
-                                    try {
-                                        long longValue = queryFinalized.longValue(0);
-                                        if (longValue != -1) {
-                                            arrayList3.add(Long.valueOf(longValue));
-                                            if (cm3.D(longValue)) {
-                                                arrayList.add(Long.valueOf(longValue));
-                                            } else {
-                                                arrayList2.add(Long.valueOf(-longValue));
-                                            }
-                                        }
-                                        countDownLatch2 = countDownLatch;
-                                    } catch (Exception e) {
-                                        e = e;
-                                        r2 = i;
-                                        sQLiteCursor2 = queryFinalized;
-                                        try {
-                                            r1.p(e, r2);
-                                            if (sQLiteCursor2 != null) {
-                                                sQLiteCursor2.dispose();
-                                            }
-                                            countDownLatch.countDown();
-                                            return;
-                                        } catch (Throwable th) {
-                                            th = th;
-                                            if (sQLiteCursor2 != null) {
-                                            }
-                                            countDownLatch.countDown();
-                                            throw th;
-                                        }
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    sQLiteCursor2 = queryFinalized;
-                                    if (sQLiteCursor2 != null) {
-                                        sQLiteCursor2.dispose();
-                                    }
-                                    countDownLatch.countDown();
-                                    throw th;
-                                }
-                            } catch (Exception e2) {
-                                e = e2;
-                                countDownLatch = countDownLatch2;
-                            } catch (Throwable th3) {
-                                th = th3;
-                                countDownLatch = countDownLatch2;
-                            }
-                        }
-                        countDownLatch = countDownLatch2;
-                        try {
-                            queryFinalized.dispose();
-                        } catch (Exception e3) {
-                            e = e3;
-                            sQLiteCursor2 = queryFinalized;
-                            r2 = 1;
-                            r1.p(e, r2);
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        }
-                    } catch (Exception e4) {
-                        e = e4;
-                        countDownLatch = countDownLatch2;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        countDownLatch = countDownLatch2;
-                    }
-                } catch (Exception e5) {
-                    e = e5;
-                    countDownLatch = countDownLatch2;
-                } catch (Throwable th5) {
-                    th = th5;
-                    countDownLatch = countDownLatch2;
-                }
-                try {
-                    if (arrayList3.isEmpty() && z2) {
-                        try {
-                            SQLiteCursor queryFinalized2 = r1.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
-                            while (queryFinalized2.next()) {
-                                long longValue2 = queryFinalized2.longValue(0);
-                                arrayList3.add(Long.valueOf(longValue2));
-                                if (cm3.D(longValue2)) {
-                                    arrayList.add(Long.valueOf(longValue2));
-                                } else {
-                                    arrayList2.add(Long.valueOf(-longValue2));
-                                }
-                            }
-                            queryFinalized2.dispose();
-                        } catch (Exception e6) {
-                            e = e6;
-                            r2 = 1;
-                            sQLiteCursor2 = null;
-                            r1.p(e, r2);
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        } catch (Throwable th6) {
-                            th = th6;
-                            sQLiteCursor2 = null;
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            throw th;
-                        }
-                    }
-                    boolean isEmpty = arrayList3.isEmpty();
-                    SQLiteDatabase sQLiteDatabase2 = r1.b;
-                    if (isEmpty) {
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.folder_id = 0 ORDER BY d.pinned DESC, d.date DESC LIMIT 0,10", new Object[0]);
-                        z = true;
-                    } else {
-                        Locale locale2 = Locale.US;
-                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.did IN(" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
-                        z = false;
-                    }
-                    while (queryFinalized.next()) {
-                        long longValue3 = queryFinalized.longValue(r22);
-                        if (!cm3.C(longValue3)) {
-                            if (z) {
-                                arrayList3.add(Long.valueOf(longValue3));
-                            }
-                            TLRPC.TL_dialog tL_dialog = new TLRPC.TL_dialog();
-                            tL_dialog.id = longValue3;
-                            tL_dialog.top_message = queryFinalized.intValue(i);
-                            tL_dialog.unread_count = queryFinalized.intValue(2);
-                            tL_dialog.last_message_date = queryFinalized.intValue(3);
-                            dv6Var.k(tL_dialog.id, tL_dialog);
-                            ?? byteBufferValue = queryFinalized.byteBufferValue(4);
-                            if (byteBufferValue != 0) {
-                                ?? TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r22), r22);
-                                TLdeserialize.readAttachPath(byteBufferValue, r1.getUserConfig().n);
-                                byteBufferValue.reuse();
-                                hh7.a6(queryFinalized.intValue(5), TLdeserialize);
-                                TLdeserialize.id = queryFinalized.intValue(6);
-                                TLdeserialize.send_state = queryFinalized.intValue(7);
-                                int intValue = queryFinalized.intValue(8);
-                                if (intValue != 0) {
-                                    tL_dialog.last_message_date = intValue;
-                                }
-                                long j = tL_dialog.id;
-                                TLdeserialize.dialog_id = j;
-                                r8.k(j, TLdeserialize);
-                                ms7.d(TLdeserialize, arrayList, arrayList2, null);
-                            }
-                        }
-                        r22 = 0;
-                        i = 1;
-                    }
-                    sQLiteCursor = null;
-                    queryFinalized.dispose();
-                    if (!z) {
-                        try {
-                            if (arrayList3.size() > dv6Var.m()) {
-                                int size = arrayList3.size();
-                                for (int i3 = 0; i3 < size; i3++) {
-                                    Long l = (Long) arrayList3.get(i3);
-                                    long longValue4 = l.longValue();
-                                    if (dv6Var.f(((Long) arrayList3.get(i3)).longValue()) == null) {
-                                        TLRPC.TL_dialog tL_dialog2 = new TLRPC.TL_dialog();
-                                        tL_dialog2.id = longValue4;
-                                        dv6Var.k(longValue4, tL_dialog2);
-                                        if (cm3.y(longValue4)) {
-                                            long j2 = -longValue4;
-                                            if (arrayList2.contains(Long.valueOf(j2))) {
-                                                arrayList2.add(Long.valueOf(j2));
-                                            }
-                                        } else if (arrayList.contains(l)) {
-                                            arrayList.add(l);
-                                        }
-                                    }
-                                }
-                            }
-                        } catch (Exception e7) {
-                            e = e7;
-                            sQLiteCursor2 = sQLiteCursor;
-                            r2 = 1;
-                            r1.p(e, r2);
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        } catch (Throwable th7) {
-                            th = th7;
-                            sQLiteCursor2 = sQLiteCursor;
-                            if (sQLiteCursor2 != null) {
-                            }
-                            countDownLatch.countDown();
-                            throw th;
-                        }
-                    }
-                    if (!arrayList2.isEmpty()) {
-                        r1.S(TextUtils.join(",", arrayList2), arrayList4);
-                    }
-                    if (!arrayList.isEmpty()) {
-                        r1.n0(arrayList, arrayList5, false);
-                    }
-                } catch (Exception e8) {
-                    e = e8;
-                    sQLiteCursor = null;
-                    sQLiteCursor2 = sQLiteCursor;
-                    r2 = 1;
-                    r1.p(e, r2);
-                    if (sQLiteCursor2 != null) {
-                    }
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th8) {
-                    th = th8;
-                    sQLiteCursor = null;
-                    sQLiteCursor2 = sQLiteCursor;
-                    if (sQLiteCursor2 != null) {
-                    }
-                    countDownLatch.countDown();
-                    throw th;
-                }
-                countDownLatch.countDown();
-                return;
-            default:
-                TLObject tLObject = (TLObject) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                Bundle bundle = (Bundle) cloneable;
-                e eVar = (e) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                fsc fscVar = (fsc) obj;
-                ((Runnable) obj6).run();
-                if (!(tLObject instanceof TLRPC.TL_auth_sentCode)) {
-                    if (tL_error != null) {
-                        if ("SIM_BIND_NOT_IN_SCOPE".equals(tL_error.text) || "SIM_BIND_MOBILE_REQUIRED".equals(tL_error.text)) {
-                            dl.r0(eVar, oo6.M0(2131744853, null), oo6.M0(2131744868, null), null);
-                            return;
-                        } else if ("SIM_BIND_STRONG_PRIMARY_EXISTS".equals(tL_error.text)) {
-                            dl.r0(eVar, oo6.M0(2131744862, null), oo6.M0(2131744858, null), null);
-                            return;
-                        } else {
-                            dl.c0(i2, tL_error, eVar, fscVar, new Object[0]);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                vu6 vu6Var = new vu6();
-                vu6Var.K = user.phone;
-                vu6Var.L = bundle;
-                vu6Var.M = (TLRPC.TL_auth_sentCode) tLObject;
-                vu6Var.J = (byte) 4;
-                ww5 parentLayout = eVar.getParentLayout();
-                if (!z2 || parentLayout == null) {
-                    eVar.presentFragment(vu6Var);
-                    return;
-                }
-                eVar.removeSelfFromStack(true);
-                e lastFragment = parentLayout.getLastFragment();
-                if (lastFragment != null) {
-                    lastFragment.presentFragment(vu6Var);
-                    return;
-                }
-                return;
+    public final boolean a(float f, float f2, boolean z) {
+        ViewParent e;
+        if (this.d && (e = e(0)) != null) {
+            try {
+                return e.onNestedFling(this.c, f, f2, z);
+            } catch (AbstractMethodError e2) {
+                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedFling", e2);
+            }
         }
+        return false;
     }
 
-    public /* synthetic */ vr7(Runnable runnable, TLObject tLObject, TLRPC.User user, Bundle bundle, e eVar, boolean z, TLRPC.TL_error tL_error, int i, fsc fscVar) {
-        this.d = runnable;
-        this.e = tLObject;
-        this.f = user;
-        this.h = bundle;
-        this.n = eVar;
-        this.b = z;
-        this.r = tL_error;
-        this.c = i;
-        this.s = fscVar;
+    public final boolean b(float f, float f2) {
+        ViewParent e;
+        if (this.d && (e = e(0)) != null) {
+            try {
+                return e.onNestedPreFling(this.c, f, f2);
+            } catch (AbstractMethodError e2) {
+                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreFling", e2);
+            }
+        }
+        return false;
+    }
+
+    public final boolean c(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        ViewParent e;
+        int i4;
+        int i5;
+        int[] iArr3;
+        if (!this.d || (e = e(i3)) == null) {
+            return false;
+        }
+        if (i == 0 && i2 == 0) {
+            if (iArr2 == null) {
+                return false;
+            }
+            iArr2[0] = 0;
+            iArr2[1] = 0;
+            return false;
+        }
+        ViewGroup viewGroup = this.c;
+        if (iArr2 != null) {
+            viewGroup.getLocationInWindow(iArr2);
+            i4 = iArr2[0];
+            i5 = iArr2[1];
+        } else {
+            i4 = 0;
+            i5 = 0;
+        }
+        if (iArr == null) {
+            int[] iArr4 = this.e;
+            if (iArr4 == null) {
+                iArr4 = new int[2];
+                this.e = iArr4;
+            }
+            iArr3 = iArr4;
+        } else {
+            iArr3 = iArr;
+        }
+        iArr3[0] = 0;
+        iArr3[1] = 0;
+        if (e instanceof wr7) {
+            ((wr7) e).r(viewGroup, i, i2, iArr3, i3);
+            viewGroup = viewGroup;
+        } else if (i3 == 0) {
+            try {
+                e.onNestedPreScroll(viewGroup, i, i2, iArr3);
+            } catch (AbstractMethodError e2) {
+                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreScroll", e2);
+            }
+        }
+        if (iArr2 != null) {
+            viewGroup.getLocationInWindow(iArr2);
+            iArr2[0] = iArr2[0] - i4;
+            iArr2[1] = iArr2[1] - i5;
+        }
+        return (iArr3[0] == 0 && iArr3[1] == 0) ? false : true;
+    }
+
+    public final boolean d(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+        ViewParent e;
+        int i6;
+        int i7;
+        int[] iArr3;
+        if (this.d && (e = e(i5)) != null) {
+            if (i != 0 || i2 != 0 || i3 != 0 || i4 != 0) {
+                ViewGroup viewGroup = this.c;
+                if (iArr != null) {
+                    viewGroup.getLocationInWindow(iArr);
+                    i6 = iArr[0];
+                    i7 = iArr[1];
+                } else {
+                    i6 = 0;
+                    i7 = 0;
+                }
+                if (iArr2 == null) {
+                    int[] iArr4 = this.e;
+                    if (iArr4 == null) {
+                        iArr4 = new int[2];
+                        this.e = iArr4;
+                    }
+                    iArr4[0] = 0;
+                    iArr4[1] = 0;
+                    iArr3 = iArr4;
+                } else {
+                    iArr3 = iArr2;
+                }
+                if (e instanceof xr7) {
+                    ((xr7) e).l(viewGroup, i, i2, i3, i4, i5, iArr3);
+                } else {
+                    iArr3[0] = iArr3[0] + i3;
+                    iArr3[1] = iArr3[1] + i4;
+                    if (e instanceof wr7) {
+                        ((wr7) e).m(viewGroup, i, i2, i3, i4, i5);
+                    } else if (i5 == 0) {
+                        try {
+                            e.onNestedScroll(viewGroup, i, i2, i3, i4);
+                        } catch (AbstractMethodError e2) {
+                            Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedScroll", e2);
+                        }
+                    }
+                }
+                if (iArr != null) {
+                    viewGroup.getLocationInWindow(iArr);
+                    iArr[0] = iArr[0] - i6;
+                    iArr[1] = iArr[1] - i7;
+                }
+                return true;
+            }
+            if (iArr != null) {
+                iArr[0] = 0;
+                iArr[1] = 0;
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final ViewParent e(int i) {
+        if (i == 0) {
+            return this.a;
+        }
+        if (i != 1) {
+            return null;
+        }
+        return this.b;
+    }
+
+    public final boolean f(int i) {
+        return e(i) != null;
+    }
+
+    public final boolean g(int i, int i2) {
+        boolean onStartNestedScroll;
+        if (!f(i2)) {
+            if (this.d) {
+                View view = this.c;
+                View view2 = view;
+                for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+                    boolean z = parent instanceof wr7;
+                    if (z) {
+                        onStartNestedScroll = ((wr7) parent).n(view2, view, i, i2);
+                    } else {
+                        if (i2 == 0) {
+                            try {
+                                onStartNestedScroll = parent.onStartNestedScroll(view2, view, i);
+                            } catch (AbstractMethodError e) {
+                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onStartNestedScroll", e);
+                            }
+                        }
+                        onStartNestedScroll = false;
+                    }
+                    if (onStartNestedScroll) {
+                        if (i2 == 0) {
+                            this.a = parent;
+                        } else if (i2 == 1) {
+                            this.b = parent;
+                        }
+                        if (z) {
+                            ((wr7) parent).q(view2, view, i, i2);
+                        } else if (i2 == 0) {
+                            try {
+                                parent.onNestedScrollAccepted(view2, view, i);
+                            } catch (AbstractMethodError e2) {
+                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onNestedScrollAccepted", e2);
+                            }
+                        }
+                    } else {
+                        if (parent instanceof View) {
+                            view2 = parent;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final void h(int i) {
+        ViewParent e = e(i);
+        if (e != null) {
+            boolean z = e instanceof wr7;
+            ViewGroup viewGroup = this.c;
+            if (z) {
+                ((wr7) e).k(i, viewGroup);
+            } else if (i == 0) {
+                try {
+                    e.onStopNestedScroll(viewGroup);
+                } catch (AbstractMethodError e2) {
+                    Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onStopNestedScroll", e2);
+                }
+            }
+            if (i == 0) {
+                this.a = null;
+            } else if (i == 1) {
+                this.b = null;
+            }
+        }
     }
 }

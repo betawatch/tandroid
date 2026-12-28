@@ -1,28 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mwd extends nwd {
-    @Override // nwd
-    /* renamed from: B */
-    public final nwd s() {
-        super.s();
-        this.m = new u00();
-        return this;
+public final class mwd extends TLMethod {
+    public ArrayList<Integer> id;
+    public int shortcut_id;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // nwd, z66
-    public final /* bridge */ /* synthetic */ z66 s() {
-        s();
-        return this;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.deleteQuickReplyMessages";
     }
 
-    @Override // z66
-    public final String toString() {
-        u00 u00Var = this.m;
-        if (u00Var == null || u00Var.a <= 0) {
-            return "<" + z() + ">";
-        }
-        return "<" + z() + " " + this.m.toString() + ">";
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-519706352);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

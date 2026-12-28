@@ -1,30 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tz6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final sz6 c;
-    public final String d;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public tz6(bx4 bx4Var, yz6 yz6Var, boolean z, int i) {
-        this(r3, yz6Var, r5, z, null, r10.toString());
-        String str = "Decoder init failed: [" + i + "], " + bx4Var;
-        String str2 = bx4Var.t;
-        StringBuilder l = w50.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
-        l.append(Math.abs(i));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tz6 {
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public dv5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public hb9 i;
+    public hb9 j;
+    public byte[] k;
+    public c51 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
+
+    public tz6() {
+        xr4 xr4Var = dv5.b;
+        this.K = oh9.e;
     }
 
-    public tz6(String str, Throwable th, String str2, boolean z, sz6 sz6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = sz6Var;
-        this.d = str3;
+    public final void a(int i, byte[] bArr) {
+        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
+            this.k = (byte[]) bArr.clone();
+            this.l = null;
+            this.m = Integer.valueOf(i);
+        }
+    }
+
+    public final void b(byte[] bArr, Integer num) {
+        this.k = bArr == null ? null : (byte[]) bArr.clone();
+        this.l = null;
+        this.m = num;
     }
 }

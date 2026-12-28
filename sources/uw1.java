@@ -1,76 +1,90 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.view.animation.AnimationUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class uw1 extends bwa {
-    public final /* synthetic */ hh7 T2;
-    public final /* synthetic */ ax1 U2;
+public final /* synthetic */ class uw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uw1(ax1 ax1Var, Activity activity, qx1 qx1Var, ArrayList arrayList, boolean z, boolean z2, bqd bqdVar, boolean z3, hh7 hh7Var) {
-        super(activity, qx1Var, arrayList, null, null, z, null, null, false, false, z2, null, bqdVar);
-        this.U2 = ax1Var;
-        this.T2 = hh7Var;
-        this.U1 = z3;
+    public /* synthetic */ uw1(rw5 rw5Var, hp8 hp8Var, n21 n21Var, float f) {
+        this.c = rw5Var;
+        this.d = hp8Var;
+        this.e = n21Var;
+        this.b = f;
     }
 
-    @Override // bwa, d01
-    public final void C() {
-        int i;
-        qx1 qx1Var = this.U2.a;
-        Activity parentActivity = qx1Var.getParentActivity();
-        i = ((e) qx1Var).classGuid;
-        an.a3(parentActivity, i);
-        super.C();
-        if (qx1Var.e0.getVisibility() == 0) {
-            qx1Var.fragmentView.requestLayout();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                d02 d02Var = (d02) obj2;
+                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
+                float f2 = ChatActivityEnterView.s9;
+                float f3 = chatActivityEnterView.P5;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (f3 != 0.0f) {
+                    floatValue = Math.max(floatValue, ((chatActivityEnterView.P5 != 0.0f ? AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.Q5 : chatActivityEnterView.W5) / 1000.0f) * 1000.0f);
+                }
+                chatActivityEnterView.W5 = floatValue;
+                float interpolation = h63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float f4 = chatActivityEnterView.X5;
+                float i = Utilities.i((floatValue - f4) / Math.max(60.0f, chatActivityEnterView.Y5 - f4), 1.0f, 0.0f);
+                d02Var.w = interpolation;
+                d02Var.x = i;
+                d02Var.invalidate();
+                double radians = Math.toRadians(d02Var.g());
+                chatActivityEnterView.O5.S = ((float) Math.sin(radians)) * f;
+                chatActivityEnterView.O5.T = (1.0f - ((float) Math.cos(radians))) * f;
+                float f5 = chatActivityEnterView.Z5;
+                if (floatValue >= f5) {
+                    float min = Math.min(1.0f, (floatValue - f5) / 260.0f);
+                    d02Var.y = min;
+                    d02Var.invalidate();
+                    chatActivityEnterView.u(min);
+                    if (!chatActivityEnterView.b6) {
+                        chatActivityEnterView.b6 = true;
+                        chatActivityEnterView.O2(true);
+                    }
+                }
+                recordCircle.invalidate();
+                break;
+            default:
+                n21 n21Var = (n21) obj;
+                ui9 ui9Var = ((rw5) obj3).a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ca8 ca8Var = new ca8(new hp8[]{(hp8) obj2});
+                n21Var.getClass();
+                ca8Var.c = n21Var instanceof j21 ? -1 : ui9Var.getCurrentColor();
+                ca8Var.d = floatValue2 * f;
+                ca8Var.e = n21Var;
+                i68 painting = ui9Var.getPainting();
+                if (painting.L == null) {
+                    boolean z = true;
+                    painting.f.f(new r47(painting, ca8Var, z, z, null, (byte) 1));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // bwa
-    public final void H0(dv6 dv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int i2;
-        qx1 qx1Var = this.U2.a;
-        int i3 = qx1.Yd;
-        qx1Var.o6();
-        if (qx1Var.R3 == null || !z) {
-            return;
-        }
-        if (dv6Var.m() != 1) {
-            qx1Var.R3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(dv6Var.m()), null, null);
-            return;
-        }
-        if (((TLRPC.Dialog) dv6Var.n(0)).id == qx1Var.getUserConfig().e()) {
-            i2 = i;
-            if (w51.b0(qx1Var).h0(i2, ((TLRPC.Dialog) dv6Var.n(0)).id)) {
-                return;
-            }
-        } else {
-            i2 = i;
-        }
-        qx1Var.R3.k(((TLRPC.Dialog) dv6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
-    }
-
-    @Override // bwa
-    public final void I0(View view) {
-        qx1 qx1Var = this.U2.a;
-        gub b = view instanceof ewa ? iub.b((ewa) view) : null;
-        ArrayList arrayList = new ArrayList();
-        hh7 hh7Var = this.T2;
-        ch7 ch7Var = hh7Var.g1() != 0 ? (ch7) qx1Var.U6.f(hh7Var.g1()) : null;
-        if (ch7Var != null) {
-            arrayList.addAll(ch7Var.d);
-        } else {
-            arrayList.add(hh7Var);
-        }
-        nub D = nub.D(qx1Var.getParentActivity(), this.a);
-        D.V = new pw1(this, D, view, (byte) 0);
-        D.U(b, vqb.x(arrayList));
+    public /* synthetic */ uw1(ChatActivityEnterView chatActivityEnterView, d02 d02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
+        this.c = chatActivityEnterView;
+        this.d = d02Var;
+        this.b = f;
+        this.e = recordCircle;
     }
 }

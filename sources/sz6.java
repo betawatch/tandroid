@@ -1,518 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.media.MediaCodecInfo;
-import android.os.Build;
-import android.util.Pair;
-import android.util.Range;
-import j$.util.Objects;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class sz6 {
-    public static final hyb m = e6h.a(new d70(4));
-    public final String a;
-    public final String b;
-    public final String c;
-    public final MediaCodecInfo.CodecCapabilities d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public int j;
-    public int k;
-    public float l;
+public final class sz6 extends c4 {
+    public final MediaInfo a;
+    public final k07 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final el6 H = new el6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<sz6> CREATOR = new oig(9);
 
-    public sz6(String str, String str2, String str3, MediaCodecInfo.CodecCapabilities codecCapabilities, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        str.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = codecCapabilities;
-        this.g = z;
-        this.e = z4;
-        this.f = z5;
-        this.h = z6;
-        this.i = ht7.m(str2);
-        this.l = -3.4028235E38f;
-        this.j = -1;
-        this.k = -1;
+    public sz6(MediaInfo mediaInfo, k07 k07Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = k07Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
     }
 
-    public static boolean a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
-        Range<Double> achievableFrameRatesFor;
-        int widthAlignment = videoCapabilities.getWidthAlignment();
-        int heightAlignment = videoCapabilities.getHeightAlignment();
-        Point point = new Point(ufe.g(i, widthAlignment) * widthAlignment, ufe.g(i2, heightAlignment) * heightAlignment);
-        int i3 = point.x;
-        int i4 = point.y;
-        if (d == -1.0d || d < 1.0d) {
-            return videoCapabilities.isSizeSupported(i3, i4);
-        }
-        double floor = Math.floor(d);
-        if (videoCapabilities.areSizeAndRateSupported(i3, i4, floor)) {
-            return Build.VERSION.SDK_INT < 24 || (achievableFrameRatesFor = videoCapabilities.getAchievableFrameRatesFor(i3, i4)) == null || floor <= achievableFrameRatesFor.getUpper().doubleValue();
-        }
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x007a, code lost:
-    
-        if (r3.equals("Fairphone") == false) goto L37;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static sz6 i(String str, String str2, String str3, MediaCodecInfo.CodecCapabilities codecCapabilities, boolean z, boolean z2, boolean z3, boolean z4) {
-        boolean z5;
-        String str4;
-        String str5;
-        MediaCodecInfo.CodecCapabilities codecCapabilities2;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        String str6;
-        boolean z9 = codecCapabilities != null && codecCapabilities.isFeatureSupported("adaptive-playback");
-        if (codecCapabilities != null) {
-            codecCapabilities.isFeatureSupported("tunneled-playback");
-        }
-        boolean z10 = z4 || (codecCapabilities != null && codecCapabilities.isFeatureSupported("secure-playback"));
-        if (Build.VERSION.SDK_INT >= 35 && codecCapabilities != null && codecCapabilities.isFeatureSupported("detached-surface")) {
-            Integer num = (Integer) m.get();
-            if (num != null && num.intValue() <= 202604) {
-                String str7 = Build.MANUFACTURER;
-                if (!str7.equals("Xiaomi")) {
-                    if (!str7.equals("OPPO")) {
-                        if (!str7.equals("realme")) {
-                            if (!str7.equals("motorola")) {
-                                if (!str7.equals("LENOVO")) {
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            z5 = true;
-            str6 = str;
-            str5 = str3;
-            codecCapabilities2 = codecCapabilities;
-            z6 = z;
-            z7 = z2;
-            z8 = z3;
-            str4 = str2;
-            return new sz6(str6, str4, str5, codecCapabilities2, z6, z7, z8, z9, z10, z5);
-        }
-        z5 = false;
-        str4 = str2;
-        str5 = str3;
-        codecCapabilities2 = codecCapabilities;
-        z6 = z;
-        z7 = z2;
-        z8 = z3;
-        str6 = str;
-        return new sz6(str6, str4, str5, codecCapabilities2, z6, z7, z8, z9, z10, z5);
-    }
-
-    public final we3 b(bx4 bx4Var, bx4 bx4Var2) {
-        bx4 bx4Var3;
-        bx4 bx4Var4;
-        int i;
-        String str = bx4Var.t;
-        kq2 kq2Var = bx4Var.L;
-        String str2 = bx4Var2.t;
-        kq2 kq2Var2 = bx4Var2.L;
-        int i2 = !Objects.equals(str, str2) ? 8 : 0;
-        if (this.i) {
-            if (bx4Var.G != bx4Var2.G) {
-                i2 |= 1024;
-            }
-            boolean z = (bx4Var.A == bx4Var2.A && bx4Var.B == bx4Var2.B) ? false : true;
-            if (!this.e && z) {
-                i2 |= 512;
-            }
-            if ((!kq2.g(kq2Var) || !kq2.g(kq2Var2)) && !Objects.equals(kq2Var, kq2Var2)) {
-                i2 |= 2048;
-            }
-            HashSet hashSet = y57.a;
-            if (Build.MODEL.startsWith("SM-T230") && "OMX.MARVELL.VIDEO.HW.CODA7542DECODER".equals(this.a) && !bx4Var.c(bx4Var2)) {
-                i2 |= 2;
-            }
-            int i3 = bx4Var.D;
-            if (i3 != -1 && (i = bx4Var.E) != -1 && i3 == bx4Var2.D && i == bx4Var2.E && z) {
-                i2 |= 2;
-            }
-            if (i2 == 0 && Objects.equals(bx4Var2.t, "video/dolby-vision")) {
-                Pair c = zo2.c(bx4Var);
-                Pair c2 = zo2.c(bx4Var2);
-                if (c == null || c2 == null || !((Integer) c.first).equals(c2.first)) {
-                    i2 |= 2;
-                }
-            }
-            if (i2 == 0) {
-                return new we3(this.a, bx4Var, bx4Var2, bx4Var.c(bx4Var2) ? 3 : 2, 0);
-            }
-            bx4Var3 = bx4Var;
-            bx4Var4 = bx4Var2;
-        } else {
-            bx4Var3 = bx4Var;
-            bx4Var4 = bx4Var2;
-            if (bx4Var3.N != bx4Var4.N) {
-                i2 |= TLObject.FLAG_12;
-            }
-            if (bx4Var3.P != bx4Var4.P) {
-                i2 |= TLObject.FLAG_13;
-            }
-            if (bx4Var3.Q != bx4Var4.Q) {
-                i2 |= TLObject.FLAG_14;
-            }
-            String str3 = this.b;
-            if (i2 == 0 && (str3.equals("audio/mp4a-latm") || str3.equals("audio/ac4"))) {
-                Pair c3 = zo2.c(bx4Var3);
-                Pair c4 = zo2.c(bx4Var4);
-                if (c3 != null && c4 != null) {
-                    int intValue = ((Integer) c3.first).intValue();
-                    int intValue2 = ((Integer) c4.first).intValue();
-                    if (intValue == 42 && intValue2 == 42) {
-                        return new we3(this.a, bx4Var3, bx4Var4, 3, 0);
-                    }
-                    if (str3.equals("audio/ac4") && c3.equals(c4)) {
-                        return new we3(this.a, bx4Var3, bx4Var4, 3, 0);
-                    }
-                }
-            }
-            if (i2 == 0 && (str3.equals("audio/eac3-joc") || str3.equals("audio/eac3"))) {
-                return new we3(this.a, bx4Var3, bx4Var4, 3, 0);
-            }
-            if (!bx4Var3.c(bx4Var4)) {
-                i2 |= 32;
-            }
-            if ("audio/opus".equals(str3)) {
-                i2 |= 2;
-            }
-            if (i2 == 0) {
-                return new we3(this.a, bx4Var3, bx4Var4, 1, 0);
-            }
-        }
-        return new we3(this.a, bx4Var3, bx4Var4, 0, i2);
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:160:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00df  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean c(Context context, bx4 bx4Var, boolean z) {
-        char c;
-        boolean z2;
-        MediaCodecInfo.CodecProfileLevel[] codecProfileLevelArr;
-        int i;
-        MediaCodecInfo.VideoCapabilities videoCapabilities;
-        MediaCodecInfo.AudioCapabilities audioCapabilities;
-        yo2 yo2Var;
-        boolean z3;
-        String str;
-        yo2 e = zo2.e(bx4Var);
-        String str2 = bx4Var.t;
-        int i2 = 3;
-        String str3 = this.c;
-        if (str2 != null && str2.equals("video/mv-hevc")) {
-            String n = ht7.n(str3);
-            if (n.equals("video/mv-hevc")) {
-                return true;
-            }
-            if (n.equals("video/hevc")) {
-                HashMap hashMap = b07.a;
-                List list = bx4Var.w;
-                int i3 = 0;
-                loop0: while (true) {
-                    if (i3 >= list.size()) {
-                        yo2Var = null;
-                        z3 = false;
-                        str = null;
-                        break;
-                    }
-                    byte[] bArr = (byte[]) list.get(i3);
-                    int length = bArr.length;
-                    if (length > i2) {
-                        boolean[] zArr = new boolean[i2];
-                        z3 = false;
-                        p06 p = r06.p();
-                        int i4 = 0;
-                        while (i4 < bArr.length) {
-                            int b = dmf.b(bArr, i4, bArr.length, zArr);
-                            if (b != bArr.length) {
-                                p.c(Integer.valueOf(b));
-                            }
-                            i4 = b + 3;
-                        }
-                        up9 g = p.g();
-                        int i5 = 0;
-                        while (i5 < g.d) {
-                            if (((Integer) g.get(i5)).intValue() + i2 < length) {
-                                l25 l25Var = new l25(bArr, ((Integer) g.get(i5)).intValue() + i2, length);
-                                jf0 f = dmf.f(l25Var);
-                                if (f.a == 33 && f.b == 0) {
-                                    l25Var.n(4);
-                                    int h = l25Var.h(3);
-                                    l25Var.m();
-                                    yo2Var = null;
-                                    mx7 g2 = dmf.g(l25Var, true, h, null);
-                                    str = zo2.a(g2.a, g2.c, g2.d, g2.f, g2.b, g2.e);
-                                    break loop0;
-                                }
-                            }
-                            i5++;
-                            i2 = 3;
-                        }
-                    }
-                    i3++;
-                    i2 = 3;
-                }
-                if (str == null) {
-                    e = yo2Var;
-                    c = 65535;
-                    z2 = z3;
-                } else {
-                    String trim = str.trim();
-                    String str4 = ufe.a;
-                    c = 65535;
-                    e = zo2.d(str, trim.split("\\.", -1), bx4Var.L);
-                    z2 = z3;
-                }
-                if (e != null) {
-                    return true;
-                }
-                boolean z4 = e.c;
-                if (!z4) {
-                    return z2;
-                }
-                v2h.q(z4);
-                int i6 = e.a;
-                v2h.q(z4);
-                int i7 = e.b;
-                boolean equals = "video/dolby-vision".equals(str2);
-                String str5 = this.b;
-                if (equals) {
-                    str5.getClass();
-                    switch (str5.hashCode()) {
-                        case -1662735862:
-                            if (str5.equals("video/av01")) {
-                                c = z2;
-                                break;
-                            }
-                            break;
-                        case -1662541442:
-                            if (str5.equals("video/hevc")) {
-                                c = 1;
-                                break;
-                            }
-                            break;
-                        case 1331836730:
-                            if (str5.equals("video/avc")) {
-                                c = 2;
-                                break;
-                            }
-                            break;
-                    }
-                    switch (c) {
-                        case 0:
-                        case 1:
-                            i6 = 2;
-                            i7 = z2;
-                            break;
-                        case 2:
-                            i7 = z2;
-                            i6 = 8;
-                            break;
-                    }
-                }
-                if (!this.i && !str5.equals("audio/ac4") && i6 != 42) {
-                    return true;
-                }
-                MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
-                if (codecCapabilities == null || (codecProfileLevelArr = codecCapabilities.profileLevels) == null) {
-                    codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[z2];
-                }
-                if (str5.equals("audio/ac4") && codecProfileLevelArr.length == 0) {
-                    int i8 = ((codecCapabilities == null || (audioCapabilities = codecCapabilities.getAudioCapabilities()) == null) ? 2 : audioCapabilities.getMaxInputChannelCount()) > 18 ? 16 : 8;
-                    if (context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
-                        i = 4;
-                        codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[]{b07.b(1026, i8)};
-                    } else {
-                        i = 4;
-                        codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[]{b07.b(q28.f4, i8), b07.b(513, i8), b07.b(514, i8), b07.b(1026, i8), b07.b(1028, i8)};
-                    }
-                } else {
-                    i = 4;
-                }
-                if (Build.VERSION.SDK_INT == 23 && "video/x-vnd.on2.vp9".equals(str5) && codecProfileLevelArr.length == 0) {
-                    int intValue = (codecCapabilities == null || (videoCapabilities = codecCapabilities.getVideoCapabilities()) == null) ? 0 : videoCapabilities.getBitrateRange().getUpper().intValue();
-                    codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[]{b07.b(1, intValue >= 180000000 ? 1024 : intValue >= 120000000 ? 512 : intValue >= 60000000 ? 256 : intValue >= 30000000 ? 128 : intValue >= 18000000 ? 64 : intValue >= 12000000 ? 32 : intValue >= 7200000 ? 16 : intValue >= 3600000 ? 8 : intValue >= 1800000 ? i : intValue >= 800000 ? 2 : 1)};
-                }
-                for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : codecProfileLevelArr) {
-                    if (codecProfileLevel.profile == i6 && (codecProfileLevel.level >= i7 || !z)) {
-                        HashSet hashSet = y57.a;
-                        if (!"video/hevc".equals(str5) || 2 != i6) {
-                            return true;
-                        }
-                        String str6 = Build.DEVICE;
-                        if (!"sailfish".equals(str6) && !"marlin".equals(str6)) {
-                            return true;
-                        }
-                    }
-                }
-                h("codec.profileLevel, " + bx4Var.l + ", " + str3);
-                return false;
-            }
-        }
-        c = 65535;
-        z2 = 0;
-        if (e != null) {
-        }
-    }
-
-    public final boolean d(bx4 bx4Var) {
-        return (Objects.equals(bx4Var.t, "audio/flac") && bx4Var.Q == 22 && Build.VERSION.SDK_INT < 34 && this.a.equals("c2.android.flac.decoder")) ? false : true;
-    }
-
-    public final boolean e(Context context, bx4 bx4Var) {
-        int i;
-        String str = bx4Var.t;
-        String str2 = this.b;
-        if ((!str2.equals(str) && !str2.equals(b07.c(bx4Var))) || !c(context, bx4Var, true) || !d(bx4Var)) {
-            return false;
-        }
-        if (this.i) {
-            int i2 = bx4Var.A;
-            if (i2 > 0 && (i = bx4Var.B) > 0) {
-                return g(i2, i, bx4Var.F);
-            }
-        } else {
-            int i3 = bx4Var.P;
-            MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
-            if (i3 != -1) {
-                if (codecCapabilities == null) {
-                    h("sampleRate.caps");
-                    return false;
-                }
-                MediaCodecInfo.AudioCapabilities audioCapabilities = codecCapabilities.getAudioCapabilities();
-                if (audioCapabilities == null) {
-                    h("sampleRate.aCaps");
-                    return false;
-                }
-                if (!audioCapabilities.isSampleRateSupported(i3)) {
-                    h("sampleRate.support, " + i3);
-                    return false;
-                }
-            }
-            int i4 = bx4Var.N;
-            if (i4 != -1) {
-                if (codecCapabilities == null) {
-                    h("channelCount.caps");
-                    return false;
-                }
-                MediaCodecInfo.AudioCapabilities audioCapabilities2 = codecCapabilities.getAudioCapabilities();
-                if (audioCapabilities2 == null) {
-                    h("channelCount.aCaps");
-                    return false;
-                }
-                int maxInputChannelCount = audioCapabilities2.getMaxInputChannelCount();
-                if (maxInputChannelCount <= 1 && ((Build.VERSION.SDK_INT < 26 || maxInputChannelCount <= 0) && !"audio/mpeg".equals(str2) && !"audio/3gpp".equals(str2) && !"audio/amr-wb".equals(str2) && !"audio/mp4a-latm".equals(str2) && !"audio/vorbis".equals(str2) && !"audio/opus".equals(str2) && !"audio/raw".equals(str2) && !"audio/flac".equals(str2) && !"audio/g711-alaw".equals(str2) && !"audio/g711-mlaw".equals(str2) && !"audio/gsm".equals(str2))) {
-                    int i5 = "audio/ac3".equals(str2) ? 6 : "audio/eac3".equals(str2) ? 16 : 30;
-                    flf.g("MediaCodecInfo", "AssumedMaxChannelAdjustment: " + this.a + ", [" + maxInputChannelCount + " to " + i5 + "]");
-                    maxInputChannelCount = i5;
-                }
-                if (maxInputChannelCount < i4) {
-                    h("channelCount.support, " + i4);
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    public final boolean f(bx4 bx4Var) {
-        boolean z;
-        if (this.i) {
-            return this.e;
-        }
-        yo2 e = zo2.e(bx4Var);
-        if (e == null || !(z = e.c)) {
-            return false;
-        }
-        v2h.q(z);
-        return e.a == 42;
-    }
-
-    public final boolean g(int i, int i2, double d) {
-        Boolean bool;
-        MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
-        if (codecCapabilities == null) {
-            h("sizeAndRate.caps");
-            return false;
-        }
-        MediaCodecInfo.VideoCapabilities videoCapabilities = codecCapabilities.getVideoCapabilities();
-        if (videoCapabilities == null) {
-            h("sizeAndRate.vCaps");
-            return false;
-        }
-        int i3 = Build.VERSION.SDK_INT;
-        if (i3 >= 29) {
-            int a = (i3 < 29 || ((bool = qzg.a) != null && bool.booleanValue())) ? 0 : te.a(videoCapabilities, i, i2, d);
-            if (a != 2) {
-                if (a == 1) {
-                    StringBuilder p = rw2.p("sizeAndRate.cover, ", i, "x", i2, "@");
-                    p.append(d);
-                    h(p.toString());
-                    return false;
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (!a(videoCapabilities, i, i2, d)) {
-            if (i < i2) {
-                HashSet hashSet = y57.a;
-                String str = this.a;
-                if ((!"OMX.MTK.VIDEO.DECODER.HEVC".equals(str) || !"mcv5a".equals(Build.DEVICE)) && a(videoCapabilities, i2, i, d)) {
-                    StringBuilder p2 = rw2.p("sizeAndRate.rotated, ", i, "x", i2, "@");
-                    p2.append(d);
-                    StringBuilder m2 = uwb.m("AssumedSupport [", p2.toString(), "] [", str, ", ");
-                    m2.append(this.b);
-                    m2.append("] [");
-                    m2.append(ufe.a);
-                    m2.append("]");
-                    flf.b("MediaCodecInfo", m2.toString());
-                    return true;
-                }
-            }
-            StringBuilder p3 = rw2.p("sizeAndRate.support, ", i, "x", i2, "@");
-            p3.append(d);
-            h(p3.toString());
+        if (!(obj instanceof sz6)) {
             return false;
         }
-        return true;
+        sz6 sz6Var = (sz6) obj;
+        return w36.a(this.n, sz6Var.n) && tth.a(this.a, sz6Var.a) && tth.a(this.b, sz6Var.b) && tth.a(this.c, sz6Var.c) && this.d == sz6Var.d && this.e == sz6Var.e && Arrays.equals(this.f, sz6Var.f) && tth.a(this.r, sz6Var.r) && tth.a(this.s, sz6Var.s) && tth.a(this.w, sz6Var.w) && tth.a(this.x, sz6Var.x) && this.y == sz6Var.y;
     }
 
-    public final void h(String str) {
-        StringBuilder p = g09.p("NoSupport [", str, "] [");
-        p.append(this.a);
-        p.append(", ");
-        p.append(this.b);
-        p.append("] [");
-        p.append(ufe.a);
-        p.append("]");
-        flf.b("MediaCodecInfo", p.toString());
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.n;
+        this.h = jSONObject == null ? null : jSONObject.toString();
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 2, this.a, i);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.a(parcel, 4, this.c);
+        wwh.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        wwh.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        wwh.j(parcel, 7, this.f);
+        wwh.l(parcel, 8, this.h);
+        wwh.l(parcel, 9, this.r);
+        wwh.l(parcel, 10, this.s);
+        wwh.l(parcel, 11, this.w);
+        wwh.l(parcel, 12, this.x);
+        wwh.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        wwh.s(parcel, r);
     }
 }

@@ -1,70 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class r0e extends View {
-    public final s0e a;
-    public ege b;
-    public final hqa c;
-    public View d;
+public final class r0e extends TLMethod {
+    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+    private int flags;
+    public String message;
 
-    public r0e(int i, bqd bqdVar, Context context) {
-        super(context);
-        hqa hqaVar = new hqa(bqdVar);
-        this.c = hqaVar;
-        s0e s0eVar = new s0e(i, this, bqdVar, hqaVar, false);
-        this.a = s0eVar;
-        s0eVar.t = new ptb(this, (byte) 24);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        fqd.H1(this, this.d, this.c);
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(33.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
-    }
-
-    public void set(hh7 hh7Var) {
-        s0e s0eVar = this.a;
-        s0eVar.e(hh7Var);
-        if (isAttachedToWindow()) {
-            s0eVar.a();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        led ledVar;
+        if (-1936029524 != i) {
+            ledVar = null;
+        } else {
+            ledVar = new led();
+            ledVar.chats = new ArrayList<>();
+            ledVar.users = new ArrayList<>();
         }
+        return (led) TLObject.TLdeserialize("messages.webPagePreview", ledVar, inputSerializedData, i, z);
     }
 
-    public void setOnTopicClickListener(ege egeVar) {
-        this.b = egeVar;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getWebPagePreview";
     }
 
-    public void setServiceBackground(View view) {
-        this.d = view;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1460498287);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
     }
 }

@@ -1,167 +1,174 @@
 // default package
 
-import java.util.Locale;
-import java.util.Map;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xn2 extends a26 {
-    public static final Pattern e = ky6.n;
+public abstract class xn2 {
+    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
+    public static final HashMap d;
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
-    @Override // a26
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final cw6 b() {
-        boolean z;
-        String str;
-        String str2;
-        int i = this.d + 1;
-        this.d = i;
-        ky6 ky6Var = this.a;
-        s11 s11Var = ky6Var.i;
-        if (s11Var == null) {
-            return e("]");
-        }
-        wmd wmdVar = (wmd) s11Var.e;
-        boolean z2 = s11Var.a;
-        if (!s11Var.c) {
-            ky6Var.i = (s11) s11Var.f;
-            return e("]");
-        }
-        ky6Var.g = i;
-        if (ky6Var.d() == '(') {
-            this.d++;
-            d();
-            ky6 ky6Var2 = this.a;
-            int i2 = this.d;
-            ky6Var2.g = i2;
-            int a = uyg.a(i2, ky6Var2.f);
-            if (a == -1) {
-                str = null;
-            } else {
-                char d = ky6Var2.d();
-                String str3 = ky6Var2.f;
-                int i3 = ky6Var2.g;
-                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
-                ky6Var2.g = a;
-                str = pb4.a(substring);
-            }
-            this.d = this.a.g;
-            if (str != null) {
-                d();
-                String str4 = this.c;
-                int i4 = this.d;
-                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
-                    ky6 ky6Var3 = this.a;
-                    int i5 = this.d;
-                    ky6Var3.g = i5;
-                    int c = uyg.c(i5, ky6Var3.f);
-                    if (c == -1) {
-                        str2 = null;
-                    } else {
-                        String substring2 = ky6Var3.f.substring(ky6Var3.g + 1, c - 1);
-                        ky6Var3.g = c;
-                        str2 = pb4.a(substring2);
-                    }
-                    this.d = this.a.g;
-                    d();
-                } else {
-                    str2 = null;
-                }
-                ky6 ky6Var4 = this.a;
-                ky6Var4.g = this.d;
-                if (ky6Var4.d() == ')') {
-                    this.d++;
-                    z = true;
-                } else {
-                    this.d = i;
-                    z = false;
-                }
-                if (!z) {
-                    int i6 = this.d;
-                    ky6 ky6Var5 = this.a;
-                    ky6Var5.g = i6;
-                    if (i6 < ky6Var5.f.length() && ky6Var5.f.charAt(ky6Var5.g) == '[') {
-                        int i7 = ky6Var5.g + 1;
-                        int b = uyg.b(i7, ky6Var5.f);
-                        int i8 = b - i7;
-                        if (b != -1 && i8 <= 999 && b < ky6Var5.f.length() && ky6Var5.f.charAt(b) == ']') {
-                            ky6Var5.g = b + 1;
-                        }
-                    }
-                    int i9 = this.a.g;
-                    this.d = i9;
-                    int i10 = i9 - i6;
-                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !s11Var.d ? this.c.substring(s11Var.b, i) : null;
-                    if (substring3 != null) {
-                        Pattern pattern = pb4.a;
-                        String replaceAll = pb4.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        ky6 ky6Var6 = this.a;
-                        ky6Var6.getClass();
-                        gj6 gj6Var = (gj6) ((Map) ky6Var6.a.c).get(replaceAll);
-                        if (gj6Var != null) {
-                            str = gj6Var.h;
-                            str2 = gj6Var.i;
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    this.d = i;
-                    ky6 ky6Var7 = this.a;
-                    ky6Var7.i = (s11) ky6Var7.i.f;
-                    return e("]");
-                }
-                ey5 ey5Var = z2 ? new ey5(str, str2, (byte) 0) : new ey5(str, str2, (byte) 1);
-                cw6 cw6Var = (cw6) wmdVar.f;
-                while (cw6Var != null) {
-                    cw6 cw6Var2 = (cw6) cw6Var.f;
-                    ey5Var.b(cw6Var);
-                    cw6Var = cw6Var2;
-                }
-                uk3 uk3Var = (uk3) s11Var.g;
-                ky6 ky6Var8 = this.a;
-                ky6Var8.g = this.d;
-                ky6Var8.e(uk3Var);
-                this.d = this.a.g;
-                cw6 cw6Var3 = (cw6) ey5Var.c;
-                cw6 cw6Var4 = (cw6) ey5Var.d;
-                if (cw6Var3 != cw6Var4) {
-                    wvg.b(cw6Var3, cw6Var4);
-                }
-                wmdVar.g();
-                ky6 ky6Var9 = this.a;
-                s11 s11Var2 = (s11) ky6Var9.i.f;
-                ky6Var9.i = s11Var2;
-                if (!z2) {
-                    while (s11Var2 != null) {
-                        if (!s11Var2.a) {
-                            s11Var2.c = false;
-                        }
-                        s11Var2 = (s11) s11Var2.f;
-                    }
-                }
-                return ey5Var;
-            }
-            z = false;
-        } else {
-            z = false;
-            str = null;
-        }
-        str2 = null;
-        if (!z) {
-        }
-        if (z) {
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        d = hashMap;
+        mq1.p(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
+        hashMap.put("aqua", -16711681);
+        hashMap.put("aquamarine", -8388652);
+        mq1.p(-983041, hashMap, "azure", -657956, "beige");
+        mq1.p(-6972, hashMap, "bisque", -16777216, "black");
+        mq1.p(-5171, hashMap, "blanchedalmond", -16776961, "blue");
+        mq1.p(-7722014, hashMap, "blueviolet", -5952982, "brown");
+        mq1.p(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
+        mq1.p(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
+        mq1.p(-32944, hashMap, "coral", -10185235, "cornflowerblue");
+        mq1.p(-1828, hashMap, "cornsilk", -2354116, "crimson");
+        hashMap.put("cyan", -16711681);
+        hashMap.put("darkblue", -16777077);
+        mq1.p(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
+        hashMap.put("darkgray", -5658199);
+        hashMap.put("darkgreen", -16751616);
+        hashMap.put("darkgrey", -5658199);
+        hashMap.put("darkkhaki", -4343957);
+        mq1.p(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
+        mq1.p(-29696, hashMap, "darkorange", -6737204, "darkorchid");
+        mq1.p(-7667712, hashMap, "darkred", -1468806, "darksalmon");
+        mq1.p(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
+        hashMap.put("darkslategray", -13676721);
+        hashMap.put("darkslategrey", -13676721);
+        hashMap.put("darkturquoise", -16724271);
+        hashMap.put("darkviolet", -7077677);
+        mq1.p(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
+        hashMap.put("dimgray", -9868951);
+        hashMap.put("dimgrey", -9868951);
+        hashMap.put("dodgerblue", -14774017);
+        hashMap.put("firebrick", -5103070);
+        mq1.p(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
+        hashMap.put("fuchsia", -65281);
+        hashMap.put("gainsboro", -2302756);
+        mq1.p(-460545, hashMap, "ghostwhite", -10496, "gold");
+        hashMap.put("goldenrod", -2448096);
+        hashMap.put("gray", -8355712);
+        mq1.p(-16744448, hashMap, "green", -5374161, "greenyellow");
+        hashMap.put("grey", -8355712);
+        hashMap.put("honeydew", -983056);
+        mq1.p(-38476, hashMap, "hotpink", -3318692, "indianred");
+        mq1.p(-11861886, hashMap, "indigo", -16, "ivory");
+        mq1.p(-989556, hashMap, "khaki", -1644806, "lavender");
+        mq1.p(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
+        mq1.p(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
+        mq1.p(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
+        hashMap.put("lightgoldenrodyellow", -329006);
+        hashMap.put("lightgray", -2894893);
+        hashMap.put("lightgreen", -7278960);
+        hashMap.put("lightgrey", -2894893);
+        mq1.p(-18751, hashMap, "lightpink", -24454, "lightsalmon");
+        mq1.p(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
+        hashMap.put("lightslategray", -8943463);
+        hashMap.put("lightslategrey", -8943463);
+        hashMap.put("lightsteelblue", -5192482);
+        hashMap.put("lightyellow", -32);
+        mq1.p(-16711936, hashMap, "lime", -13447886, "limegreen");
+        hashMap.put("linen", -331546);
+        hashMap.put("magenta", -65281);
+        mq1.p(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
+        mq1.p(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
+        mq1.p(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
+        mq1.p(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
+        mq1.p(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
+        mq1.p(-15132304, hashMap, "midnightblue", -655366, "mintcream");
+        mq1.p(-6943, hashMap, "mistyrose", -6987, "moccasin");
+        mq1.p(-8531, hashMap, "navajowhite", -16777088, "navy");
+        mq1.p(-133658, hashMap, "oldlace", -8355840, "olive");
+        mq1.p(-9728477, hashMap, "olivedrab", -23296, "orange");
+        mq1.p(-47872, hashMap, "orangered", -2461482, "orchid");
+        mq1.p(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
+        mq1.p(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
+        mq1.p(-4139, hashMap, "papayawhip", -9543, "peachpuff");
+        mq1.p(-3308225, hashMap, "peru", -16181, "pink");
+        mq1.p(-2252579, hashMap, "plum", -5185306, "powderblue");
+        mq1.p(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
+        mq1.p(-65536, hashMap, "red", -4419697, "rosybrown");
+        mq1.p(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
+        mq1.p(-360334, hashMap, "salmon", -744352, "sandybrown");
+        mq1.p(-13726889, hashMap, "seagreen", -2578, "seashell");
+        mq1.p(-6270419, hashMap, "sienna", -4144960, "silver");
+        mq1.p(-7876885, hashMap, "skyblue", -9807155, "slateblue");
+        hashMap.put("slategray", -9404272);
+        hashMap.put("slategrey", -9404272);
+        hashMap.put("snow", -1286);
+        hashMap.put("springgreen", -16711809);
+        mq1.p(-12156236, hashMap, "steelblue", -2968436, "tan");
+        mq1.p(-16744320, hashMap, "teal", -2572328, "thistle");
+        mq1.p(-40121, hashMap, "tomato", 0, "transparent");
+        mq1.p(-12525360, hashMap, "turquoise", -1146130, "violet");
+        mq1.p(-663885, hashMap, "wheat", -1, "white");
+        mq1.p(-657931, hashMap, "whitesmoke", -256, "yellow");
+        hashMap.put("yellowgreen", -6632142);
     }
 
-    @Override // a26
-    public final char c() {
-        return ']';
+    public static int a(String str, boolean z) {
+        int parseInt;
+        evh.f(!TextUtils.isEmpty(str));
+        String replace = str.replace(" ", "");
+        if (replace.charAt(0) == '#') {
+            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
+            if (replace.length() == 7) {
+                return parseLong | (-16777216);
+            }
+            if (replace.length() == 9) {
+                return ((parseLong & yv7.d4) << 24) | (parseLong >>> 8);
+            }
+            q78.d();
+            return 0;
+        }
+        if (replace.startsWith("rgba")) {
+            Matcher matcher = (z ? c : b).matcher(replace);
+            if (matcher.matches()) {
+                if (z) {
+                    String group = matcher.group(4);
+                    group.getClass();
+                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
+                } else {
+                    String group2 = matcher.group(4);
+                    group2.getClass();
+                    parseInt = Integer.parseInt(group2, 10);
+                }
+                String group3 = matcher.group(1);
+                group3.getClass();
+                int parseInt2 = Integer.parseInt(group3, 10);
+                String group4 = matcher.group(2);
+                group4.getClass();
+                int parseInt3 = Integer.parseInt(group4, 10);
+                String group5 = matcher.group(3);
+                group5.getClass();
+                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
+            }
+        } else if (replace.startsWith("rgb")) {
+            Matcher matcher2 = a.matcher(replace);
+            if (matcher2.matches()) {
+                String group6 = matcher2.group(1);
+                group6.getClass();
+                int parseInt4 = Integer.parseInt(group6, 10);
+                String group7 = matcher2.group(2);
+                group7.getClass();
+                int parseInt5 = Integer.parseInt(group7, 10);
+                String group8 = matcher2.group(3);
+                group8.getClass();
+                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
+            }
+        } else {
+            Integer num = (Integer) d.get(iqg.c(replace));
+            if (num != null) {
+                return num.intValue();
+            }
+        }
+        q78.d();
+        return 0;
     }
 }

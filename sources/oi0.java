@@ -1,108 +1,46 @@
 // default package
 
-import j$.util.Objects;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class oi0 {
-    public static final mi0 d;
-    public final li0 a;
-    public final Character b;
-    public volatile oi0 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class oi0 extends ma {
+    public final boolean d;
+    public final boolean e;
+    public final ArrayList f = new ArrayList();
+    public String h;
+    public ni0 n;
+    public mi0 r;
+    public int s;
+    public boolean w;
 
-    static {
-        new ni0("base64()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
-        new ni0("base64Url()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
-        new oi0("base32()", "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
-        new oi0("base32Hex()", "0123456789ABCDEFGHIJKLMNOPQRSTUV");
-        d = new mi0(new li0("base16()", new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'}));
+    public oi0(boolean z, boolean z2) {
+        this.d = z;
+        this.e = z2;
     }
 
-    public oi0(li0 li0Var, Character ch) {
-        boolean z;
-        li0Var.getClass();
-        this.a = li0Var;
-        if (ch != null) {
-            char charValue = ch.charValue();
-            byte[] bArr = li0Var.g;
-            if (charValue < bArr.length && bArr[charValue] != -1) {
-                z = false;
-                v2h.h(z, "Padding character %s was already in alphabet", ch);
-                this.b = ch;
-            }
+    public final void F() {
+        if (this.r != null) {
+            Utilities.g.a(this.r);
+            this.r = null;
         }
-        z = true;
-        v2h.h(z, "Padding character %s was already in alphabet", ch);
-        this.b = ch;
+        this.s++;
     }
 
-    public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
-        v2h.n(i, i + i2, bArr.length);
-        li0 li0Var = this.a;
-        int i3 = li0Var.f;
-        int i4 = li0Var.d;
-        int i5 = 0;
-        v2h.f(i2 <= i3);
-        long j = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            j = (j | (bArr[i + i6] & 255)) << 8;
+    public final void G(String str) {
+        F();
+        if (TextUtils.isEmpty(str)) {
+            this.f.clear();
+            this.w = false;
+            f();
+        } else {
+            this.w = true;
+            is3 is3Var = Utilities.g;
+            mi0 mi0Var = new mi0((sj6) this, str, (byte) 0);
+            this.r = mi0Var;
+            is3Var.c(mi0Var, 400L);
         }
-        int i7 = ((i2 + 1) << 3) - i4;
-        while (i5 < (i2 << 3)) {
-            sb.append(li0Var.b[((int) (j >>> (i7 - i5))) & li0Var.c]);
-            i5 += i4;
-        }
-        Character ch = this.b;
-        if (ch != null) {
-            while (i5 < (li0Var.f << 3)) {
-                sb.append(ch.charValue());
-                i5 += i4;
-            }
-        }
-    }
-
-    public void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        v2h.n(0, i, bArr.length);
-        while (i2 < i) {
-            li0 li0Var = this.a;
-            a(i2, Math.min(li0Var.f, i - i2), sb, bArr);
-            i2 += li0Var.f;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof oi0) {
-            oi0 oi0Var = (oi0) obj;
-            if (this.a.equals(oi0Var.a) && Objects.equals(this.b, oi0Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() ^ Objects.hashCode(this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BaseEncoding.");
-        li0 li0Var = this.a;
-        sb.append(li0Var);
-        if (8 % li0Var.d != 0) {
-            Character ch = this.b;
-            if (ch == null) {
-                sb.append(".omitPadding()");
-            } else {
-                sb.append(".withPadChar('");
-                sb.append(ch);
-                sb.append("')");
-            }
-        }
-        return sb.toString();
-    }
-
-    public oi0(String str, String str2) {
-        this(new li0(str, str2.toCharArray()), (Character) '=');
     }
 }

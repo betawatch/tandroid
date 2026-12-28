@@ -1,63 +1,42 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ll0 implements i68 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tl0 b;
+public final class ll0 extends TLObject {
+    public static final /* synthetic */ int b = 0;
+    public ArrayList a = new ArrayList();
 
-    public /* synthetic */ ll0(tl0 tl0Var, byte b) {
-        this.a = b;
-        this.b = tl0Var;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (readInt32 != 481674261) {
+            if (z) {
+                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
+            }
+            return;
+        }
+        int readInt322 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt322; i++) {
+            ArrayList arrayList = this.a;
+            int readInt323 = inputSerializedData.readInt32(z);
+            arrayList.add((sxb) TLObject.TLdeserialize("contactBirthday", 496600883 != readInt323 ? null : new sxb(), inputSerializedData, readInt323, z));
+        }
     }
 
-    @Override // i68
-    public final void U0(Object obj) {
-        byte b = this.a;
-        String str = null;
-        tl0 tl0Var = this.b;
-        switch (b) {
-            case 0:
-                yl0 yl0Var = (yl0) obj;
-                if (yl0Var != null) {
-                    tl0Var.W(yl0Var);
-                    em0 em0Var = tl0Var.p0;
-                    xw7 xw7Var = em0Var.p;
-                    if (xw7Var == null) {
-                        xw7Var = new xw7();
-                        em0Var.p = xw7Var;
-                    }
-                    em0.f(xw7Var, null);
-                    break;
-                }
-                break;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (tl0Var.R()) {
-                        tl0Var.T();
-                    } else {
-                        em0 em0Var2 = tl0Var.p0;
-                        String str2 = em0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            am0 am0Var = em0Var2.d;
-                            if (am0Var != null && (str = am0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = tl0Var.q(R.string.default_error_msg);
-                        }
-                        tl0Var.U(13, str);
-                        tl0Var.O(2);
-                    }
-                    tl0Var.p0.e(false);
-                    break;
-                }
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(290452237);
+        outputSerializedData.writeInt32(Vector.constructor);
+        int size = this.a.size();
+        outputSerializedData.writeInt32(size);
+        for (int i = 0; i < size; i++) {
+            ((sxb) this.a.get(i)).serializeToStream(outputSerializedData);
         }
     }
 }

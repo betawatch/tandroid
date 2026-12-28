@@ -1,18 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public interface yh5 {
-    int c(View view);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yh5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ zh5 a;
 
-    void e(Canvas canvas, float f, float f2, float f3, float f4, boolean z);
+    public yh5(zh5 zh5Var) {
+        this.a = zh5Var;
+    }
 
-    void i0(Canvas canvas, View view, long j);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        nm.h3(new r45(this.a, (byte) 17));
+    }
 
-    int l();
-
-    int x();
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        nm.h3(new r45(this.a, (byte) 17));
+    }
 }

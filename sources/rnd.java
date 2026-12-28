@@ -1,20 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rnd extends c4 {
-    public static final Parcelable.Creator<rnd> CREATOR = new wrg((byte) 16);
-    public String a;
-    public String b;
+public final class rnd extends TLMethod {
+    public p3c file;
+    private int flags;
+    public boolean for_chat;
+    public String mime_type;
+    public t1d settings;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.s(parcel, r);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return s1d.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "account.uploadWallPaper";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-476410109);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_chat);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.mime_type);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

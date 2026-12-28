@@ -1,31 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cac extends p8c {
-    public ArrayList<Integer> messages;
-    public int shortcut_id;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cac extends y9c {
+    public double value;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDeleteQuickReplyMessages";
+        return "jsonNumber";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.value = inputSerializedData.readDouble(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1450174413);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(736157604);
+        outputSerializedData.writeDouble(this.value);
     }
 }

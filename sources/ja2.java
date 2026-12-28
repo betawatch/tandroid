@@ -1,47 +1,71 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.app.Activity;
+import android.text.SpannableString;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ja2 extends vx8 {
-    public final /* synthetic */ la2 J;
+public final class ja2 extends v9a {
+    public boolean i2;
+    public final /* synthetic */ la2 j2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja2(la2 la2Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = la2Var;
+    public ja2(la2 la2Var, la2 la2Var2, Activity activity, wie wieVar, int i) {
+        super(la2Var2, activity, false, null, 6, false, wieVar, 16, i);
+        this.j2 = la2Var;
+        this.i2 = true;
+        setDrawBackground(false);
     }
 
-    @Override // vx8
-    public final void h(e10 e10Var, ActionMode actionMode) {
-        if (e10Var.isFocused() && e10Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                qx1.M6(menu, ((qx1) ((na2) this.J.e).d.n1).h, false, true, true, true);
-            }
+    @Override // v9a
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        la2 la2Var = this.j2;
+        int i = la2Var.R;
+        ArrayList arrayList = la2Var.M;
+        LinkedHashMap linkedHashMap = la2Var.L;
+        if (linkedHashMap.containsKey(l)) {
+            arrayList.remove(l);
+            nn nnVar = (nn) linkedHashMap.remove(l);
+            nnVar.setRemoved(new az1(this, nnVar, (byte) 24));
+            la2Var.k0(nnVar);
+            la2Var.b.w(l, true);
+            la2Var.m0(false);
+            return;
+        }
+        if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
+            u41.b0(la2Var).t(ki6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+            return;
+        }
+        try {
+            int editTextSelectionEnd = la2Var.h.getEditTextSelectionEnd();
+            SpannableString spannableString = new SpannableString("b");
+            nn e = ld9.e(document, l, la2Var.h.getFontMetricsInt());
+            e.cacheType = cn.f();
+            e.setAdded();
+            arrayList.add(trh.b(editTextSelectionEnd, 0, arrayList.size()), l);
+            linkedHashMap.put(l, e);
+            spannableString.setSpan(e, 0, spannableString.length(), 33);
+            la2Var.h.getText().insert(editTextSelectionEnd, spannableString);
+            la2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
+            la2Var.b.w(l, true);
+            la2Var.m0(true);
+            la2Var.k0(e);
+        } catch (Exception e2) {
+            tg4.g(e2, true);
         }
     }
 
-    @Override // vx8
-    public final void j(boolean z) {
-        na2 na2Var = (na2) this.J.e;
-        c93 c93Var = na2.H1;
-        na2Var.q0(this, z);
-    }
-
-    @Override // vx8
-    public final void k(vx8 vx8Var) {
-        na2 na2Var = (na2) this.J.e;
-        c93 c93Var = na2.H1;
-        na2Var.r0(vx8Var);
-    }
-
-    @Override // vx8
-    public final void l(e10 e10Var) {
-        ((na2) this.J.e).d.A0(e10Var, true);
+    @Override // v9a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.b.q(null);
+        }
     }
 }

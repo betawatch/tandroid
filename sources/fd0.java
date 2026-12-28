@@ -1,45 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fd0 {
-    public final long a;
-    public final long b;
-    public final long c;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.q;
 
-    public fd0(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof fd0) {
-            fd0 fd0Var = (fd0) obj;
-            if (this.a == fd0Var.a && this.b == fd0Var.b && this.c == fd0Var.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        long j3 = this.c;
-        return i ^ ((int) ((j3 >>> 32) ^ j3));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
-        sb.append(this.a);
-        sb.append(", elapsedRealtime=");
-        sb.append(this.b);
-        sb.append(", uptimeMillis=");
-        return cz6.q(sb, this.c, "}");
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fd0 extends q {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(300.0f), TLObject.FLAG_30));
     }
 }

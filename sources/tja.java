@@ -1,31 +1,34 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tja implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yja b;
+public final class tja extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ tja(yja yjaVar, byte b) {
-        this.a = b;
-        this.b = yjaVar;
+    static {
+        c3f.h(new tja());
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        yja yjaVar = this.b;
-        switch (b) {
-            case 0:
-                yjaVar.Y1.clear();
-                yjaVar.S1.d.b(true);
-                yjaVar.e1(true, false);
-                break;
-            default:
-                yjaVar.Z0(false);
-                break;
-        }
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        ((uja) view).set(d3fVar.A);
+    }
+
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.A == d3fVar2.A;
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new uja(context, wieVar);
+    }
+
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d;
     }
 }

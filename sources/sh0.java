@@ -1,90 +1,123 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class sh0 extends w63 {
-    public final vlf b;
+public final class sh0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public sh0(vlf vlfVar) {
-        super((byte) 2);
-        this.b = vlfVar;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sh0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (gy5.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        rrh.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        ua5.i();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[ooh.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
+            }
+            ji6.l(rh4.p(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
+            }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+        }
     }
 
-    @Override // w63
-    public final void d() {
-        super.d();
-        this.b.l();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sh0)) {
+            return false;
+        }
+        sh0 sh0Var = (sh0) obj;
+        return this.h == sh0Var.h && Arrays.equals(this.b, sh0Var.b);
     }
 
-    public final SparseArray h(s63 s63Var) {
-        rh0[] rh0VarArr;
-        if (s63Var == null) {
-            no6.j("No frame supplied.");
-            return null;
-        }
-        ymh b = ymh.b(s63Var);
-        Bitmap bitmap = (Bitmap) s63Var.d;
-        vlf vlfVar = this.b;
-        if (bitmap != null) {
-            if (vlfVar.k()) {
-                try {
-                    h68 h68Var = new h68(bitmap);
-                    efh efhVar = (efh) vlfVar.m();
-                    t2h.h(efhVar);
-                    Parcel a = efhVar.a();
-                    int i = mxf.a;
-                    a.writeStrongBinder(h68Var);
-                    mxf.a(a, b);
-                    Parcel S = efhVar.S(a, 2);
-                    rh0[] rh0VarArr2 = (rh0[]) S.createTypedArray(rh0.CREATOR);
-                    S.recycle();
-                    rh0VarArr = rh0VarArr2;
-                } catch (RemoteException e) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
-                    rh0VarArr = new rh0[0];
-                }
-            } else {
-                rh0VarArr = new rh0[0];
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sh0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                ji6.l(yxh.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
             }
-            if (rh0VarArr == null) {
-                no6.j("Internal barcode detector error; check logcat output.");
-                return null;
+            if (!(bArr[c] == -1)) {
+                ji6.l(yxh.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
             }
-        } else {
-            ByteBuffer r = s63Var.r();
-            t2h.h(r);
-            if (vlfVar.k()) {
-                try {
-                    h68 h68Var2 = new h68(r);
-                    efh efhVar2 = (efh) vlfVar.m();
-                    t2h.h(efhVar2);
-                    Parcel a2 = efhVar2.a();
-                    int i2 = mxf.a;
-                    a2.writeStrongBinder(h68Var2);
-                    mxf.a(a2, b);
-                    Parcel S2 = efhVar2.S(a2, 1);
-                    rh0[] rh0VarArr3 = (rh0[]) S2.createTypedArray(rh0.CREATOR);
-                    S2.recycle();
-                    rh0VarArr = rh0VarArr3;
-                } catch (RemoteException e2) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
-                    rh0VarArr = new rh0[0];
-                }
-            } else {
-                rh0VarArr = new rh0[0];
-            }
+            bArr[c] = (byte) i;
         }
-        SparseArray sparseArray = new SparseArray(rh0VarArr.length);
-        for (rh0 rh0Var : rh0VarArr) {
-            sparseArray.append(rh0Var.b.hashCode(), rh0Var);
-        }
-        return sparseArray;
     }
 }

@@ -1,43 +1,35 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class a02 implements lle, bl {
+public final /* synthetic */ class a02 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ l b;
+    public final /* synthetic */ g02 c;
 
-    public /* synthetic */ a02(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public /* synthetic */ a02(l lVar, g02 g02Var, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.b = lVar;
+        this.c = g02Var;
     }
 
-    @Override // bl
-    public final void D(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.b.L1(z, i, 0, 0L, true);
-                break;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                boolean L1 = chatActivityEnterView.L1(z, i, i2, 0L, true);
-                hj7 hj7Var = chatActivityEnterView.P0;
-                if (hj7Var != null) {
-                    hj7Var.f(!L1);
-                    chatActivityEnterView.P0 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g02 g02Var = this.c;
+        l lVar = this.b;
+        switch (b) {
+            case 0:
+                lVar.removeView(g02Var);
+                if (lVar.a == g02Var) {
+                    lVar.a = null;
                     break;
                 }
                 break;
             default:
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                boolean L12 = chatActivityEnterView2.L1(z, i, i2, 0L, true);
-                hj7 hj7Var2 = chatActivityEnterView2.P0;
-                if (hj7Var2 != null) {
-                    hj7Var2.f(!L12);
-                    chatActivityEnterView2.P0 = null;
-                    break;
-                }
+                lVar.removeView(g02Var);
                 break;
         }
     }

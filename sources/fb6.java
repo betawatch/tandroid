@@ -1,30 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.opengl.GLES20;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fb6 extends gmb {
-    public final /* synthetic */ pb6 D0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class fb6 {
+    public int a;
+    public int b;
+    public int c;
+    public Serializable d;
+    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
+    public Comparable f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb6(pb6 pb6Var, Context context, PointF pointF, float f, float f2, w4b w4bVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, w4bVar, document, obj);
-        this.D0 = pb6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [int[], java.io.Serializable] */
+    public fb6() {
+        ?? r1 = new int[1];
+        this.d = r1;
+        int m = nw9.m(nw9.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), nw9.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
+        this.a = m;
+        this.b = GLES20.glGetUniformLocation(m, "uRadii");
+        this.c = GLES20.glGetUniformLocation(m, "uEdge");
+        FloatBuffer m2 = h50.m(ByteBuffer.allocateDirect(32));
+        this.f = m2;
+        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
+        GLES20.glGenTextures(1, r1, 0);
+        GLES20.glBindTexture(3553, r1[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 10497);
+        GLES20.glTexParameteri(3553, 10243, 33071);
     }
 
-    @Override // gmb
-    public final void q(qi9 qi9Var) {
-        PhotoViewer photoViewer = ((bs8) this.D0).Y1;
-        cke ckeVar = photoViewer.J2;
-        if (ckeVar == null) {
-            return;
+    public final void a(float[] fArr) {
+        ByteBuffer byteBuffer = (ByteBuffer) this.e;
+        byteBuffer.position(0);
+        for (int i = 0; i < 512; i++) {
+            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
+            byteBuffer.put((byte) (max >> 8)).put((byte) (max & yv7.d4)).put((byte) 0).put((byte) -1);
         }
-        long S = ckeVar.S();
-        long j = photoViewer.w8;
-        qi9Var.Q(S - (j > 0 ? j / 1000 : 0L));
+        byteBuffer.position(0);
+        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
+        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
     }
 }

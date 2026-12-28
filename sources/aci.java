@@ -1,0 +1,38 @@
+// default package
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class aci extends vgi {
+    private static final aci zzb;
+    private int zzd;
+    private long zze;
+    private long zzf;
+    private dhi zzg = rii.d;
+
+    static {
+        aci aciVar = new aci();
+        zzb = aciVar;
+        vgi.e(aci.class, aciVar);
+    }
+
+    @Override // vgi
+    public final Object h(int i, vgi vgiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new sii(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", dci.class});
+        }
+        if (i2 == 3) {
+            return new aci();
+        }
+        if (i2 == 4) {
+            return new wai(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
+}

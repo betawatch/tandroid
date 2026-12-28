@@ -3,33 +3,55 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class q7c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public TL_stars.StarGift gift;
-    public TL_stars.StarGiftAuctionState state;
-    public TL_stars.TL_StarGiftAuctionUserState user_state;
+    public boolean ambiguous;
+    public String carrier;
+    public int flags;
+    public String ios_token;
+    public int subscription_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "starGiftActiveAuctionState";
+        return "inputSimInfo";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.state = TL_stars.StarGiftAuctionState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_state = TL_stars.TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.ambiguous = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.subscription_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.carrier = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.ios_token = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-753154979);
-        this.gift.serializeToStream(outputSerializedData);
-        this.state.serializeToStream(outputSerializedData);
-        this.user_state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1435250689);
+        int flag = TLObject.setFlag(this.flags, 2, this.ambiguous);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.carrier != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.ios_token != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.subscription_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.carrier);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ios_token);
+        }
     }
 }

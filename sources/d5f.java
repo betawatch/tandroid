@@ -1,75 +1,110 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class d5f {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final td8 a = new td8();
-    public final StringBuilder b = new StringBuilder();
+public final class d5f implements Spannable {
+    public boolean a = false;
+    public Spannable b;
 
-    public static String a(td8 td8Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = td8Var.b;
-        int i2 = td8Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) td8Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        td8Var.O(i - td8Var.b);
-        return sb.toString();
+    public d5f(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
     }
 
-    public static String b(td8 td8Var, StringBuilder sb) {
-        c(td8Var);
-        if (td8Var.a() == 0) {
-            return null;
+    public final void a() {
+        Spannable spannable = this.b;
+        if (!this.a) {
+            byte b = 29;
+            if ((Build.VERSION.SDK_INT < 28 ? new k1i(b) : new c5f(b)).i(spannable)) {
+                this.b = new SpannableString(spannable);
+            }
         }
-        String a = a(td8Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) td8Var.A());
+        this.a = true;
     }
 
-    public static void c(td8 td8Var) {
-        while (true) {
-            for (boolean z = true; td8Var.a() > 0 && z; z = false) {
-                int i = td8Var.b;
-                byte[] bArr = td8Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    td8Var.O(1);
-                } else {
-                    int i2 = td8Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            td8Var.O(i2 - td8Var.b);
-                        }
-                    }
-                }
-            }
-            return;
-        }
+    @Override // java.lang.CharSequence
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override // java.lang.CharSequence
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override // android.text.Spannable
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override // android.text.Spannable
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override // java.lang.CharSequence
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override // java.lang.CharSequence
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.lang.CharSequence
+    public final j$.util.stream.IntStream chars() {
+        return kj0.b(this.b);
+    }
+
+    @Override // java.lang.CharSequence
+    public final j$.util.stream.IntStream codePoints() {
+        return kj0.c(this.b);
+    }
+
+    public d5f(Spannable spannable) {
+        this.b = spannable;
     }
 }

@@ -1,90 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class jl5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+public final /* synthetic */ class jl5 implements b8f, c8f {
+    public final /* synthetic */ kl5 a;
 
-    public jl5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(1.5f));
+    public /* synthetic */ jl5(kl5 kl5Var) {
+        this.a = kl5Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, an.M(10.0f), this.a);
-        int i = this.f ? -1147527 : -1;
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, an.M(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
-            }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (j / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
-                }
-            } else if (z) {
-                float f2 = this.d - (j / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
-                }
-            }
-            this.g.invalidate();
+    @Override // c8f
+    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+        int i = d3fVar.d;
+        boolean z = false;
+        if (i != 0) {
+            kl5 kl5Var = this.a;
+            String str = (String) kl5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kl5Var.b, kl5Var.getContext());
+            String M0 = ki6.M0(2131751977, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            zeVar.X = ki6.a0(null, null, 2131751975, str);
+            alertDialog$Builder.j(ki6.M0(2131751978, null), new ix3(kl5Var, str, (byte) 11));
+            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            zeVar.show();
+            z = true;
         }
+        return Boolean.valueOf(z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // b8f
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        int i = ((d3f) obj).d;
+        kl5 kl5Var = this.a;
+        if (i == 0) {
+            rl5 a = rl5.a(kl5Var.a);
+            a.f.clear();
+            a.d();
+            kl5Var.f.O(true);
+            return;
+        }
+        d8f d8fVar = kl5Var.h;
+        if (d8fVar != null) {
+            d8fVar.a((String) kl5Var.c.get(i - 1));
+        }
     }
 }

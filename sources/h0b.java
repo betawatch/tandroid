@@ -1,176 +1,158 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h0b extends kn9 {
-    public final Context r;
-    public final /* synthetic */ t0b s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h0b implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ c3b b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ Object n;
 
-    public h0b(t0b t0bVar, Context context) {
-        this.s = t0bVar;
-        this.r = context;
+    public /* synthetic */ h0b(c3b c3bVar, ze zeVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = c3bVar;
+        this.n = zeVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
-    @Override // xm9
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override // xm9
-    public final void G(pn9 pn9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // kn9
-    public final int M(int i) {
-        i0b[] i0bVarArr = this.s.i1;
-        if ((i0bVarArr[3].c.size() == 0 && !i0bVarArr[3].g) || i >= i0bVarArr[3].c.size()) {
-            return 1;
-        }
-        i0b i0bVar = i0bVarArr[3];
-        return ((ArrayList) i0bVar.d.get(i0bVar.c.get(i))).size() + (i == 0 ? 0 : 1);
-    }
-
-    @Override // kn9
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override // kn9
-    public final int P(int i, int i2) {
-        i0b[] i0bVarArr = this.s.i1;
-        if (i0bVarArr[3].c.size() == 0 && !i0bVarArr[3].g) {
-            return 5;
-        }
-        if (i < i0bVarArr[3].c.size()) {
-            return (i == 0 || i2 != 0) ? 4 : 3;
-        }
-        return 6;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
-    
-        if (r5[1] != false) goto L13;
-     */
-    @Override // kn9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int R() {
-        i0b[] i0bVarArr = this.s.i1;
-        int i = 1;
-        if (i0bVarArr[3].c.size() == 0 && !i0bVarArr[3].g) {
-            return 1;
-        }
-        int size = i0bVarArr[3].c.size();
-        if (!i0bVarArr[3].c.isEmpty()) {
-            boolean[] zArr = i0bVarArr[3].i;
-            if (zArr[0]) {
-            }
-            return size + i;
-        }
-        i = 0;
-        return size + i;
-    }
-
-    @Override // kn9
-    public final View T(int i, View view) {
-        t0b t0bVar = this.s;
-        i0b[] i0bVarArr = t0bVar.i1;
-        if (view == null) {
-            view = new kh5(28, t0bVar.u1, this.r);
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < i0bVarArr[3].c.size()) {
-            view.setAlpha(1.0f);
-            ((kh5) view).setText(oo6.e0(((hh7) ((ArrayList) i0bVarArr[3].d.get((String) i0bVarArr[3].c.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override // kn9
-    public final boolean V(int i, int i2, qo9 qo9Var) {
-        i0b[] i0bVarArr = this.s.i1;
-        if (i0bVarArr[3].c.size() != 0 || i0bVarArr[3].g) {
-            return i == 0 || i2 != 0;
-        }
-        return false;
-    }
-
-    @Override // kn9
-    public final void W(int i, int i2, qo9 qo9Var) {
-        t0b t0bVar = this.s;
-        i0b[] i0bVarArr = t0bVar.i1;
-        int i3 = qo9Var.f;
-        View view = qo9Var.a;
-        if (i3 == 6 || i3 == 5) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) i0bVarArr[3].d.get((String) i0bVarArr[3].c.get(i));
-        int i4 = qo9Var.f;
-        if (i4 == 3) {
-            hh7 hh7Var = (hh7) arrayList.get(0);
-            if (view instanceof kh5) {
-                ((kh5) view).setText(oo6.e0(hh7Var.k.date, false));
-                return;
-            }
-            return;
-        }
-        if (i4 == 4) {
-            if (i != 0) {
-                i2--;
-            }
-            if (!(view instanceof uwa) || i2 < 0 || i2 >= arrayList.size()) {
-                return;
-            }
-            uwa uwaVar = (uwa) view;
-            hh7 hh7Var2 = (hh7) arrayList.get(i2);
-            uwaVar.H = i2 != arrayList.size() - 1 || (i == i0bVarArr[3].c.size() - 1 && i0bVarArr[3].g);
-            uwaVar.e();
-            uwaVar.f0 = hh7Var2;
-            uwaVar.requestLayout();
-            if (t0bVar.r1) {
-                uwaVar.f(t0bVar.S0[(hh7.E0(hh7Var2.k) > t0bVar.c1 ? 1 : (hh7.E0(hh7Var2.k) == t0bVar.c1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(hh7Var2.i1()) >= 0, !t0bVar.U0);
-            } else {
-                uwaVar.f(false, !t0bVar.U0);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                c3b c3bVar = this.b;
+                ze zeVar = (ze) this.n;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                c3bVar.getClass();
+                zeVar.b(400L);
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (!emb.d(hqb.b, tLObject)) {
+                        if (tL_error == null) {
+                            c3bVar.i().t(ki6.M0(2131743328, null), null).k(false);
+                            break;
+                        } else {
+                            c3bVar.i().t(u41.W(tL_error.text), null).k(false);
+                            break;
+                        }
+                    } else {
+                        c3bVar.dismiss();
+                        o5b.v(c3bVar.a, false).M(j);
+                        if (j < 0) {
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", -j);
+                            bundle.putBoolean("start_from_monetization", true);
+                            z9b z9bVar = new z9b(bundle);
+                            bv0.g(c3bVar.a).h(j, true);
+                            bv0.g(c3bVar.a).l(j);
+                            z9bVar.whenFullyVisible(new vx9(z9bVar, j3, (byte) 5));
+                            T.presentFragment(z9bVar);
+                            break;
+                        } else {
+                            rzc c2 = gj7.w1(c3bVar.a).c2(j2);
+                            if (c2 != null) {
+                                int max = Math.max(0, c2.stargifts_count - 1);
+                                c2.stargifts_count = max;
+                                if (max <= 0) {
+                                    c2.flags2 &= -257;
+                                }
+                            }
+                            o5b.v(c3bVar.a, false).L();
+                            o5b.v(c3bVar.a, false).Q(true);
+                            if (!(T instanceof s7b)) {
+                                s7b s7bVar = new s7b();
+                                s7bVar.whenFullyVisible(new vx9(s7bVar, j3, (byte) 4));
+                                T.presentFragment(s7bVar);
+                                break;
+                            } else {
+                                u41.b0(T).I(R.raw.stars_topup, ki6.M0(2131750099, null), ki6.H(',', "Gift2Converted", (int) j3)).k(true);
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                c3b c3bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                d8f d8fVar = (d8f) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (!(tLObject2 instanceof gfd)) {
+                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                        if (!gj7.w1(c3bVar2.a).p5()) {
+                            c3bVar2.e2.setLoading(false);
+                            o5b.d0(c3bVar2.getContext(), c3bVar2.K0);
+                            break;
+                        } else {
+                            o5b v = o5b.v(c3bVar2.a, false);
+                            p50 p50Var = new p50(c3bVar2, j6, j4, d8fVar, (byte) 15);
+                            v.e = false;
+                            v.n(p50Var, false, true);
+                            v.e = true;
+                            break;
+                        }
+                    } else {
+                        d8fVar.a(tL_error2);
+                        c3bVar2.i().g0(tL_error2, false);
+                        break;
+                    }
+                } else {
+                    gfd gfdVar = (gfd) tLObject2;
+                    gj7.w1(c3bVar2.a).q4(gfdVar.updates.users, false);
+                    gj7.w1(c3bVar2.a).j4(gfdVar.updates.chats, false);
+                    o5b.v(c3bVar2.a, false).Q(false);
+                    o5b.v(c3bVar2.a, false).M(j4);
+                    o5b.v(c3bVar2.a, false).M(j5);
+                    o5b.v(c3bVar2.a, false).L();
+                    d8fVar.a(null);
+                    e T2 = LaunchActivity.T();
+                    if (T2 != null) {
+                        if (j4 < 0 || j5 < 0) {
+                            n41 I = u41.b0(T2).I(R.raw.forward, ki6.M0(2131749763, null), nm.X2(ki6.a0(null, null, 2131749764, c3bVar2.r1(), fj3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        } else {
+                            yv1 ra = yv1.ra(j4);
+                            ra.whenFullyVisible(new q0b(c3bVar2, ra, j4, (byte) 1));
+                            T2.presentFragment(ra);
+                        }
+                    }
+                    Utilities.d.b(new s0b(c3bVar2, gfdVar, b));
+                    break;
+                }
+                break;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        kh5 kh5Var;
-        t0b t0bVar = this.s;
-        bqd bqdVar = t0bVar.u1;
-        Context context = this.r;
-        if (i == 3) {
-            kh5Var = new kh5(28, bqdVar, context);
-        } else if (i == 4) {
-            uwa uwaVar = new uwa(0, bqdVar, context);
-            uwaVar.setDelegate(t0bVar.J1);
-            kh5Var = uwaVar;
-        } else {
-            if (i == 5) {
-                wj G = t0b.G(3, t0bVar.c1, bqdVar, context);
-                G.setLayoutParams(new co9(-1, -1));
-                return new zm9(G);
-            }
-            ht4 ht4Var = new ht4(context, bqdVar);
-            ht4Var.setIsSingleCell(true);
-            ht4Var.x = false;
-            ht4Var.setViewType(5);
-            kh5Var = ht4Var;
-        }
-        return cz6.h(kh5Var, kh5Var, -1, -2);
+    public /* synthetic */ h0b(c3b c3bVar, TLObject tLObject, long j, long j2, d8f d8fVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = c3bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = d8fVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

@@ -1,32 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ogf extends c4 {
-    public static final Parcelable.Creator<ogf> CREATOR = new kff((byte) 14);
-    public final boolean a;
+public final class ogf implements Runnable {
+    public final /* synthetic */ cie a;
 
-    public ogf(boolean z) {
-        this.a = z;
+    public ogf(cie cieVar) {
+        this.a = cieVar;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ogf) && this.a == ((ogf) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        s4h.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        synchronized (this.a.c) {
+            this.a.d = null;
+        }
     }
 }

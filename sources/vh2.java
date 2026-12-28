@@ -1,256 +1,225 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.View;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class vh2 extends LinearLayout {
-    public wk9 a;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public FrameLayout c;
-    public int d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+public final /* synthetic */ class vh2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wh2 b;
 
-    public final void a() {
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY(this.h + this.n + this.r);
-        }
+    public /* synthetic */ vh2(wh2 wh2Var, byte b) {
+        this.a = b;
+        this.b = wh2Var;
     }
 
-    public final void b() {
-        float f = (1.0f - this.f) * this.e;
-        this.b.setTranslationX(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationX(f);
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0379  */
-    @Override // android.widget.LinearLayout, android.view.View
+    /* JADX WARN: Removed duplicated region for block: B:48:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0152  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        wk9 wk9Var;
-        float f;
-        float f2;
-        int i3 = i;
-        int i4 = this.d;
-        int makeMeasureSpec = i4 != 0 ? View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31) : i2;
-        if (this.b != null && View.MeasureSpec.getMode(i3) == Integer.MIN_VALUE) {
-            this.b.measure(0, makeMeasureSpec);
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) this.b.getLayoutParams();
-            if (this.b.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin > View.MeasureSpec.getSize(i3)) {
-                z = true;
-                wk9Var = this.a;
-                if (wk9Var != null || this.b == null) {
-                    super.onMeasure(i3, makeMeasureSpec);
-                } else {
-                    wk9Var.getLayoutParams().width = -2;
-                    ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = 0;
-                    this.e = 0.0f;
-                    super.onMeasure(i3, makeMeasureSpec);
-                    int measuredWidth = this.a.getMeasuredWidth();
-                    if (this.b.getSwipeBack() != null && this.b.getSwipeBack().getMeasuredWidth() > measuredWidth) {
-                        measuredWidth = this.b.getSwipeBack().getMeasuredWidth();
-                    }
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) this.b.getLayoutParams();
-                    int measuredWidth2 = this.b.getMeasuredWidth() + layoutParams2.leftMargin + layoutParams2.rightMargin;
-                    if (measuredWidth2 > measuredWidth) {
-                        measuredWidth = measuredWidth2;
-                    }
-                    if (this.a.n()) {
-                        i3 = View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30);
-                    }
-                    wk9 wk9Var2 = this.a;
-                    float f3 = 16.0f;
-                    if (wk9Var2.j1 || !wk9Var2.U0 || wk9Var2.getMeasuredWidth() <= 0) {
-                        f = 16.0f;
-                        f2 = 24.0f;
-                    } else {
-                        int z2 = w50.z(16.0f, wk9Var2.getMeasuredWidth(), an.M(320.0f));
-                        StaticLayout staticLayout = new StaticLayout(wk9Var2.V0.getText(), wk9Var2.V0.getPaint(), z2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                        wk9Var2.X0 = staticLayout.getHeight();
-                        wk9Var2.W0 = 0;
-                        int i5 = 0;
-                        while (i5 < staticLayout.getLineCount()) {
-                            wk9Var2.W0 = Math.max(wk9Var2.W0, (int) Math.ceil(staticLayout.getLineWidth(i5)));
-                            i5++;
-                            f3 = f3;
-                        }
-                        f = f3;
-                        f2 = 24.0f;
-                        if (staticLayout.getLineCount() <= 1 || wk9Var2.V0.getText().toString().contains("\n")) {
-                            wk9Var2.V0.setWidth(an.M(f) + z2);
-                        } else {
-                            int a = ls5.a(wk9Var2.V0.getText(), wk9Var2.V0.getPaint());
-                            StaticLayout staticLayout2 = new StaticLayout(wk9Var2.V0.getText(), wk9Var2.V0.getPaint(), a, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                            wk9Var2.X0 = staticLayout2.getHeight();
-                            wk9Var2.W0 = 0;
-                            for (int i6 = 0; i6 < staticLayout2.getLineCount(); i6++) {
-                                wk9Var2.W0 = Math.max(wk9Var2.W0, (int) Math.ceil(staticLayout2.getLineWidth(i6)));
+    public final void run() {
+        xa7 messageObject;
+        TL_wallet.walletTransaction wallettransaction;
+        vh2 vh2Var;
+        byte b = this.a;
+        wh2 wh2Var = this.b;
+        switch (b) {
+            case 0:
+                if (wh2Var.m0() && (messageObject = wh2Var.getMessageObject()) != null && messageObject.k != null) {
+                    c F = c.F(wh2Var.getCurrentAccount());
+                    ucc uccVar = (ucc) messageObject.k.action;
+                    byte b2 = 1;
+                    boolean z = messageObject.b4() && messageObject.k.send_state == 2;
+                    boolean z2 = messageObject.b4() && messageObject.k.send_state == 1;
+                    wh2Var.playSoundEffect(0);
+                    TLRPC.Message message = messageObject.k;
+                    if (message != null) {
+                        ibc ibcVar = message.action;
+                        if (ibcVar instanceof ucc) {
+                            ucc uccVar2 = (ucc) ibcVar;
+                            if (!TextUtils.isEmpty(uccVar2.transaction_id) && F.n != null) {
+                                for (int i = 0; i < F.n.c.size(); i++) {
+                                    wallettransaction = (TL_wallet.walletTransaction) F.n.c.get(i);
+                                    if (TextUtils.equals(wallettransaction.id, uccVar2.transaction_id)) {
+                                        if (wallettransaction == null) {
+                                            if ((!z2 && !TextUtils.isEmpty(uccVar.transaction_id)) || uccVar.comment_encrypted_preparing) {
+                                                wallettransaction = new TL_wallet.walletTransaction();
+                                                wallettransaction.id = uccVar.transaction_id;
+                                                wallettransaction.failed = z;
+                                                wallettransaction.pending = z2;
+                                                wallettransaction.incoming = !messageObject.b4();
+                                                wallettransaction.comment = uccVar.comment;
+                                                wallettransaction.comment_encrypted = uccVar.comment_encrypted;
+                                                wallettransaction.comment_encrypted_preparing = uccVar.comment_encrypted_preparing;
+                                                wallettransaction.amount = uccVar.amount;
+                                                if (TextUtils.isEmpty(uccVar.onramp_provider_name) || !n6f.C(xa7.E0(messageObject.k))) {
+                                                    TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
+                                                    wallettransaction.peer = wallettransactionpeeruser;
+                                                    wallettransactionpeeruser.address = uccVar.peer_address;
+                                                    wallettransactionpeeruser.user_id = xa7.E0(messageObject.k);
+                                                } else {
+                                                    TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = new TL_wallet.walletTransactionPeerOnramp();
+                                                    wallettransactionpeeronramp.provider_name = uccVar.onramp_provider_name;
+                                                    wallettransactionpeeronramp.address = uccVar.peer_address;
+                                                    wallettransaction.peer = wallettransactionpeeronramp;
+                                                }
+                                                wallettransaction.preview = true;
+                                                wallettransaction.date = messageObject.k.date;
+                                            }
+                                        }
+                                        vh2Var = new vh2(wh2Var, b2);
+                                        if (!messageObject.b4() || !gj7.w1(wh2Var.getCurrentAccount()).A3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
+                                            cof.V0(wh2Var.getContext(), wh2Var.getCurrentAccount(), wallettransaction, null, null, null, vh2Var, wh2Var.getResourcesProvider());
+                                            break;
+                                        } else {
+                                            gj7.w1(wh2Var.getCurrentAccount()).C4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
+                                            Context context = wh2Var.getContext();
+                                            int currentAccount = wh2Var.getCurrentAccount();
+                                            wie resourcesProvider = wh2Var.getResourcesProvider();
+                                            dz0 h = g59.h(1, resourcesProvider, context, false);
+                                            FrameLayout frameLayout = new FrameLayout(context);
+                                            int M = nm.M(16.0f);
+                                            int i2 = aje.b5;
+                                            Drawable Z = aje.Z(M, aje.u0(i2, resourcesProvider));
+                                            yje M2 = cke.M(i2);
+                                            frameLayout.setBackground(Z);
+                                            cke.j(frameLayout, Z, M2, null, resourcesProvider);
+                                            frameLayout.setPadding(nm.M(36.0f), 0, nm.M(36.0f), nm.M(14.0f));
+                                            LinearLayout linearLayout = new LinearLayout(context);
+                                            linearLayout.setOrientation(1);
+                                            linearLayout.setGravity(1);
+                                            frameLayout.addView(linearLayout, nqh.c(-2.0f, -1));
+                                            linearLayout.addView(new hpf(yv7.E1, context, false), nqh.t(yv7.E1, yv7.E1, 1, 0, 0, 0, -8));
+                                            TextView textView = new TextView(context);
+                                            textView.setText(ki6.M0(2131742558, null));
+                                            cke.X(textView, aje.d5, resourcesProvider);
+                                            textView.setTextSize(1, 17.0f);
+                                            textView.setTypeface(nm.r1("fonts/rmedium.ttf"));
+                                            textView.setGravity(17);
+                                            TextView l = g59.l(linearLayout, textView, nqh.t(-1, -2, 1, 0, 0, 0, 6), context);
+                                            TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
+                                            double d = gj7.w1(currentAccount).r4.k.i;
+                                            l.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ki6.M0(2131742557, null) : ki6.a0(null, null, 2131742556, c.y(1000000000L, false), String.format(ki6.D0().y, "%.2f", Double.valueOf(d))));
+                                            cke.X(l, aje.l5, resourcesProvider);
+                                            l.setTextSize(1, 14.0f);
+                                            l.setGravity(17);
+                                            l.setLineSpacing(nm.M(1.0f), 1.0f);
+                                            linearLayout.addView(l, nqh.t(-1, -2, 1, 0, 0, 0, 24));
+                                            unf unfVar = new unf(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131742555, null));
+                                            so2 so2Var = new so2(R.drawable.mini_attach, 2);
+                                            so2Var.c(nm.M(14.0f));
+                                            int indexOf = spannableStringBuilder.toString().indexOf("📎");
+                                            spannableStringBuilder.setSpan(so2Var, indexOf, indexOf + 2, 33);
+                                            int indexOf2 = spannableStringBuilder.toString().indexOf("→");
+                                            spannableStringBuilder.setSpan(new so2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
+                                            unfVar.setPadding(nm.M(0.0f), nm.M(8.0f), nm.M(0.0f), nm.M(8.0f));
+                                            unfVar.a(R.drawable.wallet_intro_telegram, ki6.M0(2131742444, null), spannableStringBuilder);
+                                            ImageView imageView = unfVar.b;
+                                            int i3 = aje.h6;
+                                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                                            cke.s(imageView, i3, resourcesProvider, mode);
+                                            linearLayout.addView(unfVar, nqh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            unf unfVar2 = new unf(context, resourcesProvider);
+                                            unfVar2.setPadding(nm.M(0.0f), nm.M(8.0f), nm.M(0.0f), nm.M(8.0f));
+                                            unfVar2.a(R.drawable.wallet_intro_trade, ki6.M0(2131742348, null), ki6.M0(2131742553, null));
+                                            cke.s(unfVar2.b, i3, resourcesProvider, mode);
+                                            linearLayout.addView(unfVar2, nqh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            unf unfVar3 = new unf(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131742554, null));
+                                            so2 so2Var2 = new so2(R.drawable.wallet_intro_chats, 2);
+                                            int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
+                                            spannableStringBuilder2.setSpan(so2Var2, indexOf3, indexOf3 + 2, 33);
+                                            int indexOf4 = spannableStringBuilder2.toString().indexOf("⋮");
+                                            spannableStringBuilder2.setSpan(new so2(R.drawable.wallet_intro_options, 2), indexOf4, indexOf4 + 1, 33);
+                                            int indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→");
+                                            while (indexOf5 >= 0) {
+                                                int i4 = indexOf5 + 1;
+                                                spannableStringBuilder2.setSpan(new so2(R.drawable.wallet_intro_arrow, 2), indexOf5, i4, 33);
+                                                indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i4);
+                                            }
+                                            unfVar3.setPadding(nm.M(0.0f), nm.M(8.0f), nm.M(0.0f), nm.M(8.0f));
+                                            unfVar3.a(R.drawable.wallet_intro_store, ki6.M0(2131742368, null), spannableStringBuilder2);
+                                            cke.s(unfVar3.b, aje.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
+                                            linearLayout.addView(unfVar3, nqh.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                                            v61 h2 = emb.h(24, resourcesProvider, context, true);
+                                            h2.setText(ki6.M0(2131742543, null));
+                                            linearLayout.addView(h2, nqh.t(-1, 48, 1, 0, 0, 0, 0));
+                                            cxh.b(h2, 0.02f, 1.1f);
+                                            h.Q = frameLayout;
+                                            dz0[] dz0VarArr = {h};
+                                            dz0VarArr[0].o0(true);
+                                            dz0VarArr[0].D();
+                                            h2.setOnClickListener(new g5(dz0VarArr, (byte) 9));
+                                            dz0VarArr[0].show();
+                                            dz0VarArr[0].m(new up1(wh2Var, wallettransaction2, vh2Var, (byte) 21));
+                                            break;
+                                        }
+                                    }
+                                }
                             }
-                            wk9Var2.V0.setPadding(an.M(24.0f), 0, an.M(24.0f), 0);
-                            wk9Var2.V0.setWidth(an.M(48.0f) + a);
-                        }
-                        int max = Math.max(an.M(20.0f), an.M(7.0f) + wk9Var2.X0);
-                        byte b = wk9Var2.Q0;
-                        if (b == 1 || b == 2) {
-                            max = an.M(20.0f);
-                        } else {
-                            wk9Var2.getLayoutParams().height = an.M(22.0f) + an.M(52.0f) + max;
-                        }
-                        ((FrameLayout.LayoutParams) wk9Var2.D0.getLayoutParams()).topMargin = max;
-                        ((FrameLayout.LayoutParams) wk9Var2.b.getLayoutParams()).topMargin = max;
-                        wk9Var2.j1 = true;
-                    }
-                    int totalWidth = this.a.getTotalWidth();
-                    dz8 swipeBack = this.b.getSwipeBack();
-                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-                    View childAt = swipeBack != null ? actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().getChildAt(0) : actionBarPopupWindow$ActionBarPopupWindowLayout.getChildAt(0);
-                    int M = an.M(36.0f) + an.M(f) + an.M(f) + childAt.getMeasuredWidth();
-                    int hintTextWidth = this.a.getHintTextWidth();
-                    if (hintTextWidth > M) {
-                        M = hintTextWidth;
-                    } else if (M > measuredWidth) {
-                        M = measuredWidth;
-                    }
-                    this.a.K = an.M(36.0f);
-                    if (this.a.n()) {
-                        this.a.getLayoutParams().width = totalWidth;
-                        this.a.K = Math.max((totalWidth - childAt.getMeasuredWidth()) - an.M(36.0f), an.M(36.0f));
-                    } else if (totalWidth > M) {
-                        int M2 = ((M - an.M(f)) / an.M(36.0f)) + 1;
-                        int M3 = an.M(8.0f) + (an.M(36.0f) * M2);
-                        if (an.M(f2) + hintTextWidth > M3) {
-                            M3 = an.M(f2) + hintTextWidth;
-                        }
-                        if (M3 <= totalWidth && M2 != this.a.getItemsCount()) {
-                            totalWidth = M3;
-                        }
-                        this.a.getLayoutParams().width = totalWidth;
-                    } else {
-                        this.a.getLayoutParams().width = -2;
-                    }
-                    if (this.a.getMeasuredWidth() == measuredWidth && this.a.n()) {
-                        float measuredWidth3 = (measuredWidth - childAt.getMeasuredWidth()) * 0.25f;
-                        this.e = measuredWidth3;
-                        int i7 = (int) (r7.K - measuredWidth3);
-                        this.a.K = i7;
-                        if (i7 < an.M(36.0f)) {
-                            this.e = 0.0f;
-                            this.a.K = an.M(36.0f);
-                        }
-                        b();
-                    } else {
-                        int measuredWidth4 = this.b.getSwipeBack() != null ? this.b.getSwipeBack().getMeasuredWidth() - this.b.getSwipeBack().getChildAt(0).getMeasuredWidth() : 0;
-                        if (this.a.getLayoutParams().width != -2 && this.a.getLayoutParams().width + measuredWidth4 > measuredWidth) {
-                            measuredWidth4 = an.M(8.0f) + (measuredWidth - this.a.getLayoutParams().width);
-                        }
-                        r6 = measuredWidth4 >= 0 ? measuredWidth4 : 0;
-                        ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = r6;
-                        this.e = 0.0f;
-                        b();
-                    }
-                    if (this.c != null) {
-                        boolean n = this.a.n();
-                        FrameLayout frameLayout = this.c;
-                        if (n) {
-                            frameLayout.getLayoutParams().width = an.M(f) + childAt.getMeasuredWidth();
-                            b();
-                        } else {
-                            frameLayout.getLayoutParams().width = -1;
-                        }
-                        dz8 swipeBack2 = this.b.getSwipeBack();
-                        FrameLayout frameLayout2 = this.c;
-                        if (swipeBack2 != null) {
-                            ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = an.M(36.0f) + r6;
-                        } else {
-                            ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = an.M(36.0f);
+                            if (messageObject.k.random_id != 0) {
+                                ArrayList arrayList = F.p;
+                                int size = arrayList.size();
+                                int i5 = 0;
+                                while (i5 < size) {
+                                    Object obj = arrayList.get(i5);
+                                    i5++;
+                                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                                    ArrayList arrayList2 = arrayList;
+                                    if (wallettransaction.random_id != messageObject.k.random_id) {
+                                        arrayList = arrayList2;
+                                    } else {
+                                        if (wallettransaction == null) {
+                                        }
+                                        vh2Var = new vh2(wh2Var, b2);
+                                        if (!messageObject.b4()) {
+                                        }
+                                        cof.V0(wh2Var.getContext(), wh2Var.getCurrentAccount(), wallettransaction, null, null, null, vh2Var, wh2Var.getResourcesProvider());
+                                    }
+                                }
+                            }
                         }
                     }
-                    super.onMeasure(i3, makeMeasureSpec);
+                    wallettransaction = null;
+                    if (wallettransaction == null) {
+                    }
+                    vh2Var = new vh2(wh2Var, b2);
+                    if (!messageObject.b4()) {
+                    }
+                    cof.V0(wh2Var.getContext(), wh2Var.getCurrentAccount(), wallettransaction, null, null, null, vh2Var, wh2Var.getResourcesProvider());
                 }
-                if (z) {
-                    setMeasuredDimension(getMeasuredWidthAndState() | 16777216, getMeasuredHeightAndState());
+                break;
+            case 1:
+                e B = wh2Var.getDelegate() != null ? wh2Var.getDelegate().B() : null;
+                if (B == null) {
+                    B = LaunchActivity.T();
                 }
-                this.d = getMeasuredHeight();
-            }
-        }
-        z = false;
-        wk9Var = this.a;
-        if (wk9Var != null) {
-        }
-        super.onMeasure(i3, makeMeasureSpec);
-        if (z) {
-        }
-        this.d = getMeasuredHeight();
-    }
-
-    public void setExpandSize(float f) {
-        this.b.setTranslationY(f);
-        this.n = f;
-        a();
-    }
-
-    public void setMaxHeight(int i) {
-        this.d = i;
-    }
-
-    public void setPopupAlpha(float f) {
-        this.b.setAlpha(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-        }
-    }
-
-    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new db2((Object) this, (Object) actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            dz8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            swipeBack.y.add(new uh2(this, (byte) 0));
-        }
-    }
-
-    public void setReactionsLayout(wk9 wk9Var) {
-        this.a = wk9Var;
-        if (wk9Var != null) {
-            wk9Var.setChatScrimView(this);
-        }
-    }
-
-    public void setReactionsTransitionProgress(float f) {
-        this.b.setReactionsTransitionProgress(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-            float f2 = (f * 0.5f) + 0.5f;
-            this.c.setPivotX(r0.getMeasuredWidth());
-            this.c.setPivotY(0.0f);
-            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
-            a();
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
+                if (B != null) {
+                    B.presentFragment(new cof());
+                    break;
+                }
+                break;
+            default:
+                wh2Var.invalidate();
+                break;
         }
     }
 }

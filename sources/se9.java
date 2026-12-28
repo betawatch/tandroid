@@ -1,100 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class se9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ue9 b;
-
-    public /* synthetic */ se9(ue9 ue9Var, byte b) {
-        this.a = b;
-        this.b = ue9Var;
+public abstract class se9 extends jf9 {
+    public boolean E(kf9 kf9Var) {
+        return true;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ue9 ue9Var = this.b;
-        switch (b) {
-            case 0:
-                ue9Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul3 ul3Var = ue9Var.H;
-                if (ul3Var != null) {
-                    ul3Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ue9Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul3 ul3Var2 = ue9Var.H;
-                if (ul3Var2 != null) {
-                    ul3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                ue9Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul3 ul3Var3 = ue9Var.H;
-                if (ul3Var3 != null) {
-                    ul3Var3.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                ue9Var.getClass();
-                ue9Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                ul3 ul3Var4 = ue9Var.H;
-                if (ul3Var4 != null) {
-                    ul3Var4.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                ue9Var.getClass();
-                ue9Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ue9Var.F = true;
-                ul3 ul3Var5 = ue9Var.H;
-                if (ul3Var5 != null) {
-                    ul3Var5.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                ue9Var.getClass();
-                ue9Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ue9Var.F = false;
-                ul3 ul3Var6 = ue9Var.H;
-                if (ul3Var6 != null) {
-                    ul3Var6.invalidate();
-                    break;
-                }
-                break;
-            case 6:
-                ue9Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul3 ul3Var7 = ue9Var.H;
-                if (ul3Var7 != null) {
-                    ul3Var7.invalidate();
-                }
-                oo0 oo0Var = ue9Var.I;
-                if (oo0Var != null) {
-                    oo0Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ue9Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul3 ul3Var8 = ue9Var.H;
-                if (ul3Var8 != null) {
-                    ul3Var8.invalidate();
-                }
-                oo0 oo0Var2 = ue9Var.I;
-                if (oo0Var2 != null) {
-                    oo0Var2.invalidate();
-                    break;
-                }
-                break;
-        }
+    public String F(int i) {
+        return null;
+    }
+
+    public void G(kf9 kf9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(kf9 kf9Var) {
+        return kf9Var.computeVerticalScrollOffset() / ((e() * kf9Var.getChildAt(0).getMeasuredHeight()) - kf9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void K() {
+    }
+
+    public void J(kf9 kf9Var) {
     }
 }

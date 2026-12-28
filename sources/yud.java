@@ -1,15 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class yud {
-    public final Bitmap a;
-    public final go b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yud extends TLMethod {
+    public int hash;
 
-    public yud(zud zudVar, Bitmap bitmap) {
-        this.b = new go(0.0f, zudVar.q, 0L, 240L, c93.h);
-        this.a = bitmap;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (z8d) TLObject.TLdeserialize("help.PassportConfig", i != -1600596305 ? i != -1078332329 ? null : new b9d() : new a9d(), inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.getPassportConfig";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-966677240);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

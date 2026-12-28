@@ -1,48 +1,75 @@
 // default package
 
-import android.media.AudioTrack;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t60 {
-    public final s60 a;
-    public final int b;
-    public final jb5 c;
-    public byte d;
-    public long e;
-    public int f;
-    public long g;
-    public long h;
-    public long i;
+public final class t60 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ w60 a;
 
-    public t60(AudioTrack audioTrack, jb5 jb5Var) {
-        this.a = new s60(audioTrack);
-        this.b = audioTrack.getSampleRate();
-        this.c = jb5Var;
-        a(0);
+    public t60(w60 w60Var) {
+        this.a = w60Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        this.d = i;
-        if (i == 0) {
-            this.g = 0L;
-            this.h = -1L;
-            this.i = -9223372036854775807L;
-            this.e = System.nanoTime() / 1000;
-            this.f = 10000;
+    public void onAuthenticationError(int i, CharSequence charSequence) {
+        this.a.a(i, charSequence);
+    }
+
+    public void onAuthenticationFailed() {
+        WeakReference weakReference = ((il0) this.a).a;
+        if (weakReference.get() == null || !((kl0) weakReference.get()).l) {
             return;
         }
-        if (i == 1) {
-            this.f = 10000;
-            return;
+        kl0 kl0Var = (kl0) weakReference.get();
+        hq7 hq7Var = kl0Var.s;
+        if (hq7Var == null) {
+            hq7Var = new hq7();
+            kl0Var.s = hq7Var;
         }
-        if (i == 2 || i == 3) {
-            this.f = 10000000;
-        } else if (i == 4) {
-            this.f = 500000;
-        } else {
-            ujd.a();
+        kl0.f(hq7Var, Boolean.TRUE);
+    }
+
+    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        BiometricPrompt.CryptoObject cryptoObject;
+        IdentityCredential b;
+        fl0 fl0Var = null;
+        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
+            Cipher d = f63.d(cryptoObject);
+            if (d != null) {
+                fl0Var = new fl0(d);
+            } else {
+                Signature f = f63.f(cryptoObject);
+                if (f != null) {
+                    fl0Var = new fl0(f);
+                } else {
+                    Mac e = f63.e(cryptoObject);
+                    if (e != null) {
+                        fl0Var = new fl0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = g63.b(cryptoObject)) != null) {
+                        fl0Var = new fl0(b);
+                    }
+                }
+            }
         }
+        int i = Build.VERSION.SDK_INT;
+        int i2 = -1;
+        if (i >= 30) {
+            if (authenticationResult != null) {
+                i2 = v60.a(authenticationResult);
+            }
+        } else if (i != 29) {
+            i2 = 2;
+        }
+        this.a.b(new el0(fl0Var, i2));
+    }
+
+    public void onAuthenticationHelp(int i, CharSequence charSequence) {
     }
 }

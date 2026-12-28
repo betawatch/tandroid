@@ -1,26 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class p6c extends o6c {
-    public byte[] salt;
+public final class p6c extends h6c {
+    public ArrayList<b9c> users = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "securePasswordKdfAlgoPBKDF2HMACSHA512iter100000";
+        return "inputPrivacyValueDisallowUsers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.salt = inputSerializedData.readByteArray(z);
+        this.users = Vector.deserialize(inputSerializedData, new dpb((byte) 9), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1141711456);
-        outputSerializedData.writeByteArray(this.salt);
+        outputSerializedData.writeInt32(-1877932953);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

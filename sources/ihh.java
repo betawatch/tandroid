@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ihh extends zoh {
-    private static final ihh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+import java.util.Arrays;
 
-    static {
-        ihh ihhVar = new ihh();
-        zzb = ihhVar;
-        zoh.e(ihh.class, ihhVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ihh extends thh {
+    public final String a;
+
+    public ihh(String str) {
+        this.a = str;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        thh thhVar = (thh) obj;
+        int zza = thhVar.zza();
+        int c = thh.c((byte) 96);
+        if (c != zza) {
+            return c - thhVar.zza();
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", hoh.s, "zzf", "zzg"});
+        String str = ((ihh) thhVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() == length) {
+            return str2.compareTo(str);
         }
-        if (i2 == 3) {
-            return new ihh();
+        return str2.length() - str.length();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 == 4) {
-            return new ajg(zzb);
+        if (obj == null || ihh.class != obj.getClass()) {
+            return false;
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return this.a.equals(((ihh) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(thh.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("\""), this.a, "\"");
+    }
+
+    @Override // thh
+    public final int zza() {
+        return thh.c((byte) 96);
     }
 }

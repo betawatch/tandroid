@@ -1,25 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class tu4 extends ImageButton {
-    public final /* synthetic */ yu4 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tu4 {
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public uw4 c;
+    public final /* synthetic */ bv4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tu4(yu4 yu4Var, Context context) {
-        super(context);
-        this.a = yu4Var;
+    public tu4(bv4 bv4Var) {
+        this.d = bv4Var;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    public final void a() {
+        boolean K = bv4.K(3);
+        bv4 bv4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + bv4Var);
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (bv4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + bv4Var.h);
+        }
+        jf0 jf0Var = bv4Var.h;
+        if (jf0Var != null) {
+            jf0Var.r = false;
+            jf0Var.d();
+            jf0 jf0Var2 = bv4Var.h;
+            zk4 zk4Var = new zk4(bv4Var, (byte) 15);
+            ArrayList arrayList = jf0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                jf0Var2.p = arrayList;
+            }
+            arrayList.add(zk4Var);
+            bv4Var.h.e(false, true);
+            bv4Var.i = true;
+            bv4Var.A(true);
+            bv4Var.E();
+            bv4Var.i = false;
+            bv4Var.h = null;
+        }
     }
 }

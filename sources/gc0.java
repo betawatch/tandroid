@@ -1,36 +1,32 @@
 // default package
 
-import android.content.Context;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class gc0 extends r63 {
-    public final Context a;
-    public final wn2 b;
-    public final wn2 c;
-    public final String d;
+public final class gc0 {
+    public final long a;
 
-    public gc0(Context context, wn2 wn2Var, wn2 wn2Var2, String str) {
-        if (context == null) {
-            j9f.i("Null applicationContext");
-            throw null;
-        }
-        this.a = context;
-        if (wn2Var == null) {
-            j9f.i("Null wallClock");
-            throw null;
-        }
-        this.b = wn2Var;
-        if (wn2Var2 == null) {
-            j9f.i("Null monotonicClock");
-            throw null;
-        }
-        this.c = wn2Var2;
-        if (str != null) {
-            this.d = str;
-        } else {
-            j9f.i("Null backendName");
-            throw null;
+    public gc0(long j) {
+        this.a = j;
+    }
+
+    public static gc0 a(BufferedReader bufferedReader) {
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    return jsonReader.peek() == JsonToken.STRING ? new gc0(Long.parseLong(jsonReader.nextString())) : new gc0(jsonReader.nextLong());
+                }
+                jsonReader.skipValue();
+            }
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
         }
     }
 
@@ -38,27 +34,15 @@ public final class gc0 extends r63 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof r63) {
-            gc0 gc0Var = (gc0) ((r63) obj);
-            if (this.a.equals(gc0Var.a) && this.b.equals(gc0Var.b) && this.c.equals(gc0Var.c) && this.d.equals(gc0Var.d)) {
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof gc0) && this.a == ((gc0) obj).a;
     }
 
     public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
-        sb.append(this.a);
-        sb.append(", wallClock=");
-        sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return w50.k(sb, this.d, "}");
+        return ss6.r(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

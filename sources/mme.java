@@ -1,59 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class mme implements lme, dv2, OnSuccessListener, OnFailureListener {
-    public static mme b;
-    public final /* synthetic */ byte a;
+public final class mme implements hm7 {
+    public final long a;
 
-    public /* synthetic */ mme(gg1 gg1Var) {
-        this.a = (byte) 4;
+    public mme(long j) {
+        this.a = j;
     }
 
-    public ime a(Class cls) {
-        return wxg.a(cls);
+    @Override // hm7
+    public final dt4 a() {
+        return null;
     }
 
-    @Override // lme
-    public ime o(Class cls, w63 w63Var) {
-        w63Var.getClass();
-        return a(cls);
+    @Override // hm7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        zah.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    @Override // lme
-    public final ime s(rm2 rm2Var, w63 w63Var) {
-        w63Var.getClass();
-        Class a = rm2Var.a();
-        a.getClass();
-        return o(a, w63Var);
-    }
-
-    @Override // dv2
-    public final Object x(iq2 iq2Var) {
-        switch (this.a) {
-            case 1:
-                return new vt7();
-            default:
-                return new jq9(iq2Var.G(iq9.class));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && mme.class == obj.getClass() && this.a == ((mme) obj).a;
     }
 
-    public /* synthetic */ mme(byte b2) {
-        this.a = b2;
+    public final int hashCode() {
+        return frh.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override // hm7
+    public final void b(tz6 tz6Var) {
     }
 }

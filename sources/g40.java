@@ -1,53 +1,36 @@
 // default package
 
-import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class g40 extends pn9 {
-    public boolean i3;
-    public final /* synthetic */ y40 j3;
+public final /* synthetic */ class g40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i40 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g40(y40 y40Var, Activity activity) {
-        super(activity, null);
-        this.j3 = y40Var;
+    public /* synthetic */ g40(i40 i40Var, String str, byte b) {
+        this.a = b;
+        this.b = i40Var;
+        this.c = str;
     }
 
-    @Override // pn9
-    public final boolean L0(float f) {
-        y40 y40Var = this.j3;
-        return f < y40Var.w1.getY() - ((float) y40Var.q1.getTop());
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        y40 y40Var = this.j3;
-        int i5 = y40Var.k2;
-        if (i5 != -1 && !y40Var.l1.r0) {
-            this.i3 = true;
-            y40Var.r1.g1(i5, y40Var.l2 - y40Var.q1.getPaddingTop());
-            super.onLayout(false, i, i2, i3, i4);
-            this.i3 = false;
-            y40Var.k2 = -1;
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                i40 i40Var = this.b;
+                String str = this.c;
+                i40Var.f = null;
+                nm.h3(new g40(i40Var, str, (byte) 1));
+                break;
+            default:
+                i40 i40Var2 = this.b;
+                String str2 = this.c;
+                i40Var2.getClass();
+                Utilities.g.b(new h40(i40Var2, str2, new ArrayList(i40Var2.n.p2)));
+                break;
         }
-        if (y40Var.j2) {
-            y40Var.j2 = false;
-            this.i3 = true;
-            if (y40Var.I0(true)) {
-                super.onLayout(false, i, i2, i3, i4);
-            }
-            this.i3 = false;
-        }
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.i3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

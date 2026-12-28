@@ -1,61 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class q9a {
-    public final jx7 a;
-    public final int b;
-    public final ys7 c;
-    public boolean d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public q9a(bx4 bx4Var, jx7 jx7Var) {
-        this.a = jx7Var;
-        this.c = bx4Var.m;
-        this.b = j8h.b(bx4Var.t);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class q9a extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ p9a b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ p9a e;
+    public final /* synthetic */ r9a f;
+
+    public q9a(r9a r9aVar, boolean z, p9a p9aVar, boolean[] zArr, boolean z2, p9a p9aVar2) {
+        this.f = r9aVar;
+        this.a = z;
+        this.b = p9aVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = p9aVar2;
     }
 
-    public static String i(bx4 bx4Var, r06 r06Var) {
-        String str = bx4Var.t;
-        kq2 kq2Var = bx4Var.L;
-        str.getClass();
-        boolean m = ht7.m(str);
-        c16 c16Var = new c16(4);
-        c16Var.f(str);
-        if (m) {
-            c16Var.c("video/hevc");
-            c16Var.c("video/avc");
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        p9a p9aVar;
+        r9a r9aVar = this.f;
+        sx5 sx5Var = r9aVar.s;
+        boolean z = this.a;
+        float f = z ? 1.0f : 0.0f;
+        r9aVar.M = f;
+        nm.a2(r9aVar.c, r9aVar.d, f, r9aVar.e);
+        sx5Var.invalidate();
+        if (!z) {
+            r9aVar.w.setAlpha(r9aVar.M);
         }
-        c16Var.g(r06Var);
-        r06 c = c16Var.h().c();
-        for (int i = 0; i < c.size(); i++) {
-            String str2 = (String) c.get(i);
-            if (r06Var.contains(str2)) {
-                if (m && kq2.h(kq2Var)) {
-                    if (!ja4.f(str2, kq2Var).isEmpty()) {
-                        return str2;
-                    }
-                } else if (!ja4.e(str2).isEmpty()) {
-                    return str2;
-                }
+        if (r9aVar.M < 0.5f && !z && (p9aVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                p9aVar.run();
             }
         }
-        return null;
-    }
-
-    public abstract jh5 j(k14 k14Var, bx4 bx4Var, int i);
-
-    public abstract se3 k();
-
-    public abstract bx4 l();
-
-    public abstract boolean m();
-
-    public boolean n() {
-        return false;
-    }
-
-    public abstract void p();
-
-    public void o() {
+        if (!z) {
+            if (this.d) {
+                r9aVar.a.b = false;
+                r9aVar.T.l0.invalidate();
+            }
+            yv7.e().k(yv7.m1, 4);
+        }
+        r9aVar.O = null;
+        sx5Var.invalidate();
+        p9a p9aVar2 = this.e;
+        if (p9aVar2 != null) {
+            p9aVar2.run();
+        }
     }
 }

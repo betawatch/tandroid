@@ -1,60 +1,117 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class xof extends c4 implements Parcelable {
-    public static final Parcelable.Creator<xof> CREATOR = new vjf(25);
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class xof extends Drawable {
+    public static float[] k;
+    public static Bitmap l;
+    public static Bitmap m;
+    public final int b;
+    public final int c;
+    public final Drawable d;
+    public float f;
+    public float g;
+    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
+    public static final int[] n = new int[2];
+    public static final int[] o = new int[2];
+    public final Paint a = new Paint(3);
+    public float e = -1.0f;
+    public int h = yv7.d4;
+    public float i = 1.0f;
 
-    public xof(String str, String str2, String str3) {
-        t2h.h(str);
-        this.a = str;
-        t2h.h(str2);
-        this.b = str2;
-        t2h.h(str3);
-        this.c = str3;
+    public xof(int i, int i2) {
+        this.b = i;
+        this.c = i2;
+        Drawable e = h50.e(a.b, R.drawable.wallet_card_diamond);
+        this.d = e;
+        if (l != null) {
+            return;
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
+        e.setBounds(0, 0, 84, 84);
+        e.draw(new Canvas(createBitmap));
+        Paint paint = new Paint();
+        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
+        l = createBitmap.extractAlpha(paint, n);
+        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
+        m = createBitmap.extractAlpha(paint, o);
+        createBitmap.recycle();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static float[] a(float f, float f2, float f3) {
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = max - Math.min(f, Math.min(f2, f3));
+        float f4 = 0.55f * max;
+        if (min > f4) {
+            float f5 = f4 / min;
+            f = rh4.z(f, max, f5, max);
+            f2 = rh4.z(f2, max, f5, max);
+            f3 = rh4.z(f3, max, f5, max);
         }
-        if (!(obj instanceof xof)) {
-            return false;
-        }
-        xof xofVar = (xof) obj;
-        return this.a.equals(xofVar.a) && m1h.a(xofVar.b, this.b) && m1h.a(xofVar.c, this.c);
+        return new float[]{f, f2, f3};
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.h <= 0 || this.e < 0.0f) {
+            return;
+        }
+        Rect bounds = getBounds();
+        if (this.i > 0.0f) {
+            float width = bounds.width() / 84.0f;
+            canvas.save();
+            canvas.translate(bounds.left, bounds.top);
+            canvas.scale(width, bounds.height() / 84.0f);
+            Paint paint = this.a;
+            paint.setColor(-16777216);
+            paint.setAlpha((int) (this.h * 0.35f * this.i));
+            Bitmap bitmap = l;
+            int[] iArr = n;
+            canvas.drawBitmap(bitmap, iArr[0], (nm.M(1.0f) / width) + iArr[1], paint);
+            paint.setAlpha((int) (this.h * 0.55f * this.i));
+            Bitmap bitmap2 = m;
+            int[] iArr2 = o;
+            canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
+            canvas.restore();
+        }
+        Drawable drawable = this.d;
+        drawable.setBounds(bounds);
+        drawable.setAlpha(this.h);
+        drawable.draw(canvas);
     }
 
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return w50.k(uwb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.l(parcel, 4, this.c);
-        s4h.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

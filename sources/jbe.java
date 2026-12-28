@@ -1,35 +1,32 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class jbe implements Executor {
-    public static final jbe a;
-    public static final Handler b;
-    public static final /* synthetic */ jbe[] c;
+public final class jbe extends TLMethod {
+    public int limit;
+    public r9c location;
+    public int offset;
 
-    static {
-        jbe jbeVar = new jbe("INSTANCE", 0);
-        a = jbeVar;
-        c = new jbe[]{jbeVar};
-        b = new Handler(Looper.getMainLooper());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (rid) TLObject.TLdeserialize("upload.webFile", 568808380 != i ? null : new rid(), inputSerializedData, i, z);
     }
 
-    public static jbe valueOf(String str) {
-        return (jbe) Enum.valueOf(jbe.class, str);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "upload.getWebFile";
     }
 
-    public static jbe[] values() {
-        return (jbe[]) c.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(619086221);
+        this.location.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

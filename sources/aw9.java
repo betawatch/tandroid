@@ -1,35 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class aw9 extends yae {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class aw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ew9 b;
 
-    static {
-        yae.h(new aw9());
+    public /* synthetic */ aw9(ew9 ew9Var, byte b) {
+        this.a = b;
+        this.b = ew9Var;
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        bw9 bw9Var = (bw9) view;
-        jn0 jn0Var = (jn0) zaeVar.H;
-        ux9 ux9Var = (ux9) zaeVar.I;
-        bw9Var.a = jn0Var;
-        bw9Var.w = ux9Var;
-        bw9Var.x = oo6.a0;
-        bw9Var.c(jn0Var);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new bw9(context, bqdVar);
-    }
-
-    @Override // yae
-    public final boolean f() {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ew9 ew9Var = this.b;
+        switch (b) {
+            case 0:
+                if (ew9Var.W0) {
+                    try {
+                        if (ew9Var.Z == null) {
+                            ew9Var.Z = new fb6();
+                        }
+                        if (ew9Var.p && ew9Var.Y == null) {
+                            ew9Var.Y = new pw9();
+                        }
+                        if (ew9Var.a0 == null) {
+                            ew9Var.a0 = new ay9();
+                            break;
+                        }
+                    } catch (RuntimeException e) {
+                        ew9Var.z(e);
+                        return;
+                    }
+                }
+                break;
+            case 1:
+                ew9Var.j();
+                break;
+            case 2:
+                ew9Var.L1 = 0L;
+                ew9Var.I();
+                break;
+            case 3:
+                ew9Var.j2 = false;
+                if (ew9Var.W0) {
+                    if (ew9Var.N0 && ew9Var.z0 != 0) {
+                        ew9Var.j();
+                        break;
+                    } else if (ew9Var.d0 != 0) {
+                        ew9Var.g();
+                        ew9Var.s();
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                ew9Var.I();
+                break;
+            default:
+                if (ew9Var.z0 != 0) {
+                    ew9Var.y0 = true;
+                    break;
+                }
+                break;
+        }
     }
 }

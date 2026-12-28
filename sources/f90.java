@@ -1,22 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f90 implements f68 {
+public final class f90 implements mz7 {
     public static final f90 a = new f90();
-    public static final bj4 b = bj4.c("rolloutVariant");
-    public static final bj4 c = bj4.c("parameterKey");
-    public static final bj4 d = bj4.c("parameterValue");
-    public static final bj4 e = bj4.c("templateVersion");
+    public static final kf4 b = new kf4("window", h50.o(h50.n(e59.class, new hz(1))));
+    public static final kf4 c = new kf4("logSourceMetrics", h50.o(h50.n(e59.class, new hz(2))));
+    public static final kf4 d = new kf4("globalMetrics", h50.o(h50.n(e59.class, new hz(3))));
+    public static final kf4 e = new kf4("appNamespace", h50.o(h50.n(e59.class, new hz(4))));
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        l43 l43Var = (l43) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, ((ac0) l43Var).a);
-        ac0 ac0Var = (ac0) l43Var;
-        g68Var.a(c, ac0Var.b);
-        g68Var.a(d, ac0Var.c);
-        g68Var.g(e, ac0Var.d);
+        al2 al2Var = (al2) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, al2Var.a);
+        nz7Var.a(c, al2Var.b);
+        nz7Var.a(d, al2Var.c);
+        nz7Var.a(e, al2Var.d);
     }
 }

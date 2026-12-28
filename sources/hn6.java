@@ -1,23 +1,28 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hn6 implements re {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ un6 b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class hn6 {
-    public long a;
-    public jc3 b;
-    public long c;
-    public Uri d;
-    public Map e = zp9.h;
-    public long f;
-    public long g;
+    public /* synthetic */ hn6(un6 un6Var, byte b) {
+        this.a = b;
+        this.b = un6Var;
+    }
 
-    public hn6(long j, jc3 jc3Var, long j2) {
-        this.a = j;
-        this.b = jc3Var;
-        this.d = jc3Var.a;
-        this.c = j2;
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        un6 un6Var = this.b;
+        switch (b) {
+            case 0:
+                un6Var.c(true);
+                un6Var.y0.a2(0, true, null, true);
+                break;
+            default:
+                un6Var.y0.a2(0, true, null, true);
+                break;
+        }
     }
 }

@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.app.Activity;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface y96 {
-    void b(s50 s50Var, Object obj);
-
-    Object c(mqh mqhVar);
-
-    ypa d();
+public final class y96 extends w54 {
+    @Override // w54, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = xj9.b;
+        vj9.b(activity);
+    }
 }

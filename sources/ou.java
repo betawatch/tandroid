@@ -1,108 +1,50 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ou implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final /* synthetic */ pu d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ou implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ uv7 c;
+    public final /* synthetic */ Object d;
 
-    public ou(pu puVar) {
-        this.d = puVar;
-        this.a = puVar.c - 1;
+    public /* synthetic */ ou(uv7 uv7Var, Object obj, float f, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.d = obj;
+        this.b = f;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (!this.c) {
-            ujd.b("This container does not support retaining Map.Entry objects");
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.d;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                l lVar = (l) uv7Var;
+                g16 g16Var = (g16) obj;
+                lVar.l0.Q.c(true, 0.0f);
+                g16Var.p = new su(lVar, f, (byte) 0);
+                g16Var.c0();
+                break;
+            default:
+                MediaController mediaController = (MediaController) uv7Var;
+                xa7 xa7Var = (xa7) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
+                    if (mediaController.K(xa7Var)) {
+                        mediaController.f0(mediaController.y0, f);
+                    }
+                    mediaController.m0.g0();
+                    break;
+                }
+                break;
         }
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            int i = this.b;
-            pu puVar = this.d;
-            if (g46.a(key, puVar.f(i)) && g46.a(entry.getValue(), puVar.i(this.b))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        ujd.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        ujd.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        if (!this.c) {
-            ujd.b("This container does not support retaining Map.Entry objects");
-            return 0;
-        }
-        int i = this.b;
-        pu puVar = this.d;
-        Object f = puVar.f(i);
-        Object i2 = puVar.i(this.b);
-        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            we5.n();
-            return null;
-        }
-        this.b++;
-        this.c = true;
-        return this;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            ujd.a();
-            return;
-        }
-        this.d.g(this.b);
-        this.b--;
-        this.a--;
-        this.c = false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        ujd.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
     }
 }

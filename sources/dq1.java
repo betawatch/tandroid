@@ -1,49 +1,44 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq1 implements View.OnLongClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qx1 b;
+public final /* synthetic */ class dq1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ yv1 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ ppb d;
+    public final /* synthetic */ qzc e;
 
-    public /* synthetic */ dq1(qx1 qx1Var, byte b) {
-        this.a = b;
-        this.b = qx1Var;
+    public /* synthetic */ dq1(yv1 yv1Var, ppb ppbVar, TLRPC.TL_error tL_error, qzc qzcVar) {
+        this.b = yv1Var;
+        this.d = ppbVar;
+        this.c = tL_error;
+        this.e = qzcVar;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        hh7 hh7Var;
-        hh7 hh7Var2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qx1 qx1Var = this.b;
+        qzc qzcVar = this.e;
+        ppb ppbVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                return qx1Var.X9();
-            case 1:
-                qx1 qx1Var2 = this.b;
-                byte b2 = qx1Var2.wc;
-                if (b2 == 1 && (hh7Var2 = qx1Var2.M5) != null) {
-                    qx1Var2.l(hh7Var2.i1(), 0, true, 0, true, 0);
-                    return true;
-                }
-                if (qx1Var2.C5 == null || b2 != 2 || (hh7Var = qx1Var2.K5) == null) {
-                    return false;
-                }
-                qx1Var2.l(hh7Var.i1(), 0, true, 0, true, 0);
-                return true;
+                yv1Var.t9(ppbVar, qzcVar, tL_error);
+                break;
             default:
-                hh7 hh7Var3 = qx1Var.A5;
-                if (hh7Var3 == null) {
-                    return false;
-                }
-                if (!an.g(hh7Var3.T0)) {
-                    return true;
-                }
-                new w51(i41.a(qx1Var.getParentActivity()), qx1Var.Na).k(false).j();
-                return true;
+                yv1Var.v9(ppbVar, qzcVar, tL_error);
+                break;
         }
+    }
+
+    public /* synthetic */ dq1(yv1 yv1Var, TLRPC.TL_error tL_error, ppb ppbVar, qzc qzcVar) {
+        this.b = yv1Var;
+        this.c = tL_error;
+        this.d = ppbVar;
+        this.e = qzcVar;
     }
 }

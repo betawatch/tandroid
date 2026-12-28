@@ -1,121 +1,91 @@
 // default package
 
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.security.keystore.KeyGenParameterSpec;
-import java.io.File;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.KeyPairGenerator;
-import java.util.Iterator;
-import java.util.Locale;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class is3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+public final class is3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public /* synthetic */ is3(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    public is3(String str) {
+        setName(str);
+        start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CountDownLatch e;
-        byte b = this.a;
-        KeyPairGenerator keyPairGenerator = null;
-        byte b2 = 2;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (DictationAsr.X()) {
-                    if (cu3.d() && (e = cu3.e()) != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    o8c f = cu3.f(cu3.a(), "tinypar");
-                    if (f != null) {
-                        DictationAsr.D().mkdirs();
-                        if (cu3.c(f, new File(DictationAsr.D(), "tinypar.tpar"), z, null) > 0) {
-                            for (xs3 xs3Var : DictationAsr.k0()) {
-                                synchronized (xs3Var) {
-                                    DictationAsr.u0(xs3Var);
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                KeyPairGenerator keyPairGenerator2 = tsg.b;
-                if (keyPairGenerator2 == null) {
-                    try {
-                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        tsg.b = keyPairGenerator2;
-                    } catch (Exception e2) {
-                        lk4.g(e2, true);
-                    }
-                }
-                keyPairGenerator = keyPairGenerator2;
-                if (keyPairGenerator != null) {
-                    try {
-                        Locale locale = Locale.getDefault();
-                        Locale locale2 = Locale.ENGLISH;
-                        Locale.setDefault(locale2);
-                        Resources resources = a.b.getResources();
-                        Configuration configuration = resources.getConfiguration();
-                        configuration.setLocale(locale2);
-                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
-                        keyPairGenerator.generateKeyPair();
-                        Locale.setDefault(locale);
-                        Resources resources2 = a.b.getResources();
-                        Configuration configuration2 = resources2.getConfiguration();
-                        configuration2.setLocale(locale);
-                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
-                        an.h3(new is3(b2, z));
-                        return;
-                    } catch (InvalidAlgorithmParameterException e3) {
-                        lk4.g(e3, true);
-                        return;
-                    } catch (Exception e4) {
-                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
-                            return;
-                        }
-                        lk4.g(e4, true);
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                q28.e().k(q28.S1, Boolean.valueOf(z));
-                return;
-            case 3:
-                Iterator it = gl6.n.iterator();
-                while (it.hasNext()) {
-                    ege egeVar = (ege) it.next();
-                    if (egeVar != null) {
-                        egeVar.a(Boolean.valueOf(z));
-                    }
-                }
-                return;
-            case 4:
-                OpusDred.lambda$loadDocument$9(z);
-                return;
-            default:
-                q28.e().k(q28.w4, Boolean.FALSE, Boolean.valueOf(z));
-                return;
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
         }
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                this.a.removeCallbacks(runnable);
+                return;
+            }
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                if (((hs3) this.c.get(size)).b == runnable) {
+                    this.c.remove(size);
+                }
+            }
+        }
+    }
+
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
+    }
+
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList == null) {
+                return this.a.postAtTime(runnable, max);
+            }
+            arrayList.add(new hs3(0, max, runnable));
+            return true;
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new gs3());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                hs3 hs3Var = (hs3) this.c.get(i);
+                boolean z = hs3Var.a;
+                if (!z) {
+                    handler.postAtTime(hs3Var.b, hs3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(hs3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, hs3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

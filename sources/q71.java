@@ -1,42 +1,129 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class q71 {
-    public float a;
-    public float b;
-    public int c;
-    public StaticLayout d;
-    public TextPaint e;
-    public final ArrayList f = new ArrayList();
-    public final AtomicReference g = new AtomicReference();
-    public wn h;
-    public final /* synthetic */ r71 i;
+    public float A;
+    public float B;
+    public float C;
+    public float D;
+    public final /* synthetic */ s71 E;
+    public final Paint a;
+    public Bitmap b;
+    public float c;
+    public float d;
+    public final sn e;
+    public final sn f;
+    public float g;
+    public final sn h;
+    public float i;
+    public final sn j;
+    public final uo k;
+    public float l;
+    public final sn m;
+    public boolean n;
+    public final sn o;
+    Path p;
+    public final Paint q;
+    public final RectF r;
+    public final Paint s;
+    public final Paint t;
+    public final RectF u;
+    public RadialGradient v;
+    public Matrix w;
+    public float x;
+    public float y;
+    public float z;
 
-    public q71(r71 r71Var) {
-        this.i = r71Var;
+    public q71(s71 s71Var) {
+        this.E = s71Var;
+        Paint paint = new Paint(3);
+        this.a = paint;
+        paint.setColor(-1);
+        h63 h63Var = h63.h;
+        this.e = new sn(650L, s71Var, h63Var);
+        this.f = new sn(650L, s71Var, h63Var);
+        h63 h63Var2 = h63.g;
+        this.h = new sn(s71Var, 0L, 150L, h63Var2);
+        this.i = 1.0f;
+        this.j = new sn(s71Var, 0L, 150L, h63Var2);
+        uo uoVar = new uo(false, true, true);
+        this.k = uoVar;
+        this.m = new sn(s71Var, 0L, 150L, h63Var2);
+        this.o = new sn(s71Var, 0L, 200L, h63Var);
+        uoVar.u(-1);
+        uoVar.n(0.35f, 200L, h63Var);
+        uoVar.x(nm.o());
+        uoVar.w(nm.M(15.0f));
+        uoVar.b = 17;
+        this.p = new Path();
+        Paint paint2 = new Paint(1);
+        this.q = paint2;
+        this.r = new RectF();
+        this.s = new Paint(1);
+        Paint paint3 = new Paint(1);
+        this.t = paint3;
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        this.u = new RectF();
     }
 
-    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.e = textPaint;
-        this.c = i;
-        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
-        this.d = staticLayout;
-        r71 r71Var = this.i;
-        hh7 hh7Var = r71Var.i;
-        ArrayList arrayList = this.f;
-        if (hh7Var == null || !hh7Var.N0) {
-            s7b.b(r71Var.a, staticLayout, -1, i, null, arrayList);
-        } else {
-            arrayList.clear();
+    public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
+        if (f10 <= 0.0f || !crh.e(360928)) {
+            return;
         }
-        this.h = ao.update(0, (View) r71Var.a, false, this.h, this.d);
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = s71.f0;
+        if (j < 0) {
+            s71.f0 = currentTimeMillis;
+            j = currentTimeMillis;
+        }
+        float f11 = (currentTimeMillis - j) / 10000.0f;
+        Bitmap bitmap = this.b;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            float f12 = width;
+            float O = nm.O(15.0f) / f12;
+            float f13 = 7.0f;
+            int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
+            int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
+            while (floor <= ceil) {
+                float f14 = floor * f13;
+                float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
+                float f15 = 1.4142135f * f12;
+                float f16 = f11;
+                double V1 = nm.V1(f7 - f15, f8 + f15, sin);
+                float d = (float) vs8.d(s71.f(f14), V1, f);
+                float sin2 = (float) ((Math.sin(s71.f(f14)) * V1) + f2);
+                int i = width;
+                float f17 = O;
+                int max = (int) (Math.max(0.0f, Math.min(1.0f, nm.V1(1.0f, Math.min(srh.a(d, sin2, f3, f4) / nm.O(64.0f), 1.0f), f9) * emb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
+                Paint paint = this.a;
+                paint.setAlpha(max);
+                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * emb.A((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                canvas.save();
+                canvas.translate(d, sin2);
+                canvas.scale(sin3, sin3);
+                float f18 = -(i >> 1);
+                canvas.drawBitmap(this.b, f18, f18, paint);
+                canvas.restore();
+                floor++;
+                O = f17;
+                width = i;
+                f11 = f16;
+                f13 = 7.0f;
+            }
+        }
     }
 }

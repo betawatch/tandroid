@@ -1,13 +1,45 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class zrg extends o9f {
-    public final /* synthetic */ gmg b;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zrg(gmg gmgVar) {
-        super((byte) 5, false);
-        this.b = gmgVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class zrg {
+    public static qjh a;
+
+    public static pp6 a(Bitmap bitmap) {
+        try {
+            qjh qjhVar = a;
+            dvh.i(qjhVar, "IBitmapDescriptorFactory is not initialized");
+            b8h b8hVar = (b8h) qjhVar;
+            Parcel R = b8hVar.R();
+            yig.b(R, bitmap);
+            Parcel Q = b8hVar.Q(R, 6);
+            nr5 T = oz7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pp6(T);
+        } catch (RemoteException e) {
+            i1g.i(e);
+            return null;
+        }
+    }
+
+    public static pp6 b(int i) {
+        try {
+            qjh qjhVar = a;
+            dvh.i(qjhVar, "IBitmapDescriptorFactory is not initialized");
+            b8h b8hVar = (b8h) qjhVar;
+            Parcel R = b8hVar.R();
+            R.writeInt(i);
+            Parcel Q = b8hVar.Q(R, 1);
+            nr5 T = oz7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pp6(T);
+        } catch (RemoteException e) {
+            i1g.i(e);
+            return null;
+        }
     }
 }

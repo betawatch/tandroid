@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yng implements f68 {
-    public static final yng a = new yng();
-
-    static {
-        uwb.w(vsf.i(uuf.class, new mtf(1)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class yng {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            ji6.i(i3, du2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            ji6.l(h50.h(i, i2, "fromIndex: ", " > toIndex: "));
         }
-        throw null;
     }
 }

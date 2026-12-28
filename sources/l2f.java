@@ -1,30 +1,36 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l2f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q2f b;
+    public final /* synthetic */ byte[] c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class l2f extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
-
-    public final String a() {
-        boolean a = m2f.a();
-        float f = this.d;
-        if (!a) {
-            return uwb.j(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
-        }
-        return Math.round(f) + "°C";
+    public /* synthetic */ l2f(q2f q2fVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = q2fVar;
+        this.c = bArr;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        q2f q2fVar = this.b;
+        switch (b) {
+            case 0:
+                q2fVar.u0(bArr);
+                break;
+            default:
+                q2fVar.E0();
+                q2fVar.Y = bArr;
+                q2fVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
+                q2f q2fVar2 = new q2f(9, q2fVar.X);
+                q2fVar2.N = q2fVar.N;
+                q2fVar2.M = q2fVar.M;
+                q2fVar.presentFragment(q2fVar2, true);
+                break;
+        }
     }
 }

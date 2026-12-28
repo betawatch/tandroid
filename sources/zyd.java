@@ -1,38 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum zyd extends izd {
-    public zyd() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zyd extends TLMethod {
+    private int flags;
+    public int id;
+    public int limit;
+    public String offset;
+    public p5c peer;
+    public TLRPC.Reaction reaction;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        mcd mcdVar;
+        if (834488621 != i) {
+            mcdVar = null;
+        } else {
+            mcdVar = new mcd();
+            mcdVar.reactions = new ArrayList<>();
+            mcdVar.chats = new ArrayList<>();
+            mcdVar.users = new ArrayList<>();
+        }
+        return (mcd) TLObject.TLdeserialize("messages.messageReactionsList", mcdVar, inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        jwd jwdVar = swdVar.m;
-        char d = hn1Var.d();
-        if (d == 0) {
-            swdVar.m(this);
-            jwdVar.g.append((char) 65533);
-            return;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getMessageReactionsList";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1176190792);
+        int flag = TLObject.setFlag(this.flags, 1, this.reaction != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.offset != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reaction.serializeToStream(outputSerializedData);
         }
-        if (d == '\"') {
-            swdVar.c = izd.F0;
-            return;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
         }
-        dxd dxdVar = izd.a;
-        if (d == '>') {
-            swdVar.m(this);
-            swdVar.j();
-            swdVar.c = dxdVar;
-        } else {
-            if (d != 65535) {
-                jwdVar.g.append(d);
-                return;
-            }
-            swdVar.l(this);
-            swdVar.j();
-            swdVar.c = dxdVar;
-        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

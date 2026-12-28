@@ -1,195 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import j$.util.Comparator$-CC;
-import j$.util.Comparator$-EL;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class jo extends LinearLayout {
-    public static final Comparator r = Comparator$-EL.thenComparingInt(Comparator$-CC.comparingInt(new ho((byte) 0)), new ho((byte) 1));
-    public final HashMap a;
-    public final ArrayList b;
-    public final zj6 c;
-    public boolean d;
-    public int e;
-    public int f;
-    public Runnable h;
-    public float n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jo implements TimeInterpolator {
+    public int[] a;
+    public int b;
+    public int c;
 
-    public jo(Context context) {
-        super(context);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new zj6(new l0(this, (byte) 20), c93.h, 420L);
-    }
-
-    public final void a() {
-        this.f = 0;
-        this.e = 0;
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            io ioVar = (io) this.a.get(childAt);
-            if (childAt.getVisibility() == 0 && ioVar != null && ioVar.b) {
-                this.e = childAt.getMeasuredWidth() + this.e;
-                this.f = childAt.getMeasuredHeight() + this.f;
-            }
-        }
-    }
-
-    public final void b() {
-        ArrayList arrayList = this.c.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wj6 wj6Var = (wj6) obj;
-            View view = ((io) wj6Var.a).a;
-            RectF b = wj6Var.b();
-            if (getOrientation() == 1) {
-                view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
-            } else {
-                view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
-            }
-            g(view, wj6Var.c());
-        }
-        float f = getMetadata().g.a;
-        if (this.n != f) {
-            this.n = f;
-            Runnable runnable = this.h;
-            if (runnable != null) {
-                runnable.run();
-            }
-        }
-    }
-
-    public final float c(float f) {
-        return (f * getMetadata().c.a) + getMetadata().g.a;
-    }
-
-    public final boolean d(View view) {
-        io ioVar = (io) this.a.get(view);
-        return ioVar != null && ioVar.b;
-    }
-
-    public abstract void f();
-
-    public void g(View view, float f) {
-        float V1 = an.V1(0.95f, 1.0f, f);
-        view.setAlpha(f);
-        view.setScaleX(V1);
-        view.setScaleY(V1);
-    }
-
-    public float getAnimatedHeightWithPadding() {
-        return c(getPaddingBottom() + getPaddingTop());
-    }
-
-    public int getEntriesCount() {
-        return this.c.b.size();
-    }
-
-    public yj6 getMetadata() {
-        return this.c.d;
-    }
-
-    public int getSumHeightOfAllVisibleChild() {
-        return this.f;
-    }
-
-    public int getSumWidthOfAllVisibleChild() {
-        return this.e;
-    }
-
-    public final void h(View view) {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void i(int i, View view) {
-        io ioVar = (io) this.a.get(view);
-        if (ioVar != null) {
-            ioVar.d = i;
-        }
-    }
-
-    public final void j(View view, boolean z, boolean z2) {
-        io ioVar;
-        if (view == null || (ioVar = (io) this.a.get(view)) == null) {
-            return;
-        }
-        View view2 = ioVar.a;
-        if (ioVar.b != z) {
-            ioVar.b = z;
-            if (z) {
-                view2.setVisibility(0);
-            } else if (!ioVar.c) {
-                view2.setVisibility(8);
-            }
-            if (!z2) {
-                this.d = true;
-            }
-            requestLayout();
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        ArrayList arrayList = this.b;
-        arrayList.clear();
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            io ioVar = (io) this.a.get(childAt);
-            if (ioVar != null) {
-                ioVar.e = i5;
-                if (childAt.getVisibility() == 0 && ioVar.b) {
-                    arrayList.add(ioVar);
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        float f2;
+        int i = (int) ((f * this.c) + 0.5f);
+        int i2 = this.b;
+        int[] iArr = this.a;
+        int i3 = 0;
+        while (true) {
+            if (i3 < i2) {
+                int i4 = iArr[i3];
+                if (i < i4) {
+                    f2 = i / this.c;
+                    break;
                 }
+                i -= i4;
+                i3++;
+            } else {
+                f2 = 0.0f;
+                break;
             }
         }
-        Collections.sort(arrayList, r);
-        this.c.m(arrayList, !this.d);
-        int size = arrayList.size();
-        int i6 = 0;
-        while (i6 < size) {
-            Object obj = arrayList.get(i6);
-            i6++;
-            ((io) obj).c = true;
-        }
-        this.d = false;
-        b();
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        a();
-    }
-
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        view.setVisibility(8);
-        this.a.put(view, new io(view));
-    }
-
-    @Override // android.view.ViewGroup
-    public final void onViewRemoved(View view) {
-        super.onViewRemoved(view);
-        this.a.remove(view);
-    }
-
-    public void setOnAnimatedHeightChangedListener(Runnable runnable) {
-        this.h = runnable;
+        return (i3 / i2) + f2;
     }
 }

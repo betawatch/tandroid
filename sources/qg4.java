@@ -1,111 +1,138 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qg4 extends FrameLayout {
-    public final vg0 a;
-    public final cd5 b;
-    public final int c;
-    public final /* synthetic */ tg4 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class qg4 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qg4(tg4 tg4Var, Context context) {
-        super(context);
-        this.d = tg4Var;
-        cd5 cd5Var = new cd5();
-        this.b = cd5Var;
-        boolean z = tg4Var.f;
-        bqd bqdVar = tg4Var.a;
-        if (!z) {
-            this.c = an.M(150.0f);
-            vg0 vg0Var = new vg0(context);
-            this.a = vg0Var;
-            vg0Var.setRoundRadius((int) (an.M(65.0f) / 2.0f));
-            addView(vg0Var, hyg.d(65, 65.0f, 1, 0.0f, 32.0f, 0.0f, 0.0f));
-            TLRPC.User f = aee.h(aee.w0).f();
-            je0 je0Var = new je0((bqd) null);
-            je0Var.q(f);
-            vg0Var.getImageReceiver().T(f, je0Var, null);
-            TextView textView = new TextView(context);
-            rw2.t(textView, 1, 20.0f);
-            g09.y(textView, fqd.A6, bqdVar, null, 2131743254);
-            addView(textView, hyg.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
-            cd5Var.m = true;
-            cd5Var.a = true;
-            cd5Var.d(fqd.v0(null, fqd.vk, false), fqd.v0(null, fqd.uk, false), 0, 0);
-            Paint.Style style = Paint.Style.STROKE;
-            Paint paint = cd5Var.c;
-            paint.setStyle(style);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(an.O(3.3f));
-            return;
-        }
-        if (z) {
-            yb ybVar = new yb(context, (byte) 2);
-            addView(ybVar, hyg.e(-1, q28.T2, 55));
-            pg4 pg4Var = new pg4(context, 1, 1, (byte) 0);
-            pg4Var.setStarParticlesView(ybVar);
-            Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            int i = fqd.vk;
-            canvas.drawColor(fr2.f(0.5f, fqd.u0(i, bqdVar), fqd.u0(fqd.b5, bqdVar)));
-            pg4Var.setBackgroundBitmap(createBitmap);
-            z15 z15Var = pg4Var.b;
-            z15Var.z = i;
-            z15Var.A = fqd.uk;
-            z15Var.b();
-            addView(pg4Var, hyg.e(q28.p2, q28.p2, 1));
-            pg4Var.m(100L);
-            TextView k = dd9.k(context, 1, 20.0f);
-            k.setTypeface(an.o());
-            g09.y(k, fqd.A6, bqdVar, null, 2131743701);
-            k.setGravity(17);
-            addView(k, hyg.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
-            TextView textView2 = new TextView(context);
-            textView2.setTextSize(1, 14.0f);
-            g09.y(textView2, fqd.t6, bqdVar, null, 2131743697);
-            textView2.setGravity(17);
-            addView(textView2, hyg.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
-        }
+    public qg4(View view) {
+        this.h = new Paint(1);
+        this.d = new sn(350L, view, h63.h);
+        this.f = new ca9(view);
+        this.g = new l61(view);
+        uo uoVar = new uo(false, false, false);
+        this.e = uoVar;
+        uoVar.w(nm.M(11.0f));
+        uoVar.r(true, true);
+        uoVar.setCallback(view);
+        uoVar.N = (int) (nm.q.x * 0.3f);
+        this.b = false;
+        uoVar.t(ki6.M0(2131746003, null), false, true);
+        String M0 = ki6.M0(2131746002, null);
+        TextPaint textPaint = uoVar.a;
+        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ki6.M0(2131746003, null))));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d.f) {
-            Rect rect = an.Q;
-            this.a.getHitRect(rect);
-            RectF rectF = an.P;
-            rectF.set(rect);
-            rectF.inset(-an.M(5.0f), -an.M(5.0f));
-            cd5 cd5Var = this.b;
-            cd5Var.c(rectF);
-            for (int i = 0; i < 7; i++) {
-                float f = (i * 51.42857f) - 90.0f;
-                float f2 = f + 5.0f;
-                canvas.drawArc(an.P, f2, ((51.42857f + f) - 5.0f) - f2, false, cd5Var.c);
+    public final void a(zf4 zf4Var) {
+        ArrayList arrayList = (ArrayList) this.d;
+        int i = 0;
+        int i2 = 0;
+        while (i2 < arrayList.size()) {
+            if (arrayList.get(i2) == zf4Var) {
+                arrayList.remove(i2);
+                i2--;
+            }
+            i2++;
+        }
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            } else if (zf4Var.T0 > ((zf4) arrayList.get(i)).T0) {
+                break;
+            } else {
+                i++;
             }
         }
-        super.dispatchDraw(canvas);
+        if (i >= 0) {
+            arrayList.add(i, zf4Var);
+        } else {
+            arrayList.add(zf4Var);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.c;
-        if (i3 > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+    public final void b(boolean z) {
+        is3 is3Var = (is3) this.f;
+        pg4 pg4Var = (pg4) this.h;
+        if (z) {
+            is3Var.a(pg4Var);
+            pg4Var.run();
+        } else {
+            if (this.c) {
+                return;
+            }
+            this.c = true;
+            is3Var.a(pg4Var);
+            is3Var.c(pg4Var, 20L);
         }
-        super.onMeasure(i, i2);
+    }
+
+    public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
+        Paint paint = (Paint) this.h;
+        ca9 ca9Var = (ca9) this.f;
+        uo uoVar = (uo) this.e;
+        if (z != this.b) {
+            this.b = z;
+            uoVar.t(ki6.M0(z ? 2131746002 : 2131746003, null), true, true);
+        }
+        int c = (int) (uoVar.c() + nm.M(23.66f));
+        float M = nm.M(17.66f);
+        rectF.set(f - c, f2 - M, f, f2);
+        float a = ((l61) this.g).a(0.02f) * ((sn) this.d).e(z2);
+        if (a > 0.0f) {
+            paint.setColor(ro2.p(i, 30));
+            canvas.save();
+            canvas.scale(a, a, f, f2);
+            float f3 = M / 2.0f;
+            canvas.drawRoundRect(rectF, f3, f3, paint);
+            uoVar.setBounds((int) (rectF.left + nm.M(6.0f)), (int) rectF.top, (int) (rectF.right - nm.M(17.66f)), (int) rectF.bottom);
+            uoVar.u(i);
+            uoVar.draw(canvas);
+            float M2 = nm.M(14.0f);
+            int M3 = (int) ((rectF.right - nm.M(3.33f)) - M2);
+            float f4 = M2 / 2.0f;
+            ca9Var.setBounds(M3, (int) ((rectF.centerY() - f4) + nm.M(0.33f)), (int) (rectF.right - nm.M(3.33f)), (int) (rectF.centerY() + f4 + nm.M(0.33f)));
+            Paint paint2 = ca9Var.b;
+            paint2.setColor(i);
+            paint2.setAlpha(ca9Var.d);
+            boolean z3 = !z;
+            if (ca9Var.e != z3) {
+                ca9Var.e = z3;
+                ca9Var.a.invalidate();
+            }
+            ca9Var.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void d(boolean z) {
+        this.c = z;
+        ((l61) this.g).c(z);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public qg4(int i, int i2, is3 is3Var) {
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.c = false;
+        this.g = new pg4(this, (byte) 0);
+        this.h = new pg4(this, (byte) 1);
+        this.a = i;
+        this.b = i2;
+        this.f = is3Var;
     }
 }

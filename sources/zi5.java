@@ -1,30 +1,37 @@
 // default package
 
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zi5 extends s40 {
-    public final /* synthetic */ LaunchActivity H;
-    public final /* synthetic */ nl5 I;
+public final /* synthetic */ class zi5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jj5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zi5(nl5 nl5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.I = nl5Var;
-        this.H = launchActivity2;
+    public /* synthetic */ zi5(jj5 jj5Var, byte b) {
+        this.a = b;
+        this.b = jj5Var;
     }
 
-    @Override // s40
-    public final TextView a() {
-        TextView textView = new TextView(this.H);
-        jl4.w(textView, fqd.Qg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new pk3(this, textView, (byte) 26));
-        return textView;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jj5 jj5Var = this.b;
+        switch (b) {
+            case 0:
+                jj5Var.finishFragment();
+                break;
+            case 1:
+                jj5Var.s0();
+                jj5Var.o0();
+                break;
+            case 2:
+                jj5Var.getClass();
+                jj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                jj5Var.n.postOnAnimation(new zi5(jj5Var, (byte) 1));
+                break;
+        }
     }
 }

@@ -1,88 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xk0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+public final class xk0 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Handler b;
 
-    public xk0(Context context, vk0 vk0Var, m7b m7bVar) {
-        this.a = context;
-        this.c = vk0Var;
-        this.d = m7bVar;
-        this.e = new klh(this, true);
-        this.f = new klh(this, false);
+    public xk0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
+                break;
+            default:
+                this.b = new Handler(Looper.getMainLooper());
+                break;
+        }
     }
 
-    public final void a() {
-        this.a = null;
-        if (((tma) this.f) != null) {
-            Utilities.e.a((tma) this.f);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
         }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
     }
 
-    public final Bitmap b(oz5 oz5Var) {
-        if (oz5Var == null) {
-            return null;
-        }
-        return c(oz5Var.c, oz5Var.a, oz5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return null;
-        }
-        if (TextUtils.equals((String) this.a, str)) {
-            Bitmap bitmap2 = (Bitmap) this.c;
-            if (bitmap2 != null) {
-                return bitmap2;
-            }
-            if (((tma) this.f) != null) {
-                return null;
-            }
-        }
-        if (((tma) this.f) != null) {
-            Utilities.e.a((tma) this.f);
-        }
-        this.a = str;
-        iv3 iv3Var = Utilities.e;
-        tma tmaVar = new tma(this, bitmap, i, i2, str, z);
-        this.f = tmaVar;
-        iv3Var.b(tmaVar);
-        return (Bitmap) this.c;
-    }
-
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
-        }
-        return c(imageReceiver.m(), imageReceiver.U, imageReceiver.Y, imageReceiver.Z, false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public xk0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ xk0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

@@ -1,62 +1,128 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class tc8 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public boolean b;
-    public float c;
-    public final /* synthetic */ vc8 d;
+public final class tc8 extends FrameLayout {
+    public int H;
+    public int I;
+    public bc8 J;
+    public in0 K;
+    public in0 L;
+    public boolean M;
+    private Path N;
+    public int O;
+    public final sc8 a;
+    public final tb6 b;
+    public final vs c;
+    public int d;
+    public final sn e;
+    public final ArrayList f;
+    public ec8 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    public tc8(vc8 vc8Var) {
-        this.d = vc8Var;
+    public tc8(Context context, wie wieVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.N = new Path();
+        this.O = TLObject.FLAG_31;
+        sc8 sc8Var = new sc8(this, context, wieVar, (byte) 0);
+        this.a = sc8Var;
+        sc8Var.setClipToPadding(false);
+        sc8Var.setClipChildren(false);
+        sc8Var.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
+        sc8Var.setOverScrollMode(2);
+        sc8Var.setHorizontalScrollBarEnabled(false);
+        sc8Var.setItemAnimator(null);
+        tb6 tb6Var = new tb6(0, false);
+        this.b = tb6Var;
+        sc8Var.setLayoutManager(tb6Var);
+        vs vsVar = new vs(this, (byte) 6);
+        this.c = vsVar;
+        sc8Var.setAdapter(vsVar);
+        sc8Var.setOnItemClickListener(new dl4(this, (byte) 19));
+        addView(sc8Var, nqh.e(-1, -1, yv7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new sn(sc8Var, 0L, 320L, h63.h);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        vc8 vc8Var = this.d;
-        boolean contains = vc8Var.e.contains(motionEvent.getX(), motionEvent.getY());
-        if (vc8Var.f != contains) {
-            vc8Var.f = contains;
-            vc8Var.invalidate();
-            if (contains) {
-                uc8 uc8Var = vc8Var.O;
-                this.a = uc8Var != null ? uc8Var.get() : vc8Var.L.c;
-                this.b = false;
-            }
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.f(true, i);
         }
-        return vc8Var.f;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        vc8 vc8Var = this.d;
-        if (vc8Var.f) {
-            if (!this.b) {
-                this.c = motionEvent.getY() - motionEvent2.getY();
-                this.b = true;
-            }
-            float f3 = this.a;
-            float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / vc8Var.e.height();
-            float f4 = vc8Var.K;
-            float f5 = vc8Var.J;
-            float a = lzg.a(jl4.z(f4, f5, y, f3), f5, f4);
-            uc8 uc8Var = vc8Var.O;
-            if (uc8Var != null) {
-                uc8Var.M1(a);
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        sc8 sc8Var = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                sc8Var.E0(j);
             } else {
-                vc8Var.L.c = a;
+                sc8Var.B0(j);
             }
-            vc8Var.x.f(true, a);
-            Runnable runnable = vc8Var.M;
-            if (runnable != null) {
-                runnable.run();
-            }
-            vc8Var.invalidate();
         }
-        return vc8Var.f;
+        sc8Var.invalidate();
+    }
+
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.I : this.H);
+            m.invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ru3.g(this.K, 0, 0, getWidth(), getHeight());
+        ru3.g(this.L, 0, 0, getWidth(), getHeight());
+        (this.M ? this.L : this.K).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.N);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = nm.M(3.0f);
+        this.N.rewind();
+        float f = M;
+        this.N.addRoundRect(f, f, i - M, i2 - M, nm.M(18.0f) - M, nm.M(18.0f) - M, Path.Direction.CW);
     }
 }

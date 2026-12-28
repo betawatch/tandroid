@@ -1,51 +1,103 @@
 // default package
 
 import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class az2 implements TextWatcher {
-    public final /* synthetic */ EditTextBoldCursor a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class az2 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public az2(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public az2(q7i q7iVar) {
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        try {
-            String obj = editable.toString();
-            if (obj.isEmpty()) {
-                return;
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
             }
-            int intValue = Utilities.z(obj).intValue();
-            EditTextBoldCursor editTextBoldCursor = this.a;
-            if (intValue < 0) {
-                editTextBoldCursor.setText("0");
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            } else if (intValue > 300) {
-                editTextBoldCursor.setText("300");
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            } else {
-                if (obj.equals(String.valueOf(intValue))) {
-                    return;
-                }
-                editTextBoldCursor.setText(String.valueOf(intValue));
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
+        }
+        return null;
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
+        }
+        q7i.F1(false, str2, this.b, null);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override // android.text.Html.TagHandler
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // org.xml.sax.ContentHandler
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // org.xml.sax.ContentHandler
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean F1 = q7i.F1(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(F1));
+        if (F1) {
+            return;
+        }
+        this.a.startElement(str, str2, str3, attributes);
+    }
+
+    @Override // org.xml.sax.ContentHandler
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

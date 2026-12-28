@@ -1,34 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gi2 implements zsd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s42 b;
-    public final /* synthetic */ xj1 c;
+public final class gi2 extends xj2 {
+    public final /* synthetic */ byte i = 1;
 
-    public /* synthetic */ gi2(s42 s42Var, xj1 xj1Var, byte b) {
-        this.a = b;
-        this.b = s42Var;
-        this.c = xj1Var;
+    public /* synthetic */ gi2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
-    @Override // zsd
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        xj1 xj1Var = this.c;
-        s42 s42Var = this.b;
-        switch (b) {
+    @Override // xj2, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
             case 0:
-                s42Var.d();
-                xj1Var.a(wallPaper);
-                break;
+                return (int) ((this.b * 2.0f) + this.a);
             default:
-                s42Var.d();
-                xj1Var.a(wallPaper);
-                break;
+                return nm.M(26.0f);
         }
+    }
+
+    @Override // xj2, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return nm.M(26.0f);
+        }
+    }
+
+    public /* synthetic */ gi2(int i) {
+        super(i);
     }
 }

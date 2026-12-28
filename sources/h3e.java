@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h3e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z3e b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ h3e(z3e z3eVar, byte b) {
-        this.a = b;
-        this.b = z3eVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class h3e extends TLMethod {
+    public p5c peer;
+    public r2c theme;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z3e z3eVar = this.b;
-        switch (b) {
-            case 0:
-                if (z3eVar.i()) {
-                    z3eVar.j();
-                    break;
-                }
-                break;
-            default:
-                p3e p3eVar = z3eVar.N;
-                p3eVar.I1(true);
-                n3e n3eVar = z3eVar.y;
-                n3eVar.I1(true);
-                z3eVar.Q.a(true, true);
-                an.a4(n3eVar);
-                an.a4(p3eVar);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.setChatTheme";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(135398089);
+        this.peer.serializeToStream(outputSerializedData);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

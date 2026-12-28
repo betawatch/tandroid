@@ -1,150 +1,238 @@
 // default package
 
-import android.content.res.Resources;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Matrix;
-import android.graphics.Outline;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
+import android.graphics.Typeface;
+import android.view.TextureView;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class m6a extends Drawable {
-    public final Bitmap a;
-    public final BitmapShader d;
-    public float f;
-    public final int j;
-    public final int k;
-    public final byte b = 119;
-    public final Paint c = new Paint(3);
-    public final Matrix e = new Matrix();
-    public final Rect g = new Rect();
-    public final RectF h = new RectF();
-    public boolean i = true;
+public final class m6a extends od2 {
+    public boolean Ke;
+    public final RectF Le;
+    public final RectF Me;
+    public final RectF Ne;
+    public RadialGradient Oe;
+    public Paint Pe;
+    public Matrix Qe;
+    private Path Re;
+    public Paint Se;
+    public final Paint Te;
+    public zne Ue;
+    public final sn Ve;
+    public final /* synthetic */ int We;
+    public final /* synthetic */ int Xe;
+    public final /* synthetic */ n6a Ye;
 
-    public m6a(Resources resources, Bitmap bitmap) {
-        int i = resources != null ? resources.getDisplayMetrics().densityDpi : q28.p2;
-        this.a = bitmap;
-        if (bitmap == null) {
-            this.k = -1;
-            this.j = -1;
-            this.d = null;
-        } else {
-            this.j = bitmap.getScaledWidth(i);
-            this.k = bitmap.getScaledHeight(i);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            this.d = new BitmapShader(bitmap, tileMode, tileMode);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m6a(n6a n6aVar, Context context, int i, wie wieVar, int i2, int i3) {
+        super(context, i, false, null, wieVar);
+        this.Ye = n6aVar;
+        this.We = i2;
+        this.Xe = i3;
+        this.Ke = false;
+        this.Le = new RectF();
+        this.Me = new RectF();
+        this.Ne = new RectF();
+        this.Re = new Path();
+        this.Te = new Paint(1);
+        this.Ve = new sn(0.0f, this, 0L, 120L, new LinearInterpolator());
     }
 
-    public final void a() {
-        if (this.i) {
-            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
-            Rect rect = this.g;
-            RectF rectF = this.h;
-            rectF.set(rect);
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null) {
-                float f = rectF.left;
-                float f2 = rectF.top;
-                Matrix matrix = this.e;
-                matrix.setTranslate(f, f2);
-                float width = rectF.width();
-                Bitmap bitmap = this.a;
-                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                bitmapShader.setLocalMatrix(matrix);
-                this.c.setShader(bitmapShader);
+    @Override // od2
+    public final void C1(float f, Canvas canvas, boolean z) {
+        canvas.save();
+        n6a n6aVar = this.Ye;
+        if (n6aVar.W) {
+            int i = this.V9;
+            xa7 xa7Var = n6aVar.Q;
+            int i2 = 0;
+            if (xa7Var != null && xa7Var.b4()) {
+                xa7 xa7Var2 = n6aVar.Q;
+                if (xa7Var2 != null && xa7Var2.D == 19) {
+                    i2 = 4;
+                }
+                i2 += 20;
             }
-            this.i = false;
+            canvas.translate(((this.Me.right - (nm.M(8 + i2) + i)) - this.X9) * n6aVar.s, 0.0f);
+        }
+        super.C1(f, canvas, z);
+        canvas.restore();
+    }
+
+    @Override // od2
+    public final void O0(Canvas canvas) {
+        Paint paint = this.Pe;
+        n6a n6aVar = this.Ye;
+        if (paint != null) {
+            float f = n6aVar.s;
+            RectF rectF = n6aVar.V;
+            if (f > 0.0f) {
+                if (n6aVar.U) {
+                    if (this.rd) {
+                        Bitmap bitmap = n6aVar.T.getBitmap();
+                        if (bitmap != null) {
+                            canvas.save();
+                            this.Re.rewind();
+                            this.Re.addCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, Path.Direction.CW);
+                            canvas.clipPath(this.Re);
+                            canvas.scale(rectF.width() / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                            canvas.translate(rectF.left, rectF.top);
+                            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                            canvas.restore();
+                            bitmap.recycle();
+                        }
+                    } else {
+                        float centerX = rectF.centerX();
+                        float centerY = rectF.centerY();
+                        float width = rectF.width() / 2.0f;
+                        if (this.Se == null) {
+                            Paint paint2 = new Paint(1);
+                            this.Se = paint2;
+                            paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                        }
+                        canvas.drawCircle(centerX, centerY, width, this.Se);
+                    }
+                    getPhotoImage().setAlpha(Math.max(1.0f - this.Ve.e(n6aVar.U), 1.0f - n6aVar.s));
+                    getPhotoImage().g(canvas);
+                } else {
+                    getPhotoImage().g(canvas);
+                }
+            }
+            this.Qe.reset();
+            float width2 = (rectF.width() / 76.8f) * n6aVar.w;
+            this.Qe.postScale(width2, width2);
+            this.Qe.postTranslate(rectF.centerX(), rectF.centerY());
+            this.Oe.setLocalMatrix(this.Qe);
+            canvas.saveLayerAlpha(rectF, yv7.d4, 31);
+            super.O0(canvas);
+            canvas.save();
+            canvas.drawRect(rectF, this.Pe);
+            canvas.restore();
+            canvas.restore();
+        } else {
+            super.O0(canvas);
+        }
+        canvas.saveLayerAlpha(n6aVar.V, (int) (n6aVar.w * 178.0f), 31);
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint3 = this.Te;
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(nm.M(3.33f));
+        paint3.setColor(-1);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        RectF rectF2 = nm.P;
+        rectF2.set(n6aVar.V);
+        rectF2.inset(nm.M(7.0f), nm.M(7.0f));
+        canvas.drawArc(rectF2, -90.0f, (1.0f - n6aVar.f0) * (-360.0f), false, paint3);
+        if (this.Ue == null) {
+            zne zneVar = new zne(yv7.E1);
+            this.Ue = zneVar;
+            zneVar.b = true;
+        }
+        paint3.setStrokeWidth(nm.M(2.8f));
+        this.Ue.a((1.0f - n6aVar.f0) * (-360.0f), 1.0f, canvas, paint3, rectF2);
+        canvas.restore();
+    }
+
+    @Override // od2
+    public final void P0(Canvas canvas) {
+        float f = this.Ye.w;
+        Typeface typeface = nm.a;
+        super.P0(canvas);
+    }
+
+    @Override // od2, hh0
+    public final int getBoundsLeft() {
+        return 0;
+    }
+
+    @Override // od2, hh0
+    public final int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override // od2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        n6a n6aVar = this.Ye;
+        boolean z = n6aVar.W;
+        RectF rectF = n6aVar.V;
+        if (z) {
+            boolean z2 = this.Ke;
+            RectF rectF2 = this.Me;
+            RectF rectF3 = this.Le;
+            if (!z2) {
+                rectF3.set(getPhotoImage().O0, getPhotoImage().P0, getPhotoImage().v(), getPhotoImage().w());
+                float min = Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.92f;
+                rectF2.set((getMeasuredWidth() - min) / 2.0f, (getMeasuredHeight() - min) / 2.0f, (getMeasuredWidth() + min) / 2.0f, (getMeasuredHeight() + min) / 2.0f);
+                this.Ke = true;
+                this.Oe = new RadialGradient(0.0f, 0.0f, 48.0f, new int[]{-1, -1, 0}, new float[]{0.0f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
+                Paint paint = new Paint(1);
+                this.Pe = paint;
+                paint.setShader(this.Oe);
+                this.Pe.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.Qe = new Matrix();
+            }
+            nm.Z1(n6aVar.s, rectF3, rectF2, rectF);
+            RectF rectF4 = this.Ne;
+            if (!rectF4.equals(rectF)) {
+                rectF4.set(rectF);
+                n6aVar.c.invalidate();
+            }
+            K3(rectF.left, rectF.top, rectF.width(), rectF.height());
+            getPhotoImage().o0((int) rectF.width());
+            if (n6aVar.s <= 0.0f || !n6aVar.U) {
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
+            }
+            this.he = 1.0f - n6aVar.s;
+        } else {
+            canvas2 = canvas;
+        }
+        f1(canvas2);
+        if (n6aVar.W && n6aVar.s > 0.0f && n6aVar.U) {
+            canvas2.restore();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
+    @Override // od2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.We, this.Xe);
+    }
+
+    @Override // od2
+    public final void s1(Canvas canvas, float f, Integer num) {
+        canvas.save();
+        int i = -this.R.b;
+        n6a n6aVar = this.Ye;
+        canvas.translate(nm.Y1(n6aVar.s, 0, i), nm.Y1(n6aVar.s, n6aVar.S.getBackgroundDrawableBottom() - getBackgroundDrawableBottom(), r0.n));
+        super.s1(canvas, (1.0f - n6aVar.s) * f, num);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        TextureView textureView = this.Ye.T;
+        if (textureView == null || i != 8) {
             return;
         }
-        a();
-        Paint paint = this.c;
-        if (paint.getShader() == null) {
-            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
-            return;
-        }
-        RectF rectF = this.h;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, paint);
+        textureView.setVisibility(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.c.getColorFilter();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.k;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.j;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        Bitmap bitmap;
-        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        a();
-        outline.setRoundRect(this.g, this.f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.i = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Paint paint = this.c;
-        if (i != paint.getAlpha()) {
-            paint.setAlpha(i);
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.c.setDither(z);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.c.setFilterBitmap(z);
-        invalidateSelf();
+    @Override // od2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

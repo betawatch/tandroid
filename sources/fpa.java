@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fpa implements o41 {
-    public final /* synthetic */ p51 a;
-    public final /* synthetic */ hpa b;
+public final class fpa extends rma {
+    public final /* synthetic */ e T2;
 
-    public fpa(hpa hpaVar, p51 p51Var) {
-        this.b = hpaVar;
-        this.a = p51Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fpa(Context context, String str, String str2, wie wieVar, e eVar) {
+        super(context, null, str, false, str2, false, wieVar);
+        this.T2 = eVar;
     }
 
-    @Override // o41
-    public final void a() {
-        this.b.H.add(this.a);
-    }
-
-    @Override // o41
-    public final void b() {
-        this.b.H.remove(this.a);
-    }
-
-    @Override // o41
-    public final void c() {
-    }
-
-    @Override // o41
-    public final void d(p51 p51Var) {
+    @Override // rma
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        nm.i3(new wz8(this.T2, xo6Var, i, (byte) 13), 100L);
     }
 }

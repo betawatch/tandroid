@@ -1,209 +1,316 @@
 // default package
 
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import android.util.LongSparseArray;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class inb implements Runnable {
-    public final /* synthetic */ jnb a;
+public final class inb {
+    public final wie a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final dha i;
 
-    public inb(jnb jnbVar) {
-        this.a = jnbVar;
+    public inb(wie wieVar, dha dhaVar) {
+        this.a = wieVar;
+        this.i = dhaVar;
     }
 
-    public final void a() {
-        jnb jnbVar = this.a;
-        if (jnbVar.U) {
-            return;
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(ki6.M0(2131743794, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
         }
-        jnbVar.U = true;
-        jnbVar.M.clear();
-        jnbVar.N.clear();
-        jnbVar.J.clear();
-        jnbVar.I.clear();
-        jnbVar.K.clear();
-        jnbVar.L.clear();
+        sb.append(ki6.M0(i, null));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x01a6, code lost:
     
-        if (r14.charAt(r7) <= 57343) goto L25;
+        r3 = r17;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x01ad, code lost:
     
-        if (r14.charAt(r7) != 9794) goto L28;
+        if (r8.document != null) goto L96;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x01af, code lost:
+    
+        r8 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:137:0x01b4, code lost:
+    
+        if (r3 == r8) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x01b2, code lost:
+    
+        r8 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x01a9, code lost:
+    
+        r3 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x0193, code lost:
+    
+        r2 = r2 | 8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:145:0x0191, code lost:
+    
+        if (r11 != (r8.photo == null ? r18 : r17)) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x01c3, code lost:
+    
+        if (r3 == (r8 != null ? r18 : r17)) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0125, code lost:
+    
+        if (r14.b == r3.b) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0180, code lost:
+    
+        if (r11.id != r12.id) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x0195, code lost:
+    
+        r3 = r3.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0197, code lost:
+    
+        if (r3 == null) goto L92;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0199, code lost:
+    
+        r11 = r8.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x019b, code lost:
+    
+        if (r11 == null) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x01a3, code lost:
+    
+        if (r3.id == r11.id) goto L107;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Removed duplicated region for block: B:151:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:153:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x01ba  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0154  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0166  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
+    public final void a(xa7 xa7Var) {
+        float f;
         int i;
         int i2;
-        int C1;
-        HashMap hashMap;
-        int C12;
         int i3;
-        String str;
-        jnb jnbVar = this.a;
-        HashMap hashMap2 = jnbVar.K;
-        HashMap hashMap3 = jnbVar.L;
-        HashMap hashMap4 = jnbVar.M;
-        ArrayList arrayList = jnbVar.J;
-        p8e p8eVar = jnbVar.e;
-        int i4 = jnbVar.c;
-        if (TextUtils.isEmpty(jnbVar.V)) {
+        int i4;
+        gsc gscVar;
+        gsc gscVar2;
+        int i5;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.MessageMedia messageMedia2;
+        int i6;
+        int i7;
+        TLRPC.Message message;
+        gsc gscVar3 = (xa7Var == null || (message = xa7Var.k) == null) ? null : message.suggested_post;
+        if (gscVar3 == null) {
             return;
         }
-        zn2 progressDrawable = p8eVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        jnbVar.U = false;
-        int i5 = jnbVar.T + 1;
-        jnbVar.T = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = c57.e0(i4).h0;
-        if (jnbVar.V.length() <= 14) {
-            String str2 = jnbVar.V;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
-                        }
-                    } else {
-                        i3 = length;
-                    }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
-                        }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
-                    }
-                } else {
-                    i3 = length;
-                }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
-                } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
-                }
-            }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
-                }
-                hashMap4.put(arrayList2, jnbVar.V);
-                jnbVar.N.add(arrayList2);
-            }
+        uk ukVar = hd7.b(gscVar3).a;
+        wie wieVar = this.a;
+        Paint c = wieVar != null ? wieVar.c("paintChatActionText3") : null;
+        if (c == null) {
+            c = aje.W0("paintChatActionText3");
+        }
+        TextPaint textPaint = (TextPaint) c;
+        this.g = nm.M(14.0f) << 1;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        if (ukVar != null && !ukVar.l()) {
+            arrayList.add(new hnb(new qfe(ki6.M0(2131743797, null), textPaint), new qfe(ki6.g(ukVar.g()), textPaint)));
+        }
+        if (gscVar3.schedule_date > 0) {
+            arrayList.add(new hnb(new qfe(ki6.M0(2131743796, null), textPaint), new qfe(ki6.g(ki6.x(gscVar3.schedule_date, true)), textPaint)));
+        }
+        int size = arrayList.size();
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        int i8 = 0;
+        while (i8 < size) {
+            Object obj = arrayList.get(i8);
+            i8++;
+            hnb hnbVar = (hnb) obj;
+            f2 = Math.max(f2, hnbVar.a.j());
+            f3 = Math.max(f3, hnbVar.b.j());
+            int h = ((int) hnbVar.a.h()) + this.g;
+            this.g = h;
+            this.g = nm.M(7.0f) + h;
+        }
+        int M = (int) (f3 + f2 + nm.M(11.0f));
+        int max = Math.max(M, nm.M(160.0f));
+        String k = fj3.k(b6f.w0, xa7Var.d1());
+        xa7 xa7Var2 = xa7Var.C;
+        TLRPC.Message message2 = xa7Var2 != null ? xa7Var2.k : null;
+        TLRPC.Message message3 = xa7Var.k;
+        if (message2 == null || (gscVar = message2.suggested_post) == null || message3 == null || (gscVar2 = message3.suggested_post) == null) {
+            f = 11.0f;
+            i = 1;
+            i2 = 0;
+            i3 = 0;
         } else {
-            i = i4;
-            i2 = 1;
-        }
-        if (hashMap5 != null && !hashMap5.isEmpty() && jnbVar.V.length() > i2) {
-            String[] H0 = an.H0();
-            if (!Arrays.equals(p8eVar.a.b(), H0)) {
-                c57.e0(i).P(H0, false);
-            }
-            p8eVar.a.i(H0);
-            c57.e0(i).X(p8eVar.a.b(), jnbVar.V, false, new wg(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList u0 = c57.e0(i).u0(0);
-        int size2 = u0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i11);
-            int C13 = an.C1(tL_messages_stickerSet.set.title, jnbVar.V);
-            if (C13 >= 0) {
-                if (C13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(C13 - 1) != ' ') {
-                    }
-                } else {
-                    hashMap = hashMap4;
-                }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(C13));
+            TL_stars.StarsAmount starsAmount = gscVar.price;
+            f = 11.0f;
+            TL_stars.StarsAmount starsAmount2 = gscVar2.price;
+            uk m = uk.m(starsAmount);
+            uk m2 = uk.m(starsAmount2);
+            if (m == m2) {
+                i = 1;
+                i2 = 0;
             } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (C12 = an.C1(str3, jnbVar.V)) >= 0 && (C12 == 0 || tL_messages_stickerSet.set.short_name.charAt(C12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
+                if (m == null || m2 == null) {
+                    i = 1;
+                    i2 = 0;
+                } else {
+                    i2 = 0;
+                    i = 1;
+                    if (m.a == m2.a) {
+                    }
+                }
+                i5 = i2;
+                i3 = i5 ^ 1;
+                if (gscVar.schedule_date != gscVar2.schedule_date) {
+                    i3 |= 2;
+                }
+                if (!TextUtils.equals(xa7Var.v, xa7Var.C.v)) {
+                    i3 |= 4;
+                }
+                if (!TextUtils.equals(xa7Var.z, xa7Var.C.z)) {
+                    i3 |= 4;
+                }
+                messageMedia = message2.media;
+                messageMedia2 = message3.media;
+                if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia = null;
+                }
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia2 = null;
+                }
+                if (messageMedia != null) {
+                    i6 = i;
+                } else if (messageMedia2 != null) {
+                    if (messageMedia.getClass() == messageMedia2.getClass()) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null) {
+                            TLRPC.Photo photo2 = messageMedia2.photo;
+                            if (photo2 == null) {
+                                i7 = i2;
+                            }
+                        } else {
+                            i7 = i;
+                        }
+                    }
+                    i3 |= 8;
+                } else {
+                    i6 = i2;
                 }
             }
-            i11++;
-            hashMap4 = hashMap;
-        }
-        HashMap hashMap6 = hashMap4;
-        ArrayList u02 = c57.e0(i).u0(3);
-        int size3 = u02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) u02.get(i12);
-            int C14 = an.C1(tL_messages_stickerSet2.set.title, jnbVar.V);
-            if (C14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (C1 = an.C1(str4, jnbVar.V)) >= 0 && (C1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(C1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (C14 == 0 || tL_messages_stickerSet2.set.title.charAt(C14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(C14));
+            i5 = i;
+            i3 = i5 ^ 1;
+            if (gscVar.schedule_date != gscVar2.schedule_date) {
+            }
+            if (!TextUtils.equals(xa7Var.v, xa7Var.C.v)) {
+            }
+            if (!TextUtils.equals(xa7Var.z, xa7Var.C.z)) {
+            }
+            messageMedia = message2.media;
+            messageMedia2 = message3.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia != null) {
             }
         }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            p8eVar.b(true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (i3 != 0) {
+            xa7 xa7Var3 = xa7Var.C;
+            if (xa7Var3 != null) {
+                fj3.k(b6f.w0, xa7Var3.d1());
+            }
+            StringBuilder sb = new StringBuilder();
+            int i9 = i3 & 4;
+            int i10 = i3 & 2;
+            int i11 = i3 & 8;
+            int i12 = i3 & 1;
+            int i13 = (i9 != 0 ? 1 : i2) + (i10 != 0 ? 1 : i2) + (i11 != 0 ? 1 : i2) + (i12 != 0 ? 1 : i2);
+            if (i12 != 0) {
+                b(sb, 2131743790, i13 == 1 ? 1 : i2);
+                i4 = 1;
+            } else {
+                i4 = i2;
+            }
+            if (i10 != 0) {
+                i4++;
+                b(sb, 2131743788, i13 == i4 ? 1 : i2);
+            }
+            if (i9 != 0) {
+                i4++;
+                b(sb, 2131743789, i13 == i4 ? 1 : i2);
+            }
+            if (i11 != 0) {
+                b(sb, 2131743791, i13 == i4 + 1 ? 1 : i2);
+            }
+            if (xa7Var.b4()) {
+                Object[] objArr = new Object[1];
+                objArr[i2] = sb;
+                spannableStringBuilder.append((CharSequence) ki6.a0(null, null, 2131743792, objArr));
+            } else {
+                Object[] objArr2 = new Object[2];
+                objArr2[i2] = k;
+                objArr2[1] = sb;
+                spannableStringBuilder.append((CharSequence) ki6.a0(null, null, 2131743793, objArr2));
+            }
+        } else if (xa7Var.b4()) {
+            spannableStringBuilder.append((CharSequence) ki6.M0(2131743787, null));
+        } else {
+            Object[] objArr3 = new Object[i];
+            objArr3[i2] = k;
+            spannableStringBuilder.append((CharSequence) ki6.a0(null, null, 2131743795, objArr3));
         }
-        j9d j9dVar = new j9d();
-        j9dVar.q = jnbVar.V;
-        jnbVar.R = ConnectionsManager.getInstance(i).sendRequest(j9dVar, new z2b(this, j9dVar, (byte) 11));
-        if (o24.h(jnbVar.V)) {
-            a7d a7dVar = new a7d();
-            a7dVar.emoticon = jnbVar.V;
-            a7dVar.hash = 0L;
-            jnbVar.S = ConnectionsManager.getInstance(i).sendRequest(a7dVar, new rw0((Object) this, (Object) a7dVar, (Object) arrayList2, (Object) longSparseArray, (byte) 26));
+        this.b = new StaticLayout(nm.V2(spannableStringBuilder), textPaint, max, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        int i14 = i2;
+        int i15 = i14;
+        while (i14 < this.b.getLineCount()) {
+            i15 = (int) Math.max(i15, this.b.getLineWidth(i14));
+            i14++;
         }
-        jnbVar.f();
+        int height = this.b.getHeight() + this.g;
+        this.g = height;
+        this.g = nm.M(5.0f) + height;
+        int max2 = Math.max(M, i15) + (nm.M(24.0f) << 1);
+        this.h = max2;
+        this.d = (max2 - max) / 2;
+        this.e = (max2 - M) / 2;
+        this.f = (int) (nm.M(f) + r1 + f2);
     }
 }

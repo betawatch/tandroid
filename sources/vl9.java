@@ -1,23 +1,64 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vl9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ul9 a;
-    public final /* synthetic */ wl9 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vl9 {
+    public final /* synthetic */ byte a;
 
-    public vl9(wl9 wl9Var, ul9 ul9Var) {
-        this.b = wl9Var;
-        this.a = ul9Var;
+    public /* synthetic */ vl9(byte b) {
+        this.a = b;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ul9 ul9Var = this.a;
-        ul9Var.setLayerType(0, null);
-        this.b.d.removeView(ul9Var);
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute != null) {
+                    try {
+                        Drawable drawable = (Drawable) vl9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                        pr2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                        break;
+                    } catch (Exception e) {
+                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                        return null;
+                    }
+                }
+                break;
+            case 1:
+                try {
+                    break;
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    zo zoVar = new zo(context);
+                    zoVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    f9f f9fVar = new f9f();
+                    f9fVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
+        }
+        return null;
     }
 }

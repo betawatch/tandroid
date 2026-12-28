@@ -1,32 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cx8 extends vw8 {
-    public final TLRPC.MessageMedia b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cx8 implements da6 {
+    public static final cx8 r = new cx8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final fa6 f = new fa6(this);
+    public final hh8 h = new hh8(this, 27);
+    public final mk4 n = new mk4(this);
 
-    public cx8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.p0(an.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(t96.ON_RESUME);
+                this.c = false;
+            } else {
+                Handler handler = this.e;
+                handler.getClass();
+                handler.removeCallbacks(this.h);
+            }
         }
-        int min = Math.min(2, (int) Math.ceil(an.p));
-        int i = b3f.i;
-        imageReceiver.Z(mz5.p(b3f.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
-    @Override // vw8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(0.0f, 0.0f, i, i2);
-        imageReceiver.g(canvas);
+    @Override // da6
+    public final fa6 m() {
+        return this.f;
     }
 }

@@ -1,35 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class e1h {
-    public static final o1h a = new o1h();
-    public static final c2h b = new c2h();
+public final class e1h implements mz7 {
+    public static final e1h a = new e1h();
 
-    public abstract void a(sxg sxgVar, sxg sxgVar2, long j);
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
 
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) nah.l(obj, j);
-        if (list instanceof j1h) {
-            unmodifiableList = ((j1h) list).zze();
-        } else {
-            if (o1h.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof d6h) && (list instanceof pzg)) {
-                pzg pzgVar = (pzg) list;
-                if (pzgVar.zza()) {
-                    pzgVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        nah.d(j, obj, unmodifiableList);
+        throw null;
     }
 }

@@ -1,556 +1,371 @@
 // default package
 
-import android.graphics.Path;
-import java.util.ArrayList;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public abstract class y1h {
-    public static boolean a(hh8[] hh8VarArr, hh8[] hh8VarArr2) {
-        int i;
-        if (hh8VarArr != null && hh8VarArr2 != null && hh8VarArr.length == hh8VarArr2.length) {
-            for (0; i < hh8VarArr.length; i + 1) {
-                hh8 hh8Var = hh8VarArr[i];
-                char c = hh8Var.a;
-                hh8 hh8Var2 = hh8VarArr2[i];
-                i = (c == hh8Var2.a && hh8Var.b.length == hh8Var2.b.length) ? i + 1 : 0;
-            }
-            return true;
-        }
-        return false;
-    }
+    public static final Logger a = Logger.getLogger(y1h.class.getName());
+    public static final Unsafe b;
+    public static final Class c;
+    public static final i5f d;
+    public static final boolean e;
+    public static final boolean f;
+    public static final long g;
+    public static final boolean h;
 
-    public static float[] b(int i, float[] fArr) {
-        if (i < 0) {
-            le8.d();
-            return null;
-        }
-        int length = fArr.length;
-        if (length < 0) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int min = Math.min(i, length);
-        float[] fArr2 = new float[i];
-        System.arraycopy(fArr, 0, fArr2, 0, min);
-        return fArr2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0082, code lost:
+    /* JADX WARN: Can't wrap try/catch for region: R(29:0|1|(2:2|3)|4|(24:6|(1:(1:9)(1:(1:69)))(1:70)|10|(3:57|58|(20:60|(1:62)(2:63|64)|14|(18:49|50|(1:52)|54|17|(1:21)|22|23|24|25|26|27|(1:43)(1:31)|(1:35)|36|(1:38)(1:42)|39|40)|16|17|(2:19|21)|22|23|24|25|26|27|(1:29)|43|(2:33|35)|36|(0)(0)|39|40))|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40)|71|10|(0)|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40|(1:(0))) */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x0292, code lost:
     
-        if (r13 == 0) goto L35;
+        r0 = null;
      */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0091 A[Catch: NumberFormatException -> 0x00b2, LOOP:3: B:25:0x0065->B:35:0x0091, LOOP_END, TryCatch #0 {NumberFormatException -> 0x00b2, blocks: (B:22:0x0051, B:25:0x0065, B:27:0x006b, B:31:0x0077, B:35:0x0091, B:38:0x0096, B:43:0x00a8, B:54:0x00ab), top: B:21:0x0051 }] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0094 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0096 A[Catch: NumberFormatException -> 0x00b2, TryCatch #0 {NumberFormatException -> 0x00b2, blocks: (B:22:0x0051, B:25:0x0065, B:27:0x006b, B:31:0x0077, B:35:0x0091, B:38:0x0096, B:43:0x00a8, B:54:0x00ab), top: B:21:0x0051 }] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00a8 A[Catch: NumberFormatException -> 0x00b2, TryCatch #0 {NumberFormatException -> 0x00b2, blocks: (B:22:0x0051, B:25:0x0065, B:27:0x006b, B:31:0x0077, B:35:0x0091, B:38:0x0096, B:43:0x00a8, B:54:0x00ab), top: B:21:0x0051 }] */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00ce A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static hh8[] c(String str) {
-        int i;
-        String trim;
-        float[] fArr;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 1;
-        while (i4 < str.length()) {
-            while (i4 < str.length()) {
-                char charAt = str.charAt(i4);
-                if ((charAt - 'Z') * (charAt - 'A') > 0) {
-                    if ((charAt - 'z') * (charAt - 'a') > 0) {
-                        continue;
-                        i4++;
-                    }
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0291, code lost:
+    
+        r6 = true;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x027b  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0295  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x02a2  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x02b3  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x02b5  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0131 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x006d A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    static {
+        Unsafe unsafe;
+        i5f i5fVar;
+        Class<?> cls;
+        Class<?> cls2;
+        boolean z;
+        Unsafe unsafe2;
+        boolean z2;
+        Field f2;
+        Field field;
+        i5f i5fVar2;
+        i5f i5fVar3;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 3));
+        } catch (Throwable unused) {
+            unsafe = null;
+        }
+        b = unsafe;
+        c = scg.a;
+        Class<?> cls3 = Long.TYPE;
+        boolean i = i(cls3);
+        Class<?> cls4 = Integer.TYPE;
+        boolean i2 = i(cls4);
+        if (unsafe != null) {
+            if (!scg.a()) {
+                i5fVar = new x1h(unsafe);
+            } else if (i) {
+                i5fVar = new w1h(unsafe, (byte) 1);
+            } else if (i2) {
+                i5fVar = new w1h(unsafe, (byte) 0);
+            }
+            d = i5fVar;
+            Class<?> cls5 = Byte.TYPE;
+            if (unsafe != null) {
+                try {
+                    cls2 = unsafe.getClass();
+                    cls2.getMethod("objectFieldOffset", Field.class);
+                    cls2.getMethod("getLong", Object.class, cls3);
+                } catch (Throwable th) {
+                    Logger logger = a;
+                    Level level = Level.WARNING;
+                    String valueOf = String.valueOf(th);
+                    cls = cls3;
+                    StringBuilder sb = new StringBuilder(valueOf.length() + 71);
+                    sb.append("platform method missing - proto runtime falling back to safer methods: ");
+                    sb.append(valueOf);
+                    logger.logp(level, "com.google.protobuf.UnsafeUtil", "supportsUnsafeByteBufferOperations", sb.toString());
                 }
-                if (charAt != 'e' && charAt != 'E') {
-                    trim = str.substring(i3, i4).trim();
-                    if (!trim.isEmpty()) {
-                        if (trim.charAt(i2) == 'z' || trim.charAt(i2) == 'Z') {
-                            fArr = new float[i2];
-                        } else {
-                            try {
-                                float[] fArr2 = new float[trim.length()];
-                                int length = trim.length();
-                                int i5 = i2;
-                                int i6 = 1;
-                                while (i6 < length) {
-                                    int i7 = i2;
-                                    int i8 = i7;
-                                    int i9 = i8;
-                                    int i10 = i9;
-                                    for (int i11 = i6; i11 < trim.length(); i11++) {
-                                        char charAt2 = trim.charAt(i11);
-                                        if (charAt2 != ' ') {
-                                            if (charAt2 != 'E' && charAt2 != 'e') {
-                                                switch (charAt2) {
-                                                    case ',':
-                                                        break;
-                                                    case '-':
-                                                        if (i11 != i6) {
-                                                        }
-                                                        i7 = 0;
-                                                        break;
-                                                    case '.':
-                                                        if (i8 == 0) {
-                                                            i7 = 0;
-                                                            i8 = 1;
-                                                            break;
-                                                        }
-                                                        i7 = 0;
-                                                        i9 = 1;
-                                                        i10 = 1;
-                                                        break;
-                                                    default:
-                                                        i7 = 0;
-                                                        break;
-                                                }
-                                            } else {
-                                                i7 = 1;
-                                            }
-                                            if (i9 == 0) {
-                                                if (i6 < i11) {
-                                                    fArr2[i5] = Float.parseFloat(trim.substring(i6, i11));
-                                                    i5++;
-                                                }
-                                                i6 = i10 == 0 ? i11 : i11 + 1;
-                                                i2 = 0;
-                                            }
-                                        }
-                                        i7 = 0;
-                                        i9 = 1;
-                                        if (i9 == 0) {
-                                        }
-                                    }
-                                    if (i6 < i11) {
-                                    }
-                                    if (i10 == 0) {
-                                    }
-                                    i2 = 0;
-                                }
-                                fArr = b(i5, fArr2);
-                                i2 = 0;
-                            } catch (NumberFormatException e) {
-                                mvd.h(cz6.n("error in parsing \"", trim, "\""), e);
-                                return null;
+                if (f() != null) {
+                    if (scg.a()) {
+                        cls = cls3;
+                        z = true;
+                    } else {
+                        cls2.getMethod("getByte", cls3);
+                        cls2.getMethod("putByte", cls3, cls5);
+                        cls2.getMethod("getInt", cls3);
+                        cls2.getMethod("putInt", cls3, cls4);
+                        cls2.getMethod("getLong", cls3);
+                        cls2.getMethod("putLong", cls3, cls3);
+                        cls2.getMethod("copyMemory", cls3, cls3, cls3);
+                        cls2.getMethod("copyMemory", Object.class, cls3, Object.class, cls3, cls3);
+                        cls = cls3;
+                        z = true;
+                    }
+                    e = z;
+                    unsafe2 = b;
+                    if (unsafe2 != null) {
+                        try {
+                            Class<?> cls6 = unsafe2.getClass();
+                            cls6.getMethod("objectFieldOffset", Field.class);
+                            cls6.getMethod("arrayBaseOffset", Class.class);
+                            cls6.getMethod("arrayIndexScale", Class.class);
+                            cls6.getMethod("getInt", Object.class, cls);
+                            cls6.getMethod("putInt", Object.class, cls, cls4);
+                            cls6.getMethod("getLong", Object.class, cls);
+                            cls6.getMethod("putLong", Object.class, cls, cls);
+                            cls6.getMethod("getObject", Object.class, cls);
+                            cls6.getMethod("putObject", Object.class, cls, Object.class);
+                            if (!scg.a()) {
+                                cls6.getMethod("getByte", Object.class, cls);
+                                cls6.getMethod("putByte", Object.class, cls, cls5);
+                                cls6.getMethod("getBoolean", Object.class, cls);
+                                cls6.getMethod("putBoolean", Object.class, cls, Boolean.TYPE);
+                                cls6.getMethod("getFloat", Object.class, cls);
+                                cls6.getMethod("putFloat", Object.class, cls, Float.TYPE);
+                                cls6.getMethod("getDouble", Object.class, cls);
+                                cls6.getMethod("putDouble", Object.class, cls, Double.TYPE);
                             }
+                            z2 = true;
+                        } catch (Throwable th2) {
+                            Logger logger2 = a;
+                            Level level2 = Level.WARNING;
+                            String valueOf2 = String.valueOf(th2);
+                            StringBuilder sb2 = new StringBuilder(valueOf2.length() + 71);
+                            sb2.append("platform method missing - proto runtime falling back to safer methods: ");
+                            sb2.append(valueOf2);
+                            logger2.logp(level2, "com.google.protobuf.UnsafeUtil", "supportsUnsafeArrayOperations", sb2.toString());
                         }
-                        arrayList.add(new hh8(trim.charAt(i2), fArr));
+                        f = z2;
+                        g = g(byte[].class);
+                        g(boolean[].class);
+                        h(boolean[].class);
+                        g(int[].class);
+                        h(int[].class);
+                        g(long[].class);
+                        h(long[].class);
+                        g(float[].class);
+                        h(float[].class);
+                        g(double[].class);
+                        h(double[].class);
+                        g(Object[].class);
+                        h(Object[].class);
+                        f2 = f();
+                        if (f2 != null && (i5fVar3 = d) != null) {
+                            i5fVar3.a.objectFieldOffset(f2);
+                        }
+                        Field field2 = String.class.getDeclaredField("value");
+                        boolean z3 = true;
+                        field2.setAccessible(true);
+                        field = (field2 == null && field2.getType() == char[].class) ? field2 : null;
+                        if (field != null && (i5fVar2 = d) != null) {
+                            i5fVar2.a.objectFieldOffset(field);
+                        }
+                        h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3 : false;
                     }
-                    i3 = i4;
-                    i4++;
-                    i2 = 0;
+                    z2 = false;
+                    f = z2;
+                    g = g(byte[].class);
+                    g(boolean[].class);
+                    h(boolean[].class);
+                    g(int[].class);
+                    h(int[].class);
+                    g(long[].class);
+                    h(long[].class);
+                    g(float[].class);
+                    h(float[].class);
+                    g(double[].class);
+                    h(double[].class);
+                    g(Object[].class);
+                    h(Object[].class);
+                    f2 = f();
+                    if (f2 != null) {
+                        i5fVar3.a.objectFieldOffset(f2);
+                    }
+                    Field field22 = String.class.getDeclaredField("value");
+                    boolean z32 = true;
+                    field22.setAccessible(true);
+                    if (field22 == null) {
+                    }
+                    if (field != null) {
+                        i5fVar2.a.objectFieldOffset(field);
+                    }
+                    h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z32 : false;
                 }
-                i4++;
             }
-            trim = str.substring(i3, i4).trim();
-            if (!trim.isEmpty()) {
+            cls = cls3;
+            z = false;
+            e = z;
+            unsafe2 = b;
+            if (unsafe2 != null) {
             }
-            i3 = i4;
-            i4++;
-            i2 = 0;
+            z2 = false;
+            f = z2;
+            g = g(byte[].class);
+            g(boolean[].class);
+            h(boolean[].class);
+            g(int[].class);
+            h(int[].class);
+            g(long[].class);
+            h(long[].class);
+            g(float[].class);
+            h(float[].class);
+            g(double[].class);
+            h(double[].class);
+            g(Object[].class);
+            h(Object[].class);
+            f2 = f();
+            if (f2 != null) {
+            }
+            Field field222 = String.class.getDeclaredField("value");
+            boolean z322 = true;
+            field222.setAccessible(true);
+            if (field222 == null) {
+            }
+            if (field != null) {
+            }
+            h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z322 : false;
         }
-        if (i4 - i3 != 1 || i3 >= str.length()) {
-            i = 0;
-        } else {
-            i = 0;
-            arrayList.add(new hh8(str.charAt(i3), new float[0]));
+        i5fVar = null;
+        d = i5fVar;
+        Class<?> cls52 = Byte.TYPE;
+        if (unsafe != null) {
         }
-        return (hh8[]) arrayList.toArray(new hh8[i]);
+        cls = cls3;
+        z = false;
+        e = z;
+        unsafe2 = b;
+        if (unsafe2 != null) {
+        }
+        z2 = false;
+        f = z2;
+        g = g(byte[].class);
+        g(boolean[].class);
+        h(boolean[].class);
+        g(int[].class);
+        h(int[].class);
+        g(long[].class);
+        h(long[].class);
+        g(float[].class);
+        h(float[].class);
+        g(double[].class);
+        h(double[].class);
+        g(Object[].class);
+        h(Object[].class);
+        f2 = f();
+        if (f2 != null) {
+        }
+        Field field2222 = String.class.getDeclaredField("value");
+        boolean z3222 = true;
+        field2222.setAccessible(true);
+        if (field2222 == null) {
+        }
+        if (field != null) {
+        }
+        h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3222 : false;
     }
 
-    public static Path d(String str) {
-        Path path = new Path();
+    public static byte a(long j, byte[] bArr) {
+        return d.B(g + j, bArr);
+    }
+
+    public static void b(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int j3 = j(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        c(j2, obj, (j3 & (~(yv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void c(long j, Object obj, int i) {
+        d.a.putInt(obj, j, i);
+    }
+
+    public static void d(long j, Object obj, Object obj2) {
+        d.a.putObject(obj, j, obj2);
+    }
+
+    public static void e(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        c(j2, obj, (j(j2, obj) & (~(yv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static Field f() {
+        Field field;
+        Field field2;
+        if (scg.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+                field2.setAccessible(true);
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
+        }
         try {
-            f(c(str), path);
-            return path;
-        } catch (RuntimeException e) {
-            mvd.h("Error in parsing ".concat(str), e);
+            field = Buffer.class.getDeclaredField("address");
+            field.setAccessible(true);
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
             return null;
         }
+        return field;
     }
 
-    public static hh8[] e(hh8[] hh8VarArr) {
-        hh8[] hh8VarArr2 = new hh8[hh8VarArr.length];
-        for (int i = 0; i < hh8VarArr.length; i++) {
-            hh8VarArr2[i] = new hh8(hh8VarArr[i]);
+    public static int g(Class cls) {
+        if (f) {
+            return d.a.arrayBaseOffset(cls);
         }
-        return hh8VarArr2;
+        return -1;
+    }
+
+    public static void h(Class cls) {
+        if (f) {
+            d.a.arrayIndexScale(cls);
+        }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void f(hh8[] hh8VarArr, Path path) {
-        int i;
-        float[] fArr;
-        int i2;
-        hh8 hh8Var;
-        int i3;
-        char c;
-        float f;
-        float f2;
-        hh8 hh8Var2;
-        boolean z;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        hh8[] hh8VarArr2 = hh8VarArr;
-        Path path2 = path;
-        float[] fArr2 = new float[6];
-        int length = hh8VarArr2.length;
-        int i4 = 0;
-        int i5 = 0;
-        char c2 = 'm';
-        while (i5 < length) {
-            hh8 hh8Var3 = hh8VarArr2[i5];
-            char c3 = hh8Var3.a;
-            float[] fArr3 = hh8Var3.b;
-            float f11 = fArr2[i4];
-            float f12 = fArr2[1];
-            float f13 = fArr2[2];
-            float f14 = fArr2[3];
-            float f15 = fArr2[4];
-            int i6 = i4;
-            float f16 = fArr2[5];
-            switch (c3) {
-                case 'A':
-                case q28.h1 /* 97 */:
-                    i = 7;
-                    break;
-                case q28.D0 /* 67 */:
-                case q28.j1 /* 99 */:
-                    i = 6;
-                    break;
-                case q28.I0 /* 72 */:
-                case q28.W0 /* 86 */:
-                case q28.o1 /* 104 */:
-                case q28.C1 /* 118 */:
-                    i = 1;
-                    break;
-                case q28.R0 /* 81 */:
-                case q28.T0 /* 83 */:
-                case q28.x1 /* 113 */:
-                case q28.z1 /* 115 */:
-                    i = 4;
-                    break;
-                case q28.a1 /* 90 */:
-                case q28.G1 /* 122 */:
-                    path2.close();
-                    path2.moveTo(f15, f16);
-                    f11 = f15;
-                    f13 = f11;
-                    f12 = f16;
-                    f14 = f12;
-                default:
-                    i = 2;
-                    break;
-            }
-            float f17 = f15;
-            float f18 = f16;
-            float f19 = f11;
-            float f20 = f12;
-            int i7 = i6;
-            while (i7 < fArr3.length) {
-                if (c3 == 'A') {
-                    fArr = fArr3;
-                    i2 = i7;
-                    hh8Var = hh8Var3;
-                    float f21 = f19;
-                    float f22 = f20;
-                    i3 = i5;
-                    c = c3;
-                    int i8 = i2 + 5;
-                    int i9 = i2 + 6;
-                    hh8.a(path, f21, f22, fArr[i8], fArr[i9], fArr[i2], fArr[i2 + 1], fArr[i2 + 2], fArr[i2 + 3] != 0.0f ? 1 : i6, fArr[i2 + 4] != 0.0f ? 1 : i6);
-                    f13 = fArr[i8];
-                    f = fArr[i9];
-                    f14 = f;
-                    f2 = f13;
-                } else if (c3 == 'C') {
-                    fArr = fArr3;
-                    i2 = i7;
-                    i3 = i5;
-                    hh8Var = hh8Var3;
-                    c = c3;
-                    int i10 = i2 + 2;
-                    int i11 = i2 + 3;
-                    int i12 = i2 + 4;
-                    int i13 = i2 + 5;
-                    path2.cubicTo(fArr[i2], fArr[i2 + 1], fArr[i10], fArr[i11], fArr[i12], fArr[i13]);
-                    float f23 = fArr[i12];
-                    float f24 = fArr[i13];
-                    f13 = fArr[i10];
-                    f14 = fArr[i11];
-                    f = f24;
-                    f2 = f23;
-                } else if (c3 == 'H') {
-                    fArr = fArr3;
-                    i2 = i7;
-                    hh8Var = hh8Var3;
-                    c = c3;
-                    f = f20;
-                    i3 = i5;
-                    path2.lineTo(fArr[i2], f);
-                    f2 = fArr[i2];
-                } else if (c3 == 'Q') {
-                    fArr = fArr3;
-                    i2 = i7;
-                    i3 = i5;
-                    hh8Var = hh8Var3;
-                    c = c3;
-                    int i14 = i2 + 1;
-                    int i15 = i2 + 2;
-                    int i16 = i2 + 3;
-                    path2.quadTo(fArr[i2], fArr[i14], fArr[i15], fArr[i16]);
-                    float f25 = fArr[i2];
-                    float f26 = fArr[i14];
-                    float f27 = fArr[i15];
-                    float f28 = fArr[i16];
-                    f13 = f25;
-                    f14 = f26;
-                    f2 = f27;
-                    f = f28;
-                } else if (c3 == 'V') {
-                    fArr = fArr3;
-                    i2 = i7;
-                    i3 = i5;
-                    hh8Var = hh8Var3;
-                    f2 = f19;
-                    c = c3;
-                    path2.lineTo(f2, fArr[i2]);
-                    f = fArr[i2];
-                } else if (c3 != 'a') {
-                    if (c3 == 'c') {
-                        fArr = fArr3;
-                        i2 = i7;
-                        int i17 = i2 + 2;
-                        int i18 = i2 + 3;
-                        int i19 = i2 + 4;
-                        int i20 = i2 + 5;
-                        path2.rCubicTo(fArr[i2], fArr[i2 + 1], fArr[i17], fArr[i18], fArr[i19], fArr[i20]);
-                        float f29 = fArr[i17] + f19;
-                        float f30 = fArr[i18] + f20;
-                        f19 += fArr[i19];
-                        f20 += fArr[i20];
-                        f13 = f29;
-                        f14 = f30;
-                    } else if (c3 != 'h') {
-                        if (c3 != 'q') {
-                            if (c3 != 'v') {
-                                if (c3 == 'L') {
-                                    fArr = fArr3;
-                                    i2 = i7;
-                                    int i21 = i2 + 1;
-                                    path2.lineTo(fArr[i2], fArr[i21]);
-                                    f2 = fArr[i2];
-                                    f = fArr[i21];
-                                } else if (c3 == 'M') {
-                                    fArr = fArr3;
-                                    i2 = i7;
-                                    f2 = fArr[i2];
-                                    f = fArr[i2 + 1];
-                                    if (i2 > 0) {
-                                        path2.lineTo(f2, f);
-                                    } else {
-                                        path2.moveTo(f2, f);
-                                        f17 = f2;
-                                        f18 = f;
-                                    }
-                                } else if (c3 != 'S') {
-                                    if (c3 == 'T') {
-                                        fArr = fArr3;
-                                        i2 = i7;
-                                        if (c2 == 'q' || c2 == 't' || c2 == 'Q' || c2 == 'T') {
-                                            f19 = (f19 * 2.0f) - f13;
-                                            f20 = (f20 * 2.0f) - f14;
-                                        }
-                                        int i22 = i2 + 1;
-                                        path2.quadTo(f19, f20, fArr[i2], fArr[i22]);
-                                        f2 = fArr[i2];
-                                        f = fArr[i22];
-                                        hh8Var = hh8Var3;
-                                        f13 = f19;
-                                        f14 = f20;
-                                    } else if (c3 == 'l') {
-                                        fArr = fArr3;
-                                        i2 = i7;
-                                        int i23 = i2 + 1;
-                                        path2.rLineTo(fArr[i2], fArr[i23]);
-                                        f19 += fArr[i2];
-                                        f6 = fArr[i23];
-                                    } else if (c3 == 'm') {
-                                        fArr = fArr3;
-                                        i2 = i7;
-                                        float f31 = fArr[i2];
-                                        f19 += f31;
-                                        float f32 = fArr[i2 + 1];
-                                        f20 += f32;
-                                        if (i2 > 0) {
-                                            path2.rLineTo(f31, f32);
-                                        } else {
-                                            path2.rMoveTo(f31, f32);
-                                            hh8Var = hh8Var3;
-                                            f2 = f19;
-                                            f17 = f2;
-                                            f = f20;
-                                            f18 = f;
-                                        }
-                                    } else if (c3 == 's') {
-                                        if (c2 == 'c' || c2 == 's' || c2 == 'C' || c2 == 'S') {
-                                            f7 = f20 - f14;
-                                            f8 = f19 - f13;
-                                        } else {
-                                            f8 = 0.0f;
-                                            f7 = 0.0f;
-                                        }
-                                        int i24 = i7;
-                                        int i25 = i24 + 1;
-                                        int i26 = i24 + 2;
-                                        int i27 = i24 + 3;
-                                        fArr = fArr3;
-                                        i2 = i24;
-                                        path2.rCubicTo(f8, f7, fArr3[i24], fArr3[i25], fArr3[i26], fArr3[i27]);
-                                        f3 = fArr[i2] + f19;
-                                        f4 = fArr[i25] + f20;
-                                        f19 += fArr[i26];
-                                        f5 = fArr[i27];
-                                    } else if (c3 != 't') {
-                                        fArr = fArr3;
-                                        i2 = i7;
-                                    } else {
-                                        if (c2 == 'q' || c2 == 't' || c2 == 'Q' || c2 == 'T') {
-                                            f9 = f19 - f13;
-                                            f10 = f20 - f14;
-                                        } else {
-                                            f10 = 0.0f;
-                                            f9 = 0.0f;
-                                        }
-                                        int i28 = i7 + 1;
-                                        path2.rQuadTo(f9, f10, fArr3[i7], fArr3[i28]);
-                                        float f33 = f9 + f19;
-                                        float f34 = f10 + f20;
-                                        float f35 = f19 + fArr3[i7];
-                                        f20 += fArr3[i28];
-                                        f14 = f34;
-                                        fArr = fArr3;
-                                        i2 = i7;
-                                        hh8Var = hh8Var3;
-                                        f2 = f35;
-                                        f13 = f33;
-                                        f = f20;
-                                    }
-                                    i3 = i5;
-                                    c = c3;
-                                } else {
-                                    fArr = fArr3;
-                                    i2 = i7;
-                                    if (c2 == 'c' || c2 == 's' || c2 == 'C' || c2 == 'S') {
-                                        f19 = (f19 * 2.0f) - f13;
-                                        f20 = (f20 * 2.0f) - f14;
-                                    }
-                                    float f36 = f19;
-                                    float f37 = f20;
-                                    int i29 = i2 + 1;
-                                    int i30 = i2 + 2;
-                                    int i31 = i2 + 3;
-                                    path2.cubicTo(f36, f37, fArr[i2], fArr[i29], fArr[i30], fArr[i31]);
-                                    f13 = fArr[i2];
-                                    f14 = fArr[i29];
-                                    f2 = fArr[i30];
-                                    f = fArr[i31];
-                                }
-                                i3 = i5;
-                                hh8Var = hh8Var3;
-                                c = c3;
-                            } else {
-                                fArr = fArr3;
-                                i2 = i7;
-                                path2.rLineTo(0.0f, fArr[i2]);
-                                f6 = fArr[i2];
-                            }
-                            f20 += f6;
-                        } else {
-                            fArr = fArr3;
-                            i2 = i7;
-                            int i32 = i2 + 1;
-                            int i33 = i2 + 2;
-                            int i34 = i2 + 3;
-                            path2.rQuadTo(fArr[i2], fArr[i32], fArr[i33], fArr[i34]);
-                            f3 = fArr[i2] + f19;
-                            f4 = fArr[i32] + f20;
-                            f19 += fArr[i33];
-                            f5 = fArr[i34];
-                        }
-                        f20 += f5;
-                        f13 = f3;
-                        f14 = f4;
-                    } else {
-                        fArr = fArr3;
-                        i2 = i7;
-                        path2.rLineTo(fArr[i2], 0.0f);
-                        f19 += fArr[i2];
-                    }
-                    hh8Var = hh8Var3;
-                    f2 = f19;
-                    f = f20;
-                    i3 = i5;
-                    c = c3;
-                } else {
-                    fArr = fArr3;
-                    i2 = i7;
-                    int i35 = i2 + 5;
-                    float f38 = fArr[i35] + f19;
-                    int i36 = i2 + 6;
-                    float f39 = fArr[i36] + f20;
-                    float f40 = fArr[i2];
-                    float f41 = fArr[i2 + 1];
-                    float f42 = fArr[i2 + 2];
-                    if (fArr[i2 + 3] != 0.0f) {
-                        hh8Var2 = hh8Var3;
-                        z = 1;
-                    } else {
-                        hh8Var2 = hh8Var3;
-                        z = i6;
-                    }
-                    hh8Var = hh8Var2;
-                    float f43 = f19;
-                    c = c3;
-                    float f44 = f20;
-                    i3 = i5;
-                    hh8.a(path, f43, f44, f38, f39, f40, f41, f42, z, fArr[i2 + 4] != 0.0f ? 1 : i6);
-                    f2 = f43 + fArr[i35];
-                    f = f44 + fArr[i36];
-                    f13 = f2;
-                    f14 = f;
-                }
-                i7 = i2 + i;
-                path2 = path;
-                hh8Var3 = hh8Var;
-                c3 = c;
-                i5 = i3;
-                f19 = f2;
-                f20 = f;
-                c2 = c3;
-                fArr3 = fArr;
-            }
-            fArr2[i6] = f19;
-            fArr2[1] = f20;
-            fArr2[2] = f13;
-            fArr2[3] = f14;
-            fArr2[4] = f17;
-            fArr2[5] = f18;
-            c2 = hh8Var3.a;
-            i5++;
-            hh8VarArr2 = hh8VarArr;
-            path2 = path;
-            i4 = i6;
+    public static boolean i(Class cls) {
+        if (!scg.a()) {
+            return false;
         }
+        try {
+            Class cls2 = c;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static int j(long j, Object obj) {
+        return d.a.getInt(obj, j);
+    }
+
+    public static long k(long j, Object obj) {
+        return d.a.getLong(obj, j);
+    }
+
+    public static Object l(long j, Object obj) {
+        return d.a.getObject(obj, j);
+    }
+
+    public static byte m(long j, Object obj) {
+        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    }
+
+    public static byte n(long j, Object obj) {
+        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
     }
 }

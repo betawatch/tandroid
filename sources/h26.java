@@ -1,6 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface h26 {
+public interface h26 extends fz2 {
+    ri2 attachChild(ui2 ui2Var);
+
+    void cancel(CancellationException cancellationException);
+
+    CancellationException getCancellationException();
+
+    iga getChildren();
+
+    ts3 invokeOnCompletion(ww4 ww4Var);
+
+    ts3 invokeOnCompletion(boolean z, boolean z2, ww4 ww4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(uy2 uy2Var);
+
+    boolean start();
 }

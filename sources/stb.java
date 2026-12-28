@@ -1,40 +1,43 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class stb extends py3 {
-    public final /* synthetic */ nub f0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class stb extends esb {
+    private int flags;
+    public TLRPC.ForumTopic new_topic;
+    public TLRPC.ForumTopic prev_topic;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public stb(nub nubVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = nubVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionPinTopic";
     }
 
-    @Override // py3
-    public final void k0(boolean z) {
-        nub nubVar = this.f0;
-        nubVar.s1.b(nubVar.g1.getText());
-        nubVar.s1.a(false, z, nubVar.o0);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        im9 im9Var = this.f0.S0;
-        if (im9Var != null) {
-            im9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.prev_topic = TLRPC.ForumTopic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_topic = TLRPC.ForumTopic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
-    @Override // py3, org.telegram.messenger.camera.CameraView
-    public final void toggleDual() {
-        super.toggleDual();
-        nub nubVar = this.f0;
-        nubVar.J0.setValue(isDual());
-        nubVar.J0.setContentDescription(oo6.M0(isDual() ? 2131754882 : 2131754883, null));
-        nubVar.e0(nubVar.B());
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1569535291);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prev_topic.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_topic.serializeToStream(outputSerializedData);
+        }
     }
 }

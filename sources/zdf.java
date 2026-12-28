@@ -1,24 +1,15 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class zdf implements im8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ m7b b;
-
-    public zdf(m7b m7bVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(m7bVar);
-        this.b = m7bVar;
+public abstract class zdf {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
     }
 
-    @Override // im8
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
     }
 }

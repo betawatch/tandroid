@@ -1,76 +1,134 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class oy2 extends d6 {
-    public final /* synthetic */ sy2 a;
+public final class oy2 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ qy2 b;
 
-    public oy2(sy2 sy2Var) {
-        this.a = sy2Var;
+    public oy2(qy2 qy2Var, boolean z) {
+        this.b = qy2Var;
+        this.a = z;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        sy2 sy2Var = this.a;
-        if (i == -1) {
-            sy2Var.finishFragment();
-            return;
-        }
-        if (i != 1 || sy2Var.b.getText().length() == 0) {
-            return;
-        }
-        TLRPC.User b2 = sy2Var.getMessagesController().b2(Long.valueOf(sy2Var.L));
-        TLRPC.UserFull c2 = sy2Var.getMessagesController().c2(sy2Var.L);
-        b2.first_name = sy2Var.b.getText().toString();
-        b2.last_name = sy2Var.c.getText().toString();
-        b2.contact = true;
-        TLRPC.TL_textWithEntities textWithEntities = sy2Var.d.getTextWithEntities();
-        sy2Var.getMessagesController().p4(b2, false, false);
-        a03 contactsController = sy2Var.getContactsController();
-        boolean z = sy2Var.O && sy2Var.b0;
-        contactsController.getClass();
-        ozc ozcVar = new ozc();
-        ozcVar.id = contactsController.getMessagesController().u1(b2);
-        ozcVar.first_name = b2.first_name;
-        ozcVar.last_name = b2.last_name;
-        String str = b2.phone;
-        ozcVar.phone = str;
-        ozcVar.add_phone_privacy_exception = z;
-        if (str == null) {
-            ozcVar.phone = "";
-        } else if (str.length() > 0 && !ozcVar.phone.startsWith("+")) {
-            ozcVar.phone = "+" + ozcVar.phone;
-        }
-        if (textWithEntities != null) {
-            ozcVar.note = textWithEntities;
-        }
-        contactsController.getConnectionsManager().sendRequest(ozcVar, new jn(contactsController, b2, (byte) 27), 6);
-        i2 = ((e) sy2Var).currentAccount;
-        wp7.w1(i2).c4.edit().putInt("dialog_bar_vis3" + sy2Var.L, 3).commit();
-        sy2Var.getNotificationCenter().k(2, 1);
-        sy2Var.getNotificationCenter().k(q28.S0, Long.valueOf(sy2Var.L));
-        if (c2 != null) {
-            if (textWithEntities == null || textWithEntities.text.length() <= 0) {
-                c2.flags2 &= -4194305;
-                c2.note = null;
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00fa  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        File file;
+        File file2;
+        String str;
+        String t;
+        File L;
+        TLRPC.Document document;
+        qy2 qy2Var = this.b;
+        int i = qy2Var.d;
+        byte b = qy2Var.T;
+        String str2 = null;
+        if (b == 5 || b == 3) {
+            TLRPC.Document document2 = qy2Var.P;
+            if (document2 != null) {
+                str2 = og4.t(null, document2);
+                og4.I(i);
+                file = og4.L(qy2Var.P);
             } else {
-                c2.flags2 |= TLObject.FLAG_22;
-                c2.note = textWithEntities;
+                if (qy2Var.N.content instanceof g2d) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(Utilities.a(qy2Var.N.content.url));
+                    sb.append(".");
+                    sb.append(xt5.x(qy2Var.N.content.url, qy2Var.T == 5 ? "mp3" : "ogg"));
+                    str2 = sb.toString();
+                    file = new File(og4.B(4), str2);
+                }
+                str = null;
+                file2 = null;
             }
-            i3 = ((e) sy2Var).currentAccount;
-            ms7.b0(i3).q2(c2, true);
-            sy2Var.getNotificationCenter().k(q28.G0, Long.valueOf(c2.id), c2);
+            file2 = file;
+            str = str2;
+        } else {
+            if (qy2Var.U) {
+                frb frbVar = qy2Var.N;
+                if (frbVar != null) {
+                    TLRPC.Document document3 = frbVar.document;
+                    if (document3 instanceof TLRPC.TL_document) {
+                        t = og4.t(null, document3);
+                        og4.I(i);
+                        L = og4.L(qy2Var.N.document);
+                    } else {
+                        TLRPC.Photo photo = frbVar.photo;
+                        if (photo instanceof TLRPC.TL_photo) {
+                            TLRPC.PhotoSize y = og4.y(photo.sizes, nm.b1(false), true, null, false);
+                            qy2Var.S = y;
+                            t = og4.t(null, y);
+                            og4.I(i);
+                            L = og4.L(qy2Var.S);
+                        } else if (frbVar.content instanceof g2d) {
+                            StringBuilder sb2 = new StringBuilder();
+                            sb2.append(Utilities.a(qy2Var.N.content.url));
+                            sb2.append(".");
+                            f2d f2dVar = qy2Var.N.content;
+                            sb2.append(xt5.x(f2dVar.url, og4.J(f2dVar.mime_type)));
+                            t = sb2.toString();
+                            L = new File(og4.B(4), t);
+                            if (qy2Var.T == 2) {
+                                f2d f2dVar2 = qy2Var.N.thumb;
+                                if ((f2dVar2 instanceof g2d) && "video/mp4".equals(f2dVar2.mime_type)) {
+                                    t = null;
+                                }
+                            }
+                        } else {
+                            if (frbVar.thumb instanceof g2d) {
+                                StringBuilder sb3 = new StringBuilder();
+                                sb3.append(Utilities.a(qy2Var.N.thumb.url));
+                                sb3.append(".");
+                                f2d f2dVar3 = qy2Var.N.thumb;
+                                sb3.append(xt5.x(f2dVar3.url, og4.J(f2dVar3.mime_type)));
+                                t = sb3.toString();
+                                L = new File(og4.B(4), t);
+                            }
+                            L = null;
+                            t = null;
+                        }
+                    }
+                    document = qy2Var.P;
+                    if (document == null && qy2Var.T == 2 && xa7.N0(document) != null) {
+                        file2 = L;
+                        str = str2;
+                    } else {
+                        file2 = L;
+                        str = t;
+                    }
+                } else {
+                    TLRPC.Document document4 = qy2Var.P;
+                    if (document4 != null) {
+                        t = og4.t(null, document4);
+                        og4.I(i);
+                        L = og4.L(qy2Var.P);
+                        document = qy2Var.P;
+                        if (document == null) {
+                        }
+                        file2 = L;
+                        str = t;
+                    }
+                    L = null;
+                    t = null;
+                    document = qy2Var.P;
+                    if (document == null) {
+                    }
+                    file2 = L;
+                    str = t;
+                }
+            }
+            str = null;
+            file2 = null;
         }
-        sy2Var.finishFragment();
-        ry2 ry2Var = sy2Var.S;
-        if (ry2Var != null) {
-            ry2Var.b();
-        }
+        nm.h3(new rb1(this, str, file2, !TextUtils.isEmpty(str) && file2.exists(), this.a));
     }
 }

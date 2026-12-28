@@ -1,45 +1,40 @@
 // default package
 
-import android.net.Uri;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uk4 {
-    public final String a;
-    public final HashMap b = new HashMap();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uk4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bl4 b;
 
-    public uk4(String str) {
-        this.a = str;
+    public /* synthetic */ uk4(bl4 bl4Var, byte b) {
+        this.a = b;
+        this.b = bl4Var;
     }
 
-    public final File a(Uri uri) {
-        String encodedPath = uri.getEncodedPath();
-        int indexOf = encodedPath.indexOf(47, 1);
-        if (indexOf == -1) {
-            no6.i(uri, "Unable to find path from root: ");
-            return null;
-        }
-        String decode = Uri.decode(encodedPath.substring(1, indexOf));
-        String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
-        File file = (File) this.b.get(decode);
-        if (file == null) {
-            no6.i(uri, "Unable to find configured root for ");
-            return null;
-        }
-        File file2 = new File(file, decode2);
-        try {
-            File canonicalFile = file2.getCanonicalFile();
-            if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
-                return canonicalFile;
-            }
-            throw new SecurityException("Resolved path jumped beyond configured root");
-        } catch (IOException unused) {
-            no6.i(file2, "Failed to resolve canonical path for ");
-            return null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bl4 bl4Var = this.b;
+        switch (b) {
+            case 0:
+                if (bl4Var.G0 == animator) {
+                    bl4Var.G0 = null;
+                    break;
+                }
+                break;
+            default:
+                bl4Var.c0 = bl4Var.h0;
+                bl4Var.g0 = bl4Var.k0;
+                bl4Var.d0 = bl4Var.i0;
+                bl4Var.e0 = bl4Var.j0;
+                bl4Var.h0 = -1;
+                bl4Var.i0 = -1;
+                bl4Var.j0 = -1;
+                bl4Var.k0 = -1;
+                break;
         }
     }
 }

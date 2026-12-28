@@ -1,44 +1,73 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xkc extends wkc {
-    public int flags;
-    public long hash;
-    public int next_offset;
-    public ArrayList<TLRPC.Document> stickers;
+public enum xkc implements TLEnum {
+    a(-1422681088),
+    b(-1564412267),
+    c(1296815210),
+    d(-748329831),
+    e(1925597525),
+    f(-1624780178),
+    h(-1181952362),
+    n(-461960914);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.foundStickers";
+    private final int constructor;
+
+    xkc(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.next_offset = inputSerializedData.readInt32(z);
+    public static xkc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        xkc xkcVar;
+        switch (i) {
+            case -1624780178:
+                xkcVar = f;
+                break;
+            case -1564412267:
+                xkcVar = b;
+                break;
+            case -1422681088:
+                xkcVar = a;
+                break;
+            case -1181952362:
+                xkcVar = h;
+                break;
+            case -748329831:
+                xkcVar = d;
+                break;
+            case -461960914:
+                xkcVar = n;
+                break;
+            case 1296815210:
+                xkcVar = c;
+                break;
+            case 1925597525:
+                xkcVar = e;
+                break;
+            default:
+                xkcVar = null;
+                break;
         }
-        this.hash = inputSerializedData.readInt64(z);
-        this.stickers = Vector.deserialize(inputSerializedData, new qid((byte) 24), z);
+        if (xkcVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "ProfileTab", i, z);
+        }
+        return xkcVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return emb.d(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2100698480);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.next_offset);
-        }
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.stickers);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

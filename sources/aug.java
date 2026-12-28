@@ -1,38 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aug extends jcg {
-    private static final aug zzb;
+public final class aug extends c4 {
+    public static final Parcelable.Creator<aug> CREATOR = new urg((byte) 8);
+    public final int a;
+    public final ParcelFileDescriptor b;
 
-    static {
-        aug augVar = new aug();
-        zzb = augVar;
-        jcg.k(aug.class, augVar);
+    public aug(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
-    public static aug n() {
-        return zzb;
-    }
-
-    @Override // jcg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new alg(zzb, "\u0004\u0000", null);
-        }
-        if (i2 == 3) {
-            return new aug();
-        }
-        if (i2 == 4) {
-            return new lzf(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.s(parcel, r);
     }
 }

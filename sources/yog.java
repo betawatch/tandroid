@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class yog implements f68 {
-    public static final yog a = new yog();
+public abstract class yog {
+    public static final aqg a = new aqg();
+    public static final bqg b = new bqg();
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) y1h.l(j, obj);
+        if (list instanceof uog) {
+            unmodifiableList = ((uog) list).j();
+        } else if (aqg.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        y1h.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(blg blgVar, blg blgVar2, long j);
 }

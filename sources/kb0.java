@@ -1,83 +1,45 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class kb0 implements lz {
-    public byte a;
-    public long b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
+public final class kb0 extends r13 {
+    public final lb0 a;
+    public final String b;
+    public final String c;
+    public final long d;
 
-    public final lb0 a() {
-        String str;
-        nb0 nb0Var;
-        xb0 xb0Var;
-        if (this.a == 1 && (str = (String) this.c) != null && (nb0Var = (nb0) this.d) != null && (xb0Var = (xb0) this.e) != null) {
-            return new lb0(this.b, str, nb0Var, xb0Var, (yb0) this.f, (cc0) this.g);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.a & 1) == 0) {
-            sb.append(" timestamp");
-        }
-        if (((String) this.c) == null) {
-            sb.append(" type");
-        }
-        if (((nb0) this.d) == null) {
-            sb.append(" app");
-        }
-        if (((xb0) this.e) == null) {
-            sb.append(" device");
-        }
-        ujd.b(rw2.o("Missing required properties:", sb));
-        return null;
+    public kb0(lb0 lb0Var, String str, String str2, long j) {
+        this.a = lb0Var;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
-    @Override // lz
-    public final int b(x50 x50Var) {
-        if (this.a == 2) {
-            long j = this.b / 1000;
-            x50Var.a = ufe.b0(Math.min(((sd4) this.f).j(), j), j);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return this.a;
+        if (!(obj instanceof r13)) {
+            return false;
+        }
+        kb0 kb0Var = (kb0) ((r13) obj);
+        return this.a.equals(kb0Var.a) && this.b.equals(kb0Var.b) && this.c.equals(kb0Var.c) && this.d == kb0Var.d;
     }
 
-    @Override // lz
-    public final v06 e() {
-        jr jrVar = new jr(4);
-        fa7 fa7Var = (fa7) this.e;
-        String str = (String) fa7Var.c;
-        if (str != null) {
-            jrVar.x(1, str);
-        }
-        String str2 = (String) fa7Var.d;
-        if (str2 != null) {
-            jrVar.x(2, str2);
-        }
-        return jrVar.e(true);
+    public final int hashCode() {
+        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        long j = this.d;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override // lz
-    public final void release() {
-        ((sd4) this.f).h1();
-        this.a = (byte) 0;
-    }
-
-    @Override // lz
-    public final void start() {
-        sd4 sd4Var = (sd4) this.f;
-        kj0 d = ((uh3) this.g).d(((k14) this.d).a);
-        sd4Var.B1();
-        List singletonList = Collections.singletonList(d);
-        sd4Var.B1();
-        sd4Var.B1();
-        sd4Var.p1(-1, -9223372036854775807L, singletonList, true);
-        sd4Var.d();
-        this.a = (byte) 1;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
+        sb.append(this.a);
+        sb.append(", parameterKey=");
+        sb.append(this.b);
+        sb.append(", parameterValue=");
+        sb.append(this.c);
+        sb.append(", templateVersion=");
+        return ss6.r(sb, this.d, "}");
     }
 }

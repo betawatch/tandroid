@@ -1,27 +1,100 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ske extends jr2 {
-    public final /* synthetic */ tke H;
+public final class ske extends FrameLayout {
+    public LinearGradient a;
+    public int b;
+    public final Paint c;
+    public final Paint d;
+    public final dha e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ple h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ske(tke tkeVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.H = tkeVar;
+    public ske(ple pleVar, Context context, boolean z) {
+        super(context);
+        this.h = pleVar;
+        this.f = z;
+        Paint paint = new Paint(3);
+        this.c = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        Paint paint2 = new Paint(3);
+        this.d = paint2;
+        ColorMatrix colorMatrix = new ColorMatrix();
+        nm.i(colorMatrix, 0.4f);
+        nm.p2(colorMatrix, 0.65f);
+        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.e = new dha(pleVar.a);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        tke tkeVar = this.H;
-        boolean z = tkeVar.n;
-        float f = tkeVar.U;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.f) {
+            RectF rectF = nm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
+            ple pleVar = this.h;
+            gle gleVar = pleVar.C0;
+            dha dhaVar = this.e;
+            aje.H1(this, gleVar, dhaVar);
+            gle gleVar2 = pleVar.C0;
+            float f = 1.0f;
+            if (gleVar2 != null && (gleVar2.getBackground() instanceof wn7) && pleVar.q1 < 0.0f) {
+                f = 0.33f;
+            }
+            Paint paint = this.d;
+            dhaVar.a(paint, f);
+            canvas2.drawRect(rectF, paint);
+            if (pleVar.R1) {
+                float f2 = pleVar.s1;
+                if (f2 > 0.0f) {
+                    canvas2.drawColor(ro2.p(-16777216, (int) (f2 * 255.0f * pleVar.t1)));
+                }
+            }
+            canvas2.save();
+            LinearGradient linearGradient = this.a;
+            Paint paint2 = this.c;
+            if (linearGradient == null || this.b != getHeight()) {
+                int height = getHeight();
+                this.b = height;
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.a = linearGradient2;
+                paint2.setShader(linearGradient2);
+            }
+            canvas2.drawRect(rectF, paint2);
+            canvas2.restore();
+            canvas2.restore();
         } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getMeasuredWidth() > nm.M(420.0f)) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(nm.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
+            }
         }
     }
 }

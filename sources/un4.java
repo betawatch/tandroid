@@ -1,22 +1,34 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class un4 extends sn4 {
-    public final /* synthetic */ vn4 I;
+public final /* synthetic */ class un4 implements OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ en3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public un4(vn4 vn4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.I = vn4Var;
+    public /* synthetic */ un4(en3 en3Var) {
+        this.a = en3Var;
     }
 
-    @Override // sn4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.I.e.z0(tL_exportedChatlistInvite);
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        tg4.g(exc, true);
+        this.a.a(Collections.EMPTY_LIST);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        ArrayList arrayList = new ArrayList();
+        for (j9f j9fVar : (List) obj) {
+            if (j9fVar.c == 1) {
+                arrayList.add(j9fVar);
+            }
+        }
+        this.a.a(arrayList);
     }
 }

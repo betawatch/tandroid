@@ -1,84 +1,66 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class bv1 extends FrameLayout {
-    public float a;
-    public float b;
-    public final /* synthetic */ qx1 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bv1 implements a8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xjb b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ dz0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bv1(qx1 qx1Var, Activity activity) {
-        super(activity);
-        this.c = qx1Var;
-        setOnLongClickListener(new yu(this, (byte) 2));
+    public /* synthetic */ bv1(dz0 dz0Var, xjb xjbVar, View view, byte b) {
+        this.a = b;
+        this.d = dz0Var;
+        this.b = xjbVar;
+        this.c = view;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        qx1 qx1Var = this.c;
-        if (view == qx1Var.S2) {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), an.M(48.0f));
+    @Override // a8f
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        qjb qjbVar = null;
+        View view = this.c;
+        xjb xjbVar = this.b;
+        dz0 dz0Var = this.d;
+        switch (b) {
+            case 0:
+                gv1 gv1Var = (gv1) dz0Var;
+                Runnable runnable = (Runnable) obj2;
+                Long l = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    nm.h3(new nj1(gv1Var, l, (byte) 24));
+                    gv1Var.dismiss();
+                    xjbVar.Y(null);
+                } else {
+                    if ((view instanceof uma) && view.isAttachedToWindow()) {
+                        qjbVar = sjb.b((uma) view);
+                    }
+                    xjbVar.Y(qjbVar);
+                }
+                nm.h3(runnable);
+                break;
+            default:
+                c3b c3bVar = (c3b) dz0Var;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    nm.h3(new mda(c3bVar, l2, (byte) 26));
+                    xjbVar.Y(null);
+                    c1b c1bVar = c3bVar.a3;
+                    if (c1bVar != null) {
+                        c1bVar.dismiss();
+                        c3bVar.a3 = null;
+                    }
+                } else {
+                    if ((view instanceof uma) && view.isAttachedToWindow()) {
+                        qjbVar = sjb.b((uma) view);
+                    }
+                    xjbVar.Y(qjbVar);
+                }
+                nm.h3(runnable2);
+                break;
         }
-        j4b[] j4bVarArr = qx1Var.W2;
-        if (view != j4bVarArr[0] && view != j4bVarArr[1]) {
-            boolean drawChild = super.drawChild(canvas, view, j);
-            if (view == qx1Var.S2) {
-                canvas.restore();
-            }
-            return drawChild;
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - an.M(38.0f), getMeasuredHeight());
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        qx1 qx1Var = this.c;
-        if (!qx1Var.T2) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            AnimatorSet[] animatorSetArr = qx1Var.a3;
-            if (i3 >= animatorSetArr.length) {
-                qx1Var.T2 = false;
-                return;
-            }
-            AnimatorSet animatorSet = animatorSetArr[i3];
-            if (animatorSet != null) {
-                animatorSet.start();
-            }
-            i3++;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.a = motionEvent.getY();
-        int action = motionEvent.getAction();
-        qx1 qx1Var = this.c;
-        if (action == 1) {
-            qx1Var.finishPreviewFragment();
-        } else if (motionEvent.getAction() == 2) {
-            float f = this.b - this.a;
-            qx1Var.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.b = this.a;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

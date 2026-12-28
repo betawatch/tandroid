@@ -3,34 +3,29 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ccd extends TLMethod {
-    public String number;
+public final class ccd extends bcd {
+    public long hash;
+    public ArrayList<rrc> sets;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        pmc pmcVar;
-        if (1042605427 != i) {
-            pmcVar = null;
-        } else {
-            pmcVar = new pmc();
-            pmcVar.open_urls = new ArrayList<>();
-        }
-        return (pmc) TLObject.TLdeserialize("payments.bankCardData", pmcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.foundStickerSets";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.getBankCardData";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.sets = Vector.deserialize(inputSerializedData, new y6d((byte) 18), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(779736953);
-        outputSerializedData.writeString(this.number);
+        outputSerializedData.writeInt32(-1963942446);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

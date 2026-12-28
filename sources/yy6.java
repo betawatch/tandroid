@@ -1,90 +1,117 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
+import java.nio.ByteBuffer;
+import java.util.Date;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yy6 implements bga {
-    public final yl2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
+public final class yy6 extends g2 {
+    public static final /* synthetic */ ae3 H;
+    public static final /* synthetic */ ae3 I;
+    public static final /* synthetic */ ae3 J;
+    public static final /* synthetic */ ae3 K;
+    public static final /* synthetic */ ae3 L;
+    public static final /* synthetic */ ae3 M;
+    public static final /* synthetic */ ae3 s;
+    public static final /* synthetic */ ae3 w;
+    public static final /* synthetic */ ae3 x;
+    public static final /* synthetic */ ae3 y;
+    public Date e;
+    public Date f;
+    public long h;
+    public long n;
+    public String r;
 
-    public yy6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        yl2 yl2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list == null || list.isEmpty()) {
-            yl2Var = null;
+    static {
+        mc4 mc4Var = new mc4(yy6.class, "MediaHeaderBox.java");
+        s = mc4Var.e(mc4Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
+        w = mc4Var.e(mc4Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
+        M = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
+        x = mc4Var.e(mc4Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
+        y = mc4Var.e(mc4Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
+        H = mc4Var.e(mc4Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
+        I = mc4Var.e(mc4Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
+        mc4Var.e(mc4Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
+        J = mc4Var.e(mc4Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
+        K = mc4Var.e(mc4Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
+        L = mc4Var.e(mc4Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
+    }
+
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = mgh.b(lph.h(byteBuffer));
+            this.f = mgh.b(lph.h(byteBuffer));
+            this.h = lph.g(byteBuffer);
+            this.n = lph.h(byteBuffer);
         } else {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                xy6 xy6Var = (xy6) list.get(i4);
-                jArr3[i4] = xy6Var.a;
-                jArr[i4] = xy6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                flf.g("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            yl2Var = new yl2(iArr, jArr, jArr2, jArr3);
+            this.e = mgh.b(lph.g(byteBuffer));
+            this.f = mgh.b(lph.g(byteBuffer));
+            this.h = lph.g(byteBuffer);
+            this.n = lph.g(byteBuffer);
         }
-        this.a = yl2Var;
-    }
-
-    @Override // bga
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        return (list == null || list.isEmpty()) ? false : true;
-    }
-
-    @Override // bga
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // bga
-    public final aga e(long j) {
-        yl2 yl2Var = this.a;
-        if (yl2Var != null) {
-            return yl2Var.e(j);
+        int f = lph.f(byteBuffer);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 3; i++) {
+            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
         }
-        dga dgaVar = dga.c;
-        return new aga(dgaVar, dgaVar);
+        this.r = sb.toString();
+        lph.f(byteBuffer);
     }
 
-    @Override // bga
-    public final long h() {
-        return this.c;
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(mgh.a(date));
+            byteBuffer.putLong(mgh.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putLong(this.n);
+        } else {
+            byteBuffer.putInt((int) mgh.a(date));
+            byteBuffer.putInt((int) mgh.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt((int) this.n);
+        }
+        String str = this.r;
+        if (str.getBytes().length != 3) {
+            ji6.l(ss6.o("\"", str, "\" language string isn't exactly 3 characters long!"));
+            return;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < 3; i2++) {
+            i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
+        }
+        mph.d(i, byteBuffer);
+        mph.d(0, byteBuffer);
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (e() == 1 ? 32L : 20L) + 4;
+    }
+
+    public final String toString() {
+        fha b = mc4.b(M, this, this);
+        hk9.a().getClass();
+        hk9.b(b);
+        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
+        mq1.q(mc4.b(s, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        mq1.q(mc4.b(w, this, this));
+        sb.append(this.f);
+        sb.append(";timescale=");
+        mq1.q(mc4.b(x, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        mq1.q(mc4.b(y, this, this));
+        sb.append(this.n);
+        sb.append(";language=");
+        mq1.q(mc4.b(H, this, this));
+        return h50.k(sb, this.r, "]");
     }
 }

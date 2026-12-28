@@ -1,9 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class xm {
-    public String a;
-    public int b;
-    public int c;
+public final /* synthetic */ class xm implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ym b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ TLObject d;
+
+    public /* synthetic */ xm(ym ymVar, ArrayList arrayList, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = ymVar;
+        this.c = arrayList;
+        this.d = tLObject;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        ArrayList arrayList = this.c;
+        ym ymVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                nm.h3(new xm(ymVar, arrayList, tLObject, b2));
+                break;
+            default:
+                int i = ymVar.e;
+                HashSet hashSet = new HashSet(arrayList);
+                if (tLObject instanceof Vector) {
+                    ArrayList arrayList2 = ((Vector) tLObject).objects;
+                    xl7.b0(i).a.b(new um(ymVar, arrayList2, b2));
+                    ymVar.d(arrayList2);
+                    byte b3 = 0;
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
+                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
+                        }
+                    }
+                    if (!hashSet.isEmpty()) {
+                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
+                        vxd vxdVar = new vxd();
+                        vxdVar.document_id = arrayList3;
+                        ConnectionsManager.getInstance(i).sendRequest(vxdVar, new wm(ymVar, arrayList3, b3));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
 }

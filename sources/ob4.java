@@ -1,51 +1,18 @@
 // default package
 
-import java.util.UUID;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ob4 implements yx3 {
-    public final xx3 a;
+public abstract class ob4 {
+    public static final nb4 a = new nb4();
+    public static final nb4 b;
 
-    public ob4(xx3 xx3Var) {
-        this.a = xx3Var;
-    }
-
-    @Override // yx3
-    public final UUID a() {
-        return k81.b;
-    }
-
-    @Override // yx3
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // yx3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // yx3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // yx3
-    public final xx3 g() {
-        return this.a;
-    }
-
-    @Override // yx3
-    public final o05 h() {
-        return null;
-    }
-
-    @Override // yx3
-    public final void c(by3 by3Var) {
-    }
-
-    @Override // yx3
-    public final void d(by3 by3Var) {
+    static {
+        f59 f59Var = f59.c;
+        nb4 nb4Var = null;
+        try {
+            nb4Var = (nb4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = nb4Var;
     }
 }

@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class g90 implements f68 {
+public final class g90 implements mz7 {
     public static final g90 a = new g90();
-    public static final bj4 b = bj4.c("rolloutId");
-    public static final bj4 c = bj4.c("variantId");
+    public static final kf4 b = new kf4("storageMetrics", h50.o(h50.n(e59.class, new hz(1))));
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        k43 k43Var = (k43) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, ((bc0) k43Var).a);
-        g68Var.a(c, ((bc0) k43Var).b);
+        ((nz7) obj2).a(b, ((n75) obj).a);
     }
 }

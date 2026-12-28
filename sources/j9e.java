@@ -1,39 +1,44 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class j9e {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class j9e extends TLMethod {
+    public h2c channel;
+    public boolean dark;
+    private int flags;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public j9e(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? wr1.o(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
-    }
-
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        ehd ehdVar;
+        if (-276825834 != i) {
+            ehdVar = null;
+        } else {
+            ehdVar = new ehd();
+            ehdVar.top_posters = new ArrayList<>();
+            ehdVar.top_admins = new ArrayList<>();
+            ehdVar.top_inviters = new ArrayList<>();
+            ehdVar.users = new ArrayList<>();
         }
-        ujd.b("generateNewId() must be called before retrieving ids.");
+        return (ehd) TLObject.TLdeserialize("stats.megagroupStats", ehdVar, inputSerializedData, i, z);
     }
 
-    public j9e(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stats.getMegagroupStats";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-589330937);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

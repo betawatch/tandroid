@@ -1,73 +1,46 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mzd extends p7 {
-    public boolean a = false;
-    public final /* synthetic */ rzd b;
+public final class mzd extends TLMethod {
+    private int flags;
+    public int id;
+    public int limit;
+    public String offset;
+    public byte[] option;
+    public p5c peer;
 
-    public mzd(rzd rzdVar) {
-        this.b = rzdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (jed) TLObject.TLdeserialize("messages.votesList", 1218005070 != i ? null : new jed(), inputSerializedData, i, z);
     }
 
-    @Override // p7
-    public final void h() {
-        rzd rzdVar = this.b;
-        byte b = 0;
-        if (rzdVar.a.getVisibility() != 0) {
-            rzdVar.a.setVisibility(0);
-            rzdVar.a.setAlpha(0.0f);
-        }
-        rzdVar.r.setVisibility(8);
-        rzdVar.d.f();
-        rzdVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
-        rzdVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new lzd(this, b)).start();
-        this.a = false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getPollVotes";
     }
 
-    @Override // p7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        String obj = editTextBoldCursor.getText().toString();
-        qzd qzdVar = this.b.e;
-        if (qzdVar.e != null) {
-            Utilities.g.a(qzdVar.e);
-            qzdVar.e = null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1200736242);
+        int flag = TLObject.setFlag(this.flags, 1, this.option != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.offset != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.option);
         }
-        byte b = 0;
-        byte b2 = 1;
-        if (TextUtils.isEmpty(obj)) {
-            qzdVar.c.clear();
-            qzdVar.d.clear();
-            qzdVar.f();
-            qzdVar.h.r.setVisibility(8);
-        } else {
-            int i = qzdVar.f + 1;
-            qzdVar.f = i;
-            iv3 iv3Var = Utilities.g;
-            pzd pzdVar = new pzd(qzdVar, obj, i, b);
-            qzdVar.e = pzdVar;
-            iv3Var.c(pzdVar, 300L);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
         }
-        if (this.a || TextUtils.isEmpty(obj)) {
-            if (this.a && TextUtils.isEmpty(obj)) {
-                h();
-                return;
-            }
-            return;
-        }
-        if (this.b.s.getVisibility() != 0) {
-            this.b.s.setVisibility(0);
-            this.b.s.setAlpha(0.0f);
-        }
-        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new lzd(this, b2)).start();
-        this.b.e.d.clear();
-        this.b.e.c.clear();
-        this.b.e.f();
-        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
-        this.a = true;
+        outputSerializedData.writeInt32(this.limit);
     }
 }

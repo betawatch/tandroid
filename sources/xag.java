@@ -1,123 +1,268 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.common.api.Status;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xag extends cj0 {
-    public final /* synthetic */ byte q = 0;
-    public final /* synthetic */ byte[] r;
-    public final /* synthetic */ String s;
-    public final Object t;
+public final class xag implements nz7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final kf4 f = new kf4("key", h50.o(emb.q(rag.class, new k9g(1))));
+    public static final kf4 g = new kf4("value", h50.o(emb.q(rag.class, new k9g(2))));
+    public static final bag h = bag.d;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final k59 d = new k59(this, (byte) 2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xag(icf icfVar, byte[] bArr, String str) {
-        super(l9a.a, icfVar);
-        this.r = bArr;
-        this.s = str;
-        this.t = new ijh(this);
+    public xag(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, dj0
-    public final /* bridge */ /* synthetic */ void a(ru9 ru9Var) {
-        switch (this.q) {
-            case 0:
-                a(ru9Var);
-                break;
-            default:
-                a(ru9Var);
-                break;
+    public static int j(kf4 kf4Var) {
+        rag ragVar = (rag) kf4Var.b(rag.class);
+        if (ragVar != null) {
+            return ragVar.zza();
         }
+        throw new w64("Field has no @Protobuf config");
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ ru9 d(Status status) {
-        switch (this.q) {
-            case 0:
-                return new tcg(status, -1);
-            default:
-                return new mhh(status, null);
+    @Override // nz7
+    public final nz7 a(kf4 kf4Var, Object obj) {
+        c(kf4Var, obj, true);
+        return this;
+    }
+
+    public final void b(kf4 kf4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
         }
+        l((j(kf4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    @Override // cj0
-    public final void n(rb5 rb5Var) {
-        Parcel obtain;
-        Parcel obtain2;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.q;
-        String str = this.s;
-        byte[] bArr = this.r;
-        Object obj = this.t;
-        switch (b) {
-            case 0:
-                t9g t9gVar = (t9g) ((oug) rb5Var).k();
-                ltg ltgVar = new ltg();
-                ltgVar.b = this;
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(t9gVar.c);
-                int i = krf.a;
-                obtain.writeStrongBinder(ltgVar);
-                obtain.writeString(str);
-                obtain.writeString((String) obj);
-                obtain.writeByteArray(bArr);
-                obtain2 = Parcel.obtain();
-                try {
-                    t9gVar.b.transact(12, obtain, obtain2, 0);
-                    obtain2.readException();
+    public final void c(kf4 kf4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
                     return;
-                } finally {
                 }
-            default:
-                ahf ahfVar = (ahf) rb5Var;
-                ijh ijhVar = (ijh) obj;
-                if (TextUtils.isEmpty(str)) {
-                    Context context = ahfVar.F;
-                    str = "";
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
-                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
-                            if (str2 != null) {
-                                str = str2;
-                            }
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
+                l((j(kf4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
+            }
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    c(kf4Var, it.next(), false);
                 }
-                mmg mmgVar = (mmg) ahfVar.k();
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
-                int i2 = irf.a;
-                if (ijhVar == null) {
-                    obtain.writeStrongBinder(null);
-                } else {
-                    obtain.writeStrongBinder(ijhVar);
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    k(h, kf4Var, (Map.Entry) it2.next(), false);
                 }
-                obtain.writeByteArray(bArr);
-                obtain.writeString(str);
-                obtain2 = Parcel.obtain();
-                try {
-                    mmgVar.a.transact(7, obtain, obtain2, 0);
-                    obtain2.readException();
+                return;
+            }
+            if (obj instanceof Double) {
+                b(kf4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
                     return;
-                } finally {
                 }
+                l((j(kf4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                i(kf4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                h(kf4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((j(kf4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            mz7 mz7Var = (mz7) this.b.get(obj.getClass());
+            if (mz7Var != null) {
+                k(mz7Var, kf4Var, obj, z);
+                return;
+            }
+            m8f m8fVar = (m8f) this.c.get(obj.getClass());
+            if (m8fVar != null) {
+                k59 k59Var = this.d;
+                k59Var.b = false;
+                k59Var.d = kf4Var;
+                k59Var.c = z;
+                m8fVar.a(obj, k59Var);
+                return;
+            }
+            if (obj instanceof gag) {
+                h(kf4Var, ((gag) obj).zza(), true);
+            } else if (obj instanceof Enum) {
+                h(kf4Var, ((Enum) obj).ordinal(), true);
+            } else {
+                k(bag.e, kf4Var, obj, z);
+            }
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xag(icf icfVar, String str, String str2, byte[] bArr) {
-        super(g2f.a, icfVar);
-        this.s = str;
-        this.t = str2;
-        this.r = bArr;
+    @Override // nz7
+    public final /* synthetic */ nz7 d(kf4 kf4Var, boolean z) {
+        h(kf4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // nz7
+    public final /* synthetic */ nz7 e(kf4 kf4Var, int i) {
+        h(kf4Var, i, true);
+        return this;
+    }
+
+    @Override // nz7
+    public final nz7 f(kf4 kf4Var, double d) {
+        b(kf4Var, d, true);
+        return this;
+    }
+
+    @Override // nz7
+    public final /* synthetic */ nz7 g(kf4 kf4Var, long j) {
+        i(kf4Var, j, true);
+        return this;
+    }
+
+    public final void h(kf4 kf4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        rag ragVar = (rag) kf4Var.b(rag.class);
+        if (ragVar == null) {
+            throw new w64("Field has no @Protobuf config");
+        }
+        int ordinal = ragVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(ragVar.zza() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(ragVar.zza() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((ragVar.zza() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    public final void i(kf4 kf4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        rag ragVar = (rag) kf4Var.b(rag.class);
+        if (ragVar == null) {
+            throw new w64("Field has no @Protobuf config");
+        }
+        int ordinal = ragVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(ragVar.zza() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(ragVar.zza() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((ragVar.zza() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void k(mz7 mz7Var, kf4 kf4Var, Object obj, boolean z) {
+        m96 m96Var = new m96((byte) 2);
+        m96Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = m96Var;
+            try {
+                mz7Var.a(obj, this);
+                this.a = outputStream;
+                long j = m96Var.b;
+                m96Var.close();
+                if (z && j == 0) {
+                    return;
+                }
+                l((j(kf4Var) << 3) | 2);
+                m(j);
+                mz7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            try {
+                m96Var.close();
+            } catch (Throwable th3) {
+                try {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
+                } catch (Exception unused) {
+                }
+            }
+            throw th2;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i & yv7.K1);
+                return;
+            } else {
+                outputStream.write((i & yv7.K1) | 128);
+                i >>>= 7;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(((int) j) & yv7.K1);
+                return;
+            } else {
+                outputStream.write((((int) j) & yv7.K1) | 128);
+                j >>>= 7;
+            }
+        }
     }
 }

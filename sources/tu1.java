@@ -1,39 +1,22 @@
 // default package
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class tu1 implements LayoutTransition.TransitionListener {
-    public gc a;
-    public int b;
-    public final /* synthetic */ s6 c;
-    public final /* synthetic */ qx1 d;
+public abstract class tu1 extends kf9 implements jeb {
+    public final /* synthetic */ yv1 i3;
 
-    public tu1(qx1 qx1Var, s6 s6Var) {
-        this.d = qx1Var;
-        this.c = s6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tu1(yv1 yv1Var, Context context, wv1 wv1Var) {
+        super(context, wv1Var);
+        this.i3 = yv1Var;
     }
 
-    @Override // android.animation.LayoutTransition.TransitionListener
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 != 0 || this.a == null) {
-            return;
-        }
-        this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-        this.a = null;
-    }
-
-    @Override // android.animation.LayoutTransition.TransitionListener
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new gc(this, (byte) 3);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
+    @Override // jeb
+    public final void b(int[] iArr) {
+        yv1 yv1Var = this.i3;
+        iArr[0] = ((int) yv1Var.Y9) - nm.M(4.0f);
+        iArr[1] = g59.f(3.0f, yv1Var.E0.getPaddingBottom(), yv1Var.E0.getMeasuredHeight());
     }
 }

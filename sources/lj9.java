@@ -1,44 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lj9 {
-    public final b45 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lj9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ d8f c;
 
-    public lj9(b45 b45Var, String str, Object[] objArr) {
-        this.a = b45Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
+    public /* synthetic */ lj9(o5b o5bVar, boolean[] zArr, d8f d8fVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = d8fVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d8f d8fVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && d8fVar != null) {
+                    zArr[0] = true;
+                    d8fVar.a(Boolean.FALSE);
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0] && d8fVar != null) {
+                    zArr[0] = true;
+                    d8fVar.a(Boolean.TRUE);
+                }
+                nm.i3(new yt6((byte) 17), 220L);
+                break;
+            default:
+                if (!zArr[0] && d8fVar != null) {
+                    d8fVar.a("cancelled");
+                    zArr[0] = true;
+                    break;
+                }
+                break;
         }
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        return (i & 4) == 4 ? 3 : 2;
+    public /* synthetic */ lj9(byte b, d8f d8fVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = d8fVar;
     }
 }

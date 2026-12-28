@@ -1,19 +1,21 @@
 // default package
 
-import android.view.MotionEvent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface i45 {
-    void A();
+public final class i45 extends dda {
+    public final /* synthetic */ w45 t2;
 
-    boolean onDown(MotionEvent motionEvent);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i45(w45 w45Var, Context context, int i, o35 o35Var, long j, b45 b45Var) {
+        super(context, i, null, o35Var, j, b45Var, false, false);
+        this.t2 = w45Var;
+    }
 
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    void onLongPress(MotionEvent motionEvent);
-
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+    @Override // dda
+    public final u41 V0() {
+        w45 w45Var = this.t2;
+        return new u41(w45Var.c, w45Var.K0);
+    }
 }

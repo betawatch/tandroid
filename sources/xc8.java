@@ -1,80 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xc8 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xc8 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cd8 b;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ xc8(cd8 cd8Var, byte b) {
+    public /* synthetic */ xc8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = cd8Var;
+        this.b = peerConnection;
+        this.c = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        final cd8 cd8Var = this.b;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 1;
-                cd8Var.f.f(new Runnable() { // from class: wc8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        cd8 cd8Var2 = cd8Var;
-                        switch (b3) {
-                            case 0:
-                                cd8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                d79 d79Var = cd8Var2.a;
-                                if (d79Var != null) {
-                                    d79Var.n2();
-                                    break;
-                                }
-                                break;
-                            default:
-                                cd8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                d79 d79Var2 = cd8Var2.a;
-                                if (d79Var2 != null) {
-                                    d79Var2.n2();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                peerConnection.lambda$setAudioRecording$11(z);
                 break;
             default:
-                final byte b3 = 0;
-                cd8Var.f.f(new Runnable() { // from class: wc8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        cd8 cd8Var2 = cd8Var;
-                        switch (b32) {
-                            case 0:
-                                cd8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                d79 d79Var = cd8Var2.a;
-                                if (d79Var != null) {
-                                    d79Var.n2();
-                                    break;
-                                }
-                                break;
-                            default:
-                                cd8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                d79 d79Var2 = cd8Var2.a;
-                                if (d79Var2 != null) {
-                                    d79Var2.n2();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                peerConnection.lambda$setAudioPlayout$10(z);
                 break;
         }
     }

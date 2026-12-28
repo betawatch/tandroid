@@ -1,29 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class cnh extends ylh implements Runnable {
-    public final Runnable n;
-
-    public cnh(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+public abstract class cnh {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override // ylh
-    public final String a() {
-        return cz6.n("task=[", this.n.toString(), "]");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (ylh.f.f(this, null, new rlh(e))) {
-                ylh.g(this);
-            }
-            throw e;
-        }
+    public static int b(Object obj) {
+        return a(obj == null ? 0 : obj.hashCode());
     }
 }

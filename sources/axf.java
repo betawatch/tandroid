@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class axf implements f68 {
-    public static final axf a = new axf();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class axf extends c6 {
+    public final /* synthetic */ cxf a;
 
-    static {
-        uwb.w(uwb.o(thf.class, new sgf(1)));
+    public axf(cxf cxfVar) {
+        this.a = cxfVar;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // c6
+    public final void b(int i) {
+        cxf cxfVar = this.a;
+        xa7 xa7Var = cxfVar.n;
+        if (i == -1) {
+            cxfVar.finishFragment();
+            return;
         }
-        throw null;
+        if (i != 1) {
+            if (i == 2) {
+                cxf.i0(cxfVar.d, xa7Var, cxfVar.getParentActivity(), cxfVar.r, cxfVar.e);
+            }
+        } else if (xa7Var != null) {
+            xa7Var.k.with_my_score = false;
+            cxfVar.showDialog(rma.C0(cxfVar.getParentActivity(), xa7Var, null, false, cxfVar.h));
+        }
     }
 }

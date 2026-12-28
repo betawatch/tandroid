@@ -1,14 +1,755 @@
 // default package
 
-import dalvik.system.DelegateLastClassLoader;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.WebChromeClient;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.messenger.BringAppForegroundService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class gz3 {
-    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gz3 extends dz0 {
+    public static gz3 Q1;
+    public final int A1;
+    public final String B1;
+    public final boolean C1;
+    public final String D1;
+    public int E1;
+    public boolean F1;
+    public boolean G1;
+    public boolean H1;
+    public int I1;
+    public final int J1;
+    public final bz3 K1;
+    public xm8 L1;
+    public View M1;
+    public int N1;
+    public int O1;
+    public final yd3 P1;
+    public final cz3 k1;
+    public final awf l1;
+    public View m1;
+    public final FrameLayout n1;
+    public WebChromeClient.CustomViewCallback o1;
+    public final View p1;
+    public final RadialProgressView q1;
+    public final Activity r1;
+    public final LinearLayout s1;
+    public final TextView t1;
+    public final ie u1;
+    public final ImageView v1;
+    public boolean w1;
+    public final int[] x1;
+    public az3 y1;
+    public final int z1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gz3(Activity activity, String str, String str2, String str3, String str4, int i, int i2, int i3) {
+        super(activity, false);
+        float f;
+        byte b;
+        byte b2 = 0;
+        final byte b3 = 2;
+        this.x1 = new int[2];
+        this.E1 = -2;
+        this.K1 = new bz3(this);
+        this.P1 = new yd3((Object) this, (byte) 4);
+        byte b4 = 1;
+        this.X = true;
+        this.w0 = false;
+        this.x0 = false;
+        this.J1 = i3;
+        if (vs8.B(activity)) {
+            this.r1 = activity;
+        }
+        this.D1 = str4;
+        boolean z = str2 != null && str2.length() > 0;
+        this.C1 = z;
+        this.B1 = str3;
+        this.z1 = i;
+        this.A1 = i2;
+        if (i == 0 || i2 == 0) {
+            Point point = nm.q;
+            this.z1 = point.x;
+            this.A1 = point.y / 2;
+        }
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.n1 = frameLayout;
+        frameLayout.setKeepScreenOn(true);
+        frameLayout.setBackgroundColor(-16777216);
+        frameLayout.setFitsSystemWindows(true);
+        frameLayout.setOnTouchListener(new q52((byte) 5));
+        this.c.addView(frameLayout, nqh.c(-1.0f, -1));
+        frameLayout.setVisibility(4);
+        ie ieVar = new ie((byte) 18, (Context) activity, (Object) this);
+        this.u1 = ieVar;
+        ieVar.setOnTouchListener(new q52((byte) 6));
+        this.Q = ieVar;
+        cz3 cz3Var = new cz3(this, activity, activity, b2);
+        this.k1 = cz3Var;
+        cz3Var.getSettings().setJavaScriptEnabled(true);
+        cz3Var.getSettings().setDomStorageEnabled(true);
+        cz3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        cz3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(cz3Var, true);
+        cz3Var.setWebChromeClient(new aw(this, b4));
+        cz3Var.setWebViewClient(new bw(this, b4));
+        ieVar.addView(cz3Var, nqh.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        awf awfVar = new awf(activity, true, new dz3(this));
+        this.l1 = awfVar;
+        awfVar.setVisibility(4);
+        ieVar.addView(awfVar, nqh.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 74));
+        View view = new View(activity);
+        this.p1 = view;
+        view.setBackgroundColor(-16777216);
+        view.setVisibility(4);
+        ieVar.addView(view, nqh.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        RadialProgressView radialProgressView = new RadialProgressView(activity, null);
+        this.q1 = radialProgressView;
+        radialProgressView.setVisibility(4);
+        ieVar.addView(radialProgressView, nqh.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, ((z ? 22 : 0) + 84) / 2));
+        if (z) {
+            TextView textView = new TextView(activity);
+            f = 18.0f;
+            textView.setTextSize(1, 16.0f);
+            cke.X(textView, aje.d5, null);
+            textView.setText(str2);
+            textView.setSingleLine(true);
+            textView.setTypeface(nm.o());
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
+            ieVar.addView(textView, nqh.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+        } else {
+            f = 18.0f;
+        }
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        cke.X(textView2, aje.j5, null);
+        textView2.setText(str);
+        textView2.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView2.setEllipsize(truncateAt);
+        textView2.setPadding(nm.M(f), 0, nm.M(f), 0);
+        ieVar.addView(textView2, nqh.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
+        View view2 = new View(activity);
+        cke.h(aje.E5, null, view2);
+        ieVar.addView(view2, new FrameLayout.LayoutParams(-1, 1, 83));
+        ((FrameLayout.LayoutParams) view2.getLayoutParams()).bottomMargin = nm.M(48.0f);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        cke.h(aje.b5, null, frameLayout2);
+        ieVar.addView(frameLayout2, nqh.e(-1, 48, 83));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(0);
+        linearLayout.setWeightSum(1.0f);
+        frameLayout2.addView(linearLayout, nqh.e(-2, -1, 53));
+        TextView textView3 = new TextView(activity);
+        textView3.setTextSize(1, 14.0f);
+        int i4 = aje.i5;
+        cke.X(textView3, i4, null);
+        textView3.setGravity(17);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        int i5 = aje.C5;
+        wu9 d0 = aje.d0(aje.v0(null, i5, false), 0, -1);
+        yje M = cke.M(i5);
+        textView3.setBackground(d0);
+        cke.j(textView3, d0, null, M, null);
+        textView3.setPadding(nm.M(f), 0, nm.M(f), 0);
+        textView3.setText(ki6.M0(2131751964, null).toUpperCase());
+        textView3.setTypeface(nm.o());
+        frameLayout2.addView(textView3, nqh.r(-2, -1, 51));
+        final byte b5 = 0;
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: zy3
+            public final /* synthetic */ gz3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b6 = b5;
+                gz3 gz3Var = this.b;
+                switch (b6) {
+                    case 0:
+                        gz3Var.dismiss();
+                        break;
+                    case 1:
+                        cz3 cz3Var2 = gz3Var.k1;
+                        xm8 a = we3.b().a();
+                        if (a == null) {
+                            if (gz3Var.q1.getVisibility() != 0) {
+                                gz3Var.F0(cz3Var2, gz3Var.z1, gz3Var.A1);
+                                if (gz3Var.w1) {
+                                    cz3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                gz3Var.b.setTranslationY(0.0f);
+                                gz3Var.C();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            nm.i3(new de(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", gz3Var.B1));
+                        } catch (Exception e) {
+                            tg4.g(e, true);
+                        }
+                        Activity activity2 = gz3Var.r1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new as3((byte) 10));
+                        }
+                        gz3Var.dismiss();
+                        break;
+                    default:
+                        e21.u(gz3Var.r1, gz3Var.B1);
+                        gz3Var.dismiss();
+                        break;
+                }
+            }
+        });
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        this.s1 = linearLayout2;
+        linearLayout2.setVisibility(4);
+        frameLayout2.addView(linearLayout2, nqh.e(-2, -1, 17));
+        ImageView imageView = new ImageView(activity);
+        this.v1 = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.ic_goinline);
+        imageView.setContentDescription(ki6.M0(2131754803, null));
+        imageView.setEnabled(false);
+        imageView.setAlpha(0.5f);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        cke.s(imageView, i4, null, mode);
+        wu9 d02 = aje.d0(aje.v0(null, i5, false), 0, -1);
+        yje M2 = cke.M(i5);
+        imageView.setBackground(d02);
+        cke.j(imageView, d02, null, M2, null);
+        linearLayout2.addView(imageView, nqh.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
+        final byte b6 = 1;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: zy3
+            public final /* synthetic */ gz3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b62 = b6;
+                gz3 gz3Var = this.b;
+                switch (b62) {
+                    case 0:
+                        gz3Var.dismiss();
+                        break;
+                    case 1:
+                        cz3 cz3Var2 = gz3Var.k1;
+                        xm8 a = we3.b().a();
+                        if (a == null) {
+                            if (gz3Var.q1.getVisibility() != 0) {
+                                gz3Var.F0(cz3Var2, gz3Var.z1, gz3Var.A1);
+                                if (gz3Var.w1) {
+                                    cz3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                gz3Var.b.setTranslationY(0.0f);
+                                gz3Var.C();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            nm.i3(new de(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", gz3Var.B1));
+                        } catch (Exception e) {
+                            tg4.g(e, true);
+                        }
+                        Activity activity2 = gz3Var.r1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new as3((byte) 10));
+                        }
+                        gz3Var.dismiss();
+                        break;
+                    default:
+                        e21.u(gz3Var.r1, gz3Var.B1);
+                        gz3Var.dismiss();
+                        break;
+                }
+            }
+        });
+        View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: zy3
+            public final /* synthetic */ gz3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b62 = b3;
+                gz3 gz3Var = this.b;
+                switch (b62) {
+                    case 0:
+                        gz3Var.dismiss();
+                        break;
+                    case 1:
+                        cz3 cz3Var2 = gz3Var.k1;
+                        xm8 a = we3.b().a();
+                        if (a == null) {
+                            if (gz3Var.q1.getVisibility() != 0) {
+                                gz3Var.F0(cz3Var2, gz3Var.z1, gz3Var.A1);
+                                if (gz3Var.w1) {
+                                    cz3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                gz3Var.b.setTranslationY(0.0f);
+                                gz3Var.C();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            nm.i3(new de(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", gz3Var.B1));
+                        } catch (Exception e) {
+                            tg4.g(e, true);
+                        }
+                        Activity activity2 = gz3Var.r1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new as3((byte) 10));
+                        }
+                        gz3Var.dismiss();
+                        break;
+                    default:
+                        e21.u(gz3Var.r1, gz3Var.B1);
+                        gz3Var.dismiss();
+                        break;
+                }
+            }
+        };
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_copy);
+        imageView2.setContentDescription(ki6.M0(2131751685, null));
+        cke.s(imageView2, i4, null, mode);
+        wu9 d03 = aje.d0(aje.v0(null, i5, false), 0, -1);
+        yje M3 = cke.M(i5);
+        imageView2.setBackground(d03);
+        cke.j(imageView2, d03, null, M3, null);
+        linearLayout2.addView(imageView2, nqh.e(48, 48, 51));
+        imageView2.setOnClickListener(onClickListener);
+        TextView textView4 = new TextView(activity);
+        this.t1 = textView4;
+        textView4.setTextSize(1, 14.0f);
+        cke.X(textView4, i4, null);
+        textView4.setGravity(17);
+        textView4.setSingleLine(true);
+        textView4.setEllipsize(truncateAt);
+        wu9 d04 = aje.d0(aje.v0(null, i5, false), 0, -1);
+        yje M4 = cke.M(i5);
+        textView4.setBackground(d04);
+        cke.j(textView4, d04, null, M4, null);
+        textView4.setPadding(nm.M(f), 0, nm.M(f), 0);
+        textView4.setText(ki6.M0(2131751690, null).toUpperCase());
+        textView4.setTypeface(nm.o());
+        linearLayout.addView(textView4, nqh.e(-2, -1, 51));
+        textView4.setOnClickListener(onClickListener);
+        TextView textView5 = new TextView(activity);
+        textView5.setTextSize(1, 14.0f);
+        cke.X(textView5, i4, null);
+        textView5.setGravity(17);
+        textView5.setSingleLine(true);
+        textView5.setEllipsize(truncateAt);
+        wu9 d05 = aje.d0(aje.v0(null, i5, false), 0, -1);
+        yje M5 = cke.M(i5);
+        textView5.setBackground(d05);
+        cke.j(textView5, d05, null, M5, null);
+        textView5.setPadding(nm.M(f), 0, nm.M(f), 0);
+        textView5.setText(ki6.M0(2131747363, null).toUpperCase());
+        textView5.setTypeface(nm.o());
+        linearLayout.addView(textView5, nqh.e(-2, -1, 51));
+        final byte b7 = 3;
+        textView5.setOnClickListener(new View.OnClickListener(this) { // from class: zy3
+            public final /* synthetic */ gz3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b62 = b7;
+                gz3 gz3Var = this.b;
+                switch (b62) {
+                    case 0:
+                        gz3Var.dismiss();
+                        break;
+                    case 1:
+                        cz3 cz3Var2 = gz3Var.k1;
+                        xm8 a = we3.b().a();
+                        if (a == null) {
+                            if (gz3Var.q1.getVisibility() != 0) {
+                                gz3Var.F0(cz3Var2, gz3Var.z1, gz3Var.A1);
+                                if (gz3Var.w1) {
+                                    cz3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                gz3Var.b.setTranslationY(0.0f);
+                                gz3Var.C();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            nm.i3(new de(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", gz3Var.B1));
+                        } catch (Exception e) {
+                            tg4.g(e, true);
+                        }
+                        Activity activity2 = gz3Var.r1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new as3((byte) 10));
+                        }
+                        gz3Var.dismiss();
+                        break;
+                    default:
+                        e21.u(gz3Var.r1, gz3Var.B1);
+                        gz3Var.dismiss();
+                        break;
+                }
+            }
+        });
+        boolean z2 = awf.a(str4) || awf.a(str3);
+        awfVar.setVisibility(z2 ? 0 : 4);
+        if (z2) {
+            wvf wvfVar = awfVar.j0;
+            wvfVar.setVisibility(4);
+            b = 0;
+            wvfVar.d(false, false);
+            awfVar.j(true, false);
+        } else {
+            b = 0;
+        }
+        this.A0 = new ez3(this, z2);
+        this.y1 = new az3(b, a.b, this);
+        String e = awf.e(str4);
+        if (e != null || !z2) {
+            radialProgressView.setVisibility(b);
+            cz3Var.setVisibility(b);
+            linearLayout2.setVisibility(b);
+            if (e != null) {
+                view.setVisibility(b);
+            }
+            textView4.setVisibility(4);
+            cz3Var.setKeepScreenOn(true);
+            awfVar.setVisibility(4);
+            awfVar.getControlsView().setVisibility(4);
+            awfVar.getTextureView().setVisibility(4);
+            if (awfVar.getTextureImageView() != null) {
+                awfVar.getTextureImageView().setVisibility(4);
+            }
+            if (e != null && "disabled".equals((String) gj7.w1(this.a).r4.Y0.g)) {
+                imageView.setVisibility(8);
+            }
+        }
+        boolean canDetectOrientation = this.y1.canDetectOrientation();
+        az3 az3Var = this.y1;
+        if (canDetectOrientation) {
+            az3Var.enable();
+        } else {
+            az3Var.disable();
+            this.y1 = null;
+        }
+        Q1 = this;
     }
 
-    public static /* synthetic */ void b() {
+    public static void E0(e eVar, xa7 xa7Var, hl8 hl8Var, String str, String str2, String str3, String str4, int i, int i2, int i3, boolean z) {
+        TLRPC.MessageMedia messageMedia;
+        gz3 gz3Var = Q1;
+        if (gz3Var != null) {
+            gz3Var.A0();
+        }
+        if (((xa7Var == null || (messageMedia = xa7Var.k.media) == null || messageMedia.webpage == null) ? null : awf.e(str4)) != null) {
+            PhotoViewer.s0().U1(null, eVar, null);
+            PhotoViewer.s0().n1(xa7Var, null, null, null, null, null, null, 0, hl8Var, null, 0L, 0L, 0L, true, null, Integer.valueOf(i3));
+        } else {
+            gz3 gz3Var2 = new gz3(eVar.getParentActivity(), str, str2, str3, str4, i, i2, i3);
+            gz3Var2.j0 = z;
+            gz3Var2.h = z;
+            gz3Var2.show();
+        }
+    }
+
+    @Override // dz0
+    public final boolean A() {
+        return this.n1.getVisibility() != 0;
+    }
+
+    public final void A0() {
+        cz3 cz3Var = this.k1;
+        if (cz3Var != null && cz3Var.getVisibility() == 0) {
+            this.u1.removeView(cz3Var);
+            cz3Var.stopLoading();
+            cz3Var.loadUrl("about:blank");
+            cz3Var.destroy();
+        }
+        xm8 xm8Var = this.L1;
+        if (xm8Var != null) {
+            this.L1 = null;
+            xm8Var.b();
+        }
+        awf awfVar = this.l1;
+        if (awfVar != null) {
+            awfVar.b();
+        }
+        Q1 = null;
+        C();
+    }
+
+    public final void B0() {
+        ImageView imageView;
+        if (this.k1 == null || !D0()) {
+            return;
+        }
+        if (this.M1 != this.k1) {
+            awf awfVar = this.l1;
+            if (!awfVar.b0 || (imageView = awfVar.h0) == null) {
+                return;
+            }
+            imageView.callOnClick();
+            return;
+        }
+        if (a.x) {
+            try {
+                this.r1.startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
+            } catch (Throwable th) {
+                tg4.g(th, true);
+            }
+        }
+        if (this.w1) {
+            this.k1.evaluateJavascript("showControls();", null);
+        }
+        ViewGroup viewGroup = (ViewGroup) this.k1.getParent();
+        if (viewGroup != null) {
+            viewGroup.removeView(this.k1);
+        }
+        this.u1.addView(this.k1, 0, nqh.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (this.C1 ? 22 : 0) + 84));
+        this.g0 = true;
+        show();
+        z0();
+    }
+
+    @Override // dz0
+    public final void C() {
+        super.C();
+        az3 az3Var = this.y1;
+        if (az3Var != null) {
+            az3Var.disable();
+            this.y1 = null;
+        }
+    }
+
+    public final ie9 C0(boolean z, float f) {
+        xm8 xm8Var;
+        oq4 oq4Var;
+        RectF rectF = new RectF();
+        if (z || (xm8Var = this.L1) == null || (oq4Var = xm8Var.e) == null) {
+            oq4.k(rectF, 1000, Math.round(1000.0f / f));
+        } else {
+            oq4Var.g(rectF);
+        }
+        ie9 ie9Var = new ie9();
+        ie9Var.a = rectF.left;
+        ie9Var.b = rectF.top;
+        ie9Var.c = rectF.width();
+        ie9Var.d = rectF.height();
+        return ie9Var;
+    }
+
+    public final boolean D0() {
+        xm8 xm8Var = this.L1;
+        return xm8Var != null && xm8Var.g();
+    }
+
+    public final void F0(View view, int i, int i2) {
+        xm8 a = we3.b().a();
+        if (a != null) {
+            a.b();
+        }
+        this.M1 = view;
+        this.N1 = i;
+        this.O1 = i2;
+        xm8 h = we3.b().h(this.P1);
+        this.L1 = h;
+        h.i(this.r1, null, true);
+    }
+
+    public final void G0() {
+        awf awfVar = this.l1;
+        View aspectRatioView = awfVar.getAspectRatioView();
+        int[] iArr = this.x1;
+        aspectRatioView.getLocationInWindow(iArr);
+        iArr[0] = iArr[0] - M();
+        if (!awfVar.f() && !this.H1) {
+            TextureView textureView = awfVar.getTextureView();
+            textureView.setTranslationX(iArr[0]);
+            textureView.setTranslationY(iArr[1]);
+            ImageView textureImageView = awfVar.getTextureImageView();
+            if (textureImageView != null) {
+                textureImageView.setTranslationX(iArr[0]);
+                textureImageView.setTranslationY(iArr[1]);
+            }
+        }
+        View controlsView = awfVar.getControlsView();
+        if (controlsView.getParent() == this.c) {
+            controlsView.setTranslationY(iArr[1]);
+        } else {
+            controlsView.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // dz0
+    public final void W(Configuration configuration) {
+        awf awfVar = this.l1;
+        if (awfVar.getVisibility() == 0 && awfVar.x && !awfVar.f()) {
+            int i = configuration.orientation;
+            boolean z = awfVar.a0;
+            if (i == 2) {
+                if (z || z) {
+                    return;
+                }
+                awfVar.a0 = true;
+                awfVar.m();
+                awfVar.l(false);
+                return;
+            }
+            if (z && z) {
+                awfVar.a0 = false;
+                awfVar.m();
+                awfVar.l(false);
+            }
+        }
+    }
+
+    @Override // dz0
+    public final void X() {
+        int i = this.I1;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.I1 = i2;
+            if (i2 != 0) {
+                this.c.invalidate();
+                return;
+            }
+            awf awfVar = this.l1;
+            TextureView textureView = awfVar.d;
+            ImageView imageView = awfVar.e;
+            if (imageView != null) {
+                try {
+                    int width = textureView.getWidth();
+                    int height = textureView.getHeight();
+                    Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                    Bitmap a = d13.a(width, height);
+                    awfVar.h = a;
+                    awfVar.n.getBitmap(a);
+                } catch (Throwable th) {
+                    Bitmap bitmap = awfVar.h;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        awfVar.h = null;
+                    }
+                    tg4.g(th, true);
+                }
+                if (awfVar.h != null) {
+                    imageView.setVisibility(0);
+                    imageView.setImageBitmap(awfVar.h);
+                } else {
+                    imageView.setImageDrawable(null);
+                }
+            }
+            z0();
+        }
+    }
+
+    @Override // dz0
+    public final void b0(float f) {
+        G0();
+    }
+
+    @Override // dz0
+    public final boolean e0(View view) {
+        if (view != this.l1.getControlsView()) {
+            return false;
+        }
+        G0();
+        return false;
+    }
+
+    @Override // dz0
+    public final boolean f0(View view) {
+        awf awfVar = this.l1;
+        if (view == awfVar.getControlsView()) {
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            layoutParams.width = awfVar.getMeasuredWidth();
+            layoutParams.height = awfVar.getAspectRatioView().getMeasuredHeight() + (awfVar.a0 ? 0 : nm.M(10.0f));
+        }
+        return false;
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        awf awfVar = this.l1;
+        return (awfVar.getVisibility() == 0 && awfVar.a0) ? false : true;
+    }
+
+    public final void z0() {
+        xm8 xm8Var = this.L1;
+        if (xm8Var != null) {
+            this.L1 = null;
+            xm8Var.a(new ao0((byte) 10));
+            xm8Var.h();
+        }
     }
 }

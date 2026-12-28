@@ -1,42 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kne extends wh6 {
-    public final /* synthetic */ tj2 r;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class kne {
+    public int a;
+    public boolean b;
+    public one c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final sn k;
+    public final /* synthetic */ qne l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kne(tj2 tj2Var, Context context) {
-        super(context);
-        this.r = tj2Var;
+    public kne(qne qneVar) {
+        this.l = qneVar;
+        this.k = new sn(360L, qneVar, h63.h);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((an.M(21.0f) + r6.getRight()) > ((pne) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // wh6, mo9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, lo9 lo9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - an.M(21.0f) < 0)) {
-            j += an.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
+    public final void a(boolean z) {
+        qne qneVar = this.l;
+        if (qneVar.getMeasuredWidth() > 0) {
+            one oneVar = this.c;
+            if (oneVar != null) {
+                if (!z) {
+                    return;
                 }
+                oneVar.a();
+                this.c = null;
             }
-            j -= an.M(60.0f);
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = qneVar.H1;
+            int i2 = qneVar.K1;
+            int i3 = (i - i2) - i2;
+            int M = nm.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new one(qneVar, z2, str, i3, M, l, qneVar.getMaxScrollDuration(), qneVar.d1, qneVar.e1, new ghb(this, (byte) 25));
         }
-        int k = k(p(), view);
-        int max = Math.max(q28.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            lo9Var.b(-j, -k, max, this.j);
+    }
+
+    public final void b() {
+        qne qneVar = this.l;
+        ArrayList arrayList = qneVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
         }
+        ine ineVar = (ine) arrayList.get(this.a);
+        if (qneVar.getMeasuredWidth() <= 0 || ineVar != null) {
+            return;
+        }
+        arrayList.set(this.a, new ine(qneVar, this.d, (qneVar.getMeasuredWidth() - qneVar.getPaddingLeft()) - qneVar.getPaddingRight()));
     }
 }

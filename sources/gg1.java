@@ -1,247 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import android.net.NetworkRequest;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.lang.reflect.InvocationTargetException;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gg1 {
-    public static final jr6 l = new jr6("CastContext", null);
-    public static final Object m = new Object();
-    public static volatile gg1 n;
-    public final Context a;
-    public final zhf b;
-    public final qra c;
-    public final mgf d;
-    public final jg1 e;
-    public final zi4 f;
-    public final chf g;
-    public final dlf h;
-    public final List i;
-    public final hof j;
-    public final rhf k;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gg1 extends FrameLayout implements tie {
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final /* synthetic */ mg1 c;
 
-    public gg1(Context context, jg1 jg1Var, List list, zmf zmfVar, zi4 zi4Var) {
-        djf djfVar;
-        zkf zkfVar;
-        LinkProperties linkProperties;
-        this.a = context;
-        this.e = jg1Var;
-        this.f = zi4Var;
-        this.i = list;
-        this.h = new dlf(context);
-        this.j = zmfVar.e;
-        if (TextUtils.isEmpty(jg1Var.a)) {
-            this.k = null;
-        } else {
-            this.k = new rhf(context, jg1Var, zmfVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gg1(mg1 mg1Var, Activity activity) {
+        super(activity);
+        this.c = mg1Var;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        this.a = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        cke.D(editTextBoldCursor, aje.B6, null);
+        int i = aje.A6;
+        cke.X(editTextBoldCursor, i, null);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        byte b = 5;
+        editTextBoldCursor.setGravity((ki6.a0 ? 5 : 3) | 48);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(ki6.M0(2131743097, null));
+        cke.l(editTextBoldCursor, 30, i, null);
+        editTextBoldCursor.setCursorSize(nm.M(19.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new s6(this, b));
+        String str = mg1Var.r;
+        long j = mg1Var.y;
+        editTextBoldCursor.setText(str);
+        editTextBoldCursor.addTextChangedListener(new u(this, (byte) 8));
+        if (j != 0) {
+            editTextBoldCursor.setEnabled(false);
         }
-        HashMap hashMap = new HashMap();
-        rhf rhfVar = this.k;
-        if (rhfVar != null) {
-            hashMap.put(rhfVar.b, rhfVar.c);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setMaxLines(1);
+        textView.setLines(1);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setSingleLine(true);
+        textView.setText(mg1Var.getMessagesController().S2 + "/");
+        textView.setTextSize(1, 17.0f);
+        cke.X(textView, i, null);
+        textView.setGravity((ki6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-nm.M(3.0f));
+        linearLayout.addView(textView, nqh.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, nqh.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, nqh.e(-1, -1, 48));
+        if (j != 0) {
+            editTextBoldCursor.setAlpha(0.6f);
+            textView.setAlpha(0.6f);
         }
-        byte b = 1;
-        if (list != null) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                rhf rhfVar2 = (rhf) it.next();
-                t2h.i(rhfVar2, "Additional SessionProvider must not be null.");
-                String str = rhfVar2.b;
-                t2h.g(str, "Category for SessionProvider must not be null or empty string.");
-                t2h.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
-                hashMap.put(str, rhfVar2.c);
-            }
-        }
-        jg1Var.J = new t6h(1);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // tie
+    public final void updateColors() {
         try {
-            zhf a = ghf.a(context, jg1Var, zmfVar, hashMap);
-            this.b = a;
-            try {
-                phf phfVar = (phf) a;
-                byte b2 = 6;
-                Parcel T = phfVar.T(phfVar.R(), 6);
-                IBinder readStrongBinder = T.readStrongBinder();
-                if (readStrongBinder == null) {
-                    djfVar = null;
-                } else {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
-                    djfVar = queryLocalInterface instanceof djf ? (djf) queryLocalInterface : new djf(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
-                }
-                T.recycle();
-                this.d = new mgf(djfVar);
-                try {
-                    phf phfVar2 = (phf) a;
-                    byte b3 = 5;
-                    Parcel T2 = phfVar2.T(phfVar2.R(), 5);
-                    IBinder readStrongBinder2 = T2.readStrongBinder();
-                    if (readStrongBinder2 == null) {
-                        zkfVar = null;
-                    } else {
-                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
-                        zkfVar = queryLocalInterface2 instanceof zkf ? (zkf) queryLocalInterface2 : new zkf(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
-                    }
-                    T2.recycle();
-                    qra qraVar = new qra(zkfVar, context);
-                    this.c = qraVar;
-                    t2h.g("PrecacheManager", "The log tag cannot be null or empty.");
-                    hof hofVar = this.j;
-                    if (hofVar != null) {
-                        hofVar.f = qraVar;
-                        hofVar.c.post(new tnf(hofVar, b));
-                    }
-                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
-                    wyf wyfVar = new wyf(context, newFixedThreadPool instanceof qmh ? (qmh) newFixedThreadPool : newFixedThreadPool instanceof ScheduledExecutorService ? new dnh((ScheduledExecutorService) newFixedThreadPool) : new qmh(newFixedThreadPool));
-                    t2h.g("BaseNetUtils", "The log tag cannot be null or empty.");
-                    ConnectivityManager connectivityManager = wyfVar.c;
-                    wyf.j.b("Start monitoring connectivity changes", new Object[0]);
-                    if (!wyfVar.f && connectivityManager != null && te.b(wyfVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
-                        Network activeNetwork = connectivityManager.getActiveNetwork();
-                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
-                            wyfVar.a(activeNetwork, linkProperties);
-                        }
-                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), wyfVar.b);
-                        wyfVar.f = true;
-                    }
-                    chf chfVar = new chf();
-                    this.g = chfVar;
-                    try {
-                        phf phfVar3 = (phf) a;
-                        Parcel R = phfVar3.R();
-                        sqf.d(R, chfVar);
-                        phfVar3.V(R, 3);
-                        chfVar.b.add(this.h.a);
-                        if (!DesugarCollections.unmodifiableList(jg1Var.x).isEmpty()) {
-                            jr6 jr6Var = l;
-                            Log.i(jr6Var.a, jr6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
-                            dlf dlfVar = this.h;
-                            List unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
-                            dlfVar.getClass();
-                            dlf.f.b(jl4.p(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
-                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
-                            Iterator it2 = unmodifiableList.iterator();
-                            while (it2.hasNext()) {
-                                linkedHashSet.add(rch.a((String) it2.next()));
-                            }
-                            dlf.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(dlfVar.c.keySet())), new Object[0]);
-                            HashMap hashMap2 = new HashMap();
-                            synchronized (dlfVar.c) {
-                                for (String str2 : linkedHashSet) {
-                                    ukf ukfVar = (ukf) dlfVar.c.get(rch.a(str2));
-                                    if (ukfVar != null) {
-                                        hashMap2.put(str2, ukfVar);
-                                    }
-                                }
-                                dlfVar.c.clear();
-                                dlfVar.c.putAll(hashMap2);
-                            }
-                            dlf.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(dlfVar.c.keySet())), new Object[0]);
-                            synchronized (dlfVar.d) {
-                                dlfVar.d.clear();
-                                dlfVar.d.addAll(linkedHashSet);
-                            }
-                            dlfVar.m();
-                        }
-                        zi4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new cef(this, b2));
-                        bmd b4 = cmd.b();
-                        b4.a = new eff(zi4Var, new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"}, b3);
-                        b4.c = new hg4[]{fpf.d};
-                        b4.b = false;
-                        b4.d = (char) 8427;
-                        zi4Var.e(0, b4.a()).addOnSuccessListener(new mme(this));
-                    } catch (RemoteException e) {
-                        av3.e("Failed to call addAppVisibilityListener", e);
-                        throw null;
-                    }
-                } catch (RemoteException e2) {
-                    av3.e("Failed to call getSessionManagerImpl", e2);
-                    throw null;
-                }
-            } catch (RemoteException e3) {
-                av3.e("Failed to call getDiscoveryManagerImpl", e3);
-                throw null;
-            }
-        } catch (RemoteException e4) {
-            av3.e("Failed to call newCastContextImpl", e4);
-            throw null;
+            this.a.setCursorColor(aje.v0(null, aje.A6, false));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    public static gg1 c(Context context) {
-        t2h.e("Must be called from the main thread.");
-        if (n == null) {
-            synchronized (m) {
-                if (n == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    ChromecastOptionsProvider d = d(applicationContext);
-                    jg1 castOptions = d.getCastOptions(applicationContext);
-                    zi4 zi4Var = new zi4(applicationContext, zi4.u, wp.g, tb5.c);
-                    try {
-                        n = new gg1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new zmf(applicationContext, z87.d(applicationContext), castOptions, zi4Var), zi4Var);
-                    } catch (cu7 e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-        }
-        return n;
-    }
-
-    public static ChromecastOptionsProvider d(Context context) {
-        try {
-            wl0 a = b9f.a(context);
-            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-            if (bundle == null) {
-                l.c(new Object[0]);
-            }
-            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
-            if (string != null) {
-                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
-            }
-            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
-        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
-            av3.e("Failed to initialize CastContext.", e);
-            return null;
-        }
-    }
-
-    public final r87 a() {
-        t2h.e("Must be called from the main thread.");
-        try {
-            phf phfVar = (phf) this.b;
-            Parcel T = phfVar.T(phfVar.R(), 1);
-            Bundle bundle = (Bundle) sqf.a(T, Bundle.CREATOR);
-            T.recycle();
-            return r87.b(bundle);
-        } catch (RemoteException e) {
-            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", zhf.class.getSimpleName());
-            return null;
-        }
-    }
-
-    public final qra b() {
-        t2h.e("Must be called from the main thread.");
-        return this.c;
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

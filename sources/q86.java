@@ -1,18 +1,25 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class q86 extends go9 {
-    public final /* synthetic */ t86 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class q86 implements if2 {
+    public final /* synthetic */ zm3 a;
+    public final /* synthetic */ int b;
 
-    public q86(t86 t86Var) {
-        this.a = t86Var;
+    public q86(zm3 zm3Var, int i) {
+        this.a = zm3Var;
+        this.b = i;
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.D0();
+    @Override // if2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        yv7.f(this.b).k(yv7.s, new Object[0]);
+    }
+
+    @Override // if2
+    public final void a(qzc qzcVar) {
     }
 }

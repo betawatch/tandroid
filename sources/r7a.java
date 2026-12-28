@@ -1,15 +1,34 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class r7a extends go0 {
-    @Override // go0
-    public final eo0 c(View view, wn0 wn0Var, boolean z) {
-        eo0 c = super.c(view, wn0Var, z);
-        c.S = new qa5(an.O(1.1f), (Math.round(68.85f) << 24) | 16777215, an.O(1.05f), (Math.round(58.65f) << 24) | 16777215, an.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class r7a extends q7a {
+    public final ArrayList j;
+
+    public r7a(cb9 cb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(cb9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
+    }
+
+    @Override // v7a
+    public final v7a a() {
+        return new r7a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override // q7a
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override // q7a
+    public final cb9 i(zj9 zj9Var, long j) {
+        return (cb9) this.j.get((int) (j - this.d));
+    }
+
+    @Override // q7a
+    public final boolean j() {
+        return true;
     }
 }

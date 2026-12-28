@@ -1,55 +1,68 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.view.View;
+import j$.util.function.Predicate$-CC;
+import java.util.Map;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rf implements Runnable {
+public final /* synthetic */ class rf implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ df b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ rf(df dfVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = dfVar;
+    public /* synthetic */ rf(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        df dfVar = this.b;
-        Context context = this.c;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        long j = this.b;
         switch (b) {
             case 0:
-                if (dfVar != null) {
-                    dfVar.dismiss();
+                TLObject tLObject = (TLObject) obj;
+                if (!(tLObject instanceof qzc)) {
+                    if (tLObject instanceof tub) {
+                        break;
+                    }
+                } else if (((qzc) tLObject).id != j) {
                 }
-                f31.u(context, oo6.M0(2131752838, null));
                 break;
             case 1:
-                if (dfVar != null) {
-                    dfVar.dismiss();
+                if (((qzc) obj).id != j) {
+                    break;
                 }
-                f31.u(context, oo6.M0(2131752838, null));
+                break;
+            case 2:
+                if (((qzc) obj).id != j) {
+                    break;
+                }
                 break;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        dfVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        lk4.g(e, true);
-                    }
+                Map.Entry entry = (Map.Entry) obj;
+                if (((View) entry.getKey()).isAttachedToWindow() && ((View) entry.getKey()).isShown() && ((View) entry.getKey()).getWindowVisibility() == 0 && j - ((Long) entry.getValue()).longValue() <= 300) {
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ rf(df dfVar, Context context, byte b) {
-        this.a = b;
-        this.b = dfVar;
-        this.c = context;
+        return false;
     }
 }

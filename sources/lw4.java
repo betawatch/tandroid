@@ -1,51 +1,42 @@
 // default package
 
-import android.util.Base64;
-import java.util.List;
+import android.os.Trace;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lw4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final List d;
-    public final String e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lw4 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public lw4(String str, String str2, String str3, List list) {
-        str.getClass();
-        this.a = str;
-        str2.getClass();
-        this.b = str2;
-        this.c = str3;
-        list.getClass();
-        this.d = list;
-        this.e = w50.j(str, "-", str2, "-", str3);
+    public /* synthetic */ lw4(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
-        sb.append(this.a);
-        sb.append(", mProviderPackage: ");
-        sb.append(this.b);
-        sb.append(", mQuery: ");
-        StringBuilder sb2 = new StringBuilder(w50.k(sb, this.c, ", mCertificates:"));
-        int i = 0;
-        while (true) {
-            List list = this.d;
-            if (i >= list.size()) {
-                sb2.append("}mCertificatesArray: 0");
-                return sb2.toString();
-            }
-            sb2.append(" [");
-            List list2 = (List) list.get(i);
-            for (int i2 = 0; i2 < list2.size(); i2++) {
-                sb2.append(" \"");
-                sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
-                sb2.append("\"");
-            }
-            sb2.append(" ]");
-            i++;
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ((nw4) view).e.incrementAndGet();
+                return;
+            default:
+                zc zcVar = (zc) view;
+                Trace.beginSection("OnDraw");
+                try {
+                    Iterator it = ((wg9) zcVar.c).iterator();
+                    while (it.hasNext()) {
+                        ((u55) it.next()).a();
+                    }
+                    return;
+                } finally {
+                    Trace.endSection();
+                    zcVar.forceLayout();
+                }
         }
     }
 }

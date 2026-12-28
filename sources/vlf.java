@@ -1,178 +1,223 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.os.WorkSource;
 import android.util.Log;
-import com.google.android.gms.vision.face.internal.client.FaceParcel;
-import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
-import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vlf extends q87 {
-    public final /* synthetic */ byte r = 0;
-    public final c4 s;
+public final class vlf {
+    public static volatile ScheduledExecutorService n;
+    public static final Object o = new Object();
+    public final Object a;
+    public final PowerManager.WakeLock b;
+    public int c;
+    public ScheduledFuture d;
+    public long e;
+    public final HashSet f;
+    public boolean g;
+    public pdg h;
+    public final k1i i;
+    public final String j;
+    public final HashMap k;
+    public final AtomicInteger l;
+    public final ScheduledExecutorService m;
 
-    public vlf(Context context, a9g a9gVar) {
-        super(context, "FaceNativeHandle", "face");
-        this.s = a9gVar;
-        m();
-    }
-
-    @Override // q87
-    public final Object i(kz3 kz3Var, Context context) {
-        IInterface g2hVar;
-        nhh nhhVar;
-        byte b = this.r;
-        c4 c4Var = this.s;
-        Object obj = null;
-        switch (b) {
-            case 0:
-                if (kz3.a(context, "com.google.android.gms.vision.dynamite.face") > kz3.d(context, "com.google.android.gms.vision.dynamite", false)) {
-                    IBinder b2 = kz3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
-                    int i = q6h.a;
-                    if (b2 != null) {
-                        IInterface queryLocalInterface = b2.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
-                        g2hVar = queryLocalInterface instanceof xrg ? (xrg) queryLocalInterface : new g2h(b2, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
-                    }
-                    g2hVar = null;
-                } else {
-                    IBinder b3 = kz3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
-                    int i2 = q6h.a;
-                    if (b3 != null) {
-                        IInterface queryLocalInterface2 = b3.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
-                        g2hVar = queryLocalInterface2 instanceof xrg ? (xrg) queryLocalInterface2 : new g2h(b3, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
-                    }
-                    g2hVar = null;
-                }
-                if (g2hVar != null) {
-                    h68 h68Var = new h68(context);
-                    a9g a9gVar = (a9g) c4Var;
-                    t2h.h(a9gVar);
-                    g2h g2hVar2 = (g2h) g2hVar;
-                    Parcel a = g2hVar2.a();
-                    int i3 = mxf.a;
-                    a.writeStrongBinder(h68Var);
-                    mxf.a(a, a9gVar);
-                    Parcel S = g2hVar2.S(a, 1);
-                    IBinder readStrongBinder = S.readStrongBinder();
-                    if (readStrongBinder != null) {
-                        IInterface queryLocalInterface3 = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetector");
-                        obj = queryLocalInterface3 instanceof zwg ? (zwg) queryLocalInterface3 : new zwg(readStrongBinder, "com.google.android.gms.vision.face.internal.client.INativeFaceDetector", (byte) 11);
-                    }
-                    S.recycle();
-                    break;
-                }
-                break;
-            default:
-                IBinder b4 = kz3Var.b("com.google.android.gms.vision.barcode.ChimeraNativeBarcodeDetectorCreator");
-                if (b4 == null) {
-                    nhhVar = null;
-                } else {
-                    IInterface queryLocalInterface4 = b4.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator");
-                    nhhVar = queryLocalInterface4 instanceof nhh ? (nhh) queryLocalInterface4 : new nhh(b4, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator", (byte) 11);
-                }
-                if (nhhVar != null) {
-                    h68 h68Var2 = new h68(context);
-                    e2h e2hVar = (e2h) c4Var;
-                    t2h.h(e2hVar);
-                    Parcel a2 = nhhVar.a();
-                    int i4 = mxf.a;
-                    a2.writeStrongBinder(h68Var2);
-                    mxf.a(a2, e2hVar);
-                    Parcel S2 = nhhVar.S(a2, 1);
-                    IBinder readStrongBinder2 = S2.readStrongBinder();
-                    if (readStrongBinder2 != null) {
-                        IInterface queryLocalInterface5 = readStrongBinder2.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector");
-                        obj = queryLocalInterface5 instanceof efh ? (efh) queryLocalInterface5 : new efh(readStrongBinder2, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector", (byte) 11);
-                    }
-                    S2.recycle();
-                    break;
-                }
-                break;
+    public vlf(Context context) {
+        String packageName = context.getPackageName();
+        this.a = new Object();
+        this.c = 0;
+        this.f = new HashSet();
+        this.g = true;
+        this.i = k1i.c;
+        this.k = new HashMap();
+        this.l = new AtomicInteger(0);
+        dvh.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        context.getApplicationContext();
+        WorkSource workSource = null;
+        this.h = null;
+        if ("com.google.android.gms".equals(context.getPackageName())) {
+            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
+        } else {
+            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
         }
-        return obj;
-    }
-
-    @Override // q87
-    public final void j() {
-        switch (this.r) {
-            case 0:
-                zwg zwgVar = (zwg) m();
-                t2h.h(zwgVar);
-                zwgVar.U(zwgVar.a());
-                break;
-            default:
-                if (k()) {
-                    efh efhVar = (efh) m();
-                    t2h.h(efhVar);
-                    efhVar.U(efhVar.a());
-                    break;
-                }
-                break;
+        PowerManager powerManager = (PowerManager) context.getSystemService("power");
+        if (powerManager == null) {
+            StringBuilder sb = new StringBuilder(29);
+            sb.append((CharSequence) "expected a non-null reference", 0, 29);
+            throw new vr2(sb.toString());
         }
-    }
-
-    public final pf4[] n(ByteBuffer byteBuffer, ymh ymhVar) {
-        ub6[] ub6VarArr;
-        vt7[] vt7VarArr;
-        if (!k()) {
-            return new pf4[0];
-        }
-        try {
-            h68 h68Var = new h68(byteBuffer);
-            zwg zwgVar = (zwg) m();
-            t2h.h(zwgVar);
-            Parcel a = zwgVar.a();
-            int i = mxf.a;
-            a.writeStrongBinder(h68Var);
-            mxf.a(a, ymhVar);
-            Parcel S = zwgVar.S(a, 1);
-            FaceParcel[] faceParcelArr = (FaceParcel[]) S.createTypedArray(FaceParcel.CREATOR);
-            S.recycle();
-            pf4[] pf4VarArr = new pf4[faceParcelArr.length];
-            for (int i2 = 0; i2 < faceParcelArr.length; i2++) {
-                FaceParcel faceParcel = faceParcelArr[i2];
-                int i3 = faceParcel.b;
-                new PointF(faceParcel.c, faceParcel.d);
-                LandmarkParcel[] landmarkParcelArr = faceParcel.s;
-                if (landmarkParcelArr == null) {
-                    ub6VarArr = new ub6[0];
-                } else {
-                    ub6[] ub6VarArr2 = new ub6[landmarkParcelArr.length];
-                    for (int i4 = 0; i4 < landmarkParcelArr.length; i4++) {
-                        LandmarkParcel landmarkParcel = landmarkParcelArr[i4];
-                        ub6VarArr2[i4] = new ub6(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
+        this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
+        if (z0g.b(context)) {
+            int i = hlb.a;
+            packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
+            if (context.getPackageManager() != null && packageName != null) {
+                try {
+                    ApplicationInfo applicationInfo = a1g.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
+                    if (applicationInfo == null) {
+                        Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
+                    } else {
+                        int i2 = applicationInfo.uid;
+                        workSource = new WorkSource();
+                        z0g.a(workSource, i2, packageName);
                     }
-                    ub6VarArr = ub6VarArr2;
+                } catch (PackageManager.NameNotFoundException unused) {
+                    Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
                 }
-                lff[] lffVarArr = faceParcel.H;
-                if (lffVarArr == null) {
-                    vt7VarArr = new vt7[0];
-                } else {
-                    vt7[] vt7VarArr2 = new vt7[lffVarArr.length];
-                    for (int i5 = 0; i5 < lffVarArr.length; i5++) {
-                        PointF[] pointFArr = lffVarArr[i5].a;
-                        vt7VarArr2[i5] = new vt7();
-                    }
-                    vt7VarArr = vt7VarArr2;
-                }
-                pf4VarArr[i2] = new pf4(i3, ub6VarArr, vt7VarArr);
             }
-            return pf4VarArr;
-        } catch (RemoteException e) {
-            Log.e("FaceNativeHandle", "Could not call native face detector", e);
-            return new pf4[0];
+            if (workSource != null) {
+                try {
+                    this.b.setWorkSource(workSource);
+                } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+                    Log.wtf("WakeLock", e.toString());
+                }
+            }
+        }
+        ScheduledExecutorService scheduledExecutorService = n;
+        if (scheduledExecutorService == null) {
+            synchronized (o) {
+                scheduledExecutorService = n;
+                if (scheduledExecutorService == null) {
+                    scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
+                    n = scheduledExecutorService;
+                }
+            }
+        }
+        this.m = scheduledExecutorService;
+    }
+
+    public final void a() {
+        this.l.incrementAndGet();
+        synchronized (this.a) {
+            if (!b()) {
+                this.h = pdg.a;
+                this.b.acquire();
+                this.i.getClass();
+                SystemClock.elapsedRealtime();
+            }
+            this.c++;
+            jjg jjgVar = (jjg) this.k.get(null);
+            if (jjgVar == null) {
+                jjgVar = new jjg();
+                this.k.put(null, jjgVar);
+            }
+            jjgVar.a++;
+            this.i.getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = Long.MAX_VALUE - elapsedRealtime > 60000 ? elapsedRealtime + 60000 : Long.MAX_VALUE;
+            if (j > this.e) {
+                this.e = j;
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                }
+                this.d = this.m.schedule(new u5g(this, (byte) 1), 60000L, TimeUnit.MILLISECONDS);
+            }
         }
     }
 
-    public vlf(Context context, e2h e2hVar) {
-        super(context, "BarcodeNativeHandle", "barcode");
-        this.s = e2hVar;
-        m();
+    public final boolean b() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.c > 0;
+        }
+        return z;
+    }
+
+    public final void c() {
+        if (this.l.decrementAndGet() < 0) {
+            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
+        }
+        synchronized (this.a) {
+            if (this.k.containsKey(null)) {
+                jjg jjgVar = (jjg) this.k.get(null);
+                if (jjgVar != null) {
+                    int i = jjgVar.a - 1;
+                    jjgVar.a = i;
+                    if (i == 0) {
+                        this.k.remove(null);
+                    }
+                }
+            } else {
+                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+            }
+            e();
+        }
+    }
+
+    public final void d() {
+        HashSet hashSet = this.f;
+        if (hashSet.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList(hashSet);
+        hashSet.clear();
+        if (arrayList.size() <= 0) {
+            return;
+        }
+        arrayList.get(0).getClass();
+        wte.g();
+    }
+
+    public final void e() {
+        synchronized (this.a) {
+            if (b()) {
+                if (this.g) {
+                    int i = this.c - 1;
+                    this.c = i;
+                    if (i > 0) {
+                        return;
+                    }
+                } else {
+                    this.c = 0;
+                }
+                d();
+                Iterator it = this.k.values().iterator();
+                while (it.hasNext()) {
+                    ((jjg) it.next()).a = 0;
+                }
+                this.k.clear();
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                    this.d = null;
+                    this.e = 0L;
+                }
+                try {
+                    if (this.b.isHeld()) {
+                        try {
+                            this.b.release();
+                        } catch (RuntimeException e) {
+                            if (!e.getClass().equals(RuntimeException.class)) {
+                                throw e;
+                            }
+                            Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
+                            if (this.h != null) {
+                                this.h = null;
+                            }
+                        }
+                    } else {
+                        Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
+                    }
+                } finally {
+                    if (this.h != null) {
+                        this.h = null;
+                    }
+                }
+            }
+        }
     }
 }

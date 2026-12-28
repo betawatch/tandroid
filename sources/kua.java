@@ -1,47 +1,103 @@
 // default package
 
-import android.graphics.RectF;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kua {
-    public final n31 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class kua extends cne {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final egi o;
+    public final nz6 p;
+    public final hz6 q;
 
-    public kua(n31 n31Var) {
-        this.a = n31Var;
+    static {
+        az6 az6Var = new az6();
+        az6Var.b = "SinglePeriodTimeline";
+        az6Var.e = Uri.EMPTY;
+        az6Var.a();
     }
 
-    public final void a(RectF rectF) {
-        n31 n31Var = this.a;
-        if (n31Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (n31Var.n() == 3) {
-                rectF.union(this.i, this.j);
+    public kua(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, egi egiVar, nz6 nz6Var, hz6 hz6Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = egiVar;
+        nz6Var.getClass();
+        this.p = nz6Var;
+        this.q = hz6Var;
+    }
+
+    @Override // cne
+    public final int b(Object obj) {
+        return r != obj ? -1 : 0;
+    }
+
+    @Override // cne
+    public final zme f(int i, zme zmeVar, boolean z) {
+        evh.j(i, 1);
+        Object obj = z ? r : null;
+        long j = -this.j;
+        fa faVar = fa.c;
+        zmeVar.h(null, obj, 0, this.h, j, false);
+        return zmeVar;
+    }
+
+    @Override // cne
+    public final int h() {
+        return 1;
+    }
+
+    @Override // cne
+    public final Object l(int i) {
+        evh.j(i, 1);
+        return r;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r1 > r3) goto L12;
+     */
+    @Override // cne
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final bne m(int i, bne bneVar, long j) {
+        long j2;
+        evh.j(i, 1);
+        long j3 = this.k;
+        boolean z = this.m;
+        if (z && !this.n && j != 0) {
+            long j4 = this.i;
+            if (j4 != -9223372036854775807L) {
+                j3 += j;
             }
+            j2 = -9223372036854775807L;
+            bneVar.b(bne.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
+            return bneVar;
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+        j2 = j3;
+        bneVar.b(bne.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
+        return bneVar;
+    }
+
+    @Override // cne
+    public final int o() {
+        return 1;
     }
 }

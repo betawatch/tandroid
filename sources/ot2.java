@@ -1,11 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public interface ot2 {
-    void B(long j);
+import android.os.Handler;
+import android.os.Looper;
 
-    void T();
-
-    void close();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class ot2 {
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
+    }
 }

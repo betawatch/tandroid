@@ -1,218 +1,145 @@
 // default package
 
-import android.content.ClipboardManager;
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.o;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class k04 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+public final class k04 extends f04 {
+    public final a04 b;
+    public final j04 c;
+    public final nd5 d;
+    public final h04 e;
+    public final o04 f;
+    public byte h;
+    public float n;
+    public boolean r;
+    public final /* synthetic */ v04 s;
 
-    public k04(tod todVar) {
-        this.a = (byte) 1;
-        this.c = todVar;
-        this.b = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k04(v04 v04Var, Context context) {
+        super(context);
+        this.s = v04Var;
+        this.h = (byte) 8;
+        this.n = -1.0f;
+        this.r = false;
+        a04 a04Var = new a04(context);
+        this.b = a04Var;
+        j04 j04Var = new j04(this);
+        this.c = j04Var;
+        a04Var.setAdapter(j04Var);
+        nd5 nd5Var = new nd5(this.h);
+        this.d = nd5Var;
+        a04Var.setLayoutManager(nd5Var);
+        a04Var.setClipToPadding(true);
+        a04Var.setVerticalScrollBarEnabled(false);
+        nd5Var.O = new ts0(this, (byte) 5);
+        a04Var.setOnItemClickListener(new t(this, (byte) 24));
+        a04Var.setOnScrollListener(new eq2(this, (byte) 9));
+        qe3 qe3Var = new qe3();
+        qe3Var.c = (short) 220;
+        qe3Var.e = (short) 220;
+        qe3Var.f = (short) 160;
+        qe3Var.g = (short) 160;
+        qe3Var.i = h63.g;
+        a04Var.setItemAnimator(qe3Var);
+        addView(a04Var, nqh.c(-1.0f, -1));
+        int i = v04.B1;
+        o04 o04Var = new o04(context, v04Var.K0);
+        this.f = o04Var;
+        o04Var.x = new fa2(this, (byte) 23);
+        addView(o04Var, nqh.e(-1, -2, 48));
+        h04 h04Var = new h04(this, context, v04Var.K0);
+        this.e = h04Var;
+        addView(h04Var, nqh.c(36.0f, -1));
     }
 
-    public final void b(Menu menu) {
-        oo6.D0().y.getLanguage();
-        MenuItem findItem = menu.findItem(3);
-        if (findItem == null) {
-            return;
+    @Override // f04
+    public final void a(int i) {
+        this.a = i;
+        this.b.j3 = i == 0;
+        byte b = i == 0 ? (byte) 8 : (byte) 5;
+        this.h = b;
+        this.d.x1(b);
+        boolean z = this.r;
+        j04 j04Var = this.c;
+        if (!z) {
+            j04Var.D(null);
         }
-        findItem.setVisible((((tod) this.c).k0 == null || ((String) this.b) == null || nu9.k0().contains((String) this.b)) ? false : true);
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        CharSequence r;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (((n04) obj).I(menuItem.getItemId())) {
-                    actionMode.finish();
-                    return true;
+        v04 v04Var = this.s;
+        int i2 = v04Var.l1;
+        o04 o04Var = this.f;
+        if (i2 >= 0) {
+            o04Var.s = true;
+            o04Var.e.setText("");
+            o04Var.s = false;
+            n04 n04Var = o04Var.h;
+            if (n04Var != null) {
+                n04Var.Q1(v04Var.l1);
+                o04Var.h.O1();
+                if (o04Var.h.getSelectedCategory() != null) {
+                    j04Var.L = o04Var.h.getSelectedCategory().a;
+                    wy3 wy3Var = j04Var.Q;
+                    nm.r(wy3Var);
+                    nm.h3(wy3Var);
                 }
-                try {
-                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
-                } catch (Exception unused) {
-                    return true;
-                }
-            default:
-                tod todVar = (tod) obj;
-                ptb ptbVar = todVar.m0;
-                if (todVar.w()) {
-                    int itemId = menuItem.getItemId();
-                    if (itemId == 16908321) {
-                        if (todVar.w() && todVar.a()) {
-                            if (!todVar.B()) {
-                                CharSequence q = todVar.q();
-                                if (q != null) {
-                                    an.g(q);
-                                }
-                            }
-                            todVar.t();
-                            todVar.e(true);
-                            r7h r7hVar = todVar.D;
-                            if (r7hVar != null) {
-                                r7hVar.b();
-                            }
-                        }
-                    } else if (itemId == 16908319) {
-                        if (!todVar.I() && (r = todVar.r(todVar.W, false)) != null) {
-                            todVar.u = 0;
-                            todVar.v = r.length();
-                            todVar.t();
-                            todVar.v();
-                            an.r(ptbVar);
-                            an.h3(ptbVar);
-                        }
-                    } else if (itemId == 3) {
-                        if (todVar.k0 != null) {
-                            String language = oo6.D0().y.getLanguage();
-                            wu wuVar = todVar.k0;
-                            CharSequence q2 = todVar.q();
-                            String str = (String) this.b;
-                            ptb ptbVar2 = new ptb(this, (byte) 13);
-                            o oVar = wuVar.a;
-                            o6e.N0(oVar.P, oVar.Q, str, language, q2, null, ptbVar2);
-                        }
-                        todVar.t();
-                    } else if (itemId == R.id.menu_quote) {
-                        if (todVar.w()) {
-                            ood oodVar = todVar.W;
-                            hh7 messageObject = oodVar instanceof vf2 ? ((vf2) oodVar).getMessageObject() : null;
-                            if (messageObject != null && todVar.q() != null) {
-                                todVar.H(todVar.u, todVar.v, messageObject);
-                                todVar.e(true);
-                            }
-                        }
-                        todVar.t();
-                    } else if (itemId == 16908320) {
-                        todVar.C();
-                        todVar.t();
-                    } else if (itemId == 16908322) {
-                        todVar.G();
-                        todVar.t();
-                    } else {
-                        todVar.e(false);
-                    }
-                }
-                return true;
+            }
+        } else if (TextUtils.isEmpty(v04Var.k1)) {
+            o04Var.b();
+        } else {
+            o04Var.e.setText(v04Var.k1);
+            n04 n04Var2 = o04Var.h;
+            if (n04Var2 != null) {
+                n04Var2.R1(null);
+                o04Var.h.P1();
+            }
+            nm.r(j04Var.Q);
+            nm.h3(j04Var.Q);
         }
+        o04Var.a(i, v04Var.s1);
+        sy6.e0(v04Var.a).E(i == 0 ? 5 : 0);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                ((n04) this.c).G();
-                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
-            default:
-                menu.add(0, android.R.id.copy, 0, android.R.string.copy);
-                menu.add(0, R.id.menu_quote, 1, oo6.M0(2131746004, null));
-                menu.add(0, 3, 2, oo6.M0(2131743405, null));
-                menu.add(0, android.R.id.cut, 3, android.R.string.cut);
-                menu.add(0, android.R.id.paste, 4, android.R.string.paste);
-                menu.add(0, android.R.id.selectAll, 5, android.R.string.selectAll);
-                return true;
+    @Override // f04
+    public final float b() {
+        float f = this.n;
+        if (f >= 0.0f) {
+            return f;
+        }
+        int i = 0;
+        while (true) {
+            a04 a04Var = this.b;
+            if (i >= a04Var.getChildCount()) {
+                return 0.0f;
+            }
+            Object tag = a04Var.getChildAt(i).getTag();
+            if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
+                return h50.d(102.0f, r3.getBottom(), 0);
+            }
+            i++;
         }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        switch (this.a) {
-            case 0:
-                ((n04) this.c).F();
-                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
-                break;
-        }
+    @Override // f04
+    public final void c() {
+        float max = Math.max(0.0f, b());
+        this.e.setTranslationY(nm.M(16.0f) + max);
+        this.f.setTranslationY(nm.M(52.0f) + max);
+        a04 a04Var = this.b;
+        float height = a04Var.getHeight() - a04Var.getPaddingBottom();
+        a04Var.k3 = max + a04Var.getPaddingTop();
+        a04Var.l3 = height;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        Context context;
-        ClipboardManager clipboardManager;
-        boolean z;
-        tod todVar;
-        ood oodVar;
-        switch (this.a) {
-            case 0:
-                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
-            default:
-                MenuItem findItem = menu.findItem(R.id.menu_quote);
-                if (findItem != null) {
-                    findItem.setVisible(((tod) this.c).d());
-                }
-                MenuItem findItem2 = menu.findItem(android.R.id.copy);
-                if (findItem2 != null) {
-                    findItem2.setVisible(((tod) this.c).a());
-                }
-                MenuItem findItem3 = menu.findItem(android.R.id.selectAll);
-                if (findItem3 != null && (oodVar = (todVar = (tod) this.c).W) != null) {
-                    CharSequence r = todVar.r(oodVar, false);
-                    if (!((tod) this.c).a()) {
-                        findItem3.setVisible(false);
-                    } else if (((tod) this.c).i()) {
-                        findItem3.setVisible(true);
-                    } else {
-                        tod todVar2 = (tod) this.c;
-                        if (todVar2.Z || (todVar2.u <= 0 && todVar2.v >= r.length() - 1)) {
-                            findItem3.setVisible(false);
-                        } else {
-                            findItem3.setVisible(true);
-                        }
-                    }
-                }
-                MenuItem findItem4 = menu.findItem(android.R.id.cut);
-                if (findItem4 != null) {
-                    findItem4.setVisible(((tod) this.c) instanceof iy9);
-                }
-                MenuItem findItem5 = menu.findItem(android.R.id.paste);
-                if (findItem5 != null) {
-                    tod todVar3 = (tod) this.c;
-                    if (todVar3 instanceof iy9) {
-                        try {
-                            sod sodVar = todVar3.C;
-                            context = sodVar != null ? sodVar.getContext() : a.b;
-                        } catch (Exception unused) {
-                        }
-                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
-                            if (clipboardManager.hasPrimaryClip()) {
-                                z = true;
-                                findItem5.setVisible(z);
-                            }
-                        }
-                    }
-                    z = false;
-                    findItem5.setVisible(z);
-                }
-                tod todVar4 = (tod) this.c;
-                if (todVar4.k0 == null || todVar4.q() == null) {
-                    this.b = null;
-                    b(menu);
-                } else {
-                    cyg.b(((tod) this.c).q().toString(), new fod(this, menu), new fod(this, menu), false);
-                }
-                return true;
-        }
-    }
-
-    public k04(n04 n04Var, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = n04Var;
-        this.b = callback;
-    }
-
-    private final void a(ActionMode actionMode) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = v04.B1;
+        v04 v04Var = this.s;
+        int i4 = v04Var.v0;
+        setPadding(i4, 0, i4, 0);
+        this.e.setTranslationY(nm.M(16.0f));
+        this.f.setTranslationY(nm.M(52.0f));
+        this.b.setPadding(nm.M(5.0f), nm.M(102.0f), nm.M(5.0f), nm.M(v04Var.r1 ? 0.0f : 40.0f) + nm.n);
+        super.onMeasure(i, i2);
     }
 }

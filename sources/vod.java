@@ -1,334 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class vod extends View {
-    public int H;
-    public boolean I;
-    public float J;
-    public Animator K;
-    public final ptb L;
-    public boolean M;
-    Path N;
-    public StaticLayout a;
-    public final TextPaint b;
-    public final Paint c;
-    public final int d;
-    public final OvershootInterpolator e;
-    public float f;
-    public int h;
-    public int n;
-    public int r;
-    public float s;
-    public float w;
-    public int x;
-    public int y;
+public final class vod extends TLMethod {
+    private int flags;
+    public String ios_push_secret;
+    public String phone_code_hash;
+    public String phone_number;
+    public String play_integrity_token;
+    public String safety_net_token;
 
-    public vod(Activity activity, bqd bqdVar) {
-        super(activity);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = an.M(24.0f);
-        this.e = new OvershootInterpolator();
-        this.L = new ptb(this, (byte) 14);
-        this.N = new Path();
-        int u0 = fqd.u0(fqd.qj, bqdVar);
-        int alpha = Color.alpha(u0);
-        textPaint.setTextSize(an.M(15.0f));
-        textPaint.setColor(u0);
-        paint.setColor(u0);
-        paint.setAlpha((int) (alpha * 0.14d));
-        int M = an.M(6.0f);
-        int i = fqd.oj;
-        ShapeDrawable Z = fqd.Z(M, fqd.u0(i, bqdVar));
-        drd M2 = hrd.M(i);
-        setBackground(Z);
-        hrd.j(this, Z, M2, null, bqdVar);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public static void b(Path path, float f, float f2, float f3, float f4, float f5, float f6, boolean z, boolean z2) {
-        path.reset();
-        if (f5 < 0.0f) {
-            f5 = 0.0f;
-        }
-        if (f6 < 0.0f) {
-            f6 = 0.0f;
-        }
-        float f7 = f3 - f;
-        float f8 = f4 - f2;
-        float f9 = f7 / 2.0f;
-        if (f5 > f9) {
-            f5 = f9;
-        }
-        float f10 = f8 / 2.0f;
-        if (f6 > f10) {
-            f6 = f10;
-        }
-        float f11 = f7 - (f5 * 2.0f);
-        float f12 = f8 - (2.0f * f6);
-        path.moveTo(f3, f2 + f6);
-        float f13 = -f6;
-        if (z2) {
-            path.rQuadTo(0.0f, f13, -f5, f13);
-        } else {
-            path.rLineTo(0.0f, f13);
-            path.rLineTo(-f5, 0.0f);
-        }
-        path.rLineTo(-f11, 0.0f);
-        float f14 = -f5;
-        if (z) {
-            path.rQuadTo(f14, 0.0f, f14, f6);
-        } else {
-            path.rLineTo(f14, 0.0f);
-            path.rLineTo(0.0f, f6);
-        }
-        path.rLineTo(0.0f, f12);
-        path.rLineTo(0.0f, f6);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(f11, 0.0f);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(0.0f, -f6);
-        path.rLineTo(0.0f, -f12);
-        path.close();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.requestFirebaseSms";
     }
 
-    public final void a() {
-        Animator animator = this.K;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.K.cancel();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1908857314);
+        int flag = TLObject.setFlag(this.flags, 1, this.safety_net_token != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.play_integrity_token != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 2, this.ios_push_secret != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.safety_net_token);
         }
-        this.I = false;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, 0.0f);
-        ofFloat.addUpdateListener(new uod(this, (byte) 0));
-        ofFloat.addListener(new xbb(this, (byte) 12));
-        this.K = ofFloat;
-        ofFloat.start();
-    }
-
-    public final void c() {
-        ptb ptbVar = this.L;
-        an.r(ptbVar);
-        Animator animator = this.K;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.K.cancel();
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.play_integrity_token);
         }
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
-            this.M = true;
-            return;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.ios_push_secret);
         }
-        this.I = true;
-        setVisibility(0);
-        this.J = 0.0f;
-        this.f = 0.0f;
-        this.x = this.h;
-        this.y = this.n;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        invalidate();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new uod(this, (byte) 1));
-        ofFloat.setDuration(210L);
-        ofFloat.setInterpolator(new DecelerateInterpolator());
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat2.addUpdateListener(new uod(this, (byte) 2));
-        ofFloat2.setStartDelay(600L);
-        ofFloat2.setDuration(250L);
-        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat3.setStartDelay(500L);
-        ofFloat3.addUpdateListener(new uod(this, (byte) 3));
-        c93 c93Var = c93.g;
-        ofFloat3.setInterpolator(c93Var);
-        ofFloat3.setDuration(500L);
-        ValueAnimator ofFloat4 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat4.setStartDelay(400L);
-        ofFloat4.addUpdateListener(new uod(this, (byte) 4));
-        ofFloat4.setInterpolator(c93Var);
-        ofFloat4.setDuration(900L);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playSequentially(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-        this.K = animatorSet;
-        animatorSet.start();
-        an.i3(ptbVar, 5000L);
-    }
-
-    public float getPrepareProgress() {
-        return this.J;
-    }
-
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        if (this.a == null) {
-            return;
-        }
-        super.onDraw(canvas);
-        canvas2.save();
-        canvas2.translate(this.d, (getMeasuredHeight() - this.a.getHeight()) >> 1);
-        float f2 = this.f;
-        Paint paint = this.c;
-        if (f2 != 0.0f) {
-            StaticLayout staticLayout = this.a;
-            int i = this.x;
-            int i2 = this.y;
-            int lineForOffset = staticLayout.getLineForOffset(i);
-            int lineForOffset2 = staticLayout.getLineForOffset(i2);
-            int primaryHorizontal = (int) staticLayout.getPrimaryHorizontal(i);
-            int primaryHorizontal2 = (int) staticLayout.getPrimaryHorizontal(i2);
-            float f3 = primaryHorizontal;
-            if (lineForOffset != lineForOffset2) {
-                canvas.drawRect(f3, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset2), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset2), paint);
-                while (true) {
-                    lineForOffset++;
-                    if (lineForOffset >= lineForOffset2) {
-                        break;
-                    } else {
-                        canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                    }
-                }
-            } else {
-                canvas2.drawRect(f3, staticLayout.getLineTop(lineForOffset), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset), paint);
-            }
-            canvas2 = canvas;
-        }
-        this.a.draw(canvas2);
-        int M = an.M(14.0f);
-        int lineForOffset3 = this.a.getLineForOffset(this.y);
-        this.a.getPrimaryHorizontal(this.y);
-        int lineBottom = this.a.getLineBottom(lineForOffset3);
-        int i3 = this.y;
-        int i4 = this.r;
-        if (i3 == i4) {
-            b(this.N, this.a.getPrimaryHorizontal(i4), this.a.getLineTop(lineForOffset3), an.O(4.0f) + this.a.getPrimaryHorizontal(this.r), this.a.getLineBottom(lineForOffset3), an.O(4.0f), an.O(4.0f), false, true);
-            canvas2.drawPath(this.N, paint);
-        }
-        float interpolation = this.e.getInterpolation(this.f);
-        int primaryHorizontal3 = (int) (((this.a.getPrimaryHorizontal(this.n) - this.a.getPrimaryHorizontal(this.r)) * this.w) + jl4.z(1.0f, this.w, an.O(4.0f), this.a.getPrimaryHorizontal(this.r)));
-        canvas2.save();
-        canvas2.translate(primaryHorizontal3, lineBottom);
-        float f4 = M;
-        float f5 = f4 / 2.0f;
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.N.reset();
-        Path path = this.N;
-        Path.Direction direction = Path.Direction.CCW;
-        path.addCircle(f5, f5, f5, direction);
-        this.N.addRect(0.0f, 0.0f, f5, f5, direction);
-        Path path2 = this.N;
-        TextPaint textPaint = this.b;
-        canvas2.drawPath(path2, textPaint);
-        canvas2.restore();
-        int lineForOffset4 = this.a.getLineForOffset(this.x);
-        this.a.getPrimaryHorizontal(this.x);
-        int lineBottom2 = this.a.getLineBottom(lineForOffset4);
-        if (this.x == 0) {
-            f = 4.0f;
-            b(this.N, -an.M(4.0f), this.a.getLineTop(lineForOffset4), 0.0f, this.a.getLineBottom(lineForOffset4), an.M(4.0f), an.M(4.0f), true, false);
-            canvas2.drawPath(this.N, paint);
-        } else {
-            f = 4.0f;
-        }
-        canvas2.save();
-        float primaryHorizontal4 = this.a.getPrimaryHorizontal(0);
-        canvas2.translate(((int) (((this.a.getPrimaryHorizontal(this.h) - this.a.getPrimaryHorizontal(0)) * this.s) + dd9.d(1.0f, this.s, an.M(f), primaryHorizontal4))) - M, lineBottom2);
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.N.reset();
-        this.N.addCircle(f5, f5, f5, direction);
-        this.N.addRect(f5, 0.0f, f4, f5, direction);
-        canvas2.drawPath(this.N, textPaint);
-        canvas2.restore();
-        canvas2.restore();
-    }
-
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.H || this.a == null) {
-            Animator animator = this.K;
-            if (animator != null) {
-                animator.removeAllListeners();
-                this.K.cancel();
-            }
-            String M0 = oo6.M0(2131743641, null);
-            Matcher matcher = Pattern.compile("\\*\\*.*\\*\\*").matcher(M0);
-            String group = matcher.matches() ? matcher.group() : null;
-            String replace = M0.replace("**", "");
-            this.a = new StaticLayout(replace, this.b, getMeasuredWidth() - (this.d << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.h = 0;
-            this.n = 0;
-            if (group != null) {
-                i3 = replace.indexOf(group);
-                this.h = i3;
-            } else {
-                i3 = 0;
-            }
-            if (i3 > 0) {
-                this.n = group.length() + i3;
-            } else {
-                int i4 = 0;
-                for (int i5 = 0; i5 < replace.length(); i5++) {
-                    if (replace.charAt(i5) == ' ') {
-                        i4++;
-                        if (i4 == 2) {
-                            this.h = i5 + 1;
-                        }
-                        if (i4 == 3) {
-                            this.n = i5 - 1;
-                        }
-                    }
-                }
-            }
-            int i6 = this.n;
-            if (i6 == 0) {
-                i6 = replace.length();
-                this.n = i6;
-            }
-            StaticLayout staticLayout = this.a;
-            int offsetForHorizontal = staticLayout.getOffsetForHorizontal(staticLayout.getLineForOffset(i6), this.a.getWidth() - 1);
-            this.r = offsetForHorizontal;
-            this.x = this.h;
-            this.y = this.n;
-            if (this.I) {
-                this.J = 1.0f;
-                this.f = 1.0f;
-                this.x = 0;
-                this.y = offsetForHorizontal;
-                this.s = 0.0f;
-                this.w = 0.0f;
-            } else if (this.M) {
-                c();
-            }
-            this.M = false;
-            this.H = getMeasuredWidth();
-        }
-        int height = this.a.getHeight() + (an.M(8.0f) << 1);
-        if (height < an.M(56.0f)) {
-            height = an.M(56.0f);
-        }
-        setMeasuredDimension(getMeasuredWidth(), height);
     }
 }

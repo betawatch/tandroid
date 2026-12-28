@@ -1,51 +1,74 @@
 // default package
 
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class lv2 implements nw3 {
+    public final /* synthetic */ byte a;
+    public String b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class lv2 extends jv2 {
-    public int d;
-    public boolean e;
-    public final /* synthetic */ byte f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lv2(byte b) {
-        super((byte) 0);
-        this.f = b;
+    public /* synthetic */ lv2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    @Override // j1f
-    public final void i0(Canvas canvas, x0f x0fVar) {
-        switch (this.f) {
-            case 0:
-                u(canvas, x0fVar, x0fVar.b(), -16777216);
-                break;
+    public static lv2 a(z68 z68Var) {
+        String str;
+        z68Var.O(2);
+        int A = z68Var.A();
+        int i = A >> 1;
+        byte b = 1;
+        int A2 = ((A & 1) << 5) | ((z68Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
+            }
+            str = "dav1";
+        }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new lv2(sb.toString(), b);
+    }
+
+    @Override // nw3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // nw3
+    public final int k(int i) {
+        return -1;
+    }
+
+    @Override // nw3
+    public final boolean l(int i) {
+        return false;
+    }
+
+    @Override // nw3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // nw3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return this.b;
+            case 3:
+                return "<" + this.b + '>';
             default:
-                u(canvas, x0fVar, x0fVar.e(), x0fVar.j);
-                break;
+                return super.toString();
         }
-    }
-
-    public final void u(Canvas canvas, x0f x0fVar, int i, int i2) {
-        r(x0fVar.k, x0fVar);
-        Paint paint = (Paint) this.a;
-        Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((gua) this.b).d;
-        if (shader != bitmapShader) {
-            paint.setShader(bitmapShader);
-        }
-        if (!this.e || this.d != i2) {
-            this.e = true;
-            this.d = i2;
-            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
-        }
-        paint.setColor(i);
-        c(canvas, x0fVar);
     }
 }

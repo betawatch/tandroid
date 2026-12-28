@@ -1,45 +1,108 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
+import android.app.Activity;
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ug implements ve {
+public final /* synthetic */ class ug implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ e c;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ ug(byte b, String str, e eVar) {
+    public /* synthetic */ ug(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = eVar;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", a03.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
+                e eVar = (e) obj2;
+                Activity activity = (Activity) obj;
+                nm.x1((pk) obj3);
+                if (eVar != null) {
+                    nm.a3(activity, eVar.getClassGuid());
                     break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
                 }
+                break;
+            case 1:
+                ((d8f) obj3).a(Integer.valueOf(((mj) obj).getValue() + (((kj) obj2).getValue() * 60)));
+                break;
+            case 2:
+                e eVar2 = (e) obj2;
+                Activity activity2 = (Activity) obj;
+                nm.x1((p00) obj3);
+                if (eVar2 != null) {
+                    nm.a3(activity2, eVar2.getClassGuid());
+                    break;
+                }
+                break;
+            case 3:
+                ps0 ps0Var = (ps0) obj3;
+                boolean[] zArr = (boolean[]) obj2;
+                pv0 pv0Var = (pv0) obj;
+                ps0Var.getClass();
+                if (!zArr[0]) {
+                    ps0Var.d = true;
+                    ps0Var.e = false;
+                    ps0Var.j();
+                    Iterator it = ps0Var.f.iterator();
+                    while (it.hasNext()) {
+                        ((Runnable) it.next()).run();
+                    }
+                    zArr[0] = true;
+                    pv0Var.a(Boolean.TRUE, Boolean.FALSE);
+                    break;
+                }
+                break;
+            case 4:
+                hx0 hx0Var = (hx0) obj3;
+                ex0 ex0Var = (ex0) obj;
+                if (!((AtomicBoolean) obj2).get()) {
+                    hx0Var.u(ex0Var, "popup_closed", new JSONObject());
+                }
+                hx0Var.g0 = null;
+                hx0Var.i0 = System.currentTimeMillis();
+                break;
+            case 5:
+                float f = ChatActivityEnterView.s9;
+                ((md) obj2).Q.remove((e02) obj);
+                ((ChatActivityEnterView) obj3).P0 = null;
+                break;
+            case 6:
+                oo6 oo6Var = (oo6) obj3;
+                boolean[] zArr2 = (boolean[]) obj;
+                if (oo6Var.i0 == ((ze) obj2)) {
+                    oo6Var.i0 = null;
+                }
+                if (!zArr2[0] && oo6Var.o()) {
+                    oo6Var.u(false);
+                    break;
+                }
+                break;
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
+                boolean[] zArr3 = (boolean[]) obj2;
+                d8f d8fVar = (d8f) obj;
+                if (!((boolean[]) obj3)[0] && !zArr3[0]) {
+                    zArr3[0] = true;
+                    d8fVar.a("USER_DECLINED");
                     break;
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
                 }
+                break;
         }
     }
 }

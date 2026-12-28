@@ -1,32 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f80 implements f68 {
+public final class f80 implements mz7 {
     public static final f80 a = new f80();
-    public static final bj4 b = bj4.c("eventTimeMs");
-    public static final bj4 c = bj4.c("eventCode");
-    public static final bj4 d = bj4.c("complianceData");
-    public static final bj4 e = bj4.c("eventUptimeMs");
-    public static final bj4 f = bj4.c("sourceExtension");
-    public static final bj4 g = bj4.c("sourceExtensionJsonProto3");
-    public static final bj4 h = bj4.c("timezoneOffsetSeconds");
-    public static final bj4 i = bj4.c("networkConnectionInfo");
-    public static final bj4 j = bj4.c("experimentIds");
+    public static final kf4 b = kf4.c("baseAddress");
+    public static final kf4 c = kf4.c("size");
+    public static final kf4 d = kf4.c("name");
+    public static final kf4 e = kf4.c("uuid");
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        cr6 cr6Var = (cr6) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.g(b, ((uc0) cr6Var).a);
-        uc0 uc0Var = (uc0) cr6Var;
-        g68Var.a(c, uc0Var.b);
-        g68Var.a(d, uc0Var.c);
-        g68Var.g(e, uc0Var.d);
-        g68Var.a(f, uc0Var.e);
-        g68Var.a(g, uc0Var.f);
-        g68Var.g(h, uc0Var.g);
-        g68Var.a(i, uc0Var.h);
-        g68Var.a(j, uc0Var.i);
+        g13 g13Var = (g13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.g(b, ((za0) g13Var).a);
+        za0 za0Var = (za0) g13Var;
+        nz7Var.g(c, za0Var.b);
+        nz7Var.a(d, za0Var.c);
+        String str = za0Var.d;
+        nz7Var.a(e, str != null ? str.getBytes(x13.a) : null);
     }
 }

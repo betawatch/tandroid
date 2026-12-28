@@ -1,102 +1,46 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class sk1 implements bqd {
-    public final /* synthetic */ tk1 a;
+public final class sk1 extends FrameLayout {
+    public final t4f a;
+    public final wie b;
+    public final int c;
+    public final int d;
+    public final xe e;
+    public final /* synthetic */ uk1 f;
 
-    public sk1(tk1 tk1Var) {
-        this.a = tk1Var;
-    }
-
-    @Override // bqd
-    public final boolean a() {
-        return this.a.N;
-    }
-
-    @Override // bqd
-    public final ColorFilter b() {
-        return fqd.p3;
-    }
-
-    @Override // bqd
-    public final Paint c(String str) {
-        return str.equals("paintDivider") ? this.a.C0 : fqd.W0(str);
-    }
-
-    @Override // bqd
-    public final fqa d() {
-        return fqd.X;
-    }
-
-    @Override // bqd
-    public final boolean e() {
-        return pwa.B0;
-    }
-
-    @Override // bqd
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // bqd
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // bqd
-    public final Drawable getDrawable(String str) {
-        tk1 tk1Var = this.a;
-        Drawable drawable = tk1Var.B0;
-        Drawable drawable2 = tk1Var.A0;
-        if (str.equals("drawableMsgIn")) {
-            return tk1Var.w0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sk1(uk1 uk1Var, Activity activity, int i, int i2, int i3, xe xeVar, wie wieVar) {
+        super(activity);
+        this.f = uk1Var;
+        this.d = i;
+        this.c = i2;
+        this.b = wieVar;
+        this.e = xeVar;
+        t4f t4fVar = new t4f(activity, i2, i3, true, new d(this, (byte) 25), new ld1((Object) this, (byte) 5), null, wieVar);
+        this.a = t4fVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        t4fVar.setClipToPadding(false);
+        t4fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
+        t4fVar.j3.r = false;
+        t4fVar.setCaptureSectionsDecoratorAllowed(true);
+        t4fVar.setOverScrollMode(0);
+        addView(t4fVar, nqh.c(-1.0f, -1));
+        t4fVar.setOnScrollListener(new rk1(this, xeVar, (byte) 0));
+        c65 c65Var = uk1Var.y.g1;
+        if (c65Var != null) {
+            c65Var.b(t4fVar);
         }
-        if (str.equals("drawableMsgInSelected")) {
-            return tk1Var.x0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return tk1Var.y0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return tk1Var.z0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(fqd.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        }
-        if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(fqd.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        }
-        bqd bqdVar = tk1Var.u0;
-        return bqdVar != null ? bqdVar.getDrawable(str) : fqd.R0(str);
     }
 
-    @Override // bqd
-    public final int h(int i) {
-        tk1 tk1Var = this.a;
-        SparseIntArray sparseIntArray = tk1Var.v0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        bqd bqdVar = tk1Var.u0;
-        return bqdVar != null ? bqdVar.h(i) : fqd.v0(null, i, false);
-    }
-
-    @Override // bqd
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override // bqd
-    public final void i(int i, int i2) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.j3.O(false);
     }
 }

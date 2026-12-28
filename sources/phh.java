@@ -1,183 +1,143 @@
 // default package
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.Looper;
-import android.os.Messenger;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.util.AtomicFile;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class phh implements ServiceConnection {
-    public byte a = 0;
-    public final Messenger b;
-    public m7b c;
-    public final ArrayDeque d;
-    public final SparseArray e;
-    public final /* synthetic */ mqh f;
-
-    public phh(mqh mqhVar) {
-        this.f = mqhVar;
-        mp9 mp9Var = new mp9(Looper.getMainLooper(), new kfh(this, (byte) 0));
-        Looper.getMainLooper();
-        this.b = new Messenger(mp9Var);
-        this.d = new ArrayDeque();
-        this.e = new SparseArray();
-    }
-
-    public final synchronized boolean a(hlh hlhVar) {
+public abstract class phh {
+    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:5|(9:7|8|(2:11|9)|12|13|(1:15)|16|17|(2:21|22)))|(4:(4:69|70|(1:72)|40)|31|32|(4:(1:35)|(1:37)|(1:39)|40)(2:42|43))|26|27|28|29|(1:(1:49))) */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0122, code lost:
+    
+        r0 = e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0123, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x011f, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x0120, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:57:? A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(Context context, String str, String str2) {
         Throwable th;
-        phh phhVar;
-        jb5 Q0;
-        mqh mqhVar;
-        Context context;
-        try {
-            try {
-                byte b = this.a;
-                byte b2 = 0;
+        int i;
+        RuntimeException runtimeException;
+        Throwable th2;
+        int a;
+        int glCreateProgram = GLES20.glCreateProgram();
+        String glGetString = GLES20.glGetString(7938);
+        int i2 = 0;
+        AtomicFile atomicFile = null;
+        if (glGetString != null && glGetString.startsWith("OpenGL ES 3.")) {
+            int[] iArr = new int[1];
+            GLES20.glGetIntegerv(34814, iArr, 0);
+            if (iArr[0] != 0) {
                 try {
-                    if (b != 0) {
-                        if (b == 1) {
-                            this.d.add(hlhVar);
-                            return true;
-                        }
-                        if (b != 2) {
-                            return false;
-                        }
-                        this.d.add(hlhVar);
-                        ((ScheduledExecutorService) this.f.c).execute(new ywg(this, (byte) 1));
-                        return true;
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    String[] strArr = {"gl-program-v1", "diamond", str, str2, "position", "normal", GLES20.glGetString(7936), GLES20.glGetString(7937), GLES20.glGetString(7938), GLES20.glGetString(35724)};
+                    for (int i3 = 0; i3 < 10; i3++) {
+                        messageDigest.update(strArr[i3].getBytes(StandardCharsets.UTF_8));
+                        messageDigest.update((byte) 0);
                     }
-                    this.d.add(hlhVar);
-                    t2h.k(this.a == 0);
-                    if (Log.isLoggable("MessengerIpcClient", 2)) {
-                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
+                    StringBuilder sb = new StringBuilder();
+                    for (byte b : messageDigest.digest()) {
+                        sb.append(Character.forDigit((b >> 4) & 15, 16));
+                        sb.append(Character.forDigit(b & 15, 16));
                     }
-                    this.a = (byte) 1;
-                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                    intent.setPackage("com.google.android.gms");
+                    File file = new File(context.getCodeCacheDir(), "gl-programs");
+                    if (file.isDirectory() || file.mkdirs()) {
+                        atomicFile = new AtomicFile(new File(file, ((Object) sb) + ".bin"));
+                    }
+                } catch (Exception unused) {
+                }
+            }
+        }
+        try {
+            if (atomicFile != null) {
+                try {
+                    if (!gmh.b(glCreateProgram, atomicFile)) {
+                        GLES30.glProgramParameteri(glCreateProgram, 33367, 1);
+                    }
+                    return glCreateProgram;
+                } catch (RuntimeException e) {
+                    runtimeException = e;
+                    i = 0;
                     try {
-                        Q0 = jb5.Q0();
-                        mqhVar = this.f;
-                        try {
-                            context = (Context) mqhVar.b;
-                            phhVar = this;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            phhVar = this;
-                        }
-                    } catch (SecurityException e) {
-                        e = e;
-                        phhVar = this;
-                    }
-                    try {
-                        try {
-                            if (Q0.X0(context, context.getClass().getName(), intent, phhVar, 1)) {
-                                ((ScheduledExecutorService) mqhVar.c).schedule(new ywg(phhVar, b2), 30L, TimeUnit.SECONDS);
-                            } else {
-                                phhVar.b("Unable to bind to service");
-                            }
-                        } catch (SecurityException e2) {
-                            e = e2;
-                            phhVar.c("Unable to bind to service", e);
-                            return true;
-                        }
-                        return true;
+                        GLES20.glDeleteProgram(glCreateProgram);
+                        throw runtimeException;
                     } catch (Throwable th3) {
-                        th = th3;
-                        th = th;
+                        th2 = th3;
+                        th = th2;
+                        if (i2 != 0) {
+                            GLES20.glDeleteShader(i2);
+                        }
+                        if (i == 0) {
+                            throw th;
+                        }
+                        GLES20.glDeleteShader(i);
                         throw th;
                     }
                 } catch (Throwable th4) {
                     th = th4;
-                    phhVar = this;
+                    i = 0;
+                    if (i2 != 0) {
+                    }
+                    if (i == 0) {
+                    }
                 }
-            } catch (Throwable th5) {
-                th = th5;
-                phhVar = this;
-                th = th;
-                throw th;
             }
-        } catch (Throwable th6) {
-            th = th6;
-        }
-    }
-
-    public final synchronized void b(String str) {
-        c(str, null);
-    }
-
-    public final synchronized void c(String str, SecurityException securityException) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
-        }
-        byte b = this.a;
-        if (b == 0) {
-            throw new IllegalStateException();
-        }
-        if (b != 1 && b != 2) {
-            if (b != 3) {
-                return;
+            GLES20.glAttachShader(glCreateProgram, a);
+            GLES20.glAttachShader(glCreateProgram, i);
+            GLES20.glBindAttribLocation(glCreateProgram, 0, "position");
+            GLES20.glBindAttribLocation(glCreateProgram, 1, "normal");
+            GLES20.glLinkProgram(glCreateProgram);
+            int[] iArr2 = new int[1];
+            GLES20.glGetProgramiv(glCreateProgram, 35714, iArr2, 0);
+            if (iArr2[0] == 0) {
+                throw new IllegalStateException(GLES20.glGetProgramInfoLog(glCreateProgram));
             }
-            this.a = (byte) 4;
-            return;
-        }
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Unbinding service");
-        }
-        this.a = (byte) 4;
-        jb5.Q0().W0((Context) this.f.b, this);
-        n60 n60Var = new n60(str, securityException);
-        ArrayDeque arrayDeque = this.d;
-        Iterator it = arrayDeque.iterator();
-        while (it.hasNext()) {
-            ((hlh) it.next()).c(n60Var);
-        }
-        arrayDeque.clear();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.e;
-            if (i >= sparseArray.size()) {
-                sparseArray.clear();
-                return;
-            } else {
-                ((hlh) sparseArray.valueAt(i)).c(n60Var);
-                i++;
+            if (atomicFile != null) {
+                gmh.c(glCreateProgram, atomicFile);
+            }
+            if (a != 0) {
+                GLES20.glDeleteShader(a);
+            }
+            if (i != 0) {
+                GLES20.glDeleteShader(i);
+            }
+            return glCreateProgram;
+        } catch (RuntimeException e2) {
+            e = e2;
+            i2 = a;
+            runtimeException = e;
+            GLES20.glDeleteProgram(glCreateProgram);
+            throw runtimeException;
+        } catch (Throwable th5) {
+            th2 = th5;
+            i2 = a;
+            th = th2;
+            if (i2 != 0) {
+            }
+            if (i == 0) {
             }
         }
-    }
-
-    public final synchronized void d() {
-        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
-            if (Log.isLoggable("MessengerIpcClient", 2)) {
-                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
-            }
-            this.a = (byte) 3;
-            jb5.Q0().W0((Context) this.f.b, this);
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service connected");
-        }
-        ((ScheduledExecutorService) this.f.c).execute(new dwf(this, iBinder, (byte) 19));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("MessengerIpcClient", 2)) {
-            Log.v("MessengerIpcClient", "Service disconnected");
-        }
-        ((ScheduledExecutorService) this.f.c).execute(new ywg(this, (byte) 2));
+        a = gmh.a(35633, str);
+        i = gmh.a(35632, str2);
     }
 }

@@ -1,68 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 x74, still in use, count: 1, list:
+  (r4v1 x74) from 0x0033: FILLED_NEW_ARRAY (r1v1 x74), (r0v0 x74), (r5v1 x74), (r4v1 x74) A[WRAPPED] (LINE:52) elemType: x74
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class x74 {
+    b(1),
+    c(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(3),
+    d(2);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class x74 extends FrameLayout implements ypd {
-    public int a;
-    public boolean b;
-    public final FrameLayout c;
-    public final /* synthetic */ i94 d;
+    public static final x74[] e;
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x74(i94 i94Var, Context context) {
-        super(context);
-        this.d = i94Var;
-        grd grdVar = hrd.a;
-        ip ipVar = new ip(getContext(), false, false, false);
-        ipVar.b(0.3f, 250L, c93.h);
-        ipVar.setTextSize(an.M(14.0f));
-        ipVar.setTypeface(an.o());
-        int i = fqd.Bi;
-        bqd bqdVar = i94Var.d2;
-        hrd.U(ipVar, i, bqdVar);
-        ipVar.setGravity(17);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setBackground(xpd.e(i94Var.x(fqd.xi), 8.0f));
-        frameLayout.addView(ipVar, hyg.e(-1, -2, 17));
-        addView(frameLayout, hyg.c(-1.0f, -1));
-        n09 n09Var = new n09(bqdVar, getContext(), false);
-        n09Var.setIcon(R.raw.unlock_icon);
-        addView(n09Var, hyg.c(-1.0f, -1));
+    static {
+        x74 x74Var = b;
+        x74 x74Var2 = c;
+        x74 x74Var3 = d;
+        e = new x74[]{x74Var2, x74Var, x74Var3, r4};
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(an.M(6.0f), an.M(11.0f), an.M(6.0f), an.M(11.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + an.M(44.0f), TLObject.FLAG_30));
+    /* JADX WARN: Multi-variable type inference failed */
+    public x74(int i) {
+        this.a = i;
     }
 
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            int x = this.d.x(fqd.xi);
-            FrameLayout frameLayout = this.c;
-            if (frameLayout != null && (x != this.a || this.b != fqd.I.o())) {
-                this.b = fqd.I.o();
-                this.a = x;
-                fqd.G1(frameLayout.getBackground(), x, false);
-                fqd.G1(frameLayout.getBackground(), xpd.b(x), true);
-                frameLayout.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
+    public static x74 valueOf(String str) {
+        return (x74) Enum.valueOf(x74.class, str);
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    public static x74[] values() {
+        return (x74[]) f.clone();
     }
 }

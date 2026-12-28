@@ -1,39 +1,23 @@
 // default package
 
-import android.content.Context;
-import androidx.media3.effect.SingleInputVideoGraph$Factory;
-import java.util.concurrent.Executor;
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mw7 implements cje {
-    public final /* synthetic */ byte a;
-    public final sie b;
+public final class mw7 extends uw7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
-    public mw7() {
-        this.a = (byte) 1;
-        this.b = new rv8();
-    }
-
-    @Override // cje
-    public final eje a(Context context, kq2 kq2Var, dje djeVar, Executor executor, long j, boolean z) {
-        byte b = this.a;
-        sie sieVar = this.b;
-        switch (b) {
-            case 0:
-                return new nw7(context, (oj3) sieVar, kq2Var, djeVar, executor, z);
-            default:
-                try {
-                    return ((cje) SingleInputVideoGraph$Factory.class.getConstructor(sie.class).newInstance((rv8) sieVar)).a(context, kq2Var, djeVar, executor, j, z);
-                } catch (Exception e) {
-                    pfa.r(e);
-                    return null;
-                }
+    @Override // uw7
+    public final void b(h51 h51Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) h51Var.c;
+        if (i >= 34) {
+            bw7.d(builder, bw7.b(cw7.a(bw7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            bw7.d(builder, bw7.b(bw7.a(), this.e, this.f));
         }
-    }
-
-    public mw7(oj3 oj3Var) {
-        this.a = (byte) 0;
-        this.b = oj3Var;
     }
 }

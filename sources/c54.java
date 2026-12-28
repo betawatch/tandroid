@@ -1,29 +1,47 @@
 // default package
 
-import android.view.View;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class c54 extends dbe {
-    public final /* synthetic */ d54 e;
+public final class c54 {
+    public final ArrayList a = new ArrayList();
+    public final /* synthetic */ t54 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c54(d54 d54Var, String str) {
-        super(str, (xod) null);
-        this.e = d54Var;
+    public c54(t54 t54Var) {
+        this.b = t54Var;
     }
 
-    @Override // dbe, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        d54 d54Var = this.e;
-        h54 h54Var = d54Var.y;
-        Pattern pattern = h54.O1;
-        wp7 w1 = wp7.w1(h54Var.a);
-        String url = getURL();
-        h54 h54Var2 = d54Var.y;
-        w1.O3(url, h54Var2.l1, 1, null);
-        h54Var2.C0();
-        h54Var2.dismiss();
+    public final void a(String str, boolean z) {
+        t54 t54Var = this.b;
+        int i = t54Var.g1;
+        String o = ss6.o("gif_search_", str, "_");
+        if (z && t54Var.p0.containsKey(o)) {
+            return;
+        }
+        String str2 = str;
+        ik1 ik1Var = new ik1((Object) this, (Object) str2, z, (Object) o, (byte) 5);
+        ArrayList arrayList = this.a;
+        if (z) {
+            arrayList.add(o);
+            xl7.b0(i).O(o, ik1Var);
+            return;
+        }
+        gj7 w1 = gj7.w1(i);
+        TLObject g2 = w1.g2(w1.u3);
+        if (g2 instanceof qzc) {
+            arrayList.add(o);
+            wyd wydVar = new wyd();
+            if (str2 == null) {
+                str2 = "";
+            }
+            wydVar.query = str2;
+            wydVar.bot = w1.u1((qzc) g2);
+            wydVar.offset = "";
+            wydVar.peer = new x5c();
+            ConnectionsManager.getInstance(i).sendRequest(wydVar, ik1Var, 2);
+        }
     }
 }

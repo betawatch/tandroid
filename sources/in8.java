@@ -1,529 +1,1012 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.graphics.Paint;
-import android.net.Uri;
-import android.provider.ContactsContract;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.text.DateFormat;
+import java.text.NumberFormat;
+import java.util.Calendar;
+import java.util.Currency;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Map;
+import java.util.SimpleTimeZone;
+import java.util.TimeZone;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class in8 extends d01 {
-    public static final /* synthetic */ int H1 = 0;
-    public final int A1;
-    public final int B1;
-    public final boolean C1;
-    public w52 D1;
-    public final ArrayList E1;
-    public final ArrayList F1;
-    public final TLRPC.TL_userContact_old2 G1;
-    public final yo4 k1;
-    public final bn8 l1;
-    public final LinearLayout m1;
-    public final cn8 n1;
-    public final View o1;
-    public final View p1;
-    public final TextView q1;
-    public final e r1;
-    public boolean s1;
-    public final Paint t1;
-    public int u1;
-    public AnimatorSet v1;
-    public AnimatorSet w1;
-    public final int x1;
-    public final int y1;
-    public final int z1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class in8 {
+    public static final Pattern e = Pattern.compile("^(?:([A-Za-z0-9_-]{1,24})\\.lproj/)?(icon|logo|strip|thumbnail|background|footer)(@[23]x)?\\.png$");
+    public static final Pattern f = Pattern.compile("^([A-Za-z0-9_-]{1,24})\\.lproj/pass\\.strings$");
+    public static final Pattern g = Pattern.compile("^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2})(?::(\\d{2}))?(?:\\.\\d{1,9})?)?\\s*(Z|[+-]\\d{2}(?::?\\d{2})?)?$");
+    public static final Pattern h = Pattern.compile("^rgba?\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*(?:,\\s*[0-9.]+\\s*)?\\)$");
+    public final String a;
+    public final float b;
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x01ef  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x025d  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x02f4  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x02fc  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0265  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0162  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x017a  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0167  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0135  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public in8(e eVar, xz2 xz2Var, TLRPC.User user, Uri uri, File file, String str, String str2, String str3, final bqd bqdVar) {
-        super(1, bqdVar, (Context) eVar.getParentActivity(), false);
-        ArrayList g2;
-        ArrayList<TLRPC.RestrictionReason> arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        int i;
-        final int i2;
-        this.t1 = new Paint(1);
-        this.E1 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        this.F1 = arrayList4;
-        String str4 = str2;
-        String str5 = str3;
-        String m = a03.m(0, str4, str5);
-        ArrayList arrayList5 = new ArrayList();
-        if (uri != null) {
-            g2 = an.g2(uri, this.a, false, arrayList5, m);
-        } else if (file != null) {
-            g2 = an.g2(Uri.fromFile(file), this.a, false, arrayList5, m);
-            file.delete();
-            this.C1 = true;
-        } else {
-            if (str != null) {
-                zm zmVar = new zm();
-                zmVar.c = 0;
-                String concat = "TEL;MOBILE:+".concat(str);
-                zmVar.b = concat;
-                zmVar.a.add(concat);
-                arrayList4.add(zmVar);
-                this.C1 = true;
-            } else {
-                String str6 = xz2Var.b;
-                if (str6 != null) {
-                    g2 = an.g2(Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, str6), this.a, true, arrayList5, m);
-                } else {
-                    zm zmVar2 = new zm();
-                    zmVar2.c = 0;
-                    String str7 = "TEL;MOBILE:+" + xz2Var.m.phone;
-                    zmVar2.b = str7;
-                    zmVar2.a.add(str7);
-                    arrayList4.add(zmVar2);
-                }
-            }
-            g2 = null;
+    public in8(String str, float f2) {
+        this.a = str == null ? "en" : str.toLowerCase(Locale.ROOT);
+        this.b = f2;
+    }
+
+    public static String a(String str) {
+        if (str == null) {
+            return null;
         }
-        TLRPC.User user2 = (user != null || xz2Var == null) ? user : xz2Var.m;
-        if (g2 != null) {
-            for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                zm zmVar3 = (zm) arrayList5.get(i3);
-                if (zmVar3.c == 0) {
-                    int i4 = 0;
-                    while (true) {
-                        int size = this.F1.size();
-                        ArrayList arrayList6 = this.F1;
-                        if (i4 >= size) {
-                            arrayList6.add(zmVar3);
-                            break;
-                        } else {
-                            if (((zm) arrayList6.get(i4)).c(false).equals(zmVar3.c(false))) {
-                                zmVar3.d = false;
-                                break;
-                            }
-                            i4++;
+        return str.length() > 512 ? str.substring(0, 512) : str;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static bn8 e(File file, String str, float f2) {
+        int i;
+        int i2;
+        int i3;
+        JSONObject jSONObject;
+        int i4;
+        int i5;
+        e1g egiVar;
+        ah0 ah0Var;
+        int i6;
+        String str2;
+        int i7;
+        int i8;
+        int i9;
+        if (!file.isFile()) {
+            throw new hn8("no file");
+        }
+        if (file.length() > 2097152) {
+            throw new hn8("archive too large");
+        }
+        in8 in8Var = new in8(str, f2);
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            try {
+                in8Var.h(bufferedInputStream);
+                bufferedInputStream.close();
+                HashMap hashMap = in8Var.c;
+                byte[] bArr = (byte[]) hashMap.get("pass.json");
+                if (bArr == null) {
+                    throw new hn8("no pass.json");
+                }
+                Iterator it = hashMap.keySet().iterator();
+                String str3 = null;
+                int i10 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                String str4 = null;
+                while (true) {
+                    i = 0;
+                    i2 = 1;
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    String str5 = (String) it.next();
+                    Matcher matcher = f.matcher(str5);
+                    if (matcher.matches()) {
+                        String replace = matcher.group(1).toLowerCase(Locale.ROOT).replace('_', '-');
+                        String str6 = in8Var.a;
+                        if (!replace.equals(str6)) {
+                            StringBuilder sb = new StringBuilder();
+                            sb.append(str6);
+                            sb.append("-");
+                            i = replace.startsWith(sb.toString()) ? 1 : replace.equals("en") ? 2 : replace.startsWith("en-") ? 3 : 4;
+                        }
+                        if (i < i10) {
+                            str4 = str5;
+                            i10 = i;
                         }
                     }
-                } else {
-                    this.E1.add(zmVar3);
                 }
-            }
-            if (!g2.isEmpty()) {
-                TLRPC.User user3 = (TLRPC.User) g2.get(0);
-                arrayList = user3.restriction_reason;
-                if (TextUtils.isEmpty(str4)) {
-                    String str8 = user3.first_name;
-                    str5 = user3.last_name;
-                    str4 = str8;
-                }
-                TLRPC.TL_userContact_old2 tL_userContact_old2 = new TLRPC.TL_userContact_old2();
-                this.G1 = tL_userContact_old2;
-                if (user2 == null) {
-                    tL_userContact_old2.id = user2.id;
-                    tL_userContact_old2.access_hash = user2.access_hash;
-                    tL_userContact_old2.photo = user2.photo;
-                    tL_userContact_old2.status = user2.status;
-                    tL_userContact_old2.first_name = user2.first_name;
-                    tL_userContact_old2.last_name = user2.last_name;
-                    tL_userContact_old2.phone = user2.phone;
-                    if (arrayList != null) {
-                        tL_userContact_old2.restriction_reason = arrayList;
-                    }
-                } else {
-                    tL_userContact_old2.first_name = str4;
-                    tL_userContact_old2.last_name = str5;
-                }
-                this.r1 = eVar;
-                final Activity parentActivity = eVar.getParentActivity();
-                arrayList2 = this.E1;
-                this.x1 = 1;
-                arrayList3 = this.F1;
-                if (arrayList3.size() <= 1 || !arrayList2.isEmpty()) {
-                    if (arrayList3.isEmpty()) {
-                        int i5 = this.x1;
-                        this.y1 = i5;
-                        int size2 = arrayList3.size() + i5;
-                        this.x1 = size2;
-                        this.z1 = size2;
+                int i11 = 2048;
+                if (str4 != null) {
+                    byte[] bArr2 = (byte[]) hashMap.get(str4);
+                    if (bArr2.length >= 2 && (bArr2[0] & 255) == 255 && (bArr2[1] & 255) == 254) {
+                        str2 = new String(bArr2, 2, bArr2.length - 2, Charset.forName("UTF-16LE"));
+                    } else if (bArr2.length >= 2 && (bArr2[0] & 255) == 254 && (bArr2[1] & 255) == 255) {
+                        str2 = new String(bArr2, 2, bArr2.length - 2, Charset.forName("UTF-16BE"));
+                    } else if (bArr2.length >= 2 && bArr2[1] == 0) {
+                        str2 = new String(bArr2, Charset.forName("UTF-16LE"));
+                    } else if (bArr2.length < 2 || bArr2[0] != 0) {
+                        str2 = new String(bArr2, StandardCharsets.UTF_8);
+                        if (str2.length() > 0 && str2.charAt(0) == 65279) {
+                            str2 = str2.substring(1);
+                        }
                     } else {
-                        this.y1 = -1;
-                        this.z1 = -1;
+                        str2 = new String(bArr2, Charset.forName("UTF-16BE"));
                     }
-                    if (arrayList2.isEmpty()) {
-                        int i6 = this.x1;
-                        this.A1 = i6;
-                        int size3 = arrayList2.size() + i6;
-                        this.x1 = size3;
-                        this.B1 = size3;
-                    } else {
-                        this.A1 = -1;
-                        this.B1 = -1;
-                    }
-                } else {
-                    this.y1 = -1;
-                    this.z1 = -1;
-                    this.A1 = -1;
-                    this.B1 = -1;
-                }
-                an8 an8Var = new an8(this, parentActivity, parentActivity);
-                an8Var.setWillNotDraw(false);
-                this.b = an8Var;
-                this.w0 = false;
-                this.x0 = false;
-                this.k1 = new yo4((Object) this, (byte) 26);
-                bn8 bn8Var = new bn8(this, parentActivity);
-                this.l1 = bn8Var;
-                bn8Var.setClipToPadding(false);
-                bn8Var.setVerticalScrollBarEnabled(false);
-                an8Var.addView(bn8Var, hyg.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 77.0f));
-                LinearLayout linearLayout = new LinearLayout(parentActivity);
-                this.m1 = linearLayout;
-                linearLayout.setOrientation(1);
-                bn8Var.addView(linearLayout, hyg.x(-1, -1, 51));
-                bn8Var.setOnScrollChangeListener(new ym8(this));
-                i = this.x1;
-                for (i2 = 0; i2 < i; i2++) {
-                    ViewGroup E = this.k1.E(parentActivity, i2);
-                    this.m1.addView(E, hyg.o(-1, -2));
-                    if ((i2 >= this.y1 && i2 < this.z1) || (i2 >= this.A1 && i2 < this.B1)) {
-                        E.setBackgroundDrawable(fqd.L0(false));
-                        E.setOnClickListener(new vf((Object) this, i2, (Object) E, (byte) 12));
-                        E.setOnLongClickListener(new View.OnLongClickListener() { // from class: zm8
-                            @Override // android.view.View.OnLongClickListener
-                            public final boolean onLongClick(View view) {
-                                zm zmVar4;
-                                in8 in8Var = in8.this;
-                                int i7 = i2;
-                                bqd bqdVar2 = bqdVar;
-                                Activity activity = parentActivity;
-                                int i8 = in8Var.y1;
-                                if (i7 < i8 || i7 >= in8Var.z1) {
-                                    int i9 = in8Var.A1;
-                                    zmVar4 = (i7 < i9 || i7 >= in8Var.B1) ? null : (zm) in8Var.E1.get(i7 - i9);
-                                } else {
-                                    zmVar4 = (zm) in8Var.F1.get(i7 - i8);
+                    int length = str2.length();
+                    StringBuilder sb2 = new StringBuilder();
+                    StringBuilder sb3 = new StringBuilder();
+                    int i12 = 0;
+                    while (i12 < length) {
+                        HashMap hashMap2 = in8Var.d;
+                        if (hashMap2.size() < i11) {
+                            char charAt = str2.charAt(i12);
+                            if (charAt == '/' && (i9 = i12 + 1) < length && str2.charAt(i9) == '*') {
+                                int indexOf = str2.indexOf("*/", i12 + 2);
+                                if (indexOf >= 0) {
+                                    i7 = indexOf + 2;
+                                    i12 = i7;
                                 }
-                                if (zmVar4 == null) {
-                                    return false;
+                            } else if (charAt == '/' && (i8 = i12 + 1) < length && str2.charAt(i8) == '/') {
+                                int indexOf2 = str2.indexOf(10, i12 + 2);
+                                if (indexOf2 >= 0) {
+                                    i7 = indexOf2 + 1;
+                                    i12 = i7;
                                 }
-                                ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", zmVar4.c(false)));
-                                if (w51.a(in8Var.r1)) {
-                                    if (zmVar4.c == 3) {
-                                        new w51((FrameLayout) in8Var.b, bqdVar2).k(false).j();
-                                        return true;
+                            } else if (charAt == '\"') {
+                                int i13 = i(i12, TLObject.FLAG_12, str2, sb2);
+                                if (i13 >= 0) {
+                                    i12 = i13;
+                                    while (i12 < str2.length() && Character.isWhitespace(str2.charAt(i12))) {
+                                        i12++;
                                     }
-                                    h51 h51Var = new h51(activity, bqdVar2);
-                                    int i10 = zmVar4.c;
-                                    nj6 nj6Var = h51Var.b;
-                                    if (i10 == 0) {
-                                        nj6Var.setText(oo6.M0(2131746860, null));
-                                        h51Var.a.setImageResource(R.drawable.msg_calls);
-                                    } else if (i10 == 1) {
-                                        nj6Var.setText(oo6.M0(2131751126, null));
-                                        h51Var.a.setImageResource(R.drawable.msg_mention);
-                                    } else {
-                                        nj6Var.setText(oo6.M0(2131743643, null));
-                                        h51Var.a.setImageResource(R.drawable.msg_info);
-                                    }
-                                    if (an.H3()) {
-                                        p51.f((FrameLayout) in8Var.b, h51Var, 1500).j();
+                                    if (i12 < length && str2.charAt(i12) == '=') {
+                                        do {
+                                            i12++;
+                                            if (i12 >= str2.length()) {
+                                                break;
+                                            }
+                                        } while (Character.isWhitespace(str2.charAt(i12)));
+                                        if (i12 < length && str2.charAt(i12) == '\"') {
+                                            i7 = i(i12, TLObject.FLAG_13, str2, sb3);
+                                            if (i7 >= 0) {
+                                                hashMap2.put(sb2.toString(), sb3.toString());
+                                                i12 = i7;
+                                            }
+                                        }
                                     }
                                 }
-                                return true;
+                            } else {
+                                i12++;
                             }
-                        });
+                            i11 = 2048;
+                        }
                     }
                 }
-                cn8 cn8Var = new cn8(this, parentActivity);
-                this.n1 = cn8Var;
-                hrd.h(fqd.b5, bqdVar, cn8Var);
-                cn8Var.setBackButtonImage(R.drawable.ic_ab_back);
-                int i7 = fqd.d5;
-                hrd.l(cn8Var, 1, i7, bqdVar);
-                hrd.l(cn8Var, 3, fqd.C5, bqdVar);
-                hrd.l(cn8Var, 5, i7, bqdVar);
-                cn8Var.setOccupyStatusBar(false);
-                cn8Var.setAlpha(0.0f);
-                if (this.C1) {
-                    cn8Var.setTitle(oo6.M0(2131745016, null));
-                } else {
-                    cn8Var.setTitle(oo6.M0(2131754442, null));
+                try {
+                    JSONObject g2 = g(bArr);
+                    bn8 bn8Var = new bn8();
+                    byte[] bArr3 = (byte[]) hashMap.get("manifest.json");
+                    if (bArr3 != null) {
+                        try {
+                            JSONObject g3 = g(bArr3);
+                            MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
+                            for (Map.Entry entry : hashMap.entrySet()) {
+                                if (!"manifest.json".equals(entry.getKey())) {
+                                    String optString = g3.optString((String) entry.getKey(), str3);
+                                    if (optString == null) {
+                                        break;
+                                    }
+                                    messageDigest.reset();
+                                    byte[] digest = messageDigest.digest((byte[]) entry.getValue());
+                                    StringBuilder sb4 = new StringBuilder(digest.length << i2);
+                                    for (byte b : digest) {
+                                        sb4.append(Character.forDigit((b >> 4) & 15, 16));
+                                        sb4.append(Character.forDigit(b & 15, 16));
+                                    }
+                                    if (!optString.equalsIgnoreCase(sb4.toString())) {
+                                        break;
+                                    }
+                                    str3 = null;
+                                    i2 = 1;
+                                }
+                            }
+                        } catch (Exception unused) {
+                        }
+                    }
+                    in8Var.j("organizationName", g2);
+                    in8Var.j("description", g2);
+                    bn8Var.e = in8Var.j("logoText", g2);
+                    g2.optBoolean("voided", false);
+                    bn8Var.b = f(-1, g2.optString("backgroundColor", null));
+                    bn8Var.c = f(-16777216, g2.optString("foregroundColor", null));
+                    bn8Var.d = f((bn8Var.c & 16777215) | (-1728053248), g2.optString("labelColor", null));
+                    String[] strArr = {"boardingPass", "eventTicket", "coupon", "storeCard", "generic"};
+                    int[] iArr = {1, 2, 3, 4, 0};
+                    int i14 = 0;
+                    JSONObject jSONObject2 = null;
+                    while (true) {
+                        if (i14 >= 5) {
+                            break;
+                        }
+                        jSONObject2 = g2.optJSONObject(strArr[i14]);
+                        if (jSONObject2 != null) {
+                            bn8Var.a = iArr[i14];
+                            break;
+                        }
+                        i14++;
+                    }
+                    if (jSONObject2 == null) {
+                        throw new hn8("no pass style");
+                    }
+                    jSONObject2.optString("transitType", null);
+                    bn8Var.f = in8Var.b(jSONObject2.optJSONArray("headerFields"));
+                    bn8Var.g = in8Var.b(jSONObject2.optJSONArray("primaryFields"));
+                    bn8Var.h = in8Var.b(jSONObject2.optJSONArray("secondaryFields"));
+                    bn8Var.i = in8Var.b(jSONObject2.optJSONArray("auxiliaryFields"));
+                    in8Var.b(jSONObject2.optJSONArray("backFields"));
+                    bn8Var.j = in8Var.c(yv7.p2, "icon");
+                    bn8Var.k = in8Var.c(480, "logo");
+                    bn8Var.l = in8Var.c(1200, "strip");
+                    bn8Var.m = in8Var.c(360, "thumbnail");
+                    bn8Var.n = in8Var.c(480, "background");
+                    bn8Var.o = in8Var.c(1200, "footer");
+                    String str7 = "ISO-8859-1";
+                    JSONArray optJSONArray = g2.optJSONArray("barcodes");
+                    if (optJSONArray != null) {
+                        int i15 = 0;
+                        jSONObject = null;
+                        while (true) {
+                            i3 = i;
+                            if (i15 < Math.min(optJSONArray.length(), 8) && jSONObject == null) {
+                                JSONObject optJSONObject = optJSONArray.optJSONObject(i15);
+                                if (optJSONObject != null) {
+                                    String optString2 = optJSONObject.optString("format", "");
+                                    optString2.getClass();
+                                    switch (optString2.hashCode()) {
+                                        case -714226307:
+                                            if (optString2.equals("PKBarcodeFormatQR")) {
+                                                i6 = i3;
+                                                break;
+                                            }
+                                            i6 = -1;
+                                            break;
+                                        case -649575634:
+                                            if (optString2.equals("PKBarcodeFormatCode128")) {
+                                                i6 = 1;
+                                                break;
+                                            }
+                                            i6 = -1;
+                                            break;
+                                        case -261397443:
+                                            if (optString2.equals("PKBarcodeFormatAztec")) {
+                                                i6 = 2;
+                                                break;
+                                            }
+                                            i6 = -1;
+                                            break;
+                                        case 864762020:
+                                            if (optString2.equals("PKBarcodeFormatPDF417")) {
+                                                i6 = 3;
+                                                break;
+                                            }
+                                            i6 = -1;
+                                            break;
+                                        default:
+                                            i6 = -1;
+                                            break;
+                                    }
+                                    switch (i6) {
+                                        case 0:
+                                        case 1:
+                                        case 2:
+                                        case 3:
+                                            jSONObject = optJSONObject;
+                                            break;
+                                    }
+                                }
+                                i15++;
+                                i = i3;
+                            }
+                        }
+                    } else {
+                        i3 = 0;
+                        jSONObject = null;
+                    }
+                    if (jSONObject == null) {
+                        jSONObject = g2.optJSONObject("barcode");
+                    }
+                    if (jSONObject != null) {
+                        String optString3 = jSONObject.optString("format", "");
+                        optString3.getClass();
+                        switch (optString3.hashCode()) {
+                            case -714226307:
+                                if (optString3.equals("PKBarcodeFormatQR")) {
+                                    i4 = i3;
+                                    break;
+                                }
+                                i4 = -1;
+                                break;
+                            case -649575634:
+                                if (optString3.equals("PKBarcodeFormatCode128")) {
+                                    i4 = 1;
+                                    break;
+                                }
+                                i4 = -1;
+                                break;
+                            case -261397443:
+                                if (optString3.equals("PKBarcodeFormatAztec")) {
+                                    i4 = 2;
+                                    break;
+                                }
+                                i4 = -1;
+                                break;
+                            case 864762020:
+                                if (optString3.equals("PKBarcodeFormatPDF417")) {
+                                    i4 = 3;
+                                    break;
+                                }
+                                i4 = -1;
+                                break;
+                            default:
+                                i4 = -1;
+                                break;
+                        }
+                        switch (i4) {
+                            case 0:
+                                i5 = 1;
+                                break;
+                            case 1:
+                                i5 = 4;
+                                break;
+                            case 2:
+                                i5 = 3;
+                                break;
+                            case 3:
+                                i5 = 2;
+                                break;
+                            default:
+                                i5 = i3;
+                                break;
+                        }
+                        String optString4 = jSONObject.optString("message", null);
+                        if (i5 != 0 && !TextUtils.isEmpty(optString4) && optString4.length() <= 2048) {
+                            String optString5 = jSONObject.optString("messageEncoding", "iso-8859-1");
+                            try {
+                                if (Charset.isSupported(optString5)) {
+                                    str7 = optString5;
+                                }
+                            } catch (Exception unused2) {
+                            }
+                            EnumMap enumMap = new EnumMap(n64.class);
+                            enumMap.put((EnumMap) n64.c, (n64) Integer.valueOf(i3));
+                            n64 n64Var = n64.b;
+                            enumMap.put((EnumMap) n64Var, (n64) str7);
+                            if (i5 == 1) {
+                                egiVar = new egi((byte) 25);
+                                enumMap.put((EnumMap) n64.a, (n64) "M");
+                                ah0Var = ah0.d;
+                            } else if (i5 == 2) {
+                                egiVar = new kl2((byte) 24);
+                                ah0Var = ah0.c;
+                            } else if (i5 != 3) {
+                                egiVar = new ql2();
+                                enumMap.remove(n64Var);
+                                ah0Var = ah0.b;
+                            } else {
+                                egiVar = new k1i((byte) 14);
+                                ah0Var = ah0.a;
+                            }
+                            try {
+                                ol0 L0 = egiVar.L0(optString4, ah0Var, enumMap);
+                                int i16 = L0.a;
+                                int i17 = L0.b;
+                                if (i16 > 0 && i17 > 0 && i16 <= 1024 && i17 <= 1024) {
+                                    Bitmap createBitmap = Bitmap.createBitmap(i16, i17, Bitmap.Config.ALPHA_8);
+                                    int rowBytes = createBitmap.getRowBytes();
+                                    byte[] bArr4 = new byte[rowBytes * i17];
+                                    for (int i18 = i3; i18 < i17; i18++) {
+                                        for (int i19 = i3; i19 < i16; i19++) {
+                                            if (L0.b(i19, i18)) {
+                                                bArr4[(i18 * rowBytes) + i19] = -1;
+                                            }
+                                        }
+                                    }
+                                    createBitmap.copyPixelsFromBuffer(ByteBuffer.wrap(bArr4));
+                                    bn8Var.q = createBitmap;
+                                    bn8Var.p = i5;
+                                    bn8Var.r = a(jSONObject.optString("altText", null));
+                                }
+                            } catch (Throwable th) {
+                                tg4.g(th, true);
+                            }
+                        }
+                    }
+                    hashMap.clear();
+                    return bn8Var;
+                } catch (hn8 e2) {
+                    throw e2;
+                } catch (Exception unused3) {
+                    throw new hn8("bad pass.json");
                 }
-                this.b.addView(cn8Var, hyg.c(-2.0f, -1));
-                cn8Var.setActionBarMenuOnItemClick(new dn8(this));
-                View view = new View(parentActivity);
-                this.o1 = view;
-                view.setAlpha(0.0f);
-                int i8 = fqd.P5;
-                hrd.h(i8, bqdVar, view);
-                this.b.addView(view, hyg.c(1.0f, -1));
-                View view2 = new View(parentActivity);
-                this.p1 = view2;
-                hrd.h(i8, bqdVar, view2);
-                view2.setAlpha(0.0f);
-                this.b.addView(view2, hyg.d(-1, 1.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
-                TextView textView = new TextView(parentActivity);
-                this.q1 = textView;
-                textView.setPadding(an.M(34.0f), 0, an.M(34.0f), 0);
-                textView.setGravity(17);
-                textView.setTextColor(fqd.u0(fqd.Bi, this.K0));
-                textView.setTextSize(1, 14.0f);
-                if (this.C1) {
-                    textView.setText(oo6.M0(2131745016, null));
-                } else {
-                    textView.setText(oo6.M0(2131754442, null));
-                }
-                textView.setTypeface(an.o());
-                int M = an.M(8.0f);
-                int i9 = fqd.xi;
-                int u0 = fqd.u0(i9, this.K0);
-                int i10 = fqd.zi;
-                int u02 = fqd.u0(i10, this.K0);
-                f3a h0 = fqd.h0(M, M, M, M, u0, u02, u02);
-                drd M2 = hrd.M(i9);
-                drd M3 = hrd.M(i10);
-                textView.setBackground(h0);
-                hrd.j(textView, h0, M2, M3, bqdVar);
-                an8Var.addView(textView, hyg.d(-1, 48.0f, 83, 14.0f, 14.0f, 14.0f, 14.0f));
-                textView.setOnClickListener(new h46(this, bqdVar, (byte) 23));
+            } finally {
             }
+        } catch (IOException e3) {
+            throw new hn8("bad archive: " + e3.getMessage());
         }
-        arrayList = null;
-        TLRPC.TL_userContact_old2 tL_userContact_old22 = new TLRPC.TL_userContact_old2();
-        this.G1 = tL_userContact_old22;
-        if (user2 == null) {
-        }
-        this.r1 = eVar;
-        final Activity parentActivity2 = eVar.getParentActivity();
-        arrayList2 = this.E1;
-        this.x1 = 1;
-        arrayList3 = this.F1;
-        if (arrayList3.size() <= 1) {
-        }
-        if (arrayList3.isEmpty()) {
-        }
-        if (arrayList2.isEmpty()) {
-        }
-        an8 an8Var2 = new an8(this, parentActivity2, parentActivity2);
-        an8Var2.setWillNotDraw(false);
-        this.b = an8Var2;
-        this.w0 = false;
-        this.x0 = false;
-        this.k1 = new yo4((Object) this, (byte) 26);
-        bn8 bn8Var2 = new bn8(this, parentActivity2);
-        this.l1 = bn8Var2;
-        bn8Var2.setClipToPadding(false);
-        bn8Var2.setVerticalScrollBarEnabled(false);
-        an8Var2.addView(bn8Var2, hyg.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 77.0f));
-        LinearLayout linearLayout2 = new LinearLayout(parentActivity2);
-        this.m1 = linearLayout2;
-        linearLayout2.setOrientation(1);
-        bn8Var2.addView(linearLayout2, hyg.x(-1, -1, 51));
-        bn8Var2.setOnScrollChangeListener(new ym8(this));
-        i = this.x1;
-        while (i2 < i) {
-        }
-        cn8 cn8Var2 = new cn8(this, parentActivity2);
-        this.n1 = cn8Var2;
-        hrd.h(fqd.b5, bqdVar, cn8Var2);
-        cn8Var2.setBackButtonImage(R.drawable.ic_ab_back);
-        int i72 = fqd.d5;
-        hrd.l(cn8Var2, 1, i72, bqdVar);
-        hrd.l(cn8Var2, 3, fqd.C5, bqdVar);
-        hrd.l(cn8Var2, 5, i72, bqdVar);
-        cn8Var2.setOccupyStatusBar(false);
-        cn8Var2.setAlpha(0.0f);
-        if (this.C1) {
-        }
-        this.b.addView(cn8Var2, hyg.c(-2.0f, -1));
-        cn8Var2.setActionBarMenuOnItemClick(new dn8(this));
-        View view3 = new View(parentActivity2);
-        this.o1 = view3;
-        view3.setAlpha(0.0f);
-        int i82 = fqd.P5;
-        hrd.h(i82, bqdVar, view3);
-        this.b.addView(view3, hyg.c(1.0f, -1));
-        View view22 = new View(parentActivity2);
-        this.p1 = view22;
-        hrd.h(i82, bqdVar, view22);
-        view22.setAlpha(0.0f);
-        this.b.addView(view22, hyg.d(-1, 1.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
-        TextView textView2 = new TextView(parentActivity2);
-        this.q1 = textView2;
-        textView2.setPadding(an.M(34.0f), 0, an.M(34.0f), 0);
-        textView2.setGravity(17);
-        textView2.setTextColor(fqd.u0(fqd.Bi, this.K0));
-        textView2.setTextSize(1, 14.0f);
-        if (this.C1) {
-        }
-        textView2.setTypeface(an.o());
-        int M4 = an.M(8.0f);
-        int i92 = fqd.xi;
-        int u03 = fqd.u0(i92, this.K0);
-        int i102 = fqd.zi;
-        int u022 = fqd.u0(i102, this.K0);
-        f3a h02 = fqd.h0(M4, M4, M4, M4, u03, u022, u022);
-        drd M22 = hrd.M(i92);
-        drd M32 = hrd.M(i102);
-        textView2.setBackground(h02);
-        hrd.j(textView2, h02, M22, M32, bqdVar);
-        an8Var2.addView(textView2, hyg.d(-1, 48.0f, 83, 14.0f, 14.0f, 14.0f, 14.0f));
-        textView2.setOnClickListener(new h46(this, bqdVar, (byte) 23));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0086  */
+    public static int f(int i, String str) {
+        if (TextUtils.isEmpty(str)) {
+            return i;
+        }
+        String trim = str.trim();
+        Matcher matcher = h.matcher(trim);
+        if (matcher.matches()) {
+            return Color.rgb(Math.min(yv7.d4, Integer.parseInt(matcher.group(1))), Math.min(yv7.d4, Integer.parseInt(matcher.group(2))), Math.min(yv7.d4, Integer.parseInt(matcher.group(3))));
+        }
+        if (!trim.startsWith("#")) {
+            return i;
+        }
+        if (trim.length() != 7 && trim.length() != 4) {
+            return i;
+        }
+        try {
+            if (trim.length() == 4) {
+                trim = "#" + trim.charAt(1) + trim.charAt(1) + trim.charAt(2) + trim.charAt(2) + trim.charAt(3) + trim.charAt(3);
+            }
+            return Integer.parseInt(trim.substring(1), 16) | (-16777216);
+        } catch (NumberFormatException unused) {
+            return i;
+        }
+    }
+
+    public static JSONObject g(byte[] bArr) {
+        String str = new String(bArr, StandardCharsets.UTF_8);
+        if (str.length() > 0 && str.charAt(0) == 65279) {
+            str = str.substring(1);
+        }
+        if (twh.a(32, str)) {
+            throw new hn8("json too deep");
+        }
+        return new JSONObject(str);
+    }
+
+    public static int i(int i, int i2, String str, StringBuilder sb) {
+        sb.setLength(0);
+        int length = str.length();
+        int i3 = i + 1;
+        while (true) {
+            int i4 = -1;
+            if (i3 >= length) {
+                break;
+            }
+            int i5 = i3 + 1;
+            char charAt = str.charAt(i3);
+            if (charAt != '\"') {
+                if (sb.length() >= i2) {
+                    break;
+                }
+                if (charAt != '\\' || i5 >= length) {
+                    sb.append(charAt);
+                    i3 = i5;
+                } else {
+                    int i6 = i3 + 2;
+                    char charAt2 = str.charAt(i5);
+                    if (charAt2 != 'U') {
+                        if (charAt2 == 'n') {
+                            sb.append('\n');
+                        } else if (charAt2 == 'r') {
+                            sb.append('\r');
+                        } else if (charAt2 == 't') {
+                            sb.append('\t');
+                        } else if (charAt2 != 'u') {
+                            sb.append(charAt2);
+                        }
+                        i3 = i6;
+                    }
+                    i3 += 6;
+                    if (i3 <= length) {
+                        int i7 = 0;
+                        int i8 = 0;
+                        while (true) {
+                            if (i7 >= 4) {
+                                i4 = i8;
+                                break;
+                            }
+                            int digit = Character.digit(str.charAt(i6 + i7), 16);
+                            if (digit < 0) {
+                                break;
+                            }
+                            i8 = (i8 << 4) | digit;
+                            i7++;
+                        }
+                        if (i4 >= 0) {
+                            sb.append((char) i4);
+                        }
+                    }
+                    sb.append(charAt2);
+                    i3 = i6;
+                }
+            } else {
+                return i5;
+            }
+        }
+        return -1;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x01fd, code lost:
+    
+        if (r1 != null) goto L121;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x01b8  */
+    /* JADX WARN: Removed duplicated region for block: B:104:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:107:0x01d5  */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x01e1  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0267  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0269  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x01a0  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x01c6  */
+    /* JADX WARN: Removed duplicated region for block: B:92:0x01c9  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x01cc  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x01cf  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x01a8  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x01b0  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void A0(boolean z) {
-        Integer num;
-        AnimatorSet animatorSet;
-        Integer num2 = 1;
-        bn8 bn8Var = this.l1;
-        View childAt = bn8Var.getChildAt(0);
-        int top = childAt.getTop() - bn8Var.getScrollY();
-        if (top < 0) {
-            top = 0;
+    public final an8[] b(JSONArray jSONArray) {
+        an8[] an8VarArr;
+        int i;
+        String str;
+        String str2;
+        boolean z;
+        int i2;
+        int i3;
+        DateFormat timeInstance;
+        char c;
+        char c2;
+        JSONArray jSONArray2 = jSONArray;
+        boolean z2 = false;
+        if (jSONArray2 == null) {
+            return new an8[0];
         }
-        boolean z2 = top <= 0;
-        cn8 cn8Var = this.n1;
-        Object tag = cn8Var.getTag();
-        if (z2) {
-            if (tag == null) {
-                num = num2;
-                cn8Var.setTag(num);
-                animatorSet = this.v1;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    this.v1 = null;
-                }
-                View view = this.o1;
-                if (z) {
-                    cn8Var.setAlpha(z2 ? 1.0f : 0.0f);
-                    view.setAlpha(z2 ? 1.0f : 0.0f);
+        int min = Math.min(jSONArray2.length(), 16);
+        an8[] an8VarArr2 = new an8[min];
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < min) {
+            JSONObject optJSONObject = jSONArray2.optJSONObject(i4);
+            if (optJSONObject == null) {
+                an8VarArr = an8VarArr2;
+                i = i4;
+            } else {
+                an8 an8Var = new an8();
+                a(optJSONObject.optString("key", ""));
+                an8Var.b = j("label", optJSONObject);
+                Object opt = optJSONObject.opt("value");
+                String optString = optJSONObject.optString("dateStyle", null);
+                String optString2 = optJSONObject.optString("timeStyle", null);
+                if (!(opt instanceof String) || (optString == null && optString2 == null)) {
+                    an8VarArr = an8VarArr2;
+                    i = i4;
                 } else {
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    this.v1 = animatorSet2;
-                    animatorSet2.setDuration(180L);
-                    AnimatorSet animatorSet3 = this.v1;
-                    Property property = View.ALPHA;
-                    animatorSet3.playTogether(ObjectAnimator.ofFloat(cn8Var, (Property<cn8, Float>) property, z2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) property, z2 ? 1.0f : 0.0f));
-                    this.v1.addListener(new fn8(this, (byte) 0));
-                    this.v1.start();
+                    boolean optBoolean = optJSONObject.optBoolean("ignoresTimeZone", z2);
+                    Matcher matcher = g.matcher(((String) opt).trim());
+                    if (matcher.matches()) {
+                        TimeZone timeZone = DesugarTimeZone.getTimeZone("UTC");
+                        String group = matcher.group(7);
+                        int i6 = -1;
+                        i = i4;
+                        if (group == null || "Z".equals(group)) {
+                            str2 = group;
+                            z = optBoolean;
+                        } else {
+                            String replace = group.replace(":", "");
+                            str2 = group;
+                            z = optBoolean;
+                            timeZone = new SimpleTimeZone(((Integer.parseInt(replace.substring(1, 3)) * 60) + (replace.length() >= 5 ? Integer.parseInt(replace.substring(3, 5)) : 0)) * 60000 * (replace.charAt(0) == '-' ? -1 : 1), "pass");
+                        }
+                        Calendar calendar = Calendar.getInstance(timeZone);
+                        calendar.clear();
+                        calendar.set(Integer.parseInt(matcher.group(1)), Integer.parseInt(matcher.group(2)) - 1, Integer.parseInt(matcher.group(3)), matcher.group(4) != null ? Integer.parseInt(matcher.group(4)) : 0, matcher.group(5) != null ? Integer.parseInt(matcher.group(5)) : 0, matcher.group(6) != null ? Integer.parseInt(matcher.group(6)) : 0);
+                        TimeZone timeZone2 = timeZone;
+                        if (optString != null) {
+                            switch (optString.hashCode()) {
+                                case -391959948:
+                                    if (optString.equals("PKDateStyleShort")) {
+                                        c2 = 0;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 559261821:
+                                    if (optString.equals("PKDateStyleMedium")) {
+                                        c2 = 1;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 1095359895:
+                                    if (optString.equals("PKDateStyleFull")) {
+                                        c2 = 2;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 1095532932:
+                                    if (optString.equals("PKDateStyleLong")) {
+                                        c2 = 3;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                default:
+                                    c2 = 65535;
+                                    break;
+                            }
+                            switch (c2) {
+                                case 0:
+                                    an8VarArr = an8VarArr2;
+                                    i3 = 4;
+                                    i2 = 3;
+                                    break;
+                                case 1:
+                                    an8VarArr = an8VarArr2;
+                                    i3 = 4;
+                                    i2 = 2;
+                                    break;
+                                case 2:
+                                    an8VarArr = an8VarArr2;
+                                    i3 = 4;
+                                    i2 = 0;
+                                    break;
+                                case 3:
+                                    an8VarArr = an8VarArr2;
+                                    i3 = 4;
+                                    i2 = 1;
+                                    break;
+                            }
+                            if (matcher.group(i3) != null && optString2 != null) {
+                                switch (optString2.hashCode()) {
+                                    case -391959948:
+                                        if (optString2.equals("PKDateStyleShort")) {
+                                            c = 0;
+                                            break;
+                                        }
+                                        c = 65535;
+                                        break;
+                                    case 559261821:
+                                        if (optString2.equals("PKDateStyleMedium")) {
+                                            c = 1;
+                                            break;
+                                        }
+                                        c = 65535;
+                                        break;
+                                    case 1095359895:
+                                        if (optString2.equals("PKDateStyleFull")) {
+                                            c = 2;
+                                            break;
+                                        }
+                                        c = 65535;
+                                        break;
+                                    case 1095532932:
+                                        if (optString2.equals("PKDateStyleLong")) {
+                                            c = 3;
+                                            break;
+                                        }
+                                        c = 65535;
+                                        break;
+                                    default:
+                                        c = 65535;
+                                        break;
+                                }
+                                switch (c) {
+                                    case 0:
+                                        i6 = 3;
+                                        break;
+                                    case 1:
+                                        i6 = 2;
+                                        break;
+                                    case 2:
+                                        i6 = 0;
+                                        break;
+                                    case 3:
+                                        i6 = 1;
+                                        break;
+                                }
+                            }
+                            int i7 = i6;
+                            if (i2 < 0) {
+                                timeInstance = i7 >= 0 ? DateFormat.getDateTimeInstance(i2, i7) : DateFormat.getDateInstance(i2);
+                            } else if (i7 >= 0) {
+                                timeInstance = DateFormat.getTimeInstance(i7);
+                            }
+                            timeInstance.setTimeZone((!z || str2 == null) ? timeZone2 : TimeZone.getDefault());
+                            str = timeInstance.format(calendar.getTime());
+                        }
+                        an8VarArr = an8VarArr2;
+                        i2 = -1;
+                        i3 = 4;
+                        if (matcher.group(i3) != null) {
+                            switch (optString2.hashCode()) {
+                                case -391959948:
+                                    break;
+                                case 559261821:
+                                    break;
+                                case 1095359895:
+                                    break;
+                                case 1095532932:
+                                    break;
+                            }
+                            switch (c) {
+                            }
+                        }
+                        int i72 = i6;
+                        if (i2 < 0) {
+                        }
+                        timeInstance.setTimeZone((!z || str2 == null) ? timeZone2 : TimeZone.getDefault());
+                        str = timeInstance.format(calendar.getTime());
+                    } else {
+                        an8VarArr = an8VarArr2;
+                        i = i4;
+                    }
+                    str = null;
+                }
+                if (opt instanceof Number) {
+                    String optString3 = optJSONObject.optString("currencyCode", null);
+                    if (optString3 != null) {
+                        try {
+                            NumberFormat currencyInstance = NumberFormat.getCurrencyInstance();
+                            currencyInstance.setCurrency(Currency.getInstance(optString3));
+                            str = currencyInstance.format(((Number) opt).doubleValue());
+                        } catch (Exception unused) {
+                        }
+                    } else {
+                        str = "PKNumberStylePercent".equals(optJSONObject.optString("numberStyle", "")) ? NumberFormat.getPercentInstance().format(((Number) opt).doubleValue()) : NumberFormat.getInstance().format(((Number) opt).doubleValue());
+                    }
+                    an8Var.c = str;
+                    String optString4 = optJSONObject.optString("textAlignment", "");
+                    an8Var.a = !"PKTextAlignmentLeft".equals(optString4) ? (byte) 1 : "PKTextAlignmentCenter".equals(optString4) ? (byte) 2 : "PKTextAlignmentRight".equals(optString4) ? (byte) 3 : (byte) 0;
+                    if (((String) an8Var.c) == null || ((String) an8Var.b) != null) {
+                        an8VarArr[i5] = an8Var;
+                        i5++;
+                    }
+                }
+                str = j("value", optJSONObject);
+                an8Var.c = str;
+                String optString42 = optJSONObject.optString("textAlignment", "");
+                an8Var.a = !"PKTextAlignmentLeft".equals(optString42) ? (byte) 1 : "PKTextAlignmentCenter".equals(optString42) ? (byte) 2 : "PKTextAlignmentRight".equals(optString42) ? (byte) 3 : (byte) 0;
+                if (((String) an8Var.c) == null) {
+                }
+                an8VarArr[i5] = an8Var;
+                i5++;
+            }
+            i4 = i + 1;
+            jSONArray2 = jSONArray;
+            an8VarArr2 = an8VarArr;
+            z2 = false;
+        }
+        an8[] an8VarArr3 = an8VarArr2;
+        if (i5 == min) {
+            return an8VarArr3;
+        }
+        an8[] an8VarArr4 = new an8[i5];
+        System.arraycopy(an8VarArr3, 0, an8VarArr4, 0, i5);
+        return an8VarArr4;
+    }
+
+    public final Bitmap c(int i, String str) {
+        byte[] bArr;
+        char c;
+        float f2 = this.b;
+        String[] strArr = f2 >= 2.5f ? new String[]{"@3x", "@2x", ""} : f2 >= 1.5f ? new String[]{"@2x", "@3x", ""} : new String[]{"", "@2x", "@3x"};
+        HashMap hashMap = this.c;
+        Iterator it = hashMap.keySet().iterator();
+        char c2 = 65535;
+        String str2 = null;
+        while (it.hasNext()) {
+            Matcher matcher = e.matcher((String) it.next());
+            if (matcher.matches() && matcher.group(1) != null && str.equals(matcher.group(2))) {
+                String replace = matcher.group(1).toLowerCase(Locale.ROOT).replace('_', '-');
+                String str3 = this.a;
+                if (replace.equals(str3)) {
+                    c = 0;
+                } else {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(str3);
+                    sb.append("-");
+                    c = replace.startsWith(sb.toString()) ? (char) 1 : replace.equals("en") ? (char) 2 : replace.startsWith("en-") ? (char) 3 : (char) 4;
+                }
+                if (c < c2) {
+                    str2 = matcher.group(1);
+                    c2 = c;
                 }
             }
-        } else if (tag != null) {
-            num = null;
-            cn8Var.setTag(num);
-            animatorSet = this.v1;
-            if (animatorSet != null) {
-            }
-            View view2 = this.o1;
-            if (z) {
+        }
+        int length = strArr.length;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= length) {
+                int length2 = strArr.length;
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= length2) {
+                        bArr = null;
+                        break;
+                    }
+                    byte[] bArr2 = (byte[]) hashMap.get(str + strArr[i3] + ".png");
+                    if (bArr2 != null) {
+                        bArr = bArr2;
+                        break;
+                    }
+                    i3++;
+                }
+            } else {
+                String str4 = strArr[i2];
+                if (str2 != null && (bArr = (byte[]) hashMap.get(h50.j(str2, ".lproj/", str, str4, ".png"))) != null) {
+                    break;
+                }
+                i2++;
             }
         }
-        if (this.u1 != top) {
-            this.u1 = top;
-            this.b.invalidate();
+        if (bArr != null) {
+            try {
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                options.inJustDecodeBounds = true;
+                BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options);
+                int i4 = options.outWidth;
+                int i5 = options.outHeight;
+                if (i4 > 0 && i5 > 0 && i4 * i5 <= 16777216) {
+                    int i6 = 1;
+                    while (true) {
+                        int i7 = i6 << 1;
+                        if (Math.max(i4, i5) / i7 < i) {
+                            break;
+                        }
+                        i6 = i7;
+                    }
+                    BitmapFactory.Options options2 = new BitmapFactory.Options();
+                    options2.inSampleSize = i6;
+                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options2);
+                    if (decodeByteArray != null) {
+                        int max = Math.max(decodeByteArray.getWidth(), decodeByteArray.getHeight());
+                        if (max <= i) {
+                            return decodeByteArray;
+                        }
+                        float f3 = i / max;
+                        Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeByteArray, Math.max(1, Math.round(decodeByteArray.getWidth() * f3)), Math.max(1, Math.round(decodeByteArray.getHeight() * f3)), true);
+                        if (createScaledBitmap != decodeByteArray) {
+                            decodeByteArray.recycle();
+                        }
+                        return createScaledBitmap;
+                    }
+                }
+            } catch (Throwable th) {
+                tg4.g(th, true);
+                return null;
+            }
         }
-        childAt.getBottom();
-        bn8Var.getMeasuredHeight();
-        boolean z3 = childAt.getBottom() - bn8Var.getScrollY() > bn8Var.getMeasuredHeight();
-        View view3 = this.p1;
-        if (z3) {
-            if (view3.getTag() != null) {
+        return null;
+    }
+
+    public final boolean d(String str) {
+        if (str == null) {
+            return true;
+        }
+        String replace = str.toLowerCase(Locale.ROOT).replace('_', '-');
+        String str2 = this.a;
+        if (!replace.equals(str2)) {
+            if (!replace.startsWith(str2 + "-") && !replace.equals("en") && !replace.startsWith("en-") && !replace.equals("base")) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x00ad, code lost:
+    
+        if (r7 == null) goto L58;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x00af, code lost:
+    
+        r13.c.put(r8, r7.toByteArray());
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0087  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ad A[EDGE_INSN: B:35:0x00ad->B:36:0x00ad BREAK  A[LOOP:1: B:16:0x0081->B:26:0x0081], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x007f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(BufferedInputStream bufferedInputStream) {
+        int i;
+        int read;
+        ZipInputStream zipInputStream = new ZipInputStream(bufferedInputStream);
+        HashSet hashSet = new HashSet();
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        long j = 0;
+        int i2 = 0;
+        while (true) {
+            ZipEntry nextEntry = zipInputStream.getNextEntry();
+            if (nextEntry == null) {
                 return;
             }
-        } else if (view3.getTag() == null) {
-            return;
-        } else {
-            num2 = null;
-        }
-        view3.setTag(num2);
-        AnimatorSet animatorSet4 = this.w1;
-        if (animatorSet4 != null) {
-            animatorSet4.cancel();
-            this.w1 = null;
-        }
-        if (!z) {
-            view3.setAlpha(z3 ? 1.0f : 0.0f);
-            return;
-        }
-        AnimatorSet animatorSet5 = new AnimatorSet();
-        this.w1 = animatorSet5;
-        animatorSet5.setDuration(180L);
-        this.w1.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) View.ALPHA, z3 ? 1.0f : 0.0f));
-        this.w1.addListener(new fn8(this, (byte) 1));
-        this.w1.start();
-    }
-
-    @Override // d01
-    public final void m0() {
-        super.m0();
-        try {
-            z0();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // d01, android.app.Dialog
-    public final void onStart() {
-        super.onStart();
-        p51.a((FrameLayout) this.b, new d10((byte) 10));
-    }
-
-    @Override // android.app.Dialog
-    public final void onStop() {
-        super.onStop();
-        p51.h((FrameLayout) this.b);
-    }
-
-    @Override // d01
-    public final boolean z() {
-        return false;
-    }
-
-    public final void z0() {
-        TextView textView = this.q1;
-        if (textView != null) {
-            int u0 = fqd.u0(fqd.Bi, this.K0);
-            if (!textView.isEnabled()) {
-                u0 &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+            i2++;
+            if (i2 > 512) {
+                throw new hn8("too many entries");
             }
-            if (textView.getCurrentTextColor() != u0) {
-                textView.setTextColor(u0);
+            String name = nextEntry.getName();
+            if (!hashSet.add(name)) {
+                throw new hn8("duplicate entry");
+            }
+            if (!nextEntry.isDirectory()) {
+                if ("pass.json".equals(name)) {
+                    i = TLObject.FLAG_19;
+                } else if ("manifest.json".equals(name)) {
+                    i = 131072;
+                } else {
+                    Matcher matcher = e.matcher(name);
+                    if (!matcher.matches()) {
+                        Matcher matcher2 = f.matcher(name);
+                        if (matcher2.matches() && d(matcher2.group(1))) {
+                            i = 262144;
+                        }
+                    } else if (d(matcher.group(1))) {
+                        i = TLObject.FLAG_21;
+                    }
+                }
+                ByteArrayOutputStream byteArrayOutputStream = i <= 0 ? new ByteArrayOutputStream() : null;
+                int i3 = 0;
+                while (true) {
+                    read = zipInputStream.read(bArr);
+                    if (read > 0) {
+                        break;
+                    }
+                    j += read;
+                    if (j > 16777216) {
+                        throw new hn8("inflated size limit");
+                    }
+                    if (byteArrayOutputStream != null) {
+                        i3 += read;
+                        if (i3 > i) {
+                            throw new hn8(h50.i("entry too large: ", name));
+                        }
+                        byteArrayOutputStream.write(bArr, 0, read);
+                    }
+                }
+            }
+            i = 0;
+            if (i <= 0) {
+            }
+            int i32 = 0;
+            while (true) {
+                read = zipInputStream.read(bArr);
+                if (read > 0) {
+                }
             }
         }
+    }
+
+    public final String j(String str, JSONObject jSONObject) {
+        Object opt = jSONObject.opt(str);
+        if (!(opt instanceof String)) {
+            if (opt instanceof Number) {
+                return a(String.valueOf(opt));
+            }
+            return null;
+        }
+        String str2 = (String) opt;
+        String str3 = (String) this.d.get(str2);
+        if (str3 != null) {
+            str2 = str3;
+        }
+        return a(str2);
     }
 }

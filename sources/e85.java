@@ -1,47 +1,30 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.os.Bundle;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e85 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class e85 implements w75 {
+    public final /* synthetic */ aq5 a;
 
-    public /* synthetic */ e85(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public e85(aq5 aq5Var) {
+        this.a = aq5Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ti0 ti0Var = new ti0();
-                ti0Var.a = true;
-                eVar.showAsSheet((e) obj, ti0Var);
-                break;
-            case 1:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
-                        break;
-                    } else {
-                        an.h3(new i07((byte) 15));
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (((Integer) obj).intValue() == 1) {
-                    x2b.m0(eVar, new wd((byte) 10));
-                    break;
-                }
-                break;
+    @Override // w75
+    public final void onConnected(Bundle bundle) {
+        ek6 ek6Var = (ek6) this.a;
+        ek6Var.P = true;
+        try {
+            ((bl2) a.i()).checkLocationSettings(ek6Var.R, new xj6(ek6Var, (byte) 1));
+        } catch (Throwable th) {
+            tg4.g(th, true);
         }
+    }
+
+    @Override // w75
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

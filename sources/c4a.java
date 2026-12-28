@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.messenger.MediaController;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class c4a {
-    public volatile int a;
-    public volatile int b;
-    public volatile byte c;
-    public volatile boolean d;
-    public volatile float e;
-    public volatile float f;
+public final class c4a extends dna {
+    @Override // dna
+    public final boolean d(xa7 xa7Var) {
+        return MediaController.x().Q(xa7Var);
+    }
 }

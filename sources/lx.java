@@ -1,46 +1,101 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.o;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lx extends View {
-    public final /* synthetic */ mx a;
+public final class lx extends FrameLayout {
+    public final LinearLayout a;
+    public boolean b;
+    public final cg0 c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final v61 h;
+    public ValueAnimator n;
+    public boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lx(mx mxVar, Activity activity) {
-        super(activity);
-        this.a = mxVar;
+    public lx(Context context) {
+        super(context);
+        this.r = true;
+        setVisibility(8);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setPadding(nm.M(32.0f), nm.M(24.0f), nm.M(32.0f), nm.M(24.0f));
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(3);
+        addView(linearLayout, nqh.e(-2, -2, 17));
+        cg0 cg0Var = new cg0(context);
+        this.c = cg0Var;
+        linearLayout.addView(cg0Var, nqh.o(100, 100));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 19.0f);
+        textView.setTypeface(nm.o());
+        textView.setTextColor(-1);
+        TextView l = g59.l(linearLayout, textView, nqh.t(-2, -2, 3, 0, 4, 0, 2), context);
+        this.e = l;
+        l.setTextSize(1, 15.0f);
+        l.setTextColor(-1);
+        l.setSingleLine(false);
+        l.setMaxLines(3);
+        TextView l2 = g59.l(linearLayout, l, nqh.t(-2, -2, 3, 0, 0, 0, 1), context);
+        this.f = l2;
+        l2.setTextSize(1, 12.0f);
+        l2.setTextColor(-1);
+        l2.setAlpha(0.4f);
+        linearLayout.addView(l2, nqh.r(-2, -2, 3));
+        v61 v61Var = new v61(null, context, true);
+        this.h = v61Var;
+        v61Var.setMinWidth(nm.M(140.0f));
+        v61Var.i(ki6.M0(2131745904, null), false, true);
+        linearLayout.addView(v61Var, nqh.t(-2, 40, 3, 0, 12, 0, 0));
+    }
+
+    public final void a(String str, String str2) {
+        this.d.setText(ki6.M0(2131742268, null));
+        g59.q(null, null, 2131742270, new Object[]{str}, this.e);
+        this.f.setText(str2);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (!z2) {
+            this.d.setTextColor(!z ? -16777216 : -1);
+            this.e.setTextColor(!z ? -16777216 : -1);
+            this.f.setTextColor(z ? -1 : -16777216);
+            return;
+        }
+        float f = 1.0f;
+        float f2 = 0.0f;
+        if (!z) {
+            f2 = 1.0f;
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 9));
+        this.n.start();
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float i;
-        mx mxVar = this.a;
-        if (mxVar.e == null) {
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 0 || this.b) {
             return;
         }
-        int b = mxVar.c.b();
-        int M = an.M(4.0f) + dd9.x(6.0f, b - 1, an.M(7.0f) * b);
-        float f = mxVar.x + mxVar.w;
-        if (M < getMeasuredWidth()) {
-            i = (getMeasuredWidth() - M) / 2.0f;
-        } else {
-            float M2 = an.M(4.0f);
-            int M3 = an.M(13.0f);
-            i = M2 - (Utilities.i(f - (((getMeasuredWidth() - an.M(8.0f)) / 2) / M3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * M3);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i2 = 0; i2 < mxVar.e.items.size(); i2++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
-            o.G1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(an.M(4.0f) + i + (an.M(13.0f) * i2), getMeasuredHeight() / 2.0f, (an.M(1.0f) * max) + an.M(2.0f), o.G1);
-        }
-        canvas.restore();
+        this.b = true;
+        sy6.e0(b6f.w0).g2(this.c, "tg_placeholders_android", "🧐", "100_100");
     }
 }

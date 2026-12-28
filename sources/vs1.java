@@ -1,62 +1,21 @@
 // default package
 
-import android.text.style.CharacterStyle;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vs1 extends e31 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ vf2 f;
-    public final /* synthetic */ qx1 g;
-    public final /* synthetic */ Object h;
+public final class vs1 extends fw1 {
+    public final /* synthetic */ yv1 Q;
 
-    public /* synthetic */ vs1(qx1 qx1Var, int i, Object obj, vf2 vf2Var, byte b) {
-        this.d = b;
-        this.g = qx1Var;
-        this.e = i;
-        this.h = obj;
-        this.f = vf2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vs1(yv1 yv1Var, Context context, wie wieVar, sr1 sr1Var, kn0 kn0Var) {
+        super(context, wieVar, sr1Var, kn0Var);
+        this.Q = yv1Var;
     }
 
-    @Override // e31
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    an.i3(new bf((Object) this, this.e, (byte) 15), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    an.i3(new bf((Object) this, this.e, (byte) 18), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // e31
-    public final void d() {
-        byte b = this.d;
-        vf2 vf2Var = this.f;
-        Object obj = this.h;
-        int i = this.e;
-        qx1 qx1Var = this.g;
-        switch (b) {
-            case 0:
-                qx1Var.Gc = i;
-                qx1Var.Hc = 1;
-                qx1Var.Ic = (CharacterStyle) obj;
-                vf2Var.invalidate();
-                break;
-            default:
-                qx1Var.Gc = i;
-                qx1Var.Hc = 3;
-                qx1Var.Jc = (String) obj;
-                vf2Var.invalidate();
-                break;
-        }
+    @Override // fw1, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.Q.Sd.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class nnb {
-    public final long a;
-    public final long b;
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public nnb(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public nnb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

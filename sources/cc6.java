@@ -1,32 +1,21 @@
 // default package
 
-import org.telegram.ui.LanguageSelectActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cc6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LanguageSelectActivity b;
+public final class cc6 extends z69 {
+    public final /* synthetic */ fc6 s1;
 
-    public /* synthetic */ cc6(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cc6(fc6 fc6Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.s1 = fc6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.t0();
-                break;
-            case 1:
-                languageSelectActivity.a.f();
-                break;
-            default:
-                languageSelectActivity.p0();
-                break;
-        }
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        super.dismiss();
+        this.s1.I = null;
     }
 }

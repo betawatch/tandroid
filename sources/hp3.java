@@ -1,146 +1,73 @@
 // default package
 
-import android.widget.TextView;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class hp3 {
-    public final /* synthetic */ yp3 a;
+    public static final gp3 c = new gp3(null, 0, null, true);
+    public final int a;
+    public int b = -1;
 
-    public hp3(yp3 yp3Var) {
-        this.a = yp3Var;
+    public hp3(int i) {
+        this.a = i;
+        try {
+            gj7.w1(i).U1().b();
+        } catch (Exception unused) {
+        }
     }
 
-    public final long a() {
-        yp3 yp3Var = this.a;
-        qo3 qo3Var = yp3Var.K3;
-        if (qo3Var == null || !(qo3Var.getFragment() instanceof h2e)) {
-            return 0L;
+    public final void a(gp3 gp3Var, String str, fp3 fp3Var) {
+        b();
+        boolean z = gp3Var.d;
+        lpb lpbVar = gp3Var.c;
+        if (!z && lpbVar == null && gp3Var.e == null) {
+            nm.h3(new ed3(fp3Var, (byte) 20));
+            return;
         }
-        return -((h2e) yp3Var.K3.getFragment()).a;
+        long currentTimeMillis = System.currentTimeMillis();
+        xvd xvdVar = new xvd();
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        xvdVar.text = tL_textWithEntities;
+        String str2 = gp3Var.e;
+        if (str2 != null) {
+            xvdVar.translate_to_lang = str2;
+        } else if (gp3Var.d) {
+            s1c s1cVar = new s1c();
+            s1cVar.tone = "voice";
+            xvdVar.tone = s1cVar;
+        } else {
+            xvdVar.tone = ozh.b(lpbVar);
+        }
+        boolean[] zArr = new boolean[1];
+        nm.i3(new u03(this, zArr, fp3Var, (byte) 8), 25000L);
+        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(xvdVar, new lc((byte) 0), new ep3(this, zArr, currentTimeMillis, fp3Var));
     }
 
     public final void b() {
-        yp3 yp3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yp3Var.getParentActivity());
-        eea eeaVar = yp3Var.G0.h0;
-        boolean z = eeaVar.R;
-        df dfVar = alertDialog$Builder.a;
-        if (z && eeaVar.O()) {
-            dfVar.V = oo6.M0(2131751982, null);
-            eea eeaVar2 = yp3Var.G0.h0;
-            ArrayList arrayList = eeaVar2.R ? eeaVar2.z0 : eeaVar2.y0;
-            final byte b = 0;
-            dfVar.X = oo6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(oo6.M0(2131752024, null), new ve(this) { // from class: gp3
-                public final /* synthetic */ hp3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ve
-                public final void o(df dfVar2, int i) {
-                    byte b2 = b;
-                    hp3 hp3Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            hp3Var.a.G0.h0.E();
-                            break;
-                        default:
-                            yp3 yp3Var2 = hp3Var.a;
-                            boolean O = yp3Var2.G0.h0.O();
-                            fp3 fp3Var = yp3Var2.G0;
-                            if (!O) {
-                                eea eeaVar3 = fp3Var.h0;
-                                eeaVar3.n0.c();
-                                eeaVar3.N.clear();
-                                eeaVar3.f();
-                                break;
-                            } else {
-                                fp3Var.h0.E();
-                                break;
-                            }
-                    }
-                }
-            });
-        } else {
-            dfVar.V = oo6.M0(2131751979, null);
-            dfVar.X = oo6.M0(2131751984, null);
-            final byte b2 = 1;
-            alertDialog$Builder.j(oo6.M0(2131752022, null), new ve(this) { // from class: gp3
-                public final /* synthetic */ hp3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ve
-                public final void o(df dfVar2, int i) {
-                    byte b22 = b2;
-                    hp3 hp3Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            hp3Var.a.G0.h0.E();
-                            break;
-                        default:
-                            yp3 yp3Var2 = hp3Var.a;
-                            boolean O = yp3Var2.G0.h0.O();
-                            fp3 fp3Var = yp3Var2.G0;
-                            if (!O) {
-                                eea eeaVar3 = fp3Var.h0;
-                                eeaVar3.n0.c();
-                                eeaVar3.N.clear();
-                                eeaVar3.f();
-                                break;
-                            } else {
-                                fp3Var.h0.E();
-                                break;
-                            }
-                    }
-                }
-            });
-        }
-        alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-        yp3Var.showDialog(dfVar);
-        TextView textView = (TextView) dfVar.d(-1);
-        if (textView != null) {
-            hrd.X(textView, fqd.k7, yp3Var.getResourceProvider());
+        if (this.b >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
+            this.b = -1;
         }
     }
 
-    public final void c() {
-        fp3 fp3Var = this.a.G0;
-        if (fp3Var != null) {
-            um9 um9Var = fp3Var.j0;
-            int i = fp3Var.X0;
-            um9Var.b(i > 0 ? i + 1 : 0);
-            fp3Var.X0 = fp3Var.h0.b();
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        yp3 yp3Var = this.a;
-        if (yp3Var.G0.f0.getVisibility() == 0) {
-            z2 = true;
-        }
-        if (yp3Var.o2 && yp3Var.p2) {
-            fp3 fp3Var = yp3Var.G0;
-            if (fp3Var.f0 != null) {
-                if (z || fp3Var.h0.b() != 0) {
-                    yp3Var.G0.f0.e(true, z2);
-                } else {
-                    yp3Var.G0.f0.e(false, z2);
-                }
+    public final ArrayList c() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = gj7.w1(this.a).U1().b;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            lpb lpbVar = (lpb) obj;
+            if (lpbVar != null && !TextUtils.isEmpty(lpbVar.title)) {
+                arrayList.add(new gp3(lpbVar.title, lpbVar.emoji_id, lpbVar, false));
             }
         }
-        if (z && yp3Var.G0.h0.b() == 0) {
-            fp3 fp3Var2 = yp3Var.G0;
-            fp3Var2.j0.a();
-            fp3Var2.e0.invalidate();
-            fp3Var2.X0 = 0;
-        }
+        return arrayList;
     }
 }

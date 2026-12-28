@@ -1,107 +1,40 @@
 // default package
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class p4h {
+    public static final /* synthetic */ int[] a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class p4h {
-    public static boolean a(int i, String str) {
-        int i2;
-        int length = str.length();
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < length) {
-            int i5 = i3 + 1;
-            char charAt = str.charAt(i3);
-            if (charAt != '\"') {
-                if (charAt == '#') {
-                    while (i5 < str.length()) {
-                        i2 = i5 + 1;
-                        char charAt2 = str.charAt(i5);
-                        if (charAt2 != '\n' && charAt2 != '\r') {
-                            i5 = i2;
-                        }
-                        i5 = i2;
-                    }
-                } else if (charAt != '\'') {
-                    if (charAt != '/') {
-                        if (charAt != ':' && charAt != '=') {
-                            if (charAt != '[') {
-                                if (charAt != ']') {
-                                    if (charAt != '{') {
-                                        if (charAt != '}') {
-                                            if (charAt != '\r' && charAt != '\n' && "{}[]/\\:,=;# \t\f".indexOf(charAt) < 0) {
-                                                while (i5 < length) {
-                                                    char charAt3 = str.charAt(i5);
-                                                    if (charAt3 == '\r' || charAt3 == '\n' || "{}[]/\\:,=;# \t\f".indexOf(charAt3) >= 0) {
-                                                        break;
-                                                    }
-                                                    i5++;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                i4--;
-                                if (i4 <= 0) {
-                                    break;
-                                }
-                            }
-                            i4++;
-                            if (i4 > i) {
-                                return true;
-                            }
-                        } else if (i5 < length && str.charAt(i5) == '>') {
-                            i3 += 2;
-                        }
-                    } else if (i5 < length) {
-                        if (str.charAt(i5) == '/') {
-                            i3 += 2;
-                            while (i3 < str.length()) {
-                                i5 = i3 + 1;
-                                char charAt4 = str.charAt(i3);
-                                if (charAt4 != '\n' && charAt4 != '\r') {
-                                    i3 = i5;
-                                }
-                            }
-                        } else if (str.charAt(i5) == '*') {
-                            i3 = str.indexOf("*/", i3 + 2);
-                            if (i3 < 0) {
-                                break;
-                            }
-                            i3 += 2;
-                        }
-                    }
-                }
-                i3 = i5;
-            }
-            while (i5 < str.length()) {
-                i2 = i5 + 1;
-                char charAt5 = str.charAt(i5);
-                if (charAt5 == charAt) {
-                    i5 = i2;
-                    break;
-                }
-                i5 = charAt5 == '\\' ? i5 + 2 : i2;
-            }
-            i3 = i5;
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return false;
-    }
-
-    public static JSONArray b(String str) {
-        if (str == null || !a(512, str)) {
-            return new JSONArray(str);
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        throw new JSONException("JSON nests too deep");
-    }
-
-    public static JSONObject c(String str) {
-        if (str == null || !a(512, str)) {
-            return new JSONObject(str);
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        throw new JSONException("JSON nests too deep");
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

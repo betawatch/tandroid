@@ -1,81 +1,38 @@
 // default package
 
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pk0 implements Runnable {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class pk0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ df[] b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ CharSequence c;
+    public final /* synthetic */ zk0 d;
 
-    public /* synthetic */ pk0(df[] dfVarArr, byte b) {
+    public /* synthetic */ pk0(zk0 zk0Var, int i, CharSequence charSequence, byte b) {
         this.a = b;
-        this.b = dfVarArr;
+        this.d = zk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        df[] dfVarArr = this.b;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        zk0 zk0Var = this.d;
         switch (b) {
             case 0:
-                df dfVar = new df(3, null, a.b);
-                dfVarArr[0] = dfVar;
-                dfVar.r(500L);
-                break;
-            case 1:
-                df dfVar2 = dfVarArr[0];
-                if (dfVar2 != null) {
-                    dfVar2.dismiss();
-                    break;
+                kl0 kl0Var = zk0Var.p0;
+                yrg yrgVar = kl0Var.c;
+                if (yrgVar == null) {
+                    yrgVar = new hl0();
+                    kl0Var.c = yrgVar;
                 }
-                break;
-            case 2:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused) {
-                }
-                dfVarArr[0] = null;
-                break;
-            case 3:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused2) {
-                }
-                dfVarArr[0] = null;
-                break;
-            case 4:
-                an.h3(new pk0(dfVarArr, (byte) 6));
-                break;
-            case 5:
-                an.h3(new pk0(dfVarArr, (byte) 7));
-                break;
-            case 6:
-                dfVarArr[0].dismiss();
-                break;
-            case 7:
-                dfVarArr[0].dismiss();
-                break;
-            case 8:
-                df dfVar3 = dfVarArr[0];
-                if (dfVar3 != null) {
-                    dfVar3.dismiss();
-                    break;
-                }
-                break;
-            case 9:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused3) {
-                }
-                dfVarArr[0] = null;
+                yrgVar.a(i, charSequence);
                 break;
             default:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused4) {
-                }
-                dfVarArr[0] = null;
+                zk0Var.U(i, charSequence);
                 break;
         }
     }

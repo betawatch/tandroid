@@ -1,52 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class jbg extends sxg {
-    private static final jbg zzd;
-    private static volatile i6h zze;
-    private pzg zzc = z6h.d;
+import java.io.Serializable;
 
-    static {
-        jbg jbgVar = new jbg();
-        zzd = jbgVar;
-        sxg.g(jbg.class, jbgVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jbg extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
+
+    public jbg(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [i6h, java.lang.Object] */
-    @Override // sxg
-    public final Object d(int i) {
-        i6h i6hVar;
-        switch (scg.a[i - 1]) {
-            case 1:
-                return new jbg();
-            case 2:
-                return new gbg(zzd);
-            case 3:
-                return new x6h(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", bcg.class});
-            case 4:
-                return zzd;
-            case 5:
-                i6h i6hVar2 = zze;
-                if (i6hVar2 != null) {
-                    return i6hVar2;
-                }
-                synchronized (jbg.class) {
-                    i6h i6hVar3 = zze;
-                    i6hVar = i6hVar3;
-                    if (i6hVar3 == null) {
-                        ?? nxgVar = new nxg();
-                        zze = nxgVar;
-                        i6hVar = nxgVar;
-                    }
-                }
-                return i6hVar;
-            case 6:
-                return (byte) 1;
-            default:
-                j9f.a();
-            case 7:
-                return null;
-        }
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

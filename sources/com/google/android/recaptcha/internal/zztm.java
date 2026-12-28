@@ -7,7 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class zztm extends LinkedHashMap {
     private static final zztm zza;
@@ -32,7 +32,7 @@ public final class zztm extends LinkedHashMap {
             if (!(obj instanceof zzsp)) {
                 return obj.hashCode();
             }
-            j9f.a();
+            i1g.a();
             return 0;
         }
         byte[] bArr = (byte[]) obj;
@@ -48,7 +48,7 @@ public final class zztm extends LinkedHashMap {
         if (this.zzb) {
             return;
         }
-        j9f.a();
+        i1g.a();
     }
 
     @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map

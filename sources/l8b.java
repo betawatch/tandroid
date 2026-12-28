@@ -1,31 +1,13 @@
 // default package
 
-import android.graphics.Paint;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class l8b extends lh6 {
-    public final Paint q;
-    public int r;
-    public final bqd s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class l8b {
+    public static final HashSet a = new HashSet();
 
-    public l8b(mn1 mn1Var, bqd bqdVar) {
-        super(mn1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = bqdVar;
-        this.c.setStrokeWidth(an.O(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
-    }
-
-    @Override // lh6
-    public final void a() {
-        super.a();
-        this.r = fr2.f(0.3f, fqd.u0(fqd.X5, this.s), this.m);
+    public l8b() {
+        a.add(this);
     }
 }

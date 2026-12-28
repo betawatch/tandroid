@@ -1,6 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.res.Resources;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface yl9 {
+public final class yl9 {
+    public final Resources a;
+    public final Resources.Theme b;
+
+    public yl9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && yl9.class == obj.getClass()) {
+            yl9 yl9Var = (yl9) obj;
+            if (this.a.equals(yl9Var.a) && Objects.equals(this.b, yl9Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
+    }
 }

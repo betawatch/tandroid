@@ -1,47 +1,47 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class zwb {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+public final class zwb extends ywb {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ zwb(a30 a30Var) {
-        this.a = a30Var.a;
-        this.b = a30Var.b;
-        this.c = a30Var.c;
+    public /* synthetic */ zwb(byte b) {
+        this.a = b;
     }
 
-    public final rmh a() {
-        iq2 iq2Var = new iq2((byte) 24, false);
-        Boolean bool = Boolean.FALSE;
-        iq2Var.b = bool;
-        iq2Var.c = Boolean.valueOf(this.a);
-        iq2Var.d = Boolean.valueOf(this.b);
-        iq2Var.e = bool;
-        iq2Var.f = Boolean.valueOf(this.c);
-        return new rmh(iq2Var);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // ywb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-1025);
+                this.flags = readInt32;
+                this.broadcast = TLObject.hasFlag(readInt32, 32);
+                this.megagroup = TLObject.hasFlag(this.flags, 256);
+                this.id = inputSerializedData.readInt32(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.title = inputSerializedData.readString(z);
+                if (TLObject.hasFlag(this.flags, 65536)) {
+                    this.until_date = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+            case 1:
+                this.id = inputSerializedData.readInt32(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.title = inputSerializedData.readString(z);
+                break;
+            default:
+                int readInt322 = inputSerializedData.readInt32(z) & (-66561);
+                this.flags = readInt322;
+                this.broadcast = TLObject.hasFlag(readInt322, 32);
+                this.megagroup = TLObject.hasFlag(this.flags, 256);
+                this.id = inputSerializedData.readInt32(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                this.title = inputSerializedData.readString(z);
+                break;
         }
-        if (!(obj instanceof zwb)) {
-            return false;
-        }
-        zwb zwbVar = (zwb) obj;
-        return this.a == zwbVar.a && this.b == zwbVar.b && this.c == zwbVar.c && m1h.a(null, null);
-    }
-
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
     }
 }

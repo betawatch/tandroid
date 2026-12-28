@@ -1,74 +1,78 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gdf extends ncf {
-    public final cmd b;
-    public final TaskCompletionSource c;
-    public final nkb d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class gdf extends View {
+    public final Paint a;
+    public final uo b;
+    public boolean c;
 
-    public gdf(int i, cmd cmdVar, TaskCompletionSource taskCompletionSource, nkb nkbVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = cmdVar;
-        this.d = nkbVar;
-        if (i == 2 && cmdVar.b) {
-            no6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
+    public gdf(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(TLObject.FLAG_31);
+        uo uoVar = new uo(false, true, true);
+        this.b = uoVar;
+        uoVar.n(0.2f, 200L, h63.h);
+        uoVar.w(nm.M(13.0f));
+        uoVar.u(-1);
+        uoVar.x(nm.o());
+        uoVar.setCallback(this);
+        uoVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (TextUtils.equals(sb, uoVar.i)) {
+            return;
+        }
+        uoVar.a();
+        uoVar.t(sb, false, true);
+    }
+
+    public final void a(boolean z) {
+        if (this.c || !z) {
+            this.c = false;
+            animate().cancel();
+            if (z) {
+                vs8.u(animate().translationY(nm.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), h63.h, 220L);
+                return;
+            }
+            setTranslationY(nm.M(6.0f));
+            setScaleX(0.8f);
+            setScaleY(0.8f);
+            setAlpha(0.0f);
         }
     }
 
-    @Override // idf
-    public final void a(Status status) {
-        this.c.trySetException(this.d.e(status));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        uo uoVar = this.b;
+        float c = uoVar.c();
+        RectF rectF = nm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - nm.M(6.0f), nm.M(2.0f), ((getWidth() + c) / 2.0f) + nm.M(6.0f), nm.M(23.0f));
+        canvas.drawRoundRect(rectF, nm.M(5.0f), nm.M(5.0f), this.a);
+        uoVar.setBounds((int) rectF.left, ((int) rectF.top) - nm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        uoVar.draw(canvas);
     }
 
-    @Override // idf
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(25.0f), TLObject.FLAG_30));
     }
 
-    @Override // idf
-    public final void c(m7b m7bVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) m7bVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new y4b(m7bVar, taskCompletionSource));
-    }
-
-    @Override // idf
-    public final void d(fcf fcfVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
-        try {
-            this.b.c(fcfVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(idf.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
-        }
-    }
-
-    @Override // ncf
-    public final hg4[] f(fcf fcfVar) {
-        return this.b.a;
-    }
-
-    @Override // ncf
-    public final boolean g(fcf fcfVar) {
-        return this.b.b;
-    }
-
-    @Override // ncf
-    public final int h(fcf fcfVar) {
-        return this.b.c;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || super.verifyDrawable(drawable);
     }
 }

@@ -1,31 +1,69 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class us1 implements m28 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ z17 b;
-    public final /* synthetic */ qx1 c;
-    public final /* synthetic */ qx1 d;
+public final class us1 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv1 b;
 
-    public us1(qx1 qx1Var, int i, z17 z17Var, qx1 qx1Var2) {
-        this.d = qx1Var;
-        this.a = i;
-        this.b = z17Var;
-        this.c = qx1Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ us1(yv1 yv1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = yv1Var;
     }
 
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = q28.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            an.i3(new ts1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            q28.f(i3).n(this, i4);
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                yv1 yv1Var = this.b;
+                if (view == yv1Var.n3) {
+                    ImageView imageView = yv1Var.l3;
+                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
+                    ImageView imageView2 = yv1Var.m3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = nm.M(i5);
+                }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 2:
+                super.setTranslationY(f);
+                this.b.q1.invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                this.b.Sd.s(2, i == 0, getMeasuredWidth() > 0);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
     }
 }

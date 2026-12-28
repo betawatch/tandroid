@@ -1,54 +1,78 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kee {
-    public static final kee[] f = new kee[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final jee e = new jee(this);
+public final class kee extends FrameLayout {
+    public final nee a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
 
-    public kee(int i) {
-        this.a = i;
+    public kee(nee neeVar, View view, boolean z) {
+        super(neeVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = neeVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(nm.M(12.66f), nm.M(9.33f), nm.M(12.66f), nm.M(9.33f));
+        }
+        addView(view, nqh.c(-1.0f, -1));
     }
 
-    public final void a(pn9 pn9Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < pn9Var.getChildCount(); i++) {
-            View childAt = pn9Var.getChildAt(i);
-            long dialogId = childAt instanceof ul3 ? ((ul3) childAt).getDialogId() : childAt instanceof xde ? ((xde) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User b2 = wp7.w1(i2).b2(Long.valueOf(dialogId));
-                if (b2 != null && !b2.bot && !b2.self && !b2.contact && (userStatus = b2.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            } else {
-                TLRPC.Chat O0 = wp7.w1(i2).O0(Long.valueOf(-dialogId));
-                if (xg2.T(O0) && !xg2.p0(O0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        nee neeVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = nm.M(10.0f);
+            float[] fArr = neeVar.c;
+            float f = neeVar.h;
+            boolean z2 = this.b;
+            float f2 = (z2 && this.d) ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            float f3 = (z2 && this.e) ? M : 0.0f;
+            fArr[3] = f3;
+            fArr[2] = f3;
+            boolean z3 = this.c;
+            float f4 = (z3 && this.e) ? M : 0.0f;
+            fArr[5] = f4;
+            fArr[4] = f4;
+            if (!z3 || !this.d) {
+                M = 0.0f;
             }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = neeVar.b;
+            path.rewind();
+            RectF rectF = nm.P;
+            rectF.set(f, f, getWidth() - f, ((this.c ? -1.0f : 1.0f) * f) + getHeight());
+            if (!this.e) {
+                rectF.right += neeVar.f;
+            }
+            path2 = neeVar.b;
+            path2.addRoundRect(rectF, neeVar.c, Path.Direction.CW);
+            path3 = neeVar.b;
+            canvas2.drawPath(path3, neeVar.e);
+        } else {
+            float f5 = neeVar.h;
+            float f6 = neeVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, neeVar.e);
         }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        this.d.addAll(arrayList);
-        jee jeeVar = this.e;
-        an.r(jeeVar);
-        an.i3(jeeVar, 300L);
+        super.onDraw(canvas2);
     }
 }

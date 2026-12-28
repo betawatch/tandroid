@@ -1,41 +1,34 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.util.AttributeSet;
-import android.view.View;
-import java.lang.reflect.Constructor;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class bt {
-    public static final Class[] b = {Context.class, AttributeSet.class};
-    public static final int[] c = {R.attr.onClick};
-    public static final int[] d = {R.attr.accessibilityHeading};
-    public static final int[] e = {R.attr.accessibilityPaneTitle};
-    public static final int[] f = {R.attr.screenReaderFocusable};
-    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final y3b h = new y3b(0);
-    public final Object[] a = new Object[2];
+public final class bt implements hm7 {
+    public final int a;
+    public final String b;
 
-    public final View a(Context context, String str, String str2) {
-        String concat;
-        y3b y3bVar = h;
-        Constructor constructor = (Constructor) y3bVar.get(str);
-        if (constructor == null) {
-            if (str2 != null) {
-                try {
-                    concat = str2.concat(str);
-                } catch (Exception unused) {
-                    return null;
-                }
-            } else {
-                concat = str;
-            }
-            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            y3bVar.put(str, constructor);
-        }
-        constructor.setAccessible(true);
-        return (View) constructor.newInstance(this.a);
+    public bt(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    @Override // hm7
+    public final dt4 a() {
+        return null;
+    }
+
+    @Override // hm7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Ait(controlCode=");
+        sb.append(this.a);
+        sb.append(",url=");
+        return h50.k(sb, this.b, ")");
+    }
+
+    @Override // hm7
+    public final void b(tz6 tz6Var) {
     }
 }

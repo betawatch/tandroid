@@ -1,39 +1,27 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gsa implements ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+public final class gsa {
+    public static final gsa a;
+    public static final gsa b;
+    public static final /* synthetic */ gsa[] c;
 
-    public /* synthetic */ gsa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    static {
+        gsa gsaVar = new gsa("DEFAULT", 0);
+        a = gsaVar;
+        gsa gsaVar2 = new gsa("RECORDING", 1);
+        b = gsaVar2;
+        c = new gsa[]{gsaVar, gsaVar2};
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.r0();
-                break;
-        }
+    public static gsa valueOf(String str) {
+        return (gsa) Enum.valueOf(gsa.class, str);
+    }
+
+    public static gsa[] values() {
+        return (gsa[]) c.clone();
     }
 }

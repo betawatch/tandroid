@@ -1,147 +1,107 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ms7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ String e;
+public final class oq7 extends nca implements mq7 {
+    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(oq7.class, Object.class, "owner$volatile");
+    public static final /* synthetic */ long i = ny.a.objectFieldOffset(oq7.class.getDeclaredField("owner$volatile"));
+    private volatile /* synthetic */ Object owner$volatile = zdg.a;
 
-    public /* synthetic */ oq7(ms7 ms7Var, long j, long j2, String str, byte b) {
-        this.a = b;
-        this.b = ms7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = str;
+    public final boolean c() {
+        return Math.max(ny.a.getIntVolatile(this, nca.e), 0) == 0;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
-    
-        if (r12 != 0) goto L33;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v9 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        long j;
-        SQLiteCursor sQLiteCursor;
-        long j2;
-        ?? r5 = 0;
-        switch (this.a) {
-            case 0:
-                ms7 ms7Var = this.b;
-                long j3 = this.c;
-                long j4 = this.d;
-                String str = this.e;
-                ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor2 = 0;
-                sQLiteCursor2 = 0;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = ms7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
-                        while (sQLiteCursor2.next()) {
-                            try {
-                                int intValue = sQLiteCursor2.intValue(r5);
-                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
-                                if (TLdeserialize != null) {
-                                    j2 = j3;
-                                    try {
-                                        TLdeserialize.readAttachPath(byteBufferValue, aee.h(ms7Var.currentAccount).n);
-                                    } catch (Exception e) {
-                                        e = e;
-                                        j = j2;
-                                        lk4.g(e, true);
-                                        sQLiteCursor = sQLiteCursor2;
-                                        break;
-                                    }
-                                } else {
-                                    j2 = j3;
-                                }
-                                if (cm3.n(TLdeserialize.from_id) == j4) {
-                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
-                                    TLdeserialize.from_rank = str;
-                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
-                                }
-                                j3 = j2;
-                                r5 = 0;
-                            } catch (Exception e2) {
-                                e = e2;
-                                j2 = j3;
-                                j = j2;
-                                lk4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
-                            }
-                        }
-                        j2 = j3;
-                        sQLiteCursor2.dispose();
-                        int i = 0;
-                        while (i < arrayList.size()) {
-                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
-                            TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
-                            SQLitePreparedStatement executeFast = ms7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
-                            executeFast.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                            hh7.E5(message);
-                            message.serializeToStream(nativeByteBuffer);
-                            executeFast.bindByteBuffer(1, nativeByteBuffer);
-                            executeFast.bindInteger(2, intValue2);
-                            j = j2;
-                            try {
-                                executeFast.bindLong(3, j);
-                                executeFast.step();
-                                executeFast.dispose();
-                                nativeByteBuffer.reuse();
-                                i++;
-                                j2 = j;
-                            } catch (Exception e3) {
-                                e = e3;
-                                lk4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
-                            }
-                        }
-                        j = j2;
-                        sQLiteCursor = sQLiteCursor2;
-                    } catch (Exception e4) {
-                        e = e4;
-                        j = j3;
-                    }
-                    sQLiteCursor.dispose();
-                    if (arrayList.size() > 0) {
-                        an.h3(new oq7(ms7Var, j, j4, str, (byte) 1));
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLiteCursor2 != 0) {
-                        sQLiteCursor2.dispose();
-                    }
-                    throw th;
+    public final Object d(uy2 uy2Var) {
+        boolean e = e();
+        j4f j4fVar = j4f.a;
+        if (!e) {
+            lc1 a = ztg.a(dph.a(uy2Var));
+            try {
+                a(new nq7(this, a));
+                Object q = a.q();
+                qz2 qz2Var = qz2.a;
+                if (q != qz2Var) {
+                    q = j4fVar;
                 }
-            default:
-                ms7 ms7Var2 = this.b;
-                q28.f(ms7Var2.currentAccount).k(2, 0);
-                q28.f(ms7Var2.currentAccount).k(q28.d4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
-                return;
+                if (q == qz2Var) {
+                    return q;
+                }
+            } catch (Throwable th) {
+                a.z();
+                throw th;
+            }
         }
+        return j4fVar;
+    }
+
+    public final boolean e() {
+        oq7 oq7Var;
+        while (true) {
+            Unsafe unsafe = ny.a;
+            long j = nca.e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile > 1) {
+                while (true) {
+                    Unsafe unsafe2 = ny.a;
+                    long j2 = nca.e;
+                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
+                    if (intVolatile2 <= 1) {
+                        oq7Var = this;
+                        break;
+                    }
+                    oq7 oq7Var2 = this;
+                    oq7Var = oq7Var2;
+                    if (!unsafe2.compareAndSwapInt(oq7Var2, j2, intVolatile2, 1)) {
+                        this = oq7Var;
+                    }
+                }
+            } else {
+                oq7Var = this;
+                if (intVolatile <= 0) {
+                    return false;
+                }
+                if (unsafe.compareAndSwapInt(oq7Var, j, intVolatile, intVolatile - 1)) {
+                    unsafe.putObjectVolatile(oq7Var, i, (Object) null);
+                    return true;
+                }
+            }
+            this = oq7Var;
+        }
+    }
+
+    public final void f(Object obj) {
+        while (this.c()) {
+            Unsafe unsafe = ny.a;
+            long j = i;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            lv2 lv2Var = zdg.a;
+            if (objectVolatile != lv2Var) {
+                if (objectVolatile != obj && obj != null) {
+                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
+                }
+                while (true) {
+                    Unsafe unsafe2 = ny.a;
+                    oq7 oq7Var = this;
+                    if (unsafe2.compareAndSwapObject(oq7Var, i, objectVolatile, lv2Var)) {
+                        oq7Var.b();
+                        return;
+                    } else {
+                        if (unsafe2.getObjectVolatile(oq7Var, j) != objectVolatile) {
+                            this = oq7Var;
+                            break;
+                        }
+                        this = oq7Var;
+                    }
+                }
+            }
+        }
+        vce.b("This mutex is not locked");
+    }
+
+    public final String toString() {
+        return "Mutex@" + lb3.a(this) + "[isLocked=" + c() + ",owner=" + ny.a.getObjectVolatile(this, i) + ']';
     }
 }

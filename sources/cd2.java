@@ -1,136 +1,64 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cd2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pd2 b;
+public final class cd2 extends ImageReceiver {
+    public final /* synthetic */ byte Q1 = 0;
+    public final /* synthetic */ od2 R1;
 
-    public /* synthetic */ cd2(pd2 pd2Var, byte b) {
-        this.a = b;
-        this.b = pd2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cd2(od2 od2Var) {
+        super(null);
+        this.R1 = od2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final pd2 pd2Var = this.b;
-        switch (b) {
+    @Override // org.telegram.messenger.ImageReceiver, kn
+    public final void invalidate() {
+        switch (this.Q1) {
             case 0:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    an.h3(new dd2(pd2Var, (byte) 3));
+                super.invalidate();
+                od2 od2Var = this.R1;
+                if (od2Var.F9 || od2Var.f7 || od2Var.o2() || od2Var.n2()) {
+                    od2Var.invalidate();
                     break;
                 }
                 break;
-            case 1:
-                final byte b2 = 0;
-                an.h3(new Runnable() { // from class: fd2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        pd2 pd2Var2 = pd2Var;
-                        byte b4 = 0;
-                        switch (b3) {
-                            case 0:
-                                ArrayList arrayList = pd2Var2.j0;
-                                pd2Var2.h0 = false;
-                                if (tLObject2 != null && pd2Var2.getParentActivity() != null) {
-                                    for (int i = 0; i < arrayList.size(); i++) {
-                                        pd2Var2.n.removeView((View) arrayList.get(i));
-                                    }
-                                    arrayList.clear();
-                                    zjc zjcVar = (zjc) tLObject2;
-                                    for (int i2 = 0; i2 < zjcVar.chats.size(); i2++) {
-                                        nb nbVar = new nb(pd2Var2.getParentActivity(), new gd2(pd2Var2, b4), false, 0);
-                                        TLRPC.Chat chat = zjcVar.chats.get(i2);
-                                        boolean z = true;
-                                        if (i2 != zjcVar.chats.size() - 1) {
-                                            z = false;
-                                        }
-                                        nbVar.a(chat, z);
-                                        arrayList.add(nbVar);
-                                        pd2Var2.y.addView(nbVar, hyg.o(-1, 72));
-                                    }
-                                    pd2Var2.q0();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    for (int i3 = 0; i3 < pd2Var2.b0.usernames.size(); i3++) {
-                                        uec uecVar = pd2Var2.b0.usernames.get(i3);
-                                        if (uecVar != null && uecVar.active && !uecVar.editable) {
-                                            uecVar.active = false;
-                                        }
-                                    }
-                                }
-                                pd2Var2.x0 = false;
-                                an.h3(new dd2(pd2Var2, (byte) 4));
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 2:
-                final byte b3 = 1;
-                an.h3(new Runnable() { // from class: fd2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        pd2 pd2Var2 = pd2Var;
-                        byte b4 = 0;
-                        switch (b32) {
-                            case 0:
-                                ArrayList arrayList = pd2Var2.j0;
-                                pd2Var2.h0 = false;
-                                if (tLObject2 != null && pd2Var2.getParentActivity() != null) {
-                                    for (int i = 0; i < arrayList.size(); i++) {
-                                        pd2Var2.n.removeView((View) arrayList.get(i));
-                                    }
-                                    arrayList.clear();
-                                    zjc zjcVar = (zjc) tLObject2;
-                                    for (int i2 = 0; i2 < zjcVar.chats.size(); i2++) {
-                                        nb nbVar = new nb(pd2Var2.getParentActivity(), new gd2(pd2Var2, b4), false, 0);
-                                        TLRPC.Chat chat = zjcVar.chats.get(i2);
-                                        boolean z = true;
-                                        if (i2 != zjcVar.chats.size() - 1) {
-                                            z = false;
-                                        }
-                                        nbVar.a(chat, z);
-                                        arrayList.add(nbVar);
-                                        pd2Var2.y.addView(nbVar, hyg.o(-1, 72));
-                                    }
-                                    pd2Var2.q0();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    for (int i3 = 0; i3 < pd2Var2.b0.usernames.size(); i3++) {
-                                        uec uecVar = pd2Var2.b0.usernames.get(i3);
-                                        if (uecVar != null && uecVar.active && !uecVar.editable) {
-                                            uecVar.active = false;
-                                        }
-                                    }
-                                }
-                                pd2Var2.x0 = false;
-                                an.h3(new dd2(pd2Var2, (byte) 4));
-                                break;
-                        }
-                    }
-                });
-                break;
             default:
-                an.h3(new u02(pd2Var, tL_error, (byte) 26));
+                super.invalidate();
                 break;
         }
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver
+    public final void q0(int[] iArr) {
+        yp8 yp8Var;
+        switch (this.Q1) {
+            case 1:
+                super.q0(iArr);
+                od2 od2Var = this.R1;
+                int[] iArr2 = od2Var.W0;
+                iArr2[0] = iArr[0];
+                iArr2[1] = iArr[1];
+                int M = nm.M(6.0f);
+                iArr2[3] = M;
+                iArr2[2] = M;
+                ud2 ud2Var = od2Var.A2;
+                if (ud2Var != null && (yp8Var = ud2Var.m) != null) {
+                    yp8Var.b.q0(iArr2);
+                    break;
+                }
+                break;
+            default:
+                super.q0(iArr);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cd2(od2 od2Var, od2 od2Var2) {
+        super(od2Var2);
+        this.R1 = od2Var;
     }
 }

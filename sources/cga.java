@@ -1,70 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cga {
-    public static final cga c;
-    public static final cga d;
-    public static final cga e;
-    public static final cga f;
-    public final long a;
-    public final long b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    static {
-        cga cgaVar = new cga(0L, 0L);
-        c = cgaVar;
-        d = new cga(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new cga(Long.MAX_VALUE, 0L);
-        new cga(0L, Long.MAX_VALUE);
-        f = cgaVar;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cga extends LinearLayout {
+    public final xta a;
+    public final TextView b;
+    public final TextView c;
 
-    public cga(long j, long j2) {
-        v2h.f(j >= 0);
-        v2h.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final long a(long j, long j2, long j3) {
-        long j4 = this.a;
-        long j5 = this.b;
-        if (j4 == 0 && j5 == 0) {
-            return j;
-        }
-        String str = ufe.a;
-        long j6 = j - j4;
-        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
-        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
-            j7 = Long.MIN_VALUE;
-        }
-        long a = ufe.a(j, j5);
-        boolean z = j7 <= j2 && j2 <= a;
-        boolean z2 = j7 <= j3 && j3 <= a;
-        if (z) {
-            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z2) {
-            return j7;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cga.class == obj.getClass()) {
-            cga cgaVar = (cga) obj;
-            if (this.a == cgaVar.a && this.b == cgaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+    public cga(Context context, wie wieVar) {
+        super(context);
+        setLayoutParams(new wf9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = nm.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        xta xtaVar = new xta(context);
+        this.a = xtaVar;
+        addView(xtaVar, nqh.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = aje.y8;
+        cke.X(textView, i2, wieVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        cke.Y(textView2, cke.g(i2, yv7.m1), wieVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
     }
 }

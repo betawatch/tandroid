@@ -1,8 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class inf {
-    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
-    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class inf implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ pm5 a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ hnf c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ w7f e;
+    public final /* synthetic */ fs7[] f;
+    public final /* synthetic */ String[] h;
+    public final /* synthetic */ boolean[] n;
+
+    public inf(pm5 pm5Var, TL_wallet.walletTransaction[] wallettransactionArr, hnf hnfVar, int i, w7f w7fVar, fs7[] fs7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = pm5Var;
+        this.b = wallettransactionArr;
+        this.c = hnfVar;
+        this.d = i;
+        this.e = w7fVar;
+        this.f = fs7VarArr;
+        this.h = strArr;
+        this.n = zArr;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        hnf hnfVar = this.c;
+        if (hnfVar != null) {
+            int i = this.d;
+            yv7.f(i).b(hnfVar, yv7.i4);
+            yv7.f(i).b(hnfVar, yv7.j4);
+        }
+        w7f w7fVar = this.e;
+        if (w7fVar != null) {
+            this.f[0].m(new ocf(w7fVar, this.h, this.n, (byte) 12));
+        }
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        hnf hnfVar = this.c;
+        if (hnfVar != null) {
+            int i = this.d;
+            yv7.f(i).n(hnfVar, yv7.i4);
+            yv7.f(i).n(hnfVar, yv7.j4);
+        }
+    }
 }

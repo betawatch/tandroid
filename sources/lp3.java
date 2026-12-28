@@ -1,33 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class lp3 extends hz4 {
-    public final /* synthetic */ byte O;
+public final /* synthetic */ class lp3 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lp3(Context context, bqd bqdVar, byte b) {
-        super(context, bqdVar);
-        this.O = b;
+    public /* synthetic */ lp3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.O) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
+                xp3[] xp3VarArr = DictationAsr.a;
                 break;
-            default:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
                 break;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

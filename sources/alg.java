@@ -1,44 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
 /* loaded from: classes.dex */
 public final class alg {
-    public final z1g a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
-
-    public alg(z1g z1gVar, String str, Object[] objArr) {
-        this.a = z1gVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
+    static {
+        int i = hhg.a;
+        Class cls = zgg.a;
+        if (cls != null) {
+            try {
                 return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
+            } catch (Exception unused) {
             }
         }
-    }
-
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        return (i & 4) == 4 ? 3 : 2;
+        int i2 = hhg.a;
     }
 }

@@ -1,22 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xv6 {
-    public short a;
+public final /* synthetic */ class xv6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy6 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int[] e;
 
-    public final void a(byte b) {
-        int i = 128;
-        do {
-            short s = this.a;
-            boolean z = (32768 & s) == 0;
-            short s2 = (short) (s << 1);
-            if (z ^ ((b & i) == 0)) {
-                this.a = (short) (s2 ^ 32773);
-            } else {
-                this.a = s2;
-            }
-            i >>>= 1;
-        } while (i != 0);
+    public /* synthetic */ xv6(sy6 sy6Var, long j, long j2, int[] iArr, byte b) {
+        this.a = b;
+        this.b = sy6Var;
+        this.c = j;
+        this.d = j2;
+        this.e = iArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        sy6 sy6Var = this.b;
+        switch (b) {
+            case 0:
+                sy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+            case 1:
+                sy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+            default:
+                sy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+        }
     }
 }

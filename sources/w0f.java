@@ -1,132 +1,99 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class w0f {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+public class w0f extends dz0 {
+    public final int k1;
+    public final GradientDrawable l1;
+    public final g1f m1;
+    public int n1;
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
-    
-        if (r1 == false) goto L36;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(File file, File file2) {
-        boolean z = false;
-        if (file == null) {
-            return false;
-        }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
-            try {
-                FileInputStream fileInputStream = new FileInputStream(file);
-                try {
-                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
-                    try {
-                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                        fileOutputStream.getFD().sync();
-                        fileOutputStream.close();
-                        fileInputStream.close();
-                        z = file3.renameTo(file2);
-                    } finally {
-                    }
-                } finally {
-                }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
-            }
-        }
-        return z;
+    public w0f(Context context, e eVar, g1f g1fVar, wie wieVar) {
+        super(1, wieVar, context, true);
+        this.k1 = nm.M(12.0f);
+        this.l1 = new GradientDrawable();
+        v0f v0fVar = new v0f(this, context);
+        v0fVar.addView(g1fVar, nqh.c(-1.0f, -1));
+        this.b = v0fVar;
+        this.m1 = g1fVar;
+        g1fVar.setParentFragment(eVar);
+        g1fVar.setOnScrollListener(new t0f(this));
     }
 
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
-        }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (file2.exists()) {
-            return file2;
-        }
-        synchronized (b) {
-            File file3 = new File(a.h(), str);
-            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
-        }
+    @Override // dz0
+    public final ArrayList O() {
+        ArrayList arrayList = new ArrayList();
+        g1f g1fVar = this.m1;
+        Objects.requireNonNull(g1fVar);
+        v20 v20Var = new v20(g1fVar, (byte) 24);
+        y0f y0fVar = g1fVar.h;
+        arrayList.add(new eke(y0fVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, aje.I5));
+        arrayList.add(new eke(y0fVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, aje.K5));
+        f1f f1fVar = g1fVar.s;
+        qx qxVar = g1fVar.n;
+        f1fVar.getClass();
+        xc4.a(arrayList, v20Var);
+        arrayList.add(new eke(qxVar, 4, new Class[]{vc4.class}, new String[]{"delButton"}, (Drawable[]) null, (dke) null, aje.Ai));
+        arrayList.add(new eke((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, v20Var, aje.wi));
+        arrayList.add(new eke((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, v20Var, aje.zi));
+        zcb zcbVar = g1fVar.w;
+        zcbVar.getClass();
+        xc4.a(arrayList, v20Var);
+        int i = aje.Ff;
+        arrayList.add(new eke(qxVar, 4, new Class[]{vbb.class}, new String[]{"textView"}, (Drawable[]) null, (dke) null, i));
+        arrayList.add(new eke(qxVar, 4, new Class[]{vbb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (dke) null, i));
+        arrayList.add(new eke(qxVar, 8, new Class[]{vbb.class}, new String[]{"buttonView"}, (Drawable[]) null, (dke) null, aje.Hf));
+        arrayList.add(new eke((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, v20Var, aje.Gf));
+        arrayList.add(new eke((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, v20Var, i));
+        ImageView imageView = zcbVar.P;
+        int i2 = aje.xf;
+        arrayList.add(new eke(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, i2));
+        arrayList.add(new eke(zcbVar.Q, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, i2));
+        arrayList.add(new eke(g1fVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, aje.P5));
+        arrayList.add(new eke(g1fVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, aje.b5));
+        return arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
-    
-        if (r0 == false) goto L28;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        boolean z = false;
-        if (bitmap == null) {
-            return false;
-        }
-        synchronized (b) {
-            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                try {
-                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                        fileOutputStream.close();
-                        return false;
-                    }
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    z = file2.renameTo(file);
-                } finally {
-                }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
-            }
-        }
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public void dismiss() {
+        super.dismiss();
+        g1f g1fVar = this.m1;
+        yv7 f = yv7.f(g1fVar.a);
+        f.n(g1fVar, yv7.z0);
+        f.n(g1fVar, yv7.B0);
+        yv7.e().k(yv7.m1, 2);
     }
 
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
-        } else {
-            str2 = Utilities.a(str) + ".wp";
-        }
-        return b(str2);
+    @Override // dz0
+    public final void o0(boolean z) {
+        this.s0 = true;
     }
 
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        return b(str);
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        super.show();
+        yv7.e().k(yv7.l1, 2);
+    }
+
+    @Override // dz0
+    public final void x(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.rj));
+        hashSet.add(Integer.valueOf(aje.b5));
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        return false;
     }
 }

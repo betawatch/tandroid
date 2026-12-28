@@ -1,40 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class z5e extends pn9 {
-    public final /* synthetic */ o6e i3;
+public final class z5e extends TLMethod {
+    public u7c auction;
+    public int version;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z5e(o6e o6eVar, Context context) {
-        super(context, null);
-        this.i3 = o6eVar;
-    }
-
-    @Override // pn9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            o6e o6eVar = this.i3;
-            if (y < o6eVar.C0(true) - getTop()) {
-                o6eVar.dismiss();
-                return true;
-            }
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        nfd nfdVar;
+        if (1798960364 != i) {
+            nfdVar = null;
+        } else {
+            nfdVar = new nfd();
+            nfdVar.users = new ArrayList<>();
+            nfdVar.chats = new ArrayList<>();
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return (nfd) TLObject.TLdeserialize("payments.starGiftAuctionState", nfdVar, inputSerializedData, i, z);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGiftAuctionState";
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1553986774);
+        this.auction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

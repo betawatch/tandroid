@@ -1,29 +1,19 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class sdh implements ceh {
-    public final ArrayList a;
+public final class sdh implements mz7 {
+    public static final sdh a = new sdh();
 
-    public sdh(Context context, ldh ldhVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ldhVar.getClass();
-        arrayList.add(new veh(context, ldhVar));
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
     }
 
-    @Override // ceh
-    public final void a(rz rzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((ceh) obj).a(rzVar);
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

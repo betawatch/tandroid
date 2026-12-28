@@ -1,44 +1,59 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g3f implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i3f b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class g3f extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final she e;
 
-    public /* synthetic */ g3f(i3f i3fVar, byte b) {
-        this.a = b;
-        this.b = i3fVar;
+    public g3f(CharSequence charSequence, int i, int i2, byte b, she sheVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = sheVar;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        i3f i3fVar = this.b;
-        k3f k3fVar = (k3f) obj;
-        switch (b) {
-            case 0:
-                i3fVar.l = null;
-                i3fVar.i = true;
-                TLRPC.TL_webPage tL_webPage = i3fVar.j;
-                if (tL_webPage != null) {
-                    k3f.o(tL_webPage);
-                }
-                i3fVar.j = k3fVar.c;
-                i3fVar.c();
-                break;
-            default:
-                i3fVar.l = null;
-                i3fVar.i = true;
-                TLRPC.TL_webPage tL_webPage2 = i3fVar.j;
-                if (tL_webPage2 != null) {
-                    k3f.o(tL_webPage2);
-                }
-                i3fVar.j = k3fVar.c;
-                i3fVar.c();
-                break;
+    public final void a() {
+        nm.g(this.a.subSequence(this.b, this.c).toString());
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(nm.M(fna.S0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(aje.v0(null, aje.Qc, false));
+        } else {
+            textPaint.setColor(aje.v0(null, aje.Pc, false));
+        }
+        she sheVar = this.e;
+        if (sheVar != null) {
+            sheVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+            textPaint.setUnderlineText(false);
+        }
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(nm.M(fna.S0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        she sheVar = this.e;
+        if (sheVar != null) {
+            sheVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
         }
     }
 }

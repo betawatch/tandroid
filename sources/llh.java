@@ -1,42 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class llh extends zoh {
-    private static final dph zzb = new kpe();
-    private static final llh zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private cph zzh = aph.d;
-    private hph zzj = vqh.d;
-
-    static {
-        llh llhVar = new llh();
-        zzd = llhVar;
-        zoh.e(llh.class, llhVar);
-    }
-
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class llh {
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(jme jmeVar, x93 x93Var, Throwable th, uy2 uy2Var) {
+        hr4 hr4Var;
+        int i;
+        try {
+            if (uy2Var instanceof hr4) {
+                hr4Var = (hr4) uy2Var;
+                int i2 = hr4Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    hr4Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = hr4Var.b;
+                    i = hr4Var.c;
+                    if (i != 0) {
+                        gwh.b(obj);
+                        hr4Var.a = th;
+                        hr4Var.c = 1;
+                        Object a = x93Var.a(jmeVar, th, hr4Var);
+                        Object obj2 = qz2.a;
+                        if (a == obj2) {
+                            return obj2;
+                        }
+                    } else {
+                        if (i != 1) {
+                            vce.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        th = hr4Var.a;
+                        gwh.b(obj);
+                    }
+                    return j4f.a;
+                }
+            }
+            if (i != 0) {
+            }
+            return j4f.a;
+        } catch (Throwable th2) {
+            if (th != null && th != th2) {
+                dkh.a(th2, th);
+            }
+            throw th2;
         }
-        if (i2 == 2) {
-            return new wqh(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", nch.H, "zzg", vt7.n, "zzh", m9h.H, "zzi", m9h.r, "zzj", alh.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new llh();
-        }
-        if (i2 == 4) {
-            return new zih(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        hr4Var = new hr4(uy2Var);
+        Object obj3 = hr4Var.b;
+        i = hr4Var.c;
     }
 }

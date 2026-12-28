@@ -1,63 +1,22 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class fjb implements hp4 {
+    public final /* synthetic */ xjb a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fjb extends ine {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ fkb e;
-
-    public fjb(fkb fkbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = fkbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public fjb(xjb xjbVar) {
+        this.a = xjbVar;
     }
 
-    @Override // ine
-    public final View d(int i) {
-        fkb fkbVar = this.e;
-        if (fkbVar.r0) {
-            return fkbVar.m0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return fkbVar.m0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return fkbVar.n0;
-        }
-        return this.d;
+    @Override // hp4
+    public final void setInvert(float f) {
+        xjb xjbVar = this.a;
+        nm.o3(xjbVar.n, f > 0.5f);
+        nm.r3(xjbVar.n, f > 0.5f);
     }
 
-    @Override // ine
-    public final int e() {
-        if (this.e.r0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override // ine
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override // ine
-    public final void b(View view, int i, int i2) {
+    @Override // hp4
+    public final void invalidate() {
     }
 }

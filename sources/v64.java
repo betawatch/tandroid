@@ -1,23 +1,34 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class v64 {
+    public final String a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class v64 extends w84 {
-    public final /* synthetic */ i94 L;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v64(i94 i94Var, Context context) {
-        super(i94Var, context, 0);
-        this.L = i94Var;
+    public v64(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            i1g.h("name is null");
+            throw null;
+        }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.L.B0.invalidate();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof v64)) {
+            return false;
+        }
+        return this.a.equals(((v64) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

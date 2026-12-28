@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class k60 extends Exception {
-    public final bx4 a;
+import android.os.Handler;
+import java.util.concurrent.Executor;
 
-    public k60(Exception exc, bx4 bx4Var) {
-        super(exc);
-        this.a = bx4Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class k60 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Handler b;
+
+    public /* synthetic */ k60(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 
-    public k60(bx4 bx4Var, String str) {
-        super(str);
-        this.a = bx4Var;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
     }
 }

@@ -1,45 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class t23 extends View {
-    public final s23 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class t23 extends c4 {
+    public static final Parcelable.Creator<t23> CREATOR = new x41((byte) 10);
+    public final PendingIntent a;
+    public final y23 b;
 
-    public t23(Context context, bqd bqdVar) {
-        super(context);
-        setVisibility(8);
-        s23 s23Var = new s23(bqdVar, this, true);
-        this.a = s23Var;
-        s23Var.E = true;
+    public t23(PendingIntent pendingIntent, y23 y23Var) {
+        this.a = pendingIntent;
+        this.b = y23Var;
+        if (pendingIntent == null && y23Var == null) {
+            ji6.l("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
+        }
     }
 
-    public float getEnterProgress() {
-        int i;
-        s23 s23Var = this.a;
-        float f = s23Var.k;
-        return (f == 1.0f || !((i = s23Var.c) == 0 || i == 1)) ? s23Var.g == 0 ? 0.0f : 1.0f : i == 0 ? f : 1.0f - f;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.a.a(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.d(getMeasuredHeight(), getMeasuredWidth());
-    }
-
-    public void setGravity(int i) {
-        this.a.y = i;
-    }
-
-    public void setReverse(boolean z) {
-        this.a.B = z;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 1, this.a, i);
+        wwh.k(parcel, 2, this.b, i);
+        wwh.s(parcel, r);
     }
 }

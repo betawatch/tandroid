@@ -1,192 +1,188 @@
 // default package
 
-import android.R;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.util.StateSet;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.Log;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class wd1 {
-    public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
-    public y13 a;
-    public final ArrayList b = new ArrayList();
-    public int c;
-    public boolean d;
-    public final f3a e;
-    public final View f;
-    public final Paint g;
-    public Runnable h;
-    public boolean i;
-    public Runnable j;
-    public final o1 k;
-    public boolean l;
-    public final CornerPathEffect m;
-    public boolean n;
-    public final Paint o;
+    public final Object a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public wd1(View view) {
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.k = new o1(this, (byte) 13);
-        float M = an.M(12.0f);
-        this.f = view;
-        CornerPathEffect cornerPathEffect = new CornerPathEffect(M);
-        this.m = cornerPathEffect;
-        paint.setPathEffect(cornerPathEffect);
-        Paint paint2 = new Paint(1);
-        this.o = paint2;
-        paint2.setFilterBitmap(true);
-        paint2.setPathEffect(new CornerPathEffect(an.M(12.0f)));
-        paint2.setColor(-1);
-        Paint paint3 = new Paint(1);
-        paint3.setFilterBitmap(true);
-        paint3.setColor(-1);
-        f3a f3aVar = new f3a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{fqd.v0(null, fqd.c6, false) & 436207615}), null, new vd1(this, paint3, (byte) 0));
-        this.e = f3aVar;
-        f3aVar.setCallback(view);
+    public wd1(Context context, iib iibVar) {
+        this.b = new AtomicReference();
+        this.c = new AtomicBoolean(false);
+        this.h = new a79(this, (byte) 0);
+        this.d = iibVar;
+        this.a = gj7.w1(b6f.w0).S2;
+        Utilities.e.b(new fw8(this, context, (byte) 23));
     }
 
-    public final void a(RectF rectF) {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = this.b;
-        if (i > arrayList.size()) {
-            arrayList.add(new RectF());
+    public static void f(String str, JSONObject jSONObject) {
+        String str2 = str + jSONObject.toString();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str2, null);
         }
-        ((RectF) arrayList.get(this.c - 1)).set(rectF);
     }
 
-    public final boolean b(MotionEvent motionEvent) {
-        Runnable runnable;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        View view = this.f;
-        o1 o1Var = this.k;
-        f3a f3aVar = this.e;
-        if (action == 0) {
-            for (int i = 0; i < this.c; i++) {
-                float f = x;
-                float f2 = y;
-                if (((RectF) this.b.get(i)).contains(f, f2)) {
-                    this.d = true;
-                    if (f3aVar != null) {
-                        f3aVar.setHotspot(f, f2);
-                        f3aVar.setState(p);
-                    }
-                    an.r(o1Var);
-                    if (this.l) {
-                        an.i3(o1Var, ViewConfiguration.getLongPressTimeout());
-                    }
-                    view.invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.d) {
-                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
-                    runnable.run();
-                }
-                view.playSoundEffect(0);
-                if (f3aVar != null) {
-                    f3aVar.setState(StateSet.NOTHING);
-                }
-                this.d = false;
-                view.invalidate();
-            }
-            an.r(o1Var);
-        } else if (motionEvent.getAction() == 2 && this.d && f3aVar != null) {
-            f3aVar.setHotspot(x, y);
-        }
-        return this.d;
-    }
-
-    public final void c(Canvas canvas, Paint paint) {
-        int i = this.c;
-        CornerPathEffect cornerPathEffect = this.m;
-        f3a f3aVar = this.e;
-        int i2 = 0;
-        ArrayList arrayList = this.b;
-        if (i <= 1) {
-            if (i == 1) {
-                if (f3aVar != null) {
-                    f3aVar.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
-                }
-                if (!this.n) {
-                    paint.setPathEffect(cornerPathEffect);
-                    canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
-                    return;
-                } else {
-                    paint.setPathEffect(null);
-                    float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
-                    canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
-                    return;
-                }
-            }
+    public final void a(cjb cjbVar) {
+        this.f = cjbVar;
+        if (((AtomicReference) this.b).get() == null || ((AtomicBoolean) this.c).get()) {
             return;
         }
-        if (!this.i) {
-            y13 y13Var = this.a;
-            if (y13Var == null) {
-                this.a = new y13(2);
-            } else {
-                y13Var.rewind();
-            }
-            int i3 = 0;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                int i7 = this.c;
-                if (i2 >= i7) {
-                    break;
-                }
-                int i8 = i2 + 1;
-                if (i8 < i7) {
-                    float f = ((RectF) arrayList.get(i2)).right;
-                    float f2 = ((RectF) arrayList.get(i8)).right;
-                    if (Math.abs(f - f2) < an.M(4.0f)) {
-                        RectF rectF = (RectF) arrayList.get(i8);
-                        RectF rectF2 = (RectF) arrayList.get(i2);
-                        float max = Math.max(f, f2);
-                        rectF2.right = max;
-                        rectF.right = max;
+        Utilities.e.a((a79) this.h);
+        Utilities.e.c((a79) this.h, d());
+    }
+
+    public final nja b(int i) {
+        nja njaVar = null;
+        try {
+            if (!vs8.c(2, i)) {
+                JSONObject V0 = ((yu9) this.e).V0();
+                if (V0 != null) {
+                    nja j0 = ((p77) this.d).j0(V0);
+                    f("Loaded cached settings: ", V0);
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (vs8.c(3, i) || j0.c >= currentTimeMillis) {
+                        try {
+                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
+                            }
+                            return j0;
+                        } catch (Exception e) {
+                            njaVar = j0;
+                            e = e;
+                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
+                            return njaVar;
+                        }
                     }
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
+                        return null;
+                    }
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
                 }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
-                    i3 = (int) ((RectF) arrayList.get(i2)).bottom;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
-                    i4 = (int) ((RectF) arrayList.get(i2)).right;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
-                    i5 = (int) ((RectF) arrayList.get(i2)).left;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
-                    i6 = (int) ((RectF) arrayList.get(i2)).top;
-                }
-                this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
-                if (f3aVar != null) {
-                    f3aVar.setBounds(i5, i6, i4, i3);
-                }
-                i2 = i8;
             }
-            this.a.a();
-            this.i = true;
+            return null;
+        } catch (Exception e2) {
+            e = e2;
         }
-        paint.setPathEffect(cornerPathEffect);
-        y13 y13Var2 = this.a;
-        if (y13Var2 != null) {
-            canvas.drawPath(y13Var2, paint);
+    }
+
+    public final nja c() {
+        return (nja) ((AtomicReference) this.g).get();
+    }
+
+    public final long d() {
+        if (((b79) this.e) == null) {
+            return 750L;
         }
+        int o = fna.o();
+        if (o != 1) {
+            return o != 2 ? 800L : 80L;
+        }
+        return 400L;
+    }
+
+    public final void e() {
+        this.g = null;
+        n41 n41Var = (n41) this.h;
+        if (n41Var != null) {
+            n41Var.b();
+            this.h = null;
+        }
+    }
+
+    public final void g(boolean z) {
+        if (((AtomicBoolean) this.c).getAndSet(z) != z) {
+            if (!z) {
+                Utilities.e.a((a79) this.h);
+                Utilities.e.c((a79) this.h, d());
+                return;
+            }
+            Utilities.e.a((a79) this.h);
+            if (((b79) this.e) != null) {
+                this.e = null;
+                nm.h3(new a79(this, (byte) 1));
+            }
+        }
+    }
+
+    public final void h(long j, long j2, boolean z) {
+        wie wieVar = (wie) this.e;
+        Context context = (Context) this.b;
+        if (!z) {
+            e();
+            return;
+        }
+        boolean z2 = ((h41) this.g) == null;
+        if (z2) {
+            h41 h41Var = new h41(context, wieVar);
+            this.g = h41Var;
+            h41Var.a.setAutoRepeat(true);
+            ((h41) this.g).a.f(R.raw.download_progress, 32, 32, null);
+            ((h41) this.g).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            ((h41) this.g).b.setText(ki6.a0(null, null, 2131744161, (String) this.a));
+            h41 h41Var2 = (h41) this.g;
+            l41 l41Var = new l41(wieVar, context, true);
+            l41Var.b = new nt0(this, (byte) 25);
+            h41Var2.setButton(l41Var);
+            e eVar = (e) this.d;
+            this.h = eVar != null ? n41.g(eVar, (h41) this.g, -1) : n41.f((FrameLayout) this.c, (h41) this.g, -1);
+        }
+        if (j2 > 0) {
+            ((h41) this.g).c.c(ki6.a0(null, null, 2131744160, nm.j0(Math.min(j, j2), false, false), nm.j0(j2, false, false)), !z2, true);
+        }
+        if (z2) {
+            ((n41) this.h).k(true);
+        }
+    }
+
+    public wd1(e eVar, String str, u0b u0bVar) {
+        this.b = eVar.getContext();
+        this.c = null;
+        this.d = eVar;
+        this.e = eVar.getResourceProvider();
+        this.a = str;
+        this.f = u0bVar;
+    }
+
+    public wd1(Context context, FrameLayout frameLayout, wie wieVar, String str, Runnable runnable) {
+        this.b = context;
+        this.c = frameLayout;
+        this.d = null;
+        this.e = wieVar;
+        this.a = str;
+        this.f = runnable;
+    }
+
+    public wd1(Context context, hka hkaVar, q7i q7iVar, p77 p77Var, yu9 yu9Var, yd3 yd3Var, p83 p83Var) {
+        AtomicReference atomicReference = new AtomicReference();
+        this.g = atomicReference;
+        this.h = new AtomicReference(new TaskCompletionSource());
+        this.b = context;
+        this.c = hkaVar;
+        this.d = p77Var;
+        this.e = yu9Var;
+        this.a = yd3Var;
+        this.f = p83Var;
+        atomicReference.set(q7i.w1(q7iVar));
     }
 }

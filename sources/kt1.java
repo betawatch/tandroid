@@ -1,34 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kt1 implements q7, zv1 {
-    public final /* synthetic */ qx1 a;
+public final class kt1 implements ql7 {
+    public final /* synthetic */ yv1 a;
 
-    public /* synthetic */ kt1(qx1 qx1Var) {
-        this.a = qx1Var;
+    public kt1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 
-    @Override // q7
-    public final void f() {
-        jba.d(new ko1(this.a, (byte) 0));
-    }
-
-    @Override // zv1
-    public final void m(String str) {
-        this.a.Da(str, false);
-    }
-
-    @Override // zv1
-    public final void n(int i) {
-        this.a.l(i, 0, true, 0, true, 0);
-    }
-
-    @Override // q7
-    public final void d() {
-    }
-
-    @Override // zv1
-    public final void l(boolean z, boolean z2) {
+    @Override // ql7
+    public final void a(int i) {
+        this.a.w8(i);
     }
 }

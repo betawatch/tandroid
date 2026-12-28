@@ -1,48 +1,173 @@
 // default package
 
-import android.util.LongSparseArray;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class jd7 extends ii0 {
-    public static final jd7[] b = new jd7[4];
-    public final LongSparseArray a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jd7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gj7 b;
+    public final /* synthetic */ long c;
 
-    public jd7(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public /* synthetic */ jd7(gj7 gj7Var, long j, byte b) {
+        this.a = b;
+        this.b = gj7Var;
+        this.c = j;
     }
 
-    public static jd7 a(int i) {
-        jd7 jd7Var;
-        jd7[] jd7VarArr = b;
-        jd7 jd7Var2 = jd7VarArr[i];
-        if (jd7Var2 != null) {
-            return jd7Var2;
-        }
-        synchronized (jd7.class) {
-            jd7Var = jd7VarArr[i];
-            if (jd7Var == null) {
-                jd7Var = new jd7(i);
-                jd7VarArr[i] = jd7Var;
-            }
-        }
-        return jd7Var;
-    }
-
-    public final void b(icc iccVar) {
-        long j = -hh7.F1(iccVar.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull P0 = getMessagesController().P0(j);
-        if (P0 != null) {
-            P0.requests_pending = iccVar.requests_pending;
-            P0.recent_requesters = iccVar.recent_requesters;
-            P0.flags |= 131072;
-            getMessagesStorage().T1(P0, false);
-            q28 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(q28.V, P0, 0, bool, bool);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        gj7 gj7Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof m6d) {
+                    gj7Var.Z3(j, (m6d) tLObject);
+                    break;
+                }
+                break;
+            case 1:
+                if (tL_error == null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                }
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 2:
+                if (tL_error == null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                }
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 3:
+                if (tL_error == null) {
+                    x9d x9dVar = (x9d) tLObject;
+                    gj7Var.d4(x9dVar.pts, -1, x9dVar.pts_count);
+                }
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 4:
+                if (tL_error == null) {
+                    nm.h3(new af7(gj7Var, tLObject, j));
+                    break;
+                }
+                break;
+            case 5:
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 6:
+                if (tL_error == null) {
+                    x9d x9dVar2 = (x9d) tLObject;
+                    gj7Var.d4(x9dVar2.pts, -1, x9dVar2.pts_count);
+                }
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 7:
+                if (j == 0) {
+                    gj7Var.getClass();
+                    break;
+                } else {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+            case 8:
+                if (j == 0) {
+                    gj7Var.getClass();
+                    break;
+                } else {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+            case 9:
+                gj7Var.getMessagesStorage().v1(j);
+                break;
+            case 10:
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 11:
+                if (tL_error == null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                }
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                    break;
+                }
+                break;
+            case 12:
+                if (tLObject != null) {
+                    kwb kwbVar = (kwb) tLObject;
+                    gj7 gj7Var2 = this.b;
+                    xl7 messagesStorage = gj7Var2.getMessagesStorage();
+                    int i = kwbVar.onlines;
+                    is3 is3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    is3Var.b(new wj7(messagesStorage, i, j2, (byte) 7));
+                    nm.h3(new ti6((Object) gj7Var2, j2, (Object) kwbVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 13:
+                if (j != 0) {
+                    gj7Var.getMessagesStorage().v1(j);
+                }
+                if (tLObject != null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                    break;
+                }
+                break;
+            case 14:
+                if (tL_error == null) {
+                    gj7Var.getMessagesController().f4((ezc) tLObject, false);
+                    nm.i3(new fh7(gj7Var, j, (byte) 21), 1000L);
+                    break;
+                }
+                break;
+            case 15:
+                if (tL_error != null) {
+                    gj7Var.getClass();
+                    break;
+                } else {
+                    gj7Var.getMessagesController().f4((ezc) tLObject, false);
+                    nm.i3(new fh7(gj7Var, j, (byte) 19), 1000L);
+                    break;
+                }
+            case 16:
+                if (!emb.d(hqb.b, tLObject)) {
+                    if (tL_error != null && tL_error.code == 400) {
+                        gj7Var.j3(0, -j, true);
+                        break;
+                    }
+                } else {
+                    long j3 = -j;
+                    if (gj7Var.P0(j3) == null) {
+                        gj7Var.j3(0, j3, true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                nm.h3(new af7(gj7Var, j, tLObject));
+                break;
         }
     }
 }

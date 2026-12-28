@@ -2,35 +2,66 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xed extends TLMethod {
-    public TLRPC.InputGroupCall call;
-    private int flags;
-    public TLRPC.InputUser user_id;
-    public boolean video;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class xed extends ved {
+    public static final int constructor = -512366993;
+    public int activated_count;
+    public int finish_date;
+    public int flags;
+    public String gift_code_slug;
+    public boolean refunded;
+    public long stars_prize;
+    public int start_date;
+    public boolean winner;
+    public int winners_count;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "phone.inviteConferenceCallParticipant";
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "payments.giveawayInfoResults";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1124981115);
-        int flag = TLObject.setFlag(this.flags, 1, this.video);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.winner = TLObject.hasFlag(readInt32, 1);
+        this.refunded = TLObject.hasFlag(this.flags, 2);
+        this.start_date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.gift_code_slug = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.stars_prize = inputSerializedData.readInt64(z);
+        }
+        this.finish_date = inputSerializedData.readInt32(z);
+        this.winners_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.activated_count = inputSerializedData.readInt32(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 1, this.winner);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, this.refunded);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.start_date);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.gift_code_slug);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt64(this.stars_prize);
+        }
+        outputSerializedData.writeInt32(this.finish_date);
+        outputSerializedData.writeInt32(this.winners_count);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.activated_count);
+        }
     }
 }

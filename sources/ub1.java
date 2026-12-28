@@ -1,33 +1,37 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ub1 extends go9 {
-    public boolean a;
-    public final /* synthetic */ fc1 b;
+public final /* synthetic */ class ub1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bc1 b;
 
-    public ub1(fc1 fc1Var) {
-        this.b = fc1Var;
+    public /* synthetic */ ub1(bc1 bc1Var, byte b) {
+        this.a = b;
+        this.b = bc1Var;
     }
 
-    @Override // go9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        fc1 fc1Var = this.b;
-        ArrayList arrayList = fc1Var.x;
-        int K0 = fc1Var.b.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(fc1Var.b.M0() - K0) + 1;
-        if (abs > 0) {
-            int size = fc1Var.c.j3.H.size();
-            if (!fc1Var.I && !fc1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                an.h3(new a31(this, (cc1) w50.g(1, arrayList), (byte) 9));
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bc1 bc1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bc1Var.d0 = floatValue;
+                bc1Var.b.setAlpha(1.0f - floatValue);
+                if (bc1Var.b0 == 3) {
+                    bc1Var.c.setAlpha(1.0f - bc1Var.d0);
+                }
+                bc1Var.w.setAlpha(1.0f - bc1Var.d0);
+                bc1Var.y = (bc1Var.d0 * 0.25f) + 0.5f;
+                bc1Var.fragmentView.invalidate();
+                break;
+            default:
+                bc1Var.w.invalidate();
+                break;
         }
-        if (i2 != 0 && this.a) {
-            fc1Var.f.e(i2 < 0, true);
-        }
-        this.a = true;
     }
 }

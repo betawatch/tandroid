@@ -1,25 +1,20 @@
 // default package
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f46 extends AbstractOwnableSynchronizer implements Runnable {
-    public final f9e a;
+public final class f46 {
+    public static final /* synthetic */ f46[] a = {new f46("PUBLIC", 0), new f46("PROTECTED", 1), new f46("INTERNAL", 2), new f46("PRIVATE", 3)};
 
-    public f46(f9e f9eVar) {
-        this.a = f9eVar;
+    /* JADX INFO: Fake field, exist only in values array */
+    f46 EF5;
+
+    public static f46 valueOf(String str) {
+        return (f46) Enum.valueOf(f46.class, str);
     }
 
-    public final void a(Thread thread) {
-        setExclusiveOwnerThread(thread);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+    public static f46[] values() {
+        return (f46[]) a.clone();
     }
 }

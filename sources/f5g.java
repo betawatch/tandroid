@@ -1,19 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class f5g implements f68 {
-    public static final f5g a = new f5g();
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
 
-    static {
-        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class f5g extends m4g {
+    public final yee b;
+    public final TaskCompletionSource c;
+    public final kl2 d;
+
+    public f5g(int i, yee yeeVar, TaskCompletionSource taskCompletionSource, kl2 kl2Var) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = yeeVar;
+        this.d = kl2Var;
+        if (i == 2 && yeeVar.b) {
+            ji6.l("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
+        }
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // h5g
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 14:
+                a = bpg.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i != 8) {
+                    if (str == null) {
+                        str = bch.a(i2);
+                    }
+                    a = new zm4(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = bch.a(i2);
+                    }
+                    a = new y50(str);
+                    break;
+                }
         }
-        throw null;
+        this.c.trySetException(a);
+    }
+
+    @Override // h5g
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
+
+    @Override // h5g
+    public final void c(cj9 cj9Var, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) cj9Var.c;
+        TaskCompletionSource taskCompletionSource = this.c;
+        map.put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new ck9(cj9Var, taskCompletionSource));
+    }
+
+    @Override // h5g
+    public final void d(e4g e4gVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(e4gVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(h5g.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
+        }
+    }
+
+    @Override // m4g
+    public final sc4[] f(e4g e4gVar) {
+        return this.b.a;
+    }
+
+    @Override // m4g
+    public final boolean g(e4g e4gVar) {
+        return this.b.b;
+    }
+
+    @Override // m4g
+    public final int h(e4g e4gVar) {
+        return this.b.c;
     }
 }

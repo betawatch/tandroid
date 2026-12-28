@@ -1,96 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class wxb extends e implements m28 {
-    public final long a;
-    public qce b;
+public final class wxb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public boolean cdn;
+    private int flags;
+    public int id;
+    public String ip_address;
+    public boolean ipv6;
+    public boolean isStatic;
+    public boolean media_only;
+    public int port;
+    public byte[] secret;
+    public boolean tcpo_only;
+    public boolean this_port_only;
 
-    public wxb(long j) {
-        super(null);
-        this.a = j;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "dcOption";
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(oo6.M0(2131752408, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t39(this, (byte) 18));
-        c5b c5bVar = new c5b(context, null);
-        hrd.h(fqd.U6, this.resourceProvider, c5bVar);
-        qce qceVar = new qce(this, new thb(this, (byte) 4), new vja(this, (byte) 29), null);
-        this.b = qceVar;
-        c5bVar.addView(qceVar, hyg.e(-1, -1, q28.D1));
-        this.b.z1();
-        this.fragmentView = c5bVar;
-        return c5bVar;
-    }
-
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qce qceVar;
-        if (i == q28.R3 && ((Long) objArr[0]).longValue() == this.a && (qceVar = this.b) != null && (qceVar.getAdapter() instanceof kce)) {
-            ((kce) this.b.getAdapter()).O(true);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.ipv6 = TLObject.hasFlag(readInt32, 1);
+        this.media_only = TLObject.hasFlag(this.flags, 2);
+        this.tcpo_only = TLObject.hasFlag(this.flags, 4);
+        this.cdn = TLObject.hasFlag(this.flags, 8);
+        this.isStatic = TLObject.hasFlag(this.flags, 16);
+        this.this_port_only = TLObject.hasFlag(this.flags, 32);
+        this.id = inputSerializedData.readInt32(z);
+        this.ip_address = inputSerializedData.readString(z);
+        this.port = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.secret = inputSerializedData.readByteArray(z);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final pn9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    public final void h0(ArrayList arrayList, kce kceVar) {
-        zv0 e = bw0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = gj1.b;
-            zae M = zae.M(gj1.class);
-            M.H = obj;
-            M.s = false;
-            arrayList.add(M);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(414687501);
+        int flag = TLObject.setFlag(this.flags, 1, this.ipv6);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.media_only);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.tcpo_only);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.cdn);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.isStatic);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.this_port_only);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.ip_address);
+        outputSerializedData.writeInt32(this.port);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeByteArray(this.secret);
         }
-        if (e.h) {
-            arrayList.add(zae.p(29));
-            arrayList.add(zae.p(29));
-            arrayList.add(zae.p(29));
-        }
-    }
-
-    public final void i0(zae zaeVar) {
-        Object obj = zaeVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            kj1.R0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        q28.f(this.currentAccount).b(this, q28.R3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        q28.f(this.currentAccount).n(this, q28.R3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

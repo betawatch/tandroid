@@ -1,96 +1,42 @@
 // default package
 
-import java.io.InputStream;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final class l81 {
-    public static int f;
-    public InputStream a;
+    public long a;
     public int b;
-    public int c;
-    public int d;
-    public vm1 e;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
-            }
-        }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        vm1 vm1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = vm1Var.c;
-        char[] cArr = vm1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            vm1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
+    public l81(long j) {
+        this.a = j;
     }
 
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
+    public final void a(v81 v81Var, int i) {
+        SparseArray sparseArray = this.d;
+        m81 m81Var = (m81) sparseArray.get(i, null);
+        if (m81Var == null) {
+            m81Var = new m81();
+            sparseArray.put(i, m81Var);
+        }
+        long j = v81Var.c;
+        m81Var.a += j;
+        this.c += j;
+        this.b++;
+        m81Var.b.add(v81Var);
     }
 
-    public final long c(int i) {
-        if (i > 64) {
-            no6.j("Can not readByte more then 64 bit");
-            return 0L;
+    public final void b(v81 v81Var) {
+        m81 m81Var = (m81) this.d.get(v81Var.d, null);
+        if (m81Var == null || !m81Var.b.remove(v81Var)) {
+            return;
         }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
-        }
-        return j;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        vm1 vm1Var = this.e;
-        String valueOf = String.valueOf(i - vm1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - vm1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(vm1Var);
-        sb.append(" (" + str2 + ")");
-        vm1Var.c = 0;
+        long j = m81Var.a;
+        long j2 = v81Var.c;
+        m81Var.a = j - j2;
+        this.c -= j2;
+        this.b--;
     }
 }

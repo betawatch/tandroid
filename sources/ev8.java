@@ -1,15 +1,40 @@
 // default package
 
-import android.media.MediaRouter;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ev8 {
-    public final x87 a;
-    public final MediaRouter.UserRouteInfo b;
+public abstract class ev8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
-    public ev8(x87 x87Var, MediaRouter.UserRouteInfo userRouteInfo) {
-        this.a = x87Var;
-        this.b = userRouteInfo;
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(dv8.a, 0);
+        hashMap.put(dv8.b, 1);
+        hashMap.put(dv8.c, 2);
+        for (dv8 dv8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(dv8Var)).intValue(), dv8Var);
+        }
+    }
+
+    public static int a(dv8 dv8Var) {
+        Integer num = (Integer) b.get(dv8Var);
+        if (num != null) {
+            return num.intValue();
+        }
+        fn4.f(dv8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
+    }
+
+    public static dv8 b(int i) {
+        dv8 dv8Var = (dv8) a.get(i);
+        if (dv8Var != null) {
+            return dv8Var;
+        }
+        ji6.l(emb.j(i, "Unknown Priority for value "));
+        return null;
     }
 }

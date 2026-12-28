@@ -1,43 +1,16 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class pzb implements cf6, Serializable {
-    public t05 a;
-    public volatile Object b;
-    public final Object c;
-
-    public pzb(t05 t05Var) {
-        t05Var.getClass();
-        this.a = t05Var;
-        this.b = jgg.c;
-        this.c = this;
-    }
-
-    @Override // cf6
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        jgg jggVar = jgg.c;
-        if (obj2 != jggVar) {
-            return obj2;
-        }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == jggVar) {
-                t05 t05Var = this.a;
-                t05Var.getClass();
-                obj = t05Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
-    }
-
-    public final String toString() {
-        return this.b != jgg.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class pzb extends nzb {
+    @Override // nzb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.key_fingerprint = inputSerializedData.readInt32(z);
     }
 }

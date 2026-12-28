@@ -1,32 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class x9c extends p8c {
-    public ArrayList<Integer> ids;
-    public TLRPC.Peer peer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class x9c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String key;
+    public y9c value;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDeleteEphemeralMessages";
+        return "jsonObjectValue";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.ids = Vector.deserializeInt(inputSerializedData, z);
+        this.key = inputSerializedData.readString(z);
+        this.value = y9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1457257720);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.ids);
+        outputSerializedData.writeInt32(-1059185703);
+        outputSerializedData.writeString(this.key);
+        this.value.serializeToStream(outputSerializedData);
     }
 }

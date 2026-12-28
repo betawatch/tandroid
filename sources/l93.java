@@ -1,60 +1,57 @@
 // default package
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class l93 extends ContentObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class l93 extends InputStream {
+    public final h93 a;
+    public final n93 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l93(byb bybVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = bybVar;
+    public l93(h93 h93Var, n93 n93Var) {
+        this.a = h93Var;
+        this.b = n93Var;
     }
 
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
         }
+        this.a.close();
+        this.e = true;
     }
 
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                byb bybVar = (byb) this.b;
-                if (!bybVar.b || (cursor = bybVar.c) == null || cursor.isClosed()) {
-                    return;
-                }
-                bybVar.a = bybVar.c.requery();
-                return;
-            case 1:
-                an.h3(new ap4(this, (byte) 19));
-                return;
-            default:
-                fgf fgfVar = (fgf) this.b;
-                synchronized (fgfVar.d) {
-                    fgfVar.e = null;
-                }
-                ((fgf) this.b).b();
-                return;
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        evh.q(!this.e);
+        boolean z = this.d;
+        h93 h93Var = this.a;
+        if (!z) {
+            h93Var.open(this.b);
+            this.d = true;
         }
+        int read = h93Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l93(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

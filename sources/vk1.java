@@ -1,40 +1,25 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vk1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ el1 b;
+public final class vk1 {
+    public String b;
+    public String c;
+    public long d;
+    public long e;
+    public String f;
+    public boolean g;
+    public String h;
+    public long j;
+    public boolean a = true;
+    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
 
-    public /* synthetic */ vk1(el1 el1Var, byte b) {
-        this.a = b;
-        this.b = el1Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        el1 el1Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new a31(el1Var, tLObject, (byte) 29));
-                break;
-            case 1:
-                an.h3(new a31(el1Var, tL_error, (byte) 28));
-                break;
-            case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    an.h3(new uk1(el1Var, (byte) 5));
-                    break;
-                }
-                break;
-            default:
-                an.h3(new fy0(el1Var, tL_error, tLObject, (byte) 19));
-                break;
-        }
+    public static vk1 a(String str, String str2) {
+        vk1 vk1Var = new vk1();
+        vk1Var.b = str;
+        vk1Var.c = str2;
+        return vk1Var;
     }
 }

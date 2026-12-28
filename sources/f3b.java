@@ -1,219 +1,156 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class f3b {
-    public static final String[] j = {"AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "USER_DEACTIVATED", "BAD_REQUEST", "UNAUTHORIZED", "INTERNAL"};
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public TL_account.inputSimBindDiagnosticEvent i;
+public final class f3b extends View {
+    public final e3b a;
+    public float b;
+    public float c;
+    public Drawable d;
 
-    public f3b(int i) {
-        this.a = i;
+    public f3b(int i, wie wieVar, Context context) {
+        super(context);
+        e3b e3bVar = new e3b(i, wieVar, this);
+        this.a = e3bVar;
+        e3bVar.y.setCallback(this);
+        yv7.i(this);
     }
 
-    public static String h(TLRPC.TL_error tL_error) {
-        String str;
-        if (tL_error == null || (str = tL_error.text) == null) {
-            return null;
-        }
-        int i = 0;
-        boolean z = str.matches("FLOOD_WAIT_[0-9]{1,9}") || str.matches("(SIM_BIND|PHONE_CODE)_[A-Z0-9_]{1,25}");
-        while (!z) {
-            if (i >= 6) {
-                return "other";
-            }
-            z = j[i].equals(str);
-            i++;
-        }
-        return "error:".concat(str);
-    }
-
-    public final void a(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        if (this.g || !f()) {
-            return;
-        }
-        d(inputsimbinddiagnosticevent);
-        l();
-    }
-
-    public final void b() {
-        this.b.clear();
-        this.h = false;
-        this.c = true;
-        i().edit().remove("queue").remove("flush").apply();
-    }
-
-    public final void c() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            long j2 = currentTimeMillis - ((e3b) arrayList.get(size)).a;
-            if (j2 > 2592000000L || j2 < -2592000000L) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void d(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        String str;
-        e();
-        c();
-        e3b e3bVar = new e3b(System.currentTimeMillis(), inputsimbinddiagnosticevent);
-        ArrayList arrayList = this.b;
-        arrayList.add(e3bVar);
-        while (arrayList.size() > 20) {
-            arrayList.remove(0);
-        }
-        String str2 = inputsimbinddiagnosticevent.trigger;
-        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
-            this.h = true;
-        }
-        j();
-        StringBuilder sb = new StringBuilder("queued ");
-        sb.append(inputsimbinddiagnosticevent.trigger);
-        String str3 = "";
-        if (inputsimbinddiagnosticevent.ui_event != null) {
-            str = "/" + inputsimbinddiagnosticevent.ui_event;
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+        e3b e3bVar = this.a;
+        an anVar = e3bVar.e;
+        t45 t45Var = e3bVar.j;
+        ImageReceiver imageReceiver = e3bVar.d;
+        e3bVar.N = false;
+        e3bVar.Q = null;
+        e3bVar.R = null;
+        e3bVar.p = false;
+        e3bVar.k = (rpc) o5b.i(tL_starGiftUnique.attributes, rpc.class);
+        e3bVar.l = (xpc) o5b.i(tL_starGiftUnique.attributes, xpc.class);
+        tpc tpcVar = e3bVar.m;
+        e3bVar.m = (tpc) o5b.i(tL_starGiftUnique.attributes, tpc.class);
+        Paint paint = e3bVar.f;
+        e3bVar.h = null;
+        paint.setShader(null);
+        xpc xpcVar = e3bVar.l;
+        if (xpcVar != null) {
+            anVar.i(xpcVar.document, false);
         } else {
-            str = "";
+            anVar.g(null, false);
         }
-        sb.append(str);
-        if (inputsimbinddiagnosticevent.reason != null) {
-            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
+        tpc tpcVar2 = e3bVar.m;
+        if (tpcVar2 != null && (tpcVar == null || tpcVar.document.id != tpcVar2.document.id)) {
+            imageReceiver.M(0);
+            imageReceiver.e();
+            imageReceiver.L(0);
+            s7b.m1(imageReceiver, e3bVar.m.document, yv7.u1);
         }
-        sb.append(str3);
-        sb.append(", pending ");
-        sb.append(arrayList.size());
-        g(sb.toString());
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        if (this.c) {
-            return;
+        boolean z2 = tL_starGiftUnique.burned;
+        e3bVar.L = z2;
+        if (z2) {
+            t45Var.f(aje.u0(aje.k7, e3bVar.c));
+            e3bVar.M = cke.b;
+            t45Var.h(11, ki6.M0(2131749759, null), true);
+        } else {
+            t45Var.e(e3bVar.k, true, false);
+            t45Var.h(11, ki6.M0(2131749760, null), true);
         }
-        this.c = true;
-        this.h = i().getBoolean("flush", false);
-        SerializedData serializedData = null;
-        String string = i().getString("queue", null);
-        if (string == null) {
-            return;
+        if (e3bVar.S) {
+            imageReceiver.H();
+            anVar.a();
+            e3bVar.y.d.H();
         }
-        try {
-            SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
-            try {
-                int readInt32 = serializedData2.readInt32(true);
-                for (int i = 0; i < readInt32; i++) {
-                    long readInt64 = serializedData2.readInt64(true);
-                    TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
-                    if (TLdeserialize != null) {
-                        arrayList.add(new e3b(readInt64, TLdeserialize));
-                    }
-                }
-                serializedData2.cleanup();
-            } catch (Throwable th) {
-                th = th;
-                serializedData = serializedData2;
-                try {
-                    lk4.g(th, true);
-                    arrayList.clear();
-                    c();
-                } finally {
-                    if (serializedData != null) {
-                        serializedData.cleanup();
-                    }
-                }
+        e3bVar.O = h50.z(64.0f, (nm.q.y - a.getCurrentActionBarHeight()) - nm.m, (int) (nm.S1() ? nm.S0() * 0.6f : (nm.q.x * 0.62f) - nm.M(34.0f)));
+        if (!nm.S1()) {
+            e3bVar.O = (int) (e3bVar.O * 1.2f);
+        }
+        e3bVar.O -= nm.M(8.0f);
+        e3bVar.m(tL_starGiftUnique, j, tL_textWithEntities, str);
+        lc4 lc4Var = e3bVar.T;
+        if (z) {
+            int round = Math.round(lc4Var.h ? lc4Var.g : lc4Var.f);
+            int i = e3bVar.O;
+            if (round != i) {
+                lc4Var.a(i);
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } else {
+            lc4Var.c(e3bVar.O);
         }
-        c();
+        requestLayout();
+        invalidate();
     }
 
-    public final boolean f() {
-        return wp7.w1(this.a).r4.A.f;
+    public e3b getLayout() {
+        return this.a;
     }
 
-    public final void g(String str) {
-        if (z31.a) {
-            lk4.b("simbind" + this.a + " diag: " + str);
-        }
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.h();
     }
 
-    public final SharedPreferences i() {
-        return wr1.l(new StringBuilder("simbind_diag"), this.a, a.b, 0);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.c();
     }
 
-    public final void j() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            this.h = false;
-            i().edit().remove("queue").remove("flush").apply();
-            return;
-        }
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            e3b e3bVar = (e3b) obj;
-            serializedData.writeInt64(e3bVar.a);
-            e3bVar.b.serializeToStream(serializedData);
-        }
-        i().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
-        serializedData.cleanup();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        e3b e3bVar = this.a;
+        this.b = (getWidth() - ((int) e3bVar.T.f)) / 2.0f;
+        float M = e3bVar.T.f + nm.M(8.0f);
+        float width = (getWidth() - M) / 2.0f;
+        float M2 = this.c - nm.M(4.0f);
+        RectF rectF = nm.P;
+        rectF.set(width, M2, M + width, e3bVar.P + M2 + nm.M(8.0f));
+        Rect rect = nm.Q;
+        rectF.round(rect);
+        this.d.setBounds(rect);
+        this.d.draw(canvas);
+        canvas.save();
+        canvas.translate(this.b, this.c);
+        e3bVar.b(canvas);
+        e3bVar.e(canvas);
+        canvas.restore();
     }
 
-    public final boolean k(hxa hxaVar) {
-        c();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        dsc dscVar = new dsc();
-        dscVar.events = new ArrayList<>();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < arrayList.size() && i < 20; i++) {
-            dscVar.events.add(((e3b) arrayList.get(i)).b);
-            hashSet.add(((e3b) arrayList.get(i)).b.event_id);
-        }
-        this.d = true;
-        g("upload " + dscVar.events.size());
-        ConnectionsManager.getInstance(this.a).sendRequest(dscVar, new l39(this, hashSet, hxaVar, (byte) 15), 2);
-        return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (int) this.a.T.f;
+        this.b = (size - i3) / 2.0f;
+        float paddingTop = getPaddingTop();
+        this.c = paddingTop;
+        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + r4.P);
     }
 
-    public final void l() {
-        int currentTime;
-        if (this.d || this.g || !f()) {
-            return;
-        }
-        e();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty() || (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) < this.f || currentTime < this.e) {
-            return;
-        }
-        if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((e3b) arrayList.get(0)).a >= 86400000) {
-            k(null);
-        }
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.g(this.b, this.c, motionEvent);
+    }
+
+    public void setLayoutBackground(Drawable drawable) {
+        this.d = drawable;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a.y;
     }
 }

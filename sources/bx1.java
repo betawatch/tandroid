@@ -1,60 +1,38 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class bx1 extends w3h {
-    public hh7 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final /* synthetic */ qx1 h;
+public final /* synthetic */ class bx1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ ym5 c;
 
-    public bx1(qx1 qx1Var) {
-        this.h = qx1Var;
+    public /* synthetic */ bx1(ChatActivityEnterView chatActivityEnterView, ym5 ym5Var, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = ym5Var;
     }
 
-    @Override // w3h
-    public final void a() {
-        hh7 hh7Var = this.a;
-        qx1 qx1Var = this.h;
-        yv1 yv1Var = qx1Var.H0;
-        if (hh7Var != null) {
-            yv1Var.O();
-            int indexOf = qx1Var.R6.indexOf(this.a) + qx1Var.H0.N;
-            if (indexOf >= 0) {
-                qx1Var.G0.h1(indexOf, (int) ((this.e + this.g) - qx1Var.Y9), this.f);
-            }
-        } else {
-            yv1Var.O();
-            qx1Var.G0.h1(this.b, this.d, this.c);
-        }
-        this.a = null;
-        qx1Var.F3 = true;
-        qx1Var.Zd(false);
-        an.h3(new sq1(this, (byte) 12));
-    }
-
-    @Override // w3h
-    public final void c() {
-        qx1 qx1Var = this.h;
-        qx1Var.ra = qx1Var.getNotificationCenter().p(qx1.ee, qx1Var.ra, true);
-        lu1 lu1Var = qx1Var.fb;
-        if (lu1Var.n) {
-            lu1Var.e();
-        }
-    }
-
-    @Override // w3h
-    public final void d(View view) {
-        if (view instanceof vf2) {
-            vf2 vf2Var = (vf2) view;
-            vf2Var.setDelegate(null);
-            vf2Var.setResourcesProvider(null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ym5 ym5Var = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                nm.F2(ym5Var);
+                if (chatActivityEnterView.I6 == ym5Var) {
+                    chatActivityEnterView.I6 = null;
+                    break;
+                }
+                break;
+            default:
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.removeView(ym5Var);
+                break;
         }
     }
 }

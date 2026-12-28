@@ -1,163 +1,233 @@
 // default package
 
-import android.net.Uri;
-import android.os.Handler;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import android.content.Context;
+import android.graphics.Bitmap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class us5 {
-    public final q26 a;
-    public final xef b;
-    public final pf3 c;
-    public final r06 d;
-    public final r06 e;
-    public final r06 f;
-    public final r06 g;
-    public final HashSet h;
-    public final HashSet i;
-    public final tzb j;
-    public boolean k;
-    public String l;
-    public r06 m;
+public final class us5 implements wy {
+    public final Context a;
+    public final jy3 b;
+    public final j93 c;
+    public final vy d;
+    public final boolean e;
+    public final ScheduledExecutorService f;
+    public x0a g;
+    public byte h;
+    public volatile byte i;
 
-    public us5(vv6 vv6Var, yg3 yg3Var, xef xefVar, pf3 pf3Var) {
-        this.a = new q26(new s55((Object) vv6Var, (byte) 15));
-        this.b = xefVar;
-        this.c = pf3Var;
-        r06 c = yg3Var.c(0);
-        c.getClass();
-        this.d = c;
-        r06 c2 = yg3Var.c(1);
-        c2.getClass();
-        this.e = c2;
-        r06 c3 = yg3Var.c(2);
-        c3.getClass();
-        this.f = c3;
-        r06 c4 = yg3Var.c(3);
-        c4.getClass();
-        this.g = c4;
-        v2h.q(!c.isEmpty());
-        qt5 qt5Var = (qt5) c.get(0);
-        qt5Var.getClass();
-        this.h = new HashSet(qt5Var.a());
-        this.i = new HashSet();
-        this.j = new tzb(new Handler(ufe.B(), null));
-        this.l = ((qt5) c.get(0)).d;
+    public us5(Context context, jy3 jy3Var, vy vyVar, j93 j93Var, boolean z) {
+        evh.q(jy3Var.d != -9223372036854775807L);
+        evh.q(jy3Var.e != -2147483647);
+        this.a = context;
+        this.b = jy3Var;
+        this.d = vyVar;
+        this.c = j93Var;
+        this.e = z;
+        this.f = Executors.newSingleThreadScheduledExecutor();
+        this.h = (byte) 0;
     }
 
-    public static Uri.Builder b(Uri uri, rkb rkbVar) {
-        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
-        String str = rkbVar.a;
-        if (str != null) {
-            clearQuery.authority(str);
-        }
-        TreeMap treeMap = new TreeMap();
-        for (String str2 : uri.getQueryParameterNames()) {
-            String queryParameter = uri.getQueryParameter(str2);
-            queryParameter.getClass();
-            treeMap.put(str2, queryParameter);
-        }
-        treeMap.putAll(rkbVar.b);
-        for (Map.Entry entry : treeMap.entrySet()) {
-            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
-        }
-        return clearQuery;
-    }
+    public final void a(final Bitmap bitmap, final dt4 dt4Var) {
+        try {
+            x0a x0aVar = this.g;
+            final byte b = 0;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            if (x0aVar == null) {
+                this.g = this.d.d(dt4Var);
+                this.f.schedule(new Runnable(this) { // from class: ss5
+                    public final /* synthetic */ us5 b;
 
-    public static void d(qkb qkbVar, List list, p06 p06Var, p06 p06Var2) {
-        Uri build;
-        rkb rkbVar = qkbVar.c;
-        v06 v06Var = rkbVar.d;
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            qt5 qt5Var = (qt5) it.next();
-            Uri uri = (Uri) qt5Var.b.get(qkbVar.a);
-            String str = qt5Var.a.b;
-            uri.getClass();
-            if (v06Var.containsKey(str)) {
-                build = (Uri) v06Var.get(str);
-                build.getClass();
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        dt4 dt4Var2 = dt4Var;
+                        Bitmap bitmap2 = bitmap;
+                        us5 us5Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                us5Var.a(bitmap2, dt4Var2);
+                                break;
+                            default:
+                                us5Var.a(bitmap2, dt4Var2);
+                                break;
+                        }
+                    }
+                }, 10L, timeUnit);
+                return;
+            }
+            int e = x0aVar.e(bitmap, new jv2(r6.e, 0, this.b.d));
+            final byte b2 = 1;
+            if (e == 1) {
+                this.i = (byte) 100;
+                this.g.f();
+            } else if (e == 2) {
+                this.f.schedule(new Runnable(this) { // from class: ss5
+                    public final /* synthetic */ us5 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        dt4 dt4Var2 = dt4Var;
+                        Bitmap bitmap2 = bitmap;
+                        us5 us5Var = this.b;
+                        switch (b22) {
+                            case 0:
+                                us5Var.a(bitmap2, dt4Var2);
+                                break;
+                            default:
+                                us5Var.a(bitmap2, dt4Var2);
+                                break;
+                        }
+                    }
+                }, 10L, timeUnit);
             } else {
-                build = b(uri, rkbVar).build();
-            }
-            if (build != null) {
-                p06Var.c(build);
-                p06Var2.c(uri);
-            }
-        }
-    }
-
-    public final boolean a(long j) {
-        if (!this.k || this.m == null) {
-            return false;
-        }
-        String str = this.l;
-        e(j);
-        if (this.l.equals(str)) {
-            return false;
-        }
-        this.i.add(str);
-        this.j.g(new xe5(this, str, (byte) 13), j);
-        return true;
-    }
-
-    public final void c(long j) {
-        String str = this.l;
-        yg3 yg3Var = (yg3) this.b.b;
-        boolean z = j == -9223372036854775807L && yg3Var.M == null;
-        for (xg3 xg3Var : yg3Var.d.values()) {
-            Uri b = j != -9223372036854775807L ? xg3Var.a.b() : null;
-            if (b == null) {
-                xg3Var.f(str, z);
-            } else {
-                xg3Var.a(j, b, str);
-            }
-        }
-    }
-
-    public final void e(long j) {
-        String str = this.l;
-        uv4 listIterator = this.m.listIterator(0);
-        while (true) {
-            if (!listIterator.hasNext()) {
-                break;
-            }
-            String str2 = (String) listIterator.next();
-            if (j == -9223372036854775807L || !str2.equals(str)) {
-                if (this.h.contains(str2) && !this.i.contains(str2)) {
-                    this.l = str2;
-                    break;
+                if (e != 3) {
+                    throw new IllegalStateException();
                 }
+                this.i = (byte) 100;
             }
+        } catch (bb4 e2) {
+            this.d.a(e2);
+        } catch (RuntimeException e3) {
+            this.d.a(bb4.a(1000, e3));
         }
-        if (this.l.equals(str)) {
-            return;
-        }
-        c(j);
     }
 
-    public final void f() {
-        q26 q26Var = this.a;
-        fa7 fa7Var = (fa7) q26Var.j;
-        if (fa7Var != null) {
-            fa7Var.i0(null);
-            q26Var.j = null;
+    @Override // wy
+    public final int b(i50 i50Var) {
+        if (this.h == 2) {
+            i50Var.a = this.i;
         }
-        tzb tzbVar = (tzb) q26Var.i;
-        if (tzbVar != null) {
-            tzbVar.h();
-            q26Var.i = null;
+        return this.h;
+    }
+
+    @Override // wy
+    public final hv5 e() {
+        return th9.h;
+    }
+
+    @Override // wy
+    public final void release() {
+        this.h = (byte) 0;
+        this.f.shutdownNow();
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0074, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT >= 26) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x007b, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT < 34) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
+    
+        if (r3.equals("image/heif") == false) goto L27;
+     */
+    @Override // wy
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void start() {
+        se6 b;
+        char c = 2;
+        this.h = (byte) 2;
+        jy3 jy3Var = this.b;
+        long j = jy3Var.d;
+        vy vyVar = this.d;
+        vyVar.f(j);
+        boolean z = true;
+        vyVar.c(1);
+        nz6 nz6Var = jy3Var.a;
+        String a = t0i.a(this.a, nz6Var);
+        byte b2 = 0;
+        if (a != null) {
+            String str = t7f.a;
+            switch (a.hashCode()) {
+                case -1487656890:
+                    if (a.equals("image/avif")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1487464693:
+                    if (a.equals("image/heic")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1487464690:
+                    break;
+                case -1487394660:
+                    if (a.equals("image/jpeg")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1487018032:
+                    if (a.equals("image/webp")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -879272239:
+                    if (a.equals("image/bmp")) {
+                        c = 5;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -879258763:
+                    if (a.equals("image/png")) {
+                        c = 6;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    break;
+                case 1:
+                case 2:
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                iz6 iz6Var = nz6Var.b;
+                iz6Var.getClass();
+                b = this.c.a(iz6Var.a);
+                b.b(new zx4(b, new ts5(this), b2), this.f);
+            }
         }
-        q26Var.f = null;
-        q26Var.h = null;
-        q26Var.g = null;
-        q26Var.a = false;
-        this.j.h();
-        this.k = false;
+        b = bmh.b(c78.d("Attempted to load a Bitmap from unsupported MIME type: " + a));
+        b.b(new zx4(b, new ts5(this), b2), this.f);
     }
 }

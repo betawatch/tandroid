@@ -1,32 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class m64 extends FrameLayout {
-    public final /* synthetic */ i94 a;
+public final class m64 extends e {
+    public long a;
+    public tub b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public i64 f;
+    public mq0 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m64(i94 i94Var, Context context) {
-        super(context);
-        this.a = i94Var;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new fi2(this, (byte) 15));
+        this.simpleActionBar.setTitle(ki6.M0(2131743430, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        i64 i64Var = new i64(this, new fa2(this, (byte) 27), new tu3((Object) this, (byte) 9), null);
+        this.f = i64Var;
+        i64Var.z1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, nqh.e(-1, -1, yv7.D1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        i94 i94Var = this.a;
-        p64 p64Var = i94Var.s0;
-        if (view != i94Var.l0) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0.0f, p64Var.getY() + p64Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    @Override // org.telegram.ui.ActionBar.e
+    public final kf9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().O0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

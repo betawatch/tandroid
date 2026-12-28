@@ -1,47 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class au0 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class au0 extends zua {
+    public final /* synthetic */ byte a0;
 
-    public au0(Context context) {
-        super(context);
-        setPadding(an.M(22.0f), 0, an.M(22.0f), 0);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        hrd.X(textView, fqd.d5, null);
-        textView.setGravity(oo6.a0 ? 5 : 3);
-        addView(textView, hyg.t(-1, -2, 51, 0, 7, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        hrd.X(textView2, fqd.k5, null);
-        textView2.setGravity(oo6.a0 ? 5 : 3);
-        addView(textView2, hyg.t(-1, -2, 51, 0, 4, 0, 0));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ au0(Context context, jr5 jr5Var, byte b) {
+        super(context, jr5Var);
+        this.a0 = b;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), fqd.h0);
+    @Override // zua
+    public final boolean H() {
+        switch (this.a0) {
+            case 0:
+            case 1:
+            case 2:
+                return false;
+            default:
+                return super.H();
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // zua
+    public final boolean I() {
+        switch (this.a0) {
+            case 0:
+                return false;
+            default:
+                return super.I();
+        }
+    }
+
+    @Override // zua
+    public final boolean P() {
+        switch (this.a0) {
+            case 0:
+                return false;
+            default:
+                return super.P();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(56.0f), TLObject.FLAG_30));
+        switch (this.a0) {
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 4:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

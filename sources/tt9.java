@@ -1,70 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class tt9 implements m28 {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class tt9 extends ViewGroup {
     public final int a;
-    public final long b;
-    public final kfb c;
-    public final kt9 d;
-    public le5 e;
-    public final ot9 f = new ot9(this, (byte) 6);
-    public pt9 h;
-    public boolean n;
+    public final /* synthetic */ ut9 b;
 
-    public tt9(int i, long j) {
-        this.a = i;
-        this.b = j;
-        kfb kfbVar = new kfb(i, 0L, false);
-        this.c = kfbVar;
-        kfbVar.p = j;
-        kt9 kt9Var = new kt9(i, j, new sh7(this, (byte) 29));
-        kt9Var.y = true;
-        this.d = kt9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tt9(ut9 ut9Var, Context context) {
+        super(context);
+        this.b = ut9Var;
+        this.a = nm.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final void a() {
-        if (this.n) {
-            return;
-        }
-        q28.f(this.a).b(this, q28.M3);
-        this.c.a();
-        this.d.q(false);
-        if (wp7.w1(this.a).r4.C0.f) {
-            le5 D = c.F(this.a).D();
-            this.e = D;
-            ot9 ot9Var = this.f;
-            ArrayList arrayList = D.d;
-            if (!arrayList.contains(ot9Var)) {
-                arrayList.add(ot9Var);
-            }
-            this.e.f();
-        }
-        this.n = true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        wt9 wt9Var = this.b.w;
+        int measuredWidth = wt9Var.getMeasuredWidth();
+        int measuredHeight = wt9Var.getMeasuredHeight();
+        int i5 = this.a;
+        wt9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    public final void b() {
-        if (this.n) {
-            q28.f(this.a).n(this, q28.M3);
-            this.c.f();
-            this.d.i();
-            le5 le5Var = this.e;
-            if (le5Var != null) {
-                le5Var.d.remove(this.f);
-                this.e = null;
-            }
-            this.n = false;
-        }
-    }
-
-    @Override // m28
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        pt9 pt9Var;
-        if (i == q28.M3 && objArr[1] == this.c && (pt9Var = this.h) != null) {
-            pt9Var.run();
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        wt9 wt9Var = this.b.w;
+        wt9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = wt9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), wt9Var.getMeasuredHeight());
     }
 }

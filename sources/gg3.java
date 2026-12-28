@@ -1,74 +1,299 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaCodecInfo;
+import android.content.Context;
 import android.text.TextUtils;
 import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gg3 implements ig3, Continuation, NativeLifecycleLock.NativePointerCallable, tqb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class gg3 {
+    public static final z28 l = new ir2(new a23((byte) 4));
+    public oa4 a;
+    public tc3 b;
+    public sz4 c;
+    public final Context d;
+    public final chi e;
+    public bg3 f;
+    public bg3 g;
+    public volatile Thread h;
+    public owa i;
+    public n10 j;
+    public Boolean k;
 
-    public /* synthetic */ gg3(iq2 iq2Var, String str) {
-        this.a = (byte) 3;
-        this.b = str;
+    public gg3(Context context, chi chiVar) {
+        bg3 bg3Var = bg3.F0;
+        this.d = context != null ? context.getApplicationContext() : null;
+        this.e = chiVar;
+        if (bg3Var == null) {
+            bg3Var.getClass();
+            ag3 ag3Var = new ag3(bg3Var);
+            ag3Var.d(bg3Var);
+            bg3Var = new bg3(ag3Var);
+        }
+        this.f = bg3Var;
+        this.g = bg3Var;
+        this.j = n10.i;
+        if (bg3Var.A0 && context == null) {
+            cdg.g("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        }
     }
 
-    @Override // ig3
-    public final int a(MediaCodecInfo mediaCodecInfo) {
-        ku kuVar = ja4.a;
-        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
-        encoderCapabilities.getClass();
-        if (encoderCapabilities.isBitrateModeSupported(1)) {
-            return 0;
+    public static void a(sz4 sz4Var, bg3 bg3Var, qa4[] qa4VarArr) {
+        int i = sz4Var.a;
+        for (int i2 = 0; i2 < i; i2++) {
+            xwe xweVar = ((xwe[]) sz4Var.c)[i2];
+            Map map = (Map) bg3Var.D0.get(i2);
+            if (map != null && map.containsKey(xweVar)) {
+                Map map2 = (Map) bg3Var.D0.get(i2);
+                if (map2 != null && map2.get(xweVar) != null) {
+                    wte.g();
+                    return;
+                }
+                qa4VarArr[i2] = null;
+            }
+        }
+    }
+
+    public static void b(sz4 sz4Var, bg3 bg3Var, qa4[] qa4VarArr) {
+        for (int i = 0; i < sz4Var.a; i++) {
+            int i2 = ((int[]) sz4Var.b)[i];
+            if (bg3Var.E0.get(i) || bg3Var.I.contains(Integer.valueOf(i2))) {
+                qa4VarArr[i] = null;
+            }
+        }
+    }
+
+    public static void c(sz4 sz4Var, bg3 bg3Var, qa4[] qa4VarArr) {
+        int i = sz4Var.a;
+        xwe[] xweVarArr = (xwe[]) sz4Var.c;
+        HashMap hashMap = new HashMap();
+        for (int i2 = 0; i2 < i; i2++) {
+            d(xweVarArr[i2], bg3Var, hashMap);
+        }
+        d((xwe) sz4Var.f, bg3Var, hashMap);
+        for (int i3 = 0; i3 < i; i3++) {
+            cxe cxeVar = (cxe) hashMap.get(Integer.valueOf(((int[]) sz4Var.b)[i3]));
+            if (cxeVar != null) {
+                wwe wweVar = cxeVar.a;
+                dv5 dv5Var = cxeVar.b;
+                qa4VarArr[i3] = (dv5Var.isEmpty() || xweVarArr[i3].b(wweVar) == -1) ? null : new qa4(wweVar, eph.f(dv5Var));
+            }
+        }
+    }
+
+    public static void d(xwe xweVar, bg3 bg3Var, HashMap hashMap) {
+        for (int i = 0; i < xweVar.a; i++) {
+            cxe cxeVar = (cxe) bg3Var.H.get(xweVar.a(i));
+            if (cxeVar != null) {
+                wwe wweVar = cxeVar.a;
+                cxe cxeVar2 = (cxe) hashMap.get(Integer.valueOf(wweVar.c));
+                if (cxeVar2 == null || (cxeVar2.b.isEmpty() && !cxeVar.b.isEmpty())) {
+                    hashMap.put(Integer.valueOf(wweVar.c), cxeVar);
+                }
+            }
+        }
+    }
+
+    public static Pair e(qa4[] qa4VarArr, int i) {
+        for (int i2 = 0; i2 < qa4VarArr.length; i2++) {
+            qa4 qa4Var = qa4VarArr[i2];
+            if (qa4Var != null && qa4Var.a.c == i) {
+                return Pair.create(qa4Var, Integer.valueOf(i2));
+            }
+        }
+        return null;
+    }
+
+    public static int f(dt4 dt4Var, oh9 oh9Var) {
+        for (int i = 0; i < oh9Var.d; i++) {
+            for (int i2 = 0; i2 < dt4Var.c.size(); i2++) {
+                if (((u56) dt4Var.c.get(i2)).b.equals(oh9Var.get(i))) {
+                    return i;
+                }
+            }
         }
         return ConnectionsManager.DEFAULT_DATACENTER_ID;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
+    public static int g(dt4 dt4Var, String str, boolean z) {
+        if (!TextUtils.isEmpty(str) && str.equals(dt4Var.d)) {
+            return 4;
+        }
+        String h = h(str);
+        String h2 = h(dt4Var.d);
+        if (h2 == null || h == null) {
+            return (z && h2 == null) ? 1 : 0;
+        }
+        if (h2.startsWith(h) || h.startsWith(h2)) {
+            return 3;
+        }
+        String str2 = t7f.a;
+        return h2.split("-", 2)[0].equals(h.split("-", 2)[0]) ? 2 : 0;
     }
 
-    @Override // tqb
-    public final Bitmap i(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
+    public static String h(String str) {
+        if (TextUtils.isEmpty(str) || TextUtils.equals(str, "und")) {
+            return null;
+        }
+        return str;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 2:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
+    public static boolean j(bg3 bg3Var, int i, dt4 dt4Var) {
+        if ((i & 3584) == 0) {
+            return false;
+        }
+        dxe dxeVar = bg3Var.w;
+        if (dxeVar.c && (i & 2048) == 0) {
+            return false;
+        }
+        if (dxeVar.b) {
+            boolean z = (dt4Var.R == 0 && dt4Var.S == 0) ? false : true;
+            boolean z2 = (i & 1024) != 0;
+            if (z && !z2) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static qa4 k(xwe xweVar, int[][] iArr, bg3 bg3Var) {
+        if (bg3Var.w.a != 2) {
+            int i = 0;
+            wwe wweVar = null;
+            zf3 zf3Var = null;
+            for (int i2 = 0; i2 < xweVar.a; i2++) {
+                wwe a = xweVar.a(i2);
+                int[] iArr2 = iArr[i2];
+                for (int i3 = 0; i3 < a.a; i3++) {
+                    if (g59.c(iArr2[i3], bg3Var.B0)) {
+                        zf3 zf3Var2 = new zf3(iArr2[i3], a.d[i3]);
+                        if (zf3Var != null) {
+                            if (lr2.a.d(zf3Var2.b, zf3Var.b).d(zf3Var2.a, zf3Var.a).f() <= 0) {
+                            }
+                        }
+                        wweVar = a;
+                        i = i3;
+                        zf3Var = zf3Var2;
+                    }
                 }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+            }
+            if (wweVar != null) {
+                return new qa4(wweVar, i);
+            }
+        }
+        return null;
+    }
+
+    public static Pair l(int i, sz4 sz4Var, int[][][] iArr, dg3 dg3Var, Comparator comparator) {
+        int i2;
+        RandomAccess randomAccess;
+        sz4 sz4Var2 = sz4Var;
+        ArrayList arrayList = new ArrayList();
+        int i3 = sz4Var2.a;
+        int i4 = 0;
+        while (i4 < i3) {
+            if (i == ((int[]) sz4Var2.b)[i4]) {
+                xwe xweVar = ((xwe[]) sz4Var2.c)[i4];
+                for (int i5 = 0; i5 < xweVar.a; i5++) {
+                    wwe a = xweVar.a(i5);
+                    oh9 g = dg3Var.g(i4, a, iArr[i4][i5]);
+                    int i6 = a.a;
+                    boolean[] zArr = new boolean[i6];
+                    int i7 = 0;
+                    while (i7 < i6) {
+                        eg3 eg3Var = (eg3) g.get(i7);
+                        int a2 = eg3Var.a();
+                        if (zArr[i7] || a2 == 0) {
+                            i2 = i3;
+                        } else {
+                            if (a2 == 1) {
+                                randomAccess = dv5.u(eg3Var);
+                            } else {
+                                ArrayList arrayList2 = new ArrayList();
+                                arrayList2.add(eg3Var);
+                                int i8 = i7 + 1;
+                                while (i8 < i6) {
+                                    eg3 eg3Var2 = (eg3) g.get(i8);
+                                    int i9 = i3;
+                                    if (eg3Var2.a() == 2 && eg3Var.b(eg3Var2)) {
+                                        arrayList2.add(eg3Var2);
+                                        zArr[i8] = true;
+                                    }
+                                    i8++;
+                                    i3 = i9;
+                                }
+                                randomAccess = arrayList2;
+                            }
+                            i2 = i3;
+                            arrayList.add(randomAccess);
+                        }
+                        i7++;
+                        i3 = i2;
+                    }
                 }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(iq2.m(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+            }
+            i4++;
+            sz4Var2 = sz4Var;
+            i3 = i3;
+        }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        List list = (List) Collections.max(arrayList, comparator);
+        int[] iArr2 = new int[list.size()];
+        for (int i10 = 0; i10 < list.size(); i10++) {
+            iArr2[i10] = ((eg3) list.get(i10)).c;
+        }
+        eg3 eg3Var3 = (eg3) list.get(0);
+        return Pair.create(new qa4(eg3Var3.b, iArr2), Integer.valueOf(eg3Var3.a));
+    }
+
+    public final void i(fxe fxeVar) {
+        if (fxeVar == null) {
+            return;
+        }
+        if (fxeVar instanceof bg3) {
+            this.g = (bg3) fxeVar;
+            return;
+        }
+        ag3 ag3Var = new ag3(this.g);
+        ag3Var.d(fxeVar);
+        this.g = new bg3(ag3Var);
+    }
+
+    public final void m(fxe fxeVar) {
+        if (fxeVar instanceof bg3) {
+            n((bg3) fxeVar);
+        }
+        ag3 ag3Var = new ag3(this.f);
+        ag3Var.d(fxeVar);
+        n(new bg3(ag3Var));
+    }
+
+    public final void n(bg3 bg3Var) {
+        boolean equals = this.f.equals(bg3Var);
+        this.f = bg3Var;
+        if (equals) {
+            return;
+        }
+        if (bg3Var.A0 && this.d == null) {
+            cdg.g("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        }
+        oa4 oa4Var = this.a;
+        if (oa4Var != null) {
+            oa4Var.h.c(10, bg3Var).b();
         }
     }
 
-    public /* synthetic */ gg3(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public gg3(Context context) {
+        this(context, new chi((byte) 13));
     }
 }

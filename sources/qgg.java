@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qgg implements f68 {
-    public static final qgg a = new qgg();
+public abstract class qgg {
+    public static final sc4 a;
+    public static final sc4[] b;
 
     static {
-        uwb.w(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, vsf.k(vsf.i(uuf.class, new mtf(1)), 2)), 3)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        sc4 sc4Var = new sc4("sms_code_autofill", 2L);
+        sc4 sc4Var2 = new sc4("sms_code_browser", 2L);
+        sc4 sc4Var3 = new sc4("sms_retrieve", 1L);
+        a = sc4Var3;
+        b = new sc4[]{sc4Var, sc4Var2, sc4Var3, new sc4("user_consent", 3L)};
     }
 }

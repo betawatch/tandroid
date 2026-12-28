@@ -1,163 +1,136 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class tv6 extends FilterInputStream {
+public final /* synthetic */ class tv6 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ sy6 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tv6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
+    public /* synthetic */ tv6(sy6 sy6Var, boolean z, byte b) {
         this.a = b;
+        this.b = sy6Var;
+        this.c = z;
     }
 
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
-        }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i < 97 || i > 102) {
-            return 0;
-        }
-        return i - 87;
-    }
-
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read <= 0) {
-                throw new q36(i2);
-            }
-            i2 += read;
-        }
-    }
-
-    public final o4f d() {
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            boolean z = (b & 128) != 0;
-            boolean z2 = (b & 64) != 0;
-            boolean z3 = (b & 32) != 0;
-            boolean z4 = (b & 16) != 0;
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            boolean z5 = (b2 & 128) != 0;
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) != 0) {
-                    throw new l4f(21, "The payload length of a frame is invalid.");
-                }
-                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L < j) {
-                try {
-                    skip(j);
-                } catch (IOException unused) {
-                }
-                throw new l4f(22, "The payload length of a frame exceeds the maximum array size in Java.");
-            }
-            if (j != 0) {
-                int i2 = (int) j;
-                try {
-                    byte[] bArr4 = new byte[i2];
-                    b(i2, bArr4);
-                    if (z5 && bArr != null && bArr.length >= 4) {
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
-                        }
-                    }
-                    bArr3 = bArr4;
-                } catch (OutOfMemoryError e) {
-                    try {
-                        skip(j);
-                    } catch (IOException unused2) {
-                    }
-                    throw new l4f(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
-                }
-            }
-            o4f o4fVar = new o4f();
-            o4fVar.a = z;
-            o4fVar.b = z2;
-            o4fVar.c = z3;
-            o4fVar.d = z4;
-            o4fVar.e = i;
-            o4fVar.f = z5;
-            o4fVar.c(bArr3);
-            return o4fVar;
-        } catch (q36 e2) {
-            if (e2.b == 0) {
-                throw new u18(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read != 61) {
-                    return read;
-                }
-                int read2 = ((FilterInputStream) this).in.read();
-                int read3 = ((FilterInputStream) this).in.read();
-                if (read2 == -1 || read3 == -1) {
-                    return -1;
-                }
-                if (read2 == 13 && read3 == 10) {
-                    return read();
-                }
-                if (read2 == 10 || read3 == 10) {
-                    return read3;
-                }
-                return a(read3) | (a(read2) << 4);
-            default:
-                return super.read();
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00bf  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        ArrayList arrayList;
+        long j;
+        int i2;
+        boolean z;
+        boolean z2;
         switch (this.a) {
             case 0:
                 int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
+                sy6 sy6Var = this.b;
+                boolean z3 = this.c;
+                ArrayList arrayList2 = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                r4 = null;
+                r4 = null;
+                ArrayList arrayList3 = null;
+                long j2 = 0;
+                try {
+                    SQLiteDatabase sQLiteDatabase = sy6Var.getMessagesStorage().b;
+                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
+                    sb.append(z3 ? 1 : 0);
+                    sb.append(" AND id = ");
+                    sb.append(z3 ? 2 : 1);
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                    try {
+                        if (queryFinalized.next()) {
+                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                            if (byteBufferValue != null) {
+                                arrayList = new ArrayList();
+                                try {
+                                    int readInt32 = byteBufferValue.readInt32(false);
+                                    for (int i4 = 0; i4 < readInt32; i4++) {
+                                        arrayList.add(rrc.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
+                                    }
+                                    byteBufferValue.reuse();
+                                    arrayList3 = arrayList;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    i = 0;
+                                    sQLiteCursor = queryFinalized;
+                                    try {
+                                        tg4.g(th, true);
+                                        if (sQLiteCursor != null) {
+                                            sQLiteCursor.dispose();
+                                        }
+                                        i2 = i;
+                                        arrayList3 = arrayList;
+                                        j = j2;
+                                        z = false;
+                                        sy6Var.w1(z3, arrayList3, arrayList2, z, true, i2, j);
+                                        return;
+                                    } finally {
+                                    }
+                                }
+                            }
+                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
+                            if (byteBufferValue2 != null) {
+                                int readInt322 = byteBufferValue2.readInt32(false);
+                                for (int i5 = 0; i5 < readInt322; i5++) {
+                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
+                                }
+                                byteBufferValue2.reuse();
+                            }
+                            i = queryFinalized.intValue(2);
+                            try {
+                                j2 = queryFinalized.longValue(3);
+                                z2 = queryFinalized.intValue(4) == 1;
+                                i3 = i;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                arrayList = arrayList3;
+                                sQLiteCursor = queryFinalized;
+                                tg4.g(th, true);
+                                if (sQLiteCursor != null) {
+                                }
+                                i2 = i;
+                                arrayList3 = arrayList;
+                                j = j2;
+                                z = false;
+                                sy6Var.w1(z3, arrayList3, arrayList2, z, true, i2, j);
+                                return;
+                            }
+                        } else {
+                            z2 = false;
                         }
-                        return i3;
+                        queryFinalized.dispose();
+                        i2 = i3;
+                        j = j2;
+                        z = z2;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        i = 0;
                     }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
+                } catch (Throwable th4) {
+                    th = th4;
+                    i = 0;
+                    arrayList = null;
                 }
-                return i3;
+                sy6Var.w1(z3, arrayList3, arrayList2, z, true, i2, j);
+                return;
             default:
-                return super.read(bArr, i, i2);
+                sy6 sy6Var2 = this.b;
+                boolean[] zArr = sy6Var2.A0;
+                boolean z4 = this.c;
+                zArr[z4 ? 1 : 0] = false;
+                sy6Var2.B0[z4 ? 1 : 0] = true;
+                return;
         }
     }
 }

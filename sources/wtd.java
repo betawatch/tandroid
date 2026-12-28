@@ -1,55 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wtd extends ij9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class wtd extends TLMethod {
+    private int flags;
+    public int id;
+    public p5c peer;
+    public b9c receiver_id;
 
-    static {
-        String str = ufe.a;
-        d = "1";
-        e = "2";
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public wtd() {
-        this.b = false;
-        this.c = false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "ephemeral.deleteMessage";
     }
 
-    @Override // ij9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // ij9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ij9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wtd)) {
-            return false;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1829312617);
+        int flag = TLObject.setFlag(this.flags, 1, this.peer != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
         }
-        wtd wtdVar = (wtd) obj;
-        return this.c == wtdVar.c && this.b == wtdVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public wtd(boolean z) {
-        this.b = true;
-        this.c = z;
+        this.receiver_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

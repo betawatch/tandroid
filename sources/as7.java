@@ -1,198 +1,101 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 as7, still in use, count: 1, list:
+  (r0v0 as7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 as7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class as7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+public final class as7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF15(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(10),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(15),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(16),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(17),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(18),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(19),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF236(100);
 
-    public /* synthetic */ as7(ms7 ms7Var, int i, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.e = ms7Var;
-        this.b = i;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.c = z;
-        this.d = i2;
-        this.r = countDownLatch;
+    public static final SparseArray a;
+
+    static {
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r6);
+        sparseArray.put(17, r4);
+        sparseArray.put(18, r2);
+        sparseArray.put(19, r6);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        float[] fArr;
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        int i = this.d;
-        boolean z = this.c;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                ms7 ms7Var = (ms7) obj5;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj4;
-                ArrayList arrayList2 = (ArrayList) obj3;
-                ArrayList arrayList3 = (ArrayList) obj2;
-                CountDownLatch countDownLatch = (CountDownLatch) obj;
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        ArrayList arrayList4 = new ArrayList();
-                        ArrayList arrayList5 = new ArrayList();
-                        SQLiteDatabase sQLiteDatabase = ms7Var.b;
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
-                        while (queryFinalized.next()) {
-                            try {
-                                long longValue = queryFinalized.longValue(0);
-                                if (longValue != -1) {
-                                    arrayList.add(Long.valueOf(longValue));
-                                    if (arrayList2 != null && arrayList3 != null) {
-                                        if (cm3.D(longValue)) {
-                                            arrayList4.add(Long.valueOf(longValue));
-                                        } else {
-                                            arrayList5.add(Long.valueOf(-longValue));
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                e = e;
-                                sQLiteCursor = queryFinalized;
-                                ms7Var.p(e, true);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                countDownLatch.countDown();
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                countDownLatch.countDown();
-                                throw th;
-                            }
-                        }
-                        queryFinalized.dispose();
-                        if (!z && arrayList.isEmpty()) {
-                            if (i == 0) {
-                                SQLiteCursor queryFinalized2 = ms7Var.b.queryFinalized("SELECT did FROM dialogs WHERE folder_id = 0 ORDER BY pinned DESC, date DESC LIMIT 0,10", new Object[0]);
-                                while (queryFinalized2.next()) {
-                                    long longValue2 = queryFinalized2.longValue(0);
-                                    if (!cm3.C(longValue2)) {
-                                        arrayList.add(Long.valueOf(longValue2));
-                                        if (arrayList2 != null && arrayList3 != null) {
-                                            if (cm3.D(longValue2)) {
-                                                arrayList4.add(Long.valueOf(longValue2));
-                                            } else {
-                                                arrayList5.add(Long.valueOf(-longValue2));
-                                            }
-                                        }
-                                    }
-                                }
-                                queryFinalized2.dispose();
-                            } else {
-                                SQLiteCursor queryFinalized3 = ms7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
-                                while (queryFinalized3.next()) {
-                                    long longValue3 = queryFinalized3.longValue(0);
-                                    arrayList.add(Long.valueOf(longValue3));
-                                    if (arrayList2 != null && arrayList3 != null) {
-                                        if (cm3.D(longValue3)) {
-                                            arrayList4.add(Long.valueOf(longValue3));
-                                        } else {
-                                            arrayList5.add(Long.valueOf(-longValue3));
-                                        }
-                                    }
-                                }
-                                queryFinalized3.dispose();
-                            }
-                        }
-                        if (arrayList2 != null && arrayList3 != null) {
-                            if (!arrayList5.isEmpty()) {
-                                ms7Var.S(TextUtils.join(",", arrayList5), arrayList3);
-                            }
-                            if (!arrayList4.isEmpty()) {
-                                ms7Var.n0(arrayList4, arrayList2, false);
-                            }
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                    }
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                break;
-            default:
-                kqb kqbVar = (kqb) obj5;
-                s63 s63Var = (s63) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                dqb dqbVar = (dqb) obj2;
-                String[] strArr = (String[]) obj;
-                if (kqbVar.i) {
-                    return;
-                }
-                int i3 = kqbVar.m;
-                int i4 = this.b;
-                if (i3 == i4 && kqbVar.n) {
-                    kqbVar.m = -1;
-                }
-                if (z) {
-                    kqbVar.f(kqb.b(kqbVar.y.get()), i);
-                    return;
-                }
-                if (s63Var != null && !zArr[0] && i == 0) {
-                    new Thread(new oh9((Object) kqbVar, dqbVar.c, (Object) new jr(i4, dqbVar, s63Var), (Object) new iwa((Object) kqbVar, i4, (Object) dqbVar, (Object) s63Var, (byte) 9), (byte) 14), "StoryCaptions").start();
-                    return;
-                }
-                if (s63Var != null || strArr[0] != null) {
-                    kqbVar.k(i4, dqbVar, s63Var, strArr[0]);
-                    return;
-                }
-                if (i >= 2 || dqbVar == null || (fArr = dqbVar.a) == null) {
-                    return;
-                }
-                long length = fArr.length / 16;
-                long j = dqbVar.c;
-                if (length >= (j - dqbVar.b) - 2000) {
-                    if (i == 0) {
-                        new Thread(new oh9((Object) kqbVar, j, (Object) null, (Object) new upb(kqbVar, i4, i, (byte) 0), (byte) 14), "StoryCaptions").start();
-                        return;
-                    } else {
-                        kqbVar.f(i4 + 1, i + 1);
-                        return;
-                    }
-                }
-                return;
-        }
+    public as7(int i) {
     }
 
-    public /* synthetic */ as7(kqb kqbVar, int i, boolean z, int i2, s63 s63Var, boolean[] zArr, dqb dqbVar, String[] strArr) {
-        this.e = kqbVar;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.f = s63Var;
-        this.h = zArr;
-        this.n = dqbVar;
-        this.r = strArr;
+    public static as7 valueOf(String str) {
+        return (as7) Enum.valueOf(as7.class, str);
+    }
+
+    public static as7[] values() {
+        return (as7[]) b.clone();
     }
 }

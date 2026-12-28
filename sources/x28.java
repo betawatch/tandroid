@@ -1,50 +1,76 @@
 // default package
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x28 extends m38 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
+public final class x28 extends zkb {
+    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
+    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
+    public boolean n;
 
-    @Override // m38
-    public final void b(j61 j61Var) {
-        Notification.Builder builder = (Notification.Builder) j61Var.c;
-        Context context = (Context) j61Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                w28.a(bigContentTitle, svg.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
+    public static boolean e(z68 z68Var, byte[] bArr) {
+        if (z68Var.a() < bArr.length) {
+            return false;
         }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                v28.a(bigContentTitle, svg.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            w28.c(bigContentTitle, false);
-            w28.b(bigContentTitle, null);
-        }
+        int i = z68Var.b;
+        byte[] bArr2 = new byte[bArr.length];
+        z68Var.k(0, bArr.length, bArr2);
+        z68Var.N(i);
+        return Arrays.equals(bArr2, bArr);
     }
 
-    @Override // m38
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    @Override // zkb
+    public final long b(z68 z68Var) {
+        byte[] bArr = z68Var.a;
+        return (this.i * wth.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
+    }
+
+    @Override // zkb
+    public final boolean c(z68 z68Var, long j, ck9 ck9Var) {
+        if (e(z68Var, o)) {
+            byte[] copyOf = Arrays.copyOf(z68Var.a, z68Var.c);
+            int i = copyOf[9] & 255;
+            ArrayList a = wth.a(copyOf);
+            if (((dt4) ck9Var.b) == null) {
+                ct4 ct4Var = new ct4();
+                ct4Var.r = sm7.n("audio/ogg");
+                ct4Var.s = sm7.n("audio/opus");
+                ct4Var.M = i;
+                ct4Var.O = 48000;
+                ct4Var.v = a;
+                ck9Var.b = new dt4(ct4Var);
+                return true;
+            }
+        } else {
+            boolean e = e(z68Var, p);
+            dt4 dt4Var = (dt4) ck9Var.b;
+            if (!e) {
+                dt4Var.getClass();
+                return false;
+            }
+            dt4Var.getClass();
+            if (!this.n) {
+                this.n = true;
+                z68Var.O(8);
+                jm7 a2 = slf.a(dv5.r(j2i.b(z68Var, false, false).a));
+                if (a2 != null) {
+                    ct4 a3 = ((dt4) ck9Var.b).a();
+                    a3.l = a2.b(((dt4) ck9Var.b).m);
+                    ck9Var.b = new dt4(a3);
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // zkb
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = false;
+        }
     }
 }

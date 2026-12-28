@@ -1,67 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import java.util.Locale;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wyf {
-    public static final jr6 j = new jr6("ConnectivityMonitor", null);
-    public final qmh a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final pyf b = new pyf(this);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract class wyf {
+    public static final int[] a = {aje.la, aje.Pc, aje.Yd, aje.Rc, aje.Hd};
+    public static final int[] b = {aje.lb, aje.Qc, aje.dc, aje.Sc, aje.Nb};
+    public static final int[] c = {aje.ob, aje.pb, aje.qb};
 
-    public wyf(Context context, qmh qmhVar) {
-        this.a = qmhVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
-    }
-
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d == null || this.e == null) {
-                return;
-            }
-            j.b("a new network is available", new Object[0]);
-            if (this.d.containsKey(network)) {
-                this.e.remove(network);
-            }
-            this.d.put(network, linkProperties);
-            this.e.add(network);
-            b();
+    public static String a(wie wieVar, boolean z) {
+        boolean a2 = wieVar != null ? wieVar.a() : aje.I.o();
+        int[] iArr = z ? b : a;
+        try {
+            int s = aje.s(a2 ? -16777216 : -1, b(wieVar, z));
+            int u0 = aje.u0(iArr[1], wieVar);
+            int u02 = aje.u0(iArr[2], wieVar);
+            int u03 = aje.u0(iArr[3], wieVar);
+            int u04 = aje.u0(iArr[4], wieVar);
+            int u05 = aje.u0(aje.xi, wieVar);
+            int u06 = aje.u0(aje.Bi, wieVar);
+            int s2 = aje.s(s, aje.q1(0.1f, u04));
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("bg_color", c(s, s));
+            jSONObject.put("text_color", c(u0, s));
+            jSONObject.put("hint_color", c(u02, s));
+            jSONObject.put("link_color", c(u03, s));
+            jSONObject.put("button_color", c(u05, s));
+            jSONObject.put("button_text_color", c(u06, u05));
+            jSONObject.put("secondary_bg_color", c(s2, s));
+            jSONObject.put("accent_text_color", c(u04, s));
+            jSONObject.put("subtitle_text_color", c(u02, s));
+            jSONObject.put("destructive_text_color", c(aje.u0(aje.j7, wieVar), s));
+            jSONObject.put("section_bg_color", c(s, s));
+            jSONObject.put("section_header_text_color", c(u04, s));
+            jSONObject.put("section_separator_color", c(aje.q1(0.12f, u0), s));
+            jSONObject.put("header_bg_color", c(s2, s));
+            jSONObject.put("bottom_bar_bg_color", c(s2, s));
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("text", c(u04, s));
+            JSONObject jSONObject3 = new JSONObject();
+            jSONObject3.put("colorScheme", a2 ? "dark" : "light");
+            jSONObject3.put("params", jSONObject);
+            jSONObject3.put("button", jSONObject2);
+            jSONObject3.put("text", f());
+            return jSONObject3.toString();
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return h50.k(new StringBuilder("{\"colorScheme\":\""), a2 ? "dark" : "light", "\"}");
         }
     }
 
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            Iterator it = this.i.iterator();
-            while (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
+    public static int b(wie wieVar, boolean z) {
+        int u0 = aje.u0(z ? b[0] : a[0], wieVar);
+        if (z) {
+            int[] iArr = c;
+            int i = iArr[0];
+            if ((wieVar != null ? wieVar.j(i) : aje.dm.get(i)) != 0) {
+                int red = Color.red(u0);
+                int green = Color.green(u0);
+                int blue = Color.blue(u0);
+                int i2 = 1;
+                for (int i3 : iArr) {
+                    int j = wieVar != null ? wieVar.j(i3) : aje.dm.get(i3);
+                    if (j != 0) {
+                        int red2 = Color.red(j) + red;
+                        int green2 = Color.green(j) + green;
+                        i2++;
+                        blue = Color.blue(j) + blue;
+                        green = green2;
+                        red = red2;
+                    }
                 }
-                if (!this.a.a.isShutdown()) {
-                    this.a.execute(new xmf((Object) this, (byte) 2));
-                }
+                return Color.argb(Color.alpha(u0), red / i2, green / i2, blue / i2);
             }
         }
+        return u0;
+    }
+
+    public static String c(int i, int i2) {
+        int s = aje.s(i2, i);
+        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
+    }
+
+    public static String d(boolean z) {
+        return h50.k(new StringBuilder("{\"colorScheme\":\""), z ? "dark" : "light", "\"}");
+    }
+
+    public static int e(wie wieVar, boolean z) {
+        int i = (wieVar == null ? !aje.I.o() : !wieVar.a()) ? 0 : 1;
+        for (int i2 : z ? b : a) {
+            i = (i * 31) + aje.u0(i2, wieVar);
+        }
+        if (z) {
+            for (int i3 : c) {
+                i = (i * 31) + (wieVar != null ? wieVar.j(i3) : aje.dm.get(i3));
+            }
+        }
+        int u0 = (((aje.u0(aje.j7, wieVar) + ((aje.u0(aje.Bi, wieVar) + ((aje.u0(aje.xi, wieVar) + (i * 31)) * 31)) * 31)) * 31) + fna.S0) * 31;
+        TextPaint textPaint = aje.i2;
+        return ku9.k0() + ((u0 + (textPaint != null ? Float.floatToIntBits(textPaint.getTextSize()) : 0)) * 31);
+    }
+
+    public static JSONObject f() {
+        JSONObject jSONObject = new JSONObject();
+        jSONObject.put("fontSize", fna.S0);
+        TextPaint textPaint = aje.i2;
+        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
+            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
+        }
+        jSONObject.put("padding", "8px " + Math.round(ku9.k0() / nm.p) + "px");
+        return jSONObject;
     }
 }

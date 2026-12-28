@@ -1,50 +1,50 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.o;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cv implements Runnable {
+public final class cv extends lsg {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ m28 c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ cv(m28 m28Var, Object obj, float f, byte b) {
+    public /* synthetic */ cv(Object obj, byte b) {
         this.a = b;
-        this.c = m28Var;
-        this.d = obj;
-        this.b = f;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        m28 m28Var = this.c;
-        switch (b) {
-            case 0:
-                o oVar = (o) m28Var;
-                w66 w66Var = (w66) obj;
-                oVar.l0.Q.c(true, 0.0f);
-                w66Var.p = new gv(oVar, f, (byte) 0);
-                w66Var.c0();
-                break;
-            default:
-                MediaController mediaController = (MediaController) m28Var;
-                hh7 hh7Var = (hh7) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
-                    if (mediaController.K(hh7Var)) {
-                        mediaController.f0(mediaController.y0, f);
-                    }
-                    mediaController.m0.g0();
-                    break;
-                }
+    @Override // lsg, yy0
+    public final void a() {
+        switch (this.a) {
+            case 3:
+                ((rma) this.b).S1 = true;
                 break;
         }
+    }
+
+    @Override // lsg, yy0
+    public final boolean b() {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                l lVar = (l) obj;
+                che cheVar = lVar.U0;
+                if (cheVar == null || !cheVar.w()) {
+                    return true;
+                }
+                lVar.U0.e(false);
+                return false;
+            case 1:
+                z = ((pc5) obj).m;
+                break;
+            case 2:
+                z = ((fd5) obj).d;
+                break;
+            default:
+                return super.b();
+        }
+        return !z;
     }
 }

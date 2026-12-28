@@ -1,51 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ooh extends nph {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ nph r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ooh(nph nphVar, int i, int i2) {
-        super((byte) 3);
-        this.r = nphVar;
-        this.h = i;
-        this.n = i2;
+public abstract class ooh {
+    public static int a(int i, int i2) {
+        long j = i + i2;
+        int i3 = (int) j;
+        if (j == ((long) i3)) {
+            return i3;
+        }
+        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
     }
 
-    @Override // jjf
-    public final int g() {
-        return this.r.h() + this.h + this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        egh.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // jjf
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override // jjf
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // nph, java.util.List
-    /* renamed from: l */
-    public final nph subList(int i, int i2) {
-        egh.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static int b(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
+        }
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (gy5.a[roundingMode.ordinal()]) {
+            case 1:
+                rrh.b(i4 == 0);
+                return i3;
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                ua5.i();
+                return 0;
+        }
+        return i3 + i5;
     }
 }

@@ -1,15 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class xu3 {
-    public final int a;
-    public int b;
-    public final boolean c;
+import java.io.IOException;
 
-    public xu3(int i, int i2, boolean z) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xu3 extends IOException {
+    public final int a;
+
+    public xu3(int i, Throwable th) {
+        super(th);
         this.a = i;
-        this.b = i2;
-        this.c = z;
     }
 }

@@ -1,53 +1,35 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class oif extends ehf {
-    public static final oif w = new oif(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final /* synthetic */ class oif implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ Runnable e;
 
-    public oif(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    public /* synthetic */ oif(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        bhh.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // ehf, v9f
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // v9f
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // v9f
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // v9f
-    public final Object[] v() {
-        return this.r;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                break;
+            default:
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                break;
+        }
     }
 }

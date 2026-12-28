@@ -1,54 +1,63 @@
 // default package
 
-import androidx.datastore.core.NativeSharedCounter;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class zv7 extends uyb implements j15 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dw7 b;
+public final class zv7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zv7(dw7 dw7Var, o13 o13Var, byte b) {
-        super(2, o13Var);
-        this.a = b;
-        this.b = dw7Var;
+    public zv7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = lw7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
     }
 
-    @Override // hi0
-    public final o13 create(Object obj, o13 o13Var) {
-        byte b = this.a;
-        dw7 dw7Var = this.b;
-        switch (b) {
-            case 0:
-                return new zv7(dw7Var, o13Var, (byte) 0);
-            default:
-                return new zv7(dw7Var, o13Var, (byte) 1);
+    public final void a(yh9 yh9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
         }
+        arrayList.add(yh9Var);
     }
 
-    @Override // j15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fce fceVar = fce.a;
-        j23 j23Var = (j23) obj;
-        o13 o13Var = (o13) obj2;
-        switch (b) {
+    public final aw7 b() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                yh9 yh9Var = (yh9) obj;
+                yh9Var.getClass();
+                arrayList2.add(yh9Var);
+            }
         }
-        return ((zv7) create(j23Var, o13Var)).invokeSuspend(fceVar);
-    }
-
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = qwa.b;
-        dw7 dw7Var = this.b;
-        c4h.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((qwa) dw7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((qwa) dw7Var.i.getValue()).a));
+        if (!arrayList.isEmpty()) {
         }
+        return new aw7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (yh9[]) arrayList2.toArray(new yh9[arrayList2.size()]), this.d, this.g, this.h);
     }
 }

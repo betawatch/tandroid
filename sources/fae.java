@@ -1,75 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fae implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mae b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class fae extends TLMethod {
+    public int id;
+    public p5c peer;
 
-    public /* synthetic */ fae(mae maeVar, byte b) {
-        this.a = b;
-        this.b = maeVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (f0c) TLObject.TLdeserialize("exportedStoryLink", 1070138683 != i ? null : new f0c(), inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final mae maeVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new Runnable() { // from class: iae
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        mae maeVar2 = maeVar;
-                        switch (b4) {
-                            case 0:
-                                maeVar2.r0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                maeVar2.s0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                an.h3(new hae(maeVar, tL_error, b3));
-                break;
-            case 2:
-                an.h3(new hae(maeVar, tL_error, b2));
-                break;
-            case 3:
-                an.h3(new hae(maeVar, tL_error, (byte) 3));
-                break;
-            default:
-                maeVar.getClass();
-                an.h3(new Runnable() { // from class: iae
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        mae maeVar2 = maeVar;
-                        switch (b4) {
-                            case 0:
-                                maeVar2.r0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                maeVar2.s0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.exportStoryLink";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2072899360);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

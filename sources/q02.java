@@ -1,57 +1,63 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class q02 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class q02 extends ie0 {
+    public final /* synthetic */ byte e;
 
-    public /* synthetic */ q02(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q02(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (i == 4) {
-                    chatActivityEnterView.K1();
-                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
-                    if (chatActivityEnterView.t3) {
-                        if (keyEvent.isCtrlPressed()) {
-                        }
-                    } else if (!keyEvent.isCtrlPressed()) {
-                    }
-                    if (keyEvent.getAction() == 0 && chatActivityEnterView.R2 == null) {
-                        chatActivityEnterView.K1();
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.e) {
             case 1:
-                if (i == 6) {
-                    ((ag3) obj).run();
+                if (!fp5.c) {
+                    super.invalidate();
+                    break;
+                } else {
+                    fp5.b.add(this);
                     break;
                 }
-                break;
-            case 2:
-                if (i == 6) {
-                    ((Runnable) obj).run();
-                    break;
-                }
-                break;
             default:
-                ((SearchView) obj).p();
+                super.invalidate();
                 break;
         }
-        return true;
+    }
+
+    @Override // ie0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.e) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(this.a.n == 0 ? 0 : mq1.i(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (fp5.c) {
+                    fp5.b.add(this);
+                    break;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+        }
     }
 }

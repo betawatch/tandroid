@@ -1,65 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class gub extends iub {
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ Object h;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ gub(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gub extends esb {
+    public TLRPC.Message message;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionUpdatePinned";
     }
 
-    @Override // iub
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                o69 o69Var = (o69) obj;
-                o69Var.U = false;
-                o69Var.invalidate();
-                break;
-            case 1:
-                fm8 x = ((gvb) obj).x();
-                if (x != null) {
-                    x.W(true);
-                    break;
-                }
-                break;
-            default:
-                vg0 vg0Var = (vg0) obj;
-                vg0Var.post(new ptb(vg0Var, (byte) 2));
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // iub
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                o69 o69Var = (o69) obj;
-                o69Var.U = true;
-                o69Var.invalidate();
-                break;
-            case 1:
-                fm8 x = ((gvb) obj).x();
-                if (x != null) {
-                    x.W(false);
-                }
-                ml8 ml8Var = this.f;
-                if (ml8Var != null) {
-                    ml8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                ((vg0) obj).setVisibility(0);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-370660328);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

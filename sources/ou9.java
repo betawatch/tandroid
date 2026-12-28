@@ -1,37 +1,364 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class ou9 extends hi0 implements t15 {
-    public final byte a;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ou9(int i, o13 o13Var) {
-        super(o13Var);
-        if (o13Var == null || o13Var.getContext() == o94.a) {
-            this.a = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class ou9 extends FrameLayout {
+    public static long U;
+    public static final /* synthetic */ int V = 0;
+    public float H;
+    public am3 I;
+    public int J;
+    public int K;
+    public boolean L;
+    public boolean M;
+    public int N;
+    public int O;
+    public VelocityTracker P;
+    public boolean Q;
+    public float R;
+    public float S;
+    public Paint T;
+    public am3 a;
+    public View b;
+    public j1b c;
+    public a d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public cp n;
+    public boolean r;
+    public int s;
+    public boolean w;
+    public jr5 x;
+    public xxa y;
+
+    public static void f(am3 am3Var, am3 am3Var2, float f) {
+        int measuredWidth;
+        if (am3Var != null) {
+            measuredWidth = am3Var.getFragmentView().getMeasuredWidth();
+        } else if (am3Var2 == null) {
+            return;
         } else {
-            no6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
+            measuredWidth = am3Var2.getFragmentView().getMeasuredWidth();
+        }
+        if (am3Var != null) {
+            if (am3Var.getFragmentView() != null) {
+                am3Var.getFragmentView().setAlpha(1.0f - f);
+                am3Var.getFragmentView().setTranslationX(measuredWidth * 0.6f * f);
+            }
+            am3Var.setPreviewOpenedProgress(1.0f - f);
+        }
+        if (am3Var2 != null) {
+            if (am3Var2.getFragmentView() != null) {
+                am3Var2.getFragmentView().setAlpha(1.0f);
+                am3Var2.getFragmentView().setTranslationX((1.0f - f) * measuredWidth);
+            }
+            am3Var2.setPreviewReplaceProgress(f);
         }
     }
 
-    @Override // t15
-    public final int getArity() {
+    public static int getRightPaddingSize() {
+        return fna.l1 ? 74 : 76;
+    }
+
+    public final void a() {
+        if (this.f) {
+            e(false);
+            b();
+        }
+    }
+
+    public final void b() {
+        byte b = 0;
+        this.f = false;
+        if (fna.c()) {
+            this.n.d();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 0.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new lu9(this, (byte) 0));
+            this.h.addListener(new nu9(this, b));
+            this.h.setDuration(250L);
+            this.h.setInterpolator(h63.f);
+            this.h.start();
+            return;
+        }
+        this.e = 0.0f;
+        g();
+        am3 am3Var = this.a;
+        if (am3Var != null) {
+            am3Var.onPause();
+            this.a.onFragmentDestroy();
+            removeAllViews();
+            this.a = null;
+            yv7.e().k(yv7.A4, new Object[0]);
+        }
+        d(false);
+    }
+
+    public final boolean c() {
+        return this.a != null;
+    }
+
+    public abstract void d(boolean z);
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.w) {
+            f(this.I, this.a, this.H);
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+        float f = this.e;
+        a aVar = this.d;
+        float alpha = (aVar == null || aVar.getActionMode() == null) ? 0.0f : this.d.getActionMode().getAlpha();
+        a aVar2 = this.d;
+        float max = Math.max(alpha, aVar2 == null ? 0.0f : aVar2.s0) * f;
+        if (this.a == null || this.d == null || max <= 0.0f) {
+            return;
+        }
+        Paint paint = this.T;
+        if (paint == null) {
+            paint = new Paint();
+            this.T = paint;
+        }
+        paint.setColor(aje.v0(null, aje.q8, false));
+        if (max == 1.0f) {
+            canvas.save();
+        } else {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.S, (int) (max * 255.0f), 31);
+        }
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.S, this.T);
+        canvas.translate(this.d.getX(), this.d.getY());
+        canvas.save();
+        canvas.translate(this.d.getBackButton().getX(), this.d.getBackButton().getY());
+        this.d.getBackButton().draw(canvas);
+        canvas.restore();
+        if (this.d.getActionMode() != null) {
+            float alpha2 = this.d.getActionMode().getAlpha() * this.e;
+            a aVar3 = this.d;
+            if (max != alpha2) {
+                aVar3.draw(canvas);
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.S, (int) (this.d.getActionMode().getAlpha() * 255.0f), 31);
+                this.d.getActionMode().draw(canvas);
+                canvas.restore();
+            } else {
+                aVar3.getActionMode().draw(canvas);
+            }
+        } else {
+            this.d.draw(canvas);
+        }
+        canvas.restore();
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar = this.d;
+        if (view == aVar && aVar.getActionMode() != null && this.d.getActionMode().getAlpha() == 1.0f) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public abstract void e(boolean z);
+
+    public final void g() {
+        if (this.w || !c()) {
+            return;
+        }
+        setOpenProgress(this.e);
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationX((1.0f - this.e) * (getMeasuredWidth() - nm.M(getRightPaddingSize())));
+        }
+        a aVar = this.d;
+        if (aVar != null) {
+            aVar.setTranslationX((1.0f - this.e) * nm.M(48.0f));
+        }
+        am3 am3Var = this.a;
+        if (am3Var != null) {
+            am3Var.setPreviewOpenedProgress(this.e);
+        }
+        invalidate();
+    }
+
+    public long getCurrentFragmetDialogId() {
+        return U;
+    }
+
+    public e getFragment() {
         return this.a;
     }
 
-    @Override // o13
-    public final b23 getContext() {
-        return o94.a;
+    public View getFragmentView() {
+        return this.b;
     }
 
-    @Override // hi0
-    public final String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
+    public abstract boolean getOccupyStatusbar();
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = getOccupyStatusbar() ? nm.m : 0;
+        View view = this.b;
+        if (view != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            layoutParams.leftMargin = nm.M(getRightPaddingSize());
+            layoutParams.topMargin = a.getCurrentActionBarHeight() + i3 + this.s;
         }
-        dp9.a.getClass();
-        return ep9.a(this);
+        a aVar = this.d;
+        if (aVar != null) {
+            ((FrameLayout.LayoutParams) aVar.getLayoutParams()).topMargin = i3;
+        }
+        super.onMeasure(i, i2);
+        int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+        if (this.J != measuredWidth) {
+            this.J = measuredWidth;
+            g();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        jr5 jr5Var = this.x;
+        if ((jr5Var != null && ((ActionBarLayout) jr5Var).w()) || !c() || !this.Q) {
+            return false;
+        }
+        byte b = 1;
+        if (motionEvent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.K = motionEvent.getPointerId(0);
+                this.L = true;
+                this.N = (int) motionEvent.getX();
+                this.O = (int) motionEvent.getY();
+                VelocityTracker velocityTracker = this.P;
+                if (velocityTracker != null) {
+                    velocityTracker.clear();
+                }
+            } else if (motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.K) {
+                if (this.P == null) {
+                    this.P = VelocityTracker.obtain();
+                }
+                int max = Math.max(0, (int) (motionEvent.getX() - this.N));
+                int abs = Math.abs(((int) motionEvent.getY()) - this.O);
+                this.P.addMovement(motionEvent);
+                if (!this.L || this.M || max < nm.d1(true, 0.4f) || Math.abs(max) / 3 <= abs) {
+                    if (this.M) {
+                        float f = max;
+                        this.R = f;
+                        this.e = Utilities.i(1.0f - (f / getMeasuredWidth()), 1.0f, 0.0f);
+                        g();
+                    }
+                } else if (ActionBarLayout.s(this, motionEvent.getX(), motionEvent.getY()) == null) {
+                    this.L = false;
+                    this.M = true;
+                    this.N = (int) motionEvent.getX();
+                    e(false);
+                } else {
+                    this.L = false;
+                }
+            }
+            return this.M;
+        }
+        if (motionEvent != null && motionEvent.getPointerId(0) == this.K && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6)) {
+            VelocityTracker velocityTracker2 = this.P;
+            if (velocityTracker2 == null) {
+                velocityTracker2 = VelocityTracker.obtain();
+                this.P = velocityTracker2;
+            }
+            velocityTracker2.computeCurrentVelocity(1000);
+            if (this.M) {
+                float f2 = this.R;
+                float xVelocity = this.P.getXVelocity();
+                float yVelocity = this.P.getYVelocity();
+                if (f2 >= getMeasuredWidth() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
+                    b();
+                } else {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new lu9(this, (byte) 1));
+                    this.h.addListener(new nu9(this, b));
+                    this.h.setDuration(250L);
+                    this.h.setInterpolator(h63.f);
+                    this.h.start();
+                }
+            }
+            this.L = false;
+            this.M = false;
+            VelocityTracker velocityTracker3 = this.P;
+            if (velocityTracker3 != null) {
+                velocityTracker3.recycle();
+                this.P = null;
+            }
+        } else if (motionEvent == null) {
+            this.L = false;
+            this.M = false;
+            VelocityTracker velocityTracker4 = this.P;
+            if (velocityTracker4 != null) {
+                velocityTracker4.recycle();
+                this.P = null;
+            }
+        }
+        return this.M;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        if (view == this.b) {
+            a();
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void removeViewInLayout(View view) {
+        super.removeViewInLayout(view);
+        if (view == this.b) {
+            a();
+        }
+    }
+
+    public void setCurrentTop(int i) {
+        this.S = i;
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationY((i - view.getTop()) + this.s);
+        }
+        j1b j1bVar = this.c;
+        if (j1bVar != null) {
+            j1bVar.setTranslationY(i - j1bVar.getTop());
+        }
+    }
+
+    public void setFragmentViewPadding(int i) {
+        this.s = i;
+    }
+
+    public void setTransitionPaddingBottom(int i) {
+        am3 am3Var = this.a;
+        if (vs8.B(am3Var)) {
+            float f = i;
+            am3Var.b1 = f;
+            am3Var.h.setTranslationY(((-f) - am3Var.k1) - am3Var.j1);
+        }
+    }
+
+    public void setOpenProgress(float f) {
     }
 }

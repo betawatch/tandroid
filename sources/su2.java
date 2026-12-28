@@ -1,58 +1,7 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class su2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zu2 b;
-
-    public /* synthetic */ su2(zu2 zu2Var, byte b) {
-        this.a = b;
-        this.b = zu2Var;
-    }
-
-    public final void a() {
-        byte b = this.a;
-        zu2 zu2Var = this.b;
-        switch (b) {
-            case 0:
-                Bundle c = ((nq) zu2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    tu2 tu2Var = zu2Var.x;
-                    HashMap hashMap = tu2Var.b;
-                    HashMap hashMap2 = tu2Var.a;
-                    Bundle bundle = tu2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        tu2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            tu2Var.b.put(str2, num2);
-                        }
-                        break;
-                    }
-                }
-                break;
-            default:
-                zx4 zx4Var = (zx4) ((ay4) zu2Var).N.b;
-                zx4Var.d.b(zx4Var, zx4Var, null);
-                break;
-        }
-    }
+public interface su2 {
+    se6 run();
 }

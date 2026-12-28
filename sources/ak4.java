@@ -1,34 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ak4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gk4 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ bk4 b;
 
-    public /* synthetic */ ak4(gk4 gk4Var, TLRPC.Document document, boolean z, byte b) {
+    public /* synthetic */ ak4(bk4 bk4Var, byte b) {
         this.a = b;
-        this.b = gk4Var;
-        this.c = document;
-        this.d = z;
+        this.b = bk4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Document document = this.c;
-        gk4 gk4Var = this.b;
+        bk4 bk4Var = this.b;
         switch (b) {
             case 0:
-                gk4Var.g0(document, z);
+                bk4Var.d();
+                break;
+            case 1:
+                bk4Var.a();
                 break;
             default:
-                gk4Var.d0(document, z);
+                bk4Var.b(bk4Var.H);
                 break;
         }
     }

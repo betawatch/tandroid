@@ -1,49 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum jyd extends izd {
-    public jyd() {
-        super("CommentEnd", 48);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class jyd extends TLMethod {
+    public String lang_code;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (lzb) TLObject.TLdeserialize("emojiURL", -1519029347 != i ? null : new lzb(), inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        iwd iwdVar = swdVar.n;
-        char d = hn1Var.d();
-        hyd hydVar = izd.n0;
-        if (d == 0) {
-            swdVar.m(this);
-            StringBuilder sb = iwdVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            swdVar.c = hydVar;
-            return;
-        }
-        if (d == '!') {
-            swdVar.m(this);
-            swdVar.c = izd.q0;
-            return;
-        }
-        if (d == '-') {
-            swdVar.m(this);
-            iwdVar.e.append('-');
-            return;
-        }
-        dxd dxdVar = izd.a;
-        if (d == '>') {
-            swdVar.i();
-            swdVar.c = dxdVar;
-        } else if (d == 65535) {
-            swdVar.l(this);
-            swdVar.i();
-            swdVar.c = dxdVar;
-        } else {
-            swdVar.m(this);
-            StringBuilder sb2 = iwdVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            swdVar.c = hydVar;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getEmojiURL";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-709817306);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

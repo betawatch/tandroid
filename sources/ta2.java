@@ -1,72 +1,50 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ta2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hb2 b;
-    public final /* synthetic */ jn0 c;
+    public final /* synthetic */ ab2 b;
 
-    public /* synthetic */ ta2(hb2 hb2Var, jn0 jn0Var, byte b) {
+    public /* synthetic */ ta2(ab2 ab2Var, byte b) {
         this.a = b;
-        this.b = hb2Var;
-        this.c = jn0Var;
+        this.b = ab2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        jn0 jn0Var = this.c;
-        hb2 hb2Var = this.b;
+        ab2 ab2Var = this.b;
         switch (b) {
             case 0:
-                uy9 uy9Var = hb2Var.N;
-                View L1 = uy9Var.L1(jn0Var);
-                if (!(L1 instanceof lz9)) {
-                    uy9Var.j3.O(false);
-                    break;
-                } else {
-                    ((lz9) L1).h(jn0Var, uy9Var.getMapDelegate());
-                    break;
-                }
+                ab2Var.t0();
+                break;
             case 1:
-                hb2Var.N.i5(jn0Var, 0);
+                ab2Var.b.dismiss();
+                ab2Var.finishFragment();
                 break;
             case 2:
-                hb2Var.N.i5(jn0Var, 1);
+                ab2Var.s0();
                 break;
             case 3:
-                hb2Var.N.i5(jn0Var, 2);
-                break;
-            case 4:
-                hb2Var.N.i5(jn0Var, 3);
-                break;
-            case 5:
-                hb2Var.N.h5(jn0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 6:
-                uy9 uy9Var2 = hb2Var.N;
-                ArrayList arrayList = uy9.D4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                uy9Var2.g5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 7:
-                uy9 uy9Var3 = hb2Var.N;
-                ArrayList arrayList2 = uy9.D4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                uy9Var3.g5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 8:
-                hb2Var.N.h5(jn0Var, new TL_iv.pageBlockPreformatted());
+                ab2Var.e.setImageDrawable(ab2Var.r);
+                ab2Var.g0.o(R.drawable.msg_addphoto, ki6.M0(2131752136, "ChatSetPhotoOrVideo"), true);
+                qzc qzcVar = ab2Var.H0;
+                if (qzcVar != null) {
+                    qzcVar.photo = null;
+                    ab2Var.getMessagesController().p4(ab2Var.H0, true, false);
+                }
+                ab2Var.T0 = true;
+                if (ab2Var.W0 == null) {
+                    ab2Var.W0 = new pa9(R.raw.camera_outline, nm.M(50.0f), nm.M(50.0f), false, null);
+                }
+                ab2Var.g0.e.setTranslationX(-nm.M(8.0f));
+                ab2Var.g0.e.setAnimation(ab2Var.W0);
                 break;
             default:
-                hb2Var.N.h5(jn0Var, new TL_iv.pageBlockFooter());
+                ab2Var.R.setChecked(ab2Var.B0.autotranslation);
                 break;
         }
     }

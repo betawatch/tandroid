@@ -1,15 +1,53 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ek5 extends z39 {
-    public final /* synthetic */ nl5 I;
+public final /* synthetic */ class ek5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fk5 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek5(nl5 nl5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.I = nl5Var;
+    public /* synthetic */ ek5(fk5 fk5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = fk5Var;
+        this.c = str;
+        this.d = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = null;
+        switch (this.a) {
+            case 0:
+                fk5 fk5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (fk5Var.e != null) {
+                    fk5Var.e = null;
+                    nm.h3(new ek5(fk5Var, str, i, (byte) 1));
+                    break;
+                }
+                break;
+            default:
+                fk5 fk5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                fk5Var2.e = null;
+                if (!pe2.T(fk5Var2.x.O1) && fk5Var2.x.P1 != null) {
+                    arrayList = new ArrayList(fk5Var2.x.P1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.b(new qv6(fk5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    fk5Var2.h = false;
+                }
+                fk5Var2.d.g(str2, pe2.w(3, fk5Var2.x.O1), false, true, false, pe2.T(fk5Var2.x.O1) ? fk5Var2.x.O1.id : 0L, false, 2, i2);
+                break;
+        }
     }
 }

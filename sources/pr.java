@@ -1,55 +1,18 @@
 // default package
 
-import android.app.Activity;
-import android.content.ClipData;
-import android.os.Build;
-import android.text.Selection;
-import android.text.Spannable;
-import android.view.DragEvent;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.view.View;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class pr {
-    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        m03 m03Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
-        textView.beginBatchEdit();
-        try {
-            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
-            ClipData clipData = dragEvent.getClipData();
-            if (Build.VERSION.SDK_INT >= 31) {
-                m03Var = new l03(clipData, 3);
-            } else {
-                n03 n03Var = new n03();
-                n03Var.b = clipData;
-                n03Var.c = (byte) 3;
-                m03Var = n03Var;
-            }
-            dme.j(textView, m03Var.build());
-            textView.endBatchEdit();
-            return true;
-        } catch (Throwable th) {
-            textView.endBatchEdit();
-            throw th;
-        }
-    }
+public final class pr extends View.BaseSavedState {
+    public static final Parcelable.Creator<pr> CREATOR = new x41((byte) 3);
+    public boolean a;
 
-    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        m03 m03Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        ClipData clipData = dragEvent.getClipData();
-        if (Build.VERSION.SDK_INT >= 31) {
-            m03Var = new l03(clipData, 3);
-        } else {
-            n03 n03Var = new n03();
-            n03Var.b = clipData;
-            n03Var.c = (byte) 3;
-            m03Var = n03Var;
-        }
-        dme.j(view, m03Var.build());
-        return true;
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
     }
 }

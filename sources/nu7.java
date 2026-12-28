@@ -1,111 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nu7 extends Drawable {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public final go f;
+public final /* synthetic */ class nu7 implements d8f {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ p77 d;
+    public final /* synthetic */ boolean e;
 
-    public nu7() {
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.f = new go(new o47(this, (byte) 13), 320L, c93.h, 0);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint2.setPathEffect(new CornerPathEffect(an.O(2.0f)));
-        paint2.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        path.moveTo(-an.O(3.75f), -an.O(5.4166f));
-        path.lineTo(an.O(3.75f), 0.0f);
-        path.lineTo(-an.O(3.75f), an.O(5.4166f));
-        path.close();
+    public /* synthetic */ nu7(boolean[] zArr, int[] iArr, boolean z, p77 p77Var, boolean z2) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = z;
+        this.d = p77Var;
+        this.e = z2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float O = an.O(1.66f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(O);
-        float O2 = an.O(3.32f);
-        Paint paint2 = this.d;
-        paint2.setStrokeWidth(O2);
-        float e = this.f.e(this.e);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float O3 = an.O(10.66f);
-        RectF rectF = an.P;
-        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
-        canvas.drawRoundRect(rectF, an.O(8.33f), an.O(8.33f), paint);
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(rectF, q28.d4, 31);
-        } else {
-            canvas.save();
+    @Override // d8f
+    public final void a(Object obj) {
+        p77 p77Var;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        boolean[] zArr = this.a;
+        if (!booleanValue) {
+            zArr[0] = true;
         }
-        canvas.save();
-        canvas.translate(an.O(1.0f) + centerX, centerY - an.O(0.5f));
-        canvas.drawPath(this.a, this.c);
-        canvas.restore();
-        if (e <= 0.0f) {
-            canvas2 = canvas;
-        } else if (this.e) {
-            canvas2 = canvas;
-            canvas2.drawLine(centerX - an.O(8.33f), centerY - an.O(8.33f), wr1.e(16.66f, e, centerX - an.O(8.33f)), wr1.e(16.66f, e, centerY - an.O(8.33f)), paint2);
-            canvas2.drawLine(centerX - an.O(8.33f), centerY - an.O(8.33f), wr1.e(16.66f, e, centerX - an.O(8.33f)), wr1.e(16.66f, e, centerY - an.O(8.33f)), paint);
-        } else {
-            canvas2 = canvas;
-            canvas2.drawLine(an.O(8.33f) + centerX, an.O(8.33f) + centerY, (an.O(8.33f) + centerX) - (an.O(16.66f) * e), (an.O(8.33f) + centerY) - (an.O(16.66f) * e), paint2);
-            canvas2.drawLine(an.O(8.33f) + centerX, an.O(8.33f) + centerY, (an.O(8.33f) + centerX) - (an.O(16.66f) * e), (an.O(8.33f) + centerY) - (an.O(16.66f) * e), paint);
+        int[] iArr = this.b;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i != 0 || zArr[0] || !this.c || (p77Var = this.d) == null) {
+            return;
         }
-        canvas2.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.c.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+        st7 st7Var = (st7) p77Var.b;
+        if (st7Var.h) {
+            return;
+        }
+        if (this.e) {
+            st7Var.y1(1, true);
+        }
+        nm.i3(new ss7(st7Var, (byte) 4), 150L);
     }
 }

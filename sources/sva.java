@@ -1,20 +1,62 @@
 // default package
 
-import android.content.Context;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class sva extends ewa {
-    public final /* synthetic */ uva R;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class sva implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final /* synthetic */ qva d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sva(uva uvaVar, Context context, bqd bqdVar) {
-        super(0, bqdVar, context);
-        this.R = uvaVar;
+    public sva(qva qvaVar) {
+        this.d = qvaVar;
     }
 
-    @Override // ewa
-    public final String a() {
-        return this.R.f.U1 ? oo6.M0(2131745746, null) : oo6.M0(2131750368, null);
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it != null) {
+            return it;
+        }
+        Iterator it2 = this.d.b.entrySet().iterator();
+        this.c = it2;
+        return it2;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        qva qvaVar = this.d;
+        return i < qvaVar.a.size() || (!qvaVar.b.isEmpty() && a().hasNext());
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        qva qvaVar = this.d;
+        return i < qvaVar.a.size() ? (Map.Entry) qvaVar.a.get(this.a) : (Map.Entry) a().next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.b) {
+            vce.b("remove() was called before next()");
+            return;
+        }
+        this.b = false;
+        int i = qva.f;
+        qva qvaVar = this.d;
+        qvaVar.c();
+        if (this.a >= qvaVar.a.size()) {
+            a().remove();
+            return;
+        }
+        int i2 = this.a;
+        this.a = i2 - 1;
+        qvaVar.i(i2);
     }
 }

@@ -1,14 +1,80 @@
 // default package
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class r2a {
-    public int a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class r2a extends z33 {
     public long b;
-    public Object c;
-    public Serializable d;
-    public Object e;
-    public Object f;
+    public long[] c;
+    public long[] d;
+
+    public static Serializable h(int i, z68 z68Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(z68Var.u()));
+        }
+        if (i == 1) {
+            return Boolean.valueOf(z68Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(z68Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(z68Var);
+            }
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(z68Var.u()));
+                z68Var.O(2);
+                return date;
+            }
+            int E = z68Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(z68Var.A(), z68Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
+        }
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(z68Var);
+            int A = z68Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, z68Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
+        }
+    }
+
+    public static HashMap i(z68 z68Var) {
+        int E = z68Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(z68Var);
+            Serializable h = h(z68Var.A(), z68Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
+    }
+
+    public static String j(z68 z68Var) {
+        int H = z68Var.H();
+        int i = z68Var.b;
+        z68Var.O(H);
+        return new String(z68Var.a, i, H);
+    }
 }

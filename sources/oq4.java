@@ -1,159 +1,380 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.TypedArray;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.LayoutInflater;
+import android.provider.Settings;
+import android.view.ScaleGestureDetector;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageView;
-import android.widget.TextView;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class oq4 extends zl3 {
-    public final Handler E0 = new Handler(Looper.getMainLooper());
-    public final t04 F0 = new t04(this, 6);
-    public em0 G0;
-    public int H0;
-    public int I0;
-    public ImageView J0;
-    public TextView K0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class oq4 {
+    public static final eua X = new eua(new fn4((byte) 13), new fn4((byte) 14));
+    public static final eua Y = new eua(new fn4((byte) 15), new fn4((byte) 16));
+    public boolean A;
+    public int B;
+    public int C;
+    public float F;
+    public float G;
+    public xxa H;
+    public xxa I;
+    public j7a K;
+    public boolean L;
+    public float M;
+    public float N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public AnimatorSet R;
+    public boolean S;
+    public final hq4 V;
+    public final xm8 a;
+    public final um8 b;
+    public final Activity c;
+    public final boolean d;
+    public final boolean e;
+    public WindowManager f;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public nq4 k;
+    public gq4 l;
+    public ym8 m;
+    public View n;
+    public ImageView o;
+    public gq4 p;
+    public ImageView q;
+    public zc r;
+    public mq4 s;
+    public ScaleGestureDetector t;
+    public yd3 u;
+    public boolean v;
+    public boolean w;
+    public View x;
+    public boolean y;
+    public ValueAnimator z;
+    public final WindowManager.LayoutParams g = new WindowManager.LayoutParams();
+    public float D = 1.0f;
+    public float E = 1.4f;
+    public final jaf J = new jaf(false);
+    public final float[] T = new float[2];
+    public final eq4 U = new eq4(this, 2);
+    public final hq4 W = new hq4(this, 1);
 
-    @Override // xx4
-    public final void E() {
-        this.Y = true;
-        this.E0.removeCallbacksAndMessages(null);
+    public oq4(xm8 xm8Var, Activity activity) {
+        boolean z = false;
+        z = false;
+        this.V = new hq4(this, z ? (byte) 1 : (byte) 0);
+        this.a = xm8Var;
+        um8 um8Var = xm8Var.a;
+        this.b = um8Var;
+        this.c = activity;
+        boolean z2 = um8Var.J() == 1;
+        this.d = z2;
+        if (z2 && um8Var.i0()) {
+            z = true;
+        }
+        this.e = z;
     }
 
-    @Override // xx4
-    public final void F() {
-        this.Y = true;
-        em0 em0Var = this.G0;
-        em0Var.w = 0;
-        em0Var.d(1);
-        em0 em0Var2 = this.G0;
-        String q = q(R.string.fingerprint_dialog_touch_sensor);
-        xw7 xw7Var = em0Var2.y;
-        if (xw7Var == null) {
-            xw7Var = new xw7();
-            em0Var2.y = xw7Var;
-        }
-        em0.f(xw7Var, q);
+    public static float e(float f, float f2) {
+        return trh.a(f, n(), (nm.q.y - f2) - n());
     }
 
-    @Override // zl3
-    public final Dialog P() {
-        re reVar = new re(K());
-        am0 am0Var = this.G0.d;
-        String str = null;
-        String str2 = am0Var != null ? am0Var.a : null;
-        ce ceVar = (ce) reVar.c;
-        ceVar.d = str2;
-        View inflate = LayoutInflater.from(ceVar.a).inflate(R.layout.fingerprint_dialog_layout, (ViewGroup) null);
-        TextView textView = (TextView) inflate.findViewById(R.id.fingerprint_subtitle);
-        if (textView != null) {
-            this.G0.getClass();
-            textView.setVisibility(8);
+    public static int j(float f) {
+        Point point = nm.q;
+        return (int) (Math.min(point.x, point.y) * (f >= 1.0f ? 0.35f : 0.6f));
+    }
+
+    public static void k(RectF rectF, int i, int i2) {
+        float f = (i <= 0 || i2 <= 0) ? 0.5625f : i2 / i;
+        SharedPreferences sharedPreferences = lq4.c(false).a;
+        float f2 = sharedPreferences.getFloat("scale_factor", 1.0f);
+        float j = j(f) * f2;
+        float j2 = ((int) (j(f) * f)) * f2;
+        float f3 = sharedPreferences.getFloat("x", -1.0f);
+        float f4 = sharedPreferences.getFloat("y", -1.0f);
+        float p = f3 != -1.0f ? p(f3, j) : (nm.q.x - j) - n();
+        float e = (f4 != -1.0f ? e(f4, j2) : n()) + nm.m;
+        rectF.set(p, e, j + p, j2 + e);
+    }
+
+    public static float n() {
+        return nm.M(16.0f);
+    }
+
+    public static float p(float f, float f2) {
+        float f3 = (f2 / 2.0f) + f;
+        int i = nm.q.x;
+        return f3 >= ((float) i) / 2.0f ? (i - f2) - n() : n();
+    }
+
+    public final void a() {
+        if (this.i) {
+            return;
         }
-        TextView textView2 = (TextView) inflate.findViewById(R.id.fingerprint_description);
-        if (textView2 != null) {
-            am0 am0Var2 = this.G0.d;
-            String str3 = am0Var2 != null ? am0Var2.b : null;
-            if (TextUtils.isEmpty(str3)) {
-                textView2.setVisibility(8);
-            } else {
-                textView2.setVisibility(0);
-                textView2.setText(str3);
+        boolean z = !this.d && this.b.u() && Settings.canDrawOverlays(this.c);
+        this.h = z;
+        this.f = (WindowManager) (z ? a.b : this.c).getSystemService("window");
+        WindowManager.LayoutParams layoutParams = this.g;
+        layoutParams.token = null;
+        layoutParams.gravity = 51;
+        layoutParams.format = -3;
+        if (this.h) {
+            layoutParams.type = Build.VERSION.SDK_INT >= 26 ? 2038 : 2002;
+        } else {
+            layoutParams.type = 2;
+        }
+        boolean s = this.b.s();
+        this.j = s;
+        WindowManager.LayoutParams layoutParams2 = this.g;
+        layoutParams2.flags = 520;
+        if (s) {
+            layoutParams2.flags = 8712;
+        }
+        layoutParams2.dimAmount = 0.0f;
+        layoutParams2.width = this.B;
+        layoutParams2.height = this.C;
+        layoutParams2.x = (int) this.F;
+        layoutParams2.y = (int) this.G;
+        try {
+            nm.x3(this.f, this.k, layoutParams2);
+            this.f.addView(this.k, this.g);
+            this.i = true;
+            we3.e("floating window added, overlay=" + this.h);
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    public final boolean b() {
+        return (this.O || this.L || this.v || this.t.isInProgress() || !this.S) ? false : true;
+    }
+
+    public final boolean c() {
+        um8 um8Var = this.b;
+        if (um8Var.k0()) {
+            return um8Var.k() != -9223372036854775807L && um8Var.getDuration() >= 15000;
+        }
+        return false;
+    }
+
+    public final void d() {
+        ValueAnimator valueAnimator = this.z;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.A) {
+            nm.r(this.W);
+            this.A = false;
+        }
+        nm.r(this.V);
+        nm.r(this.U);
+        mq4 mq4Var = this.s;
+        if (mq4Var != null) {
+            mq4Var.removeCallbacks(mq4Var.c);
+        }
+        this.S = false;
+        this.v = false;
+        this.x = null;
+        this.b.K();
+    }
+
+    public final void f(hh8 hh8Var) {
+        m();
+        ym8 ym8Var = this.m;
+        this.m = null;
+        if (ym8Var != null) {
+            nm.F2(ym8Var);
+        }
+        View view = this.n;
+        if (view != null) {
+            nm.F2(view);
+            this.n = null;
+        }
+        hh8Var.run();
+        if (ym8Var != null) {
+            SurfaceTexture surfaceTexture = ym8Var.a;
+            ym8Var.a = null;
+            if (surfaceTexture != null) {
+                surfaceTexture.release();
             }
         }
-        this.J0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
-        this.K0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
-        if (nyf.b(this.G0.c())) {
-            str = q(R.string.confirm_device_credential_password);
+    }
+
+    public final void g(RectF rectF) {
+        nq4 nq4Var = this.k;
+        if (nq4Var == null || !nq4Var.isAttachedToWindow()) {
+            float f = this.F;
+            float f2 = this.G + nm.m;
+            rectF.set(f, f2, this.B + f, this.C + f2);
         } else {
-            em0 em0Var = this.G0;
-            String str4 = em0Var.i;
-            if (str4 != null) {
-                str = str4;
-            } else {
-                am0 am0Var3 = em0Var.d;
-                if (am0Var3 != null && (str = am0Var3.c) == null) {
-                    str = "";
+            int[] iArr = new int[2];
+            this.k.getLocationOnScreen(iArr);
+            rectF.set(iArr[0], iArr[1], r1 + this.B, r0 + this.C);
+        }
+    }
+
+    public final float h() {
+        return Math.max(Math.max(0.0f, -this.F), (this.F + this.B) - nm.q.x);
+    }
+
+    public final int i() {
+        um8 um8Var = this.b;
+        int L = um8Var.L();
+        int Z = um8Var.Z();
+        return j((L <= 0 || Z <= 0) ? 0.5625f : Z / L);
+    }
+
+    public final void l() {
+        if (this.b.g()) {
+            this.L = false;
+        }
+        u();
+        s();
+        t();
+        mq4 mq4Var = this.s;
+        if (mq4Var != null) {
+            mq4Var.invalidate();
+        }
+    }
+
+    public final void m() {
+        if (this.i) {
+            this.i = false;
+            try {
+                this.f.removeViewImmediate(this.k);
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
+        }
+    }
+
+    public final void o() {
+        this.P = true;
+        d();
+        this.H.d();
+        this.I.d();
+        float f = this.F;
+        int i = this.B;
+        float f2 = (i / 2.0f) + f;
+        float f3 = nm.q.x;
+        if (f2 < f3 / 2.0f) {
+            f3 = -i;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, f3);
+        ofFloat.addUpdateListener(new ao1(this, this.k.getAlpha(), (byte) 5));
+        ofFloat.addListener(new iq4(this, (byte) 0));
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(h63.f);
+        ofFloat.start();
+    }
+
+    public final void q(boolean z) {
+        if (this.p == null) {
+            return;
+        }
+        float f = 1.0f;
+        float f2 = 0.0f;
+        if (!z) {
+            f2 = 1.0f;
+            f = 0.0f;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+        this.z = duration;
+        duration.setInterpolator(h63.f);
+        this.z.addUpdateListener(new nd4((Object) this, (byte) 11));
+        this.z.addListener(new iq4(this, (byte) 1));
+        this.z.start();
+    }
+
+    public final void r() {
+        um8 um8Var = this.b;
+        if (um8Var.g()) {
+            um8Var.b();
+        } else {
+            if (this.L) {
+                um8Var.d(0L);
+                this.L = false;
+            }
+            um8Var.i();
+        }
+        l();
+        this.a.b.d();
+    }
+
+    public final void s() {
+        if (this.q == null) {
+            return;
+        }
+        hq4 hq4Var = this.V;
+        nm.r(hq4Var);
+        if (this.b.g()) {
+            this.q.setImageResource(R.drawable.pip_pause_large);
+            nm.i3(hq4Var, 500L);
+            return;
+        }
+        boolean z = this.L;
+        ImageView imageView = this.q;
+        if (z) {
+            imageView.setImageResource(R.drawable.pip_replay_large);
+        } else {
+            imageView.setImageResource(R.drawable.pip_play_large);
+        }
+    }
+
+    public final void t() {
+        if (this.r == null || this.L) {
+            return;
+        }
+        um8 um8Var = this.b;
+        long duration = um8Var.getDuration();
+        if (duration > 0) {
+            this.M = um8Var.k() / duration;
+        }
+        this.N = Math.max(this.N, um8Var.b0());
+        this.r.invalidate();
+    }
+
+    public final void u() {
+        if (this.i) {
+            boolean s = this.b.s();
+            boolean z = this.j;
+            if (s != z) {
+                this.j = !z;
+                WindowManager.LayoutParams layoutParams = this.g;
+                if (z) {
+                    layoutParams.flags &= -8193;
+                } else {
+                    layoutParams.flags |= TLObject.FLAG_13;
+                }
+                v();
+            }
+        }
+    }
+
+    public final void v() {
+        if (this.i) {
+            try {
+                this.f.updateViewLayout(this.k, this.g);
+            } catch (IllegalArgumentException unused) {
+                xxa xxaVar = this.H;
+                if (xxaVar != null) {
+                    xxaVar.d();
+                    this.I.d();
                 }
             }
         }
-        dm0 dm0Var = new dm0(this);
-        ceVar.f = str;
-        ceVar.g = dm0Var;
-        ceVar.k = inflate;
-        ef f0 = reVar.f0();
-        f0.setCanceledOnTouchOutside(false);
-        return f0;
-    }
-
-    public final int Q(int i) {
-        Context n = n();
-        ay4 k = k();
-        if (n == null || k == null) {
-            Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
-            return 0;
-        }
-        TypedValue typedValue = new TypedValue();
-        n.getTheme().resolveAttribute(i, typedValue, true);
-        TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
-        int color = obtainStyledAttributes.getColor(0, 0);
-        obtainStyledAttributes.recycle();
-        return color;
-    }
-
-    @Override // zl3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        em0 em0Var = this.G0;
-        xw7 xw7Var = em0Var.v;
-        if (xw7Var == null) {
-            xw7Var = new xw7();
-            em0Var.v = xw7Var;
-        }
-        em0.f(xw7Var, Boolean.TRUE);
-    }
-
-    @Override // zl3, xx4
-    public final void z(Bundle bundle) {
-        super.z(bundle);
-        ay4 k = k();
-        if (k != null) {
-            em0 em0Var = (em0) new qr8(k).U0(em0.class);
-            this.G0 = em0Var;
-            xw7 xw7Var = em0Var.x;
-            if (xw7Var == null) {
-                xw7Var = new xw7();
-                em0Var.x = xw7Var;
-            }
-            xw7Var.d(this, new gk3((Object) this, (byte) 7));
-            em0 em0Var2 = this.G0;
-            xw7 xw7Var2 = em0Var2.y;
-            if (xw7Var2 == null) {
-                xw7Var2 = new xw7();
-                em0Var2.y = xw7Var2;
-            }
-            xw7Var2.d(this, new al3((Object) this, (byte) 3));
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            this.H0 = Q(nq4.a());
-        } else {
-            Context n = n();
-            this.H0 = n != null ? n.getColor(R.color.biometric_error_color) : 0;
-        }
-        this.I0 = Q(android.R.attr.textColorSecondary);
     }
 }

@@ -1,34 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class gzb extends o58 {
-    public final /* synthetic */ hzb C0;
+public final class gzb extends ezb {
+    public ArrayList<String> emoticons;
+    public String keyword;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gzb(hzb hzbVar, Context context) {
-        super(13, null, context);
-        this.C0 = hzbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "emojiKeywordDeleted";
     }
 
-    @Override // o58, android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = fqd.v0(null, fqd.d5, false);
-        hzb hzbVar = this.C0;
-        Paint paint = hzbVar.e;
-        if (v0 != hzbVar.a) {
-            hzbVar.a = v0;
-            setTextColor(v0);
-        }
-        super.onDraw(canvas);
-        float M = an.M(31.0f);
-        paint.setColor(fqd.v0(null, fqd.b7, false));
-        canvas.drawLine(an.M(2.0f), M, getMeasuredWidth() - an.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - an.M(31.0f);
-        canvas.drawLine(an.M(2.0f), measuredHeight, getMeasuredWidth() - an.M(2.0f), measuredHeight, paint);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.keyword = inputSerializedData.readString(z);
+        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(594408994);
+        outputSerializedData.writeString(this.keyword);
+        Vector.serializeString(outputSerializedData, this.emoticons);
     }
 }

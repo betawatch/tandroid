@@ -1,33 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rj2 implements qh2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ gk2 b;
+public final class rj2 {
+    public final jyh a;
 
-    public rj2(gk2 gk2Var, TLObject tLObject) {
-        this.b = gk2Var;
-        this.a = tLObject;
+    public rj2(jyh jyhVar) {
+        dvh.h(jyhVar);
+        this.a = jyhVar;
     }
 
-    @Override // qh2
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rj2)) {
+            return false;
+        }
+        try {
+            jyh jyhVar = this.a;
+            jyh jyhVar2 = ((rj2) obj).a;
+            poh pohVar = (poh) jyhVar;
+            Parcel R = pohVar.R();
+            yig.c(R, jyhVar2);
+            Parcel Q = pohVar.Q(R, 17);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            i1g.i(e);
+            return false;
+        }
     }
 
-    @Override // qh2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final int hashCode() {
+        try {
+            poh pohVar = (poh) this.a;
+            Parcel Q = pohVar.Q(pohVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            i1g.i(e);
+            return 0;
         }
     }
 }

@@ -1,27 +1,34 @@
 // default package
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lff extends c4 {
-    public static final Parcelable.Creator<lff> CREATOR = new rqf((byte) 4);
-    public final PointF[] a;
-    public final int b;
-
-    public lff(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class lff {
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.o(parcel, 2, this.a, i);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        s4h.s(parcel, r);
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
+    }
+
+    public void b(View view, int i, int i2) {
     }
 }

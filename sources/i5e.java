@@ -1,58 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class i5e extends Drawable {
-    public final qi9 a;
-    public int b;
-    public final TextPaint c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class i5e extends TLMethod {
+    private int flags;
+    public String link;
+    public p5c peer;
+    public boolean revoked;
 
-    public i5e(TextPaint textPaint) {
-        jp jpVar = new jp(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        qi9 qi9Var = new qi9(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = qi9Var;
-        qi9Var.setCallback(jpVar);
-        qi9Var.G(1);
-        qi9Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        qi9Var.F(true);
-        qi9Var.start();
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ted.a(inputSerializedData, i, z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        qi9 qi9Var = this.a;
-        if (color != i) {
-            qi9Var.d0 = true;
-            qi9Var.M(color, "Comp 1");
-            qi9Var.j();
-            qi9Var.F(true);
-            qi9Var.R(0L);
-            this.b = color;
-        }
-        qi9Var.draw(canvas);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.editConnectedStarRefBot";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-453204829);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoked);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.link);
     }
 }

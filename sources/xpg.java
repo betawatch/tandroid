@@ -1,41 +1,19 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class xpg implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class xpg implements mz7 {
+    public static final xpg a = new xpg();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
     }
 
-    public static xpg d(byte... bArr) {
-        bArr.getClass();
-        mqg mqgVar = new mqg(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return weh.a(mqgVar);
-        } finally {
-            try {
-                mqgVar.close();
-            } catch (IOException unused) {
-            }
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final xpg b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (xpg) cls.cast(this);
-        }
-        throw new npg(cz6.o("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw null;
     }
 }

@@ -1,34 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hne implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qne b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class hne extends AnimatorListenerAdapter {
-    public boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ qne d;
-
-    public hne(qne qneVar, View view, float f) {
-        this.d = qneVar;
-        this.b = view;
-        this.c = f;
+    public /* synthetic */ hne(qne qneVar, byte b) {
+        this.a = b;
+        this.b = qneVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qne qneVar = this.b;
+        switch (b) {
+            case 0:
+                qneVar.x();
+                break;
+            case 1:
+                one oneVar = qneVar.Q;
+                if (oneVar != null) {
+                    long j = oneVar.a;
+                    if (j > 0) {
+                        qneVar.L = j;
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                jne jneVar = qneVar.a;
+                if (jneVar != null) {
+                    jneVar.h0();
+                    break;
+                }
+                break;
+            default:
+                jne jneVar2 = qneVar.a;
+                if (jneVar2 != null) {
+                    jneVar2.u();
+                    break;
+                }
+                break;
         }
-        this.d.F(this.b, this.c);
     }
 }

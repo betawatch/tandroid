@@ -1,49 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hq1 implements xfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qx1 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ fy0 d;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ hq1(byte b, fy0 fy0Var, qx1 qx1Var, String str) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hq1 implements v7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ hq1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = qx1Var;
-        this.c = str;
-        this.d = fy0Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    @Override // v7f
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object run() {
+        View view;
         byte b = this.a;
-        fy0 fy0Var = this.d;
-        String str = this.c;
-        qx1 qx1Var = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
-        qx1Var.getClass();
+        int i = 0;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                if (bool.booleanValue()) {
-                    if (bool2.booleanValue()) {
-                        qx1Var.getMessagesController().m(str, false);
+                return ((yv1) obj2).P8((Context) obj);
+            case 1:
+                z9b z9bVar = (z9b) obj2;
+                m9b m9bVar = (m9b) obj;
+                int childCount = z9bVar.W.getChildCount();
+                while (true) {
+                    qz5 qz5Var = z9bVar.W;
+                    if (i >= childCount) {
+                        qz5Var.setItemAnimator(null);
+                        z9bVar.F0.e();
+                        return null;
                     }
-                    fy0Var.run();
-                    qx1Var.getParentActivity();
-                    f31.p(str);
-                    break;
+                    View childAt = qz5Var.getChildAt(i);
+                    if (childAt instanceof l9b) {
+                        l9b l9bVar = (l9b) childAt;
+                        if (l9bVar.r == m9bVar) {
+                            return l9bVar;
+                        }
+                    }
+                    i++;
                 }
-                break;
             default:
-                if (bool.booleanValue()) {
-                    if (bool2.booleanValue()) {
-                        qx1Var.getMessagesController().m(str, true);
+                o4f o4fVar = (o4f) obj2;
+                Object obj3 = ((d3f) obj).H;
+                kf9 kf9Var = o4fVar.d;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < o4fVar.H.size()) {
+                        d3f G = o4fVar.G(i2);
+                        if (G == null || G.H != obj3) {
+                            i2++;
+                        }
+                    } else {
+                        i2 = -1;
                     }
-                    fy0Var.run();
-                    f31.o(qx1Var.getParentActivity(), str, false, null);
-                    break;
+                }
+                if (i2 != -1) {
+                    while (i < kf9Var.getChildCount()) {
+                        view = kf9Var.getChildAt(i);
+                        int U = RecyclerView.U(view);
+                        if (U != -1 && U == i2) {
+                            if (view instanceof y9b) {
+                                return null;
+                            }
+                            return (y9b) view;
+                        }
+                        i++;
+                    }
+                }
+                view = null;
+                if (view instanceof y9b) {
                 }
                 break;
         }

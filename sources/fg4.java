@@ -1,21 +1,41 @@
 // default package
 
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class fg4 extends h9a {
-    public final HashMap e = new HashMap();
+public final /* synthetic */ class fg4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og4 b;
+    public final /* synthetic */ String c;
 
-    @Override // h9a
-    public final e9a c(Object obj) {
-        return (e9a) this.e.get(obj);
+    public /* synthetic */ fg4(og4 og4Var, String str, byte b) {
+        this.a = b;
+        this.b = og4Var;
+        this.c = str;
     }
 
-    @Override // h9a
-    public final Object g(Object obj) {
-        Object g = super.g(obj);
-        this.e.remove(obj);
-        return g;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 7;
+        switch (this.a) {
+            case 0:
+                og4 og4Var = this.b;
+                zf4 zf4Var = (zf4) og4Var.w.remove(this.c);
+                if (zf4Var != null && ((ArrayList) zf4Var.b1.d).remove(zf4Var)) {
+                    Utilities.d.b(new pf4(zf4Var, b));
+                    break;
+                }
+                break;
+            default:
+                og4 og4Var2 = this.b;
+                zf4 zf4Var2 = (zf4) og4Var2.w.remove(this.c);
+                if (zf4Var2 != null && ((ArrayList) zf4Var2.b1.d).remove(zf4Var2)) {
+                    Utilities.d.b(new pf4(zf4Var2, b));
+                    break;
+                }
+                break;
+        }
     }
 }

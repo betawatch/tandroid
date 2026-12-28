@@ -1,107 +1,162 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qje {
-    public int b;
-    public int c;
-    public int[] d;
-    public float[] e;
-    public float[] f;
-    public float[] h;
-    public int[] i;
-    public final RectF a = new RectF();
-    public final long g = SystemClock.uptimeMillis();
-    public final Paint j = new Paint();
-    public float k = -1.0f;
+public final class qje extends kf9 {
+    public final /* synthetic */ byte i3;
 
-    public static float b(int i, int i2) {
-        int i3 = (i * (-1640531527)) + i2;
-        int i4 = (i3 ^ (i3 >>> 16)) * 2146121005;
-        int i5 = (i4 ^ (i4 >>> 15)) * (-2073254261);
-        return ((i5 ^ (i5 >>> 16)) >>> 8) * 5.9604645E-8f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qje(Context context) {
+        super(context);
+        this.i3 = (byte) 12;
     }
 
-    public final boolean a() {
-        if (this.e != null) {
-            float uptimeMillis = (SystemClock.uptimeMillis() - this.g) / 1000.0f;
-            for (float f : this.e) {
-                if (f > -1.0E7f && uptimeMillis - f < 1.205f) {
-                    return true;
+    @Override // kf9
+    public final Integer d1(int i) {
+        switch (this.i3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.d1(i);
+        }
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 0:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
                 }
-            }
-        }
-        return false;
-    }
-
-    public final void c(Bitmap bitmap, RectF rectF, float f, float f2) {
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        RectF rectF2 = this.a;
-        boolean z = rectF2.equals(rectF) && width == this.b && height == this.c && this.e != null;
-        int[] iArr = new int[width * height];
-        this.d = iArr;
-        bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        if (z) {
-            return;
-        }
-        rectF2.set(rectF);
-        this.b = width;
-        this.c = height;
-        int i = (width << 1) * 3;
-        float[] fArr = new float[i];
-        this.e = fArr;
-        this.f = new float[i];
-        Arrays.fill(fArr, -1.0E7f);
-        Arrays.fill(this.f, -1.0f);
-        d(f, f2, -1000.0f);
-    }
-
-    public final boolean d(float f, float f2, float f3) {
-        float[] fArr;
-        int i = 0;
-        boolean z = false;
-        while (i < 2) {
-            for (int i2 = 0; i2 < this.b; i2++) {
-                RectF rectF = this.a;
-                float f4 = rectF.left;
-                float width = rectF.width() * (i2 + 0.5f);
-                int i3 = this.b;
-                float f5 = (width / i3) + f4;
-                boolean z2 = i != 0 ? f5 > f2 : f5 < f;
-                int i4 = ((i3 * i) + i2) * 3;
-                boolean z3 = this.e[i4] > -1.0E7f && this.f[i4] < 0.0f;
-                if (z2) {
-                    if (!z3) {
-                        int i5 = 2;
-                        while (true) {
-                            fArr = this.e;
-                            if (i5 <= 0) {
-                                break;
-                            }
-                            int i6 = i4 + i5;
-                            int i7 = i6 - 1;
-                            fArr[i6] = fArr[i7];
-                            float[] fArr2 = this.f;
-                            fArr2[i6] = fArr2[i7];
-                            i5--;
-                        }
-                        fArr[i4] = f3;
-                        this.f[i4] = -1.0f;
-                        z = true;
+                break;
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
                     }
-                } else if (z3) {
-                    this.f[i4] = f3;
+                    parent.requestDisallowInterceptTouchEvent(z);
                 }
-            }
-            i++;
+                break;
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
+                    }
+                    parent2.requestDisallowInterceptTouchEvent(z2);
+                }
+                break;
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
         }
-        return z;
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.i3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * nm.M(50.0f)) + nm.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * nm.M(50.0f)) + nm.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.i3) {
+            case 3:
+                rect.bottom = nm.M(60.0f) + rect.bottom;
+                break;
+            case 10:
+                rect.bottom = nm.M(60.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.i3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void x0(View view, View view2) {
+        switch (this.i3) {
+            case 3:
+                if (view instanceof lq8) {
+                    super.x0(view, view2);
+                    break;
+                }
+                break;
+            case 10:
+                if (view instanceof lq8) {
+                    super.x0(view, view2);
+                    break;
+                }
+                break;
+            default:
+                super.x0(view, view2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qje(Context context, wie wieVar, byte b) {
+        super(context, wieVar);
+        this.i3 = b;
     }
 }

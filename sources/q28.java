@@ -1,805 +1,451 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.SparseArray;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import j$.time.DayOfWeek;
+import j$.time.format.TextStyle;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.a;
+import java.util.Calendar;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class q28 {
-    public static final int A = 12;
-    public static final int A0 = 64;
-    public static final int A1 = 116;
-    public static final int A2 = 171;
-    public static final int A3 = 224;
-    public static final int A4 = 278;
-    public static final int A5 = 330;
-    public static final int B = 13;
-    public static final int B0 = 65;
-    public static final int B1 = 117;
-    public static final int B2 = 172;
-    public static final int B3 = 225;
-    public static final int B4 = 279;
-    public static final int B5 = 331;
-    public static final int C = 14;
-    public static final int C0 = 66;
-    public static final int C1 = 118;
-    public static final int C2 = 173;
-    public static final int C3 = 226;
-    public static final int C4 = 280;
-    public static final int C5 = 332;
-    public static final int D = 15;
-    public static final int D0 = 67;
-    public static final int D1 = 119;
-    public static final int D2 = 174;
-    public static final int D3 = 227;
-    public static final int D4 = 281;
-    public static final int D5 = 333;
-    public static final int E = 16;
-    public static final int E0 = 68;
-    public static final int E1 = 120;
-    public static final int E2 = 175;
-    public static final int E3 = 228;
-    public static final int E4 = 282;
-    public static final int E5 = 334;
-    public static final int F = 17;
-    public static final int F0 = 69;
-    public static final int F1 = 121;
-    public static final int F2 = 176;
-    public static final int F3 = 229;
-    public static final int F4 = 283;
-    public static final int F5 = 335;
-    public static final int G = 18;
-    public static final int G0 = 70;
-    public static final int G1 = 122;
-    public static final int G2 = 177;
-    public static final int G3 = 230;
-    public static final int G4 = 284;
-    public static final int G5 = 336;
-    public static final int H = 19;
-    public static final int H0 = 71;
-    public static final int H1 = 124;
-    public static final int H2 = 178;
-    public static final int H3 = 231;
-    public static final int H4 = 285;
-    public static final int H5 = 337;
-    public static final int I = 20;
-    public static final int I0 = 72;
-    public static final int I1 = 125;
-    public static final int I2 = 179;
-    public static final int I3 = 232;
-    public static final int I4 = 286;
-    public static final int I5 = 338;
-    public static final int J = 21;
-    public static final int J0 = 73;
-    public static final int J1 = 126;
-    public static final int J2 = 180;
-    public static final int J3 = 233;
-    public static final int J4 = 287;
-    public static final int J5 = 339;
-    public static final int K = 22;
-    public static final int K0 = 74;
-    public static final int K1 = 127;
-    public static final int K2 = 181;
-    public static final int K3 = 235;
-    public static final int K4 = 288;
-    public static final int K5 = 340;
-    public static final int L = 23;
-    public static final int L0 = 75;
-    public static final int L1 = 128;
-    public static final int L2 = 182;
-    public static final int L3 = 236;
-    public static final int L4 = 289;
-    public static final int L5 = 341;
-    public static final int M = 24;
-    public static final int M0 = 76;
-    public static final int M1 = 129;
-    public static final int M2 = 183;
-    public static final int M3 = 237;
-    public static final int M4 = 290;
-    public static final int M5 = 342;
-    public static final int N = 25;
-    public static final int N0 = 77;
-    public static final int N1 = 130;
-    public static final int N2 = 184;
-    public static final int N3 = 238;
-    public static final int N4 = 291;
-    public static final int N5 = 343;
-    public static final int O = 26;
-    public static final int O0 = 78;
-    public static final int O1 = 131;
-    public static final int O2 = 185;
-    public static final int O3 = 239;
-    public static final int O4 = 292;
-    public static final int O5 = 344;
-    public static final int P = 27;
-    public static final int P0 = 79;
-    public static final int P1 = 132;
-    public static final int P2 = 186;
-    public static final int P3 = 240;
-    public static final int P4 = 293;
-    public static final int P5 = 345;
-    public static final int Q = 28;
-    public static final int Q0 = 80;
-    public static final int Q1 = 133;
-    public static final int Q2 = 187;
-    public static final int Q3 = 242;
-    public static final int Q4 = 294;
-    public static final int Q5 = 346;
-    public static final int R = 29;
-    public static final int R0 = 81;
-    public static final int R1 = 134;
-    public static final int R2 = 188;
-    public static final int R3 = 243;
-    public static final int R4 = 295;
-    public static final int R5 = 347;
-    public static final int S = 30;
-    public static final int S0 = 82;
-    public static final int S1 = 135;
-    public static final int S2 = 189;
-    public static final int S3 = 244;
-    public static final int S4 = 296;
-    public static final int S5 = 348;
-    public static final int T = 31;
-    public static final int T0 = 83;
-    public static final int T1 = 138;
-    public static final int T2 = 190;
-    public static final int T3 = 245;
-    public static final int T4 = 297;
-    public static final int T5 = 349;
-    public static final int U = 32;
-    public static final int U0 = 84;
-    public static final int U1 = 139;
-    public static final int U2 = 191;
-    public static final int U3 = 246;
-    public static final int U4 = 298;
-    public static final int U5 = 350;
-    public static final int V = 33;
-    public static final int V0 = 85;
-    public static final int V1 = 140;
-    public static final int V2 = 192;
-    public static final int V3 = 247;
-    public static final int V4 = 299;
-    public static final int V5 = 351;
-    public static final int W = 34;
-    public static final int W0 = 86;
-    public static final int W1 = 141;
-    public static final int W2 = 193;
-    public static final int W3 = 248;
-    public static final int W4 = 300;
-    public static final int W5 = 352;
-    public static final int X = 35;
-    public static final int X0 = 87;
-    public static final int X1 = 142;
-    public static final int X2 = 194;
-    public static final int X3 = 249;
-    public static final int X4 = 301;
-    public static final int X5 = 353;
-    public static final int Y = 36;
-    public static final int Y0 = 88;
-    public static final int Y1 = 143;
-    public static final int Y2 = 195;
-    public static final int Y3 = 250;
-    public static final int Y4 = 302;
-    public static final int Y5 = 354;
-    public static final int Z = 37;
-    public static final int Z0 = 89;
-    public static final int Z1 = 144;
-    public static final int Z2 = 196;
-    public static final int Z3 = 251;
-    public static final int Z4 = 303;
-    public static final int Z5 = 355;
-    public static final int a0 = 38;
-    public static final int a1 = 90;
-    public static final int a2 = 145;
-    public static final int a3 = 197;
-    public static final int a4 = 252;
-    public static final int a5 = 304;
-    public static final int a6 = 356;
-    public static final int b0 = 39;
-    public static final int b1 = 91;
-    public static final int b2 = 146;
-    public static final int b3 = 198;
-    public static final int b4 = 253;
-    public static final int b5 = 305;
-    public static final int b6 = 357;
-    public static final int c0 = 40;
-    public static final int c1 = 92;
-    public static final int c2 = 147;
-    public static final int c3 = 199;
-    public static final int c4 = 254;
-    public static final int c5 = 306;
-    public static final int c6 = 358;
-    public static final int d0 = 41;
-    public static final int d1 = 93;
-    public static final int d2 = 148;
-    public static final int d3 = 200;
-    public static final int d4 = 255;
-    public static final int d5 = 307;
-    public static final int d6 = 359;
-    public static final int e0 = 42;
-    public static final int e1 = 94;
-    public static final int e2 = 149;
-    public static final int e3 = 201;
-    public static final int e4 = 256;
-    public static final int e5 = 308;
-    public static boolean e6 = false;
-    public static final int f0 = 43;
-    public static final int f1 = 95;
-    public static final int f2 = 150;
-    public static final int f3 = 202;
-    public static final int f4 = 257;
-    public static final int f5 = 309;
-    public static volatile q28[] f6 = new q28[4];
-    public static final int g0 = 44;
-    public static final int g1 = 96;
-    public static final int g2 = 151;
-    public static final int g3 = 203;
-    public static final int g4 = 258;
-    public static final int g5 = 310;
-    public static volatile q28 g6 = null;
-    public static final int h0 = 45;
-    public static final int h1 = 97;
-    public static final int h2 = 152;
-    public static final int h3 = 204;
-    public static final int h4 = 259;
-    public static final int h5 = 311;
-    public static final int i0 = 46;
-    public static final int i1 = 98;
-    public static final int i2 = 153;
-    public static final int i3 = 205;
-    public static final int i4 = 260;
-    public static final int i5 = 312;
-    public static final int j0 = 47;
-    public static final int j1 = 99;
-    public static final int j2 = 154;
-    public static final int j3 = 206;
-    public static final int j4 = 261;
-    public static final int j5 = 313;
-    public static final int k0 = 48;
-    public static final int k1 = 100;
-    public static final int k2 = 155;
-    public static final int k3 = 207;
-    public static final int k4 = 262;
-    public static final int k5 = 314;
-    public static final int l0 = 49;
-    public static final int l1 = 101;
-    public static final int l2 = 156;
-    public static final int l3 = 208;
-    public static final int l4 = 263;
-    public static final int l5 = 315;
-    public static final int m0 = 50;
-    public static final int m1 = 102;
-    public static final int m2 = 157;
-    public static final int m3 = 209;
-    public static final int m4 = 264;
-    public static final int m5 = 316;
-    public static final int n0 = 51;
-    public static final int n1 = 103;
-    public static final int n2 = 158;
-    public static final int n3 = 210;
-    public static final int n4 = 265;
-    public static final int n5 = 317;
-    public static final int o0 = 52;
-    public static final int o1 = 104;
-    public static final int o2 = 159;
-    public static final int o3 = 211;
-    public static final int o4 = 266;
-    public static final int o5 = 318;
-    public static final int p0 = 53;
-    public static final int p1 = 105;
-    public static final int p2 = 160;
-    public static final int p3 = 212;
-    public static final int p4 = 267;
-    public static final int p5 = 319;
-    public static final int q0 = 54;
-    public static final int q1 = 106;
-    public static final int q2 = 161;
-    public static final int q3 = 213;
-    public static final int q4 = 268;
-    public static final int q5 = 320;
-    public static final int r = 3;
-    public static final int r0 = 55;
-    public static final int r1 = 107;
-    public static final int r2 = 162;
-    public static final int r3 = 214;
-    public static final int r4 = 269;
-    public static final int r5 = 321;
-    public static final int s = 4;
-    public static final int s0 = 56;
-    public static final int s1 = 108;
-    public static final int s2 = 163;
-    public static final int s3 = 216;
-    public static final int s4 = 270;
-    public static final int s5 = 322;
-    public static final int t = 5;
-    public static final int t0 = 57;
-    public static final int t1 = 109;
-    public static final int t2 = 164;
-    public static final int t3 = 217;
-    public static final int t4 = 271;
-    public static final int t5 = 323;
-    public static final int u = 6;
-    public static final int u0 = 58;
-    public static final int u1 = 110;
-    public static final int u2 = 165;
-    public static final int u3 = 218;
-    public static final int u4 = 272;
-    public static final int u5 = 324;
-    public static final int v = 7;
-    public static final int v0 = 59;
-    public static final int v1 = 111;
-    public static final int v2 = 166;
-    public static final int v3 = 219;
-    public static final int v4 = 273;
-    public static final int v5 = 325;
-    public static final int w = 8;
-    public static final int w0 = 60;
-    public static final int w1 = 112;
-    public static final int w2 = 167;
-    public static final int w3 = 220;
-    public static final int w4 = 274;
-    public static final int w5 = 326;
-    public static final int x = 9;
-    public static final int x0 = 61;
-    public static final int x1 = 113;
-    public static final int x2 = 168;
-    public static final int x3 = 221;
-    public static final int x4 = 275;
-    public static final int x5 = 327;
-    public static final int y = 10;
-    public static final int y0 = 62;
-    public static final int y1 = 114;
-    public static final int y2 = 169;
-    public static final int y3 = 222;
-    public static final int y4 = 276;
-    public static final int y5 = 328;
-    public static final int z = 11;
-    public static final int z0 = 63;
-    public static final int z1 = 115;
-    public static final int z2 = 170;
-    public static final int z3 = 223;
-    public static final int z4 = 277;
-    public static final int z5 = 329;
-    public Runnable i;
-    public int k;
-    public final int o;
-    public int p;
-    public final SparseArray a = new SparseArray();
-    public final SparseArray b = new SparseArray();
-    public final SparseArray c = new SparseArray();
-    public final ArrayList d = new ArrayList(10);
-    public final ArrayList e = new ArrayList(10);
-    public final ArrayList f = new ArrayList(10);
-    public final ArrayList g = new ArrayList(10);
-    public final ArrayList h = new ArrayList(10);
-    public int j = 0;
-    public int l = 1;
-    public final HashSet m = new HashSet();
-    public final SparseArray n = new SparseArray();
-    public final SparseArray q = new SparseArray();
+public final class q28 extends e implements uv7 {
+    public t4f a;
+    public pta b;
+    public boolean c;
+    public boolean d;
+    public ArrayList[] e;
+    public ArrayList[] f;
+    public String h;
+    public String n;
 
-    public q28(int i) {
-        this.o = i;
+    public q28() {
+        super(null);
+        this.e = null;
+        this.f = new ArrayList[]{new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList()};
     }
 
-    public static q28 e() {
-        q28 q28Var;
-        q28 q28Var2 = g6;
-        if (q28Var2 != null) {
-            return q28Var2;
+    public static ArrayList[] k0(ArrayList arrayList) {
+        int i;
+        ArrayList[] arrayListArr = new ArrayList[7];
+        for (int i2 = 0; i2 < 7; i2++) {
+            arrayListArr[i2] = new ArrayList();
         }
-        synchronized (q28.class) {
-            q28Var = g6;
-            if (q28Var == null) {
-                q28Var = new q28(-1);
-                g6 = q28Var;
-            }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            bsb bsbVar = (bsb) arrayList.get(i3);
+            int i4 = bsbVar.start_minute;
+            int i5 = i4 % 1440;
+            arrayListArr[(i4 / 1440) % 7].add(new p28(i5, (bsbVar.end_minute - i4) + i5));
         }
-        return q28Var;
-    }
-
-    public static q28 f(int i) {
-        q28 q28Var;
-        q28 q28Var2 = f6[i];
-        if (q28Var2 != null) {
-            return q28Var2;
-        }
-        synchronized (q28.class) {
-            q28Var = f6[i];
-            if (q28Var == null) {
-                q28[] q28VarArr = f6;
-                q28 q28Var3 = new q28(i);
-                q28VarArr[i] = q28Var3;
-                q28Var = q28Var3;
-            }
-        }
-        return q28Var;
-    }
-
-    public static void i(View view) {
-        e().h(view, r4, new sh7(view, (byte) 6));
-    }
-
-    public final void a(m28 m28Var, int i) {
-        ArrayList arrayList;
-        boolean z6 = z31.a;
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            zq4.h("addObserver allowed only from MAIN thread");
-            return;
-        }
-        if (this.j != 0) {
-            ArrayList arrayList2 = (ArrayList) this.c.get(i);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                this.c.put(i, arrayList2);
-            }
-            arrayList2.add(m28Var);
-            return;
-        }
-        ArrayList arrayList3 = (ArrayList) this.a.get(i);
-        ArrayList arrayList4 = arrayList3;
-        if (arrayList3 == null) {
-            SparseArray sparseArray = this.a;
-            if (i == v4 || i == l1 || i == m1) {
-                o28 o28Var = new o28();
-                o28Var.a = new HashSet();
-                arrayList = o28Var;
-            } else {
-                arrayList = new ArrayList();
-            }
-            sparseArray.put(i, arrayList);
-            arrayList4 = arrayList;
-        }
-        m28 m28Var2 = m28Var instanceof p28 ? (m28) ((p28) m28Var).b.get() : m28Var;
-        if (m28Var2 != null) {
-            if (arrayList4 instanceof o28) {
-                HashSet hashSet = ((o28) arrayList4).a;
-                if (hashSet.contains(m28Var2) || hashSet.contains(new p28(null, m28Var2))) {
-                    return;
-                }
-            } else {
-                int size = arrayList4.size();
-                for (int i6 = 0; i6 < size; i6++) {
-                    m28 m28Var3 = (m28) arrayList4.get(i6);
-                    if (m28Var2.equals(m28Var3)) {
-                        return;
-                    }
-                    if ((m28Var3 instanceof p28) && ((p28) m28Var3).b.get() == m28Var2) {
-                        return;
-                    }
-                }
-            }
-        }
-        arrayList4.add(m28Var);
-        boolean z7 = z31.a;
-        if (e6 || arrayList4.size() <= 1000) {
-            return;
-        }
-        e6 = true;
-        lk4.g(new RuntimeException(uwb.i(i, "Total observers more than 1000, need check for memory leak. ")), true);
-    }
-
-    public final void b(m28 m28Var, int i) {
-        if (m28Var == null) {
-            return;
-        }
-        a(new p28(this, m28Var), i);
-    }
-
-    public final void c() {
-        ArrayList arrayList = null;
-        this.i = null;
-        SparseArray sparseArray = this.n;
-        if (sparseArray.size() != 0) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = Long.MAX_VALUE;
-            for (int i = 0; i < sparseArray.size(); i++) {
-                long j6 = ((k28) sparseArray.valueAt(i)).b;
-                if (elapsedRealtime - j6 > 1000) {
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
-                    }
-                    arrayList.add(Integer.valueOf(sparseArray.keyAt(i)));
-                } else {
-                    j = Math.min(j6, j);
-                }
-            }
-            if (arrayList != null) {
-                for (int i6 = 0; i6 < arrayList.size(); i6++) {
-                    j(((Integer) arrayList.get(i6)).intValue());
-                }
-            }
-            if (j != Long.MAX_VALUE) {
-                an.i3(new h28(this, (byte) 1), Math.max(17L, 5017 - (elapsedRealtime - j)));
-            }
-        }
-    }
-
-    public final void d(Runnable runnable) {
-        if (g()) {
-            this.e.add(runnable);
-        } else {
-            runnable.run();
-        }
-    }
-
-    public final boolean g() {
-        return this.k > 0;
-    }
-
-    /* JADX WARN: Type inference failed for: r4v0, types: [i28, java.lang.Object] */
-    public final Runnable h(View view, final int i, final ege egeVar) {
-        if (view == null) {
-            return new wd((byte) 10);
-        }
-        ?? r42 = new m28() { // from class: i28
-            @Override // m28
-            public final void didReceivedNotification(int i6, int i7, Object[] objArr) {
-                if (i6 == i) {
-                    egeVar.a(objArr);
-                }
-            }
-        };
-        j28 j28Var = new j28(this, r42, i);
-        view.addOnAttachStateChangeListener(j28Var);
-        return new ek7((Object) this, (Object) view, (Object) j28Var, (Object) r42, i, (byte) 24);
-    }
-
-    public final void j(int i) {
-        SparseArray sparseArray = this.n;
-        k28 k28Var = (k28) sparseArray.get(i);
-        sparseArray.delete(i);
-        if (k28Var != null) {
-            this.k--;
-            HashSet hashSet = this.m;
-            if (!hashSet.isEmpty()) {
-                hashSet.remove(Integer.valueOf(i));
-                if (hashSet.isEmpty()) {
-                    e().k(m1, 512);
-                }
-            }
-            if (this.k == 0) {
-                o();
-            }
-        }
-        if (this.i == null || sparseArray.size() != 0) {
-            return;
-        }
-        an.r(this.i);
-        this.i = null;
-    }
-
-    public final void k(int i, Object... objArr) {
-        int i6 = l1;
-        int i7 = m1;
-        boolean z6 = i == i7 || i == i6 || i == v4 || i == s || i == s4 || i == A4 || i == K;
-        ArrayList arrayList = null;
-        if (!z6) {
-            SparseArray sparseArray = this.n;
-            if (sparseArray.size() > 0) {
-                int size = sparseArray.size();
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                int i8 = 0;
-                for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                    k28 k28Var = (k28) sparseArray.valueAt(i9);
-                    if (elapsedRealtime - k28Var.b > 5017) {
-                        if (arrayList == null) {
-                            arrayList = new ArrayList();
-                        }
-                        arrayList.add(Integer.valueOf(sparseArray.keyAt(i9)));
-                    }
-                    int[] iArr = k28Var.a;
-                    if (iArr == null) {
-                        break;
-                    }
-                    int i10 = 0;
-                    while (true) {
-                        if (i10 >= iArr.length) {
-                            break;
-                        }
-                        if (iArr[i10] == i) {
-                            i8++;
-                            break;
-                        }
-                        i10++;
-                    }
-                }
-                z6 = size == i8;
-            }
-        }
-        if (i == i7) {
-            this.p &= ~((Integer) objArr[0]).intValue();
-        } else if (i == i6) {
-            this.p |= ((Integer) objArr[0]).intValue();
-        }
-        if (i == 2) {
-            boolean z7 = z31.a;
-            int hashCode = i + (Arrays.hashCode(objArr) << 16);
-            SparseArray sparseArray2 = this.q;
-            if (sparseArray2.indexOfKey(hashCode) < 0) {
-                ts1 ts1Var = new ts1((Object) this, i, (Object) objArr, hashCode, (byte) 11);
-                sparseArray2.put(hashCode, ts1Var);
-                an.i3(ts1Var, 250L);
-            }
-        } else {
-            l(objArr, i, z6);
-        }
-        if (arrayList != null) {
+        int i6 = 0;
+        while (i6 < 7) {
+            int i7 = i6 * 1440;
+            int i8 = i6 + 1;
+            int i9 = i8 * 1440;
+            int i10 = i7;
             for (int i11 = 0; i11 < arrayList.size(); i11++) {
-                j(((Integer) arrayList.get(i11)).intValue());
+                bsb bsbVar2 = (bsb) arrayList.get(i11);
+                if (bsbVar2.start_minute <= i10 && (i = bsbVar2.end_minute) >= i10) {
+                    i10 = i + 1;
+                }
+            }
+            if (i10 >= i9) {
+                int i12 = (i6 + 6) % 7;
+                if (!arrayListArr[i12].isEmpty() && ((p28) h50.g(1, arrayListArr[i12])).b >= 1440) {
+                    ((p28) h50.g(1, arrayListArr[i12])).b = 1439;
+                }
+                int min = Math.min((i10 - i7) - 1, 2879);
+                ArrayList arrayList2 = arrayListArr[(i6 + 8) % 7];
+                if (min >= 1440 && !arrayList2.isEmpty() && ((p28) arrayList2.get(0)).a < min - 1440) {
+                    min = ((p28) arrayList2.get(0)).a + 1439;
+                }
+                arrayListArr[i6].clear();
+                arrayListArr[i6].add(new p28(0, min));
+            } else {
+                int i13 = i8 % 7;
+                if (!arrayListArr[i6].isEmpty() && !arrayListArr[i13].isEmpty()) {
+                    p28 p28Var = (p28) h50.g(1, arrayListArr[i6]);
+                    p28 p28Var2 = (p28) arrayListArr[i13].get(0);
+                    int i14 = p28Var.b;
+                    if (i14 > 1440 && i14 - 1439 == p28Var2.a) {
+                        p28Var.b = 1439;
+                        p28Var2.a = 0;
+                    }
+                }
+            }
+            i6 = i8;
+        }
+        return arrayListArr;
+    }
+
+    public static String l0(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return ki6.M0(2131752698, null);
+        }
+        if (n0(arrayList)) {
+            return ki6.M0(2131752697, null);
+        }
+        String str = "";
+        for (int i = 0; i < arrayList.size(); i++) {
+            p28 p28Var = (p28) arrayList.get(i);
+            if (i > 0) {
+                str = str.concat("\n");
+            }
+            str = str + p28.a(p28Var.a) + " - " + p28.a(p28Var.b);
+        }
+        return str;
+    }
+
+    public static boolean n0(ArrayList arrayList) {
+        if (arrayList == null || arrayList.isEmpty()) {
+            return false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            p28 p28Var = (p28) arrayList.get(i2);
+            if (i < p28Var.a) {
+                return false;
+            }
+            i = p28Var.b;
+        }
+        return i == 1439 || i == 1440;
+    }
+
+    public static String s0(int i, qzc qzcVar, csb csbVar) {
+        if (csbVar == null) {
+            return null;
+        }
+        ArrayList[] k0 = k0(csbVar.weekly_open);
+        StringBuilder sb = new StringBuilder();
+        if (qzcVar != null) {
+            sb.append(ki6.a0(null, null, 2131752702, n6f.r(qzcVar)));
+            sb.append("\n");
+        }
+        for (int i2 = 0; i2 < 7; i2++) {
+            ArrayList arrayList = k0[i2];
+            String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, ki6.D0().y);
+            sb.append(displayName.substring(0, 1).toUpperCase() + displayName.substring(1));
+            sb.append(": ");
+            if (n0(arrayList)) {
+                sb.append(ki6.M0(2131752684, null));
+            } else if (arrayList.isEmpty()) {
+                sb.append(ki6.M0(2131752688, null));
+            } else {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    if (i3 > 0) {
+                        sb.append(", ");
+                    }
+                    p28 p28Var = (p28) arrayList.get(i3);
+                    sb.append(p28.a(p28Var.a));
+                    sb.append(" - ");
+                    sb.append(p28.a(p28Var.b));
+                }
+            }
+            sb.append("\n");
+        }
+        ksc a = coe.b(i).a(csbVar.timezone_id);
+        if (((Calendar.getInstance().getTimeZone().getRawOffset() / 1000) - (a == null ? 0 : a.utc_offset)) / 60 != 0 && a != null) {
+            coe.b(i);
+            sb.append(ki6.a0(null, null, 2131752703, coe.d(a, true)));
+        }
+        return sb.toString();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ki6.M0(2131752707, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new fz5(this, (byte) 14));
+        this.b = this.simpleActionBar.D(1, ki6.M0(2131745508, null), null, null);
+        i0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        t4f t4fVar = new t4f(this, new iz4((Object) this, (byte) 25), new vl6(this, (byte) 27), null);
+        this.a = t4fVar;
+        t4fVar.z1();
+        t4f t4fVar2 = this.a;
+        t4fVar2.j3.r = false;
+        t4fVar2.setSectionsDrawBackground(true);
+        frameLayout.addView(this.a, nqh.c(-1.0f, -1));
+        r0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        o4f o4fVar;
+        if (i == yv7.G0) {
+            r0();
+            return;
+        }
+        if (i == yv7.x3) {
+            if (this.e == null) {
+                this.n = coe.b(this.currentAccount).c();
+            }
+            t4f t4fVar = this.a;
+            if (t4fVar == null || (o4fVar = t4fVar.j3) == null) {
+                return;
+            }
+            o4fVar.O(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final kf9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(int i) {
+        if ((this.f[i].isEmpty() ? null : (p28) h50.g(1, this.f[i])) != null) {
+            int i2 = (i + 6) % 7;
+            p28 p28Var = this.f[i2].isEmpty() ? null : (p28) h50.g(1, this.f[i2]);
+            if (p28Var == null || p28Var.b <= 1439) {
+                return;
+            }
+            p28Var.b = 1439;
+            if (p28Var.a >= 1439) {
+                this.f[i2].remove(p28Var);
+            }
+            View K1 = this.a.K1(i2);
+            if (K1 instanceof kx7) {
+                ((kx7) K1).setValue(l0(this.f[i2]));
+            } else {
+                this.a.j3.O(true);
             }
         }
     }
 
-    public final void l(Object[] objArr, int i, boolean z6) {
-        SparseArray sparseArray;
-        boolean z7 = z31.a;
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            zq4.h("postNotificationName allowed only from MAIN thread");
+    public final void i0(boolean z) {
+        if (this.b == null) {
             return;
         }
-        if (!z6 && g()) {
-            this.d.add(new l28(i, objArr));
+        this.b.a(m0(), z);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0(ArrayList arrayList) {
+        String M0 = ki6.M0(2131752707, null);
+        String M02 = ki6.M0(2131752692, null);
+        d3f d3fVar = new d3f(2);
+        d3fVar.m = M0;
+        d3fVar.p = M02;
+        d3fVar.k = R.raw.biz_clock;
+        arrayList.add(d3fVar);
+        d3f i = d3f.i(-1, ki6.M0(2131752672, null));
+        i.N(this.d);
+        arrayList.add(i);
+        arrayList.add(d3f.D(-100, null));
+        if (!this.d) {
             return;
         }
-        if (!this.h.isEmpty()) {
-            for (int i6 = 0; i6 < this.h.size(); i6++) {
-                ru1 ru1Var = (ru1) this.h.get(i6);
-                ru1Var.getClass();
-                if (i == 1) {
-                    long longValue = ((Long) objArr[0]).longValue();
-                    qx1 qx1Var = ru1Var.a;
-                    if (qx1Var.e7 && longValue == qx1Var.q6) {
-                        this.d.add(new l28(i, objArr));
-                        return;
-                    }
-                }
+        arrayList.add(d3f.v(ki6.M0(2131752707, null)));
+        int i2 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = this.f;
+            if (i2 >= arrayListArr.length) {
+                arrayList.add(d3f.D(-101, null));
+                arrayList.add(d3f.f(ki6.M0(2131752671, null), coe.b(this.currentAccount).e(this.n, false), -2));
+                arrayList.add(d3f.D(-102, null));
+                return;
             }
-        }
-        this.j++;
-        ArrayList arrayList = (ArrayList) this.a.get(i);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                ((m28) arrayList.get(i7)).didReceivedNotification(i, this.o, objArr);
+            if (arrayListArr[i2] == null) {
+                arrayListArr[i2] = new ArrayList();
             }
+            String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, ki6.D0().y);
+            String str = displayName.substring(0, 1).toUpperCase() + displayName.substring(1);
+            String l0 = l0(this.f[i2]);
+            d3f d3fVar2 = new d3f(5);
+            d3fVar2.d = i2;
+            d3fVar2.m = str;
+            d3fVar2.n = l0;
+            d3fVar2.N(!this.f[i2].isEmpty());
+            arrayList.add(d3fVar2);
+            i2++;
         }
-        int i8 = this.j - 1;
-        this.j = i8;
-        if (i8 != 0) {
-            return;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006b, code lost:
+    
+        return true;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean m0() {
+        if ((this.e != null) != this.d || !TextUtils.equals(this.h, this.n)) {
+            return true;
         }
-        if (this.b.size() != 0) {
-            int i9 = 0;
-            while (true) {
-                int size = this.b.size();
-                sparseArray = this.b;
-                if (i9 >= size) {
+        if (this.e != null && this.d) {
+            if (this.f == null) {
+                return true;
+            }
+            int i = 0;
+            loop0: while (true) {
+                ArrayList[] arrayListArr = this.e;
+                if (i >= arrayListArr.length) {
                     break;
                 }
-                int keyAt = sparseArray.keyAt(i9);
-                ArrayList arrayList2 = (ArrayList) this.b.get(keyAt);
-                for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                    n((m28) arrayList2.get(i10), keyAt);
+                if (arrayListArr[i].size() != this.f[i].size()) {
+                    return true;
                 }
-                i9++;
+                for (int i2 = 0; i2 < this.f[i].size(); i2++) {
+                    p28 p28Var = (p28) this.e[i].get(i2);
+                    p28 p28Var2 = (p28) this.f[i].get(i2);
+                    if (p28Var.a != p28Var2.a || p28Var.b != p28Var2.b) {
+                        break loop0;
+                    }
+                }
+                i++;
             }
-            sparseArray.clear();
         }
-        if (this.c.size() == 0) {
-            return;
-        }
-        int i11 = 0;
-        while (true) {
-            int size2 = this.c.size();
-            SparseArray sparseArray2 = this.c;
-            if (i11 >= size2) {
-                sparseArray2.clear();
-                return;
-            }
-            int keyAt2 = sparseArray2.keyAt(i11);
-            ArrayList arrayList3 = (ArrayList) this.c.get(keyAt2);
-            for (int i12 = 0; i12 < arrayList3.size(); i12++) {
-                a((m28) arrayList3.get(i12), keyAt2);
-            }
-            i11++;
-        }
+        return false;
     }
 
-    public final void m(int i, Object... objArr) {
-        an.h3(new nf5((Object) this, i, (Object) objArr, (byte) 19));
+    public final /* synthetic */ void o0(View view, String str) {
+        coe b = coe.b(this.currentAccount);
+        this.n = str;
+        ((tfe) view).w(b.e(str, false), true);
+        i0(true);
     }
 
-    public final void n(m28 m28Var, int i) {
-        m28 m28Var2;
-        boolean z6 = z31.a;
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            zq4.h("removeObserver allowed only from MAIN thread");
-            return;
-        }
-        if (this.j != 0) {
-            ArrayList arrayList = (ArrayList) this.b.get(i);
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                this.b.put(i, arrayList);
-            }
-            arrayList.add(m28Var);
-            return;
-        }
-        ArrayList arrayList2 = (ArrayList) this.a.get(i);
-        if (arrayList2 != null) {
-            m28 m28Var3 = m28Var instanceof p28 ? (m28) ((p28) m28Var).b.get() : m28Var;
-            if (arrayList2 instanceof o28) {
-                arrayList2.remove(m28Var);
-                if (m28Var3 != null) {
-                    arrayList2.remove(m28Var3);
-                    arrayList2.remove(new p28(null, m28Var3));
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        coe.b(this.currentAccount).g();
+        this.n = coe.b(this.currentAccount).c();
+        getNotificationCenter().b(this, yv7.G0);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, yv7.G0);
+        super.onFragmentDestroy();
+        q0();
+    }
+
+    public final void p0(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            this.b.b(false);
+            u41.e0(tL_error);
+        } else {
+            if (emb.d(hqb.a, tLObject)) {
+                if (getParentActivity() != null) {
+                    this.b.b(false);
+                    emb.w(null, 2131743328, u41.b0(this), null);
                     return;
                 }
                 return;
             }
-            for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                m28 m28Var4 = (m28) arrayList2.get(size);
-                if (m28Var.equals(m28Var4)) {
-                    arrayList2.remove(size);
-                } else if ((m28Var4 instanceof p28) && ((m28Var2 = (m28) ((p28) m28Var4).b.get()) == null || m28Var2 == m28Var3)) {
-                    arrayList2.remove(size);
+            if (this.isFinished || this.finishing) {
+                return;
+            }
+            finishFragment();
+        }
+    }
+
+    public final void q0() {
+        if (this.b.y.f) {
+            return;
+        }
+        if (!m0()) {
+            finishFragment();
+            return;
+        }
+        this.b.b(true);
+        rzc c2 = getMessagesController().c2(getUserConfig().e());
+        dnd dndVar = new dnd();
+        ArrayList[] arrayListArr = this.f;
+        ArrayList arrayList = new ArrayList();
+        if (arrayListArr != null) {
+            for (int i = 0; i < arrayListArr.length; i++) {
+                if (arrayListArr[i] != null) {
+                    for (int i2 = 0; i2 < arrayListArr[i].size(); i2++) {
+                        p28 p28Var = (p28) arrayListArr[i].get(i2);
+                        bsb bsbVar = new bsb();
+                        int i3 = i * 1440;
+                        bsbVar.start_minute = p28Var.a + i3;
+                        bsbVar.end_minute = i3 + p28Var.b;
+                        arrayList.add(bsbVar);
+                    }
                 }
             }
         }
+        if (this.d && !arrayList.isEmpty()) {
+            csb csbVar = new csb();
+            csbVar.timezone_id = this.n;
+            csbVar.weekly_open.addAll(arrayList);
+            dndVar.business_work_hours = csbVar;
+            if (c2 != null) {
+                c2.flags2 |= 1;
+                c2.business_work_hours = csbVar;
+            }
+        } else if (c2 != null) {
+            c2.flags2 &= -2;
+            c2.business_work_hours = null;
+        }
+        getConnectionsManager().sendRequest(dndVar, new wj5(this, (byte) 14));
+        getMessagesStorage().q2(c2, false);
     }
 
-    public final void o() {
-        ArrayList arrayList = this.d;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = this.g;
-            arrayList2.clear();
-            arrayList2.addAll(arrayList);
-            arrayList.clear();
-            for (int i = 0; i < arrayList2.size(); i++) {
-                l28 l28Var = (l28) arrayList2.get(i);
-                l(l28Var.b, l28Var.a, true);
-            }
-            arrayList2.clear();
-        }
-        ArrayList arrayList3 = this.e;
-        if (arrayList3.isEmpty()) {
+    public final void r0() {
+        o4f o4fVar;
+        if (this.c) {
             return;
         }
-        ArrayList arrayList4 = this.f;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        arrayList3.clear();
-        for (int i6 = 0; i6 < arrayList4.size(); i6++) {
-            an.h3((Runnable) arrayList4.get(i6));
+        rzc c2 = getMessagesController().c2(getUserConfig().e());
+        if (c2 == null) {
+            getMessagesController().t3(getClassGuid(), getUserConfig().f(), true);
+            return;
         }
-        arrayList4.clear();
+        csb csbVar = c2.business_work_hours;
+        boolean z = csbVar != null;
+        this.d = z;
+        if (!z) {
+            String c = coe.b(this.currentAccount).c();
+            this.n = c;
+            this.h = c;
+            this.e = null;
+            this.f = new ArrayList[7];
+            int i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = this.f;
+                if (i >= arrayListArr.length) {
+                    break;
+                }
+                arrayListArr[i] = new ArrayList();
+                if (i >= 0 && i < 5) {
+                    this.f[i].add(new p28(0, 1439));
+                }
+                i++;
+            }
+        } else {
+            String str = csbVar.timezone_id;
+            this.n = str;
+            this.h = str;
+            this.e = k0(csbVar.weekly_open);
+            this.f = k0(c2.business_work_hours.weekly_open);
+        }
+        t4f t4fVar = this.a;
+        if (t4fVar != null && (o4fVar = t4fVar.j3) != null) {
+            o4fVar.O(true);
+        }
+        i0(false);
+        this.c = true;
     }
 
-    public final int p(int[] iArr, int i, boolean z6) {
-        j(i);
-        HashSet hashSet = this.m;
-        if (hashSet.isEmpty() && z6) {
-            e().k(l1, 512);
-        }
-        this.k++;
-        int i6 = this.l + 1;
-        this.l = i6;
-        if (z6) {
-            hashSet.add(Integer.valueOf(i6));
-        }
-        k28 k28Var = new k28();
-        k28Var.a = iArr;
-        this.n.put(this.l, k28Var);
-        if (this.i == null) {
-            h28 h28Var = new h28(this, (byte) 0);
-            this.i = h28Var;
-            an.i3(h28Var, 5017L);
-        }
-        return this.l;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

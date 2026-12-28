@@ -1,29 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yb0 extends j43 {
-    public final String a;
+import java.util.ArrayList;
 
-    public yb0(String str) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class yb0 {
+    public final String a;
+    public final ArrayList b;
+
+    public yb0(String str, ArrayList arrayList) {
+        if (str == null) {
+            i1g.h("Null userAgent");
+            throw null;
+        }
         this.a = str;
+        this.b = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof j43)) {
+        if (!(obj instanceof yb0)) {
             return false;
         }
-        return this.a.equals(((yb0) ((j43) obj)).a);
+        yb0 yb0Var = (yb0) obj;
+        return this.a.equals(yb0Var.a) && this.b.equals(yb0Var.b);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return w50.k(new StringBuilder("Log{content="), this.a, "}");
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

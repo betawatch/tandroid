@@ -1,46 +1,31 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class lk6 implements AdapterView.OnItemSelectedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class lk6 extends c4 implements km9 {
+    public static final Parcelable.Creator<lk6> CREATOR = new f7g((byte) 3);
+    public final Status a;
+    public final mk6 b;
 
-    public /* synthetic */ lk6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public lk6(Status status, mk6 mk6Var) {
+        this.a = status;
+        this.b = mk6Var;
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        ky3 ky3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (ky3Var = ((qk6) obj).c) != null) {
-                    ky3Var.setListSelectionHidden(false);
-                    break;
-                }
-                break;
-            default:
-                ((SearchView) obj).n(i);
-                break;
-        }
+    @Override // km9
+    public final Status a() {
+        return this.a;
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 1, this.a, i);
+        wwh.k(parcel, 2, this.b, i);
+        wwh.s(parcel, r);
     }
 }

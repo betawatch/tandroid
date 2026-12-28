@@ -1,79 +1,94 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class mo2 extends CharacterStyle {
-    public final int a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class mo2 extends FrameLayout {
+    public final TextView a;
+    public final jo2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
+    public boolean e;
+    public final /* synthetic */ po2 f;
 
-    public mo2(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mo2(po2 po2Var, Context context) {
+        super(context);
+        this.f = po2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(nm.o());
+        addView(textView, nqh.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        jo2 jo2Var = new jo2(po2Var, context);
+        this.b = jo2Var;
+        addView(jo2Var, nqh.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(aje.Z(nm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(ki6.M0(2131751277, null), 6);
+        byte b = 2;
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(nm.o());
+        editTextBoldCursor.addTextChangedListener(new q00(this));
+        editTextBoldCursor.setOnFocusChangeListener(new lu0(this, b));
+        editTextBoldCursor.setOnEditorActionListener(new xi(b));
+        addView(editTextBoldCursor, nqh.e(72, 36, 85));
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        HashMap hashMap = y29.b;
-        int i2 = this.a & q28.d4;
-        switch (i2) {
-            case 8:
-            case 18:
-                i2 = 1;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 15:
-                i2 = 3;
-                break;
-            case 11:
-            case 13:
-                i2 = 7;
-                break;
-            case 12:
-            case 16:
-            case 17:
-            case 19:
-                i2 = 4;
-                break;
-            case 20:
-                i2 = 6;
-                break;
-            case 21:
-                i2 = 2;
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
+        if (i == 0) {
+            textView.setText(ki6.M0(2131747229, null).toUpperCase());
+        } else if (i == 1) {
+            textView.setText(ki6.M0(2131747231, null).toUpperCase());
+        } else if (i == 2) {
+            textView.setText(ki6.M0(2131747232, null).toUpperCase());
         }
-        switch (i2) {
-            case 1:
-                i = fqd.rl;
-                break;
-            case 2:
-                i = fqd.sl;
-                break;
-            case 3:
-                i = fqd.tl;
-                break;
-            case 4:
-                i = fqd.ul;
-                break;
-            case 5:
-                i = fqd.vl;
-                break;
-            case 6:
-                i = fqd.wl;
-                break;
-            case 7:
-                i = fqd.xl;
-                break;
-            default:
-                i = -1;
-                break;
+        b();
+    }
+
+    public final void b() {
+        this.e = true;
+        jo2 jo2Var = this.b;
+        jo2Var.d = ro2.p(jo2Var.e.o1, yv7.d4);
+        jo2Var.a();
+        jo2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        po2 po2Var = this.f;
+        if (b == 0) {
+            editTextBoldCursor.setText(String.valueOf(Color.red(po2Var.o1)));
+        } else if (b == 1) {
+            editTextBoldCursor.setText(String.valueOf(Color.green(po2Var.o1)));
+        } else if (b == 2) {
+            editTextBoldCursor.setText(String.valueOf(Color.blue(po2Var.o1)));
         }
-        if (i >= 0) {
-            textPaint.setColor(fqd.v0(null, i, false));
-        }
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), TLObject.FLAG_30));
     }
 }

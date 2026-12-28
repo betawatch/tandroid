@@ -1,46 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lke implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ m7b b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lke implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ple b;
 
-    public /* synthetic */ lke(m7b m7bVar, int i, long j) {
-        this.b = m7bVar;
-        this.d = i;
-        this.c = j;
+    public /* synthetic */ lke(ple pleVar, byte b) {
+        this.a = b;
+        this.b = pleVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // d8f
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        m7b m7bVar = this.b;
+        ple pleVar = this.b;
         switch (b) {
             case 0:
-                oke okeVar = (oke) m7bVar.c;
-                String str = ufe.a;
-                ef3 ef3Var = ((md4) okeVar).a.s;
-                nl R = ef3Var.R((jc7) ef3Var.d.e);
-                ef3Var.V(R, 1018, new af3(R, i, j));
+                pleVar.s1 = ((Float) obj).floatValue();
+                pleVar.C0.invalidate();
+                pleVar.f1();
+                break;
+            case 1:
+                pleVar.a2 = (ahd) obj;
+                pleVar.Z1 = true;
+                pleVar.u1(true);
+                pleVar.Y1 = false;
                 break;
             default:
-                oke okeVar2 = (oke) m7bVar.c;
-                String str2 = ufe.a;
-                ef3 ef3Var2 = ((md4) okeVar2).a.s;
-                nl R2 = ef3Var2.R((jc7) ef3Var2.d.e);
-                ef3Var2.V(R2, 1021, new af3(R2, j, i));
+                pleVar.g1((ji1) obj);
                 break;
         }
-    }
-
-    public /* synthetic */ lke(m7b m7bVar, long j, int i) {
-        this.b = m7bVar;
-        this.c = j;
-        this.d = i;
     }
 }

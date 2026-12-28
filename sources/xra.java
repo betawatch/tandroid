@@ -1,27 +1,24 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xra {
-    public static final xra a;
-    public static final xra b;
-    public static final /* synthetic */ xra[] c;
-
-    static {
-        xra xraVar = new xra("CRASHLYTICS", 0);
-        a = xraVar;
-        xra xraVar2 = new xra("PERFORMANCE", 1);
-        b = xraVar2;
-        c = new xra[]{xraVar, xraVar2, new xra("MATT_SAYS_HI", 2)};
+public abstract class xra {
+    public Object a(List list) {
+        return null;
     }
 
-    public static xra valueOf(String str) {
-        return (xra) Enum.valueOf(xra.class, str);
+    public List b() {
+        return new ArrayList();
     }
 
-    public static xra[] values() {
-        return (xra[]) c.clone();
+    public Object c() {
+        return null;
+    }
+
+    public Object d(List list) {
+        return null;
     }
 }

@@ -1,46 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uod implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vod b;
+public final class uod extends TLMethod {
+    public String mnc;
+    public String phone_code_hash;
+    public String phone_number;
 
-    public /* synthetic */ uod(vod vodVar, byte b) {
-        this.a = b;
-        this.b = vodVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        vod vodVar = this.b;
-        switch (b) {
-            case 0:
-                vodVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vodVar.invalidate();
-                break;
-            case 1:
-                vodVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vodVar.invalidate();
-                break;
-            case 2:
-                vodVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vodVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vodVar.s = floatValue;
-                vodVar.x = (int) ((vodVar.h * floatValue) + 0.0f);
-                vodVar.invalidate();
-                break;
-            default:
-                vodVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vodVar.y = vodVar.r + ((int) Math.ceil((vodVar.n - r0) * r4));
-                vodVar.invalidate();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.reportMissingCode";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-878841866);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.mnc);
     }
 }

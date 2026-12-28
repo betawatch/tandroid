@@ -1,88 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class w19 extends j19 {
-    public static w19 M2;
-    public final p8 K2;
-    public final String L2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class w19 {
+    public static final int[][] c = {new int[]{0, 64}, new int[]{66, 32}, new int[]{100, 16}};
+    public final cn a;
+    public Bitmap b;
 
-    public w19(e eVar, int i, TLRPC.User user, o75 o75Var, String str, boolean z, bqd bqdVar) {
-        super(eVar, i, user, o75Var, null, bqdVar);
-        this.L2 = str;
-        p51.a((FrameLayout) this.b, new d10((byte) 11));
-        if (!z) {
-            pn9 pn9Var = this.m1;
-            int i2 = this.v0;
-            pn9Var.setPadding(i2, 0, i2, an.M(68.0f));
-            p8 p8Var = new p8(getContext(), this.K0);
-            this.K2 = p8Var;
-            p8Var.setOnClickListener(new py8(this, (byte) 3));
-            p8 p8Var2 = this.K2;
-            p8Var2.e = true;
-            y71 y71Var = p8Var2.a;
-            y71Var.setEnabled(true);
-            y71Var.i(oo6.M0(2131749364, null), false, true);
-            hrd.h(fqd.b5, p8Var2.c, p8Var2.b);
-            this.b.addView(this.K2, hyg.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+    public w19(int i, TLRPC.Document document) {
+        this.a = cn.l(i, 13, document);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0031, code lost:
+    
+        if (r0 == null) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Bitmap a() {
+        Bitmap.Config config;
+        Bitmap bitmap = this.b;
+        if (bitmap != null) {
+            return bitmap;
         }
-        D();
-    }
-
-    @Override // d01
-    public final void C() {
-        super.C();
-        M2 = null;
-    }
-
-    @Override // j19
-    public final int W0() {
-        return 6;
-    }
-
-    @Override // j19
-    public final void X0(View view) {
-        ((ji6) view).setSlug(this.L2);
-    }
-
-    @Override // j19
-    public final View Y0(Context context, int i) {
-        if (i != 6) {
-            return null;
+        tm tmVar = this.a.k;
+        Bitmap m = tmVar == null ? null : tmVar.m();
+        if (m != null && !m.isRecycled()) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                Bitmap.Config config2 = m.getConfig();
+                config = Bitmap.Config.HARDWARE;
+                if (config2 == config) {
+                    m = m.copy(Bitmap.Config.ARGB_8888, false);
+                }
+            }
+            Bitmap createBitmap = Bitmap.createBitmap(yv7.C1, 64, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            Paint paint = new Paint(2);
+            paint.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            Rect rect = new Rect(0, 0, m.getWidth(), m.getHeight());
+            Rect rect2 = new Rect();
+            for (int i = 0; i < 3; i++) {
+                int[] iArr = c[i];
+                int i2 = iArr[0];
+                int i3 = iArr[1];
+                rect2.set(i2, 0, i2 + i3, i3);
+                canvas.drawBitmap(m, rect, rect2, paint);
+                int i4 = iArr[0];
+                int i5 = iArr[1];
+                m = Bitmap.createBitmap(createBitmap, i4, 0, i5, i5);
+                int i6 = iArr[1];
+                rect.set(0, 0, i6, i6);
+                paint.setColorFilter(null);
+            }
+            this.b = createBitmap;
+            return createBitmap;
         }
-        ji6 ji6Var = new ji6(context, this.K0);
-        ji6Var.setPadding(0, 0, 0, an.M(8.0f));
-        return ji6Var;
-    }
-
-    @Override // j19
-    public final void a1(boolean z) {
-        super.a1(z);
-        this.J2.setLineSpacing(an.M(2.0f), 1.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = an.M(14.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = an.M(12.0f);
-        this.J2.setText(an.L2(an.S2(oo6.M0(2131749368, "GiftPremiumAboutThisLink"), fqd.Rc, 0, new u19(this, (byte) 0), null), an.X2(oo6.M0(2131749367, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
-    }
-
-    @Override // j19
-    public final void b1() {
-        int i = this.Z1;
-        this.a2 = i;
-        this.b2 = i + 1;
-        int i2 = i + 2;
-        this.Z1 = i2;
-        this.c2 = i2;
-        this.d2 = i2;
-        int size = this.R1.size() + i2;
-        this.e2 = size;
-        this.Z1 = size + 1;
-        this.f2 = size;
+        return null;
     }
 }

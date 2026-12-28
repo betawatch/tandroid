@@ -1,39 +1,92 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class w87 {
-    public final q87 a;
-    public final ArrayList b = new ArrayList();
+public class w87 {
+    public final Context a;
+    public final j87 b;
     public final boolean c;
-    public final jc5 d;
-    public ww4 e;
+    public final int d;
+    public View e;
+    public boolean g;
+    public c97 h;
+    public t87 i;
+    public u87 j;
+    public int f = 8388611;
+    public final u87 k = new u87(this);
 
-    public w87(q87 q87Var, boolean z) {
-        this.a = q87Var;
-        this.d = (jc5) q87Var.d;
+    public w87(Context context, j87 j87Var, View view, boolean z, int i, int i2) {
+        this.a = context;
+        this.b = j87Var;
+        this.e = view;
         this.c = z;
+        this.d = i;
     }
 
-    public final x87 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            x87 x87Var = (x87) obj;
-            if (x87Var.b.equals(str)) {
-                return x87Var;
+    public final t87 a() {
+        t87 t87Var = this.i;
+        if (t87Var == null) {
+            Context context = this.a;
+            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
+            Point point = new Point();
+            v87.a(defaultDisplay, point);
+            int min = Math.min(point.x, point.y);
+            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
+            Context context2 = this.a;
+            if (min >= dimensionPixelSize) {
+                t87Var = new ve1(context2, this.e, this.d, this.c);
+            } else {
+                t87Var = new vya(context2, this.b, this.e, this.d, this.c);
             }
+            t87Var.l(this.b);
+            t87Var.r(this.k);
+            t87Var.n(this.e);
+            t87Var.h(this.h);
+            t87Var.o(this.g);
+            t87Var.p(this.f);
+            this.i = t87Var;
         }
-        return null;
+        return t87Var;
     }
 
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public final boolean b() {
+        t87 t87Var = this.i;
+        return t87Var != null && t87Var.a();
+    }
+
+    public void c() {
+        this.i = null;
+        u87 u87Var = this.j;
+        if (u87Var != null) {
+            u87Var.onDismiss();
+        }
+    }
+
+    public final void d(int i, int i2, boolean z, boolean z2) {
+        t87 a = a();
+        a.s(z2);
+        if (z) {
+            int i3 = this.f;
+            View view = this.e;
+            WeakHashMap weakHashMap = fef.a;
+            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
+                i -= this.e.getWidth();
+            }
+            a.q(i);
+            a.t(i2);
+            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
+            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
+        }
+        a.g();
     }
 }

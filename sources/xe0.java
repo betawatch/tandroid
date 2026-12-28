@@ -1,27 +1,16 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xe0 extends se0 {
-    @Override // se0
-    public final void a() {
-        wp7.w1(aee.w0).t3(this.d, (TLRPC.User) this.c, false);
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class xe0 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(xe0.class, "notCompletedCount$volatile");
+    public final ch3[] a;
+    private volatile /* synthetic */ int notCompletedCount$volatile;
 
-    @Override // se0
-    public final void b(Object... objArr) {
-        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
-            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
-            boolean z = this.g;
-            if (z) {
-                if (z) {
-                    this.g = false;
-                    this.b.n(this.a, this.e);
-                }
-                this.f.accept(userFull);
-            }
-        }
+    public xe0(ch3[] ch3VarArr) {
+        this.a = ch3VarArr;
+        this.notCompletedCount$volatile = ch3VarArr.length;
     }
 }

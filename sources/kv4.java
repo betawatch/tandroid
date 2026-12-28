@@ -1,25 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kv4 extends p13 {
-    public lv4 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ lv4 c;
-    public int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kv4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lv4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kv4(lv4 lv4Var, o13 o13Var) {
-        super(o13Var);
-        this.c = lv4Var;
+    public /* synthetic */ kv4(lv4 lv4Var, byte b) {
+        this.a = b;
+        this.b = lv4Var;
     }
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.c(null, this);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lv4 lv4Var = this.b;
+        switch (b) {
+            case 0:
+                yv7.f(lv4Var.r.a).j(lv4Var.f);
+                lv4Var.requestLayout();
+                break;
+            default:
+                lv4Var.d = null;
+                lv4Var.a = null;
+                lv4Var.b = false;
+                break;
+        }
     }
 }

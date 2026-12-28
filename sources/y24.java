@@ -1,47 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class y24 extends w3h {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
 
-    public /* synthetic */ y24(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class y24 implements TransformationMethod {
+    public final TransformationMethod a;
+
+    public y24(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
-    @Override // w3h
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((b34) obj).m3 = false;
-                break;
-            case 1:
-                ((k08) obj).m2();
-                break;
-            case 2:
-                ((gg9) obj).w = false;
-                break;
-            default:
-                ((pia) obj).B1 = false;
-                break;
+    @Override // android.text.method.TransformationMethod
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
         }
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
+        }
+        if (charSequence == null || c14.a().b() != 1) {
+            return charSequence;
+        }
+        c14 a = c14.a();
+        a.getClass();
+        return a.e(0, charSequence.length(), charSequence);
     }
 
-    @Override // w3h
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((b34) obj).m3 = true;
-                break;
-            case 3:
-                ((pia) obj).B1 = true;
-                break;
+    @Override // android.text.method.TransformationMethod
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
         }
     }
 }

@@ -1,22 +1,35 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class f6e extends o6e {
-    public final /* synthetic */ aq1 S1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class f6e extends TLMethod {
+    private int flags;
+    public b9c user_id;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f6e(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, j6c j6cVar, aq1 aq1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, j6cVar);
-        this.S1 = aq1Var;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 25));
     }
 
-    @Override // o6e, d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarsGiftOptions";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-741774392);
+        int flag = TLObject.setFlag(this.flags, 1, this.user_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id.serializeToStream(outputSerializedData);
+        }
     }
 }

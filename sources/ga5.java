@@ -1,61 +1,47 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ga5 extends jug {
-    public final RenderNode a = sx1.r();
-    public final Paint b = new Paint(1);
-    public final /* synthetic */ ja5 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ga5 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TL_wallet.nftItem d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ w7f f;
+    public final /* synthetic */ c h;
 
-    public ga5(ja5 ja5Var) {
-        this.c = ja5Var;
+    public ga5(c cVar, String str, TL_wallet.nftItem nftitem, String str2, w7f w7fVar) {
+        this.h = cVar;
+        this.c = str;
+        this.d = nftitem;
+        this.e = str2;
+        this.f = w7fVar;
     }
 
-    @Override // jug
-    public final void a(Rect rect, RectF rectF) {
-        ja5 ja5Var = this.c;
-        if (ja5Var.x || !this.a.hasDisplayList()) {
-            int width = rect.width();
-            int height = rect.height();
-            int i = ja5Var.y;
-            float f = (i == 1 || i == 4) ? height : width;
-            ka5 ka5Var = ja5Var.J;
-            ka5Var.getClass();
-            LinearGradient l = ja5Var.l(ka5Var, f, 0.0f, ja5Var.N, 1);
-            Paint paint = this.b;
-            paint.setShader(l);
-            this.a.setPosition(0, 0, width, height);
-            this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-            this.a.endRecording();
-            paint.setShader(null);
-            ja5Var.x = false;
+    @Override // java.lang.Runnable
+    public final synchronized void run() {
+        try {
+            try {
+                if (this.a) {
+                    return;
+                }
+                WalletEngine2 walletEngine2 = this.h.b;
+                String str = this.c;
+                TL_wallet.nftItem nftitem = this.d;
+                String str2 = nftitem.address;
+                String str3 = this.e;
+                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new ew0(this, nftitem, str3, this.f, (byte) 6));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
         }
-    }
-
-    @Override // jug
-    public final void b() {
-        this.a.discardDisplayList();
-    }
-
-    @Override // jug
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-    }
-
-    @Override // jug
-    public final boolean d() {
-        return this.a.hasDisplayList();
-    }
-
-    @Override // jug
-    public final void e(float f) {
-        this.a.setAlpha(f);
     }
 }

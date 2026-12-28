@@ -1,77 +1,65 @@
 // default package
 
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh2 implements ve, ip7, gs7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ th2 b;
+public final class kh2 implements nh2 {
+    public final /* synthetic */ uh2 a;
 
-    public /* synthetic */ kh2(th2 th2Var, byte b) {
-        this.a = b;
-        this.b = th2Var;
+    public kh2(uh2 uh2Var) {
+        this.a = uh2Var;
     }
 
-    @Override // ip7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        th2 th2Var = this.b;
-        switch (b) {
-            case 2:
-                th2Var.y0(false);
-                return true;
-            case 3:
-                th2Var.y0(false);
-                return true;
-            default:
-                return th2Var.v0(tL_error);
+    @Override // nh2
+    public final void c(long j, TLObject tLObject) {
+        uh2 uh2Var = this.a;
+        xo6 xo6Var = uh2Var.N;
+        ArrayList arrayList = uh2Var.I;
+        if (xo6Var.f(j) == null) {
+            oh2 I0 = uh2Var.I0();
+            arrayList.add(tLObject);
+            uh2Var.N.k(j, tLObject);
+            Collections.sort(arrayList, new ah2(uh2Var, uh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            uh2Var.L0(I0);
         }
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        byte b2 = 0;
-        th2 th2Var = this.b;
-        switch (b) {
-            case 0:
-                th2Var.w0(true);
-                break;
-            case 1:
-                th2 th2Var2 = this.b;
-                th2Var2.y0(true);
-                mh2 mh2Var = new mh2(th2Var2, b2);
-                if (!th2Var2.O && !th2Var2.P) {
-                    th2Var2.getMessagesController().k(th2Var2.x.id, th2Var2.w, th2Var2.c1, th2Var2, true, mh2Var, new kh2(th2Var2, (byte) 3));
-                    break;
-                } else {
-                    th2Var2.getMessagesController().k5(th2Var2.x.id, th2Var2.w, th2Var2.O ? th2Var2.Q : th2.m0(false), th2Var2.W, false, th2Var2, th2Var2.d1, th2Var2.O, th2Var2.c1, mh2Var, new kh2(th2Var2, (byte) 2));
-                    break;
-                }
-            case 2:
-            case 3:
-            default:
-                th2Var.getClass();
-                th2Var.presentFragment(new mae(6, null));
-                break;
-            case 4:
-                th2Var.finishFragment();
-                break;
-            case 5:
-                th2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                db2 db2Var = new db2(th2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.c0 = (byte) 0;
-                twoStepVerificationActivity.e0 = db2Var;
-                th2Var.presentFragment(twoStepVerificationActivity);
-                break;
+    @Override // nh2
+    public final void d(long j) {
+        uh2 uh2Var = this.a;
+        xo6 xo6Var = uh2Var.N;
+        ArrayList arrayList = uh2Var.I;
+        if (xo6Var.f(j) == null) {
+            oh2 I0 = uh2Var.I0();
+            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
+            if (j > 0) {
+                tic ticVar = new tic();
+                tL_channelParticipantBanned.peer = ticVar;
+                ticVar.user_id = j;
+            } else {
+                pic picVar = new pic();
+                tL_channelParticipantBanned.peer = picVar;
+                picVar.channel_id = -j;
+            }
+            tL_channelParticipantBanned.date = uh2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantBanned.kicked_by = b6f.h(uh2Var.getAccountInstance().a).n;
+            uh2Var.r.kicked_count++;
+            arrayList.add(tL_channelParticipantBanned);
+            uh2Var.N.k(j, tL_channelParticipantBanned);
+            Collections.sort(arrayList, new ah2(uh2Var, uh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            uh2Var.L0(I0);
         }
     }
 
-    @Override // gs7
-    public final void run(long j) {
-        this.b.u0(j);
+    @Override // nh2
+    public final void a(qzc qzcVar) {
+    }
+
+    @Override // nh2
+    public final void b(long j) {
     }
 }

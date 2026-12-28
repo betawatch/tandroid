@@ -1,20 +1,44 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ouf {
-    public static final ouf a;
-    public static final /* synthetic */ ouf[] b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ouf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fv b;
 
-    static {
-        ouf oufVar = new ouf("DEFAULT", 0);
-        a = oufVar;
-        b = new ouf[]{oufVar, new ouf("SIGNED", 1), new ouf("FIXED", 2)};
+    public /* synthetic */ ouf(fv fvVar, byte b) {
+        this.a = b;
+        this.b = fvVar;
     }
 
-    public static ouf[] values() {
-        return (ouf[]) b.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fv fvVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = fvVar.d0;
+                wc wcVar = fvVar.f0;
+                if (!z) {
+                    wcVar.clearFocus();
+                    nm.x1(wcVar);
+                    break;
+                } else {
+                    wcVar.requestFocus();
+                    nm.J3(wcVar);
+                    break;
+                }
+            default:
+                fvVar.E0 = true;
+                if (fvVar.getParent() != null) {
+                    fvVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    fvVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

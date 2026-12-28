@@ -1,20 +1,83 @@
 // default package
 
-import android.app.ActivityManager;
-import android.os.Build;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class sd8 {
-    public static final boolean a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class sd8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ bf8 c;
 
-    static {
-        ClassLoader classLoader;
-        char[] cArr = td8.d;
-        boolean z = true;
-        if (!jyf.a("robolectric", Build.FINGERPRINT) && (((classLoader = td8.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
-            z = false;
+    public /* synthetic */ sd8(bf8 bf8Var, boolean z, byte b) {
+        this.a = b;
+        this.c = bf8Var;
+        this.b = z;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float hideInterfaceAlpha;
+        byte b = this.a;
+        boolean z = this.b;
+        bf8 bf8Var = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    bf8Var.V2.setVisibility(8);
+                    bf8Var.V2.k();
+                    break;
+                }
+                break;
+            default:
+                dib dibVar = bf8Var.g0;
+                a6 a6Var = bf8Var.c0;
+                ImageView imageView = bf8Var.b0;
+                ImageView imageView2 = bf8Var.a0;
+                ye8 ye8Var = bf8Var.S0;
+                bf8Var.H3 = z ? 1.0f : 0.0f;
+                ye8Var.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
+                ye8Var.setAlpha(1.0f - bf8Var.H3);
+                imageView2.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
+                imageView2.setAlpha(1.0f - bf8Var.H3);
+                imageView.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
+                imageView.setAlpha(1.0f - bf8Var.H3);
+                a6Var.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
+                a6Var.setAlpha((1.0f - bf8Var.H3) * bf8Var.I2);
+                de8 de8Var = bf8Var.A1;
+                if (de8Var != null) {
+                    de8Var.setTranslationY(nm.M(8.0f) * bf8Var.H3);
+                    bf8Var.A1.setAlpha(1.0f - bf8Var.H3);
+                }
+                if (dibVar != null) {
+                    dibVar.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
+                    dibVar.setAlpha(1.0f - bf8Var.H3);
+                }
+                bf8Var.o0.setAlpha(1.0f - bf8Var.H3);
+                xe8 xe8Var = bf8Var.u1;
+                float f = xe8Var != null ? ((hkb) xe8Var).d.Z : 0.0f;
+                hideInterfaceAlpha = bf8Var.getHideInterfaceAlpha();
+                de8 de8Var2 = bf8Var.h0;
+                if (de8Var2 != null) {
+                    de8Var2.setAlpha((1.0f - bf8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = bf8Var.r0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - bf8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                de8 de8Var3 = bf8Var.t0;
+                if (de8Var3 != null) {
+                    de8Var3.setAlpha((1.0f - bf8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                vd8 vd8Var = bf8Var.F1;
+                if (vd8Var != null) {
+                    vd8Var.setAlpha(1.0f - bf8Var.H3);
+                    bf8Var.invalidate();
+                }
+                bf8Var.G0.invalidate();
+                break;
         }
-        a = z;
     }
 }

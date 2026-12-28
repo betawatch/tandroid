@@ -1,54 +1,87 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ku8 {
-    public byte a;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ku8 extends xt8 {
+    public static ku8 M2;
+    public final n8 K2;
+    public final String L2;
 
-    public ku8() {
-        this.b = DesugarCollections.synchronizedMap(new pu(0));
-        this.a = (byte) 0;
+    public ku8(e eVar, int i, qzc qzcVar, o35 o35Var, String str, boolean z, wie wieVar) {
+        super(eVar, i, qzcVar, o35Var, null, wieVar);
+        this.L2 = str;
+        n41.a((FrameLayout) this.b, new o00((byte) 11));
+        if (!z) {
+            kf9 kf9Var = this.m1;
+            int i2 = this.v0;
+            kf9Var.setPadding(i2, 0, i2, nm.M(68.0f));
+            n8 n8Var = new n8(getContext(), this.K0);
+            this.K2 = n8Var;
+            n8Var.setOnClickListener(new fr8(this, (byte) 3));
+            n8 n8Var2 = this.K2;
+            n8Var2.e = true;
+            v61 v61Var = n8Var2.a;
+            v61Var.setEnabled(true);
+            v61Var.i(ki6.M0(2131749364, null), false, true);
+            cke.h(aje.b5, n8Var2.c, n8Var2.b);
+            this.b.addView(this.K2, nqh.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        }
+        D();
     }
 
-    public final void a(String str, xf6 xf6Var) {
-        Map map = (Map) this.b;
-        if (map.containsKey(str)) {
-            no6.j(cz6.p("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-            return;
-        }
-        map.put(str, xf6Var);
-        if (this.a > 0) {
-            new mp9(Looper.getMainLooper(), (byte) 4).post(new p12(this, xf6Var, str, (byte) 4));
-        }
+    @Override // dz0
+    public final void C() {
+        super.C();
+        M2 = null;
     }
 
-    public final void b(Bundle bundle) {
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ((xf6) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
-        }
+    @Override // xt8
+    public final int W0() {
+        return 6;
     }
 
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((xf6) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
-            }
-        }
+    @Override // xt8
+    public final void X0(View view) {
+        ((hc6) view).setSlug(this.L2);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ku8(int i) {
-        this.a = i;
+    @Override // xt8
+    public final View Y0(Context context, int i) {
+        if (i != 6) {
+            return null;
+        }
+        hc6 hc6Var = new hc6(context, this.K0);
+        hc6Var.setPadding(0, 0, 0, nm.M(8.0f));
+        return hc6Var;
+    }
+
+    @Override // xt8
+    public final void a1(boolean z) {
+        super.a1(z);
+        this.J2.setLineSpacing(nm.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = nm.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = nm.M(12.0f);
+        this.J2.setText(nm.L2(nm.S2(ki6.M0(2131749368, "GiftPremiumAboutThisLink"), aje.Rc, 0, new iu8(this, (byte) 0), null), nm.X2(ki6.M0(2131749367, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    }
+
+    @Override // xt8
+    public final void b1() {
+        int i = this.Z1;
+        this.a2 = i;
+        this.b2 = i + 1;
+        int i2 = i + 2;
+        this.Z1 = i2;
+        this.c2 = i2;
+        this.d2 = i2;
+        int size = this.R1.size() + i2;
+        this.e2 = size;
+        this.Z1 = size + 1;
+        this.f2 = size;
     }
 }

@@ -1,41 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class epa extends FrameLayout {
-    public final /* synthetic */ hpa a;
+public final class epa implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ KeyEvent.Callback c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public epa(hpa hpaVar, Context context) {
-        super(context);
-        this.a = hpaVar;
+    public /* synthetic */ epa(KeyEvent.Callback callback, int i, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = i;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        hpa hpaVar = this.a;
-        View contentView = hpaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + hpaVar.F;
-        iArr[1] = iArr[1] + hpaVar.G;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (an.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                uqa uqaVar = (uqa) callback;
+                uqaVar.b0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                uqaVar.O(i);
+                break;
+            default:
+                k7f k7fVar = (k7f) callback;
+                sc8 sc8Var = k7fVar.m1;
+                sc8Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = sc8Var.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = sc8Var.getChildAt(i2);
+                    sc8Var.getClass();
+                    int U = RecyclerView.U(childAt);
+                    if (U >= i) {
+                        if (U == 1 && sc8Var.getAdapter() == k7fVar.n1 && (childAt instanceof id5)) {
+                            childAt = ((id5) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        int min = (int) ((Math.min(sc8Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / sc8Var.getMeasuredHeight()) * 100.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay(min);
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
                 }
-            }
-        }
-        if (!hpaVar.B && !hpaVar.E) {
-            hpaVar.E = true;
-            hpaVar.l(new a8b[0]);
+                animatorSet.start();
+                break;
         }
         return true;
     }

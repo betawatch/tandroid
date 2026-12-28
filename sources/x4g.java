@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import com.google.android.gms.common.api.Scope;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x4g implements f68 {
-    public static final x4g a = new x4g();
+public abstract class x4g {
+    public static final ry5 a;
+    public static final mp b;
 
     static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        kp kpVar = new kp();
+        ry5 ry5Var = new ry5((byte) 2);
+        a = ry5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new mp("SignIn.API", ry5Var, kpVar);
     }
 }

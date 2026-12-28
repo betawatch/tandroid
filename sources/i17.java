@@ -1,17 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class i17 {
-    public final hh7 a;
-    public final float b;
-    public final int c;
-    public final int d;
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public i17(hh7 hh7Var) {
-        this.a = hh7Var;
-        this.b = hh7Var.b0;
-        this.c = hh7Var.d0;
-        this.d = hh7Var.i0;
+    public i17(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str == null) {
+            i1g.h("id must not be null");
+            throw null;
+        }
+        bundle.putString("id", str);
+        if (str2 != null) {
+            bundle.putString("name", str2);
+        } else {
+            i1g.h("name must not be null");
+            throw null;
+        }
+    }
+
+    public final void a(ArrayList arrayList) {
+        if (arrayList == null) {
+            ji6.l("filters must not be null");
+            return;
+        }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            IntentFilter intentFilter = (IntentFilter) obj;
+            if (intentFilter != null) {
+                ArrayList arrayList2 = this.c;
+                if (!arrayList2.contains(intentFilter)) {
+                    arrayList2.add(intentFilter);
+                }
+            }
+        }
+    }
+
+    public final j17 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new j17(bundle);
+    }
+
+    public i17(j17 j17Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(j17Var.a);
+        this.b = j17Var.c();
+        this.c = j17Var.b();
+        this.d = j17Var.a();
     }
 }

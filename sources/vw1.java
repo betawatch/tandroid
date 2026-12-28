@@ -1,27 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.ui.Components.ChatActivityEnterView;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vw1 implements lp7 {
-    public final /* synthetic */ ws1 a;
-    public final /* synthetic */ qx1 b;
-    public final /* synthetic */ ax1 c;
+public final /* synthetic */ class vw1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ boolean c;
 
-    public vw1(ax1 ax1Var, ws1 ws1Var, qx1 qx1Var) {
-        this.c = ax1Var;
-        this.a = ws1Var;
-        this.b = qx1Var;
+    public /* synthetic */ vw1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = z;
     }
 
-    @Override // lp7
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
-    }
-
-    @Override // lp7
-    public final void b() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        vc7 vc7Var;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        boolean z = this.c;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.k2(z);
+                break;
+            case 1:
+                float f2 = ChatActivityEnterView.s9;
+                if (!z) {
+                    chatActivityEnterView.l2.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                float f3 = ChatActivityEnterView.s9;
+                if (!z) {
+                    chatActivityEnterView.m2.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                float f4 = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                lw1 lw1Var = chatActivityEnterView2.r6;
+                chatActivityEnterView2.Q0 = System.currentTimeMillis();
+                boolean L1 = chatActivityEnterView2.L1(false, 0, 0, 0L, true);
+                if (!z && (vc7Var = chatActivityEnterView2.P0) != null) {
+                    vc7Var.f(!L1);
+                    chatActivityEnterView2.P0 = null;
+                    break;
+                } else {
+                    chatActivityEnterView2.q6 = !L1;
+                    nm.r(lw1Var);
+                    nm.i3(lw1Var, 500L);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,72 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aah extends c4 {
-    public static final Parcelable.Creator<aah> CREATOR = new gah((byte) 6);
-    public final int a;
-    public final Bundle b;
+public final class aah implements mz7 {
+    public static final aah a = new aah();
 
-    public aah(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof aah)) {
-            return false;
-        }
-        aah aahVar = (aah) obj;
-        Bundle bundle = aahVar.b;
-        if (this.a != aahVar.a) {
-            return false;
-        }
-        Bundle bundle2 = this.b;
-        if (bundle2 == null) {
-            return bundle == null;
-        }
-        if (bundle == null || bundle2.size() != bundle.size()) {
-            return false;
-        }
-        for (String str : bundle2.keySet()) {
-            if (!bundle.containsKey(str) || !m1h.a(bundle2.getString(str), bundle.getString(str))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        s4h.b(parcel, 2, this.b);
-        s4h.s(parcel, r);
+        throw null;
     }
 }

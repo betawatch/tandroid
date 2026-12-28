@@ -1,17 +1,36 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ndc extends p8c {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateSavedRingtones";
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ndc extends kdc {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ ndc(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1960361625);
+    @Override // kdc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                break;
+            default:
+                int readInt32 = inputSerializedData.readInt32(z) & (-17);
+                this.flags = readInt32;
+                this.recurring_init = TLObject.hasFlag(readInt32, 4);
+                this.recurring_used = TLObject.hasFlag(this.flags, 8);
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.invoice_slug = inputSerializedData.readString(z);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,41 +1,78 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class py0 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nz0 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class py0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final dff f;
+    public final int h;
+    public int n;
+    public int r;
 
-    public /* synthetic */ py0(nz0 nz0Var, byte b) {
-        this.a = b;
-        this.b = nz0Var;
+    public py0(Context context, dff dffVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = dffVar;
+        this.h = i;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        byte b = this.a;
-        nz0 nz0Var = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                fz0 fz0Var = nz0Var.H;
-                if (fz0Var != null) {
-                    if (!bool.booleanValue()) {
-                        fz0Var.T = System.currentTimeMillis();
-                        fz0Var.v("secondary_button_pressed", null);
-                        break;
-                    } else {
-                        fz0Var.T = System.currentTimeMillis();
-                        fz0Var.v("main_button_pressed", null);
-                        break;
-                    }
-                }
-                break;
-            default:
-                an.h3(new y20(nz0Var, (TLRPC.UserFull) obj, (byte) 23));
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        RectF rectF;
+        nm.M(5.0f);
+        int i = this.n;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor((aje.v0(null, i, false) & 16777215) | (-1275068416));
+        } else {
+            paint.setColor(aje.B0().o() ? -11184811 : -4473925);
         }
+        this.d = this.f.getCurrentItem();
+        int i2 = 0;
+        while (true) {
+            int i3 = this.h;
+            rectF = this.e;
+            if (i2 >= i3) {
+                break;
+            }
+            if (i2 != this.d) {
+                rectF.set(nm.M(11.0f) * i2, 0.0f, nm.M(5.0f) + r5, nm.M(5.0f));
+                canvas.drawRoundRect(rectF, nm.M(2.5f), nm.M(2.5f), paint);
+            }
+            i2++;
+        }
+        int i4 = this.r;
+        if (i4 >= 0) {
+            paint.setColor(aje.v0(null, i4, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M = nm.M(11.0f) * this.d;
+        if (this.b == 0.0f) {
+            rectF.set(M, 0.0f, nm.M(5.0f) + M, nm.M(5.0f));
+        } else if (this.c >= this.d) {
+            rectF.set(M, 0.0f, (nm.M(11.0f) * this.b) + nm.M(5.0f) + M, nm.M(5.0f));
+        } else {
+            rectF.set(g59.d(1.0f, this.b, nm.M(11.0f), M), 0.0f, nm.M(5.0f) + M, nm.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, nm.M(2.5f), nm.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

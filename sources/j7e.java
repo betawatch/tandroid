@@ -1,27 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class j7e implements xb6, wb6 {
-    public final /* synthetic */ z7e a;
-    public final /* synthetic */ hh7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ j7e(z7e z7eVar, hh7 hh7Var, long j, int i) {
-        this.a = z7eVar;
-        this.b = hh7Var;
-        this.c = j;
-        this.d = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class j7e extends TLMethod {
+    public long amount;
+    private int flags;
+    public p5c peer;
+    public byte[] tmp_password;
+    public boolean ton;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // xb6
-    public final void a(String str) {
-        an.h3(new f7e(this.a, str, this.b, this.c, this.d, (byte) 1));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.withdrawStarsRevenueToWallet";
     }
 
-    @Override // wb6
-    public final void n(Exception exc) {
-        an.h3(new kk7(this.a, this.b, this.c, this.d, (byte) 20));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1461184265);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.amount);
+        }
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

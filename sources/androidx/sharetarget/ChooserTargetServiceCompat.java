@@ -13,38 +13,38 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public class ChooserTargetServiceCompat extends ChooserTargetService {
     @Override // android.service.chooser.ChooserTargetService
     public final List onGetChooserTargets(ComponentName componentName, IntentFilter intentFilter) {
         IconCompat iconCompat;
         Context applicationContext = getApplicationContext();
-        if (onf.a == null) {
-            synchronized (onf.b) {
-                if (onf.a == null) {
-                    onf.a = onf.c(applicationContext);
+        if (jfg.a == null) {
+            synchronized (jfg.b) {
+                if (jfg.a == null) {
+                    jfg.a = jfg.c(applicationContext);
                 }
             }
         }
-        ArrayList arrayList = onf.a;
+        ArrayList arrayList = jfg.a;
         ArrayList arrayList2 = new ArrayList();
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            hwa hwaVar = (hwa) obj;
-            if (hwaVar.b.equals(componentName.getClassName())) {
-                gwa[] gwaVarArr = hwaVar.a;
-                int length = gwaVarArr.length;
+            xma xmaVar = (xma) obj;
+            if (xmaVar.b.equals(componentName.getClassName())) {
+                wma[] wmaVarArr = xmaVar.a;
+                int length = wmaVarArr.length;
                 int i2 = 0;
                 while (true) {
                     if (i2 >= length) {
                         break;
                     }
-                    if (intentFilter.hasDataType(gwaVarArr[i2].a)) {
-                        arrayList2.add(hwaVar);
+                    if (intentFilter.hasDataType(wmaVarArr[i2].a)) {
+                        arrayList2.add(xmaVar);
                         break;
                     }
                     i2++;
@@ -56,21 +56,21 @@ public class ChooserTargetServiceCompat extends ChooserTargetService {
         }
         ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = ShortcutInfoCompatSaverImpl.getInstance(applicationContext);
         try {
-            List<u1b> b = shortcutInfoCompatSaverImpl.b();
+            List<vra> b = shortcutInfoCompatSaverImpl.b();
             if (b == null || b.isEmpty()) {
                 return Collections.EMPTY_LIST;
             }
             ArrayList arrayList3 = new ArrayList();
-            for (u1b u1bVar : b) {
+            for (vra vraVar : b) {
                 int size2 = arrayList2.size();
                 int i3 = 0;
                 while (true) {
                     if (i3 < size2) {
                         Object obj2 = arrayList2.get(i3);
                         i3++;
-                        hwa hwaVar2 = (hwa) obj2;
-                        if (u1bVar.j.containsAll(Arrays.asList(hwaVar2.c))) {
-                            arrayList3.add(new ml2(u1bVar, new ComponentName(applicationContext.getPackageName(), hwaVar2.b)));
+                        xma xmaVar2 = (xma) obj2;
+                        if (vraVar.j.containsAll(Arrays.asList(xmaVar2.c))) {
+                            arrayList3.add(new aj2(vraVar, new ComponentName(applicationContext.getPackageName(), xmaVar2.b)));
                             break;
                         }
                     }
@@ -81,30 +81,30 @@ public class ChooserTargetServiceCompat extends ChooserTargetService {
             }
             Collections.sort(arrayList3);
             ArrayList arrayList4 = new ArrayList();
-            int i4 = ((ml2) arrayList3.get(0)).a.m;
+            int i4 = ((aj2) arrayList3.get(0)).a.m;
             int size3 = arrayList3.size();
             float f = 1.0f;
             int i5 = i4;
             int i6 = 0;
             while (i6 < size3) {
                 int i7 = i6 + 1;
-                ml2 ml2Var = (ml2) arrayList3.get(i6);
-                u1b u1bVar2 = ml2Var.a;
+                aj2 aj2Var = (aj2) arrayList3.get(i6);
+                vra vraVar2 = aj2Var.a;
                 try {
-                    iconCompat = shortcutInfoCompatSaverImpl.g(u1bVar2.b);
+                    iconCompat = shortcutInfoCompatSaverImpl.g(vraVar2.b);
                 } catch (Exception e) {
                     Log.e("ChooserServiceCompat", "Failed to retrieve shortcut icon: ", e);
                     iconCompat = null;
                 }
                 Bundle bundle = new Bundle();
-                bundle.putString("android.intent.extra.shortcut.ID", u1bVar2.b);
-                int i8 = u1bVar2.m;
+                bundle.putString("android.intent.extra.shortcut.ID", vraVar2.b);
+                int i8 = vraVar2.m;
                 if (i5 != i8) {
                     f -= 0.01f;
                     i5 = i8;
                 }
                 float f2 = f;
-                arrayList4.add(new ChooserTarget(u1bVar2.e, iconCompat != null ? svg.a(iconCompat, null) : null, f2, ml2Var.b, bundle));
+                arrayList4.add(new ChooserTarget(vraVar2.e, iconCompat != null ? wnh.a(iconCompat, null) : null, f2, aj2Var.b, bundle));
                 i6 = i7;
                 f = f2;
             }

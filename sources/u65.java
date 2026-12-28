@@ -1,73 +1,9 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class u65 extends TextView {
-    public int a;
-    public float b;
-    public Typeface c;
-    public final Paint d;
-    public int e;
-
-    public u65(Context context) {
-        super(context);
-        this.a = -1;
-        Paint paint = new Paint();
-        this.d = paint;
-        this.e = -1;
-        setSingleLine();
-        setEllipsize(null);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Layout layout = getLayout();
-        if (layout == null || layout.getLineCount() <= 0 || layout.getLineWidth(0) <= ((getWidth() - getPaddingLeft()) - getPaddingRight()) + 0.5f) {
-            super.draw(canvas);
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        int M = an.M(18.0f);
-        int i = this.e;
-        Paint paint = this.d;
-        if (i != width) {
-            this.e = width;
-            paint.setShader(new LinearGradient(width - M, 0.0f, width, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
-        }
-        float f = width;
-        float f2 = height;
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f, f2, null);
-        super.draw(canvas);
-        canvas.drawRect(width - M, 0.0f, f, f2, paint);
-        canvas.restoreToCount(saveLayer);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        TextPaint paint = getPaint();
-        if (this.a < 0 || this.b != paint.getTextSize() || this.c != paint.getTypeface()) {
-            this.b = paint.getTextSize();
-            this.c = paint.getTypeface();
-            this.a = (int) Math.ceil((paint.measureText("abcdefghijklmnopqrstuvwxyz") / 26.0f) * 11.0f);
-        }
-        int paddingRight = getPaddingRight() + getPaddingLeft() + this.a;
-        if (getMeasuredWidth() > paddingRight) {
-            setMeasuredDimension(paddingRight, getMeasuredHeight());
-        }
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public interface u65 {
+    void n(float f, float f2, float f3, float f4, Canvas canvas);
 }

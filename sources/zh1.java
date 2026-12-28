@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zh1 implements tm9, z95 {
-    public final /* synthetic */ ti1 a;
+import android.content.Context;
 
-    @Override // tm9
-    public final void f() {
-        this.a.p1();
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class zh1 extends zl5 {
+    public final kd6 r;
 
-    @Override // z95
-    public final void r(int i) {
-        this.a.Z0(i);
+    public zh1(Context context, wie wieVar) {
+        super(context, wieVar);
+        kd6 kd6Var = new kd6(context, wieVar);
+        this.r = kd6Var;
+        kd6Var.setTextSize(1, 14.0f);
+        cke.X(kd6Var, aje.t6, wieVar);
+        cke.G(kd6Var, aje.F6, wieVar);
+        kd6Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
+        addView(kd6Var, nqh.d(-2, -2.0f, (ki6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

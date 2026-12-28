@@ -1,49 +1,33 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ge8 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class ge8 extends chb {
+    public final /* synthetic */ qkb L;
+    public final /* synthetic */ bf8 M;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ge8(bf8 bf8Var, Context context, ie8 ie8Var, x73 x73Var, qkb qkbVar) {
+        super(context, ie8Var, x73Var);
+        this.M = bf8Var;
+        this.L = qkbVar;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
+    @Override // chb
+    public final void b(boolean z) {
+        xe8 xe8Var = this.M.u1;
+        if (xe8Var != null) {
+            qkb qkbVar = ((hkb) xe8Var).d;
+            qkbVar.l1 = z;
+            qkbVar.U();
+        }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    @Override // chb
+    public final Bitmap getPlayingBitmap() {
+        return this.M.getPlayingBitmap();
     }
 }

@@ -1,136 +1,124 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Future;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qie {
-    public static final short h;
-    public final boolean a;
-    public final ExecutorService b;
-    public final Future c;
-    public final oie d;
-    public final Object e = new Object();
-    public final ArrayDeque f = new ArrayDeque();
-    public boolean g;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qie extends Drawable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public Object d;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [int, short] */
-    static {
-        h = (int) (ufe.S() ? 5000L : 500L);
+    public qie(int i, int i2, int i3) {
+        this.b = i;
+        this.c = i3;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(i);
+        paint.setColor(i2);
     }
 
-    public qie(ExecutorService executorService, boolean z, oie oieVar) {
-        this.b = executorService;
-        this.c = executorService.submit(new mie());
-        this.a = z;
-        this.d = oieVar;
-    }
-
-    public final void a() {
-        synchronized (this.e) {
-            this.g = true;
-            this.f.clear();
-        }
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        boolean z = false;
-        this.b.submit(new x9e((Object) this, z, (Object) new dh1(this, countDownLatch, (byte) 6), (byte) 2));
-        countDownLatch.await();
-    }
-
-    public final void b(Exception exc) {
-        synchronized (this.e) {
-            if (this.g) {
-                return;
-            }
-            this.g = true;
-            this.d.c(lie.a(exc, -9223372036854775807L));
-        }
-    }
-
-    public final void c(pie pieVar) {
-        if (d()) {
-            try {
-                pieVar.run();
-                return;
-            } catch (Exception e) {
-                b(e);
-                return;
-            }
-        }
-        try {
-            this.b.submit(new hfe((Object) this, (Object) pieVar, (byte) 9)).get(h, TimeUnit.MILLISECONDS);
-        } catch (RuntimeException | ExecutionException | TimeoutException e2) {
-            b(e2);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        byte b = this.a;
+        int i2 = this.c;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
+                break;
+            default:
+                Rect bounds2 = getBounds();
+                int i3 = this.b;
+                if (i3 != 7) {
+                    if (i3 == 1 || i3 == 6) {
+                        if (i2 <= 0) {
+                            i2 = nm.M(20.0f);
+                        }
+                        i = i2;
+                    } else {
+                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
+                    }
+                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, aje.z);
+                    break;
+                } else {
+                    RectF rectF = (RectF) this.d;
+                    if (rectF == null) {
+                        rectF = new RectF();
+                        this.d = rectF;
+                    }
+                    rectF.set(bounds2);
+                    float M = i2 <= 0 ? nm.M(6.0f) : i2;
+                    canvas.drawRoundRect((RectF) this.d, M, M, aje.z);
+                    break;
+                }
         }
     }
 
-    public final boolean d() {
-        try {
-            return Thread.currentThread() == ((Thread) this.c.get((long) h, TimeUnit.MILLISECONDS));
-        } catch (InterruptedException e) {
-            throw e;
-        } catch (Exception e2) {
-            b(e2);
-            return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicHeight();
         }
     }
 
-    public final void e(pie pieVar) {
-        v2h.q(!d());
-        synchronized (this.e) {
-            this.g = true;
-            this.f.clear();
-        }
-        this.b.submit(new x9e((Object) this, false, (Object) pieVar, (byte) 2));
-        if (this.a) {
-            this.b.shutdown();
-            if (this.b.awaitTermination(h, TimeUnit.MILLISECONDS)) {
-                return;
-            }
-            this.d.c(new lie("Release timed out. OpenGL resources may not be cleaned up properly."));
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicWidth();
         }
     }
 
-    public final void f(pie pieVar, boolean z) {
-        synchronized (this.e) {
-            if (this.g && z) {
-                return;
-            }
-            try {
-                this.b.submit(new x9e((Object) this, z, (Object) pieVar, (byte) 2));
-                e = null;
-            } catch (RejectedExecutionException e) {
-                e = e;
-            }
-            if (e != null) {
-                b(e);
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            default:
+                return 0;
         }
     }
 
-    public final void g(pie pieVar) {
-        synchronized (this.e) {
-            if (this.g) {
-                return;
-            }
-            this.f.add(pieVar);
-            f(new nie(), true);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setAlpha(i);
+                break;
         }
     }
 
-    public final void h() {
-        try {
-            v2h.q(d());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            b(e);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setColorFilter(colorFilter);
+                break;
         }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public qie(int i, int i2) {
+        this.b = i;
+        this.c = i2;
     }
 }

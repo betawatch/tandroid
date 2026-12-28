@@ -1,32 +1,47 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ach {
-    public static boolean a(vsa vsaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof hpf) {
-            collection = ((hpf) collection).zza();
+public final class ach extends rch {
+    public final int d;
+    public final int e;
+
+    public ach(byte[] bArr, int i, int i2) {
+        super(bArr);
+        rch.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override // rch
+    public final byte c(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.d + i];
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= vsaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= vsaVar.remove(it.next());
-            }
-            return z;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
         }
-        Iterator<E> it2 = vsaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+        throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // rch
+    public final byte g(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override // rch
+    public final int h() {
+        return this.d;
+    }
+
+    @Override // rch
+    public final int k() {
+        return this.e;
+    }
+
+    @Override // rch
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

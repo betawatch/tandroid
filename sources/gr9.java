@@ -1,37 +1,218 @@
 // default package
 
-import android.app.Activity;
-import android.widget.ImageView;
+import android.animation.ValueAnimator;
+import android.view.VelocityTracker;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class gr9 extends h51 {
-    public final hr9 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gr9 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jr9 b;
 
-    public gr9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        hr9 hr9Var = new hr9();
-        this.c = hr9Var;
-        imageView.setImageDrawable(hr9Var);
+    public /* synthetic */ gr9(jr9 jr9Var, byte b) {
+        this.a = b;
+        this.b = jr9Var;
     }
 
-    @Override // t41
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        hr9 hr9Var = this.c;
-        hr9Var.getClass();
-        hr9Var.g = System.currentTimeMillis();
-        hr9Var.invalidateSelf();
-    }
-
-    @Override // t41
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        hr9 hr9Var = this.c;
-        hr9Var.g = -1L;
-        hr9Var.invalidateSelf();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        int i2;
+        nm0 nm0Var;
+        nm0 nm0Var2;
+        TL_iv.pageBlockSlideshow pageblockslideshow;
+        byte b = this.a;
+        final byte b2 = 1;
+        final jr9 jr9Var = this.b;
+        final byte b3 = 0;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = jr9Var.I;
+                int indexOf = arrayList.indexOf(view);
+                if (jr9Var.R != null && jr9Var.a != null) {
+                    List o = jr9Var.o();
+                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
+                        final v67 v67Var = (v67) o.get(indexOf);
+                        g16 b0 = jr9Var.R.a.s3.b0((View) arrayList.get(indexOf));
+                        if (v67Var.n) {
+                            i = R.drawable.msg_spoiler_off;
+                            i2 = 2131751353;
+                        } else {
+                            i = R.drawable.msg_spoiler;
+                            i2 = 2131751077;
+                        }
+                        b0.b(i, ki6.M0(i2, null), new Runnable() { // from class: hr9
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                nm0 nm0Var3;
+                                nm0 nm0Var4;
+                                byte b4 = b3;
+                                v67 v67Var2 = v67Var;
+                                jr9 jr9Var2 = jr9Var;
+                                switch (b4) {
+                                    case 0:
+                                        fq9 fq9Var = jr9Var2.R;
+                                        if (fq9Var != null && (nm0Var3 = jr9Var2.a) != null) {
+                                            mq9 mq9Var = fq9Var.a;
+                                            bp9 bp9Var = mq9Var.U3;
+                                            if (bp9Var != null) {
+                                                bp9Var.d();
+                                            }
+                                            v67Var2.n = !v67Var2.n;
+                                            TL_iv.PageBlock S3 = mq9.S3(nm0Var3, v67Var2);
+                                            if (S3 instanceof TL_iv.pageBlockPhoto) {
+                                                ((TL_iv.pageBlockPhoto) S3).spoiler = v67Var2.n;
+                                            } else if (S3 instanceof TL_iv.pageBlockVideo) {
+                                                ((TL_iv.pageBlockVideo) S3).spoiler = v67Var2.n;
+                                            }
+                                            mq9Var.x4(nm0Var3);
+                                            bp9 bp9Var2 = mq9Var.U3;
+                                            if (bp9Var2 != null) {
+                                                bp9Var2.h();
+                                            }
+                                            mq9Var.s3.onContentChanged();
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        fq9 fq9Var2 = jr9Var2.R;
+                                        if (fq9Var2 != null && (nm0Var4 = jr9Var2.a) != null) {
+                                            fq9Var2.a.w2(nm0Var4, v67Var2);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        }, false);
+                        b0.b(R.drawable.msg_delete, ki6.M0(2131751521, null), new Runnable() { // from class: hr9
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                nm0 nm0Var3;
+                                nm0 nm0Var4;
+                                byte b4 = b2;
+                                v67 v67Var2 = v67Var;
+                                jr9 jr9Var2 = jr9Var;
+                                switch (b4) {
+                                    case 0:
+                                        fq9 fq9Var = jr9Var2.R;
+                                        if (fq9Var != null && (nm0Var3 = jr9Var2.a) != null) {
+                                            mq9 mq9Var = fq9Var.a;
+                                            bp9 bp9Var = mq9Var.U3;
+                                            if (bp9Var != null) {
+                                                bp9Var.d();
+                                            }
+                                            v67Var2.n = !v67Var2.n;
+                                            TL_iv.PageBlock S3 = mq9.S3(nm0Var3, v67Var2);
+                                            if (S3 instanceof TL_iv.pageBlockPhoto) {
+                                                ((TL_iv.pageBlockPhoto) S3).spoiler = v67Var2.n;
+                                            } else if (S3 instanceof TL_iv.pageBlockVideo) {
+                                                ((TL_iv.pageBlockVideo) S3).spoiler = v67Var2.n;
+                                            }
+                                            mq9Var.x4(nm0Var3);
+                                            bp9 bp9Var2 = mq9Var.U3;
+                                            if (bp9Var2 != null) {
+                                                bp9Var2.h();
+                                            }
+                                            mq9Var.s3.onContentChanged();
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        fq9 fq9Var2 = jr9Var2.R;
+                                        if (fq9Var2 != null && (nm0Var4 = jr9Var2.a) != null) {
+                                            fq9Var2.a.w2(nm0Var4, v67Var2);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        }, true);
+                        b0.d0(0.0f, -nm.M(38.0f));
+                        if (jr9Var.L) {
+                            b0.u = false;
+                            b0.v = true;
+                            b0.s = (short) 0;
+                        }
+                        b0.c0();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                fq9 fq9Var = jr9Var.R;
+                if (fq9Var != null && (nm0Var = jr9Var.a) != null) {
+                    mq9 mq9Var = fq9Var.a;
+                    mq9Var.m4 = nm0Var;
+                    mq9Var.s3.t(0);
+                    break;
+                }
+                break;
+            default:
+                fq9 fq9Var2 = jr9Var.R;
+                if (fq9Var2 != null && (nm0Var2 = jr9Var.a) != null) {
+                    mq9 mq9Var2 = fq9Var2.a;
+                    if (mq9.G3(nm0Var2.b)) {
+                        bp9 bp9Var = mq9Var2.U3;
+                        if (bp9Var != null) {
+                            bp9Var.d();
+                        }
+                        ArrayList<TL_iv.PageBlock> l3 = mq9.l3(nm0Var2.b);
+                        TL_iv.PageBlock pageBlock = nm0Var2.b;
+                        ghc ghcVar = pageBlock.caption;
+                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
+                            if (l3 == null) {
+                                l3 = new ArrayList<>();
+                            }
+                            pageblockcollage.items = l3;
+                            pageblockcollage.caption = ghcVar;
+                            pageblockslideshow = pageblockcollage;
+                        } else {
+                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
+                            if (l3 == null) {
+                                l3 = new ArrayList<>();
+                            }
+                            pageblockslideshow2.items = l3;
+                            pageblockslideshow2.caption = ghcVar;
+                            pageblockslideshow = pageblockslideshow2;
+                        }
+                        nm0Var2.b = pageblockslideshow;
+                        bp9 bp9Var2 = mq9Var2.U3;
+                        if (bp9Var2 != null) {
+                            bp9Var2.h();
+                        }
+                        View L1 = mq9Var2.L1(nm0Var2);
+                        if (L1 instanceof jr9) {
+                            jr9 jr9Var2 = (jr9) L1;
+                            ValueAnimator valueAnimator = jr9Var2.m0;
+                            if (valueAnimator != null) {
+                                valueAnimator.cancel();
+                                jr9Var2.m0 = null;
+                            }
+                            if (jr9Var2.getParent() != null) {
+                                jr9Var2.getParent().requestDisallowInterceptTouchEvent(false);
+                            }
+                            VelocityTracker velocityTracker = jr9Var2.l0;
+                            if (velocityTracker != null) {
+                                velocityTracker.recycle();
+                                jr9Var2.l0 = null;
+                            }
+                            jr9Var2.d0 = 0;
+                            jr9Var2.e0 = 0.0f;
+                            jr9Var2.q(true);
+                            jr9Var2.requestLayout();
+                            jr9Var2.invalidate();
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
     }
 }

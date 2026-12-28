@@ -1,29 +1,96 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zr1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ qx1 d;
+public final class zr1 implements ge2, lu1 {
+    public final /* synthetic */ yv1 a;
 
-    public zr1(qx1 qx1Var, boolean z, boolean z2, boolean z3) {
-        this.d = qx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public /* synthetic */ zr1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        qx1 qx1Var = this.d;
-        qx1Var.f3 = null;
-        qx1Var.c3.setVisibility(this.a ? 0 : 4);
-        qx1Var.e3.setVisibility(this.b ? 0 : 4);
-        qx1Var.d3.setVisibility(this.c ? 0 : 4);
+    @Override // ge2
+    public final void dismiss() {
+        this.a.n0.U(null, null);
+    }
+
+    @Override // ge2
+    public final void p() {
+        yv1 yv1Var = this.a;
+        yv1Var.Xc(true);
+        u41.A(yv1Var, yv1Var.getMessagesController().t2(yv1Var.q6, yv1Var.b(), null), yv1Var.Na).j();
+    }
+
+    @Override // ge2
+    public final void r() {
+        yv1 yv1Var = this.a;
+        if (yv1Var.q6 == 0 || yv1Var.k4 == 3) {
+            return;
+        }
+        if (yv1Var.f != null) {
+            yv1Var.getMessagesController().p4(yv1Var.f, true, false);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", yv1Var.q6);
+        if (yv1Var.b() != 0) {
+            bundle.putLong("topic_id", yv1Var.b());
+        }
+        yv1Var.presentFragment(new r39(bundle, yv1Var.Na));
+    }
+
+    @Override // lu1
+    public final void u(String str) {
+        this.a.Da(str, false);
+    }
+
+    @Override // lu1
+    public final void v(int i) {
+        this.a.l(i, 0, true, 0, true, 0);
+    }
+
+    @Override // ge2
+    public final void w() {
+        int i;
+        yv1 yv1Var = this.a;
+        i = ((e) yv1Var).currentAccount;
+        SharedPreferences sharedPreferences = gj7.w1(i).c4;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + xx7.p(yv1Var.q6, yv1Var.b(), false), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + xx7.p(yv1Var.q6, yv1Var.b(), false), z2).apply();
+        if (u41.a(yv1Var)) {
+            u41.S(z ? 1 : 0, yv1Var.getResourceProvider(), yv1Var).j();
+        }
+        yv1Var.Rd(false);
+    }
+
+    @Override // ge2
+    public final void z(int i) {
+        yv1 yv1Var = this.a;
+        if (i != 0) {
+            yv1Var.getNotificationsController().H(yv1Var.q6, i, yv1Var.b());
+            if (u41.a(yv1Var)) {
+                u41.z(yv1Var, 5, i, yv1Var.getResourceProvider()).j();
+                return;
+            }
+            return;
+        }
+        if (yv1Var.getMessagesController().t2(yv1Var.q6, yv1Var.b(), null)) {
+            yv1Var.Xc(true);
+        }
+        if (u41.a(yv1Var)) {
+            u41.z(yv1Var, 4, i, yv1Var.getResourceProvider()).j();
+        }
+    }
+
+    @Override // ge2
+    public final void n() {
+    }
+
+    @Override // lu1
+    public final void f(boolean z, boolean z2) {
     }
 }

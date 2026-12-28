@@ -1,122 +1,63 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class epg extends ede {
-    public final /* synthetic */ byte b;
+public final class epg extends skg {
+    public final transient Object s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ epg(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public epg(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    @Override // ede
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // skg
+    public final dkg A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            jig jigVar = dkg.n;
+            if (objArr[i] == null) {
+                i1g.h(emb.j(i, "at index "));
+                return null;
+            }
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        return dkg.A(1, objArr);
     }
 
-    @Override // ede
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
     }
 
-    @Override // ede
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!spg.g) {
-                    spg.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    spg.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!spg.g) {
-                    spg.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    spg.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
+    @Override // skg, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
     }
 
-    @Override // ede
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!spg.g) {
-                    spg.d(obj, j, b);
-                    break;
-                } else {
-                    spg.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!spg.g) {
-                    spg.d(obj, j, b);
-                    break;
-                } else {
-                    spg.c(obj, j, b);
-                    break;
-                }
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new mmg(this.s);
     }
 
-    @Override // ede
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
+    @Override // u1g
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
     }
 
-    @Override // ede
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
     }
 
-    @Override // ede
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!spg.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!spg.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return spg.k(obj, j);
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return ss6.o("[", this.s.toString(), "]");
+    }
+
+    @Override // u1g
+    public final b5f u() {
+        return new mmg(this.s);
     }
 }

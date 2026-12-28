@@ -1,173 +1,179 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ws8 extends b05 {
+    public static final int BOOLEAN_FIELD_NUMBER = 1;
+    public static final int BYTES_FIELD_NUMBER = 8;
+    private static final ws8 DEFAULT_INSTANCE;
+    public static final int DOUBLE_FIELD_NUMBER = 7;
+    public static final int FLOAT_FIELD_NUMBER = 2;
+    public static final int INTEGER_FIELD_NUMBER = 3;
+    public static final int LONG_FIELD_NUMBER = 4;
+    private static volatile b78 PARSER = null;
+    public static final int STRING_FIELD_NUMBER = 5;
+    public static final int STRING_SET_FIELD_NUMBER = 6;
+    private int valueCase_ = 0;
+    private Object value_;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ws8 extends View {
-    public final Paint a;
-    public final hp b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public float f;
-    public final hp h;
-    public String n;
-    public boolean r;
-    public final go s;
-    public boolean w;
-    public int x;
-
-    public ws8(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.r = false;
-        c93 c93Var = c93.h;
-        this.s = new go(this, 0L, 350L, c93Var);
-        paint.setColor(2130706432);
-        hp hpVar = new hp(false, true, true);
-        this.b = hpVar;
-        hpVar.n(0.3f, 320L, c93Var);
-        hpVar.u(-1);
-        hpVar.w(an.M(14.0f));
-        hpVar.x(an.o());
-        hpVar.setCallback(this);
-        hpVar.t("0", true, true);
-        Point point = an.q;
-        hpVar.N = point.x;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(an.M(14.0f));
-        textPaint.setTypeface(an.o());
-        c();
-        hp hpVar2 = new hp(false, true, true);
-        this.h = hpVar2;
-        hpVar2.n(0.3f, 320L, c93Var);
-        hpVar2.u(-1);
-        hpVar2.w(an.M(14.0f));
-        hpVar2.x(an.o());
-        hpVar2.setCallback(this);
-        hpVar2.t("0", true, true);
-        hpVar2.N = point.x;
+    static {
+        ws8 ws8Var = new ws8();
+        DEFAULT_INSTANCE = ws8Var;
+        b05.j(ws8.class, ws8Var);
     }
 
-    public final void a(int i, int i2) {
-        b(i, i2, true);
+    public static ws8 n() {
+        return DEFAULT_INSTANCE;
     }
 
-    public final void b(int i, int i2, boolean z) {
-        boolean z2 = false;
-        int max = Math.max(0, i);
-        int max2 = Math.max(max, i2);
-        if (oo6.D0().B != null && !TextUtils.equals(this.n, oo6.D0().B.c)) {
-            c();
-        }
-        this.b.t(String.format("%d", Integer.valueOf(oo6.a0 ? max2 : max)), (!z || this.w || oo6.a0) ? false : true, true);
-        if (!oo6.a0) {
-            max = max2;
-        }
-        String format = String.format("%d", Integer.valueOf(max));
-        if (z && !this.w && !oo6.a0) {
-            z2 = true;
-        }
-        this.h.t(format, z2, true);
-        this.w = !z;
+    public static us8 v() {
+        return (us8) ((zz4) DEFAULT_INSTANCE.c(5));
     }
 
-    public final void c() {
-        this.n = oo6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(oo6.M0(2131747394, null).replace("%1$d", "").replace("%2$d", ""), this.c, an.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() >= 1) {
-            this.e = this.d.getLineWidth(0);
-            this.f = this.d.getLineDescent(0);
-        } else {
-            this.e = 0.0f;
-            this.f = 0.0f;
+    public final void A(int i) {
+        this.valueCase_ = 3;
+        this.value_ = Integer.valueOf(i);
+    }
+
+    public final void B(long j) {
+        this.valueCase_ = 4;
+        this.value_ = Long.valueOf(j);
+    }
+
+    public final void C(String str) {
+        this.valueCase_ = 5;
+        this.value_ = str;
+    }
+
+    public final void D(ts8 ts8Var) {
+        this.value_ = ts8Var;
+        this.valueCase_ = 6;
+    }
+
+    @Override // b05
+    public final Object c(int i) {
+        b78 b78Var;
+        switch (vs8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new kb9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", ts8.class});
+            case 3:
+                return new ws8();
+            case 4:
+                return new us8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                b78 b78Var2 = PARSER;
+                if (b78Var2 != null) {
+                    return b78Var2;
+                }
+                synchronized (ws8.class) {
+                    b78Var = PARSER;
+                    if (b78Var == null) {
+                        b78Var = new a05();
+                        PARSER = b78Var;
+                    }
+                }
+                return b78Var;
+            default:
+                i1g.a();
+                return null;
         }
     }
 
-    public final void d(boolean z, boolean z2) {
-        if (this.r != z) {
-            this.r = z;
-            if (!z) {
-                this.w = true;
-            }
-            if (!z2) {
-                this.s.f(true, z ? 1.0f : 0.0f);
-            }
-            invalidate();
+    public final boolean l() {
+        if (this.valueCase_ == 1) {
+            return ((Boolean) this.value_).booleanValue();
+        }
+        return false;
+    }
+
+    public final g71 m() {
+        return this.valueCase_ == 8 ? (g71) this.value_ : g71.c;
+    }
+
+    public final double o() {
+        if (this.valueCase_ == 7) {
+            return ((Double) this.value_).doubleValue();
+        }
+        return 0.0d;
+    }
+
+    public final float p() {
+        if (this.valueCase_ == 2) {
+            return ((Float) this.value_).floatValue();
+        }
+        return 0.0f;
+    }
+
+    public final int q() {
+        if (this.valueCase_ == 3) {
+            return ((Integer) this.value_).intValue();
+        }
+        return 0;
+    }
+
+    public final long r() {
+        if (this.valueCase_ == 4) {
+            return ((Long) this.value_).longValue();
+        }
+        return 0L;
+    }
+
+    public final String s() {
+        return this.valueCase_ == 5 ? (String) this.value_ : "";
+    }
+
+    public final ts8 t() {
+        return this.valueCase_ == 6 ? (ts8) this.value_ : ts8.m();
+    }
+
+    public final int u() {
+        switch (this.valueCase_) {
+            case 0:
+                return 9;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            case 3:
+                return 3;
+            case 4:
+                return 4;
+            case 5:
+                return 5;
+            case 6:
+                return 6;
+            case 7:
+                return 7;
+            case 8:
+                return 8;
+            default:
+                return 0;
         }
     }
 
-    @Override // android.view.View
-    public final boolean isShown() {
-        return this.r;
+    public final void w(boolean z) {
+        this.valueCase_ = 1;
+        this.value_ = Boolean.valueOf(z);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float f = this.s.f(false, this.r ? 1.0f : 0.0f);
-        if (f <= 0.0f) {
-            return;
-        }
-        hp hpVar = this.b;
-        float c = hpVar.c() + this.e;
-        hp hpVar2 = this.h;
-        float c2 = hpVar2.c() + c + an.M(18.0f);
-        float f2 = ((1.0f - f) * (-an.M(8.0f))) + this.x;
-        RectF rectF = an.P;
-        rectF.set((getWidth() - c2) / 2.0f, an.O(10.0f) + f2, (getWidth() + c2) / 2.0f, an.O(33.0f) + f2);
-        Paint paint = this.a;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, an.O(12.0f), an.O(12.0f), paint);
-        paint.setAlpha(alpha);
-        canvas.save();
-        canvas.translate(((getWidth() - c2) / 2.0f) + an.M(9.0f), f2 + an.M(9.5f));
-        hpVar.setBounds(0, 0, (int) hpVar.c(), an.M(23.0f));
-        int i = (int) (f * 255.0f);
-        hpVar.C = i;
-        hpVar.draw(canvas);
-        canvas.translate(hpVar.c(), 0.0f);
-        canvas.save();
-        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (an.M(23.0f) - this.d.getHeight())) / 2.0f);
-        this.c.setAlpha(i);
-        this.d.draw(canvas);
-        canvas.restore();
-        canvas.translate(this.e, 0.0f);
-        hpVar2.setBounds(0, 0, (int) hpVar2.c(), an.M(23.0f));
-        hpVar2.C = i;
-        hpVar2.draw(canvas);
-        canvas.restore();
+    public final void x(g71 g71Var) {
+        this.valueCase_ = 8;
+        this.value_ = g71Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.x = a.getCurrentActionBarHeight() + an.m;
-        this.b.N = size;
-        this.h.N = size;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(43.0f) + this.x, TLObject.FLAG_30));
+    public final void y(double d) {
+        this.valueCase_ = 7;
+        this.value_ = Double.valueOf(d);
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.h == drawable || super.verifyDrawable(drawable);
+    public final void z(float f) {
+        this.valueCase_ = 2;
+        this.value_ = Float.valueOf(f);
     }
 }

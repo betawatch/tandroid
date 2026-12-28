@@ -1,59 +1,58 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class cbe extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final xod e;
+public final class cbe extends TLMethod {
+    public ArrayList<Integer> add_stories;
+    public int album_id;
+    public ArrayList<Integer> delete_stories;
+    private int flags;
+    public ArrayList<Integer> order;
+    public p5c peer;
+    public String title;
 
-    public cbe(CharSequence charSequence, int i, int i2, byte b, xod xodVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = xodVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return xrc.a(inputSerializedData, i, z);
     }
 
-    public final void a() {
-        an.g(this.a.subSequence(this.b, this.c).toString());
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.updateAlbum";
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(an.M(pwa.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(fqd.v0(null, fqd.Qc, false));
-        } else {
-            textPaint.setColor(fqd.v0(null, fqd.Pc, false));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1582455222);
+        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.delete_stories != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.add_stories != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.order != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.album_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
         }
-        xod xodVar = this.e;
-        if (xodVar != null) {
-            xodVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serializeInt(outputSerializedData, this.delete_stories);
         }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(an.M(pwa.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        xod xodVar = this.e;
-        if (xodVar != null) {
-            xodVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serializeInt(outputSerializedData, this.add_stories);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeInt(outputSerializedData, this.order);
         }
     }
 }

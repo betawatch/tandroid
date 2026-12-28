@@ -1,43 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class kh4 {
-    public final View a;
-    public final Bitmap b;
-    public boolean c;
-    public final Paint d = new Paint(2);
-    public float e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kh4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qh4 b;
+    public final /* synthetic */ bud c;
+    public final /* synthetic */ Object[] d;
 
-    public kh4(View view, Bitmap bitmap) {
-        this.a = view;
-        this.b = bitmap;
+    public /* synthetic */ kh4(qh4 qh4Var, bud budVar, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = qh4Var;
+        this.c = budVar;
+        this.d = objArr;
     }
 
-    public static kh4 a(View view) {
-        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return null;
-        }
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (width <= 0 || height <= 0 || width * height > 4000000) {
-            return null;
-        }
-        try {
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            float alpha = view.getAlpha();
-            view.setAlpha(1.0f);
-            view.draw(canvas);
-            view.setAlpha(alpha);
-            return new kh4(view, createBitmap);
-        } catch (Throwable unused) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        qh4 qh4Var = this.b;
+        switch (b) {
+            case 0:
+                qh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (hfa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                qh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (hfa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
         }
     }
 }

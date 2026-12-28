@@ -1,27 +1,41 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ia0 implements f68 {
-    public static final ia0 a = new ia0();
-    public static final bj4 b = bj4.c("packageName");
-    public static final bj4 c = bj4.c("versionName");
-    public static final bj4 d = bj4.c("appBuildVersion");
-    public static final bj4 e = bj4.c("deviceManufacturer");
-    public static final bj4 f = bj4.c("currentProcessDetails");
-    public static final bj4 g = bj4.c("appProcessDetails");
+public final class ia0 extends w03 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        rl rlVar = (rl) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, rlVar.a);
-        g68Var.a(c, rlVar.b);
-        g68Var.a(d, rlVar.c);
-        g68Var.a(e, Build.MANUFACTURER);
-        g68Var.a(f, rlVar.d);
-        g68Var.a(g, rlVar.e);
+    public ia0(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof w03) {
+            ia0 ia0Var = (ia0) ((w03) obj);
+            if (this.a.equals(ia0Var.a) && this.b.equals(ia0Var.b) && this.c.equals(ia0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
+        sb.append(this.a);
+        sb.append(", libraryName=");
+        sb.append(this.b);
+        sb.append(", buildId=");
+        return h50.k(sb, this.c, "}");
     }
 }

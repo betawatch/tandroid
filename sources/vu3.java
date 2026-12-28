@@ -1,263 +1,80 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.text.Editable;
-import android.view.inputmethod.BaseInputConnection;
-import android.widget.EditText;
-import android.widget.TextView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vu3 {
-    public final TextView a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public boolean g;
-    public ft3 h;
-    public ru3 i;
-    public uu3 j;
-    public LinearGradient k;
-    public float m;
-    public float f = 0.5f;
-    public final Matrix l = new Matrix();
-    public final o1 n = new o1(this, 25);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vu3 implements Parcelable {
+    public static final Parcelable.Creator<vu3> CREATOR = new x41((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public vu3(TextView textView) {
-        this.a = textView;
+    public vu3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = t7f.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
     }
 
-    public static float b(float f) {
-        return f < 0.5f ? uwb.C(f, 4.0f, f, f) : 1.0f - (((float) Math.pow((f * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = h71.b;
+        UUID uuid3 = this.b;
+        return uuid2.equals(uuid3) || uuid.equals(uuid3);
     }
 
-    public final void a() {
-        Editable editableText = this.a.getEditableText();
-        if (editableText == null) {
-            return;
-        }
-        for (su3 su3Var : (su3[]) editableText.getSpans(0, editableText.length(), su3.class)) {
-            editableText.removeSpan(su3Var);
-        }
-        for (tu3 tu3Var : (tu3[]) editableText.getSpans(0, editableText.length(), tu3.class)) {
-            editableText.removeSpan(tu3Var);
-        }
-        for (ru3 ru3Var : (ru3[]) editableText.getSpans(0, editableText.length(), ru3.class)) {
-            editableText.removeSpan(ru3Var);
-        }
-        this.i = null;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void c(int i, int i2, boolean z) {
-        this.b = i;
-        this.c = i2;
-        this.d = qt3.e(z ? -10777345 : -15374904);
-        this.e = qt3.e(z ? -6128385 : -15823740);
-        this.f = z ? 0.6f : 0.75f;
-        this.k = null;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vu3)) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        vu3 vu3Var = (vu3) obj;
+        return Objects.equals(this.c, vu3Var.c) && Objects.equals(this.d, vu3Var.d) && Objects.equals(this.b, vu3Var.b) && Arrays.equals(this.e, vu3Var.e);
     }
 
-    public final void d(Editable editable, int i) {
-        int length = editable.length();
-        int max = Math.max(0, Math.min(i, length));
-        long uptimeMillis = SystemClock.uptimeMillis();
-        Object obj = this.i;
-        if (obj != null) {
-            int spanStart = editable.getSpanStart(obj);
-            if (spanStart >= 0 && spanStart < max) {
-                ru3 ru3Var = new ru3();
-                ru3Var.a = uptimeMillis;
-                editable.setSpan(ru3Var, spanStart, max, 33);
-            }
-            editable.removeSpan(this.i);
-            this.i = null;
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
         }
-        for (Object obj2 : (ru3[]) editable.getSpans(0, length, ru3.class)) {
-            int spanStart2 = editable.getSpanStart(obj2);
-            int spanEnd = editable.getSpanEnd(obj2);
-            editable.removeSpan(obj2);
-            if (spanEnd > spanStart2) {
-                editable.setSpan(obj2, spanStart2, spanEnd, 33);
-            }
-        }
-        if (max < length) {
-            ru3 ru3Var2 = new ru3();
-            this.i = ru3Var2;
-            editable.setSpan(ru3Var2, max, length, 33);
-        }
-        g();
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.c;
+        int hashCode2 = Arrays.hashCode(this.e) + du2.k((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
+        this.a = hashCode2;
+        return hashCode2;
     }
 
-    public final void e(int i, int i2, String str) {
-        long j;
-        TextView textView = this.a;
-        Editable editableText = textView.getEditableText();
-        if (editableText == null) {
-            return;
-        }
-        boolean z = false;
-        int max = Math.max(0, Math.min(i, editableText.length()));
-        String charSequence = editableText.subSequence(max, editableText.length()).toString();
-        if (charSequence.equals(str)) {
-            d(editableText, i2 < 0 ? editableText.length() : max + i2);
-            return;
-        }
-        int min = Math.min(charSequence.length(), str.length());
-        int i3 = 0;
-        while (i3 < min && charSequence.charAt(i3) == str.charAt(i3)) {
-            i3++;
-        }
-        String substring = str.substring(i3);
-        int i4 = 0;
-        for (String str2 : charSequence.substring(i3).trim().split("\\s+")) {
-            int length = str2.length();
-            int i5 = 0;
-            while (true) {
-                if (i5 >= length) {
-                    break;
-                }
-                if (Character.isLetterOrDigit(str2.charAt(i5))) {
-                    i4++;
-                    break;
-                }
-                i5++;
-            }
-        }
-        BaseInputConnection.removeComposingSpans(editableText);
-        int i6 = i3 + max;
-        boolean z2 = i6 == editableText.length();
-        if (z2) {
-            editableText.append((CharSequence) substring);
-        } else {
-            editableText.replace(i6, editableText.length(), substring);
-        }
-        int length2 = substring.length() + i6;
-        if (z2) {
-            i4 = 0;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i7 = 0;
-        int i8 = 0;
-        loop3: while (i6 < length2) {
-            while (i6 < length2) {
-                if (Character.isWhitespace(editableText.charAt(i6))) {
-                    i6++;
-                } else {
-                    int i9 = i6;
-                    while (i9 < length2 && !Character.isWhitespace(editableText.charAt(i9))) {
-                        i9++;
-                    }
-                    boolean z3 = i7 < i4 ? true : z;
-                    int i10 = i6;
-                    while (true) {
-                        if (i10 >= i9) {
-                            break;
-                        }
-                        if (Character.isLetterOrDigit(editableText.charAt(i10))) {
-                            i7++;
-                            break;
-                        }
-                        i10++;
-                    }
-                    int i11 = i7;
-                    long j2 = z3 ? 0L : (i8 * 22) + uptimeMillis;
-                    int i12 = i6;
-                    while (true) {
-                        if (i12 <= 0) {
-                            j = 0;
-                            break;
-                        }
-                        j = 0;
-                        if (Character.isWhitespace(editableText.charAt(i12 - 1))) {
-                            break;
-                        } else {
-                            i12--;
-                        }
-                    }
-                    int i13 = length2;
-                    int i14 = i9;
-                    while (i14 < editableText.length() && !Character.isWhitespace(editableText.charAt(i14))) {
-                        i14++;
-                    }
-                    Object[] objArr = (su3[]) editableText.getSpans(i12, i14, su3.class);
-                    int i15 = max;
-                    int length3 = objArr.length;
-                    int i16 = 0;
-                    while (i16 < length3) {
-                        int i17 = i16;
-                        Object obj = objArr[i17];
-                        int i18 = length3;
-                        if (editableText.getSpanStart(obj) < i14 && editableText.getSpanEnd(obj) > i12) {
-                            editableText.removeSpan(obj);
-                        }
-                        i16 = i17 + 1;
-                        length3 = i18;
-                    }
-                    if (j2 > j) {
-                        tu3 tu3Var = new tu3(j2, this.b);
-                        tu3Var.c = i9 - i6;
-                        editableText.setSpan(tu3Var, i6, i9, 33);
-                    }
-                    int i19 = i6;
-                    editableText.setSpan(new su3(Math.max(uptimeMillis, j2), this.b, this.c), i12, i14, 33);
-                    if (!z3) {
-                        i8 += i9 - i19;
-                    }
-                    i7 = i11;
-                    i6 = i9;
-                    length2 = i13;
-                    max = i15;
-                    z = false;
-                }
-            }
-            break loop3;
-        }
-        d(editableText, i2 < 0 ? editableText.length() : max + i2);
-        if (textView instanceof EditText) {
-            ((EditText) textView).setSelection(editableText.length());
-        }
-        g();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
     }
 
-    public final void f(boolean z) {
-        Editable editableText = this.a.getEditableText();
-        if (editableText != null) {
-            if (!z) {
-                uu3 uu3Var = this.j;
-                if (uu3Var != null) {
-                    this.m = 0.0f;
-                    editableText.removeSpan(uu3Var);
-                    return;
-                }
-                return;
-            }
-            if (this.k == null) {
-                float M = an.M(150.0f);
-                int f = fr2.f(this.f, this.c, this.d);
-                int f2 = fr2.f(this.f, this.c, this.e);
-                this.k = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{this.c, f, fr2.f(0.5f, f, f2), f2, this.c}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.MIRROR);
-            }
-            uu3 uu3Var2 = this.j;
-            byte b = 0;
-            if (uu3Var2 == null) {
-                uu3Var2 = new uu3(this, b);
-                this.j = uu3Var2;
-            }
-            this.m = 1.0f;
-            editableText.setSpan(uu3Var2, 0, editableText.length(), 18);
-            g();
-        }
-    }
-
-    public final void g() {
-        if (this.g) {
-            return;
-        }
-        this.g = true;
-        this.a.postOnAnimation(this.n);
+    public vu3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = sm7.n(str2);
+        this.e = bArr;
     }
 }

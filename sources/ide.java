@@ -1,164 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ide extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final TextPaint c;
-    public final TextPaint d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF g;
-    public final o71 h;
-    public final kn2 i;
-    public Runnable j;
-    public StaticLayout k;
-    public StaticLayout l;
-    public StaticLayout m;
-    public String n;
-    public String o;
-    public String p;
-    public int q;
-    public int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ide extends x1 {
+    public final ArrayList c;
+    public final ArrayList d;
+    public final hde a = new hde();
+    public final ArrayList b = new ArrayList();
+    public boolean e = true;
 
-    public ide() {
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.d = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        this.e = textPaint3;
-        this.f = new Paint(1);
-        this.g = new RectF();
-        o71 o71Var = new o71((View) null);
-        this.h = o71Var;
-        this.i = new kn2(new hde(this, (byte) 0));
-        this.s = an.M(62.33f);
-        this.t = an.M(12.0f);
-        this.u = an.M(30.0f);
-        this.v = an.M(15.0f);
-        this.w = an.M(7.0f);
-        this.x = an.M(12.0f);
-        this.y = an.M(2.0f);
-        this.a = a.b.getDrawable(R.drawable.send_plane_26).mutate();
-        this.b = a.b.getDrawable(R.drawable.large_unsupported).mutate();
-        o71Var.f = new u6e(this, (byte) 8);
-        textPaint.setTypeface(an.o());
-        textPaint.setTextSize(an.M(14.0f));
-        textPaint2.setTextSize(an.M(12.0f));
-        textPaint3.setTypeface(an.o());
-        textPaint3.setTextSize(an.M(14.0f));
-        b();
+    public ide(ArrayList arrayList, ArrayList arrayList2) {
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
-    public final int a(int i) {
-        this.q = i;
-        String str = this.p;
-        int length = str.length();
-        TextPaint textPaint = this.e;
-        float measureText = textPaint.measureText((CharSequence) str, 0, length);
-        String str2 = this.p;
-        int ceil = (int) Math.ceil(measureText);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.m = new StaticLayout(str2, textPaint, ceil, alignment, 1.0f, 0.0f, false);
-        int M = (((i - this.s) - ((int) ((this.t << 1) + measureText))) - this.x) - an.M(11.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        TextPaint textPaint2 = this.c;
-        this.k = new StaticLayout(TextUtils.ellipsize(this.n, textPaint2, M, truncateAt), textPaint2, M, alignment, 1.0f, 0.0f, false);
-        this.l = new StaticLayout(this.o, this.d, M, alignment, 1.0f, 0.0f, false);
-        int max = Math.max(this.l.getHeight() + this.k.getHeight() + this.y, this.u) + (this.w << 1);
-        this.r = max;
-        setBounds(0, 0, this.q, max);
-        return this.r;
-    }
-
-    public final void b() {
-        int v0 = fqd.v0(null, fqd.Tc, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        this.a.setColorFilter(new PorterDuffColorFilter(v0, mode));
-        this.b.setColorFilter(new PorterDuffColorFilter(fqd.q1(0.11f, -16777216), mode));
-        this.c.setColor(v0);
-        this.d.setColor(fr2.p(v0, q28.I2));
-        this.e.setColor(v0);
-        this.f.setColor(fqd.q1(0.11f, -16777216));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k == null || this.l == null || this.m == null) {
-            return;
+    public static ArrayList i(CharSequence charSequence) {
+        String trim = charSequence.toString().trim();
+        if (trim.startsWith("|")) {
+            trim = trim.substring(1);
         }
-        int i = getBounds().left;
-        int i2 = getBounds().right;
-        int centerY = getBounds().centerY();
-        int height = centerY - ((this.l.getHeight() + (this.k.getHeight() + this.y)) / 2);
-        canvas.save();
-        canvas.translate(this.s + i, height);
-        this.k.draw(canvas);
-        canvas.translate(0.0f, this.k.getHeight() + r4);
-        this.l.draw(canvas);
-        canvas.restore();
-        float width = this.m.getWidth();
-        int i3 = this.t;
-        int M = i2 - an.M(11.0f);
-        float f = centerY - (this.u / 2);
-        RectF rectF = this.g;
-        rectF.set(M - ((int) (width + (i3 << 1))), f, M, r6 + r5);
-        float a = this.h.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        fqd.q1(0.18f, -1);
-        int i4 = this.v;
-        canvas.drawRoundRect(rectF, i4, i4, this.f);
-        canvas.save();
-        canvas.translate(r3 + i3, ((r5 - this.m.getHeight()) / 2.0f) + f);
-        this.m.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-        float M2 = an.M(29.66f) + i;
-        float f2 = centerY + 1;
-        Drawable drawable = this.b;
-        rx3.d(drawable, M2, f2, 17);
-        drawable.draw(canvas);
-        float M3 = an.M(29.66f) + i;
-        Drawable drawable2 = this.a;
-        rx3.d(drawable2, M3, f2, 17);
-        drawable2.draw(canvas);
+        ArrayList arrayList = new ArrayList();
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < trim.length()) {
+            char charAt = trim.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (i2 >= trim.length() || trim.charAt(i2) != '|') {
+                    sb.append('\\');
+                } else {
+                    sb.append('|');
+                    i = i2;
+                }
+            } else if (charAt != '|') {
+                sb.append(charAt);
+            } else {
+                arrayList.add(sb.toString());
+                sb.setLength(0);
+            }
+            i++;
+        }
+        if (sb.length() > 0) {
+            arrayList.add(sb.toString());
+        }
+        return arrayList;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        if (this.e) {
+            this.e = false;
+        } else {
+            this.b.add(charSequence);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // x1
+    public final im0 e() {
+        return this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // x1
+    public final void g(jw5 jw5Var) {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        sde sdeVar = new sde();
+        hde hdeVar = this.a;
+        hdeVar.b(sdeVar);
+        wp6 ieeVar = new iee();
+        sdeVar.b(ieeVar);
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= size) {
+                break;
+            }
+            String str = (String) arrayList2.get(i);
+            qde qdeVar = new qde();
+            if (i < arrayList.size()) {
+                qdeVar.h = (ode) arrayList.get(i);
+            }
+            jw5Var.a(str.trim(), qdeVar);
+            qdeVar.g = true;
+            ieeVar.b(qdeVar);
+            i++;
+        }
+        ArrayList arrayList3 = this.b;
+        int size2 = arrayList3.size();
+        wp6 wp6Var = null;
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ArrayList i3 = i((CharSequence) obj);
+            wp6 ieeVar2 = new iee();
+            int i4 = 0;
+            while (i4 < size) {
+                String str2 = i4 < i3.size() ? (String) i3.get(i4) : "";
+                qde qdeVar2 = new qde();
+                if (i4 < arrayList.size()) {
+                    qdeVar2.h = (ode) arrayList.get(i4);
+                }
+                jw5Var.a(str2.trim(), qdeVar2);
+                ieeVar2.b(qdeVar2);
+                i4++;
+            }
+            if (wp6Var == null) {
+                wp6Var = new jde();
+                hdeVar.b(wp6Var);
+            }
+            wp6Var.b(ieeVar2);
+        }
+    }
+
+    @Override // x1
+    public final km2 h(bt3 bt3Var) {
+        if (bt3Var.a.toString().contains("|")) {
+            return km2.a(bt3Var.b);
+        }
+        return null;
     }
 }

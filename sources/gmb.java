@@ -1,156 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class gmb extends cb4 {
-    public final w4b A0;
-    public final ye6 B0;
-    public final ImageReceiver C0;
-    public final TLRPC.Document v0;
-    public final Object w0;
-    public final int x0;
-    public boolean y0;
-    public final go z0;
+public final class gmb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public gmb(Context context, PointF pointF, float f, float f2, w4b w4bVar, TLRPC.Document document, Object obj) {
-        super(context, pointF);
-        this.x0 = -1;
-        this.y0 = false;
-        this.C0 = new ImageReceiver(null);
-        setRotation(f);
-        setScale(f2);
-        this.v0 = document;
-        this.A0 = w4bVar;
-        this.w0 = obj;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
-                break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                p4c p4cVar = documentAttribute.mask_coords;
-                if (p4cVar != null) {
-                    this.x0 = p4cVar.n;
-                }
-            } else {
-                i++;
-            }
-        }
-        ye6 ye6Var = new ye6(this, context);
-        this.B0 = ye6Var;
-        addView(ye6Var, hyg.c(-1.0f, -1));
-        this.z0 = new go(ye6Var, 0L, 500L, c93.h);
-        ImageReceiver imageReceiver = this.C0;
-        imageReceiver.V0 = true;
-        imageReceiver.N0 = true;
-        imageReceiver.o0(ye6Var);
-        this.C0.a0(mz5.b(document), null, mz5.c(gk4.y(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
-        this.C0.k1 = new vja(this, (byte) 20);
-        k();
-    }
-
-    @Override // cb4
-    public final bb4 a() {
-        hk9 hk9Var = new hk9(this, getContext(), (byte) 2);
-        hk9Var.r = new RectF();
-        return hk9Var;
-    }
-
-    public int getAnchor() {
-        return this.x0;
-    }
-
-    public w4b getBaseSize() {
-        return this.A0;
-    }
-
-    public long getDuration() {
-        ImageReceiver imageReceiver = this.C0;
-        qi9 x = imageReceiver.x();
-        if (x != null) {
-            return x.n();
-        }
-        if (imageReceiver.l() != null) {
-            return r2.d[4];
-        }
-        return 0L;
-    }
-
-    public Object getParentObject() {
-        return this.w0;
-    }
-
-    @Override // cb4
-    public nm9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new nm9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.5f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new nm9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.v0;
-    }
-
-    @Override // cb4
-    public final void k() {
-        w4b w4bVar = this.A0;
-        float f = w4bVar.a / 2.0f;
-        float f2 = w4bVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.C0.H();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.C0.J();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        w4b w4bVar = this.A0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) w4bVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) w4bVar.b, TLObject.FLAG_30));
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.y0;
-        this.y0 = z2;
-        if (!z) {
-            this.z0.g(z2, true);
-        }
-        this.B0.invalidate();
-    }
-
-    public void q(qi9 qi9Var) {
-    }
-
-    public gmb(Context context, gmb gmbVar, PointF pointF) {
-        this(context, pointF, gmbVar.getRotation(), gmbVar.getScale(), gmbVar.A0, gmbVar.v0, gmbVar.w0);
-        if (gmbVar.y0) {
-            r(false);
-        }
+    public gmb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

@@ -1,157 +1,47 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.WindowManager;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class gia {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final t83 e;
+    public final String f;
+    public final String g;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class gia extends PopupWindow {
-    public static final Field c;
-    public static final g8 d = new g8();
-    public final ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
-
-    static {
-        Field field = null;
-        try {
-            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException unused) {
-        }
-        c = field;
+    public gia(String str, String str2, int i, long j, t83 t83Var, String str3, String str4) {
+        str.getClass();
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = t83Var;
+        this.f = str3;
+        this.g = str4;
     }
 
-    public gia(pia piaVar) {
-        super(piaVar, -2, -2);
-        setFocusable(true);
-        setAnimationStyle(0);
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(0);
-        setSoftInputMode(4);
-        Field field = c;
-        if (field != null) {
-            try {
-                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
-                field.set(this, d);
-            } catch (Exception unused) {
-                this.a = null;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof gia)) {
+            return false;
+        }
+        gia giaVar = (gia) obj;
+        return uy5.a(this.a, giaVar.a) && uy5.a(this.b, giaVar.b) && this.c == giaVar.c && this.d == giaVar.d && this.e.equals(giaVar.e) && this.f.equals(giaVar.f) && uy5.a(this.g, giaVar.g);
     }
 
-    public final void a() {
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        layoutParams.flags |= 2;
-        layoutParams.dimAmount = 0.2f;
-        windowManager.updateViewLayout(rootView, layoutParams);
+    public final int hashCode() {
+        int k = (du2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return this.g.hashCode() + du2.k((this.e.hashCode() + ((k + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
     }
 
-    public final /* synthetic */ void b() {
-        super.dismiss();
-    }
-
-    public final void c(View view) {
-        if (getContentView() instanceof pia) {
-            ((pia) getContentView()).q(new fia(this, (byte) 0));
-        }
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener != null) {
-            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
-                }
-            }
-        }
-    }
-
-    @Override // android.widget.PopupWindow
-    public void dismiss() {
-        if (!(getContentView() instanceof pia)) {
-            super.dismiss();
-            return;
-        }
-        pia piaVar = (pia) getContentView();
-        byte b = 1;
-        fia fiaVar = new fia(this, (byte) 1);
-        Integer num = piaVar.d2;
-        if (num != null) {
-            pia.h2.put(num, piaVar.v0.d0());
-        }
-        ValueAnimator valueAnimator = piaVar.a2;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            piaVar.a2 = null;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        piaVar.a2 = ofFloat;
-        ofFloat.addUpdateListener(new sga(piaVar, b));
-        piaVar.a2.addListener(new ag8(piaVar, fiaVar, (byte) 16));
-        piaVar.a2.setDuration(200L);
-        piaVar.a2.setInterpolator(c93.h);
-        piaVar.a2.start();
-        hha hhaVar = piaVar.j0;
-        if (hhaVar != null) {
-            an.x1(hhaVar.h);
-        }
-        View rootView = getContentView().getRootView();
-        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
-        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
-            return;
-        }
-        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
-        try {
-            int i = layoutParams.flags;
-            if ((i & 2) != 0) {
-                layoutParams.flags = i & (-3);
-                layoutParams.dimAmount = 0.0f;
-                windowManager.updateViewLayout(rootView, layoutParams);
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view) {
-        super.showAsDropDown(view);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
-        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
-            return;
-        }
-        if (viewTreeObserver.isAlive()) {
-            this.b.removeOnScrollChangedListener(onScrollChangedListener);
-        }
-        this.b = null;
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2) {
-        super.showAsDropDown(view, i, i2);
-        c(view);
-    }
-
-    @Override // android.widget.PopupWindow
-    public final void showAsDropDown(View view, int i, int i2, int i3) {
-        super.showAsDropDown(view, i, i2, i3);
-        c(view);
+    public final String toString() {
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

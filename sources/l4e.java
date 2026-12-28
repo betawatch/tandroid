@@ -1,35 +1,39 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class l4e {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l4e extends TLMethod {
+    public String business_connection_id;
+    private int flags;
+    public TLRPC.InputMedia media;
+    public p5c peer;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public l4e(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || l4e.class != obj.getClass()) {
-            return false;
-        }
-        l4e l4eVar = (l4e) obj;
-        return this.a == l4eVar.a && this.c == l4eVar.c && this.d == l4eVar.d && Arrays.equals(this.b, l4eVar.b);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.uploadMedia";
     }
 
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(345405816);
+        int flag = TLObject.setFlag(this.flags, 1, this.business_connection_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.business_connection_id);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

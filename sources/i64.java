@@ -1,50 +1,79 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i64 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class i64 extends t4f {
+    public final /* synthetic */ byte q3;
 
-    public /* synthetic */ i64(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i64(Context context, int i, int i2, boolean z, w7f w7fVar, b8f b8fVar, c8f c8fVar, wie wieVar, int i3, int i4) {
+        super(context, i, i2, z, w7fVar, b8fVar, c8fVar, wieVar, i3, i4);
+        this.q3 = (byte) 5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
+    @Override // kf9
+    public final boolean C1(View view) {
+        switch (this.q3) {
+            case 5:
+                if (view instanceof oxe) {
+                    oxe oxeVar = (oxe) view;
+                    if (oxeVar.N > 0.0f || oxeVar.Q.d()) {
+                        return false;
+                    }
+                }
+                return true;
+            default:
+                return super.C1(view);
+        }
+    }
+
+    @Override // kf9
+    public final Integer d1(int i) {
+        switch (this.q3) {
             case 0:
-                ((i94) obj).N(false, z2, z);
-                break;
+                d3f G = this.j3.G(i);
+                if (G == null || G.d != 2) {
+                    return super.d1(i);
+                }
+                return 0;
             case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                break;
+                return 0;
+            default:
+                return super.d1(i);
+        }
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.q3) {
             case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (nm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (nm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((xfe) obj, z2, z);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (nm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             default:
-                ((y4b) ((vte) obj).c).f(z2, z);
+                super.onMeasure(i, i2);
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i64(Context context, int i, int i2, boolean z, w7f w7fVar, b8f b8fVar, c8f c8fVar, wie wieVar, byte b) {
+        super(context, i, i2, z, w7fVar, b8fVar, c8fVar, wieVar);
+        this.q3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i64(e eVar, w7f w7fVar, b8f b8fVar, c8f c8fVar) {
+        super(eVar, w7fVar, b8fVar, c8fVar);
+        this.q3 = (byte) 0;
     }
 }

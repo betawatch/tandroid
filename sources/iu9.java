@@ -1,8 +1,14 @@
 // default package
 
-import android.content.res.Resources;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class iu9 extends Resources {
+public final class iu9 {
+    public int a;
+    public long b;
+    public Object c;
+    public Serializable d;
+    public Object e;
+    public Object f;
 }

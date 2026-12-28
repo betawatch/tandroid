@@ -1,24 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class a67 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final jr6 e = new jr6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<a67> CREATOR = new rqf((byte) 1);
+public final class a67 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public a67(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
+    public a67(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
+    }
+
+    public final a67 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
+        }
+        return new a67(obj, this.b, this.c, this.d, this.e);
+    }
+
+    public final boolean b(a67 a67Var) {
+        if (a67Var == null) {
+            return false;
+        }
+        if (this == a67Var) {
+            return true;
+        }
+        return this.a.equals(a67Var.a) && this.b == a67Var.b && this.c == a67Var.c && this.d == a67Var.d;
+    }
+
+    public final boolean c() {
+        return this.b != -1;
     }
 
     public final boolean equals(Object obj) {
@@ -29,24 +46,22 @@ public final class a67 extends c4 {
             return false;
         }
         a67 a67Var = (a67) obj;
-        return this.a == a67Var.a && this.b == a67Var.b && this.c == a67Var.c && this.d == a67Var.d;
+        return b(a67Var) && this.e == a67Var.e;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        s4h.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        s4h.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        s4h.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        s4h.s(parcel, r);
+    public a67(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public a67(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public a67(Object obj) {
+        this(-1L, obj);
     }
 }

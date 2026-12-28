@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class al implements caf {
-    private final gaf a;
-    private final gaf b;
-    private final gaf c;
+public final class al implements b2g {
+    private final f2g a;
+    private final f2g b;
+    private final f2g c;
 
-    public al(gaf gafVar, gaf gafVar2, gaf gafVar3, gaf gafVar4) {
-        this.a = gafVar;
-        this.b = gafVar2;
-        this.c = gafVar3;
+    public al(f2g f2gVar, f2g f2gVar2, f2g f2gVar3, f2g f2gVar4) {
+        this.a = f2gVar;
+        this.b = f2gVar2;
+        this.c = f2gVar3;
     }
 
-    @Override // gaf
+    @Override // f2g
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (bbf) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (a3g) this.b.a(), ((au) this.c).a(), new i());
     }
 }

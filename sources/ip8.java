@@ -1,33 +1,105 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ip8 extends FrameLayout {
-    public bp8 a;
-    public FrameLayout b;
-    public a c;
-    public pn9 d;
-    public int e;
-    public final /* synthetic */ jp8 f;
+public final class ip8 extends xp8 implements kc4 {
+    public final fo0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ip8(jp8 jp8Var, Context context) {
-        super(context);
-        this.f = jp8Var;
+    public ip8(Context context, wie wieVar) {
+        super(wieVar);
+        this.d = new fo0(0, this, h63.h, 320L, false);
+        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
+        this.f = h50.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
+        this.h = new TextPaint(aje.J2);
+        int u0 = aje.u0(aje.c6, wieVar);
+        if (this.b != u0) {
+            aje.G1(this.a, u0, false);
+            this.b = u0;
+        }
+        b();
+        c();
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        ip8 ip8Var;
-        super.setTranslationX(f);
-        jp8 jp8Var = this.f;
-        ip8[] ip8VarArr = jp8Var.n;
-        if (jp8Var.s && (ip8Var = ip8VarArr[0]) == this) {
-            jp8Var.h.j(Math.abs(ip8Var.getTranslationX()) / ip8VarArr[0].getMeasuredWidth(), ip8VarArr[1].e);
+    @Override // kc4
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override // xp8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        ru3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(nm.M(44.0f) + bounds.left, nm.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override // xp8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = nm.M(22.33f) + rect.left;
+        nm.M(27.0f);
+        ru3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - nm.M(56.0f);
+        if (this.n == null || this.r != width) {
+            this.r = width;
+            this.n = new StaticLayout(ki6.M0(2131746748, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+    }
+
+    @Override // kc4
+    public final void a0(float f, int i) {
     }
 }

@@ -1,35 +1,40 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class g6c extends f6c {
-    private int flags;
-    public byte[] option;
-    public boolean optional;
+public enum g6c implements TLEnum {
+    a(941870144),
+    b(-786326563),
+    c(-698740276),
+    d(-1107622874),
+    e(-1529000952),
+    f(-1111124044),
+    h(-88417185),
+    n(55761658),
+    r(-610373422),
+    s(1461304012),
+    w(1304334886),
+    x(-512548031),
+    y(1335282456),
+    H(-1360618136);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "reportResultAddComment";
+    private final int constructor;
+
+    g6c(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.optional = TLObject.hasFlag(readInt32, 1);
-        this.option = inputSerializedData.readByteArray(z);
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return emb.d(this, tLObject);
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1862904881);
-        int flag = TLObject.setFlag(this.flags, 1, this.optional);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

@@ -1,37 +1,32 @@
 // default package
 
-import android.view.Surface;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ryb {
-    public final Surface a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-
-    public ryb(Surface surface, int i, int i2, int i3, boolean z) {
-        v2h.e("orientationDegrees must be 0, 90, 180, or 270", i3 == 0 || i3 == 90 || i3 == 180 || i3 == 270);
-        this.a = surface;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ryb extends nyb {
+    @Override // nyb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1793);
+        this.flags = readInt32;
+        this.no_webpage = TLObject.hasFlag(readInt32, 2);
+        this.invert_media = TLObject.hasFlag(this.flags, 64);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to = t6c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (!(obj instanceof ryb)) {
-            return false;
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
         }
-        ryb rybVar = (ryb) obj;
-        return this.b == rybVar.b && this.c == rybVar.c && this.d == rybVar.d && this.e == rybVar.e && this.a.equals(rybVar.a);
-    }
-
-    public final int hashCode() {
-        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.effect = inputSerializedData.readInt64(z);
+        }
     }
 }

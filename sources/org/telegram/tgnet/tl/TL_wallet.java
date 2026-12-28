@@ -7,71 +7,15 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public class TL_wallet {
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class InputWalletReplacement extends TLObject {
-        public static InputWalletReplacement TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (InputWalletReplacement) TLObject.TLdeserialize((Class<TLObject>) InputWalletReplacement.class, i != 1671708892 ? i != 1722182203 ? null : new inputWalletImported() : new inputWalletNew(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class TL_walletState extends WalletState {
-        public static final int constructor = -1782238101;
-        public String address;
-        public boolean backup_enabled;
-        public long balance;
-        public boolean can_enable_backup;
-        public boolean can_export_phrase;
-        public byte[] public_key;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.backup_enabled = TLObject.hasFlag(readInt32, 1);
-            this.can_export_phrase = TLObject.hasFlag(readInt32, 2);
-            this.can_enable_backup = TLObject.hasFlag(readInt32, 4);
-            this.address = inputSerializedData.readString(z);
-            this.public_key = inputSerializedData.readByteArray(z);
-            this.balance = inputSerializedData.readInt64(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(0, 1, this.backup_enabled), 2, this.can_export_phrase), 4, this.can_enable_backup));
-            outputSerializedData.writeString(this.address);
-            outputSerializedData.writeByteArray(this.public_key);
-            outputSerializedData.writeInt64(this.balance);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class TL_walletStateEmpty extends WalletState {
-        public static final int constructor = -1665551636;
-        public boolean creating;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.creating = TLObject.hasFlag(inputSerializedData.readInt32(z), 1);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(TLObject.setFlag(0, 1, this.creating));
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class WalletOnchainGiftAction extends TLObject {
         public static WalletOnchainGiftAction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             TLObject walletonchaingiftactiondelist;
@@ -116,14 +60,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class WalletState extends TLObject {
-        public static WalletState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (WalletState) TLObject.TLdeserialize((Class<TLObject>) WalletState.class, i != -1782238101 ? i != -1665551636 ? null : new TL_walletStateEmpty() : new TL_walletState(), inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class WalletTransactionPeer extends TLObject {
         public String address;
         public long channel_id;
@@ -213,7 +150,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes3.dex */
     public static class card extends TLObject {
         public static final int constructor = 545746145;
@@ -223,7 +160,7 @@ public class TL_wallet {
         public int flags;
         public long monthly_profit;
         public long staked_balance;
-        public ArrayList<ipc> stickers = new ArrayList<>();
+        public ArrayList<zid> stickers = new ArrayList<>();
 
         public static card TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (card) TLObject.TLdeserialize((Class<TLObject>) card.class, i != -1898953807 ? i != 545746145 ? null : new card() : new card_layer239(), inputSerializedData, i, z);
@@ -242,7 +179,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new ujd((byte) 24), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new vce((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -261,7 +198,7 @@ public class TL_wallet {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int i = this.flags;
-            ArrayList<ipc> arrayList = this.stickers;
+            ArrayList<zid> arrayList = this.stickers;
             int flag = TLObject.setFlag(i, 1, (arrayList == null || arrayList.isEmpty()) ? false : true);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 2, this.bg_nft_item != null);
@@ -304,7 +241,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes3.dex */
     public static class card_layer239 extends card {
         public static final int constructor = -1898953807;
@@ -314,7 +251,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z) & (-13);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new ujd((byte) 24), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new vce((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -327,7 +264,7 @@ public class TL_wallet {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int i = this.flags;
-            ArrayList<ipc> arrayList = this.stickers;
+            ArrayList<zid> arrayList = this.stickers;
             int flag = TLObject.setFlag(i, 1, (arrayList == null || arrayList.isEmpty()) ? false : true);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 2, this.bg_nft_item != null) & (-13);
@@ -344,83 +281,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    /* loaded from: classes3.dex */
-    public static class currencyRate extends TLObject {
-        public static final int constructor = 819557436;
-        public String currency;
-        public String decimalSeparator;
-        public boolean dropZeros;
-        public int exp;
-        public double rate;
-        public boolean spaceBetween;
-        public String symbol;
-        public boolean symbolLeft;
-        public String thousandsSeparator;
-        public String title;
-        public String translatedTitle;
-
-        public static currencyRate TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (currencyRate) TLObject.TLdeserialize((Class<currencyRate>) currencyRate.class, 819557436 != i ? null : new currencyRate(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.currency = inputSerializedData.readString(z);
-            this.rate = inputSerializedData.readDouble(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.currency);
-            outputSerializedData.writeDouble(this.rate);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class inputWalletImported extends InputWalletReplacement {
-        public static final int constructor = 1722182203;
-        public byte[] anchor_public_key;
-        public gfc proof;
-        public byte[] public_key;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.public_key = inputSerializedData.readByteArray(z);
-            if (TLObject.hasFlag(readInt32, 1)) {
-                this.anchor_public_key = inputSerializedData.readByteArray(z);
-            }
-            int readInt322 = inputSerializedData.readInt32(z);
-            this.proof = (gfc) TLObject.TLdeserialize("walletOwnershipProof", 1622985485 != readInt322 ? null : new gfc(), inputSerializedData, readInt322, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(0, 1, this.anchor_public_key != null);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeByteArray(this.public_key);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeByteArray(this.anchor_public_key);
-            }
-            this.proof.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class inputWalletNew extends InputWalletReplacement {
-        public static final int constructor = 1671708892;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    /* loaded from: classes.dex */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class mnemonic_decryptedKeyPart extends TLObject {
         public static final int constructor = -1953440504;
         public byte[] share;
@@ -441,21 +302,21 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes3.dex */
     public static class nftItem extends TLObject {
         public static final int constructor = 389937907;
         public String address;
-        public ArrayList<mpc> attributes = new ArrayList<>();
+        public ArrayList<djd> attributes = new ArrayList<>();
         public String collection_address;
-        public TLRPC.WebDocument content_url;
+        public f2d content_url;
         public String description;
-        public e1c extra;
+        public vxb extra;
         public TL_stars.StarGift gift;
-        public TLRPC.WebDocument image;
-        public TLRPC.WebDocument image_small;
+        public f2d image;
+        public f2d image_small;
         public String index;
-        public TLRPC.WebDocument lottie;
+        public f2d lottie;
         public String name;
         public String owner_address;
 
@@ -466,34 +327,34 @@ public class TL_wallet {
         public boolean isGift() {
             String str;
             String str2;
-            TLRPC.WebDocument webDocument = this.content_url;
-            if (webDocument != null && (str2 = webDocument.url) != null && str2.startsWith("https://nft.fragment.com/gift/")) {
+            f2d f2dVar = this.content_url;
+            if (f2dVar != null && (str2 = f2dVar.url) != null && str2.startsWith("https://nft.fragment.com/gift/")) {
                 return true;
             }
-            TLRPC.WebDocument webDocument2 = this.image;
-            return (webDocument2 == null || (str = webDocument2.url) == null || !str.startsWith("https://nft.fragment.com/gift/")) ? false : true;
+            f2d f2dVar2 = this.image;
+            return (f2dVar2 == null || (str = f2dVar2.url) == null || !str.startsWith("https://nft.fragment.com/gift/")) ? false : true;
         }
 
         public boolean isPhoneNumber() {
             String str;
             String str2;
-            TLRPC.WebDocument webDocument = this.content_url;
-            if (webDocument != null && (str2 = webDocument.url) != null && str2.startsWith("https://nft.fragment.com/number/")) {
+            f2d f2dVar = this.content_url;
+            if (f2dVar != null && (str2 = f2dVar.url) != null && str2.startsWith("https://nft.fragment.com/number/")) {
                 return true;
             }
-            TLRPC.WebDocument webDocument2 = this.image;
-            return (webDocument2 == null || (str = webDocument2.url) == null || !str.startsWith("https://nft.fragment.com/number/")) ? false : true;
+            f2d f2dVar2 = this.image;
+            return (f2dVar2 == null || (str = f2dVar2.url) == null || !str.startsWith("https://nft.fragment.com/number/")) ? false : true;
         }
 
         public boolean isUsername() {
             String str;
             String str2;
-            TLRPC.WebDocument webDocument = this.content_url;
-            if (webDocument != null && (str2 = webDocument.url) != null && str2.startsWith("https://nft.fragment.com/username/")) {
+            f2d f2dVar = this.content_url;
+            if (f2dVar != null && (str2 = f2dVar.url) != null && str2.startsWith("https://nft.fragment.com/username/")) {
                 return true;
             }
-            TLRPC.WebDocument webDocument2 = this.image;
-            return (webDocument2 == null || (str = webDocument2.url) == null || !str.startsWith("https://nft.fragment.com/username/")) ? false : true;
+            f2d f2dVar2 = this.image;
+            return (f2dVar2 == null || (str = f2dVar2.url) == null || !str.startsWith("https://nft.fragment.com/username/")) ? false : true;
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -512,22 +373,22 @@ public class TL_wallet {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(readInt32, 8)) {
-                this.image = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.image = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 16)) {
-                this.image_small = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.image_small = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 32)) {
-                this.content_url = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.content_url = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 64)) {
-                this.lottie = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.lottie = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 128)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new ujd((byte) 25), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 24), z);
             }
             if (TLObject.hasFlag(readInt32, 256)) {
-                this.extra = e1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.extra = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 512)) {
                 this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -538,7 +399,7 @@ public class TL_wallet {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(0, 1, this.collection_address != null), 2, this.name != null), 4, this.description != null), 8, this.image != null), 16, this.image_small != null), 32, this.content_url != null), 64, this.lottie != null);
-            ArrayList<mpc> arrayList = this.attributes;
+            ArrayList<djd> arrayList = this.attributes;
             int flag2 = TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(flag, 128, (arrayList == null || arrayList.isEmpty()) ? false : true), 256, this.extra != null), 512, this.gift != null);
             outputSerializedData.writeInt32(flag2);
             if (TLObject.hasFlag(flag2, 1)) {
@@ -577,149 +438,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class tonConnectManifest extends TLObject {
-        public static final int constructor = 304255588;
-        public TLRPC.WebDocument icon;
-        public String name;
-        public String url;
-
-        public static tonConnectManifest TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (tonConnectManifest) TLObject.TLdeserialize((Class<tonConnectManifest>) tonConnectManifest.class, 304255588 != i ? null : new tonConnectManifest(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.url = inputSerializedData.readString(z);
-            this.name = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(readInt32, 1)) {
-                this.icon = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(0, 1, this.icon != null);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.url);
-            outputSerializedData.writeString(this.name);
-            if (TLObject.hasFlag(flag, 1)) {
-                this.icon.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    /* loaded from: classes3.dex */
-    public static class tonConnectRequest extends TLObject {
-        public static final int constructor = -1587575533;
-        public byte[] body;
-        public int expires;
-        public int msg_id;
-        public long session_id;
-        public String topic;
-        public String trace_id;
-
-        public static tonConnectRequest TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (tonConnectRequest) TLObject.TLdeserialize((Class<tonConnectRequest>) tonConnectRequest.class, -1587575533 != i ? null : new tonConnectRequest(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.session_id = inputSerializedData.readInt64(z);
-            this.msg_id = inputSerializedData.readInt32(z);
-            this.body = inputSerializedData.readByteArray(z);
-            this.expires = inputSerializedData.readInt32(z);
-            if (TLObject.hasFlag(readInt32, 1)) {
-                this.topic = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(readInt32, 2)) {
-                this.trace_id = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(TLObject.setFlag(0, 1, this.topic != null), 2, this.trace_id != null);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.session_id);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeByteArray(this.body);
-            outputSerializedData.writeInt32(this.expires);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeString(this.topic);
-            }
-            if (TLObject.hasFlag(flag, 2)) {
-                outputSerializedData.writeString(this.trace_id);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class tonConnectSession extends TLObject {
-        public static final int constructor = 308631238;
-        public String client_id;
-        public boolean closed;
-        public boolean closing;
-        public String dapp_client_id;
-        public int date;
-        public long id;
-        public tonConnectManifest manifest;
-        public Integer manifest_error;
-        public byte[] nonce;
-        public boolean pending;
-
-        public static tonConnectSession TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (tonConnectSession) TLObject.TLdeserialize((Class<tonConnectSession>) tonConnectSession.class, 308631238 != i ? null : new tonConnectSession(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.pending = TLObject.hasFlag(readInt32, 1);
-            this.closing = TLObject.hasFlag(readInt32, 2);
-            this.closed = TLObject.hasFlag(readInt32, 4);
-            this.id = inputSerializedData.readInt64(z);
-            this.dapp_client_id = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(readInt32, 8)) {
-                this.client_id = inputSerializedData.readString(z);
-            }
-            this.nonce = inputSerializedData.readByteArray(z);
-            if (TLObject.hasFlag(readInt32, 16)) {
-                this.manifest = tonConnectManifest.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(readInt32, 32)) {
-                this.manifest_error = Integer.valueOf(inputSerializedData.readInt32(z));
-            }
-            this.date = inputSerializedData.readInt32(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(0, 1, this.pending), 2, this.closing), 4, this.closed), 8, this.client_id != null), 16, this.manifest != null), 32, this.manifest_error != null);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.id);
-            outputSerializedData.writeString(this.dapp_client_id);
-            if (TLObject.hasFlag(flag, 8)) {
-                outputSerializedData.writeString(this.client_id);
-            }
-            outputSerializedData.writeByteArray(this.nonce);
-            if (TLObject.hasFlag(flag, 16)) {
-                this.manifest.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(flag, 32)) {
-                outputSerializedData.writeInt32(this.manifest_error.intValue());
-            }
-            outputSerializedData.writeInt32(this.date);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionBuy extends WalletOnchainGiftAction {
         public static final int constructor = -114117331;
 
@@ -729,7 +448,8 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* loaded from: classes3.dex */
     public static class walletOnchainGiftActionChangePrice extends WalletOnchainGiftAction {
         public static final int constructor = 1208637885;
         public int flags;
@@ -777,7 +497,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionDelist extends WalletOnchainGiftAction {
         public static final int constructor = -1710739570;
 
@@ -787,7 +507,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionOfferAccept extends WalletOnchainGiftAction {
         public static final int constructor = -187298232;
         public boolean buyer;
@@ -837,7 +557,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionOfferCancel extends WalletOnchainGiftAction {
         public static final int constructor = 1707653005;
         public String counterparty_address;
@@ -899,7 +619,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionOfferCreate extends WalletOnchainGiftAction {
         public static final int constructor = -451948018;
         public long amount;
@@ -960,7 +680,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionOfferDecline extends WalletOnchainGiftAction {
         public static final int constructor = -978823956;
         public String counterparty_address;
@@ -1015,7 +735,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletOnchainGiftActionOfferExpire extends WalletOnchainGiftAction {
         public static final int constructor = -628781360;
         public String counterparty_address;
@@ -1070,7 +790,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes3.dex */
     public static class walletStakingInfo extends TLObject {
         public static final int constructor = -653652662;
@@ -1149,7 +869,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes3.dex */
     public static class walletStakingInfo_layer237 extends walletStakingInfo {
         public static final int constructor = 2012441587;
@@ -1183,7 +903,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     /* loaded from: classes3.dex */
     public static class walletTransaction extends TLObject {
         public static final int constructor = -1792163517;
@@ -1316,7 +1036,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerAddress extends WalletTransactionPeer {
         public static final int constructor = 103596476;
 
@@ -1341,7 +1061,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerChannel extends WalletTransactionPeer {
         public static final int constructor = 1424428081;
 
@@ -1368,7 +1088,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerOnchainGift extends WalletTransactionPeer {
         public static final int constructor = 1257549816;
         public WalletOnchainGiftAction action;
@@ -1377,7 +1097,7 @@ public class TL_wallet {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             WalletOnchainGiftAction TLdeserialize = WalletOnchainGiftAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.action = TLdeserialize;
-            this.address = x88.a(TLdeserialize);
+            this.address = e28.a(TLdeserialize);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1387,7 +1107,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerOnramp extends WalletTransactionPeer {
         public static final int constructor = -443213714;
         public String provider_name;
@@ -1415,19 +1135,19 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerStaking extends WalletTransactionPeer {
         public static final int constructor = -1619557385;
-        public hfc action;
+        public z1d action;
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
-            hfc hfcVar = readInt32 != 253279603 ? readInt32 != 887385256 ? readInt32 != 1438248251 ? null : hfc.a : hfc.c : hfc.b;
-            if (hfcVar == null) {
+            z1d z1dVar = readInt32 != 253279603 ? readInt32 != 887385256 ? readInt32 != 1438248251 ? null : z1d.a : z1d.c : z1d.b;
+            if (z1dVar == null) {
                 TLParseException.doThrowOrLog(inputSerializedData, "WalletStakingAction", readInt32, z);
             }
-            this.action = hfcVar;
+            this.action = z1dVar;
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1437,7 +1157,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerTelegramGift extends WalletTransactionPeer {
         public static final int constructor = -193817447;
         public boolean own_profile;
@@ -1454,7 +1174,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerUser extends WalletTransactionPeer {
         public static final int constructor = -722833299;
 
@@ -1481,40 +1201,7 @@ public class TL_wallet {
         }
     }
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static class walletUserAddress extends TLObject {
-        public static final int constructor = -25628980;
-        public String address;
-        public byte[] public_key;
-        public long user_id;
-
-        public static walletUserAddress TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (walletUserAddress) TLObject.TLdeserialize((Class<walletUserAddress>) walletUserAddress.class, -25628980 != i ? null : new walletUserAddress(), inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            if (TLObject.hasFlag(inputSerializedData.readInt32(z), 1)) {
-                this.user_id = inputSerializedData.readInt64(z);
-            }
-            this.address = inputSerializedData.readString(z);
-            this.public_key = inputSerializedData.readByteArray(z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(0, 1, this.user_id != 0);
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeInt64(this.user_id);
-            }
-            outputSerializedData.writeString(this.address);
-            outputSerializedData.writeByteArray(this.public_key);
-        }
-    }
-
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
     public static class walletTransactionPeerUnsupported extends WalletTransactionPeer {
         public static final int constructor = 1921772890;
 

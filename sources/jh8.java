@@ -1,51 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class jh8 extends c4 {
-    public static final Parcelable.Creator<jh8> CREATOR = new wrg(7);
-    public final int a;
-    public final Float b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class jh8 extends kf9 {
+    public final Paint i3;
+    public final Paint j3;
+    public boolean k3;
+    public boolean l3;
+    public final sn m3;
+    public final sn n3;
 
-    public jh8(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
+    public jh8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        Paint paint2 = new Paint(1);
+        this.j3 = paint2;
+        this.m3 = new sn(this);
+        this.n3 = new sn(this);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+    }
+
+    @Override // kf9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int f = (int) (this.m3.f(false, this.k3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint = this.i3;
+        paint.setAlpha(f);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(8.0f), paint);
+        int f2 = (int) (this.n3.f(false, this.l3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint2 = this.j3;
+        paint2.setAlpha(f2);
+        canvas.save();
+        canvas.translate(0.0f, getHeight() - nm.M(8.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(8.0f), paint2);
+        canvas.restore();
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        boolean canScrollVertically = canScrollVertically(-1);
+        boolean canScrollVertically2 = canScrollVertically(1);
+        if (canScrollVertically == this.k3 && canScrollVertically2 == this.l3) {
+            return;
         }
-        t2h.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
-        this.b = f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jh8)) {
-            return false;
-        }
-        jh8 jh8Var = (jh8) obj;
-        return this.a == jh8Var.a && m1h.a(this.b, jh8Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.e(parcel, 3, this.b);
-        s4h.s(parcel, r);
+        this.k3 = canScrollVertically;
+        this.l3 = canScrollVertically2;
+        invalidate();
     }
 }

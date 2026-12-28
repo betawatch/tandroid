@@ -1,126 +1,152 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ TLObject h;
+public final /* synthetic */ class kh1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ wie d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Context f;
+    public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
 
-    public /* synthetic */ kh1(lh1 lh1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, uec uecVar, boolean z2) {
-        this.e = lh1Var;
-        this.f = str;
-        this.h = tLObject;
-        this.d = i;
-        this.b = z;
-        this.n = tL_error;
-        this.r = uecVar;
-        this.c = z2;
+    public /* synthetic */ kh1(int i, dz0 dz0Var, wie wieVar, LinearLayout linearLayout, long j, Context context, qxb qxbVar) {
+        this.b = i;
+        this.c = dz0Var;
+        this.d = wieVar;
+        this.n = linearLayout;
+        this.e = j;
+        this.f = context;
+        this.h = qxbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        long j;
         byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        TLObject tLObject = this.h;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
+        Object obj = this.n;
+        Object obj2 = this.c;
+        Object obj3 = this.h;
         switch (b) {
             case 0:
-                lh1 lh1Var = (lh1) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                uec uecVar = (uec) obj;
-                th1 th1Var = lh1Var.a;
-                ArrayList arrayList = th1Var.x;
-                ArrayList arrayList2 = th1Var.w;
-                arrayList.remove((String) serializable);
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                int i2 = this.d;
-                boolean z2 = this.b;
-                uec uecVar2 = null;
-                if (z) {
-                    th1Var.v0(i2, z2, false);
+                qxb qxbVar = (qxb) obj3;
+                dz0 dz0Var = (dz0) obj2;
+                cf7 cf7Var = (cf7) obj;
+                if (!qxbVar.revoked) {
+                    cf7Var.run();
+                    break;
                 } else {
-                    boolean z3 = this.c;
-                    if (tL_error == null || !"USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
-                        th1Var.w0(uecVar, z3, true);
-                    } else {
-                        uecVar.active = z2;
-                        th1Var.v0(i2, z2, false);
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, th1Var.getResourceProvider(), th1Var.getParentActivity());
-                        String M0 = oo6.M0(2131743121, null);
-                        df dfVar = alertDialog$Builder.a;
-                        dfVar.V = M0;
-                        dfVar.X = oo6.M0(2131743122, null);
-                        alertDialog$Builder.j(oo6.M0(2131747396, null), new vi((Object) lh1Var, (Object) uecVar, z3, (byte) 4));
-                        alertDialog$Builder.o();
-                    }
-                }
-                i = ((e) th1Var).currentAccount;
-                TLRPC.User b2 = wp7.w1(i).b2(Long.valueOf(th1Var.n0()));
-                th1Var.getMessagesController().P5(uecVar.username, b2, uecVar.active);
-                if (th1Var.y != 0 && arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj4 = arrayList2.get(i3);
-                        i3++;
-                        if (((uec) obj4).active) {
-                            break;
-                        }
-                    }
-                    int size2 = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size2) {
-                            Object obj5 = arrayList2.get(i4);
-                            i4++;
-                            uec uecVar3 = (uec) obj5;
-                            if (uecVar3.editable) {
-                                uecVar2 = uecVar3;
-                            }
-                        }
-                    }
-                    if (uecVar2 != null) {
-                        th1Var.w0(uecVar2, true, false);
-                        th1Var.getMessagesController().P5(uecVar2.username, b2, uecVar2.active);
+                    int i = this.b;
+                    qzc b2 = gj7.w1(i).b2(Long.valueOf(qxbVar.bot_id));
+                    if (b2 != null) {
+                        gj7.w1(i).k3(b2, 0, true, new lh1(dz0Var, this.f, i, this.e, this.d, (byte) 0));
                         break;
                     }
                 }
                 break;
+            case 1:
+                dz0 dz0Var2 = (dz0) obj2;
+                LinearLayout linearLayout = (LinearLayout) obj;
+                qxb qxbVar2 = (qxb) obj3;
+                int i2 = this.b;
+                bv0 g = bv0.g(i2);
+                g.n();
+                g.o();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = g.j;
+                if (arrayList2 != null) {
+                    arrayList.addAll(arrayList2);
+                }
+                ArrayList arrayList3 = g.l;
+                if (arrayList3 != null) {
+                    arrayList.addAll(arrayList3);
+                }
+                arrayList.add(0, b6f.h(i2).f());
+                ViewGroup viewGroup = dz0Var2.b;
+                wie wieVar = this.d;
+                g16 g16Var = new g16(viewGroup, wieVar, linearLayout, false, false, true);
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    int i4 = i3 + 1;
+                    TLObject tLObject = (TLObject) arrayList.get(i3);
+                    if (tLObject instanceof qzc) {
+                        j = ((qzc) tLObject).id;
+                    } else {
+                        if (tLObject instanceof tub) {
+                            tub tubVar = (tub) tLObject;
+                            if (pe2.V(tubVar)) {
+                                j = -tubVar.id;
+                            }
+                        }
+                        i3 = i4;
+                    }
+                    wie wieVar2 = wieVar;
+                    qxb qxbVar3 = qxbVar2;
+                    wieVar = wieVar2;
+                    g16Var.f(tLObject, j == this.e, new tf(i2, j, dz0Var2, qxbVar3, wieVar2, this.f));
+                    qxbVar2 = qxbVar3;
+                    i3 = i4;
+                }
+                g16Var.t = false;
+                g16Var.s = (short) 0;
+                g16Var.Y(5);
+                g16Var.d0(nm.M(24.0f), 0.0f);
+                g16Var.c0();
+                break;
             default:
-                xoa xoaVar = (xoa) obj3;
-                ms7 messagesStorage = xoaVar.getMessagesStorage();
-                boolean z4 = this.b;
-                messagesStorage.o1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                an.h3(new mz7(xoaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                gd7 gd7Var = (gd7) obj3;
+                d8f d8fVar = (d8f) obj;
+                if (((yv1) obj2) != null && gd7Var.q1.h0) {
+                    int i5 = this.b;
+                    if (!gj7.w1(i5).B2()) {
+                        o5b v = o5b.v(i5, false);
+                        uk m = v.e ? uk.m(v.m()) : null;
+                        if (!gd7Var.l1 && (m == null || m.b < gd7Var.u1.b)) {
+                            long a = gd7Var.u1.a();
+                            long j2 = this.e;
+                            new h7b(this.f, this.d, a, 13, kt4.h(i5, j2), null, j2).show();
+                            break;
+                        } else {
+                            d8fVar.a(new hd7(gd7Var.u1, gd7Var.v1));
+                            gd7Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        jog.b(i5);
+                        break;
+                    }
+                }
                 break;
         }
     }
 
-    public /* synthetic */ kh1(xoa xoaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = xoaVar;
-        this.f = arrayList;
-        this.b = z;
-        this.c = z2;
-        this.h = message;
-        this.n = arrayList2;
-        this.r = arrayList3;
-        this.d = i;
+    public /* synthetic */ kh1(gd7 gd7Var, yv1 yv1Var, int i, Context context, wie wieVar, long j, d8f d8fVar) {
+        this.h = gd7Var;
+        this.c = yv1Var;
+        this.b = i;
+        this.f = context;
+        this.d = wieVar;
+        this.e = j;
+        this.n = d8fVar;
+    }
+
+    public /* synthetic */ kh1(qxb qxbVar, int i, dz0 dz0Var, Context context, long j, wie wieVar, cf7 cf7Var) {
+        this.h = qxbVar;
+        this.b = i;
+        this.c = dz0Var;
+        this.f = context;
+        this.e = j;
+        this.d = wieVar;
+        this.n = cf7Var;
     }
 }

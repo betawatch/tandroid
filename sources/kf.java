@@ -1,160 +1,104 @@
 // default package
 
-import android.R;
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class kf extends df {
-    public static final int[] y1 = {R.attr.windowEnterAnimation, R.attr.windowExitAnimation};
-    public int o1;
-    public int p1;
-    public FrameLayout q1;
-    public View r1;
-    public View s1;
-    public DialogInterface.OnShowListener t1;
-    public DialogInterface.OnDismissListener u1;
-    public boolean v1;
-    public short w1;
-    public final b1 x1;
+public final /* synthetic */ class kf implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
 
-    public kf(int i, bqd bqdVar, Context context) {
-        super(i, bqdVar, context);
-        this.v1 = false;
-        this.w1 = (short) 0;
-        this.x1 = new b1(this, (byte) 13);
+    public /* synthetic */ kf(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
-    public static Activity t(Context context) {
-        if (context instanceof Activity) {
-            return (Activity) context;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((ni2) view).c(z, true);
+                break;
+            case 1:
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((ni2) view).c(z2, true);
+                break;
+            case 2:
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((ni2) view).c(z3, true);
+                break;
+            case 3:
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((ni2) view).c(z4, true);
+                break;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((ni2) view).c(z5, true);
+                break;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((ni2) view).c(z6, true);
+                break;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((ni2) view).c(z7, true);
+                break;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((ni2) view).c(z8, true);
+                break;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((ni2) view).c(z9, true);
+                break;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((ni2) view).c(z10, true);
+                break;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((ni2) view).c(z11, true);
+                break;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((ni2) view).c(z12, true);
+                    break;
+                }
+                break;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((ni2) view).c(z13, true);
+                break;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((ni2) view).c(z14, true);
+                    break;
+                }
+                break;
+            default:
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((ni2) view).c(z15, true);
+                break;
         }
-        if (context instanceof ContextThemeWrapper) {
-            return t(((ContextThemeWrapper) context).getBaseContext());
-        }
-        return null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0054  */
-    @Override // df, android.app.Dialog, android.content.DialogInterface
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dismiss() {
-        Animation animation;
-        if (!isShowing() || this.v1) {
-            return;
-        }
-        this.v1 = true;
-        an.r(this.x1);
-        if (this.q1.getVisibility() != 0) {
-            u().removeView(this.q1);
-            return;
-        }
-        int i = this.p1;
-        if (i != 0 && i != -1) {
-            try {
-                animation = AnimationUtils.loadAnimation(getContext(), i);
-            } catch (Resources.NotFoundException e) {
-                lk4.g(e, true);
-            }
-            this.r1.clearAnimation();
-            if (animation == null) {
-                animation.setAnimationListener(new hf(this, (byte) 0));
-                this.r1.startAnimation(animation);
-            } else {
-                this.r1.animate().cancel();
-                this.r1.animate().setDuration(300L).alpha(0.0f).start();
-            }
-            this.s1.animate().setListener(null).cancel();
-            this.s1.animate().setDuration(300L).alpha(0.0f).setListener(new gf(this, (byte) 1)).start();
-        }
-        animation = null;
-        this.r1.clearAnimation();
-        if (animation == null) {
-        }
-        this.s1.animate().setListener(null).cancel();
-        this.s1.animate().setDuration(300L).alpha(0.0f).setListener(new gf(this, (byte) 1)).start();
-    }
-
-    @Override // df, android.app.Dialog
-    public final boolean isShowing() {
-        return (u().indexOfChild(this.q1) == -1 || this.v1) ? false : true;
-    }
-
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    @Override // df
-    public final void r(long j) {
-        if (isShowing()) {
-            return;
-        }
-        this.w1 = (int) j;
-        show();
-    }
-
-    @Override // android.app.Dialog
-    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
-        this.u1 = onDismissListener;
-    }
-
-    @Override // android.app.Dialog
-    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
-        this.t1 = onShowListener;
-    }
-
-    @Override // df, android.app.Dialog
-    public final void show() {
-        TypedValue typedValue = new TypedValue();
-        getContext().getTheme().resolveAttribute(R.attr.windowAnimationStyle, typedValue, true);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, y1);
-        this.o1 = obtainStyledAttributes.getResourceId(0, -1);
-        this.p1 = obtainStyledAttributes.getResourceId(1, -1);
-        obtainStyledAttributes.recycle();
-        this.n0 = true;
-        View g = g(false);
-        this.r1 = g;
-        g.setClickable(true);
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        frameLayout.setOnClickListener(new j1(this, (byte) 9));
-        View view = new View(getContext());
-        this.s1 = view;
-        view.setBackgroundColor(fqd.q1(attributes.dimAmount, -16777216));
-        frameLayout.addView(this.s1, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        frameLayout2.addView(this.r1, new FrameLayout.LayoutParams(-1, -2, 17));
-        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
-        this.q1 = frameLayout;
-        u().addView(this.q1);
-        FrameLayout frameLayout3 = this.q1;
-        WeakHashMap weakHashMap = dme.a;
-        tle.c(frameLayout3);
-        vle.i(this.q1, new ff(frameLayout2, (byte) 0));
-        this.q1.setVisibility(4);
-        long j = this.w1;
-        b1 b1Var = this.x1;
-        if (j == 0) {
-            b1Var.run();
-        } else {
-            an.i3(b1Var, j);
-        }
-    }
-
-    public final ViewGroup u() {
-        return (ViewGroup) t(getContext()).getWindow().getDecorView();
     }
 }

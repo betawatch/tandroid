@@ -1,30 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class nka extends pn9 implements tob {
-    public final /* synthetic */ ela i3;
-    public final /* synthetic */ ela j3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nka implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pv0 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nka(ela elaVar, Context context, ta3 ta3Var) {
-        super(context, ta3Var);
-        this.j3 = elaVar;
-        this.i3 = elaVar;
+    public /* synthetic */ nka(pv0 pv0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = pv0Var;
+        this.c = document;
     }
 
-    @Override // tob
-    public final void b(int[] iArr) {
-        iArr[0] = an.M(this.i3.e);
-        iArr[1] = getMeasuredHeight();
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.j3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        pv0 pv0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                pv0Var.a(str, document);
+                break;
+            default:
+                pv0Var.a(str, document);
+                break;
+        }
     }
 }

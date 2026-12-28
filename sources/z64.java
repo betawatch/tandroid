@@ -1,39 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.animation.TimeInterpolator;
+import android.app.Activity;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class z64 extends ImageView {
-    public final /* synthetic */ i94 a;
+public final class z64 extends FrameLayout {
+    public final y64 a;
+    public final TransitionSet b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z64(i94 i94Var, Context context) {
-        super(context);
-        this.a = i94Var;
+    public z64(Activity activity) {
+        super(activity);
+        this.c = false;
+        setWillNotDraw(false);
+        y64 y64Var = new y64(activity);
+        this.a = y64Var;
+        addView(y64Var, nqh.e(52, 52, 5));
+        TransitionSet transitionSet = new TransitionSet();
+        this.b = transitionSet;
+        transitionSet.setOrdering(0);
+        transitionSet.addTransition(new z5((byte) 1));
+        transitionSet.setDuration(500L);
+        transitionSet.setInterpolator((TimeInterpolator) h63.f);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        j84 j84Var;
-        int action = motionEvent.getAction();
-        i94 i94Var = this.a;
-        if (action == 0) {
-            i94Var.T1 = true;
-            i94Var.U1 = false;
-            an.i3(new e53((Object) i94Var, q28.U5, (byte) 6), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            i94Var.T1 = false;
-            if (!i94Var.U1 && (j84Var = i94Var.x1) != null && j84Var.l()) {
-                try {
-                    i94Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
+    public final void a(View.OnClickListener onClickListener, boolean z) {
+        if (this.c) {
+            return;
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+        this.c = true;
+        if (z) {
+            TransitionManager.beginDelayedTransition(this, this.b);
+        }
+        y64 y64Var = this.a;
+        y64Var.w = yv7.d4;
+        y64Var.n = -1;
+        y64Var.s = 0;
+        y64Var.r = nm.M(8.0f);
+        ViewGroup.LayoutParams layoutParams = y64Var.getLayoutParams();
+        layoutParams.width = -1;
+        y64Var.setLayoutParams(layoutParams);
+        nm.i3(new b04(this, onClickListener, (byte) 9), 500L);
+    }
+
+    public y64 getEndCloseView() {
+        return this.a;
     }
 }

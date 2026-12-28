@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wfg implements f68 {
-    public static final wfg a = new wfg();
+public abstract class wfg {
+    public static final lv2 a = new lv2("NO_THREAD_ELEMENTS", (byte) 3);
+    public static final to2 b = new to2(6);
+    public static final to2 c = new to2(7);
+    public static final to2 d = new to2(8);
 
-    static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)));
+    public static final void a(hz2 hz2Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof gme)) {
+                hz2Var.fold(null, c).getClass();
+                wte.g();
+                return;
+            }
+            dz2[] dz2VarArr = ((gme) obj).b;
+            int length = dz2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            dz2 dz2Var = dz2VarArr[length];
+            throw null;
+        }
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final Object b(hz2 hz2Var) {
+        Object fold = hz2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(hz2 hz2Var, Object obj) {
+        if (obj == null) {
+            obj = b(hz2Var);
         }
-        throw null;
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return hz2Var.fold(new gme(((Number) obj).intValue(), hz2Var), d);
+        }
+        wte.g();
+        return null;
     }
 }

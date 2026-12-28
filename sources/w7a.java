@@ -1,66 +1,95 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class w7a implements va5, fo0 {
-    public final RenderNode a;
-    public final uj9 b;
-    public boolean c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class w7a {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final axe[] c;
+    public final sz4 d;
 
-    public w7a(uj9 uj9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = uj9Var;
-        float max = Math.max(0.0f, ((((an.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
-    }
-
-    public final void a(int i, int i2) {
-        if (this.c || i <= 0 || i2 <= 0 || !da5.f().a) {
-            return;
-        }
-        int i3 = (i + 4) / 5;
-        int i4 = (i2 + 4) / 5;
-        this.a.setPosition(0, 0, i3, i4);
-        this.c = true;
-        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-        try {
-            beginRecording.scale(0.2f, 0.2f);
-            this.b.b(beginRecording);
-        } finally {
-            this.a.endRecording();
-            this.c = false;
+    public w7a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new axe[list.size()];
+                sz4 sz4Var = new sz4(new uce((Object) this, (byte) 17));
+                this.d = sz4Var;
+                sz4Var.o(3);
+                break;
+            default:
+                this.b = list;
+                this.c = new axe[list.size()];
+                this.d = new sz4(new tb9((Object) this, (byte) 28));
+                break;
         }
     }
 
-    @Override // fo0
-    public final eo0 b() {
-        return new v7a(this);
-    }
-
-    @Override // va5
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (da5.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
+    public final void a(long j, z68 z68Var) {
+        if (z68Var.a() >= 9) {
+            int m = z68Var.m();
+            int m2 = z68Var.m();
+            int A = z68Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, z68Var);
+            }
         }
-        canvas.restore();
     }
 
-    @Override // fo0
-    public final void c(eo0 eo0Var) {
+    public final void b(yb4 yb4Var, o1f o1fVar) {
+        byte b = this.a;
+        List list = this.b;
+        axe[] axeVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < axeVarArr.length; i++) {
+                    o1fVar.a();
+                    o1fVar.b();
+                    axe X0 = yb4Var.X0(o1fVar.d, 3);
+                    dt4 dt4Var = (dt4) list.get(i);
+                    String str = dt4Var.t;
+                    evh.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = dt4Var.a;
+                    if (str2 == null) {
+                        o1fVar.b();
+                        str2 = o1fVar.e;
+                    }
+                    ct4 ct4Var = new ct4();
+                    ct4Var.a = str2;
+                    ct4Var.r = sm7.n("video/mp2t");
+                    ct4Var.s = sm7.n(str);
+                    ct4Var.e = dt4Var.e;
+                    ct4Var.d = dt4Var.d;
+                    ct4Var.S = dt4Var.T;
+                    ct4Var.v = dt4Var.w;
+                    emb.u(ct4Var, X0);
+                    axeVarArr[i] = X0;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < axeVarArr.length; i2++) {
+                    o1fVar.a();
+                    o1fVar.b();
+                    axe X02 = yb4Var.X0(o1fVar.d, 3);
+                    dt4 dt4Var2 = (dt4) list.get(i2);
+                    String str3 = dt4Var2.t;
+                    evh.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    ct4 ct4Var2 = new ct4();
+                    o1fVar.b();
+                    ct4Var2.a = o1fVar.e;
+                    ct4Var2.r = sm7.n("video/mp2t");
+                    ct4Var2.s = sm7.n(str3);
+                    ct4Var2.e = dt4Var2.e;
+                    ct4Var2.d = dt4Var2.d;
+                    ct4Var2.S = dt4Var2.T;
+                    ct4Var2.v = dt4Var2.w;
+                    emb.u(ct4Var2, X02);
+                    axeVarArr[i2] = X02;
+                }
+                break;
+        }
     }
 }

@@ -1,105 +1,83 @@
 // default package
 
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import java.security.SecureRandom;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lg5 implements xfe {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class lg5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public Shader g;
+    public final byte i;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    public /* synthetic */ lg5(ug5 ug5Var, bg5 bg5Var, spc spcVar, TL_wallet.tonConnectRequest tonconnectrequest, String str, byte[] bArr, long j, int i) {
-        this.d = ug5Var;
-        this.e = bg5Var;
-        this.f = spcVar;
-        this.g = tonconnectrequest;
-        this.h = str;
-        this.i = bArr;
-        this.c = j;
-        this.b = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lg5(int i) {
+        this.i = i;
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ug5 ug5Var = (ug5) this.d;
-                bg5 bg5Var = (bg5) this.e;
-                spc spcVar = (spc) this.f;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) this.g;
-                String str = (String) this.h;
-                byte[] bArr = (byte[]) this.i;
-                long j = this.c;
-                int i = this.b;
-                qe5 qe5Var = (qe5) obj;
-                String str2 = (String) obj2;
-                ug5Var.getClass();
-                if (qe5Var != null && str2 == null) {
-                    qe5 b = qe5Var.b();
-                    Utilities.e.b(new uu0(ug5Var, spcVar, tonconnectrequest, b, str, bArr, new ui2(b, bg5Var, (byte) 25), j, i));
-                    break;
-                } else {
-                    ug5Var.h = false;
-                    if (str2 == null) {
-                        str2 = "Recovery phrase is unavailable";
-                    }
-                    bg5Var.a(null, str2);
-                    break;
-                }
-            default:
-                hdb hdbVar = (hdb) this.d;
-                uab uabVar = (uab) this.e;
-                c cVar = (c) this.f;
-                int i2 = this.b;
-                long j2 = this.c;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.g;
-                jt2 jt2Var = (jt2) this.h;
-                xm7 xm7Var = (xm7) this.i;
-                inc incVar = (inc) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (incVar != null) {
-                    if (cVar.C() >= incVar.amount) {
-                        cVar.j(wp7.w1(i2).b2(Long.valueOf(j2)), cVar.g(tL_starGiftUnique), incVar, new qt9(hdbVar, uabVar, (byte) 16), new zi1(hdbVar, jt2Var, tL_starGiftUnique, xm7Var, i2, j2));
-                        break;
-                    } else {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hdbVar.K0, hdbVar.getContext());
-                        alertDialog$Builder.a.V = oo6.M0(2131742508, null);
-                        alertDialog$Builder.a.X = oo6.V(null, null, 2131742507, c.t(incVar.amount, false));
-                        alertDialog$Builder.g(oo6.M0(2131742506, null), null);
-                        alertDialog$Builder.j(oo6.M0(2131742350, null), new qi(hdbVar, i2, (byte) 22));
-                        alertDialog$Builder.o();
-                        uabVar.run();
-                        break;
-                    }
-                } else {
-                    hdbVar.U0().g0(tL_error, false);
-                    uabVar.run();
-                    break;
-                }
+    public final void a() {
+        byte b = this.i;
+        if (mg5.d1(b)) {
+            this.a = ss6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.b = 1.0f;
+        } else if (b == 1) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = ss6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = ss6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+        } else {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = h50.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom2.nextInt(100) / 100.0f;
         }
     }
 
-    public /* synthetic */ lg5(hdb hdbVar, uab uabVar, c cVar, int i, long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, jt2 jt2Var, xm7 xm7Var) {
-        this.d = hdbVar;
-        this.e = uabVar;
-        this.f = cVar;
-        this.b = i;
-        this.c = j;
-        this.g = tL_starGiftUnique;
-        this.h = jt2Var;
-        this.i = xm7Var;
+    public final void b(int i, int i2, int i3, long j, float f) {
+        if (this.g == null) {
+            return;
+        }
+        float f2 = this.e;
+        if (f2 == 0.0f || this.f >= f2) {
+            this.e = Utilities.b.nextInt(yv7.d3) + 1500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                a();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            a();
+        }
+        float f3 = j;
+        float f4 = 1.0f;
+        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
+        this.f = f5;
+        float f6 = this.e;
+        if (f5 > f6) {
+            this.f = f6;
+            f5 = f6;
+        }
+        float interpolation = h63.g.getInterpolation(f5 / f6);
+        float f7 = i3;
+        float f8 = this.c;
+        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
+        float f10 = this.d;
+        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
+        byte b = this.i;
+        if (!mg5.d1(b)) {
+            f4 = b == 1 ? 4.0f : 2.5f;
+        }
+        float M = (nm.M(122.0f) / 400.0f) * f4;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f9, f11);
+        matrix.postScale(M, M, f9 + 200.0f, f11 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 }

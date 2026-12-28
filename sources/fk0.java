@@ -1,27 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fk0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hk0 b;
+public final class fk0 {
+    public int a;
+    public int b;
+    public String c;
 
-    public /* synthetic */ fk0(hk0 hk0Var, byte b) {
-        this.a = b;
-        this.b = hk0Var;
+    public static g1 a() {
+        g1 g1Var = new g1();
+        g1Var.b = 0;
+        g1Var.c = "";
+        return g1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hk0 hk0Var = this.b;
-        switch (b) {
-            case 0:
-                hk0Var.a(null, false);
-                break;
-            default:
-                hk0Var.b(true);
-                break;
-        }
+    public final String toString() {
+        int i = this.a;
+        int i2 = djg.a;
+        wkg wkgVar = odg.c;
+        Integer valueOf = Integer.valueOf(i);
+        return ss6.p("Response Code: ", (!wkgVar.containsKey(valueOf) ? odg.b : (odg) wkgVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

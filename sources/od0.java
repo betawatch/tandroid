@@ -1,131 +1,265 @@
 // default package
 
-import java.util.Locale;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class od0 {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final String e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class od0 extends cg0 {
+    public final /* synthetic */ byte K;
+    public final /* synthetic */ Object L;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public od0(int i, int i2, int i3, int i4, String str) {
-        this.a = i;
-        this.e = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public od0(hx0 hx0Var, Context context) {
+        super(context);
+        this.K = (byte) 1;
+        this.L = hx0Var;
+        this.a = new tm(this, this, (byte) 1);
     }
 
-    public static String a(int i, int i2, int i3, boolean z) {
-        StringBuilder l = uwb.l(i, "av01.", ".");
-        Object[] objArr = {Integer.valueOf(i2)};
-        String str = ufe.a;
-        Locale locale = Locale.US;
-        l.append(String.format(locale, "%02d", objArr));
-        l.append(z ? "H" : "M");
-        l.append(".");
-        l.append(String.format(locale, "%02d", Integer.valueOf(i3)));
-        return l.toString();
-    }
-
-    public static od0 b(byte[] bArr) {
-        try {
-            wg1 wg1Var = new wg1(bArr.length, bArr);
-            wg1Var.m();
-            int f = wg1Var.f(7);
-            if (f != 1) {
-                flf.g("Av1Config", "Unsupported av1C version: " + f);
-                return null;
-            }
-            int f2 = wg1Var.f(3);
-            int f3 = wg1Var.f(5);
-            boolean e = wg1Var.e();
-            int i = wg1Var.e() ? wg1Var.e() ? 12 : 10 : 8;
-            wg1Var.n(13);
-            String a = a(f2, f3, i, e);
-            if (wg1Var.b() <= 0) {
-                return new od0(i, a);
-            }
-            wg1Var.m();
-            int f4 = wg1Var.f(4);
-            if (f4 != 1) {
-                flf.f("Av1Config", "Unsupported obu_type: " + f4);
-                return new od0(i, a);
-            }
-            if (wg1Var.e()) {
-                flf.f("Av1Config", "Unsupported obu_extension_flag");
-                return new od0(i, a);
-            }
-            boolean e2 = wg1Var.e();
-            wg1Var.m();
-            if (e2 && wg1Var.f(8) > 127) {
-                flf.f("Av1Config", "Excessive obu_size");
-                return new od0(i, a);
-            }
-            int f5 = wg1Var.f(3);
-            wg1Var.m();
-            if (wg1Var.e()) {
-                flf.f("Av1Config", "Unsupported reduced_still_picture_header");
-                return new od0(i, a);
-            }
-            if (wg1Var.e()) {
-                flf.f("Av1Config", "Unsupported timing_info_present_flag");
-                return new od0(i, a);
-            }
-            if (wg1Var.e()) {
-                flf.f("Av1Config", "Unsupported initial_display_delay_present_flag");
-                return new od0(i, a);
-            }
-            int f6 = wg1Var.f(5);
-            boolean z = false;
-            for (int i2 = 0; i2 <= f6; i2++) {
-                wg1Var.n(12);
-                if (wg1Var.f(5) > 7) {
-                    wg1Var.m();
-                }
-            }
-            int f7 = wg1Var.f(4);
-            int f8 = wg1Var.f(4);
-            wg1Var.n(f7 + 1);
-            wg1Var.n(f8 + 1);
-            if (wg1Var.e()) {
-                wg1Var.n(7);
-            }
-            wg1Var.n(7);
-            boolean e3 = wg1Var.e();
-            if (e3) {
-                wg1Var.n(2);
-            }
-            if ((wg1Var.e() ? 2 : wg1Var.f(1)) > 0 && !wg1Var.e()) {
-                wg1Var.n(1);
-            }
-            if (e3) {
-                wg1Var.n(3);
-            }
-            wg1Var.n(3);
-            boolean e4 = wg1Var.e();
-            if (f5 == 2 && e4) {
-                wg1Var.m();
-            }
-            if (f5 != 1 && wg1Var.e()) {
-                z = true;
-            }
-            if (!wg1Var.e()) {
-                return new od0(i, a);
-            }
-            int f9 = wg1Var.f(8);
-            int f10 = wg1Var.f(8);
-            return new od0(i, kq2.i(f9), ((z || f9 != 1 || f10 != 13 || wg1Var.f(8) != 0) ? wg1Var.f(1) : 1) == 1 ? 1 : 2, kq2.j(f10), a);
-        } catch (RuntimeException e5) {
-            throw wd8.a("Error parsing AV1 config", e5);
+    @Override // cg0
+    public final ImageReceiver d() {
+        switch (this.K) {
+            case 6:
+                return new tm(this, this, (byte) 3);
+            default:
+                return super.d();
         }
     }
 
-    public od0(int i, String str) {
-        this(i, -1, -1, -1, str);
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.K;
+        Object obj = this.L;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((pd0) obj).invalidate();
+                break;
+            case 1:
+            case 6:
+            default:
+                super.invalidate();
+                break;
+            case 2:
+                t91 t91Var = ((uj1) obj).f;
+                if (t91Var != null) {
+                    t91Var.invalidate();
+                }
+                super.invalidate();
+                break;
+            case 3:
+                t91 t91Var2 = ((ab2) obj).f;
+                if (t91Var2 != null) {
+                    t91Var2.invalidate();
+                }
+                super.invalidate();
+                break;
+            case 4:
+                if (!ep5.b(this)) {
+                    super.invalidate();
+                    ((n24) obj).f();
+                    break;
+                }
+                break;
+            case 5:
+                t91 t91Var3 = ((nj5) obj).e;
+                if (t91Var3 != null) {
+                    t91Var3.invalidate();
+                }
+                super.invalidate();
+                break;
+            case 7:
+                t91 t91Var4 = ((bn6) obj).h;
+                if (t91Var4 != null) {
+                    t91Var4.invalidate();
+                }
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.K;
+        Object obj = this.L;
+        switch (b) {
+            case 1:
+                if (!((hx0) obj).w) {
+                    if (this.a.s() != null) {
+                        this.a.g0(0.0f, 0.0f, getWidth(), (getWidth() / r2.getIntrinsicWidth()) * r2.getIntrinsicHeight());
+                        this.a.g(canvas);
+                        break;
+                    }
+                } else {
+                    super.onDraw(canvas);
+                    break;
+                }
+                break;
+            case 8:
+                if (this.a.U0) {
+                    RectF rectF = nm.P;
+                    rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                    ((ye8) obj).a(1.0f, canvas, rectF, true);
+                }
+                super.onDraw(canvas);
+                break;
+            case 9:
+                hna hnaVar = (hna) obj;
+                od0 od0Var = hnaVar.b;
+                float f = od0Var.getImageReceiver().A() ? 1.0f - od0Var.getImageReceiver().l1 : 1.0f;
+                hnaVar.d.setAlpha(f);
+                hnaVar.a.setAlpha(f);
+                super.onDraw(canvas);
+                break;
+            case 10:
+                y5f y5fVar = (y5f) obj;
+                q92 q92Var = y5fVar.a0;
+                if (!y5fVar.J) {
+                    super.onDraw(canvas);
+                    break;
+                } else {
+                    q92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                    teb.h(y5fVar.b0, canvas, this.a, q92Var);
+                    break;
+                }
+            case 11:
+                super.onDraw(canvas);
+                tsf tsfVar = (tsf) obj;
+                usf usfVar = tsfVar.s;
+                Object obj2 = tsfVar.h;
+                if ((obj2 instanceof qtf) || (obj2 instanceof rtf)) {
+                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, usfVar.n);
+                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), usfVar.n);
+                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), usfVar.n);
+                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, usfVar.n);
+                }
+                if (tsfVar.e) {
+                    usfVar.r.setColor(aje.Z);
+                    int measuredWidth = getMeasuredWidth() / 2;
+                    int measuredHeight = getMeasuredHeight() / 2;
+                    canvas.drawCircle(measuredWidth, measuredHeight, nm.M(20.0f), usfVar.r);
+                    Drawable drawable = usfVar.w;
+                    drawable.setBounds(mq1.z(2, measuredWidth, drawable), mq1.y(2, measuredHeight, usfVar.w), mq1.w(2, measuredWidth, usfVar.w), mq1.j(2, measuredHeight, usfVar.w));
+                    usfVar.w.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.K) {
+            case 6:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(240.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.K) {
+            case 10:
+                if (!((y5f) this.L).a0.a(this, motionEvent)) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // cg0, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.K) {
+            case 6:
+                return drawable == ((pj6) this.L).n || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ od0(byte b, Context context, Object obj) {
+        super(context);
+        this.K = b;
+        this.L = obj;
+    }
+
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        switch (this.K) {
+            case 0:
+                super.invalidate(rect);
+                ((pd0) this.L).invalidate();
+                break;
+            default:
+                super.invalidate(rect);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.K;
+        Object obj = this.L;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((pd0) obj).invalidate();
+                break;
+            case 1:
+            case 6:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 2:
+                t91 t91Var = ((uj1) obj).f;
+                if (t91Var != null) {
+                    t91Var.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 3:
+                t91 t91Var2 = ((ab2) obj).f;
+                if (t91Var2 != null) {
+                    t91Var2.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 4:
+                if (!ep5.b(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            case 5:
+                t91 t91Var3 = ((nj5) obj).e;
+                if (t91Var3 != null) {
+                    t91Var3.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 7:
+                t91 t91Var4 = ((bn6) obj).h;
+                if (t91Var4 != null) {
+                    t91Var4.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                break;
+        }
     }
 }

@@ -2,42 +2,37 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l7c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int backdrop_id;
-    public int center_color;
-    public int edge_color;
-    public String name;
-    public int pattern_color;
-    public int text_color;
+public final class l7c extends j7c {
+    public byte[] file_hash;
+    public long id;
+    public String md5_checksum;
+    public int parts;
+    public byte[] secret;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "shareThemeBackdropOption";
+        return "inputSecureFileUploaded";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.backdrop_id = inputSerializedData.readInt32(z);
-        this.name = inputSerializedData.readString(z);
-        this.center_color = inputSerializedData.readInt32(z);
-        this.edge_color = inputSerializedData.readInt32(z);
-        this.pattern_color = inputSerializedData.readInt32(z);
-        this.text_color = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.parts = inputSerializedData.readInt32(z);
+        this.md5_checksum = inputSerializedData.readString(z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.secret = inputSerializedData.readByteArray(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1170331218);
-        outputSerializedData.writeInt32(this.backdrop_id);
-        outputSerializedData.writeString(this.name);
-        outputSerializedData.writeInt32(this.center_color);
-        outputSerializedData.writeInt32(this.edge_color);
-        outputSerializedData.writeInt32(this.pattern_color);
-        outputSerializedData.writeInt32(this.text_color);
+        outputSerializedData.writeInt32(859091184);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(this.parts);
+        outputSerializedData.writeString(this.md5_checksum);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeByteArray(this.secret);
     }
 }

@@ -1,61 +1,156 @@
 // default package
 
-import android.view.View;
-import android.widget.Toast;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zsa implements View.OnClickListener {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zsa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jta b;
+    public final /* synthetic */ eta b;
 
-    public /* synthetic */ zsa(jta jtaVar, byte b) {
+    public /* synthetic */ zsa(eta etaVar, byte b) {
         this.a = b;
-        this.b = jtaVar;
+        this.b = etaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jta jtaVar = this.b;
+        byte b2 = 1;
+        eta etaVar = this.b;
         switch (b) {
             case 0:
-                f31.u(jtaVar.getParentActivity(), jtaVar.getMessagesController().r4.E2.f);
-                jtaVar.getMessagesController().C4(0L, "PREMIUM_GRACE");
-                break;
+                if (etaVar.a) {
+                    ConnectionsManager.native_setSimBindFrozen(etaVar.currentAccount, false);
+                }
+                etaVar.a = false;
+                etaVar.c = null;
+                etaVar.Q = -1;
+                etaVar.d = -1;
+                synchronized (etaVar) {
+                    etaVar.e = 0L;
+                }
+                etaVar.f.clear();
+                etaVar.w = 0;
+                etaVar.s = 0;
+                etaVar.r = 0;
+                etaVar.h = 0;
+                etaVar.n = null;
+                etaVar.b = false;
+                etaVar.M = false;
+                etaVar.V = false;
+                etaVar.H = false;
+                etaVar.y = false;
+                etaVar.x = false;
+                etaVar.K = 0L;
+                etaVar.L = null;
+                etaVar.U = null;
+                etaVar.S = null;
+                etaVar.T = 0;
+                if (etaVar.W != null) {
+                    Utilities.d.a(etaVar.W);
+                    etaVar.W = null;
+                }
+                if (etaVar.J != null) {
+                    Utilities.d.a(etaVar.J);
+                    etaVar.J = null;
+                }
+                gta gtaVar = etaVar.R;
+                gtaVar.i = null;
+                gtaVar.f = 0;
+                gtaVar.e = 0;
+                if (!gtaVar.g) {
+                    gtaVar.b();
+                }
+                ss6.j(etaVar.z().edit().remove("simb_frozen").remove("simb_state").remove("simb_anchor").remove("simb_seq"), "simb_outbox", "simb_last_report", "simb_next_check_done", "simb_prompted").remove("simb_outcome").remove("simb_state_time").remove("simb_corr").apply();
+                nm.h3(new zsa(etaVar, (byte) 4));
+                return;
             case 1:
-                jtaVar.getClass();
-                jtaVar.presentFragment(new x8(3));
-                break;
+                etaVar.v("frozen by server");
+                etaVar.F(true);
+                return;
             case 2:
-                jtaVar.getMessagesController().C4(0L, "VALIDATE_PHONE_NUMBER");
-                break;
-            case 3:
-                jtaVar.getClass();
-                jtaVar.presentFragment(new mae(8, null));
-                break;
-            case 4:
-                jtaVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
-                break;
-            case 5:
-                jtaVar.l0();
-                break;
-            default:
-                int i = jtaVar.U + 1;
-                jtaVar.U = i;
-                if (i >= 2) {
-                    jtaVar.presentFragment(new ge3());
-                    break;
-                } else {
-                    boolean z = z31.a;
-                    try {
-                        Toast.makeText(jtaVar.getParentActivity(), oo6.M0(2131751548, null), 0).show();
-                        break;
-                    } catch (Exception e) {
-                        lk4.g(e, true);
+                gta gtaVar2 = etaVar.R;
+                if (!gtaVar2.g) {
+                    if (gtaVar2.f()) {
+                        n7c n7cVar = gtaVar2.i;
+                        if (n7cVar != null) {
+                            gtaVar2.d(n7cVar);
+                            gtaVar2.i = null;
+                        }
+                        gtaVar2.l();
+                    } else {
+                        gtaVar2.i = null;
+                        gtaVar2.e();
+                        if (!gtaVar2.b.isEmpty()) {
+                            gtaVar2.b();
+                        }
+                    }
+                }
+                if (etaVar.getMessagesController().r4.B.f) {
+                    nm.h3(new yt6((byte) 26));
+                    if (etaVar.x && etaVar.c == null && !etaVar.H) {
+                        etaVar.u(null);
+                        return;
+                    } else {
+                        etaVar.y();
                         return;
                     }
                 }
+                return;
+            case 3:
+                etaVar.getMessagesController().Z0();
+                yv7.f(etaVar.currentAccount).k(yv7.i3, new Object[0]);
+                return;
+            case 4:
+                yv7.f(etaVar.currentAccount).k(yv7.h3, new Object[0]);
+                return;
+            case 5:
+                yv7.f(etaVar.currentAccount).k(yv7.j3, new Object[0]);
+                return;
+            case 6:
+                etaVar.W = null;
+                etaVar.h("subscription_changed", null, null);
+                return;
+            case 7:
+                etaVar.y();
+                return;
+            case 8:
+                if (etaVar.a || etaVar.b) {
+                    return;
+                }
+                etaVar.b = true;
+                etaVar.v("401 while unfrozen, reading the state");
+                etaVar.u(new zsa(etaVar, b2));
+                return;
+            case 9:
+                etaVar.h("background", null, null);
+                return;
+            case 10:
+                etaVar.u(null);
+                return;
+            case 11:
+                if (etaVar.getUserConfig().o()) {
+                    if (etaVar.r()) {
+                        etaVar.d("push", true);
+                        return;
+                    } else {
+                        etaVar.u(null);
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (etaVar.U == null) {
+                    String format = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
+                    etaVar.U = format;
+                    etaVar.h("recovery", "verify_shown", format);
+                    etaVar.D();
+                    return;
+                }
+                return;
         }
     }
 }

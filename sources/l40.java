@@ -1,157 +1,182 @@
 // default package
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class l40 extends rp {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class l40 {
+    public final dv5 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public m40 d;
+    public m40 e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l40(v0f v0fVar) {
-        super("progress", (byte) 0);
-        this.b = (byte) 5;
-        this.c = v0fVar;
+    public l40(dv5 dv5Var) {
+        this.a = dv5Var;
+        m40 m40Var = m40.e;
+        this.d = m40Var;
+        this.e = m40Var;
+        this.f = false;
     }
 
-    @Override // rp
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                a aVar = (a) obj;
-                y40 y40Var = (y40) obj2;
-                y40Var.J2 = f;
-                j4b titleTextView = aVar.getTitleTextView();
-                ImageView backButton = aVar.getBackButton();
-                float f2 = 1.0f - f;
-                titleTextView.setTranslationX(an.M(-52.0f) * f2);
-                backButton.setTranslationX(an.M(-52.0f) * f2);
-                t7 t7Var = y40Var.d2;
-                if (t7Var != null && t7Var.getSearchContainer() != null) {
-                    t7Var.getSearchContainer().setClipChildren(false);
-                    t7Var.getSearchContainer().setClipToPadding(false);
-                    t7Var.getSearchContainer().setPadding(0, 0, an.M(an.S1() ? 74.0f : 66.0f), 0);
-                    t7Var.getSearchContainer().setTranslationX((an.M(-52.0f) * f2) + an.M(an.S1() ? 74.0f : 66.0f));
-                    if (t7Var.getSearchClearButton() != null) {
-                        t7Var.getSearchClearButton().setTranslationX(an.M(52.0f) * f2);
+    public final m40 a(m40 m40Var) {
+        if (m40Var.equals(m40.e)) {
+            throw new p40(m40Var);
+        }
+        int i = 0;
+        while (true) {
+            dv5 dv5Var = this.a;
+            if (i >= dv5Var.size()) {
+                this.e = m40Var;
+                return m40Var;
+            }
+            q40 q40Var = (q40) dv5Var.get(i);
+            m40 g = q40Var.g(m40Var);
+            if (q40Var.isActive()) {
+                evh.q(!g.equals(m40.e));
+                m40Var = g;
+            }
+            i++;
+        }
+    }
+
+    public final void b(o40 o40Var) {
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        this.d = this.e;
+        this.f = false;
+        int i = 0;
+        while (true) {
+            dv5 dv5Var = this.a;
+            if (i >= dv5Var.size()) {
+                break;
+            }
+            q40 q40Var = (q40) dv5Var.get(i);
+            q40Var.e(o40Var);
+            if (q40Var.isActive()) {
+                n40 n40Var = new n40();
+                long j = o40Var.a;
+                n40Var.a = j;
+                n40Var.b = o40Var.b;
+                n40Var.c = o40Var.c;
+                n40Var.a = q40Var.i(j);
+                o40Var = n40Var.a();
+                arrayList.add(q40Var);
+            }
+            i++;
+        }
+        this.c = new ByteBuffer[arrayList.size()];
+        for (int i2 = 0; i2 <= c(); i2++) {
+            this.c[i2] = ((q40) arrayList.get(i2)).d();
+        }
+    }
+
+    public final int c() {
+        return this.c.length - 1;
+    }
+
+    public final ByteBuffer d() {
+        if (!f()) {
+            return q40.a;
+        }
+        ByteBuffer byteBuffer = this.c[c()];
+        if (byteBuffer.hasRemaining()) {
+            return byteBuffer;
+        }
+        g(q40.a);
+        return this.c[c()];
+    }
+
+    public final boolean e() {
+        return this.f && ((q40) this.b.get(c())).c() && !this.c[c()].hasRemaining();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof l40)) {
+            return false;
+        }
+        dv5 dv5Var = ((l40) obj).a;
+        dv5 dv5Var2 = this.a;
+        if (dv5Var2.size() != dv5Var.size()) {
+            return false;
+        }
+        for (int i = 0; i < dv5Var2.size(); i++) {
+            if (dv5Var2.get(i) != dv5Var.get(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean f() {
+        return !this.b.isEmpty();
+    }
+
+    public final void g(ByteBuffer byteBuffer) {
+        boolean z;
+        for (boolean z2 = true; z2; z2 = z) {
+            z = false;
+            int i = 0;
+            while (i <= c()) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    q40 q40Var = (q40) arrayList.get(i);
+                    if (!q40Var.c()) {
+                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : q40.a;
+                        long remaining = byteBuffer2.remaining();
+                        q40Var.f(byteBuffer2);
+                        this.c[i] = q40Var.d();
+                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
+                    } else if (!this.c[i].hasRemaining() && i < c()) {
+                        ((q40) arrayList.get(i + 1)).h();
                     }
                 }
-                backButton.setScaleX(an.V1(0.6f, 1.0f, f));
-                backButton.setScaleY(an.V1(0.6f, 1.0f, f));
-                backButton.setAlpha(an.V1(0.0f, 1.0f, f));
-                y40Var.b.invalidate();
-                break;
-            case 1:
-                qx1.Zd = f;
-                qx1 qx1Var = (qx1) obj2;
-                ColorMatrix colorMatrix = qx1Var.o7;
-                colorMatrix.setSaturation(f);
-                qx1Var.n7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                break;
-            case 2:
-                k13 k13Var = (k13) obj2;
-                k13Var.l0 = f;
-                k13Var.invalidate();
-                break;
-            case 3:
-                ro4 ro4Var = (ro4) obj2;
-                ro4Var.B0 = f;
-                int i = ro4Var.c0;
-                bqd bqdVar = ro4Var.a;
-                ro4Var.b0.setColor(fr2.f(f, fqd.u0(i, bqdVar), fqd.u0(ro4Var.h0, bqdVar)));
-                cw cwVar = ro4Var.J;
-                cwVar.n1();
-                cwVar.invalidate();
-                ((ro4) obj).invalidate();
-                break;
-            case 4:
-                ((View) obj).setAlpha(f);
-                bo8 bo8Var = ((PhotoViewer) obj2).G1;
-                if (bo8Var != null) {
-                    bo8Var.setVideoThumbFlashAlpha(f);
-                    break;
-                }
-                break;
-            case 5:
-                v0f v0fVar = (v0f) obj2;
-                v0fVar.H = f;
-                v0fVar.invalidate();
-                break;
-            default:
-                l9f l9fVar = (l9f) obj2;
-                l9fVar.I = f;
-                k9f k9fVar = l9fVar.P;
-                if (k9fVar != null) {
-                    k9fVar.b(f);
-                }
-                l9fVar.invalidate();
-                break;
+                i++;
+            }
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(((y40) obj2).J2);
-            case 1:
-                return Float.valueOf(qx1.Zd);
-            case 2:
-                return Float.valueOf(((k13) obj2).l0);
-            case 3:
-                return Float.valueOf(((ro4) obj2).B0);
-            case 4:
-                return Float.valueOf(((View) obj).getAlpha());
-            case 5:
-                return Float.valueOf(((v0f) obj2).H);
-            default:
-                return Float.valueOf(((l9f) obj2).I);
+    public final void h() {
+        if (!f() || this.f) {
+            return;
         }
+        this.f = true;
+        ((q40) this.b.get(0)).h();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l40(FrameLayout frameLayout, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        this.c = frameLayout;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l40(l9f l9fVar) {
-        super("clipProgress", (byte) 0);
-        this.b = (byte) 6;
-        this.c = l9fVar;
+    public final void i(ByteBuffer byteBuffer) {
+        if (!f() || this.f) {
+            return;
+        }
+        g(byteBuffer);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l40(PhotoViewer photoViewer) {
-        super("flashViewAlpha", (byte) 0);
-        this.b = (byte) 4;
-        this.c = photoViewer;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l40(qx1 qx1Var) {
-        super("", (byte) 0);
-        this.b = (byte) 1;
-        this.c = qx1Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l40(y40 y40Var) {
-        super("actionBarSlide", (byte) 0);
-        this.b = (byte) 0;
-        this.c = y40Var;
+    public final void j() {
+        int i = 0;
+        while (true) {
+            dv5 dv5Var = this.a;
+            if (i >= dv5Var.size()) {
+                this.b.clear();
+                this.c = new ByteBuffer[0];
+                m40 m40Var = m40.e;
+                this.d = m40Var;
+                this.e = m40Var;
+                this.f = false;
+                return;
+            }
+            q40 q40Var = (q40) dv5Var.get(i);
+            q40Var.e(o40.d);
+            q40Var.reset();
+            i++;
+        }
     }
 }

@@ -1,56 +1,71 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ai2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ si2 b;
+    public final /* synthetic */ hi2 b;
 
-    public /* synthetic */ ai2(si2 si2Var, byte b) {
+    public /* synthetic */ ai2(hi2 hi2Var, byte b) {
         this.a = b;
-        this.b = si2Var;
+        this.b = hi2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        si2 si2Var = this.b;
+        hi2 hi2Var = this.b;
         switch (b) {
             case 0:
-                si2Var.p1.f();
+                hi2Var.N.manage_stories = !r1.manage_stories;
+                hi2Var.c.j3.O(true);
+                hi2Var.i0(true);
                 break;
             case 1:
-                si2Var.A0(true);
+                TL_account.TL_businessBotRights tL_businessBotRights = hi2Var.N;
+                tL_businessBotRights.transfer_stars = true;
+                tL_businessBotRights.transfer_and_upgrade_gifts = true;
+                tL_businessBotRights.change_gift_settings = true;
+                tL_businessBotRights.sell_gifts = true;
+                tL_businessBotRights.view_gifts = true;
+                hi2Var.c.j3.O(true);
+                hi2Var.i0(true);
                 break;
             case 2:
-                qx1 qx1Var = si2Var.t1;
-                e m0 = fkb.m0(qx1Var.getMessagesController().O0(Long.valueOf(-qx1Var.a())), true);
-                ti0 ti0Var = new ti0();
-                ti0Var.a = true;
-                m0.setResourceProvider(qx1Var.getResourceProvider());
-                ti0Var.c = new wd((byte) 23);
-                ti0Var.d = new ai2(si2Var, (byte) 3);
-                ti0Var.b = new ai2(si2Var, (byte) 4);
-                ti0Var.e = true;
-                si2Var.P1 = m0;
-                qx1Var.showAsSheet(m0, ti0Var);
+                TL_account.TL_businessBotRights tL_businessBotRights2 = hi2Var.N;
+                tL_businessBotRights2.edit_username = true;
+                tL_businessBotRights2.edit_profile_photo = true;
+                tL_businessBotRights2.edit_bio = true;
+                tL_businessBotRights2.edit_name = true;
+                hi2Var.c.j3.O(true);
+                hi2Var.i0(true);
                 break;
             case 3:
-                si2Var.E0();
-                break;
-            case 4:
-                si2Var.P1 = null;
-                break;
-            case 5:
-                si2Var.E0();
-                break;
-            case 6:
-                si2Var.P1 = null;
+                hi2Var.c.j3.O(true);
+                hi2Var.i0(true);
                 break;
             default:
-                si2Var.M1.c(si2Var.y1);
+                String obj = hi2Var.f.getText().toString();
+                String str = hi2Var.H;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    hi2Var.y = false;
+                    if (!TextUtils.isEmpty(obj)) {
+                        v3a v3aVar = hi2Var.d;
+                        hi2Var.H = obj;
+                        int i = hi2Var.I;
+                        hi2Var.I = i + 1;
+                        v3aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        break;
+                    } else {
+                        hi2Var.H = null;
+                        hi2Var.d.b();
+                        hi2Var.c.j3.O(true);
+                        break;
+                    }
+                }
                 break;
         }
     }

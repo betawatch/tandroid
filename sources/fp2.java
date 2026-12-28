@@ -1,358 +1,134 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fp2 {
-    public static final Logger f = Logger.getLogger(fp2.class.getName());
-    public static final boolean g = fde.e;
-    public h3a a;
-    public final byte[] b;
-    public final int c;
-    public int d;
-    public final mbe e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class fp2 extends d01 {
+    public o4f R1;
+    public boolean S1;
+    public final FrameLayout T1;
+    public final boolean U1;
+    public final boolean V1;
+    public int W1;
 
-    public fp2(mbe mbeVar, int i) {
-        if (i < 0) {
-            no6.j("bufferSize must be >= 0");
-            throw null;
-        }
-        int max = Math.max(i, 20);
-        this.b = new byte[max];
-        this.c = max;
-        this.e = mbeVar;
-    }
-
-    public static int f(String str) {
-        int length;
-        try {
-            length = tfe.a(str);
-        } catch (sfe unused) {
-            length = str.getBytes(b46.a).length;
-        }
-        return h(length) + length;
-    }
-
-    public static int g(int i) {
-        return h(i << 3);
-    }
-
-    public static int h(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int i(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public final void A(int i, int i2) {
-        C((i << 3) | i2);
-    }
-
-    public final void B(int i, int i2) {
-        k(20);
-        c(i, 0);
-        d(i2);
-    }
-
-    public final void C(int i) {
-        k(5);
-        d(i);
-    }
-
-    public final void D(int i, long j) {
-        k(20);
-        c(i, 0);
-        e(j);
-    }
-
-    public final void E(long j) {
-        k(10);
-        e(j);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        int i3 = i2 + 1;
-        this.d = i3;
-        byte b = (byte) (i & q28.d4);
-        byte[] bArr = this.b;
-        bArr[i2] = b;
-        int i4 = i2 + 2;
-        this.d = i4;
-        bArr[i3] = (byte) ((i >> 8) & q28.d4);
-        int i5 = i2 + 3;
-        this.d = i5;
-        bArr[i4] = (byte) ((i >> 16) & q28.d4);
-        this.d = i2 + 4;
-        bArr[i5] = (byte) ((i >> 24) & q28.d4);
-    }
-
-    public final void b(long j) {
-        int i = this.d;
-        int i2 = i + 1;
-        this.d = i2;
-        byte[] bArr = this.b;
-        bArr[i] = (byte) (j & 255);
-        int i3 = i + 2;
-        this.d = i3;
-        bArr[i2] = (byte) ((j >> 8) & 255);
-        int i4 = i + 3;
-        this.d = i4;
-        bArr[i3] = (byte) ((j >> 16) & 255);
-        int i5 = i + 4;
-        this.d = i5;
-        bArr[i4] = (byte) ((j >> 24) & 255);
-        int i6 = i + 5;
-        this.d = i6;
-        bArr[i5] = (byte) (((int) (j >> 32)) & q28.d4);
-        int i7 = i + 6;
-        this.d = i7;
-        bArr[i6] = (byte) (((int) (j >> 40)) & q28.d4);
-        int i8 = i + 7;
-        this.d = i8;
-        bArr[i7] = (byte) (((int) (j >> 48)) & q28.d4);
-        this.d = i + 8;
-        bArr[i8] = (byte) (((int) (j >> 56)) & q28.d4);
-    }
-
-    public final void c(int i, int i2) {
-        d((i << 3) | i2);
-    }
-
-    public final void d(int i) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                int i2 = i & (-128);
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    fde.j(bArr, i3, (byte) i);
-                    return;
-                } else {
-                    this.d = i3 + 1;
-                    fde.j(bArr, i3, (byte) ((i | 128) & q28.d4));
-                    i >>>= 7;
-                }
-            }
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x00e4  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public fp2(Context context, tub tubVar, long j, d8f d8fVar) {
+        super(2, 0, (wie) null, context, false);
+        t39 t39Var;
+        int i;
+        int i2;
+        t39 t39Var2;
+        qzc b2 = gj7.w1(this.a).b2(Long.valueOf(j));
+        tub O0 = gj7.w1(this.a).O0(Long.valueOf(-j));
+        this.V1 = n6f.v(b2);
+        this.U1 = pe2.V(O0);
+        this.E1 = false;
+        this.D1 = nm.M(12.0f);
+        this.n1.setTitle(F0());
+        q0(aje.U6);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.T1 = frameLayout;
+        frameLayout.setPadding(0, nm.M(3.0f), 0, nm.M(3.0f));
+        frameLayout.setLayoutParams(new wf9(-1, -2));
+        t39 t39Var3 = new t39(context, null);
+        if (O0 != null) {
+            t39Var = t39Var3;
+            i = -1;
+            t39Var.w(O0, null, O0.title, ki6.H(' ', "Members", O0.participants_count), false, false);
         } else {
-            while (true) {
-                int i4 = i & (-128);
-                int i5 = this.d;
-                if (i4 == 0) {
-                    this.d = i5 + 1;
-                    bArr[i5] = (byte) i;
-                    return;
+            t39Var = t39Var3;
+            i = -1;
+            if (b2 != null) {
+                i2 = -1;
+                t39Var2 = t39Var;
+                t39Var2.w(b2, null, fj3.l(b2), ki6.M0(2131753111, null), false, false);
+                frameLayout.addView(t39Var2, nqh.c(-2.0f, i2));
+                kf9 kf9Var = this.m1;
+                int i3 = this.v0;
+                kf9Var.setPadding(i3, 0, i3, nm.M(64.0f) + nm.n);
+                this.m1.z1();
+                this.m1.setClipToPadding(false);
+                this.m1.setOnItemClickListener(new t(this, (byte) 16));
+                v61 v61Var = new v61(this.K0, context, true);
+                if (tubVar == null) {
+                    v61Var.setText(ki6.M0(pe2.w(27, tubVar) ? 2131751897 : 2131751894, null));
                 } else {
-                    this.d = i5 + 1;
-                    bArr[i5] = (byte) ((i | 128) & q28.d4);
-                    i >>>= 7;
+                    v61Var.setText(ki6.M0(2131751862, null));
                 }
+                v61Var.f();
+                v61Var.setOnClickListener(new b0(this, d8fVar, tubVar, (byte) 25));
+                this.b.addView(v61Var, nqh.f(48.0f, -1, 80, nm.M(12.0f) + this.v0, 0, nm.M(12.0f) + this.v0, nm.M(12.0f) + nm.n));
+                this.R1.O(false);
             }
         }
+        i2 = i;
+        t39Var2 = t39Var;
+        frameLayout.addView(t39Var2, nqh.c(-2.0f, i2));
+        kf9 kf9Var2 = this.m1;
+        int i32 = this.v0;
+        kf9Var2.setPadding(i32, 0, i32, nm.M(64.0f) + nm.n);
+        this.m1.z1();
+        this.m1.setClipToPadding(false);
+        this.m1.setOnItemClickListener(new t(this, (byte) 16));
+        v61 v61Var2 = new v61(this.K0, context, true);
+        if (tubVar == null) {
+        }
+        v61Var2.f();
+        v61Var2.setOnClickListener(new b0(this, d8fVar, tubVar, (byte) 25));
+        this.b.addView(v61Var2, nqh.f(48.0f, -1, 80, nm.M(12.0f) + this.v0, 0, nm.M(12.0f) + this.v0, nm.M(12.0f) + nm.n));
+        this.R1.O(false);
     }
 
-    public final void e(long j) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                long j2 = j & (-128);
-                int i = this.d;
-                if (j2 == 0) {
-                    this.d = i + 1;
-                    fde.j(bArr, i, (byte) j);
-                    return;
-                } else {
-                    this.d = i + 1;
-                    fde.j(bArr, i, (byte) ((((int) j) | 128) & q28.d4));
-                    j >>>= 7;
-                }
-            }
+    @Override // d01
+    public final jf9 C0(kf9 kf9Var) {
+        o4f o4fVar = new o4f(this.m1, getContext(), this.a, 0, false, new fa2(this, (byte) 7), this.K0);
+        this.R1 = o4fVar;
+        o4fVar.r = false;
+        return o4fVar;
+    }
+
+    @Override // d01
+    public final CharSequence F0() {
+        return ki6.M0(this.V1 ? 2131751905 : 2131751900, null);
+    }
+
+    public final void U0(d8f d8fVar, boolean z, boolean z2) {
+        if (z2 && !z && !this.V1) {
+            qk.M(getContext(), this.K0, ki6.M0(2131751893, null), ki6.M0(this.U1 ? 2131751896 : 2131751895, null), ki6.M0(2131754479, null), new eg7((Object) this, (Object) d8fVar, z, (byte) 16)).show();
         } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i2 = this.d;
-                if (j3 == 0) {
-                    this.d = i2 + 1;
-                    bArr[i2] = (byte) j;
-                    return;
-                } else {
-                    this.d = i2 + 1;
-                    bArr[i2] = (byte) ((((int) j) | 128) & q28.d4);
-                    j >>>= 7;
-                }
+            d8fVar.a(Boolean.valueOf(z));
+            dismiss();
+        }
+    }
+
+    public final void V0(boolean z) {
+        boolean z2;
+        if (this.S1 != z) {
+            this.S1 = z;
+            int i = this.W1 + 1;
+            kf9 kf9Var = this.m1;
+            View b1 = kf9Var.b1(i);
+            if (b1 instanceof va9) {
+                ((va9) b1).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
             }
-        }
-    }
-
-    public final void j() {
-        this.e.a.write(this.b, 0, this.d);
-        this.d = 0;
-    }
-
-    public final void k(int i) {
-        if (this.c - this.d < i) {
-            j();
-        }
-    }
-
-    public final void l(byte b) {
-        if (this.d == this.c) {
-            j();
-        }
-        int i = this.d;
-        this.d = i + 1;
-        this.b[i] = b;
-    }
-
-    public final void m(byte[] bArr, int i, int i2) {
-        int i3 = this.d;
-        int i4 = this.c;
-        int i5 = i4 - i3;
-        byte[] bArr2 = this.b;
-        if (i5 >= i2) {
-            System.arraycopy(bArr, i, bArr2, i3, i2);
-            this.d += i2;
-            return;
-        }
-        System.arraycopy(bArr, i, bArr2, i3, i5);
-        int i6 = i + i5;
-        int i7 = i2 - i5;
-        this.d = i4;
-        j();
-        if (i7 > i4) {
-            this.e.a.write(bArr, i6, i7);
-        } else {
-            System.arraycopy(bArr, i6, bArr2, 0, i7);
-            this.d = i7;
-        }
-    }
-
-    public final void n(int i, boolean z) {
-        k(11);
-        c(i, 0);
-        byte b = z ? (byte) 1 : (byte) 0;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        this.b[i2] = b;
-    }
-
-    public final void o(int i, j81 j81Var) {
-        A(i, 2);
-        p(j81Var);
-    }
-
-    public final void p(j81 j81Var) {
-        C(j81Var.size());
-        w(j81Var.l(), j81Var.size(), j81Var.b);
-    }
-
-    public final void q(int i, int i2) {
-        k(14);
-        c(i, 5);
-        a(i2);
-    }
-
-    public final void r(int i) {
-        k(4);
-        a(i);
-    }
-
-    public final void s(int i, long j) {
-        k(18);
-        c(i, 1);
-        b(j);
-    }
-
-    public final void t(long j) {
-        k(8);
-        b(j);
-    }
-
-    public final void u(int i, int i2) {
-        k(20);
-        c(i, 0);
-        if (i2 >= 0) {
-            d(i2);
-        } else {
-            e(i2);
-        }
-    }
-
-    public final void v(int i) {
-        if (i >= 0) {
-            C(i);
-        } else {
-            E(i);
-        }
-    }
-
-    public final void w(int i, int i2, byte[] bArr) {
-        m(bArr, i, i2);
-    }
-
-    public final void x(int i, p3 p3Var, cba cbaVar) {
-        A(i, 2);
-        C(p3Var.a(cbaVar));
-        cbaVar.g(p3Var, this.a);
-    }
-
-    public final void y(int i, String str) {
-        A(i, 2);
-        z(str);
-    }
-
-    public final void z(String str) {
-        try {
-            int length = str.length() * 3;
-            int h = h(length);
-            int i = h + length;
-            int i2 = this.c;
-            if (i > i2) {
-                byte[] bArr = new byte[length];
-                int b = tfe.a.b(str, bArr, 0, length);
-                C(b);
-                m(bArr, 0, b);
-                return;
+            View b12 = kf9Var.b1(this.W1 + 2);
+            if (b12 instanceof va9) {
+                ((va9) b12).a(z);
+            } else {
+                z2 = true;
             }
-            if (i > i2 - this.d) {
-                j();
-            }
-            int h2 = h(str.length());
-            int i3 = this.d;
-            byte[] bArr2 = this.b;
-            try {
-                if (h2 == h) {
-                    int i4 = i3 + h2;
-                    this.d = i4;
-                    int b2 = tfe.a.b(str, bArr2, i4, i2 - i4);
-                    this.d = i3;
-                    d((b2 - i3) - h2);
-                    this.d = b2;
-                } else {
-                    int a = tfe.a(str);
-                    d(a);
-                    this.d = tfe.a.b(str, bArr2, this.d, a);
-                }
-            } catch (ArrayIndexOutOfBoundsException e) {
-                throw new ep2(e);
-            } catch (sfe e2) {
-                this.d = i3;
-                throw e2;
-            }
-        } catch (sfe e3) {
-            f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(b46.a);
-            try {
-                C(bytes.length);
-                w(0, bytes.length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new ep2(e4);
+            if (z2) {
+                this.R1.O(true);
             }
         }
     }

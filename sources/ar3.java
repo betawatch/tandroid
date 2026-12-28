@@ -1,60 +1,66 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.SystemClock;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ar3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qo9 b;
-    public final /* synthetic */ ul3 c;
-    public final /* synthetic */ xn3 d;
+public final class ar3 implements uv7 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long[] b;
+    public final /* synthetic */ br3 c;
+    public final /* synthetic */ File[] d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ CountDownLatch f;
 
-    public /* synthetic */ ar3(xn3 xn3Var, qo9 qo9Var, ul3 ul3Var, byte b) {
-        this.a = b;
-        this.d = xn3Var;
-        this.b = qo9Var;
-        this.c = ul3Var;
+    public ar3(String str, long[] jArr, br3 br3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
+        this.a = str;
+        this.b = jArr;
+        this.c = br3Var;
+        this.d = fileArr;
+        this.e = file;
+        this.f = countDownLatch;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qo9 qo9Var = this.b;
-        xn3 xn3Var = this.d;
-        ul3 ul3Var = this.c;
-        switch (b) {
-            case 0:
-                animator.removeAllListeners();
-                ul3Var.setClipProgress(0.0f);
-                ul3Var.setElevation(0.0f);
-                xn3Var.d(qo9Var);
-                xn3Var.x.remove(qo9Var);
-                xn3Var.A();
-                break;
-            default:
-                animator.removeAllListeners();
-                ul3Var.setClipProgress(0.0f);
-                ul3Var.setElevation(0.0f);
-                xn3Var.d(qo9Var);
-                xn3Var.x.remove(qo9Var);
-                xn3Var.A();
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        xn3 xn3Var = this.d;
-        switch (b) {
-            case 0:
-                xn3Var.y();
-                break;
-            default:
-                xn3Var.y();
-                break;
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        File file;
+        if (objArr.length != 0) {
+            Object obj = objArr[0];
+            String str = this.a;
+            if (str.equals(obj)) {
+                this.b[0] = SystemClock.elapsedRealtime();
+                if (i == yv7.Z1) {
+                    br3 br3Var = this.c;
+                    if (br3Var != null) {
+                        br3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+                        return;
+                    }
+                    return;
+                }
+                if (i == yv7.a2) {
+                    if (objArr.length > 1) {
+                        Object obj2 = objArr[1];
+                        if (obj2 instanceof File) {
+                            file = (File) obj2;
+                            this.d[0] = file;
+                        }
+                    }
+                    file = this.e;
+                    this.d[0] = file;
+                } else {
+                    if (i != yv7.b2) {
+                        return;
+                    }
+                    StringBuilder p = vs8.p("Dictation: speech models: ", str, " download failed (");
+                    p.append(objArr.length > 1 ? objArr[1] : "");
+                    p.append(")");
+                    tg4.b(p.toString());
+                    gj7.g1().edit().remove("speech_models_checked").apply();
+                }
+                this.f.countDown();
+            }
         }
     }
 }

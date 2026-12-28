@@ -1,78 +1,166 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nt extends LinearLayout implements ypd {
-    public static final /* synthetic */ int h = 0;
-    public Paint a;
-    public Paint b;
-    public mt c;
-    public TextView d;
-    public float e;
-    public boolean f;
+public final class nt extends e implements uv7 {
+    public kf9 a;
+    public va3 b;
+    public boolean c;
+    public x0c d;
+    public int e;
+    public final ArrayList f;
+    public final ArrayList h;
 
-    public final void a(float f) {
-        this.e = f;
-        this.f = true;
-        TextView textView = this.d;
-        int v0 = fqd.v0(null, fqd.A6, false);
-        int i = fqd.C6;
-        textView.setTextColor(fr2.f(f, v0, fqd.v0(null, i, false)));
-        Paint paint = this.a;
-        paint.setColor(fr2.f(f, fr2.p(fqd.v0(null, fqd.G6, false), 63), fqd.v0(null, i, false)));
-        paint.setStrokeWidth(Math.max(2, an.M(an.V1(0.5f, 2.0f, f))));
-        invalidate();
+    public nt() {
+        super(null);
+        this.c = false;
+        this.e = -3;
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    public final void b(boolean z, boolean z2) {
-        float f = z ? 1.0f : 0.0f;
-        float f2 = this.e;
-        if (f == f2 && z2) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ki6.M0(2131754096, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, b));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        kf9 kf9Var = new kf9(context, null);
+        this.a = kf9Var;
+        kf9Var.z1();
+        this.a.setLayoutManager(new lt((byte) 0, b, 0 == true ? 1 : 0));
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setSectionsDrawBackground(true);
+        this.a.setLayoutAnimation(null);
+        kf9 kf9Var2 = this.a;
+        va3 va3Var = new va3(this, b);
+        this.b = va3Var;
+        kf9Var2.setAdapter(va3Var);
+        qe3 qe3Var = new qe3();
+        qe3Var.n(350L);
+        qe3Var.o(h63.h);
+        qe3Var.C = false;
+        qe3Var.m = false;
+        this.a.setItemAnimator(qe3Var);
+        frameLayout.addView(this.a, nqh.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new t(this, (byte) 4));
+        getContactsController().B();
+        x0c x0cVar = getContactsController().b0;
+        this.d = x0cVar;
+        if (x0cVar == null) {
+            this.d = new y0c();
         }
-        if (!z2) {
-            a(f);
-            return;
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(sz3.e);
-        duration.addUpdateListener(new f0(this, (byte) 8));
-        duration.start();
+        h0(false);
+        return this.fragmentView;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Paint paint = this.a;
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = an.P;
-        mt mtVar = this.c;
-        rectF.set(mtVar.getLeft() + strokeWidth, mtVar.getTop() + strokeWidth, mtVar.getRight() - strokeWidth, mtVar.getBottom() - strokeWidth);
-        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), this.b);
-        super.draw(canvas);
-        canvas.drawRoundRect(rectF, an.M(18.0f), an.M(18.0f), paint);
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            if (!this.f || this.d == null) {
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != yv7.m0) {
+            if (i == yv7.P2) {
+                h0(true);
                 return;
             }
-            a(this.e);
-        } catch (Exception e) {
-            lk4.g(e, true);
+            return;
+        }
+        x0c x0cVar = getContactsController().b0;
+        this.d = x0cVar;
+        if (x0cVar == null) {
+            this.d = new y0c();
+        }
+        if (this.a != null) {
+            for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+                View childAt = this.a.getChildAt(i3);
+                this.a.getClass();
+                int U = RecyclerView.U(childAt);
+                if (U >= 0) {
+                    ArrayList arrayList = this.h;
+                    if (U < arrayList.size()) {
+                        byte b = ((mt) arrayList.get(U)).d;
+                        if (b == 1) {
+                            ((xfe) childAt).setChecked(this.d.keep_archived_unmuted);
+                        } else if (b == 4) {
+                            ((xfe) childAt).setChecked(this.d.keep_archived_folders);
+                        } else if (b == 7) {
+                            ((xfe) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                        }
+                    }
+                }
+            }
+        }
+        this.c = false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final kf9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(boolean z) {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.h;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new mt(0, 0, ki6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new mt(1, 1, ki6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new mt(2, 2, ki6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        if (getMessagesController().V0().size() > 1) {
+            arrayList2.add(new mt(0, 3, ki6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new mt(1, 4, ki6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new mt(2, 5, ki6.N0("ArchiveSettingUnmutedChatsInfo")));
+        }
+        arrayList2.add(new mt(0, 6, ki6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new mt(1, 7, ki6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new mt(2, 8, ki6.N0("ArchiveAndMuteInfo")));
+        va3 va3Var = this.b;
+        if (va3Var == null) {
+            return;
+        }
+        if (z) {
+            va3Var.E(arrayList, arrayList2);
+        } else {
+            va3Var.f();
         }
     }
 
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, yv7.m0);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, yv7.m0);
+        super.onFragmentDestroy();
+        if (this.c) {
+            omd omdVar = new omd();
+            omdVar.settings = this.d;
+            getConnectionsManager().sendRequest(omdVar, new ag1((byte) 2));
+            this.c = false;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

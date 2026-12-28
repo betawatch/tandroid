@@ -2,32 +2,51 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e2d extends TLMethod {
-    public TLRPC.PollAnswer answer;
-    public int msg_id;
-    public TLRPC.InputPeer peer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class e2d extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public long bot_id;
+    public String browser;
+    public int date_active;
+    public int date_created;
+    public String domain;
+    public long hash;
+    public String ip;
+    public String platform;
+    public String region;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "webAuthorization";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.addPollAnswer";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.domain = inputSerializedData.readString(z);
+        this.browser = inputSerializedData.readString(z);
+        this.platform = inputSerializedData.readString(z);
+        this.date_created = inputSerializedData.readInt32(z);
+        this.date_active = inputSerializedData.readInt32(z);
+        this.ip = inputSerializedData.readString(z);
+        this.region = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(431770477);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        this.answer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1493633966);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.domain);
+        outputSerializedData.writeString(this.browser);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeInt32(this.date_created);
+        outputSerializedData.writeInt32(this.date_active);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.region);
     }
 }

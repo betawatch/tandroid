@@ -1,41 +1,54 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c71 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ c71(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class c71 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
+        }
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
+        }
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
+        }
+        return copyOf;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) callback;
-                d71 d71Var = (d71) obj;
-                if (view != null) {
-                    view.clearFocus();
+    public static byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i = 128;
+        int i2 = 0;
+        while (i2 < 2147483639) {
+            int min = Math.min(i, 2147483639 - i2);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i3 = 0;
+            while (i3 < min) {
+                int read = inputStream.read(bArr, i3, min - i3);
+                if (read == -1) {
+                    return a(arrayDeque, i2);
                 }
-                d71Var.requestFocus();
-                an.J3(d71Var);
-                break;
-            default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((d01) callback, (Integer) obj, dialogInterface);
-                break;
+                i3 += read;
+                i2 += read;
+            }
+            i = eph.e(i * (i < 4096 ? 4 : 2));
         }
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
+        }
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

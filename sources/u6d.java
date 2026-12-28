@@ -3,43 +3,53 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class u6d extends TLMethod {
-    public ArrayList<TLRPC.MessagesFilter> filters = new ArrayList<>();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public class u6d extends t6d {
+    public static final int constructor = -250687953;
+    public String emoticon;
     public int flags;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputPeer saved_peer_id;
-    public int top_msg_id;
+    public boolean title_noanimate;
+    public TLRPC.TL_textWithEntities title = new TLRPC.TL_textWithEntities();
+    public ArrayList<cic> peers = new ArrayList<>();
+    public ArrayList<tub> chats = new ArrayList<>();
+    public ArrayList<qzc> users = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new foc((byte) 19));
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.getSearchCounters";
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "chatlists.chatlistInvite";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(465367808);
-        int flag = TLObject.setFlag(this.flags, 4, this.saved_peer_id != null);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.title_noanimate = TLObject.hasFlag(readInt32, 2);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.emoticon = inputSerializedData.readString(z);
+        }
+        this.peers = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 2, this.title_noanimate);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
+        this.title.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
+            outputSerializedData.writeString(this.emoticon);
         }
-        Vector.serialize(outputSerializedData, this.filters);
+        Vector.serialize(outputSerializedData, this.peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

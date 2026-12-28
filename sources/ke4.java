@@ -1,31 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ke4 extends yae {
-    static {
-        yae.h(new ke4());
-    }
+public final class ke4 {
+    public final String a;
+    public final String b;
+    public String c;
+    public boolean d;
+    public et7 e;
+    public Boolean f;
+    public String g;
+    public ss7 h;
+    public d8f k;
+    public Runnable m;
+    public final ArrayList i = new ArrayList();
+    public final HashSet j = new HashSet();
+    public final ArrayList l = new ArrayList();
 
-    public static zae i(String str, CharSequence charSequence, int i) {
-        zae M = zae.M(ke4.class);
-        M.b = false;
-        M.A = i;
-        M.m = str;
-        M.n = charSequence;
-        return M;
-    }
-
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        ((le4) view).a(zaeVar.A, zaeVar.m, zaeVar.n);
-    }
-
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new le4(0, bqdVar, context);
+    public ke4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

@@ -1,60 +1,57 @@
 package org.telegram.ui;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.TLRPC;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class f extends AnimatorListenerAdapter {
-    public final /* synthetic */ o a;
+public final /* synthetic */ class f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ Object d;
 
-    public f(o oVar) {
-        this.a = oVar;
+    public /* synthetic */ f(Object obj, String str, String str2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        o oVar = this.a;
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
-        qy qyVar = oVar.O;
-        if (articleViewer$WindowView.e) {
-            oVar.y0[0].setBackgroundDrawable(null);
-            m[] mVarArr = oVar.y0;
-            m mVar = mVarArr[1];
-            mVarArr[1] = mVarArr[0];
-            mVarArr[0] = mVar;
-            oVar.l0.i();
-            oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
-            oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
-            if (qyVar != null) {
-                qyVar.z();
-            }
-            Object n = jl4.n(1, oVar.h0);
-            oVar.T0.Q(oVar.y0[0].b);
-            hod hodVar = oVar.T0;
-            hodVar.z0 = oVar.y0[0].d;
-            hodVar.e(true);
-            oVar.g0(false);
-            oVar.d0();
-            oVar.y0[1].a();
-            oVar.y0[1].setVisibility(8);
-            if (n instanceof wx) {
-                ((wx) n).a();
-            }
-            if (n instanceof TLRPC.WebPage) {
-                k3f.o((TLRPC.WebPage) n);
-            }
-        } else if (qyVar != null) {
-            qyVar.release();
-            oVar.p();
-        } else {
-            oVar.S();
-            oVar.K();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        String str2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                h hVar = ((ArticleViewer$BlockEmbedCell$TelegramWebviewProxy) obj).a;
+                if ("resize_frame".equals(str2)) {
+                    try {
+                        hVar.r = Utilities.A(twh.c(str).getString("height")).intValue();
+                        hVar.requestLayout();
+                        break;
+                    } catch (Throwable unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                m mVar = ((PaymentFormActivity$TelegramWebviewProxy) obj).a;
+                if (mVar.getParentActivity() != null && str2.equals("payment_form_submit")) {
+                    try {
+                        JSONObject c = twh.c(str);
+                        mVar.A0 = c.getJSONObject("credentials").toString();
+                        mVar.B0 = c.getString("title");
+                    } catch (Throwable th) {
+                        mVar.A0 = str;
+                        tg4.g(th, true);
+                    }
+                    mVar.q0();
+                    break;
+                }
+                break;
         }
-        ArticleViewer$WindowView articleViewer$WindowView2 = oVar.j0;
-        articleViewer$WindowView2.e = false;
-        articleViewer$WindowView2.d = false;
-        oVar.Y0 = false;
     }
 }

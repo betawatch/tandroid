@@ -1,54 +1,107 @@
 // default package
 
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d19 implements mj6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class d19 {
+    public static final float[] n = new ColorMatrix().getArray();
+    public static final float[] o;
+    public static final kl2 p;
+    public final r55 a;
+    public final q55 b;
+    public final kn0 c;
+    public final kn0 d;
+    public final kn0 e;
+    public final a75 f;
+    public final kn0 g;
+    public final wg9 h = new wg9(0, false);
+    public final wg9 i = new wg9(0, false);
+    public int j;
+    public boolean k;
+    public float l;
+    public float m;
 
-    public /* synthetic */ d19(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        nm.i(colorMatrix, 0.65f);
+        nm.p2(colorMatrix, 0.5f);
+        o = colorMatrix.getArray();
+        p = new kl2((byte) 25);
     }
 
-    @Override // mj6
-    public final void a(ClickableSpan clickableSpan) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                j19 j19Var = (j19) callback;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(j19Var.w2);
-                hx0 hx0Var = new hx0(j19Var, (byte) 10);
-                e eVar = j19Var.n2;
-                if (eVar != null) {
-                    hx0Var.setParentFragment(eVar);
-                }
-                new g19(j19Var, hx0Var, j19Var.getContext(), j19Var.K0, arrayList).show();
-                break;
-            case 1:
-                smd smdVar = (smd) callback;
-                if (!(clickableSpan instanceof URLSpan)) {
-                    clickableSpan.onClick(smdVar.a);
-                    break;
+    public d19(c65 c65Var, di0 di0Var) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            di0Var.m = true;
+            r55 r55Var = di0Var.h;
+            this.a = r55Var;
+            this.b = r55Var != null ? r55Var.d(4) : null;
+        } else {
+            this.a = null;
+            this.b = null;
+        }
+        u65 c19Var = new c19(this, null);
+        u65 c19Var2 = new c19(this, new b19(di0Var.c));
+        this.c = a(c65Var, c19Var);
+        kn0 a = a(c65Var, c19Var2);
+        this.d = a;
+        a.k = true;
+        a75 a75Var = new a75(c19Var2, new b19(di0Var.g));
+        this.f = a75Var;
+        kn0 a2 = a(c65Var, a75Var);
+        this.e = a2;
+        a2.k = true;
+        this.g = a(c65Var, new b19(di0Var.c));
+    }
+
+    public final kn0 a(c65 c65Var, u65 u65Var) {
+        kn0 kn0Var = new kn0(u65Var, u65Var, u65Var);
+        kn0Var.j = c65Var;
+        kn0Var.g = this.h;
+        kn0Var.f = this.i;
+        return kn0Var;
+    }
+
+    public final void b() {
+        Iterator it = this.i.iterator();
+        while (it.hasNext()) {
+            ((in0) it.next()).updateColors();
+        }
+        Iterator it2 = this.h.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
+    }
+
+    public final void c(float f) {
+        r55 r55Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.l != f) {
+            this.l = f;
+            if (Build.VERSION.SDK_INT >= 31 && (r55Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = n;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = nm.V1(fArr[i], o[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
                 } else {
-                    f31.o(smdVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
-                    break;
+                    colorMatrixColorFilter = null;
                 }
-            default:
-                z6e z6eVar = (z6e) callback;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(z6eVar.b);
-                    break;
+                if (r55Var.k != colorMatrixColorFilter) {
+                    r55Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < r55Var.b; i2++) {
+                        ((p55) r55Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
                 }
-                break;
+            }
+            b();
         }
     }
 }

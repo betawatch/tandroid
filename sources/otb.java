@@ -1,48 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class otb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nub b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class otb extends esb {
+    public TLRPC.ChannelParticipant new_participant;
+    public TLRPC.ChannelParticipant prev_participant;
 
-    public /* synthetic */ otb(nub nubVar, byte b) {
-        this.a = b;
-        this.b = nubVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantToggleAdmin";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nub nubVar = this.b;
-        switch (b) {
-            case 0:
-                nubVar.n2 = null;
-                nubVar.r.setTranslationY(0.0f);
-                nubVar.r.b(0.0f);
-                break;
-            case 1:
-                nubVar.n.removeView(nubVar.Q0);
-                nubVar.Q0 = null;
-                nubVar.r2 = null;
-                nubVar.t2 = null;
-                nubVar.g1.P.b(nubVar.j0 != 1);
-                break;
-            default:
-                xtb xtbVar = nubVar.H2;
-                if (xtbVar != null) {
-                    if (xtbVar.getParent() != null) {
-                        ((ViewGroup) nubVar.H2.getParent()).removeView(nubVar.H2);
-                    }
-                    nubVar.H2 = null;
-                }
-                nubVar.J2 = null;
-                super.onAnimationEnd(animator);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-714643696);
+        this.prev_participant.serializeToStream(outputSerializedData);
+        this.new_participant.serializeToStream(outputSerializedData);
     }
 }

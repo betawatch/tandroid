@@ -1,68 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class oub implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class oub extends nub {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gvb b;
 
-    public /* synthetic */ oub(gvb gvbVar, byte b) {
+    public /* synthetic */ oub(byte b) {
         this.a = b;
-        this.b = gvbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gvb gvbVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        switch (this.a) {
             case 0:
-                gvbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gvbVar.l();
-                uub uubVar = gvbVar.s;
-                if (uubVar != null) {
-                    uubVar.invalidate();
-                }
-                wm6 wm6Var = gvbVar.E0;
-                if (wm6Var != null) {
-                    wm6Var.F((1.0f - gvbVar.Z) * gvbVar.Y);
-                    break;
-                }
-                break;
+                return "channelParticipantsAdmins";
             case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gvbVar.Y = floatValue;
-                vub vubVar = gvbVar.w;
-                if (vubVar != null && floatValue > 0.6f && su5.c && vubVar.a) {
-                    vubVar.a(false);
-                }
-                wm6 wm6Var2 = gvbVar.E0;
-                if (wm6Var2 != null) {
-                    wm6Var2.F((1.0f - gvbVar.Z) * gvbVar.Y);
-                }
-                gvbVar.l();
-                uub uubVar2 = gvbVar.s;
-                if (uubVar2 != null) {
-                    uubVar2.invalidate();
-                    break;
-                }
+                return "channelParticipantsBanned";
+            case 2:
+                return "channelParticipantsKicked";
+            default:
+                return "channelParticipantsRecent";
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.q = inputSerializedData.readString(z);
                 break;
             case 2:
-                gvbVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gvbVar.h0 = Utilities.i(gvbVar.d0 / an.M(200.0f), 1.0f, 0.0f);
-                wub wubVar = gvbVar.r0;
-                fm8 currentPeerView = wubVar == null ? null : wubVar.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
+                this.q = inputSerializedData.readString(z);
                 break;
             default:
-                gvbVar.i0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gvbVar.w.invalidate();
+                super.readParams(inputSerializedData, z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1268741783);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(338142689);
+                outputSerializedData.writeString(this.q);
+                break;
+            case 2:
+                outputSerializedData.writeInt32(-1548400251);
+                outputSerializedData.writeString(this.q);
+                break;
+            default:
+                outputSerializedData.writeInt32(-566281095);
                 break;
         }
     }

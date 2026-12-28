@@ -1,42 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class s2e extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a3e b;
+public final class s2e extends TLMethod {
+    public boolean emojis;
+    public String emoticon;
+    private int flags;
+    public long hash;
+    public ArrayList<String> lang_code;
+    public int limit;
+    public int offset;
+    public String q;
 
-    public /* synthetic */ s2e(a3e a3eVar, byte b) {
-        this.a = b;
-        this.b = a3eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        ecd ecdVar;
+        if (i != -2100698480) {
+            ecdVar = i != 1611711796 ? null : new gcd();
+        } else {
+            fcd fcdVar = new fcd();
+            fcdVar.stickers = new ArrayList<>();
+            ecdVar = fcdVar;
+        }
+        return (ecd) TLObject.TLdeserialize("messages.FoundStickers", ecdVar, inputSerializedData, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a3e a3eVar = this.b;
-        switch (b) {
-            case 0:
-                if (a3eVar.e0 == animator) {
-                    a3eVar.e0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                if (a3eVar.n0 == animator) {
-                    a3eVar.n0 = null;
-                }
-                a3eVar.b(1.0f);
-                break;
-            default:
-                if (a3eVar.N == animator) {
-                    a3eVar.N = null;
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.searchStickers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(699516522);
+        int flag = TLObject.setFlag(this.flags, 1, this.emojis);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeString(this.emoticon);
+        Vector.serializeString(outputSerializedData, this.lang_code);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

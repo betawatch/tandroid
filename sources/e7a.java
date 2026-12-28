@@ -1,35 +1,42 @@
 // default package
 
-import android.view.Surface;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class e7a {
+    public final h7a a;
+    public final h7a b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class e7a implements l8a {
-    public final f7a a;
-    public final l8a b;
-
-    public e7a(f7a f7aVar, l8a l8aVar) {
-        this.a = f7aVar;
-        this.b = l8aVar;
+    public e7a(h7a h7aVar, h7a h7aVar2) {
+        this.a = h7aVar;
+        this.b = h7aVar2;
     }
 
-    @Override // l8a
-    public final void a(int i, int i2) {
-        if (this.a.Z != i || this.a.a0 != i2) {
-            this.a.Z = i;
-            this.a.a0 = i2;
-            an.h3(new bx9(this, (byte) 14));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b.a(i, i2);
+        if (obj == null || e7a.class != obj.getClass()) {
+            return false;
+        }
+        e7a e7aVar = (e7a) obj;
+        return this.a.equals(e7aVar.a) && this.b.equals(e7aVar.b);
     }
 
-    @Override // l8a
-    public final boolean b() {
-        return this.b.b();
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 
-    @Override // l8a
-    public final Surface getSurface() {
-        return this.b.getSurface();
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        h7a h7aVar = this.a;
+        sb.append(h7aVar);
+        h7a h7aVar2 = this.b;
+        if (h7aVar.equals(h7aVar2)) {
+            str = "";
+        } else {
+            str = ", " + h7aVar2;
+        }
+        return h50.k(sb, str, "]");
     }
 }

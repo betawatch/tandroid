@@ -1,15 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface g68 {
-    g68 a(bj4 bj4Var, Object obj);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g68 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i68 b;
+    public final /* synthetic */ cz c;
 
-    g68 d(bj4 bj4Var, boolean z);
+    public /* synthetic */ g68(i68 i68Var, cz czVar, byte b) {
+        this.a = b;
+        this.b = i68Var;
+        this.c = czVar;
+    }
 
-    g68 e(bj4 bj4Var, int i);
-
-    g68 f(bj4 bj4Var, double d);
-
-    g68 g(bj4 bj4Var, long j);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cz czVar = this.c;
+        i68 i68Var = this.b;
+        switch (b) {
+            case 0:
+                i68Var.p(czVar, true);
+                break;
+            default:
+                i68Var.f.f(new g68(i68Var, czVar, (byte) 0));
+                break;
+        }
+    }
 }

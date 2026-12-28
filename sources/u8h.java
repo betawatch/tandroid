@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class u8h implements f68 {
+public final class u8h implements mz7 {
     public static final u8h a = new u8h();
+    public static final kf4 b = new kf4("durationMs", h50.o(fhg.i(qmg.class, new ilg(1))));
+    public static final kf4 c = new kf4("errorCode", h50.o(fhg.i(qmg.class, new ilg(2))));
+    public static final kf4 d = new kf4("isColdCall", h50.o(fhg.i(qmg.class, new ilg(3))));
+    public static final kf4 e = new kf4("autoManageModelOnBackground", h50.o(fhg.i(qmg.class, new ilg(4))));
+    public static final kf4 f = new kf4("autoManageModelOnLowMemory", h50.o(fhg.i(qmg.class, new ilg(5))));
+    public static final kf4 g = new kf4("isNnApiEnabled", h50.o(fhg.i(qmg.class, new ilg(6))));
+    public static final kf4 h = new kf4("eventsCount", h50.o(fhg.i(qmg.class, new ilg(7))));
+    public static final kf4 i = new kf4("otherErrors", h50.o(fhg.i(qmg.class, new ilg(8))));
+    public static final kf4 j = new kf4("remoteConfigValueForAcceleration", h50.o(fhg.i(qmg.class, new ilg(9))));
+    public static final kf4 k = new kf4("isAccelerated", h50.o(fhg.i(qmg.class, new ilg(10))));
 
-    static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        mth mthVar = (mth) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, mthVar.a);
+        nz7Var.a(c, mthVar.b);
+        nz7Var.a(d, mthVar.c);
+        nz7Var.a(e, mthVar.d);
+        nz7Var.a(f, mthVar.e);
+        nz7Var.a(g, null);
+        nz7Var.a(h, null);
+        nz7Var.a(i, null);
+        nz7Var.a(j, null);
+        nz7Var.a(k, null);
     }
 }

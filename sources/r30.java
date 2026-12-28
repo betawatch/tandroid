@@ -1,63 +1,53 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r30 implements ege {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y40 b;
+public final class r30 extends kf9 {
+    public boolean i3;
+    public final /* synthetic */ j40 j3;
 
-    public /* synthetic */ r30(y40 y40Var, byte b) {
-        this.a = b;
-        this.b = y40Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r30(j40 j40Var, Activity activity) {
+        super(activity, null);
+        this.j3 = j40Var;
     }
 
-    @Override // ege
-    public final void a(Object obj) {
-        TLRPC.Document I0;
-        byte b = this.a;
-        y40 y40Var = this.b;
-        switch (b) {
-            case 0:
-                hh7 hh7Var = (hh7) obj;
-                if (hh7Var != null && y40Var.o2 != null && (I0 = hh7Var.I0()) != null) {
-                    if (I0.id == 0) {
-                        df dfVar = new df(3, null, y40Var.getContext());
-                        dfVar.r(180L);
-                        File file = new File(hh7Var.k.attachPath);
-                        if (file.exists()) {
-                            gk4.I(y40Var.a).i0(new ho7(y40Var, dfVar, I0, (byte) 6), file.getAbsolutePath());
-                            break;
-                        }
-                    } else {
-                        osc oscVar = new osc();
-                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                        oscVar.id = tL_inputDocument;
-                        tL_inputDocument.id = I0.id;
-                        tL_inputDocument.access_hash = I0.access_hash;
-                        tL_inputDocument.file_reference = I0.file_reference;
-                        rp7 rp7Var = y40Var.o2;
-                        if (rp7Var != null) {
-                            rp7Var.c.add(0, rp7Var.d(I0));
-                            rp7Var.e();
-                        }
-                        y40Var.p2.clear();
-                        y40Var.p2.addAll(y40Var.o2.c);
-                        y40Var.s1.f();
-                        ConnectionsManager.getInstance(y40Var.a).sendRequest(oscVar, null);
-                        break;
-                    }
-                }
-                break;
-            default:
-                FrameLayout frameLayout = (FrameLayout) y40Var.b;
-                bqd bqdVar = y40Var.K0;
-                new w51(frameLayout, bqdVar).o(v51.J, bqdVar).j();
-                break;
+    @Override // kf9
+    public final boolean L0(float f) {
+        j40 j40Var = this.j3;
+        return f < j40Var.w1.getY() - ((float) j40Var.q1.getTop());
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        j40 j40Var = this.j3;
+        int i5 = j40Var.k2;
+        if (i5 != -1 && !j40Var.l1.r0) {
+            this.i3 = true;
+            j40Var.r1.g1(i5, j40Var.l2 - j40Var.q1.getPaddingTop());
+            super.onLayout(false, i, i2, i3, i4);
+            this.i3 = false;
+            j40Var.k2 = -1;
+            return;
         }
+        if (j40Var.j2) {
+            j40Var.j2 = false;
+            this.i3 = true;
+            if (j40Var.I0(true)) {
+                super.onLayout(false, i, i2, i3, i4);
+            }
+            this.i3 = false;
+        }
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.i3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

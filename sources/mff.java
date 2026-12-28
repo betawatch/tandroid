@@ -1,40 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class mff extends c4 {
-    public static final Parcelable.Creator<mff> CREATOR = new vjf(15);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public boolean s;
-    public String w;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mff implements ze9, af9 {
+    public final /* synthetic */ sff a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 2, this.a);
-        s4h.l(parcel, 3, this.b);
-        s4h.l(parcel, 4, this.c);
-        s4h.l(parcel, 5, this.d);
-        s4h.l(parcel, 6, this.e);
-        s4h.l(parcel, 7, this.f);
-        s4h.l(parcel, 8, this.h);
-        s4h.l(parcel, 9, this.n);
-        s4h.l(parcel, 10, this.r);
-        boolean z = this.s;
-        s4h.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        s4h.l(parcel, 12, this.w);
-        s4h.s(parcel, r);
+    public /* synthetic */ mff(sff sffVar) {
+        this.a = sffVar;
+    }
+
+    @Override // ze9
+    public final void e(float f, float f2, int i, View view) {
+        sff sffVar = this.a;
+        rff rffVar = sffVar.H;
+        if (rffVar == null || rffVar.c()) {
+            qff qffVar = (qff) view;
+            if (i != sffVar.J || sffVar.H == null) {
+                x7f x7fVar = sffVar.p0;
+                if (x7fVar == null || !((Boolean) x7fVar.h(Integer.valueOf(qffVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    sffVar.f(qffVar.a.a, i);
+                }
+            }
+        }
+    }
+
+    @Override // af9
+    public final boolean f(int i, View view) {
+        x7f x7fVar = this.a.b;
+        if (x7fVar == null) {
+            return false;
+        }
+        return ((Boolean) x7fVar.h(Integer.valueOf(((qff) view).a.a), view)).booleanValue();
+    }
+
+    @Override // ze9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override // ze9
+    public final void r(View view, float f, float f2) {
     }
 }

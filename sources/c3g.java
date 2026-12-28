@@ -1,31 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class c3g extends c4 {
-    public static final Parcelable.Creator<c3g> CREATOR = new yzf((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public abstract class c3g implements Runnable {
+    private final TaskCompletionSource a;
 
-    public c3g(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    public c3g() {
+        this.a = null;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        s4h.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        s4h.s(parcel, r);
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public c3g(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

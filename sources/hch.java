@@ -1,43 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class hch {
-    public void a(cah cahVar, cah cahVar2) {
-        cahVar.b = cahVar2;
+public final class hch implements mz7 {
+    public static final hch a = new hch();
+
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
     }
 
-    public void b(cah cahVar, Thread thread) {
-        cahVar.a = thread;
-    }
-
-    public boolean c(dfh dfhVar, lmg lmgVar, lmg lmgVar2) {
-        synchronized (dfhVar) {
-            if (dfhVar.b != lmgVar) {
-                return false;
-            }
-            dfhVar.b = lmgVar2;
-            return true;
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public boolean d(dfh dfhVar, Object obj, Object obj2) {
-        synchronized (dfhVar) {
-            if (dfhVar.a != obj) {
-                return false;
-            }
-            dfhVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean e(dfh dfhVar, cah cahVar, cah cahVar2) {
-        synchronized (dfhVar) {
-            if (dfhVar.c != cahVar) {
-                return false;
-            }
-            dfhVar.c = cahVar2;
-            return true;
-        }
+        throw null;
     }
 }

@@ -1,53 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oqe implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-
-    public /* synthetic */ oqe(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+public enum oqe extends vre {
+    public oqe() {
+        super("AfterAttributeValue_quoted", 40);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                break;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                break;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                break;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                break;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                break;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                break;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
-                break;
-            default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        gqe gqeVar = vre.a0;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            fpeVar.c = gqeVar;
+            return;
+        }
+        if (d == '/') {
+            fpeVar.c = vre.i0;
+            return;
+        }
+        qpe qpeVar = vre.a;
+        if (d == '>') {
+            fpeVar.k();
+            fpeVar.c = qpeVar;
+        } else if (d == 65535) {
+            fpeVar.l(this);
+            fpeVar.c = qpeVar;
+        } else {
+            fpeVar.m(this);
+            xl1Var.q();
+            fpeVar.c = gqeVar;
         }
     }
 }

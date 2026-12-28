@@ -1,7 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface t15 extends k15 {
-    int getArity();
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class t15 extends qe3 {
+    public final ColorDrawable F;
+
+    public t15(b25 b25Var) {
+        this.F = new ColorDrawable(b25Var.z1);
+    }
+
+    @Override // qe3, fua
+    public final boolean r(kg9 kg9Var, b99 b99Var, int i, int i2, int i3, int i4) {
+        View view = kg9Var.a;
+        if (view instanceof z15) {
+            view.setBackground(this.F);
+            view.setTranslationZ(Math.abs(i4 - i2) / nm.M(44.0f));
+        }
+        return super.r(kg9Var, b99Var, i, i2, i3, i4);
+    }
+
+    @Override // fua
+    public final void x(kg9 kg9Var) {
+        kg9Var.a.setTranslationZ(0.0f);
+        kg9Var.a.setBackground(null);
+    }
 }

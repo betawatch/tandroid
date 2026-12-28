@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class jdg implements f68 {
-    public static final jdg a = new jdg();
+public abstract class jdg {
+    public static final vcg a;
 
     static {
-        uwb.w(uwb.p(vif.class, uwb.r(uwb.p(vif.class, uwb.r(uwb.p(vif.class, new ohf(1)), 2)), 3)));
-    }
-
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        vcg vcgVar;
+        try {
+            SystemClock.elapsedRealtimeNanos();
+            vcgVar = new vcg((byte) 0);
+        } catch (Throwable unused) {
+            SystemClock.elapsedRealtime();
+            vcgVar = new vcg((byte) 1);
         }
-        throw null;
+        a = vcgVar;
     }
 }

@@ -1,38 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class gc4 extends c4 {
-    public static final Parcelable.Creator<gc4> CREATOR = new vjf((byte) 12);
-    public String a;
-    public String b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gc4 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ec4 c;
+    public final /* synthetic */ TextView[] d;
+    public final /* synthetic */ g0c e;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public gc4(int i, ec4 ec4Var, TextView[] textViewArr, g0c g0cVar) {
+        this.b = i;
+        this.c = ec4Var;
+        this.d = textViewArr;
+        this.e = g0cVar;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
         }
-        if (obj instanceof gc4) {
-            gc4 gc4Var = (gc4) obj;
-            if (m1h.a(this.a, gc4Var.a) && m1h.a(this.b, gc4Var.b)) {
-                return true;
+        int length = editable.length();
+        boolean z = true;
+        int i = this.b;
+        if (length > i) {
+            this.a = true;
+            editable.delete(i, editable.length());
+            ec4 ec4Var = this.c;
+            nm.E3(ec4Var);
+            try {
+                ec4Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
             }
+            this.a = false;
         }
-        return false;
+        TextView[] textViewArr = this.d;
+        if (textViewArr[0] != null) {
+            if (editable.length() <= 0 && this.e != null) {
+                z = false;
+            }
+            textViewArr[0].setText(ki6.M0(z ? 2131751277 : 2131745885, null));
+            textViewArr[0].setTextColor(aje.v0(null, z ? aje.B5 : aje.k7, false));
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.l(parcel, 1, this.a);
-        s4h.l(parcel, 2, this.b);
-        s4h.s(parcel, r);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,69 +1,50 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class mu2 extends c4 {
-    public static final Parcelable.Creator<mu2> CREATOR = new rqf(6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class mu2 extends xt2 {
+    public int d;
+    public rs e;
+    public TimeUnit f;
 
-    public mu2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mu2)) {
-            return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [lu2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [mu2, xt2] */
+    public final nu2 u(bl2 bl2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
         }
-        mu2 mu2Var = (mu2) obj;
-        return this.a == mu2Var.a && this.b == mu2Var.b && this.c == mu2Var.c && this.d == mu2Var.d;
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        rs rsVar = this.e;
+        if (rsVar == null) {
+            final long j2 = this.d;
+            rsVar = new LongSupplier(j2) { // from class: lu2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        nu2 nu2Var = new nu2(s, rsVar, this.f, this.a);
+        q(bl2Var, nu2Var);
+        return nu2Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        s4h.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        s4h.s(parcel, r);
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

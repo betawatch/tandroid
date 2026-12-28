@@ -1,54 +1,218 @@
 // default package
 
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class k6a {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final FloatBuffer l;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k6a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public k6a() {
-        int n = w4a.n(35633, "attribute vec2 aSheet;\nuniform float uCos;\nuniform float uSin;\nuniform vec2 uScale;\nvarying vec2 vSheet;\nvoid main() {\n    float z = aSheet.x * uSin;\n    float w = (3.4 - z) / 3.4;\n    gl_Position = vec4(aSheet.x * uCos * uScale.x, aSheet.y * uScale.y, 0.0, w);\n    vSheet = aSheet;\n}\n");
-        int n2 = w4a.n(35632, "#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vSheet;\nuniform sampler2D uFace;\nuniform sampler2D uFaceOver;\nuniform float uOver;\nuniform float uMirror;\nuniform float uShade;\nuniform float uShaped;\nuniform sampler2D uRadii;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    vec2 p = vec2(vSheet.x, -vSheet.y);\n    float r = uShaped > 0.5 ? shapeRadius(uRadii, p) : 1.0;\n    float m = length(p) - r;\n    float aa = max(fwidth(m), 1e-4);\n    float a = 1.0 - smoothstep(-aa, aa, m);\n    if (a <= 0.0) discard;\n    vec2 uv = vec2(0.5 + 0.5 * vSheet.x * uMirror, 0.5 + 0.5 * vSheet.y);\n    vec3 c = texture2D(uFace, uv).rgb;\n    if (uOver > 0.0) c = mix(c, texture2D(uFaceOver, uv).rgb, uOver);\n    c *= uShade;\n    gl_FragColor = vec4(c * a, a);\n}\n");
-        int glCreateProgram = GLES20.glCreateProgram();
-        this.a = glCreateProgram;
-        GLES20.glAttachShader(glCreateProgram, n);
-        GLES20.glAttachShader(glCreateProgram, n2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aSheet");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] == 0) {
-            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-            GLES20.glDeleteProgram(glCreateProgram);
-            ujd.b(w50.i("Unable to link turn program: ", glGetProgramInfoLog));
-            throw null;
+    public /* synthetic */ k6a(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        u1b u1bVar;
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                n6a n6aVar = (n6a) obj;
+                n6aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (n6aVar.W) {
+                    n6aVar.R.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                ((m8a) obj).e.Y0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 2:
+                n8a n8aVar = (n8a) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n8aVar.r = floatValue;
+                View view = n8aVar.e;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                    break;
+                } else {
+                    lm3 lm3Var = n8aVar.d;
+                    if (lm3Var != null) {
+                        lm3Var.invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                r9a r9aVar = (r9a) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r9aVar.P = floatValue2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = r9aVar.w;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue2);
+                oje ojeVar = actionBarPopupWindow$ActionBarPopupWindowLayout.P;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(h63.g.getInterpolation(r9aVar.P));
+                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
+                for (int i = 0; i < itemsCount; i++) {
+                    float s = nm.s(r9aVar.P, i, itemsCount, 4.0f);
+                    ojeVar.getChildAt(i).setTranslationY((1.0f - s) * nm.M(-12.0f));
+                    ojeVar.getChildAt(i).setAlpha(s);
+                }
+                break;
+            case 4:
+                ((eba) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 5:
+                uba ubaVar = (uba) obj;
+                ubaVar.r = ((Float) ubaVar.x.getAnimatedValue()).floatValue();
+                ubaVar.invalidate();
+                break;
+            case 6:
+                jca jcaVar = (jca) obj;
+                jcaVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jcaVar.e.setTranslationY(((-jcaVar.d) + jcaVar.getMeasuredHeight()) - jcaVar.w);
+                break;
+            case 7:
+                fga fgaVar = (fga) obj;
+                fgaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fgaVar.invalidate();
+                break;
+            case 8:
+                ((zja) obj).t0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 9:
+                vla vlaVar = (vla) obj;
+                rma rmaVar = vlaVar.b;
+                rmaVar.o2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rmaVar.l1.invalidate();
+                vlaVar.invalidate();
+                break;
+            case 10:
+                ((nx3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 11:
+                uqa uqaVar = (uqa) obj;
+                uqaVar.a1(uqaVar.getTabProgress());
+                break;
+            case 12:
+                ((spa) obj).h.invalidate();
+                break;
+            case 13:
+                xqa xqaVar = (xqa) obj;
+                xqaVar.m0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xqaVar.invalidate();
+                break;
+            case 14:
+                xta xtaVar = (xta) obj;
+                xtaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xtaVar.invalidate();
+                break;
+            case 15:
+                eva evaVar = (eva) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                evaVar.w = floatValue3;
+                colorMatrix.setSaturation(floatValue3);
+                if (aje.I.o()) {
+                    nm.h(colorMatrix, (1.0f - evaVar.w) * (-0.3f));
+                }
+                evaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                break;
+            case 16:
+                c3b c3bVar = (c3b) obj;
+                c3bVar.c3.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c3bVar.O1();
+                break;
+            case 17:
+                ((b2b) obj).h.invalidate();
+                break;
+            case 18:
+                v1b v1bVar = (v1b) obj;
+                v1bVar.getClass();
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v1bVar.I = floatValue4;
+                if (floatValue4 >= 0.8f && (u1bVar = v1bVar.L) != null && (z = u1bVar.l) && z) {
+                    u1bVar.l = false;
+                    u1bVar.b();
+                }
+                v1bVar.invalidate();
+                break;
+            case 19:
+                ((j3b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 20:
+                q3b q3bVar = (q3b) obj;
+                q3bVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q3bVar.invalidate();
+                break;
+            case 21:
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                li2 li2Var = ((g7b) obj).c;
+                li2Var.setScaleX(floatValue5);
+                li2Var.setScaleY(floatValue5);
+                break;
+            case 22:
+                g8b g8bVar = (g8b) obj;
+                g8bVar.g0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g8bVar.invalidate();
+                break;
+            case 23:
+                k9b k9bVar = (k9b) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k9bVar.e.setAlpha(1.0f - floatValue6);
+                nh0 nh0Var = k9bVar.b;
+                nh0Var.D0.f = floatValue6;
+                k9bVar.c.invalidate();
+                nh0Var.invalidate();
+                break;
+            case 24:
+                ((tab) obj).M1(valueAnimator);
+                break;
+            case 25:
+                zab zabVar = (zab) obj;
+                zabVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zabVar.a();
+                break;
+            case 26:
+                mbb mbbVar = (mbb) obj;
+                mbbVar.getClass();
+                mbbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 27:
+                cdb cdbVar = (cdb) obj;
+                cdbVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cdbVar.invalidate();
+                break;
+            case 28:
+                tm9 tm9Var = (tm9) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList = (ArrayList) tm9Var.d;
+                geb gebVar = (geb) arrayList.get(tm9Var.c);
+                gebVar.n = floatValue7;
+                gebVar.invalidate();
+                int i2 = tm9Var.b;
+                if (i2 != -1) {
+                    geb gebVar2 = (geb) arrayList.get(i2);
+                    gebVar2.n = 1.0f - floatValue7;
+                    gebVar2.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ffb ffbVar = (ffb) obj;
+                ffbVar.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ffbVar.invalidate();
+                ffbVar.requestLayout();
+                ffbVar.O.requestLayout();
+                break;
         }
-        this.b = GLES20.glGetUniformLocation(glCreateProgram, "uCos");
-        this.c = GLES20.glGetUniformLocation(glCreateProgram, "uSin");
-        this.d = GLES20.glGetUniformLocation(glCreateProgram, "uScale");
-        this.e = GLES20.glGetUniformLocation(glCreateProgram, "uFace");
-        this.f = GLES20.glGetUniformLocation(glCreateProgram, "uFaceOver");
-        this.g = GLES20.glGetUniformLocation(glCreateProgram, "uOver");
-        this.h = GLES20.glGetUniformLocation(glCreateProgram, "uMirror");
-        this.i = GLES20.glGetUniformLocation(glCreateProgram, "uShade");
-        this.j = GLES20.glGetUniformLocation(glCreateProgram, "uShaped");
-        this.k = GLES20.glGetUniformLocation(glCreateProgram, "uRadii");
-        FloatBuffer m = w50.m(ByteBuffer.allocateDirect(32));
-        this.l = m;
-        m.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
     }
 }

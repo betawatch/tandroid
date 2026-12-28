@@ -1,36 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rk8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ rk8(Runnable runnable, long j, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class rk8 extends t56 {
+    public boolean X1;
+    public final /* synthetic */ PhotoViewer Y1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rk8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, nu6 nu6Var, hi8 hi8Var, wie wieVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, nu6Var, hi8Var, wieVar);
+        this.Y1 = photoViewer;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Runnable runnable = this.b;
-                an.r(runnable);
-                an.i3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            case 1:
-                Runnable runnable2 = this.b;
-                an.r(runnable2);
-                an.i3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            default:
-                Runnable runnable3 = this.b;
-                an.r(runnable3);
-                an.i3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
+    @Override // t56
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.Y1.i0;
+    }
+
+    @Override // t56
+    public final long getCaptionsTrimEnd() {
+        vj8 vj8Var = this.Y1.c8;
+        if (vj8Var == null) {
+            return 0L;
+        }
+        return (long) (vj8Var.getRightProgress() * r3.A0());
+    }
+
+    @Override // t56
+    public final long getCaptionsTrimStart() {
+        vj8 vj8Var = this.Y1.c8;
+        if (vj8Var == null) {
+            return 0L;
+        }
+        return (long) (vj8Var.getLeftProgress() * r3.A0());
+    }
+
+    @Override // t56
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.Y1;
+        if (!photoViewer.v1 || photoViewer.g5 == null || (i = photoViewer.g2) == 1 || i == 11) {
+            return null;
+        }
+        return new File(photoViewer.g5);
+    }
+
+    @Override // t56
+    public final long getCaptionsVideoPosition() {
+        ccf ccfVar = this.Y1.J2;
+        if (ccfVar != null) {
+            return ccfVar.S();
+        }
+        return 0L;
+    }
+
+    @Override // t56
+    public final int getPKeyboardHeight() {
+        n46 n46Var = this.Y1.O1;
+        if (n46Var != null) {
+            return n46Var.l;
+        }
+        return 0;
+    }
+
+    @Override // t56
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.Y1;
+        if (photoViewer.J2 != null) {
+            photoViewer.K2 = false;
+            photoViewer.n();
+            if (z) {
+                photoViewer.J2.f0();
+            } else {
+                if (photoViewer.U0()) {
+                    return;
+                }
+                photoViewer.J2.g0();
+            }
         }
     }
 }

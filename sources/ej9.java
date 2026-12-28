@@ -1,30 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ej9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dr0 b;
-    public final /* synthetic */ ti9 c;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
 
-    public /* synthetic */ ej9(dr0 dr0Var, ti9 ti9Var, byte b) {
-        this.a = b;
-        this.b = dr0Var;
-        this.c = ti9Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ej9 implements Iterable {
+    public final wd6 a;
+
+    public ej9(dj9 dj9Var, Interpolator interpolator, long j) {
+        this.a = new wd6(new cj9(this, dj9Var, (byte) 0), interpolator, j);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ti9 ti9Var = this.c;
-        dr0 dr0Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new ej9(dr0Var, ti9Var, (byte) 1));
-                break;
-            default:
-                dr0Var.removeView(ti9Var);
-                break;
-        }
+    public final void c(Object obj, boolean z) {
+        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

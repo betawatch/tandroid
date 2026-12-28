@@ -1,51 +1,103 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class u9b implements zfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hdb b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class u9b extends LinearLayout implements tie {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public /* synthetic */ u9b(hdb hdbVar, byte b) {
-        this.a = b;
-        this.b = hdbVar;
+    public u9b(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(nm.M(16.0f), 0, nm.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout j = g59.j(context, 0);
+            for (int i4 = 0; i4 < 2; i4++) {
+                LinearLayout j2 = g59.j(context, 1);
+                LinearLayout j3 = g59.j(context, 0);
+                int i5 = (i3 << 1) + i4;
+                this.a[i5] = new TextView(context);
+                this.b[i5] = new TextView(context);
+                this.c[i5] = new TextView(context);
+                this.a[i5].setTypeface(nm.o());
+                this.a[i5].setTextSize(1, 17.0f);
+                this.c[i5].setTextSize(1, 13.0f);
+                this.c[i5].setGravity(3);
+                this.b[i5].setTextSize(1, 13.0f);
+                this.b[i5].setPadding(nm.M(4.0f), 0, 0, 0);
+                j3.addView(this.a[i5]);
+                j3.addView(this.b[i5]);
+                j2.addView(j3);
+                j2.addView(this.c[i5]);
+                j.addView(j2, nqh.l(1.0f, -1, -2));
+            }
+            addView(j, nqh.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+        }
     }
 
-    @Override // zfe
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                hdb hdbVar = this.b;
-                bx0 bx0Var = new bx0((Object) hdbVar, obj3, (Object) arrayList, obj2, (byte) 23);
-                ArrayList arrayList2 = new ArrayList();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !hdbVar.V2.contains(starGift.slug) && (hdbVar.W2.contains(starGift.slug) || hdbVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(hdbVar.a).D().c(starGift.gift_address)))) {
-                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
-                    }
-                }
-                if (!arrayList2.isEmpty()) {
-                    hdbVar.g2(arrayList2, 0, new xm7((Object) new boolean[]{false}, (Object) bx0Var, (Object) new int[]{arrayList2.size()}, (byte) 11));
-                    break;
-                } else {
-                    bx0Var.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
+    }
+
+    public void setData(w9b w9bVar) {
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(w9bVar.b);
+        textViewArr[1].setText(w9bVar.f);
+        textViewArr[2].setText(w9bVar.j);
+        textViewArr[3].setText(w9bVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(w9bVar.c);
+        textViewArr2[0].setTag(Integer.valueOf(w9bVar.d ? aje.r6 : aje.j7));
+        textViewArr2[1].setText(w9bVar.g);
+        textViewArr2[1].setTag(Integer.valueOf(w9bVar.h ? aje.r6 : aje.j7));
+        textViewArr2[2].setText(w9bVar.k);
+        textViewArr2[2].setTag(Integer.valueOf(w9bVar.l ? aje.r6 : aje.j7));
+        textViewArr2[3].setText(w9bVar.o);
+        textViewArr2[3].setTag(Integer.valueOf(w9bVar.p ? aje.r6 : aje.j7));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(w9bVar.a);
+        textViewArr3[1].setText(w9bVar.e);
+        textViewArr3[2].setText(w9bVar.i);
+        textViewArr3[3].setText(w9bVar.m);
+        updateColors();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
+            return;
         }
+        for (int i = 0; i < textViewArr3.length; i++) {
+            TextView textView = textViewArr3[i];
+            int i2 = aje.A6;
+            textView.setTextColor(aje.v0(null, i2, false));
+            textViewArr2[i].setTextColor(aje.v0(null, aje.t6, false));
+            Integer num = (Integer) textViewArr[i].getTag();
+            if (num != null) {
+                textViewArr[i].setTextColor(aje.v0(null, num.intValue(), false));
+            } else {
+                textViewArr[i].setTextColor(aje.v0(null, i2, false));
+            }
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,78 +1,28 @@
 // default package
 
-import android.os.Handler;
-import android.view.MotionEvent;
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class e84 implements View.OnTouchListener {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class e84 implements l59 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final yd3 b;
 
-    public /* synthetic */ e84(Object obj, byte b) {
+    public /* synthetic */ e84(yd3 yd3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = yd3Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // m59
+    public final Object get() {
         byte b = this.a;
-        Object obj = this.b;
+        yd3 yd3Var = this.b;
         switch (b) {
             case 0:
-                i94 i94Var = ((i84) obj).J;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        i94Var.f = false;
-                        break;
-                    }
-                } else {
-                    i94Var.f = true;
-                    break;
-                }
-                break;
-            case 1:
-                i94 i94Var2 = ((w84) obj).K;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        i94Var2.f = false;
-                        break;
-                    }
-                } else {
-                    i94Var2.f = true;
-                    break;
-                }
-                break;
-            case 2:
-                i94 i94Var3 = ((d94) obj).U;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        i94Var3.f = false;
-                        break;
-                    }
-                } else {
-                    i94Var3.f = true;
-                    break;
-                }
-                break;
+                return new d84((n59) yd3Var.b);
             default:
-                qk6 qk6Var = (qk6) obj;
-                ok6 ok6Var = qk6Var.K;
-                Handler handler = qk6Var.O;
-                mr mrVar = qk6Var.S;
-                int action = motionEvent.getAction();
-                int x = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                if (action == 0 && mrVar != null && mrVar.isShowing() && x >= 0 && x < mrVar.getWidth() && y >= 0 && y < mrVar.getHeight()) {
-                    handler.postDelayed(ok6Var, 250L);
-                    break;
-                } else if (action == 1) {
-                    handler.removeCallbacks(ok6Var);
-                    break;
-                }
-                break;
+                dn4 dn4Var = (dn4) yd3Var.b;
+                dn4Var.getClass();
+                bia biaVar = bia.a;
+                return bia.a(dn4Var);
         }
-        return false;
     }
 }

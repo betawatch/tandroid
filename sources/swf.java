@@ -1,42 +1,48 @@
 // default package
 
-import java.io.Serializable;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class swf extends uvf implements Serializable {
-    public final uvf a;
+public abstract class swf {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    public swf(uvf uvfVar) {
-        this.a = uvfVar;
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override // uvf
-    public final uvf a() {
-        return this.a;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void a(WebView webView, String str, Set set, rwf rwfVar) {
+        if (!vwf.c.b()) {
+            qwf.c("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
-        if (obj instanceof swf) {
-            return this.a.equals(((swf) obj).a);
+        xwf c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new e01(new q19(rwfVar, (byte) 24)));
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static xwf c(WebView webView) {
+        if (!vwf.e.b() || !a) {
+            return new xwf(wwf.a.createWebView(webView));
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        WeakHashMap weakHashMap = b;
+        xwf xwfVar = (xwf) weakHashMap.get(webView);
+        if (xwfVar != null) {
+            return xwfVar;
+        }
+        xwf xwfVar2 = new xwf(wwf.a.createWebView(webView));
+        weakHashMap.put(webView, xwfVar2);
+        return xwfVar2;
     }
 }

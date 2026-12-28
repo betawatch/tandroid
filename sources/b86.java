@@ -1,101 +1,66 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.net.Uri;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class b86 extends wq6 implements tv3, l16 {
-    public l86 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b86 implements rl7 {
+    public final /* synthetic */ LaunchActivity a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ zm3 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ Uri f;
+    public final /* synthetic */ ze h;
 
-    @Override // l16
-    public final v18 b() {
-        return null;
+    public /* synthetic */ b86(LaunchActivity launchActivity, int i, zm3 zm3Var, boolean z, ArrayList arrayList, Uri uri, ze zeVar) {
+        this.a = launchActivity;
+        this.b = i;
+        this.c = zm3Var;
+        this.d = z;
+        this.e = arrayList;
+        this.f = uri;
+        this.h = zeVar;
     }
 
-    @Override // tv3
-    public final void dispose() {
-        b86 b86Var;
-        Unsafe unsafe;
-        long j;
-        l86 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof b86) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = cz.a;
-                    j = l86.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, blf.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof l16) || ((l16) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof qq9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    wq6 wq6Var = (wq6) f;
-                    Unsafe unsafe2 = cz.a;
-                    long j3 = wq6.c;
-                    qq9 qq9Var = (qq9) unsafe2.getObjectVolatile(wq6Var, j3);
-                    if (qq9Var == null) {
-                        qq9Var = new qq9(wq6Var);
-                        unsafe2.putObjectVolatile(wq6Var, j3, qq9Var);
-                    }
-                    qq9 qq9Var2 = qq9Var;
-                    while (true) {
-                        Unsafe unsafe3 = cz.a;
-                        long j4 = wq6.a;
-                        b86Var = this;
-                        if (unsafe3.compareAndSwapObject(b86Var, j4, f, qq9Var2)) {
-                            wq6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(b86Var, j4) != f) {
-                            break;
-                        } else {
-                            this = b86Var;
-                        }
-                    }
-                    this = b86Var;
-                }
+    @Override // rl7
+    public final void run(long j) {
+        ze zeVar = this.h;
+        String str = LaunchActivity.I1;
+        LaunchActivity launchActivity = this.a;
+        if (j != 0) {
+            Bundle m = du2.m("scrollToTopOnResume", true);
+            if (!nm.S1()) {
+                yv7.f(this.b).k(yv7.s, new Object[0]);
             }
+            if (fj3.D(j)) {
+                m.putLong("user_id", j);
+            } else {
+                m.putLong("chat_id", -j);
+            }
+            yv1 yv1Var = new yv1(m);
+            yv1Var.X9 = true;
+            jr5 O = launchActivity.O();
+            zm3 zm3Var = this.c;
+            ((ActionBarLayout) O).U(yv1Var, zm3Var != null || this.d, zm3Var == null);
+        } else {
+            ArrayList arrayList = this.e;
+            launchActivity.a0 = arrayList;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                launchActivity.a0 = arrayList;
+            }
+            arrayList.add(0, this.f);
+            launchActivity.k0(true);
         }
-    }
-
-    @Override // l16
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final l86 j() {
-        l86 l86Var = this.d;
-        if (l86Var != null) {
-            return l86Var;
+        try {
+            zeVar.dismiss();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        g46.f("job");
-        throw null;
-    }
-
-    public boolean k() {
-        return false;
-    }
-
-    public void l(Throwable th) {
-        throw null;
-    }
-
-    @Override // wq6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + he3.a(this) + "[job@" + he3.a(j()) + ']';
     }
 }

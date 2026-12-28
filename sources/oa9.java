@@ -1,38 +1,181 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class oa9 extends d01 {
-    public long k1;
+public class oa9 extends pa9 {
+    public volatile RLottieNative W0;
+    public boolean X0;
+    public boolean Y0;
+    public volatile boolean Z0;
+    public boolean a1;
+    public final int b1;
+    public int c1;
 
-    public oa9(Context context, long j, TL_stars.SavedStarGift savedStarGift, bqd bqdVar, wfe wfeVar) {
-        super(1, bqdVar, context, false);
-        this.k1 = 0L;
-        D();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        TextView b = q7h.b(context, 20.0f, fqd.A6, true, bqdVar);
-        b.setText(oo6.M0(2131749747, null));
-        linearLayout.addView(b, hyg.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
-        TextView b2 = q7h.b(context, 14.0f, fqd.s6, false, bqdVar);
-        b2.setText(oo6.M0(2131749748, null));
-        linearLayout.addView(b2, hyg.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
-        y71 y71Var = new y71(bqdVar, context, true);
-        kfb D = tfb.v(this.a, false).D(j, true);
-        na9 na9Var = new na9(context, this.a, 0, false, new pm7(this, D, (byte) 11), new hk8(this, y71Var, (byte) 20), null, bqdVar);
-        na9Var.setSpanCount(3);
-        na9Var.setOverScrollMode(2);
-        na9Var.setScrollEnabled(false);
-        linearLayout.addView(na9Var, hyg.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
-        y71Var.i(oo6.M0(2131749749, null), false, true);
-        linearLayout.addView(y71Var, hyg.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
-        y71Var.setEnabled(false);
-        y71Var.setOnClickListener(new wh((Object) this, (Object) D, (Object) savedStarGift, (Object) wfeVar, (byte) 16));
-        this.Q = linearLayout;
+    public oa9(String str, int i, int i2) {
+        super(i, i2);
+        String z2;
+        this.b1 = -1;
+        this.N = (byte) 1;
+        if ("🎲".equals(str)) {
+            z2 = nm.z2(null, R.raw.diceloop);
+            this.b1 = 60;
+        } else {
+            z2 = "🎯".equals(str) ? nm.z2(null, R.raw.dartloop) : null;
+        }
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(z2)) {
+            return;
+        }
+        this.o0 = RLottieNative.b(z2, this.e, null, null);
+    }
+
+    @Override // pa9
+    public void d() {
+        byte b = this.N;
+        if (b != 1) {
+            if (b == 2) {
+                int i = this.e0 + 1;
+                if (i < this.c1) {
+                    this.e0 = i;
+                    return;
+                } else {
+                    this.R = true;
+                    this.Q++;
+                    return;
+                }
+            }
+            return;
+        }
+        int i2 = this.e0 + 1;
+        int i3 = this.b1;
+        if (i3 == -1) {
+            i3 = this.e[0];
+        }
+        if (i2 < i3) {
+            this.e0 = i2;
+            return;
+        }
+        this.e0 = 0;
+        this.R = false;
+        if (this.W0 != null) {
+            this.N = (byte) 2;
+        }
+        if (this.H) {
+            this.y = null;
+            this.H = false;
+        }
+    }
+
+    @Override // pa9
+    public int e() {
+        if (this.n0) {
+            return 3;
+        }
+        return (this.o0 == null || (this.N == 2 && this.W0 == null)) ? 2 : 1;
+    }
+
+    @Override // pa9
+    public void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null && this.o0 != null) {
+                z(true);
+            }
+        }
+        if (this.o0 == null && this.W0 == null && this.D0 == null) {
+            A();
+            return;
+        }
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.m0) {
+            E();
+        }
+    }
+
+    @Override // pa9
+    public final boolean s() {
+        return this.a1;
+    }
+
+    @Override // pa9
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // pa9
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.N;
+        if (b == 1) {
+            rLottieNative = this.o0;
+        } else if (b == 2) {
+            rLottieNative = this.W0;
+            if (this.Z0) {
+                this.e0 = this.c1 - 1;
+            }
+        } else {
+            rLottieNative = this.o0;
+        }
+        return rLottieNative.c(this.e0, bitmap, z) < 0 ? 2 : 1;
+    }
+
+    @Override // pa9
+    public void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        i();
+        g();
+        if (this.a1 || this.X0) {
+            this.Y0 = true;
+            return;
+        }
+        if (this.T != null || this.z0) {
+            this.Z = true;
+            return;
+        }
+        z(z);
+        fm0 fm0Var = this.D0;
+        if (fm0Var != null) {
+            RandomAccessFile randomAccessFile = fm0Var.s;
+            if (randomAccessFile != null) {
+                try {
+                    randomAccessFile.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                fm0Var.s = null;
+            }
+            fm0Var.r = true;
+            this.D0 = null;
+        }
+        A();
+    }
+
+    @Override // pa9
+    public final void z(boolean z) {
+        RLottieNative rLottieNative = this.o0;
+        RLottieNative rLottieNative2 = this.W0;
+        this.o0 = null;
+        this.W0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
+        }
+        e89 e89Var = new e89(rLottieNative, rLottieNative2, (byte) 9);
+        if (z) {
+            ks3.a(e89Var);
+        } else {
+            Utilities.e.b(e89Var);
+        }
     }
 }

@@ -1,90 +1,118 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class y66 implements Animator.AnimatorListener {
-    public final /* synthetic */ int H;
-    public final /* synthetic */ qo9 I;
-    public final /* synthetic */ c76 J;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final qo9 e;
-    public final byte f;
-    public final ValueAnimator h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w = false;
-    public boolean x = false;
-    public float y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y66 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ j66 h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public y66(c76 c76Var, qo9 qo9Var, int i, float f, float f2, float f3, float f4, int i2, qo9 qo9Var2) {
-        this.J = c76Var;
-        this.H = i2;
-        this.I = qo9Var2;
-        this.f = i;
-        this.e = qo9Var;
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new ug0(this, (byte) 6));
-        ofFloat.setTarget(qo9Var.a);
-        ofFloat.addListener(this);
-        this.y = 0.0f;
+    public /* synthetic */ y66(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, j66 j66Var) {
+        this.b = launchActivity;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.f = tL_error;
+        this.h = j66Var;
     }
 
-    public final void a(Animator animator) {
-        if (!this.x) {
-            this.e.q(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        u41 b0;
+        int i;
+        int i2;
+        byte b = this.a;
+        j66 j66Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str = this.e;
+        TLObject tLObject = this.c;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.I1;
+                if (tL_error != null) {
+                    e T = LaunchActivity.T();
+                    if (T != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = u41.b0(T);
+                            i = R.raw.fire_on;
+                            i2 = 2131743329;
+                        } else {
+                            b0 = u41.b0(T);
+                            i = R.raw.error;
+                            i2 = 2131743330;
+                        }
+                        du2.v(null, i2, b0, i, 36);
+                    }
+                } else if (tLObject instanceof jgd) {
+                    jgd jgdVar = (jgd) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    gj7.w1(launchActivity.S).q4(jgdVar.users, false);
+                    gj7.w1(launchActivity.S).j4(jgdVar.chats, false);
+                    e T2 = LaunchActivity.T();
+                    TL_stars.StarGift starGift = jgdVar.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        c3b c3bVar = new c3b(launchActivity, this.d, 0L, null, null);
+                        c3bVar.n2(str, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (T2 == null) {
+                            c3bVar.show();
+                        } else if (T2.getLastStoryViewer() == null || !T2.getLastStoryViewer().N0) {
+                            T2.showDialog(c3bVar);
+                        } else {
+                            T2.getLastStoryViewer().t(c3bVar);
+                        }
+                    }
+                }
+                try {
+                    j66Var.run();
+                    break;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+                break;
+            default:
+                String str3 = LaunchActivity.I1;
+                boolean z = tLObject instanceof qzc;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    qzc qzcVar = (qzc) tLObject;
+                    gj7.w1(this.d).p4(qzcVar, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", qzcVar.id);
+                    launchActivity2.u0(new yv1(bundle));
+                } else {
+                    StringBuilder p = vs8.p("cant import contact token. token=", str, " err=");
+                    p.append(tL_error == null ? null : tL_error.text);
+                    tg4.d(p.toString());
+                    emb.w(null, 2131747703, u41.b0((e) h50.g(1, launchActivity2.h0)), null);
+                }
+                try {
+                    j66Var.run();
+                    break;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                }
         }
-        this.x = true;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.y = 1.0f;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a(animator);
-        if (this.w) {
-            return;
-        }
-        int i = this.H;
-        qo9 qo9Var = this.I;
-        c76 c76Var = this.J;
-        if (i <= 0) {
-            c76Var.y.a(c76Var.L, qo9Var);
-        } else {
-            c76Var.a.add(qo9Var.a);
-            this.n = true;
-            if (i > 0) {
-                c76Var.L.post(new y15(c76Var, this, i));
-            }
-        }
-        View view = c76Var.Q;
-        View view2 = qo9Var.a;
-        if (view == view2 && view2 == view) {
-            c76Var.Q = null;
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
+    public /* synthetic */ y66(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, j66 j66Var) {
+        this.b = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.h = j66Var;
     }
 }

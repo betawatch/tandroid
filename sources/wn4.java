@@ -1,93 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class wn4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public bqd s;
-    public String w;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class wn4 implements c43 {
+    public final /* synthetic */ CancellationToken a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ vm6 c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Runnable[] e;
 
-    public wn4(int i) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(an.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(an.M(i < 0 ? 12.0f : i));
+    public wn4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, vm6 vm6Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = vm6Var;
+        this.d = i;
+        this.e = runnableArr;
     }
 
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, an.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
+    @Override // c43
+    public final void onResult(Object obj) {
+        t05 t05Var = (t05) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (cancellationToken.isCancellationRequested()) {
+            return;
+        }
+        try {
+            String string = new JSONObject(((Bundle) t05Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+            this.c.run();
+            ood oodVar = new ood();
+            oodVar.google_token = string;
+            int i = this.d;
+            dv2 dv2Var = new dv2(i, ConnectionsManager.getInstance(i).sendRequestTyped(oodVar, new lc((byte) 0), new jg2(cancellationToken, taskCompletionSource, (byte) 14), 8), (byte) 3);
+            Runnable[] runnableArr = this.e;
+            runnableArr[0] = dv2Var;
+            if (cancellationToken.isCancellationRequested()) {
+                runnableArr[0].run();
+            }
+        } catch (Exception e) {
+            taskCompletionSource.trySetException(e);
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        a();
-        if (this.n) {
-            this.f = fqd.u0(this.r, this.s);
+    @Override // c43
+    public final void r(Object obj) {
+        q05 q05Var = (q05) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
         }
-        int i6 = this.f;
-        if (i6 == 0) {
-            i6 = paint.getColor();
+        boolean z = q05Var instanceof cv7;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if ((q05Var instanceof n05) || (q05Var instanceof r05)) {
+            taskCompletionSource.trySetException(new CancellationException());
+        } else {
+            taskCompletionSource.trySetException(q05Var);
         }
-        Paint paint2 = this.b;
-        paint2.setColor(i6);
-        int i7 = an.B(i6) > 0.721f ? -16777216 : -1;
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i7);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float M = f + an.M(2.0f);
-        float M2 = (i4 - this.e) + an.M(1.0f);
-        RectF rectF = an.P;
-        rectF.set(M, M2, this.d + M, this.e + M2);
-        float M3 = an.M(4.4f);
-        rectF.inset(an.M(-4.0f), an.M(this.h == 8 ? -3.66f : -2.33f));
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        canvas.save();
-        canvas.translate(M, M2);
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (an.M(10.0f) + this.d);
-    }
-
-    public wn4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(an.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(an.M(10.0f));
     }
 }

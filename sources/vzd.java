@@ -1,127 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vzd implements nf7 {
-    public te7 a;
-    public xe7 b;
-    public final /* synthetic */ Toolbar c;
+public final class vzd extends TLMethod {
+    public boolean exclude_pinned;
+    private int flags;
+    public long hash;
+    public int limit;
+    public int offset_date;
+    public int offset_id;
+    public p5c offset_peer;
+    public p5c parent_peer;
 
-    public vzd(Toolbar toolbar) {
-        this.c = toolbar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return hdd.a(inputSerializedData, i, z);
     }
 
-    @Override // nf7
-    public final boolean b(vwb vwbVar) {
-        return false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getSavedDialogs";
     }
 
-    @Override // nf7
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // nf7
-    public final boolean g(xe7 xe7Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof up2) {
-            ((up2) callback).onActionViewCollapsed();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(512883865);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.parent_peer != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.b0;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        xe7Var.C = false;
-        xe7Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override // nf7
-    public final boolean i(xe7 xe7Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = xe7Var.getActionView();
-        toolbar.r = actionView;
-        this.b = xe7Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            wzd h = Toolbar.h();
-            h.a = (toolbar.H & q28.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((wzd) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.b0.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        xe7Var.C = true;
-        xe7Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof up2) {
-            ((up2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override // nf7
-    public final void j() {
-        if (this.b != null) {
-            te7 te7Var = this.a;
-            if (te7Var != null) {
-                int size = te7Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
-                }
-            }
-            g(this.b);
-        }
-    }
-
-    @Override // nf7
-    public final void k(Context context, te7 te7Var) {
-        xe7 xe7Var;
-        te7 te7Var2 = this.a;
-        if (te7Var2 != null && (xe7Var = this.b) != null) {
-            te7Var2.d(xe7Var);
-        }
-        this.a = te7Var;
-    }
-
-    @Override // nf7
-    public final void e(te7 te7Var, boolean z) {
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

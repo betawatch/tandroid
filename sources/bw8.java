@@ -1,91 +1,175 @@
 // default package
 
-import android.os.Handler;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class bw8 implements m4e {
-    public final t9a a;
-    public final si4 b = new si4((byte) 5, false);
-    public final at7 c = new at7();
-    public long d = -9223372036854775807L;
-    public final /* synthetic */ cw8 e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bw8 extends FrameLayout {
+    public vf0 a;
+    public final od2 b;
+    public Drawable c;
+    public final Drawable d;
+    public final xa7 e;
+    public final /* synthetic */ PrivacyControlActivity f;
 
-    public bw8(cw8 cw8Var, s63 s63Var) {
-        this.e = cw8Var;
-        this.a = new t9a(s63Var, null, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bw8(PrivacyControlActivity privacyControlActivity, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.f = privacyControlActivity;
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        this.d = aje.Y0(context, R.drawable.greydivider_bottom, aje.V6);
+        setPadding(0, nm.M(11.0f), 0, nm.M(11.0f));
+        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+        i = ((e) privacyControlActivity).currentAccount;
+        gj7 w1 = gj7.w1(i);
+        i2 = ((e) privacyControlActivity).currentAccount;
+        qzc b2 = w1.b2(Long.valueOf(b6f.h(i2).e()));
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.message = ki6.M0(2131746398, null);
+        tL_message.date = currentTimeMillis - 3540;
+        tL_message.dialog_id = 1L;
+        tL_message.flags = yv7.j4;
+        tL_message.from_id = new tic();
+        tL_message.id = 1;
+        ifc ifcVar = new ifc();
+        tL_message.fwd_from = ifcVar;
+        ifcVar.from_name = hx2.m(0, b2.first_name, b2.last_name);
+        tL_message.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message.out = false;
+        tic ticVar = new tic();
+        tL_message.peer_id = ticVar;
+        i3 = ((e) privacyControlActivity).currentAccount;
+        ticVar.user_id = b6f.h(i3).e();
+        i4 = ((e) privacyControlActivity).currentAccount;
+        xa7 xa7Var = new xa7(i4, tL_message, true, false);
+        this.e = xa7Var;
+        xa7Var.T = 1L;
+        xa7Var.S1 = false;
+        i5 = ((e) privacyControlActivity).currentAccount;
+        od2 od2Var = new od2(context, i5);
+        this.b = od2Var;
+        od2Var.setDelegate(new chi((byte) 24));
+        od2Var.l6 = false;
+        od2Var.setFullyDraw(true);
+        od2Var.N3(xa7Var, null, false, false, false, false);
+        addView(od2Var, nqh.o(-1, -2));
     }
 
-    @Override // m4e
-    public final void a(long j, int i, int i2, int i3, l4e l4eVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, l4eVar);
-        while (this.a.A(false)) {
-            at7 at7Var = this.c;
-            at7Var.clear();
-            if (this.a.F(this.b, at7Var, 0, false) == -4) {
-                at7Var.c();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.f.X0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.X0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.X0();
+        vf0 vf0Var = this.a;
+        if (vf0Var != null) {
+            vf0Var.dispose();
+            this.a = null;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable r0 = aje.r0();
+        if (r0 != null && this.c != r0) {
+            vf0 vf0Var = this.a;
+            if (vf0Var != null) {
+                vf0Var.dispose();
+                this.a = null;
+            }
+            this.c = r0;
+        }
+        Drawable drawable = this.c;
+        if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof wn7)) {
+            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            Drawable drawable2 = this.c;
+            if (drawable2 instanceof wf0) {
+                this.a = ((wf0) drawable2).b(canvas, this);
             } else {
-                at7Var = null;
+                drawable2.draw(canvas);
             }
-            if (at7Var != null) {
-                long j4 = at7Var.e;
-                ys7 a = this.e.c.a(at7Var);
-                if (a != null) {
-                    zb4 zb4Var = (zb4) a.a[0];
-                    String str = zb4Var.a;
-                    String str2 = zb4Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = ufe.a0(ufe.t(zb4Var.e));
-                        } catch (wd8 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            aw8 aw8Var = new aw8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, aw8Var));
-                        }
-                    }
-                }
+        } else if (drawable instanceof BitmapDrawable) {
+            if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                canvas.save();
+                float f = 2.0f / nm.p;
+                canvas.scale(f, f);
+                this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+            } else {
+                int measuredHeight = getMeasuredHeight();
+                float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
+                int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
+                int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
+                int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                int i = (measuredHeight - ceil2) / 2;
+                canvas.save();
+                canvas.clipRect(0, 0, ceil, getMeasuredHeight());
+                this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
             }
+            this.c.draw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
         }
-        t9a t9aVar = this.a;
-        o9a o9aVar = t9aVar.a;
-        synchronized (t9aVar) {
-            int i4 = t9aVar.s;
-            j2 = i4 == 0 ? -1L : t9aVar.j(i4);
+        if ((getParent() instanceof kf9) && ((kf9) getParent()).h1()) {
+            return;
         }
-        o9aVar.b(j2);
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Drawable drawable3 = this.d;
+        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
+        drawable3.draw(canvas);
     }
 
-    @Override // m4e
-    public final void b(td8 td8Var, int i, int i2) {
-        this.a.b(td8Var, i, 0);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // m4e
-    public final int c(vb3 vb3Var, int i, boolean z) {
-        return this.a.c(vb3Var, i, z);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // m4e
-    public final void e(int i, td8 td8Var) {
-        b(td8Var, i, 0);
-    }
-
-    @Override // m4e
-    public final int f(vb3 vb3Var, int i, boolean z) {
-        return c(vb3Var, i, z);
-    }
-
-    @Override // m4e
-    public final void g(bx4 bx4Var) {
-        this.a.g(bx4Var);
-    }
-
-    @Override // m4e
-    public final void d(long j) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
     }
 }

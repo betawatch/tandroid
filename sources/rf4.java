@@ -1,103 +1,40 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rf4 extends w63 {
-    public final rl2 b;
-    public final vlf c;
-    public final Object d;
-    public boolean e;
+public final /* synthetic */ class rf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zf4 b;
+    public final /* synthetic */ int c;
 
-    public rf4(vlf vlfVar) {
-        super((byte) 2);
-        this.b = new rl2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = vlfVar;
+    public /* synthetic */ rf4(zf4 zf4Var, int i, byte b) {
+        this.a = b;
+        this.b = zf4Var;
+        this.c = i;
     }
 
-    @Override // w63
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (this.e) {
-                this.c.l();
-                this.e = false;
-            }
-        }
-    }
-
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        zf4 zf4Var = this.b;
+        switch (b) {
+            case 0:
+                mg4 mg4Var = zf4Var.f0;
+                if (mg4Var != null) {
+                    mg4Var.b(zf4Var, i);
                 }
-            }
-        } finally {
-            super.finalize();
+                zf4Var.i();
+                break;
+            case 1:
+                zf4Var.C0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                zf4Var.C0.remove(Integer.valueOf(i));
+                break;
+            default:
+                zf4Var.C0.remove(Integer.valueOf(i));
+                break;
         }
-    }
-
-    public final SparseArray h(s63 s63Var) {
-        ByteBuffer r;
-        pf4[] n;
-        Bitmap bitmap = (Bitmap) s63Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            r = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                r.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float i6 = rw2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float i7 = rw2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i8 = i2 + 1;
-                    r.put(i2, (byte) i6);
-                    i2 += 2;
-                    r.put(i8, (byte) i7);
-                }
-            }
-        } else {
-            r = s63Var.r();
-        }
-        synchronized (this.d) {
-            if (!this.e) {
-                throw new IllegalStateException("Cannot use detector after release()");
-            }
-            vlf vlfVar = this.c;
-            t2h.h(r);
-            n = vlfVar.n(r, ymh.b(s63Var));
-        }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i9 = 0;
-        for (pf4 pf4Var : n) {
-            int i10 = pf4Var.a;
-            i9 = Math.max(i9, i10);
-            if (hashSet.contains(Integer.valueOf(i10))) {
-                i10 = i9 + 1;
-                i9 = i10;
-            }
-            hashSet.add(Integer.valueOf(i10));
-            sparseArray.append(this.b.g0(i10), pf4Var);
-        }
-        return sparseArray;
     }
 }

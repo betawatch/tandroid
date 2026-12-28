@@ -1,132 +1,368 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.graphics.Typeface;
+import android.media.MediaCrypto;
+import android.media.MediaCryptoException;
+import android.media.MediaDrm;
 import android.os.Build;
-import android.os.Trace;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.Map;
+import java.util.UUID;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class rw4 {
-    public static final nv6 a = new nv6(16);
-    public static final ThreadPoolExecutor b;
-    public static final Object c;
-    public static final y3b d;
+public final class rw4 implements m94 {
+    public static final fn4 d = new fn4((byte) 21);
+    public final UUID a;
+    public final MediaDrm b;
+    public int c;
 
-    static {
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), new js9());
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        b = threadPoolExecutor;
-        c = new Object();
-        d = new y3b(0);
-    }
-
-    public static String a(int i, List list) {
-        StringBuilder sb = new StringBuilder();
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            sb.append(((lw4) list.get(i2)).e);
-            sb.append("-");
-            sb.append(i);
-            if (i2 < list.size() - 1) {
-                sb.append(";");
+    public rw4(UUID uuid) {
+        uuid.getClass();
+        UUID uuid2 = h71.c;
+        evh.e("Use C.CLEARKEY_UUID instead", !uuid2.equals(uuid));
+        this.a = uuid;
+        MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(h71.d)) ? uuid : uuid2);
+        this.b = mediaDrm;
+        this.c = 1;
+        if (h71.e.equals(uuid)) {
+            HashSet hashSet = oz6.a;
+            if ("ASUS_Z00AD".equals(Build.MODEL)) {
+                mediaDrm.setPropertyString("securityLevel", "L3");
             }
         }
-        return sb.toString();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004a A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0050 A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x008a A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0093 A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x01a0, code lost:
+    
+        if ("AFTT".equals(r5) == false) goto L74;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x01a6, code lost:
+    
+        if (r5 == null) goto L74;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0237, code lost:
+    
+        if (j$.util.Objects.equals(r3, "aidl-1") == false) goto L103;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x024a  */
+    @Override // m94
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static qw4 b(String str, Context context, List list, int i) {
-        qw4 qw4Var;
-        int i2;
-        Typeface b2;
-        nv6 nv6Var = a;
-        i8h.a("getFontSync");
-        try {
-            Typeface typeface = (Typeface) nv6Var.a(str);
-            if (typeface != null) {
-                qw4Var = new qw4(typeface);
-            } else {
-                try {
-                    ww4 a2 = kw4.a(context, list);
-                    List list2 = a2.b;
-                    boolean z = a2.c;
-                    if (z) {
-                        if (z) {
-                            i2 = -2;
-                            if (i2 != 0) {
-                                qw4Var = new qw4(i2);
-                            } else if (list2.size() <= 1 || Build.VERSION.SDK_INT < 29) {
-                                xw4[] xw4VarArr = (xw4[]) list2.get(0);
-                                q8h q8hVar = pae.a;
-                                i8h.a("TypefaceCompat.createFromFontInfo");
-                                try {
-                                    b2 = pae.a.b(context, xw4VarArr, i);
-                                    Trace.endSection();
-                                    if (b2 == null) {
-                                        nv6Var.b(str, b2);
-                                        qw4Var = new qw4(b2);
-                                    } else {
-                                        qw4Var = new qw4(-3);
-                                    }
-                                } finally {
-                                }
-                            } else {
-                                q8h q8hVar2 = pae.a;
-                                i8h.a("TypefaceCompat.createFromFontInfoWithFallback");
-                                try {
-                                    b2 = pae.a.c(context, list2, i);
-                                    Trace.endSection();
-                                    if (b2 == null) {
-                                    }
-                                } finally {
-                                }
-                            }
-                        }
-                        i2 = -3;
-                        if (i2 != 0) {
-                        }
-                    } else {
-                        xw4[] xw4VarArr2 = (xw4[]) list2.get(0);
-                        if (xw4VarArr2 == null || xw4VarArr2.length == 0) {
-                            i2 = 1;
-                        } else {
-                            int length = xw4VarArr2.length;
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= length) {
-                                    i2 = 0;
-                                    break;
-                                }
-                                int i4 = xw4VarArr2[i3].e;
-                                if (i4 == 0) {
-                                    i3++;
-                                } else if (i4 >= 0) {
-                                    i2 = i4;
-                                }
-                            }
-                            i2 = -3;
-                        }
-                        if (i2 != 0) {
+    public final k94 A0(byte[] bArr, List list, int i, HashMap hashMap) {
+        byte[] bArr2;
+        String str;
+        String str2;
+        vu3 vu3Var;
+        byte[] bArr3;
+        h69 b;
+        UUID uuid = this.a;
+        vu3 vu3Var2 = null;
+        if (list != null) {
+            if (h71.e.equals(uuid)) {
+                if (Build.VERSION.SDK_INT >= 28 && list.size() > 1) {
+                    vu3 vu3Var3 = (vu3) list.get(0);
+                    int i2 = 0;
+                    for (int i3 = 0; i3 < list.size(); i3++) {
+                        vu3 vu3Var4 = (vu3) list.get(i3);
+                        byte[] bArr4 = vu3Var4.e;
+                        bArr4.getClass();
+                        if (Objects.equals(vu3Var4.d, vu3Var3.d) && Objects.equals(vu3Var4.c, vu3Var3.c) && svh.b(bArr4) != null) {
+                            i2 += bArr4.length;
                         }
                     }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    qw4Var = new qw4(-1);
+                    byte[] bArr5 = new byte[i2];
+                    int i4 = 0;
+                    for (int i5 = 0; i5 < list.size(); i5++) {
+                        byte[] bArr6 = ((vu3) list.get(i5)).e;
+                        bArr6.getClass();
+                        int length = bArr6.length;
+                        System.arraycopy(bArr6, 0, bArr5, i4, length);
+                        i4 += length;
+                    }
+                    vu3Var = new vu3(vu3Var3.b, vu3Var3.c, vu3Var3.d, bArr5);
+                }
+                int i6 = 0;
+                while (true) {
+                    if (i6 >= list.size()) {
+                        vu3Var = (vu3) list.get(0);
+                        break;
+                    }
+                    vu3 vu3Var5 = (vu3) list.get(i6);
+                    byte[] bArr7 = vu3Var5.e;
+                    bArr7.getClass();
+                    h69 b2 = svh.b(bArr7);
+                    if ((b2 == null ? (short) -1 : b2.a) == 1) {
+                        vu3Var = vu3Var5;
+                        break;
+                    }
+                    i6++;
+                }
+            } else {
+                vu3Var = (vu3) list.get(0);
+            }
+            byte[] bArr8 = vu3Var.e;
+            bArr8.getClass();
+            UUID uuid2 = h71.f;
+            if (uuid2.equals(uuid)) {
+                byte[] c = svh.c(uuid, bArr8);
+                if (c != null) {
+                    bArr8 = c;
+                }
+                z68 z68Var = new z68(bArr8);
+                int o = z68Var.o();
+                short q = z68Var.q();
+                short q2 = z68Var.q();
+                if (q == 1 && q2 == 1) {
+                    short q3 = z68Var.q();
+                    Charset charset = StandardCharsets.UTF_16LE;
+                    String y = z68Var.y(q3, charset);
+                    if (!y.contains("<LA_URL>")) {
+                        int indexOf = y.indexOf("</DATA>");
+                        if (indexOf == -1) {
+                            cdg.g("FrameworkMediaDrm", "Could not find the </DATA> tag. Skipping LA_URL workaround.");
+                        }
+                        String str3 = y.substring(0, indexOf) + "<LA_URL>https://x</LA_URL>" + y.substring(indexOf);
+                        int i7 = o + 52;
+                        ByteBuffer allocate = ByteBuffer.allocate(i7);
+                        allocate.order(ByteOrder.LITTLE_ENDIAN);
+                        allocate.putInt(i7);
+                        allocate.putShort(q);
+                        allocate.putShort(q2);
+                        allocate.putShort((short) (str3.length() << 1));
+                        allocate.put(str3.getBytes(charset));
+                        bArr8 = allocate.array();
+                    }
+                } else {
+                    cdg.f("FrameworkMediaDrm", "Unexpected record count or type. Skipping LA_URL workaround.");
+                }
+                bArr8 = svh.a(uuid2, null, bArr8);
+            }
+            int i8 = Build.VERSION.SDK_INT;
+            if (i8 < 27 && Objects.equals(uuid, h71.d) && (b = svh.b(bArr8)) != null) {
+                bArr8 = svh.a(h71.c, (UUID[]) b.d, (byte[]) b.b);
+            }
+            HashSet hashSet = oz6.a;
+            if (uuid2.equals(uuid) && "Amazon".equals(Build.MANUFACTURER)) {
+                String str4 = Build.MODEL;
+                if (!"AFTB".equals(str4)) {
+                    if (!"AFTS".equals(str4)) {
+                        if (!"AFTM".equals(str4)) {
+                        }
+                    }
+                }
+                bArr3 = svh.c(uuid, bArr8);
+            }
+            bArr3 = bArr8;
+            String str5 = vu3Var.d;
+            str = (i8 < 26 && h71.d.equals(uuid) && ("video/mp4".equals(str5) || "audio/mp4".equals(str5))) ? "cenc" : str5;
+            bArr2 = bArr3;
+            vu3Var2 = vu3Var;
+        } else {
+            bArr2 = null;
+            str = null;
+        }
+        MediaDrm mediaDrm = this.b;
+        MediaDrm.KeyRequest keyRequest = mediaDrm.getKeyRequest(bArr, bArr2, str, i, hashMap);
+        byte[] data = keyRequest.getData();
+        if (h71.d.equals(uuid) && Build.VERSION.SDK_INT < 27) {
+            data = t7f.t(data).replace('+', '-').replace('/', '_').getBytes(StandardCharsets.UTF_8);
+        }
+        String defaultUrl = keyRequest.getDefaultUrl();
+        if (!"<LA_URL>https://x</LA_URL>".equals(defaultUrl)) {
+            if (Build.VERSION.SDK_INT >= 33 && "https://default.url".equals(defaultUrl)) {
+                String propertyString = mediaDrm.getPropertyString("version");
+                if (!Objects.equals(propertyString, "1.2")) {
                 }
             }
-            return qw4Var;
-        } catch (Throwable th) {
+            if (TextUtils.isEmpty(defaultUrl) && vu3Var2 != null) {
+                str2 = vu3Var2.c;
+                if (!TextUtils.isEmpty(str2)) {
+                    defaultUrl = str2;
+                }
+            }
+            keyRequest.getRequestType();
+            return new k94(defaultUrl, data);
+        }
+        defaultUrl = "";
+        if (TextUtils.isEmpty(defaultUrl)) {
+            str2 = vu3Var2.c;
+            if (!TextUtils.isEmpty(str2)) {
+            }
+        }
+        keyRequest.getRequestType();
+        return new k94(defaultUrl, data);
+    }
+
+    @Override // m94
+    public final int F0() {
+        return 2;
+    }
+
+    @Override // m94
+    public final void G(byte[] bArr, byte[] bArr2) {
+        this.b.restoreKeys(bArr, bArr2);
+    }
+
+    @Override // m94
+    public final void I0(byte[] bArr, uo8 uo8Var) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            try {
+                vz.z(this.b, bArr, uo8Var);
+            } catch (UnsupportedOperationException unused) {
+                cdg.g("FrameworkMediaDrm", "setLogSessionId failed.");
+            }
+        }
+    }
+
+    @Override // m94
+    public final boolean N0(String str, byte[] bArr) {
+        MediaCrypto mediaCrypto;
+        boolean equals;
+        int i = Build.VERSION.SDK_INT;
+        UUID uuid = this.a;
+        if (i >= 31) {
+            boolean equals2 = uuid.equals(h71.e);
+            MediaDrm mediaDrm = this.b;
+            if (equals2) {
+                if (i < 37) {
+                    String propertyString = mediaDrm.getPropertyString("version");
+                    if (propertyString.startsWith("v5.") || propertyString.startsWith("14.") || propertyString.startsWith("15.") || propertyString.startsWith("16.0")) {
+                        equals = false;
+                    }
+                }
+                equals = true;
+            } else {
+                equals = uuid.equals(h71.d);
+            }
+            if (equals) {
+                return vz.s(mediaDrm, str, mediaDrm.getSecurityLevel(bArr));
+            }
+        }
+        MediaCrypto mediaCrypto2 = null;
+        try {
+            try {
+                mediaCrypto = new MediaCrypto((i >= 27 || !Objects.equals(uuid, h71.d)) ? uuid : h71.c, bArr);
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (MediaCryptoException unused) {
+        }
+        try {
+            boolean requiresSecureDecoderComponent = mediaCrypto.requiresSecureDecoderComponent(str);
+            mediaCrypto.release();
+            return requiresSecureDecoderComponent;
+        } catch (MediaCryptoException unused2) {
+            mediaCrypto2 = mediaCrypto;
+            boolean z = !uuid.equals(h71.d);
+            if (mediaCrypto2 != null) {
+                mediaCrypto2.release();
+            }
+            return z;
+        } catch (Throwable th2) {
+            th = th2;
+            mediaCrypto2 = mediaCrypto;
+            if (mediaCrypto2 != null) {
+                mediaCrypto2.release();
+            }
             throw th;
         }
+    }
+
+    @Override // m94
+    public final void S(byte[] bArr) {
+        this.b.closeSession(bArr);
+    }
+
+    @Override // m94
+    public final byte[] a0(byte[] bArr, byte[] bArr2) {
+        if (h71.d.equals(this.a) && Build.VERSION.SDK_INT < 27) {
+            try {
+                JSONObject jSONObject = new JSONObject(t7f.t(bArr2));
+                StringBuilder sb = new StringBuilder("{\"keys\":[");
+                JSONArray jSONArray = jSONObject.getJSONArray("keys");
+                for (int i = 0; i < jSONArray.length(); i++) {
+                    if (i != 0) {
+                        sb.append(",");
+                    }
+                    JSONObject jSONObject2 = jSONArray.getJSONObject(i);
+                    sb.append("{\"k\":\"");
+                    sb.append(jSONObject2.getString("k").replace('-', '+').replace('_', '/'));
+                    sb.append("\",\"kid\":\"");
+                    sb.append(jSONObject2.getString("kid").replace('-', '+').replace('_', '/'));
+                    sb.append("\",\"kty\":\"");
+                    sb.append(jSONObject2.getString("kty"));
+                    sb.append("\"}");
+                }
+                sb.append("]}");
+                bArr2 = sb.toString().getBytes(StandardCharsets.UTF_8);
+            } catch (JSONException e) {
+                cdg.e("ClearKeyUtil", "Failed to adjust response data: ".concat(t7f.t(bArr2)), e);
+            }
+        }
+        return this.b.provideKeyResponse(bArr, bArr2);
+    }
+
+    @Override // m94
+    public final Map e(byte[] bArr) {
+        return this.b.queryKeyStatus(bArr);
+    }
+
+    @Override // m94
+    public final l94 g() {
+        MediaDrm.ProvisionRequest provisionRequest = this.b.getProvisionRequest();
+        return new l94(provisionRequest.getDefaultUrl(), provisionRequest.getData());
+    }
+
+    @Override // m94
+    public final void q0(byte[] bArr) {
+        this.b.provideProvisionResponse(bArr);
+    }
+
+    @Override // m94
+    public final synchronized void release() {
+        int i = this.c - 1;
+        this.c = i;
+        if (i == 0) {
+            this.b.release();
+        }
+    }
+
+    @Override // m94
+    public final void s(final pp6 pp6Var) {
+        this.b.setOnEventListener(new MediaDrm.OnEventListener(this) { // from class: qw4
+            @Override // android.media.MediaDrm.OnEventListener
+            public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
+                c1 c1Var = ((gd3) pp6Var.b).Q;
+                c1Var.getClass();
+                c1Var.obtainMessage(i, bArr).sendToTarget();
+            }
+        });
+    }
+
+    @Override // m94
+    public final pw4 x(byte[] bArr) {
+        int i = Build.VERSION.SDK_INT;
+        UUID uuid = this.a;
+        if (i < 27 && Objects.equals(uuid, h71.d)) {
+            uuid = h71.c;
+        }
+        return new pw4(uuid, bArr);
+    }
+
+    @Override // m94
+    public final byte[] y() {
+        return this.b.openSession();
     }
 }

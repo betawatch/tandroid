@@ -1,56 +1,88 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class tg5 {
-    public final long a;
-    public final List b;
-    public final long c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class tg5 extends FrameLayout implements tie {
+    public cg0 a;
+    public hua b;
+    public hua c;
+    public ImageView d;
+    public sd0 e;
+    public qzc f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public tg5(JSONObject jSONObject) {
-        long optLong = jSONObject.optLong("valid_until", 0L);
-        this.a = optLong;
-        JSONArray jSONArray = jSONObject.getJSONArray("messages");
-        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
-            throw new JSONException("Invalid transaction");
-        }
-        ArrayList arrayList = new ArrayList();
-        long j = 0;
-        int i = 0;
-        while (i < jSONArray.length()) {
-            sg5 sg5Var = new sg5(jSONArray.getJSONObject(i));
-            long j2 = sg5Var.e;
-            long j3 = j + j2;
-            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
-                throw new ArithmeticException();
-            }
-            arrayList.add(sg5Var);
-            i++;
-            j = j3;
-        }
-        this.c = j;
-        this.b = DesugarCollections.unmodifiableList(arrayList);
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        aje.G1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
-    public final String[] a() {
-        List list = this.b;
-        String[] strArr = new String[list.size() * 5];
-        for (int i = 0; i < list.size(); i++) {
-            sg5 sg5Var = (sg5) list.get(i);
-            int i2 = i * 5;
-            strArr[i2] = sg5Var.a;
-            strArr[i2 + 1] = Long.toString(sg5Var.e);
-            strArr[i2 + 2] = sg5Var.b;
-            strArr[i2 + 3] = sg5Var.c;
-            strArr[i2 + 4] = sg5Var.f ? "1" : "0";
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.r) {
+            canvas2 = canvas;
+            canvas2.drawLine(ki6.a0 ? 0.0f : nm.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
         }
-        return strArr;
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public qzc getUser() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        int v0;
+        try {
+            this.h.setColor(aje.v0(null, aje.Pg, false));
+            if (this.d != null && this.c != null && (v0 = aje.v0(null, this.n, false)) != this.s) {
+                this.s = v0;
+                a(this.n, v0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

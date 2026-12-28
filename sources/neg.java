@@ -1,58 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class neg {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+public final /* synthetic */ class neg implements xh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ghg b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof neg) {
-            byte[] bArr = ((ieg) this).b;
-            int length = bArr.length << 3;
-            byte[] bArr2 = ((ieg) ((neg) obj)).b;
-            if (length == (bArr2.length << 3)) {
-                if (bArr.length == bArr2.length) {
-                    z = true;
-                    for (int i = 0; i < bArr.length; i++) {
-                        z &= bArr[i] == bArr2[i];
+    public /* synthetic */ neg(ghg ghgVar, String str, String str2, byte b) {
+        this.a = b;
+        this.b = ghgVar;
+        this.c = str;
+        this.d = str2;
+    }
+
+    @Override // xh9
+    public final void accept(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ghg ghgVar = this.b;
+                String str = this.c;
+                String str2 = this.d;
+                lji ljiVar = (lji) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                dvh.j("Not connected to device", ghgVar.G == 2);
+                g9g g9gVar = (g9g) ljiVar.k();
+                Parcel R = g9gVar.R();
+                R.writeString(str);
+                R.writeString(str2);
+                int i = pig.a;
+                R.writeInt(0);
+                g9gVar.W(R, 14);
+                synchronized (ghgVar.s) {
+                    if (ghgVar.p != null) {
+                        ghgVar.i(2477);
                     }
-                } else {
-                    z = false;
+                    ghgVar.p = taskCompletionSource;
                 }
-                if (z) {
-                    return true;
+                return;
+            default:
+                ghg ghgVar2 = this.b;
+                String str3 = this.c;
+                String str4 = this.d;
+                lji ljiVar2 = (lji) obj;
+                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
+                HashMap hashMap = ghgVar2.C;
+                long incrementAndGet = ghgVar2.r.incrementAndGet();
+                dvh.j("Not connected to device", ghgVar2.G == 2);
+                try {
+                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
+                    g9g g9gVar2 = (g9g) ljiVar2.k();
+                    Parcel R2 = g9gVar2.R();
+                    R2.writeString(str3);
+                    R2.writeString(str4);
+                    R2.writeLong(incrementAndGet);
+                    g9gVar2.W(R2, 9);
+                    return;
+                } catch (RemoteException e) {
+                    hashMap.remove(Long.valueOf(incrementAndGet));
+                    taskCompletionSource2.setException(e);
+                    return;
                 }
-            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        byte[] bArr = ((ieg) this).b;
-        if ((bArr.length << 3) >= 32) {
-            int length = bArr.length;
-            if (length >= 4) {
-                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
-            }
-            ujd.b(tbh.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
-            return 0;
-        }
-        int i = bArr[0] & 255;
-        for (int i2 = 1; i2 < bArr.length; i2++) {
-            i |= (bArr[i2] & 255) << (i2 << 3);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[] bArr = ((ieg) this).b;
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            char[] cArr = a;
-            sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & 15]);
-        }
-        return sb.toString();
     }
 }

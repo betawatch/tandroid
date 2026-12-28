@@ -1,21 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public abstract class qga {
-    public final dj9 a;
-    public final long b;
-    public final long c;
-
-    public qga(dj9 dj9Var, long j, long j2) {
-        this.a = dj9Var;
-        this.b = j;
-        this.c = j2;
-    }
-
-    public abstract qga a();
-
-    public dj9 b(hs9 hs9Var) {
-        return this.a;
+public abstract class qga extends sga {
+    public static List a(iga igaVar) {
+        igaVar.getClass();
+        Iterator it = igaVar.iterator();
+        if (!it.hasNext()) {
+            return c64.a;
+        }
+        Object next = it.next();
+        if (!it.hasNext()) {
+            return nn2.a(next);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(next);
+        while (it.hasNext()) {
+            arrayList.add(it.next());
+        }
+        return arrayList;
     }
 }

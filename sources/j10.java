@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j10 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t10 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ j10(t10 t10Var, byte b) {
-        this.a = b;
-        this.b = t10Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class j10 extends View {
+    public final /* synthetic */ float a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j10(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        t10 t10Var = this.b;
-        switch (b) {
-            case 0:
-                t10Var.onBackPressed();
-                break;
-            default:
-                t10Var.W0();
-                break;
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
     }
 }

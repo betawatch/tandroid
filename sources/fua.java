@@ -1,48 +1,63 @@
 // default package
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class fua {
-    public int a;
-    public HashMap b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class fua extends tf9 {
+    public boolean m;
+    public boolean n;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    public fua() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
-    public static bh9 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && z31.a) {
-            lk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+    @Override // tf9
+    public boolean a(kg9 kg9Var, b99 b99Var, b99 b99Var2) {
+        int i;
+        int i2;
+        if (b99Var != null && ((i = b99Var.b) != (i2 = b99Var2.b) || b99Var.c != b99Var2.c || this.n)) {
+            return r(kg9Var, b99Var, i, b99Var.c, i2, b99Var2.c);
         }
-        int i2 = iArr[0];
-        bh9 bh9Var = new bh9((byte) 5);
-        bh9Var.b = glCreateShader;
-        bh9Var.c = i2;
-        return bh9Var;
+        p(kg9Var);
+        return true;
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
+    public abstract void p(kg9 kg9Var);
+
+    public abstract boolean q(kg9 kg9Var, kg9 kg9Var2, b99 b99Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(kg9 kg9Var, b99 b99Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(kg9 kg9Var, b99 b99Var);
+
+    public boolean t(kg9 kg9Var) {
+        return !this.m || kg9Var.h();
     }
 
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
+    public final void u(kg9 kg9Var) {
+        w(kg9Var);
+        d(kg9Var);
+    }
+
+    public final void v(kg9 kg9Var) {
+        x(kg9Var);
+        d(kg9Var);
+    }
+
+    public abstract void y();
+
+    public void w(kg9 kg9Var) {
+    }
+
+    public void x(kg9 kg9Var) {
     }
 }

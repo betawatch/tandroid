@@ -1,60 +1,112 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ehh {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
+public final class ehh extends thh {
+    public final int a;
+    public final tlg b;
+
+    public ehh(tlg tlgVar) {
+        tlgVar.getClass();
+        this.b = tlgVar;
+        b5f u = tlgVar.entrySet().u();
         int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((thh) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((thh) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String n = cz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
-                    j = w50.j("<", n, " threw ", e.getClass().getName(), ">");
-                }
-            }
-            objArr[i2] = j;
-            i2++;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 > 8) {
+            throw new qm2("Exceeded cutoff limit for max depth of cbor value");
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
+    }
+
+    @Override // thh
+    public final int a() {
+        return this.a;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        int compareTo;
+        thh thhVar = (thh) obj;
+        int zza = thhVar.zza();
+        int c = thh.c((byte) -96);
+        if (c != zza) {
+            return c - thhVar.zza();
         }
-        return sb.toString();
+        tlg tlgVar = ((ehh) thhVar).b;
+        tlg tlgVar2 = this.b;
+        if (tlgVar2.d.size() != tlgVar.d.size()) {
+            return tlgVar2.d.size() - tlgVar.d.size();
+        }
+        b5f u = tlgVar2.entrySet().u();
+        b5f u2 = tlgVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
+                return 0;
+            }
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((thh) entry.getKey()).compareTo((thh) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
+            }
+            compareTo = ((thh) entry.getValue()).compareTo((thh) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ehh.class == obj.getClass()) {
+            return this.b.equals(((ehh) obj).b);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(thh.c((byte) -96)), this.b});
+    }
+
+    public final String toString() {
+        tlg tlgVar = this.b;
+        if (tlgVar.isEmpty()) {
+            return "{}";
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        b5f u = tlgVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((thh) entry.getKey()).toString().replace("\n", "\n  "), ((thh) entry.getValue()).toString().replace("\n", "\n  "));
+        }
+        zcf zcfVar = new zcf((byte) 2);
+        StringBuilder sb = new StringBuilder("{\n  ");
+        try {
+            s3i.a(sb, linkedHashMap.entrySet().iterator(), zcfVar);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            yl7.j(e);
+            return null;
+        }
+    }
+
+    @Override // thh
+    public final int zza() {
+        return thh.c((byte) -96);
     }
 }

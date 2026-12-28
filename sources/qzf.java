@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qzf extends jcg {
-    private static final qzf zzb;
-    private int zzd;
-    private u0g zze;
-    private u0g zzf;
-    private int zzg;
+import android.view.animation.Interpolator;
 
-    static {
-        qzf qzfVar = new qzf();
-        zzb = qzfVar;
-        jcg.k(qzf.class, qzfVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class qzf {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public qzf(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override // jcg
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new alg(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", f1g.b});
-        }
-        if (i2 == 3) {
-            return new qzf();
-        }
-        if (i2 == 4) {
-            return new lzf(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

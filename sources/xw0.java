@@ -1,54 +1,35 @@
 // default package
 
-import org.json.JSONObject;
+import android.view.KeyEvent;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xw0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ cy0 d;
-    public final /* synthetic */ ey0 e;
+public final class xw0 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ JsPromptResult b;
+    public final /* synthetic */ nx3 c;
+    public final /* synthetic */ ze d;
 
-    public /* synthetic */ xw0(String[] strArr, int i, cy0 cy0Var, ey0 ey0Var, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = i;
-        this.d = cy0Var;
-        this.e = ey0Var;
+    public xw0(boolean[] zArr, JsPromptResult jsPromptResult, nx3 nx3Var, ze zeVar) {
+        this.a = zArr;
+        this.b = jsPromptResult;
+        this.c = nx3Var;
+        this.d = zeVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ey0 ey0Var = this.e;
-        cy0 cy0Var = this.d;
-        int i = this.c;
-        String[] strArr = this.b;
-        switch (b) {
-            case 0:
-                if (strArr[0] != null) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("status", strArr[0]);
-                        hy0.t(i, cy0Var, ey0Var, "phone_requested", jSONObject);
-                        break;
-                    } catch (Exception e) {
-                        lk4.g(e, true);
-                    }
-                }
-                break;
-            default:
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("status", strArr[0]);
-                    hy0.t(i, cy0Var, ey0Var, "write_access_requested", jSONObject2);
-                    break;
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                    return;
-                }
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        boolean[] zArr = this.a;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            this.b.confirm(this.c.getText().toString());
+            this.d.dismiss();
+        }
+        return true;
     }
 }

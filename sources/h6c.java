@@ -1,31 +1,9 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class h6c extends f6c {
-    public ArrayList<r4c> options;
-    public String title;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "reportResultChooseOption";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.options = Vector.deserialize(inputSerializedData, new uzb((byte) 6), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-253435722);
-        outputSerializedData.writeString(this.title);
-        Vector.serialize(outputSerializedData, this.options);
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public abstract class h6c extends TLObject {
+    public static final /* synthetic */ int a = 0;
 }

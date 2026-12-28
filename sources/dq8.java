@@ -1,65 +1,55 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.view.ActionMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-    public final /* synthetic */ Bitmap c;
+public final class dq8 extends lq8 {
+    public final /* synthetic */ gq8 J;
 
-    public /* synthetic */ dq8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dq8(gq8 gq8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.J = gq8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.f(bitmap);
-                an.h3(new dq8(photoViewer, bitmap, (byte) 5));
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.f(bitmap);
-                an.h3(new dq8(photoViewer, bitmap, (byte) 4));
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.f(bitmap);
-                an.h3(new dq8(photoViewer, bitmap, (byte) 6));
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.f(bitmap);
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.E4.e0(bitmap);
-                photoViewer.v5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.E4.e0(bitmap);
-                photoViewer.v5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                break;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                photoViewer.E4.e0(bitmap);
-                photoViewer.v5.setUndoCutState(true);
-                photoViewer.l2(true, true);
-                break;
+    @Override // lq8
+    public final void j(boolean z) {
+        this.J.d.w0(this, z);
+    }
+
+    @Override // lq8
+    public final void k(lq8 lq8Var) {
+        this.J.d.x0(lq8Var);
+    }
+
+    @Override // lq8
+    public final boolean m(ArrayList arrayList) {
+        iq8 iq8Var = this.J.d;
+        if (arrayList.isEmpty()) {
+            return false;
         }
+        p00 p00Var = this.d;
+        p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < iq8Var.n) {
+            for (int length = iq8Var.w.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = iq8Var.w;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            iq8Var.w[i] = (CharSequence) arrayList.remove(0);
+            iq8Var.H++;
+            i++;
+        }
+        iq8Var.D0();
+        iq8Var.k0 = (iq8Var.r0 + i) - 1;
+        iq8Var.b.f();
+        return true;
+    }
+
+    @Override // lq8
+    public final void h(p00 p00Var, ActionMode actionMode) {
     }
 }

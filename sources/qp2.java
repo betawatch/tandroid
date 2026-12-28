@@ -1,85 +1,38 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qp2 extends VideoPlayerHolderBase {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class qp2 implements b8f, c8f, c08, ol7 {
+    public final /* synthetic */ tp2 a;
 
-    public /* synthetic */ qp2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ qp2(tp2 tp2Var) {
+        this.a = tp2Var;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((rp2) this.b).p.r0;
-            default:
-                return super.needRepeat();
-        }
+    @Override // c8f
+    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.l0(d3fVar, view));
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                rp2 rp2Var = (rp2) obj;
-                rp2Var.f = true;
-                rp2Var.p.invalidate();
-                break;
-            default:
-                tke tkeVar = (tke) obj;
-                TextureView textureView = tkeVar.R;
-                if (textureView != null && !tkeVar.N) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new xbb(this, (byte) 27)).setDuration(200L);
-                    break;
-                }
-                break;
-        }
+    @Override // b8f
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.k0((d3f) obj);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                tke tkeVar = (tke) this.b;
-                qp2 qp2Var = tkeVar.P;
-                if (qp2Var != null) {
-                    if (i != 4) {
-                        if (i == 1) {
-                            qp2Var.play();
-                            break;
-                        }
-                    } else {
-                        qp2Var.seekTo(0L);
-                        tkeVar.P.play();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onStateChanged(z, i);
-                break;
-        }
+    @Override // ol7
+    public final void n(boolean z) {
+        tp2 tp2Var = this.a;
+        tp2Var.finishFragment();
+        tp2Var.getNotificationCenter().k(yv7.L2, Long.valueOf(-tp2Var.c), null, tp2Var.M, Boolean.valueOf(z));
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                an.h3(new pp2(this, i, i2, i3, (byte) 0));
-                break;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                break;
-        }
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        dx5 f = g0gVar.a.f(519);
+        this.a.e.setPadding(0, f.b, 0, f.d);
+        return g0g.b;
     }
 }

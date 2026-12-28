@@ -1,76 +1,95 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ts8 extends ImageView {
-    public static final /* synthetic */ int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public cke e;
-    public final c93 f;
-    public ValueAnimator h;
-    public final /* synthetic */ PhotoViewer n;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ts8 extends b05 {
+    private static final ts8 DEFAULT_INSTANCE;
+    private static volatile b78 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private oy5 strings_ = h59.d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ts8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = c93.i;
-        setAlpha(0.0f);
+    static {
+        ts8 ts8Var = new ts8();
+        DEFAULT_INSTANCE = ts8Var;
+        b05.j(ts8.class, ts8Var);
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        cke ckeVar = photoViewer.J2;
-        if (ckeVar == null || ckeVar.U() == -9223372036854775807L) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
+    public static ts8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static ss8 o() {
+        return (ss8) ((zz4) DEFAULT_INSTANCE.c(5));
+    }
+
+    @Override // b05
+    public final Object c(int i) {
+        b78 b78Var;
+        switch (vs8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new kb9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new ts8();
+            case 4:
+                return new ss8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                b78 b78Var2 = PARSER;
+                if (b78Var2 != null) {
+                    return b78Var2;
+                }
+                synchronized (ts8.class) {
+                    b78Var = PARSER;
+                    if (b78Var == null) {
+                        b78Var = new a05();
+                        PARSER = b78Var;
+                    }
+                }
+                return b78Var;
+            default:
+                i1g.a();
+                return null;
+        }
+    }
+
+    public final void l(Set set) {
+        oy5 oy5Var = this.strings_;
+        boolean z = ((t3) oy5Var).a;
+        oy5 oy5Var2 = oy5Var;
+        if (!z) {
+            int size = oy5Var.size();
+            h59 h = ((h59) oy5Var).h(size == 0 ? 10 : size << 1);
+            this.strings_ = h;
+            oy5Var2 = h;
+        }
+        Charset charset = py5.a;
+        if (oy5Var2 instanceof ArrayList) {
+            ((ArrayList) oy5Var2).ensureCapacity(set.size() + oy5Var2.size());
+        }
+        int size2 = oy5Var2.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (oy5Var2.size() - size2) + " is null.";
+                for (int size3 = oy5Var2.size() - 1; size3 >= size2; size3--) {
+                    oy5Var2.remove(size3);
+                }
+                i1g.h(str);
+                return;
             }
-            setAlpha(0.0f);
-            return;
+            oy5Var2.add(obj);
         }
-        long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
-        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
-        if (max2 <= 0.0f) {
-            ValueAnimator valueAnimator2 = this.h;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
-            return;
-        }
-        boolean c0 = photoViewer.J2.c0();
-        ValueAnimator valueAnimator3 = this.h;
-        if (!c0) {
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
-        }
-        if (valueAnimator3 == null) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new jg6(this, (byte) 21));
-            this.h.setDuration(max);
-            this.h.setInterpolator(this.f);
-            this.h.start();
-            setAlpha(max2);
-        }
+    }
+
+    public final oy5 n() {
+        return this.strings_;
     }
 }

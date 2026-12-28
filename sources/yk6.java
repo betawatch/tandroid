@@ -1,21 +1,25 @@
 // default package
 
-import android.os.Looper;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public enum yk6 implements c59 {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class yk6 {
-    public final nq5 a;
-    public volatile wk6 b;
+    public final byte a;
 
-    public yk6(Looper looper, Object obj, String str) {
-        this.a = new nq5(looper);
-        t2h.i(obj, "Listener must not be null");
-        t2h.f(str);
-        this.b = new wk6(obj, str);
+    /* JADX WARN: Multi-variable type inference failed */
+    yk6(int i) {
+        this.a = i;
     }
 
-    public final void a(xk6 xk6Var) {
-        this.a.execute(new dwf((Object) this, (Object) xk6Var, (byte) 13));
+    @Override // c59
+    public final int a() {
+        return this.a;
     }
 }

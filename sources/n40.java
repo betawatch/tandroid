@@ -1,294 +1,280 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.SecretMediaViewer;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class n40 extends a {
-    public final /* synthetic */ byte L1;
-    public final /* synthetic */ Object M1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class n40 implements qgi {
+    public long a;
+    public Object b;
+    public Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n40(byte b, Context context, Object obj) {
-        super(context, null);
-        this.L1 = b;
-        this.M1 = obj;
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void C() {
-        switch (this.L1) {
-            case 1:
-                super.C();
-                ((yp3) this.M1).h.a(false, true);
-                break;
-            default:
-                super.C();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final boolean F() {
-        switch (this.L1) {
-            case 1:
-                qo3 qo3Var = ((yp3) this.M1).K3;
-                return qo3Var != null && qo3Var.c();
-            default:
-                return super.F();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void G(boolean z) {
-        switch (this.L1) {
-            case 1:
-                qo3 qo3Var = ((yp3) this.M1).K3;
-                if (qo3Var != null && qo3Var.c() && getBackButton() != null) {
-                    getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
-                }
-                super.G(z);
-                break;
-            default:
-                super.G(z);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void I(String str) {
-        switch (this.L1) {
-            case 1:
-                ((yp3) this.M1).c0.b(true);
-                setSearchFieldText("");
-                break;
-            default:
-                super.I(str);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void L(int i, boolean z) {
-        ImageView imageView;
-        switch (this.L1) {
-            case 5:
-                ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                super.L(i, z);
-                if (!z) {
-                    profileActivity.T5 = i;
-                    profileActivity.t4();
-                    ImageView imageView2 = profileActivity.b1;
-                    if (imageView2 != null) {
-                        imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                    }
-                }
-                if (profileActivity.M0 && (imageView = this.e) != null) {
-                    imageView.setColorFilter(i, PorterDuff.Mode.SRC_IN);
-                    break;
-                }
-                break;
-            default:
-                super.L(i, z);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final boolean V(View view) {
-        switch (this.L1) {
-            case 1:
-                return super.V(view) || view == ((yp3) this.M1).q0;
-            default:
-                return super.V(view);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void W(View[] viewArr, boolean[] zArr) {
-        switch (this.L1) {
-            case 1:
-                super.W(viewArr, zArr);
-                ((yp3) this.M1).h.a(true, true);
-                break;
-            default:
-                super.W(viewArr, zArr);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L1) {
-            case 1:
-                yp3 yp3Var = (yp3) this.M1;
-                lp3 lp3Var = yp3Var.b0;
-                if (lp3Var == null || lp3Var.getAlpha() <= 0.0f || !yp3Var.b.f) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.L1) {
-            case 5:
-                super.onLayout(z, i, i2, i3, i4);
-                ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.F4(false);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.L1) {
-            case 5:
-                ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                ye6 ye6Var = profileActivity.b0;
-                Rect rect = profileActivity.P2;
-                ye6Var.getHitRect(rect);
-                if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        byte b = this.L1;
-        Object obj = this.M1;
+    public n40(byte b) {
         switch (b) {
-            case 0:
-                super.setAlpha(f);
-                ((y40) obj).b.invalidate();
-                break;
-            case 1:
-            case 5:
-            default:
-                super.setAlpha(f);
-                break;
-            case 2:
-                super.setAlpha(f);
-                ((PhotoViewer) obj).i0.invalidate();
-                break;
             case 3:
-                super.setAlpha(f);
-                ((sy8) obj).b.invalidate();
-                break;
-            case 4:
-                if (getAlpha() != f) {
-                    super.setAlpha(f);
-                    ((w09) obj).b.invalidate();
-                    break;
-                }
-                break;
-            case 6:
-                super.setAlpha(f);
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                secretMediaViewer.r.setAlpha(f);
-                secretMediaViewer.n.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a
-    public final void setSearchFieldText(String str) {
-        switch (this.L1) {
-            case 1:
-                yp3 yp3Var = (yp3) this.M1;
-                yp3Var.b0.r.setText(str);
-                n7 n7Var = yp3Var.b0.r;
-                n7Var.setSelection(n7Var.length());
+                this.b = new ArrayList();
+                this.c = new ArrayList();
+                this.a = -1L;
                 break;
             default:
-                super.setSearchFieldText(str);
+                this.a = 0L;
+                this.b = cne.a;
+                this.c = null;
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final void setTag(Object obj) {
-        switch (this.L1) {
-            case 4:
-                super.setTag(obj);
-                w09 w09Var = (w09) this.M1;
-                n40 n40Var = w09Var.G1;
-                if (n40Var != null && n40Var.getTag() != null) {
-                    an.q3(w09Var, fr2.h(fqd.u0(fqd.b5, w09Var.K0)) > 0.699999988079071d);
-                    break;
+    public static String c(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static n40 f(String str) {
+        Object obj = null;
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (!str.startsWith("{")) {
+            return new n40(0L, str, obj);
+        }
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            return new n40(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+            return null;
+        }
+    }
+
+    public static boolean g(i1d i1dVar, i1d i1dVar2) {
+        mlc mlcVar;
+        if (i1dVar == null || i1dVar2 == null) {
+            return i1dVar == i1dVar2;
+        }
+        mlc mlcVar2 = i1dVar.rect;
+        return mlcVar2 != null && (mlcVar = i1dVar2.rect) != null && mlcVar2.x == mlcVar.x && mlcVar2.y == mlcVar.y && mlcVar2.w == mlcVar.w && mlcVar2.h == mlcVar.h;
+    }
+
+    public static boolean h(l1d l1dVar, l1d l1dVar2) {
+        if ((l1dVar instanceof q1d) && (l1dVar2 instanceof q1d)) {
+            q1d q1dVar = (q1d) l1dVar;
+            q1d q1dVar2 = (q1d) l1dVar2;
+            return g(q1dVar.primary, q1dVar2.primary) && g(q1dVar.secondary, q1dVar2.secondary);
+        }
+        if ((l1dVar instanceof m1d) && (l1dVar2 instanceof m1d)) {
+            m1d m1dVar = (m1d) l1dVar;
+            m1d m1dVar2 = (m1d) l1dVar2;
+            return m1dVar.swapped == m1dVar2.swapped && m1dVar.pip == m1dVar2.pip;
+        }
+        if ((l1dVar instanceof p1d) && (l1dVar2 instanceof p1d)) {
+            j1d j1dVar = ((p1d) l1dVar).shape;
+            return j1dVar != null && j1dVar == ((p1d) l1dVar2).shape;
+        }
+        if ((l1dVar instanceof n1d) && (l1dVar2 instanceof n1d)) {
+            n1d n1dVar = (n1d) l1dVar;
+            n1d n1dVar2 = (n1d) l1dVar2;
+            return n1dVar.left == n1dVar2.left && n1dVar.bottom == n1dVar2.bottom;
+        }
+        if (!(l1dVar instanceof o1d) || !(l1dVar2 instanceof o1d)) {
+            return false;
+        }
+        o1d o1dVar = (o1d) l1dVar;
+        o1d o1dVar2 = (o1d) l1dVar2;
+        return o1dVar.x == o1dVar2.x && o1dVar.y == o1dVar2.y;
+    }
+
+    public final o40 a() {
+        Object obj;
+        if (!((cne) this.b).p() && (obj = this.c) != null) {
+            evh.f(((cne) this.b).b(obj) != -1);
+        }
+        return new o40(this);
+    }
+
+    public final synchronized h1d b(int i, int i2) {
+        ArrayList arrayList = new ArrayList((ArrayList) this.c);
+        Collections.sort(arrayList, new yk7((byte) 24));
+        l1d[] l1dVarArr = new l1d[4];
+        boolean[] zArr = new boolean[4];
+        ArrayList arrayList2 = new ArrayList();
+        int i3 = 0;
+        boolean z = true;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            sv9 sv9Var = (sv9) arrayList.get(i3);
+            l1d l1dVar = sv9Var.d;
+            char c = l1dVar instanceof q1d ? (char) 0 : l1dVar instanceof m1d ? (char) 1 : l1dVar instanceof p1d ? (char) 2 : (char) 3;
+            l1d l1dVar2 = l1dVarArr[c];
+            l1d l1dVar3 = l1dVar2;
+            if (l1dVar2 == null) {
+                if (c == 1) {
+                    l1dVar3 = new m1d();
+                } else if (c != 2) {
+                    l1dVar3 = c != 3 ? null : new n1d();
                 } else {
-                    e eVar = w09Var.k1;
-                    if (eVar != null) {
-                        an.q3(w09Var, eVar.isLightStatusBar());
-                        break;
+                    p1d p1dVar = new p1d();
+                    p1dVar.shape = j1d.a;
+                    l1dVar3 = p1dVar;
+                }
+            }
+            if (l1dVar3 == null || !h(l1dVar3, sv9Var.d) || (sv9Var.c && l1dVarArr[c] != null && !zArr[c])) {
+                l1dVarArr[c] = sv9Var.d;
+                zArr[c] = sv9Var.c;
+                arrayList2.add(sv9Var);
+                if (c == 0) {
+                    q1d q1dVar = (q1d) sv9Var.d;
+                    i1d i1dVar = q1dVar.primary;
+                    mlc mlcVar = i1dVar != null ? i1dVar.rect : null;
+                    if (q1dVar.secondary == null && mlcVar != null && mlcVar.x == 0 && mlcVar.y == 0 && mlcVar.w == i * 10 && mlcVar.h == i2 * 10) {
                     }
                 }
-                break;
-            default:
-                super.setTag(obj);
-                break;
+                z = false;
+            }
+            i3++;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.View
-    public final void setTranslationY(float f) {
-        View view;
-        switch (this.L1) {
-            case 1:
-                if (f != getTranslationY() && (view = ((yp3) this.M1).fragmentView) != null) {
-                    view.invalidate();
+        if (z) {
+            return null;
+        }
+        while (arrayList2.size() > 1024) {
+            int i4 = 0;
+            boolean z2 = false;
+            boolean z3 = false;
+            while (i4 < arrayList2.size() && arrayList2.size() > 1024) {
+                if (((sv9) arrayList2.get(i4)).d instanceof o1d) {
+                    if (z3) {
+                        arrayList2.remove(i4);
+                        i4--;
+                        z2 = true;
+                    }
+                    z3 = !z3;
                 }
-                super.setTranslationY(f);
+                i4++;
+            }
+            if (!z2) {
                 break;
-            default:
-                super.setTranslationY(f);
-                break;
+            }
         }
+        h1d h1dVar = new h1d();
+        for (int i5 = 0; i5 < arrayList2.size() && i5 < 1024; i5++) {
+            sv9 sv9Var2 = (sv9) arrayList2.get(i5);
+            k1d k1dVar = new k1d();
+            k1dVar.pts = (sv9Var2.b * 90000) / 1000000;
+            k1dVar.instant = sv9Var2.c;
+            k1dVar.data = sv9Var2.d;
+            h1dVar.events.add(k1dVar);
+        }
+        return h1dVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.a
-    public final void t(boolean z) {
-        switch (this.L1) {
-            case 1:
-                yp3 yp3Var = (yp3) this.M1;
-                yp3Var.b0.r.getText().clear();
-                if (z && yp3Var.b0.r.isFocused()) {
-                    an.x1(yp3Var.b0.r);
+    public final synchronized void d(long j, long j2) {
+        ArrayList arrayList;
+        ((ArrayList) this.b).clear();
+        Collections.sort((ArrayList) this.c, new yk7((byte) 24));
+        sv9[] sv9VarArr = new sv9[4];
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        while (true) {
+            int size = ((ArrayList) this.c).size();
+            arrayList = (ArrayList) this.c;
+            char c = 1;
+            if (i >= size) {
+                break;
+            }
+            sv9 sv9Var = (sv9) arrayList.get(i);
+            long j3 = sv9Var.b;
+            if (j3 <= j) {
+                l1d l1dVar = sv9Var.d;
+                if (l1dVar instanceof q1d) {
+                    c = 0;
+                } else if (!(l1dVar instanceof m1d)) {
+                    c = l1dVar instanceof p1d ? (char) 2 : (char) 3;
                 }
-                yp3Var.b0.r.clearFocus();
-                yp3Var.c0.b(false);
-                break;
-            default:
-                super.t(z);
-                break;
+                sv9VarArr[c] = sv9Var;
+            } else if (j3 < j2) {
+                sv9Var.b = j3 - j;
+                arrayList2.add(sv9Var);
+            }
+            i++;
         }
+        arrayList.clear();
+        for (int i2 = 0; i2 < 4; i2++) {
+            sv9 sv9Var2 = sv9VarArr[i2];
+            if (sv9Var2 != null) {
+                ((ArrayList) this.c).add(new sv9(0L, true, sv9Var2.d));
+            }
+        }
+        ((ArrayList) this.c).addAll(arrayList2);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n40(m28 m28Var, Context context, bqd bqdVar, byte b) {
-        super(context, bqdVar);
-        this.L1 = b;
-        this.M1 = m28Var;
+    public final synchronized void e(long j, long j2) {
+        if (!((ArrayList) this.b).isEmpty()) {
+            long j3 = this.a;
+            long min = (j3 < 0 || j2 <= j3) ? j2 : j2 - Math.min((j2 - j3) / 2, 8000L);
+            int i = 0;
+            while (i < ((ArrayList) this.b).size()) {
+                sv9 sv9Var = (sv9) ((ArrayList) this.b).get(i);
+                if (sv9Var.a <= j) {
+                    sv9Var.b = min;
+                    ((ArrayList) this.c).add(sv9Var);
+                    ((ArrayList) this.b).remove(i);
+                    i--;
+                }
+                i++;
+            }
+        }
+        this.a = j2;
+    }
+
+    public final synchronized void i() {
+        ((ArrayList) this.b).clear();
+        this.a = -1L;
+    }
+
+    public final synchronized void j() {
+        ((ArrayList) this.b).clear();
+    }
+
+    @Override // qgi
+    public final cz zza() {
+        woh wohVar = (woh) this.b;
+        o7i o7iVar = (o7i) this.c;
+        long j = this.a;
+        rse rseVar = new rse((byte) 4);
+        rseVar.d = x6i.b;
+        y7g y7gVar = new y7g((byte) 22);
+        y7gVar.d = wohVar.e.a();
+        y7gVar.b = o7iVar;
+        y7gVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        rseVar.f = new mdi(y7gVar);
+        return new cz(rseVar, 0);
+    }
+
+    public /* synthetic */ n40(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
+    }
+
+    public n40(File file, long j, byte[] bArr) {
+        this.b = file;
+        this.a = j;
+        this.c = bArr == null ? null : (byte[]) bArr.clone();
     }
 }

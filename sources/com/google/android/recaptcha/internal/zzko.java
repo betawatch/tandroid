@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class zzko implements zzjt {
     public static final zzko zza = new zzko();
@@ -16,7 +16,7 @@ public final class zzko implements zzjt {
                 zzizVar.zzc().zze(i, new zzcs());
                 return;
             } else {
-                j9f.d(4, 3, null);
+                i1g.d(4, 3, null);
                 return;
             }
         }
@@ -26,7 +26,7 @@ public final class zzko implements zzjt {
         }
         String str = (String) zza2;
         if (str == null) {
-            j9f.d(4, 5, null);
+            i1g.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -35,7 +35,7 @@ public final class zzko implements zzjt {
         }
         zzcs zzcsVar = (zzcs) zza3;
         if (zzcsVar == null) {
-            j9f.d(4, 5, null);
+            i1g.d(4, 5, null);
             return;
         }
         byte[] zzd = zzhd.zza(zzizVar.zzb(), zzcsVar).zzd();

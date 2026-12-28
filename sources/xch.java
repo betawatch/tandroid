@@ -1,22 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class xch {
-    public static SharedPreferences a;
+public final class xch extends c4 {
+    public static final Parcelable.Creator<xch> CREATOR = new u0h((byte) 17);
+    public final int a;
+    public final nrg b;
 
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) gch.a(new wt7(context, (byte) 4));
-                a = sharedPreferences;
-            }
-        }
-        return sharedPreferences;
+    public xch(int i, nrg nrgVar) {
+        this.a = i;
+        this.b = nrgVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.s(parcel, r);
     }
 }

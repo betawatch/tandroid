@@ -1,34 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gy2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy2 b;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-    public /* synthetic */ gy2(sy2 sy2Var, byte b) {
-        this.a = b;
-        this.b = sy2Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gy2 extends m8 {
+    public final /* synthetic */ jy2 p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gy2(jy2 jy2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = jy2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sy2 sy2Var = this.b;
-        switch (b) {
-            case 0:
-                sy2Var.m0();
-                break;
-            case 1:
-                if (sy2Var.N) {
-                    sy2Var.d.d.requestFocus();
-                    an.J3(sy2Var.d.d);
-                    break;
-                }
-                break;
-            default:
-                sy2Var.presentFragment(qx1.ra(sy2Var.L), true);
-                break;
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        my2 my2Var = this.p.a;
+        my2Var.k = null;
+        my2Var.K = false;
+        if (my2Var.R) {
+            my2Var.b();
+        }
+        View view = my2Var.h;
+        if (view != null) {
+            if (view instanceof xab) {
+                ((xab) view).setScaled(false);
+            } else if (view instanceof uab) {
+                ((uab) view).setScaled(false);
+            } else if (view instanceof qy2) {
+                ((qy2) view).setScaled(false);
+            }
+            my2Var.h = null;
         }
     }
 }

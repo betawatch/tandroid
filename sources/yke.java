@@ -1,17 +1,204 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public interface yke {
-    public static final hoh F = new hoh(29);
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.q;
 
-    void b(cle cleVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yke implements do2 {
+    public final /* synthetic */ ple a;
 
-    void m0();
+    public yke(ple pleVar) {
+        this.a = pleVar;
+    }
 
-    void onFirstFrameRendered();
+    @Override // do2
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        ple pleVar = this.a;
+        yie yieVar = pleVar.w;
+        if (!z) {
+            qk.T(pleVar, 1, null, null);
+            return;
+        }
+        if (yieVar.r == null) {
+            pleVar.finishFragment();
+            i2 = ((e) pleVar).currentAccount;
+            gj7.w1(i2).Q4(yieVar.b, yieVar);
+            yv7.e().k(yv7.B4, yieVar.b, yieVar);
+            return;
+        }
+        StringBuilder sb = new StringBuilder("https://");
+        i = ((e) pleVar).currentAccount;
+        sb.append(gj7.w1(i).S2);
+        sb.append("/addtheme/");
+        sb.append(yieVar.r.slug);
+        String sb2 = sb.toString();
+        pleVar.showDialog(new rma(pleVar.getParentActivity(), null, sb2, false, sb2, false, null));
+    }
 
-    void t0(ale aleVar);
+    @Override // do2
+    public final void b() {
+        ple pleVar = this.a;
+        if (pleVar.getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pleVar.getParentActivity());
+            String M0 = ki6.M0(2131751407, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            zeVar.X = ki6.M0(2131751408, null);
+            alertDialog$Builder.j(ki6.M0(2131751521, null), new uce(this, (byte) 4));
+            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            pleVar.showDialog(zeVar);
+            TextView textView = (TextView) zeVar.d(-1);
+            if (textView != null) {
+                cke.X(textView, aje.k7, pleVar.a);
+            }
+        }
+    }
 
-    void u0();
+    @Override // do2
+    public final void c(int i, int i2, boolean z) {
+        ple pleVar = this.a;
+        if (pleVar.b == 2) {
+            pleVar.n1(i, i2, true);
+            return;
+        }
+        Runnable runnable = pleVar.d0;
+        yie yieVar = pleVar.w;
+        if (i2 != -1) {
+            int i3 = pleVar.c0;
+            if (i3 != -1 && i3 != i2) {
+                runnable.run();
+            }
+            pleVar.b0 = i;
+            pleVar.c0 = i2;
+            if (z) {
+                runnable.run();
+                return;
+            } else {
+                if (pleVar.e0) {
+                    return;
+                }
+                pleVar.e0 = true;
+                pleVar.fragmentView.postDelayed(runnable, 16L);
+                return;
+            }
+        }
+        int i4 = pleVar.n;
+        if (i4 == 1 || i4 == 2) {
+            long j = pleVar.N;
+            if (j != 0) {
+                yieVar.j = j;
+            } else {
+                yieVar.j = 0L;
+            }
+            long j2 = pleVar.O;
+            if (j2 != 0) {
+                yieVar.k = j2;
+            } else {
+                yieVar.k = 0L;
+            }
+            long j3 = pleVar.P;
+            if (j3 != 0) {
+                yieVar.l = j3;
+            } else {
+                yieVar.l = 0L;
+            }
+            long j4 = pleVar.Q;
+            if (j4 != 0) {
+                yieVar.m = j4;
+            } else {
+                yieVar.m = 0L;
+            }
+            yieVar.n = pleVar.T;
+            if (i4 == 2) {
+                int C0 = aje.C0(aje.ye);
+                int C02 = aje.C0(aje.ze);
+                int C03 = aje.C0(aje.Ae);
+                int C04 = aje.C0(aje.Be);
+                int i5 = (int) yieVar.k;
+                int i6 = (int) yieVar.l;
+                int i7 = (int) yieVar.m;
+                int i8 = (int) yieVar.j;
+                q qVar = pleVar.a0;
+                if (i7 != 0) {
+                    C04 = i7;
+                }
+                qVar.e(C04, 3);
+                q qVar2 = pleVar.a0;
+                if (i6 != 0) {
+                    C03 = i6;
+                }
+                qVar2.e(C03, 2);
+                q qVar3 = pleVar.a0;
+                if (i5 != 0) {
+                    C02 = i5;
+                }
+                qVar3.e(C02, 1);
+                q qVar4 = pleVar.a0;
+                if (i8 != 0) {
+                    C0 = i8;
+                }
+                qVar4.e(C0, 0);
+            }
+        }
+        int i9 = pleVar.n;
+        if (i9 == 1 || i9 == 3) {
+            int i10 = pleVar.I;
+            if (i10 != 0) {
+                yieVar.e = i10;
+            } else {
+                yieVar.e = 0;
+            }
+            int i11 = pleVar.J;
+            if (i11 != 0) {
+                yieVar.f = i11;
+            } else {
+                yieVar.f = 0;
+            }
+            int i12 = pleVar.K;
+            if (i12 != 0) {
+                yieVar.g = i12;
+            } else {
+                yieVar.g = 0;
+            }
+            int i13 = pleVar.L;
+            if (i13 != 0) {
+                yieVar.h = i13;
+            } else {
+                yieVar.h = 0;
+                i13 = 0;
+            }
+            if (i9 == 3) {
+                pleVar.a0.e(i13, 3);
+                pleVar.a0.e(yieVar.g, 2);
+                pleVar.a0.e(yieVar.f, 1);
+                q qVar5 = pleVar.a0;
+                int i14 = yieVar.e;
+                if (i14 == 0) {
+                    i14 = yieVar.c;
+                }
+                qVar5.e(i14, 0);
+            }
+        }
+        aje.s1(false, false);
+        pleVar.z0.n1();
+    }
+
+    @Override // do2
+    public final int d(int i) {
+        yie yieVar;
+        ple pleVar = this.a;
+        if (pleVar.n != 3) {
+            return 0;
+        }
+        zie zieVar = pleVar.j0;
+        if (zieVar.W && i == 0 && (yieVar = (yie) zieVar.e0.get(aje.n)) != null) {
+            return yieVar.e;
+        }
+        return 0;
+    }
 }

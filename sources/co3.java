@@ -1,34 +1,82 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class co3 extends ue9 {
-    public final /* synthetic */ byte f0 = 1;
-    public final /* synthetic */ Object g0;
+public final class co3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ kg9 b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewPropertyAnimator d;
+    public final /* synthetic */ al3 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public co3(h2e h2eVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(spannableStringBuilder, spannableStringBuilder2);
-        this.g0 = h2eVar;
+    public co3(al3 al3Var, kg9 kg9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = al3Var;
+        this.b = kg9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    @Override // ue9
-    public final float d() {
-        byte b = this.f0;
-        Object obj = this.g0;
-        switch (b) {
-            case 0:
-                return ((xp3) obj).a.getViewOffset();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.setAlpha(1.0f);
+                break;
             default:
-                return ((h2e) obj).R.p3;
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public co3(String str, String str2, xp3 xp3Var) {
-        super(str, str2);
-        this.g0 = xp3Var;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kg9 kg9Var = this.b;
+        al3 al3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                this.c.setAlpha(1.0f);
+                al3Var.d(kg9Var);
+                al3Var.x.remove(kg9Var);
+                al3Var.A();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                al3Var.u(kg9Var);
+                al3Var.v.remove(kg9Var);
+                al3Var.A();
+                View view = kg9Var.a;
+                if (view instanceof xi3) {
+                    ((xi3) view).setMoving(false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.e.y();
+                break;
+        }
+    }
+
+    public co3(al3 al3Var, kg9 kg9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = al3Var;
+        this.b = kg9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
     }
 }

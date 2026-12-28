@@ -1,42 +1,33 @@
 // default package
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class sag {
-    public static final dbg a;
+public final class sag extends fr2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ hr2 h;
 
-    static {
-        a = (bag.f && bag.e) ? new dbg((byte) 1) : new dbg((byte) 0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sag(hr2 hr2Var, byte b) {
+        super(hr2Var, (char) 0);
+        this.f = b;
+        this.h = hr2Var;
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
+    @Override // fr2
+    public final Object b(int i) {
+        byte b = this.f;
+        hr2 hr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = hr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new rbg(hr2Var, i);
+            default:
+                Object[] objArr2 = hr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                we5.i();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
     }
 }

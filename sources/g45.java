@@ -1,42 +1,22 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class g45 extends xx5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class g45 extends dda {
+    public final /* synthetic */ w45 t2;
 
-    public g45(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g45(w45 w45Var, Context context, int i, TL_stars.StarGift starGift, long j, b45 b45Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, b45Var, z, z2);
+        this.t2 = w45Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || g45.class != obj.getClass()) {
-            return false;
-        }
-        g45 g45Var = (g45) obj;
-        return Objects.equals(this.b, g45Var.b) && this.c.equals(g45Var.c) && this.d.equals(g45Var.d) && Arrays.equals(this.e, g45Var.e);
-    }
-
-    public final int hashCode() {
-        String str = this.b;
-        return Arrays.hashCode(this.e) + rw2.k(rw2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
-    }
-
-    @Override // xx5
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    @Override // dda
+    public final u41 V0() {
+        w45 w45Var = this.t2;
+        return new u41(w45Var.c, w45Var.K0);
     }
 }

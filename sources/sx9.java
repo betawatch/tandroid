@@ -1,84 +1,81 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class sx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uy9 b;
-    public final /* synthetic */ jn0 c;
-    public final /* synthetic */ int d;
+public final class sx9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public final float[] h = new float[4];
+    public float i;
 
-    public /* synthetic */ sx9(uy9 uy9Var, jn0 jn0Var, int i, byte b) {
-        this.a = b;
-        this.b = uy9Var;
-        this.c = jn0Var;
-        this.d = i;
+    public final void a(float f, float f2, float[] fArr) {
+        float f3 = this.a;
+        float f4 = f3 * f;
+        float f5 = this.b;
+        float f6 = f5 * f2;
+        float f7 = this.c;
+        float f8 = f * f7;
+        float f9 = this.d;
+        float f10 = f2 * f9;
+        if (f3 > 0.0f) {
+            f4 += 2.0f;
+        }
+        if (f5 > 0.0f) {
+            f6 += 2.0f;
+        }
+        if (f7 < 1.0f) {
+            f8 -= 2.0f;
+        }
+        if (f9 < 1.0f) {
+            f10 -= 2.0f;
+        }
+        float z = emb.z(f10, f6, f8 - f4, 0.001f);
+        fArr[0] = ((f4 + f8) - z) / 2.0f;
+        fArr[1] = ((f6 + f10) - z) / 2.0f;
+        fArr[2] = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View L1;
-        byte b = this.a;
-        int i = this.d;
-        jn0 jn0Var = this.c;
-        uy9 uy9Var = this.b;
-        switch (b) {
-            case 0:
-                L1 = jn0Var != null ? uy9Var.L1(jn0Var) : null;
-                if (L1 instanceof q2a) {
-                    q2a q2aVar = (q2a) L1;
-                    q2aVar.A();
-                    q2aVar.getEditText().setSelection(Math.min(i, q2aVar.getEditText().length()));
+    public final boolean b(sx9 sx9Var) {
+        if (this.a == sx9Var.a && this.b == sx9Var.b && this.c == sx9Var.c && this.d == sx9Var.d && this.e == sx9Var.e && this.f == sx9Var.f && this.g == sx9Var.g && this.i == sx9Var.i) {
+            int i = 0;
+            while (true) {
+                float[] fArr = this.h;
+                if (i >= fArr.length) {
+                    return true;
+                }
+                if (fArr[i] != sx9Var.h[i]) {
                     break;
                 }
-                break;
-            case 1:
-                L1 = jn0Var != null ? uy9Var.L1(jn0Var) : null;
-                if (L1 instanceof q2a) {
-                    q2a q2aVar2 = (q2a) L1;
-                    q2aVar2.A();
-                    q2aVar2.getEditText().setSelection(Math.min(i, q2aVar2.getEditText().length()));
-                    break;
-                }
-                break;
-            case 2:
-                View L12 = uy9Var.L1(jn0Var);
-                if (L12 instanceof q2a) {
-                    q2a q2aVar3 = (q2a) L12;
-                    q2aVar3.A();
-                    q2aVar3.getEditText().setSelection(Math.max(0, Math.min(i, q2aVar3.getEditText().length())));
-                    break;
-                }
-                break;
-            case 3:
-                View L13 = uy9Var.L1(jn0Var);
-                if (L13 instanceof q2a) {
-                    q2a q2aVar4 = (q2a) L13;
-                    q2aVar4.A();
-                    q2aVar4.getEditText().setSelection(Math.max(0, Math.min(i, q2aVar4.getEditText().length())));
-                    break;
-                }
-                break;
-            case 4:
-                View L14 = uy9Var.L1(jn0Var);
-                if (L14 instanceof q2a) {
-                    q2a q2aVar5 = (q2a) L14;
-                    q2aVar5.A();
-                    q2aVar5.getEditText().setSelection(Math.max(0, Math.min(i, q2aVar5.getEditText().length())));
-                    break;
-                }
-                break;
-            default:
-                View L15 = uy9Var.L1(jn0Var);
-                if (L15 instanceof q2a) {
-                    q2a q2aVar6 = (q2a) L15;
-                    q2aVar6.A();
-                    q2aVar6.getEditText().setSelection(Math.max(0, Math.min(i, q2aVar6.getEditText().length())));
-                    break;
-                }
-                break;
+                i++;
+            }
+        }
+        return false;
+    }
+
+    public final void c(sx9 sx9Var) {
+        this.a = sx9Var.a;
+        this.b = sx9Var.b;
+        this.c = sx9Var.c;
+        this.d = sx9Var.d;
+        this.e = sx9Var.e;
+        this.f = sx9Var.f;
+        this.g = sx9Var.g;
+        float[] fArr = sx9Var.h;
+        float[] fArr2 = this.h;
+        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
+        this.i = sx9Var.i;
+    }
+
+    public final void d(float f, float[] fArr) {
+        int i = 0;
+        while (i < 4) {
+            this.h[i] = (fArr[i] * f) + (i == 0 ? 1.0f - f : 0.0f);
+            i++;
         }
     }
 }

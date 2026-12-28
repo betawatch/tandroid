@@ -1,27 +1,24 @@
 // default package
 
-import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class rr3 extends ul3 {
-    public final /* synthetic */ byte e5;
+public final class rr3 extends CharacterStyle implements UpdateAppearance {
+    public long a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rr3(yp3 yp3Var, Context context, boolean z, int i, bqd bqdVar) {
-        super(yp3Var, context, z, i, bqdVar);
-        this.e5 = (byte) 2;
+    public final float a(long j) {
+        if (this.a == 0) {
+            return 0.5f;
+        }
+        return (vr3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
     }
 
-    @Override // ul3
-    public final boolean U() {
-        byte b = this.e5;
-        return false;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rr3(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e5 = b;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
     }
 }

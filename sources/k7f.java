@@ -1,149 +1,284 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.view.MenuItem;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class k7f extends i9 implements re7 {
-    public final Context c;
-    public final te7 d;
-    public ea7 e;
-    public WeakReference f;
-    public final /* synthetic */ l7f h;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class k7f extends dz0 {
+    public boolean A1;
+    public int B1;
+    public int C1;
+    public int D1;
+    public int E1;
+    public int F1;
+    public int G1;
+    public int H1;
+    public int I1;
+    public int J1;
+    public final mi4 K1;
+    public final boolean L1;
+    public TextView k1;
+    public final FrameLayout l1;
+    public final sc8 m1;
+    public jf9 n1;
+    public jf9 o1;
+    public final Drawable p1;
+    public final View q1;
+    public AnimatorSet r1;
+    public final zab s1;
+    public final kp4 t1;
+    public final j7f u1;
+    public final RectF v1;
+    public int w1;
+    public float x1;
+    public int y1;
+    public boolean z1;
 
-    public k7f(l7f l7fVar, Context context, ea7 ea7Var) {
-        this.h = l7fVar;
-        this.c = context;
-        this.e = ea7Var;
-        te7 te7Var = new te7(context);
-        te7Var.l = true;
-        this.d = te7Var;
-        te7Var.e = this;
+    static {
+        new bo("colorProgress", (byte) 20);
     }
 
-    @Override // i9
-    public final void b() {
-        l7f l7fVar = this.h;
-        if (l7fVar.i != this) {
+    public k7f(int i, wie wieVar, Context context) {
+        super(1, wieVar, context, false);
+        this.v1 = new RectF();
+        this.z1 = true;
+        this.A1 = true;
+        this.B1 = aje.rj;
+        this.C1 = aje.c6;
+        int i2 = aje.X5;
+        this.D1 = i2;
+        this.E1 = i2;
+        this.F1 = aje.A6;
+        int i3 = aje.s6;
+        this.G1 = i3;
+        this.H1 = i3;
+        int i4 = aje.K5;
+        this.I1 = i4;
+        this.J1 = i4;
+        this.L1 = true;
+        this.K0 = wieVar;
+        G0();
+        this.r0 = (byte) 75;
+        this.a = i;
+        this.p1 = h50.e(context, R.drawable.sheet_shadow_round);
+        i7f z0 = z0(context);
+        this.b = z0;
+        z0.setWillNotDraw(false);
+        this.b.setClipChildren(false);
+        ViewGroup viewGroup = this.b;
+        int i5 = this.v0;
+        viewGroup.setPadding(i5, 0, i5, 0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.l1 = frameLayout;
+        j7f j7fVar = new j7f(this, context, wieVar);
+        this.u1 = j7fVar;
+        j7fVar.y = true;
+        j7fVar.updateColors();
+        j7fVar.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
+        frameLayout.addView(j7fVar, nqh.d(-1, 48.0f, 51, 7.0f, 7.0f, 7.0f, 7.0f));
+        kp4 kp4Var = new kp4(context, null);
+        this.t1 = kp4Var;
+        kp4Var.setViewType(6);
+        kp4Var.x = false;
+        kp4Var.setUseHeaderOffset(true);
+        zab zabVar = new zab(context, kp4Var, 1, null);
+        this.s1 = zabVar;
+        zabVar.addView(kp4Var, 0, nqh.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
+        String M0 = ki6.M0(2131747736, null);
+        vxa vxaVar = zabVar.d;
+        vxaVar.setText(M0);
+        String M02 = ki6.M0(2131745369, null);
+        kd6 kd6Var = zabVar.e;
+        kd6Var.setText(M02);
+        zabVar.setVisibility(8);
+        zabVar.setAnimateLayoutChange(true);
+        zabVar.e(true, false);
+        int i6 = this.F1;
+        int i7 = this.G1;
+        int i8 = this.D1;
+        vxaVar.setTag(Integer.valueOf(i6));
+        wie wieVar2 = zabVar.n;
+        cke.X(vxaVar, i6, wieVar2);
+        kd6Var.setTag(Integer.valueOf(i7));
+        cke.X(kd6Var, i7, wieVar2);
+        zabVar.K = i8;
+        this.b.addView(zabVar, nqh.d(-1, -1.0f, 51, 0.0f, 62.0f, 0.0f, 0.0f));
+        sc8 sc8Var = new sc8(this, context, wieVar, (byte) 10);
+        this.m1 = sc8Var;
+        sc8Var.setOverScrollMode(2);
+        sc8Var.setTag(13);
+        sc8Var.setPadding(0, 0, 0, nm.M(48.0f));
+        sc8Var.setClipToPadding(false);
+        sc8Var.setHideIfEmpty(false);
+        cke.l(sc8Var, 20, this.C1, wieVar);
+        getContext();
+        mi4 mi4Var = new mi4(nm.M(8.0f), 0, sc8Var);
+        this.K1 = mi4Var;
+        mi4Var.P = false;
+        sc8Var.setLayoutManager(mi4Var);
+        sc8Var.setHorizontalScrollBarEnabled(false);
+        sc8Var.setVerticalScrollBarEnabled(false);
+        this.b.addView(sc8Var, nqh.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        sc8Var.setOnScrollListener(new hsa(this, (byte) 19));
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, nm.i1(), 51);
+        layoutParams.topMargin = nm.M(58.0f);
+        View view = new View(context);
+        this.q1 = view;
+        view.setAlpha(0.0f);
+        view.setTag(1);
+        this.b.addView(view, layoutParams);
+        this.b.addView(frameLayout, nqh.e(-1, 58, 51));
+        D0(0.0f);
+        sc8Var.setEmptyView(zabVar);
+        sc8Var.a2 = true;
+        sc8Var.b2 = false;
+    }
+
+    public abstract void A0(MotionEvent motionEvent, l7 l7Var);
+
+    public final void B0(boolean z) {
+        Integer num;
+        View view = this.q1;
+        Object tag = view.getTag();
+        if (z) {
+            if (tag == null) {
+                return;
+            } else {
+                num = null;
+            }
+        } else if (tag != null) {
             return;
-        }
-        if (l7fVar.p) {
-            l7fVar.j = this;
-            l7fVar.k = this.e;
         } else {
-            this.e.t(this);
+            num = 1;
         }
-        this.e = null;
-        l7fVar.a(false);
-        ActionBarContextView actionBarContextView = l7fVar.f;
-        if (actionBarContextView.w == null) {
-            actionBarContextView.e();
+        view.setTag(num);
+        if (z) {
+            view.setVisibility(0);
         }
-        l7fVar.c.setHideOnContentScrollEnabled(l7fVar.t);
-        l7fVar.i = null;
-    }
-
-    @Override // i9
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
+        AnimatorSet animatorSet = this.r1;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        return null;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.r1 = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
+        this.r1.setDuration(150L);
+        this.r1.addListener(new bpa(this, z, (byte) 11));
+        this.r1.start();
     }
 
-    @Override // i9
-    public final te7 d() {
-        return this.d;
-    }
+    public abstract void C0(String str);
 
-    @Override // i9
-    public final oyb e() {
-        return new oyb(this.c);
-    }
-
-    @Override // i9
-    public final CharSequence f() {
-        return this.h.f.getSubtitle();
-    }
-
-    @Override // i9
-    public final CharSequence g() {
-        return this.h.f.getTitle();
-    }
-
-    @Override // i9
-    public final void h() {
-        if (this.h.i != this) {
-            return;
+    public final void D0(float f) {
+        this.x1 = f;
+        this.y1 = nm.U0(f, 1.0f, aje.u0(this.D1, this.K0), aje.u0(this.E1, this.K0));
+        this.p1.setColorFilter(new PorterDuffColorFilter(this.y1, PorterDuff.Mode.MULTIPLY));
+        E(this.y1);
+        int i = this.y1;
+        this.I0 = i;
+        sc8 sc8Var = this.m1;
+        sc8Var.setGlowColor(i);
+        int U0 = nm.U0(f, 1.0f, aje.v0(null, this.H1, false), aje.v0(null, this.G1, false));
+        int U02 = nm.U0(f, 1.0f, aje.v0(null, this.J1, false), aje.v0(null, this.I1, false));
+        int childCount = sc8Var.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = sc8Var.getChildAt(i2);
+            if (childAt instanceof mi5) {
+                ((mi5) childAt).a(U0, U0);
+            } else if (childAt instanceof si5) {
+                ((si5) childAt).f(this.q1.getTag() != null ? this.I1 : this.J1, U02);
+            }
         }
-        te7 te7Var = this.d;
-        te7Var.w();
-        try {
-            this.e.A(this, te7Var);
-        } finally {
-            te7Var.v();
+        this.b.invalidate();
+        sc8Var.invalidate();
+        this.c.invalidate();
+    }
+
+    public void E0(int i) {
+        this.m1.setTopGlowOffset(i);
+        float f = i;
+        this.l1.setTranslationY(f);
+        this.s1.setTranslationY(f);
+        this.b.invalidate();
+    }
+
+    public final void F0(int i) {
+        if (isShowing()) {
+            this.m1.getViewTreeObserver().addOnPreDrawListener(new epa(this, i, (byte) 1));
         }
     }
 
-    @Override // i9
-    public final boolean i() {
-        return this.h.f.M;
-    }
-
-    @Override // i9
-    public final void l(View view) {
-        this.h.f.setCustomView(view);
-        this.f = new WeakReference(view);
-    }
-
-    @Override // i9
-    public final void m(int i) {
-        n(this.h.a.getResources().getString(i));
-    }
-
-    @Override // i9
-    public final void n(CharSequence charSequence) {
-        this.h.f.setSubtitle(charSequence);
-    }
-
-    @Override // i9
-    public final void o(int i) {
-        p(this.h.a.getResources().getString(i));
-    }
-
-    @Override // i9
-    public final void p(CharSequence charSequence) {
-        this.h.f.setTitle(charSequence);
-    }
-
-    @Override // i9
-    public final void q(boolean z) {
-        this.a = z;
-        this.h.f.setTitleOptional(z);
-    }
-
-    @Override // re7
-    public final boolean s(te7 te7Var, MenuItem menuItem) {
-        ea7 ea7Var = this.e;
-        if (ea7Var != null) {
-            return ((e4f) ea7Var.b).D(this, menuItem);
+    public void H0() {
+        sc8 sc8Var = this.m1;
+        if (sc8Var.getChildCount() > 0) {
+            kg9 N = sc8Var.N(0);
+            int top = N != null ? N.a.getTop() - nm.M(8.0f) : 0;
+            int i = (top <= 0 || N == null || N.b() != 0) ? 0 : top;
+            if (top < 0 || N == null || N.b() != 0) {
+                B0(true);
+                top = i;
+            } else {
+                B0(false);
+            }
+            if (this.w1 != top) {
+                this.w1 = top;
+                E0(top);
+            }
         }
+    }
+
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public void dismiss() {
+        nm.x1(this.u1.O);
+        super.dismiss();
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        if (this.k1 == null) {
+            TextView textView = new TextView(getContext());
+            this.k1 = textView;
+            cke.X(textView, aje.d5, this.K0);
+            this.k1.setTextSize(1, 20.0f);
+            this.k1.setTypeface(nm.o());
+            this.k1.setLines(1);
+            this.k1.setMaxLines(1);
+            this.k1.setSingleLine(true);
+            this.k1.setGravity((ki6.a0 ? 5 : 3) | 16);
+            this.k1.setEllipsize(TextUtils.TruncateAt.END);
+            TextView textView2 = this.k1;
+            FrameLayout.LayoutParams d = nqh.d(-1, 36.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f);
+            FrameLayout frameLayout = this.l1;
+            frameLayout.addView(textView2, d);
+            ((FrameLayout.LayoutParams) this.u1.getLayoutParams()).topMargin = nm.M(30.0f);
+            frameLayout.getLayoutParams().height = nm.M(94.0f);
+        }
+        this.k1.setText(charSequence);
+    }
+
+    @Override // dz0
+    public final boolean z() {
         return false;
     }
 
-    @Override // re7
-    public final void u0(te7 te7Var) {
-        if (this.e != null) {
-            h();
-            e9 e9Var = this.h.f.d;
-            if (e9Var != null) {
-                e9Var.l();
-            }
-        }
+    public i7f z0(Context context) {
+        return new i7f(this, context);
+    }
+
+    public void G0() {
     }
 }

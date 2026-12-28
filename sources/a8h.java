@@ -1,21 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a8h implements f68 {
-    public static final a8h a = new a8h();
-    public static final bj4 b = new bj4("width", w50.o(vsf.h(psf.class, new kqf(1))));
-    public static final bj4 c = new bj4("height", w50.o(vsf.h(psf.class, new kqf(2))));
-    public static final bj4 d = new bj4("startX", w50.o(vsf.h(psf.class, new kqf(3))));
-    public static final bj4 e = new bj4("startY", w50.o(vsf.h(psf.class, new kqf(4))));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        omh omhVar = (omh) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, omhVar.a);
-        g68Var.a(c, omhVar.b);
-        g68Var.a(d, omhVar.c);
-        g68Var.a(e, omhVar.d);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class a8h extends c4 implements km9 {
+    public static final Parcelable.Creator<a8h> CREATOR = new u0h(20);
+    public final Status a;
+
+    public a8h(Status status) {
+        this.a = status;
+    }
+
+    @Override // km9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 1, this.a, i);
+        wwh.s(parcel, r);
     }
 }

@@ -1,73 +1,107 @@
 // default package
 
-import android.opengl.Matrix;
-import java.util.Arrays;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.LinearInterpolator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class klf {
-    public static final float[][] a = {new float[]{1.0f, 0.0f, 0.0f, 1.0f}, new float[]{-1.0f, 0.0f, 0.0f, 1.0f}, new float[]{0.0f, 1.0f, 0.0f, 1.0f}, new float[]{0.0f, -1.0f, 0.0f, 1.0f}, new float[]{0.0f, 0.0f, 1.0f, 1.0f}, new float[]{0.0f, 0.0f, -1.0f, 1.0f}};
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class klf {
+    public final an a;
+    public ValueAnimator b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public final vjf k;
+    public final int l;
+    public int m = 0;
+    public float n = 0.0f;
+    public int o;
+    public int p;
+    public boolean q;
+    public ValueAnimator r;
 
-    public static float[] a(float[] fArr, float[] fArr2, float[] fArr3, float[] fArr4) {
-        v2h.e("Expecting 4 plane parameters", fArr2.length == 4);
-        float f = fArr[0];
-        float f2 = fArr3[0];
-        float f3 = fArr2[0];
-        float f4 = fArr[1];
-        float f5 = fArr3[1];
-        float f6 = fArr2[1];
-        float f7 = fArr[2];
-        float f8 = fArr3[2];
-        float f9 = fArr2[2];
-        float f10 = ((f7 - f8) * f9) + ((f4 - f5) * f6) + ((f - f2) * f3);
-        float f11 = fArr4[0] - f2;
-        float f12 = fArr4[1] - f5;
-        float f13 = fArr4[2] - f8;
-        float f14 = f10 / ((f9 * f13) + ((f6 * f12) + (f3 * f11)));
-        return new float[]{(f11 * f14) + f2, (f12 * f14) + f5, (f13 * f14) + f8, 1.0f};
-    }
-
-    public static x4b b(List list, int i, int i2) {
-        v2h.e("inputWidth must be positive", i > 0);
-        v2h.e("inputHeight must be positive", i2 > 0);
-        x4b x4bVar = new x4b(i, i2);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            x4bVar = ((vy6) list.get(i3)).e(x4bVar.a, x4bVar.b);
+    public klf(qzc qzcVar, vjf vjfVar, int i) {
+        this.k = vjfVar;
+        this.l = i;
+        boolean e = crh.e(512);
+        long o = n6f.o(qzcVar);
+        if (!e || o == 0) {
+            return;
         }
-        return x4bVar;
+        an anVar = new an(i, 13, vjfVar, false);
+        this.a = anVar;
+        anVar.j(o, false);
+        anVar.k(-16777216);
+        anVar.w = this.m;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.b = ofFloat;
+        ofFloat.addUpdateListener(new bdb(this, vjfVar, (byte) 6));
+        this.e = nm.M(12.0f) + this.c;
+        this.f = nm.M(12.0f) + this.d;
+        SecureRandom secureRandom = Utilities.b;
+        this.c = nm.M(12.0f) + secureRandom.nextInt(nm.M(16.0f));
+        this.d = nm.M(12.0f) + secureRandom.nextInt(nm.M(16.0f));
+        this.b.setInterpolator(new LinearInterpolator());
+        this.b.addListener(new igf(this, (byte) 7));
+        this.b.setDuration(2000L);
     }
 
-    public static boolean c(float[] fArr, float[] fArr2) {
-        v2h.e("Expecting 4 plane parameters", fArr2.length == 4);
-        return (fArr2[2] * fArr[2]) + ((fArr2[1] * fArr[1]) + (fArr2[0] * fArr[0])) <= fArr2[3];
+    public final void a(Canvas canvas) {
+        an anVar = this.a;
+        if (anVar == null) {
+            return;
+        }
+        canvas.save();
+        float f = this.n;
+        canvas.scale(f, f, this.o / 2.0f, nm.M(300.0f));
+        canvas.translate(this.i - this.p, this.j);
+        int i = this.g;
+        int i2 = this.h;
+        int i3 = this.l;
+        anVar.setBounds(i, i2, i + i3, i3 + i2);
+        anVar.w = this.m;
+        anVar.draw(canvas);
+        canvas.restore();
     }
 
-    public static up9 d(float[] fArr, up9 up9Var) {
-        l4g.b(4, "initialCapacity");
-        Object[] objArr = new Object[4];
-        int i = 0;
-        int i2 = 0;
-        while (i < up9Var.d) {
-            float[] fArr2 = new float[4];
-            float[] fArr3 = fArr;
-            Matrix.multiplyMV(fArr2, 0, fArr3, 0, (float[]) up9Var.get(i), 0);
-            float f = fArr2[0];
-            float f2 = fArr2[3];
-            fArr2[0] = f / f2;
-            fArr2[1] = fArr2[1] / f2;
-            fArr2[2] = fArr2[2] / f2;
-            fArr2[3] = 1.0f;
-            int i3 = i2 + 1;
-            int b = l06.b(objArr.length, i3);
-            if (b > objArr.length) {
-                objArr = Arrays.copyOf(objArr, b);
+    public final void b(int i, int i2) {
+        tm tmVar;
+        an anVar = this.a;
+        if (anVar != null) {
+            this.i = i;
+            this.j = i2;
+            this.k.invalidate();
+            if (this.q) {
+                return;
             }
-            objArr[i2] = fArr2;
-            i++;
-            i2 = i3;
-            fArr = fArr3;
+            byte b = 0;
+            Drawable drawable = anVar.f[0];
+            if (!(drawable instanceof cn) || ((tmVar = ((cn) drawable).k) != null && tmVar.B())) {
+                byte b2 = 1;
+                this.q = true;
+                this.p = this.i > this.o / 2 ? nm.M(12.0f) : -nm.M(12.0f);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.setInterpolator(new h63(0.34d, 1.36d, 0.64d, 1.0d));
+                ofFloat.addUpdateListener(new jlf(this, b));
+                ofFloat.setDuration(350L);
+                ofFloat.setStartDelay(180L);
+                ofFloat.start();
+                ValueAnimator ofInt = ValueAnimator.ofInt(0, yv7.d4, yv7.d4);
+                ofInt.setInterpolator(h63.f);
+                ofInt.addUpdateListener(new jlf(this, b2));
+                ofInt.setStartDelay(180L);
+                ofInt.setDuration(350L);
+                ofInt.start();
+            }
         }
-        return r06.o(i2, objArr);
     }
 }

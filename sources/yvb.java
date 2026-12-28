@@ -1,152 +1,53 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class yvb extends gwb {
-    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
-        String str2;
-        boolean z2;
-        boolean regionMatches;
-        charSequence.getClass();
-        str.getClass();
-        if (!z && (charSequence instanceof String)) {
-            return ((String) charSequence).indexOf(str, i);
-        }
-        int length = charSequence.length();
-        if (i < 0) {
-            i = 0;
-        }
-        int length2 = charSequence.length();
-        if (length > length2) {
-            length = length2;
-        }
-        u36 u36Var = new u36(i, length, 1);
-        boolean z3 = charSequence instanceof String;
-        int i2 = u36Var.c;
-        int i3 = u36Var.b;
-        if (z3) {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            int i4 = i;
-            while (true) {
-                String str3 = (String) charSequence;
-                int length3 = str.length();
-                if (z) {
-                    str2 = str;
-                    z2 = z;
-                    regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
-                } else {
-                    regionMatches = str.regionMatches(0, str3, i4, length3);
-                    str2 = str;
-                    z2 = z;
-                }
-                if (regionMatches) {
-                    return i4;
-                }
-                if (i4 == i3) {
-                    return -1;
-                }
-                i4 += i2;
-                str = str2;
-                z = z2;
-            }
-        } else {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            while (true) {
-                int length4 = str.length();
-                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
-                    for (int i5 = 0; i5 < length4; i5++) {
-                        if (l2g.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
-                        }
-                    }
-                    return i;
-                }
-                if (i == i3) {
-                    return -1;
-                }
-                i += i2;
-            }
-        }
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    public static /* synthetic */ int f(int i, int i2, CharSequence charSequence, String str) {
-        if ((i2 & 2) != 0) {
-            i = 0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class yvb extends qvb {
+    @Override // qvb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-3932161);
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt64(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = lwb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return e(i, charSequence, str, false);
-    }
-
-    public static int g(CharSequence charSequence, char c, int i, int i2) {
-        if ((i2 & 2) != 0) {
-            i = 0;
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.exported_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        charSequence.getClass();
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(c, i);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new wbe((byte) 3), z);
         }
-        char[] cArr = {c};
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(cArr[0], i);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
         }
-        if (i < 0) {
-            i = 0;
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
         }
-        int length = charSequence.length() - 1;
-        if (i > length) {
-            return -1;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        while (!l2g.a(cArr[0], charSequence.charAt(i), false)) {
-            if (i == length) {
-                return -1;
-            }
-            i++;
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
         }
-        return i;
-    }
-
-    public static boolean h(CharSequence charSequence) {
-        charSequence.getClass();
-        for (int i = 0; i < charSequence.length(); i++) {
-            char charAt = charSequence.charAt(i);
-            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
-                return false;
-            }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.groupcall_default_join_as = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return true;
-    }
-
-    public static String i(int i, String str) {
-        CharSequence charSequence;
-        str.getClass();
-        if (i < 0) {
-            no6.j(jl4.p(i, "Desired length ", " is less than zero."));
-            return null;
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.theme_emoticon = inputSerializedData.readString(z);
         }
-        if (i <= str.length()) {
-            charSequence = str.subSequence(0, str.length());
-        } else {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append((CharSequence) str);
-            int length = i - str.length();
-            int i2 = 1;
-            if (1 <= length) {
-                while (true) {
-                    sb.append(' ');
-                    if (i2 == length) {
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            charSequence = sb;
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.requests_pending = inputSerializedData.readInt32(z);
+            this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
         }
-        return charSequence.toString();
-    }
-
-    public static String j(String str, String str2, String str3) {
-        int f = f(0, 6, str, str2);
-        return f == -1 ? str3 : str.substring(str2.length() + f, str.length());
     }
 }

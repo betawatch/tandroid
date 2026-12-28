@@ -1,106 +1,27 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class a3a {
+    public static final a3a a;
+    public static final a3a b;
+    public static final /* synthetic */ a3a[] c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class a3a extends y2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
-
-    public a3a(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i < 0) {
-            pfa.p(uwb.i(i, "ring buffer filled size should not be negative but it is "));
-            throw null;
-        }
-        if (i <= objArr.length) {
-            this.b = objArr.length;
-            this.d = i;
-        } else {
-            StringBuilder l = uwb.l(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            l.append(objArr.length);
-            throw new IllegalArgumentException(l.toString().toString());
-        }
+    static {
+        a3a a3aVar = new a3a("LINE", 0);
+        a = a3aVar;
+        a3a a3aVar2 = new a3a("TAB", 1);
+        b = a3aVar2;
+        c = new a3a[]{a3aVar, a3aVar2};
     }
 
-    @Override // y2
-    public final int c() {
-        return this.d;
+    public static a3a valueOf(String str) {
+        return (a3a) Enum.valueOf(a3a.class, str);
     }
 
-    public final void g() {
-        if (20 > this.d) {
-            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
-        }
-        int i = this.c;
-        int i2 = this.b;
-        int i3 = (i + 20) % i2;
-        Object[] objArr = this.a;
-        if (i > i3) {
-            Arrays.fill(objArr, i, i2, (Object) null);
-            Arrays.fill(objArr, 0, i3, (Object) null);
-        } else {
-            Arrays.fill(objArr, i, i3, (Object) null);
-        }
-        this.c = i3;
-        this.d -= 20;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i < 0 || i >= i2) {
-            av3.f(w50.h(i, i2, "index: ", ", size: "));
-            return null;
-        }
-        return this.a[(this.c + i) % this.b];
-    }
-
-    @Override // y2, java.util.List, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return new z2a(this);
-    }
-
-    @Override // y2, java.util.List, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
-
-    @Override // y2, java.util.List, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(new Object[c()]);
+    public static a3a[] values() {
+        return (a3a[]) c.clone();
     }
 }

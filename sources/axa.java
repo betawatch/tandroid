@@ -1,80 +1,108 @@
 // default package
 
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class axa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t0b b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ TLObject f;
+public final class axa extends Drawable implements Drawable.Callback {
+    public final uo a;
+    public final Paint b;
 
-    public /* synthetic */ axa(t0b t0bVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = t0bVar;
-        this.c = tL_error;
-        this.d = i;
-        this.e = i2;
-        this.f = tLObject;
+    public axa() {
+        uo uoVar = new uo(false, true, true);
+        this.a = uoVar;
+        uoVar.setCallback(this);
+        uoVar.n(0.3f, 165L, h63.h);
+        uoVar.b = 1;
+        uoVar.x(nm.o());
+        uoVar.w(nm.M(10.0f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = uoVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(nm.O(0.6f));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                t0b t0bVar = this.b;
-                q28.f(t0bVar.k1.getCurrentAccount()).d(new axa(t0bVar, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                t0b t0bVar2 = this.b;
-                i0b[] i0bVarArr = t0bVar2.i1;
-                if (this.c == null) {
-                    int i = this.e;
-                    i0b i0bVar = i0bVarArr[i];
-                    if (this.d == i0bVar.p) {
-                        amc amcVar = (amc) this.f;
-                        i0bVar.e.clear();
-                        int size = amcVar.positions.size();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < size; i3++) {
-                            l6c l6cVar = amcVar.positions.get(i3);
-                            int i4 = l6cVar.date;
-                            if (i4 != 0) {
-                                tza tzaVar = new tza();
-                                tzaVar.c = i4;
-                                tzaVar.d = l6cVar.msg_id;
-                                tzaVar.b = l6cVar.offset;
-                                tzaVar.a = oo6.e0(i4, true);
-                                i0bVarArr[i].e.add(tzaVar);
-                            }
-                        }
-                        Collections.sort(i0bVarArr[i].e, new sea((byte) 7));
-                        i0b i0bVar2 = i0bVarArr[i];
-                        i0bVar2.f[0] = amcVar.count;
-                        i0bVar2.h = true;
-                        if (!i0bVar2.e.isEmpty()) {
-                            while (true) {
-                                pza[] pzaVarArr = t0bVar2.b0;
-                                if (i2 < pzaVarArr.length) {
-                                    pza pzaVar = pzaVarArr[i2];
-                                    if (pzaVar.y == i) {
-                                        pzaVar.b = true;
-                                        t0bVar2.H1(pzaVar, true);
-                                    }
-                                    i2++;
-                                }
-                            }
-                        }
-                        t0bVar2.n.f();
-                        break;
-                    }
-                }
-                break;
+    public static String a(float f) {
+        float round = Math.round(f * 10.0f) / 10.0f;
+        long j = (long) round;
+        return round == ((float) j) ? String.valueOf(j) : String.valueOf(round);
+    }
+
+    public final void b(boolean z, float f) {
+        String concat = a(f).concat("X");
+        uo uoVar = this.a;
+        if (z && TextUtils.equals(uoVar.i, concat)) {
+            return;
         }
+        uoVar.a();
+        uoVar.t(concat, z, true);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        uo uoVar = this.a;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setStrokeWidth(nm.O(1.6f));
+            RectF rectF = nm.P;
+            rectF.set(((nm.M(24.0f) - uoVar.c()) / 2.0f) - nm.O(3.0f), nm.O(0.2f) + ((nm.M(24.0f) - uoVar.e) / 2.0f), nm.O(3.0f) + ((uoVar.c() + nm.M(24.0f)) / 2.0f), (nm.M(24.0f) + uoVar.e) / 2.0f);
+            canvas.drawRoundRect(rectF, nm.O(3.0f), nm.O(3.0f), paint);
+        }
+        uoVar.a.setStrokeWidth(nm.O(0.3f));
+        uoVar.setBounds(0, (int) ((nm.M(24.0f) - uoVar.e) / 2.0f), nm.M(24.0f), (int) ((nm.M(24.0f) + uoVar.e) / 2.0f));
+        uoVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.C = i;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,17 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ye3 {
-    public final long a;
-    public final long b;
-    public long c;
-    public int d;
+public final /* synthetic */ class ye3 implements qnb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ye3(int i, long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = i;
+    public /* synthetic */ ye3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // qnb
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (z57) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    t6a.q(e);
+                    return null;
+                }
+            case 1:
+                return (ve3) obj;
+            case 2:
+                return (af3) obj;
+            case 3:
+                return (gg3) obj;
+            case 4:
+                return (hf3) obj;
+            default:
+                return (xi9) obj;
+        }
     }
 }

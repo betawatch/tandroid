@@ -1,53 +1,103 @@
 // default package
 
-import java.util.Locale;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ld9 implements k58, m58 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qd9 b;
-
-    public /* synthetic */ ld9(qd9 qd9Var, byte b) {
-        this.a = b;
-        this.b = qd9Var;
+public abstract class ld9 {
+    public static void a(dqb dqbVar, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, ja2 ja2Var, Paint.FontMetricsInt fontMetricsInt) {
+        TLRPC.Document document = dqbVar.activate_animation;
+        long j = document.id;
+        nn e = e(document, Long.valueOf(j), fontMetricsInt);
+        linkedHashMap.put(Long.valueOf(j), e);
+        arrayList.add(Long.valueOf(j));
+        SpannableString spannableString = new SpannableString(dqbVar.reaction);
+        spannableString.setSpan(e, 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        if (ja2Var != null) {
+            ja2Var.w(Long.valueOf(j), false);
+        }
     }
 
-    @Override // k58
-    public final String c(int i) {
-        byte b = this.a;
-        qd9 qd9Var = this.b;
-        switch (b) {
-            case 0:
-                return qd9Var.S ? oo6.a0("MilesShort", null, 2131748061, Integer.valueOf(i)) : oo6.a0("KMetersShort", null, 2131748703, Integer.valueOf(i));
-            default:
-                if (!qd9Var.S) {
-                    if (i == 1) {
-                        return oo6.a0("MetersShort", null, 2131748076, 50);
-                    }
-                    if (i > 1) {
+    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, dsc dscVar) {
+        if (dscVar != null) {
+            int i = 0;
+            boolean z = false;
+            while (i < dscVar.reactions.size()) {
+                TLRPC.ReactionCount reactionCount = dscVar.reactions.get(i);
+                if (reaction != null && d(reactionCount.reaction, reaction)) {
+                    int i2 = reactionCount.count - 1;
+                    reactionCount.count = i2;
+                    if (i2 <= 0) {
+                        dscVar.reactions.remove(i);
                         i--;
+                        i++;
                     }
-                    return oo6.a0("MetersShort", null, 2131748076, Integer.valueOf(i * 100));
                 }
-                if (i == 1) {
-                    return oo6.a0("FootsShort", null, 2131750519, Integer.valueOf(q28.Y3));
+                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
+                    reactionCount.count++;
+                    z = true;
                 }
-                if (i > 1) {
-                    i--;
-                }
-                Locale locale = Locale.US;
-                return uwb.i(i, ".");
+                i++;
+            }
+            if (z) {
+                return;
+            }
+            TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
+            tL_reactionCount.count = 1;
+            tL_reactionCount.reaction = reaction2;
+            dscVar.reactions.add(tL_reactionCount);
         }
     }
 
-    @Override // m58
-    public final void f(o58 o58Var, int i) {
-        qd9 qd9Var = this.b;
-        try {
-            qd9Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public static boolean c(TLRPC.Reaction reaction, id9 id9Var) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && id9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, id9Var.f)) {
+            return true;
         }
-        qd9Var.c(true);
+        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
+            return false;
+        }
+        long j = id9Var.g;
+        return j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j;
+    }
+
+    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
+            return true;
+        }
+        return (reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id;
+    }
+
+    public static nn e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
+        nn nnVar;
+        if (document != null) {
+            nnVar = new nn(document.id, 1.0f, fontMetricsInt);
+            nnVar.document = document;
+        } else {
+            nnVar = new nn(l.longValue(), 1.0f, fontMetricsInt);
+        }
+        nnVar.cacheType = cn.f();
+        return nnVar;
+    }
+
+    public static void f(long j, int i, ahd ahdVar) {
+        e R = LaunchActivity.R();
+        if (R == null || ahdVar == null) {
+            return;
+        }
+        gb6 gb6Var = new gb6(21, b6f.w0, R.getResourceProvider(), R.getContext(), R);
+        gb6Var.L2 = i;
+        gb6Var.m1(ahdVar, true);
+        gb6Var.o1(j);
+        gb6Var.K2 = new kd9(R, j);
+        gb6Var.show();
     }
 }

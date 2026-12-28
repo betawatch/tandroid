@@ -1,85 +1,119 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class g41 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ p51 b;
+public class g41 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
 
-    public g41(p51 p51Var, boolean z) {
-        this.b = p51Var;
-        this.a = z;
+    public g41(Context context, wie wieVar) {
+        super(context);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(nm.M(12.0f));
+        textPaint.setTypeface(nm.r1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(aje.u0(aje.qj, wieVar));
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        l41 l41Var;
-        p51 p51Var = this.b;
-        t41 t41Var = p51Var.e;
-        t41Var.removeOnLayoutChangeListener(this);
-        if (p51Var.m) {
-            t41Var.onShow();
-            e eVar = p51Var.g;
-            boolean z = this.a;
-            if (z && (eVar instanceof dne)) {
-                eVar = ((dne) eVar).k0();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
+        float M = nm.M(1.0f);
+        float M2 = nm.M(1.0f);
+        float measuredWidth = getMeasuredWidth() - nm.M(1.0f);
+        float measuredHeight = getMeasuredHeight() - nm.M(1.0f);
+        RectF rectF = this.x;
+        rectF.set(M, M2, measuredWidth, measuredHeight);
+        int i = this.c;
+        TextPaint textPaint = this.s;
+        if (i != ceil) {
+            this.c = ceil;
+            this.d = String.valueOf(Math.max(0, ceil));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
             }
-            FrameLayout frameLayout = p51Var.h;
-            if (eVar == null || (l41Var = eVar.getBulletinDelegate()) == null) {
-                if (frameLayout != null) {
-                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
-                    if (tag instanceof l41) {
-                        l41Var = (l41) tag;
-                    }
-                }
-                l41Var = null;
-            }
-            p51Var.q = l41Var;
-            byte b = 1;
-            if (l41Var == null && eVar != null) {
-                l41Var = new ri0(eVar, b);
-                p51Var.q = l41Var;
-            }
-            a8b a8bVar = p51Var.d;
-            if (a8bVar == null || !a8bVar.f) {
-                p51Var.p = l41Var != null ? l41Var.e(p51Var.a) : 0;
-            }
-            l41 l41Var2 = p51Var.q;
-            if (l41Var2 != null) {
-                l41Var2.g(p51Var);
-            }
-            if (eVar != null) {
-                eVar.setupBulletinGlass(p51Var);
-            }
-            if (wp7.g1().getBoolean("view_animations", true) && !p51Var.t) {
-                if (t41Var != null && p51Var.r == null) {
-                    p51Var.r = t41Var.createTransition();
-                }
-                t41Var.transitionRunningEnter = true;
-                t41Var.delegate = p51Var.q;
-                t41Var.invalidate();
-                s41 s41Var = p51Var.r;
-                Objects.requireNonNull(t41Var);
-                s41Var.d(t41Var, new d41(t41Var, (byte) 1), new lu0(this, (byte) 13), new g82((byte) 2, this, z));
-                return;
-            }
-            l41 l41Var3 = p51Var.q;
-            t41Var.delegate = l41Var3;
-            if (l41Var3 != null && !z) {
-                l41Var3.b(t41Var.getHeight());
-            }
-            p51Var.l();
-            t41Var.onEnterTransitionStart();
-            t41Var.onEnterTransitionEnd();
-            if (p51Var.v) {
-                p51Var.i(true);
+            this.e = (int) Math.ceil(textPaint.measureText(r2));
+            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
+            } else {
+                invalidate();
             }
         }
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((nm.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - nm.M(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
+            }
+        }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), g59.d(1.0f, this.r, nm.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - nm.M(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

@@ -1,54 +1,38 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class r38 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class r38 extends TextView {
+    public final /* synthetic */ s38 a;
 
-    public r38(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r38(s38 s38Var, Context context, int i) {
+        super(context);
+        this.a = s38Var;
     }
 
-    public final void a(zw5 zw5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        xw5 xw5Var = (xw5) zw5Var;
-        xw5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(zw5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            xw5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        s38 s38Var = this.a;
+        if (s38Var.e.getAdapter() instanceof o44) {
+            ((o44) s38Var.e.getAdapter()).getClass();
         }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return w50.k(sb, this.c, "]");
+    @Override // android.widget.TextView, android.view.View
+    public final void setSelected(boolean z) {
+        super.setSelected(z);
+        Drawable background = getBackground();
+        s38 s38Var = this.a;
+        if (background != null) {
+            aje.G1(background, s38Var.b(z ? 0.1f : 0.05f), true);
+        }
+        setTextColor(s38Var.b(z ? 0.8f : 0.6f));
     }
 }

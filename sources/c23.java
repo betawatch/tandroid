@@ -1,83 +1,79 @@
 // default package
 
 import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import java.lang.Thread;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c23 implements v05 {
-    public final /* synthetic */ byte a;
+public final class c23 implements Thread.UncaughtExceptionHandler {
+    public final yu9 a;
+    public final wd1 b;
+    public final Thread.UncaughtExceptionHandler c;
+    public final v03 d;
+    public final AtomicBoolean e = new AtomicBoolean(false);
 
-    public /* synthetic */ c23(ur5 ur5Var) {
-        this.a = (byte) 2;
+    public c23(yu9 yu9Var, wd1 wd1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, v03 v03Var) {
+        this.a = yu9Var;
+        this.b = wd1Var;
+        this.c = uncaughtExceptionHandler;
+        this.d = v03Var;
     }
 
-    @Override // v05
-    public final Object invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                z13 z13Var = (z13) obj;
-                if (z13Var instanceof e23) {
-                    return (e23) z13Var;
-                }
-                return null;
-            case 1:
-                o23 o23Var = (o23) obj;
-                o23Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", o23Var);
-                return yn2.e;
-            default:
-                yw7 yw7Var = (yw7) obj;
-                Map a = yw7Var.a();
-                LinkedHashMap linkedHashMap = yw7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            xz8 xz8Var = (xz8) entry.getKey();
-                            Set set = (Set) entry.getValue();
-                            String c = ur5.c(System.currentTimeMillis());
-                            if (set.contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    yw7Var.c(xz8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    no6.i(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                xz8Var.getClass();
-                                yw7Var.b();
-                                linkedHashMap.remove(xz8Var);
-                            }
-                        }
-                    } else {
-                        xz8 xz8Var2 = ur5.c;
-                        if (j == 0) {
-                            xz8Var2.getClass();
-                            yw7Var.b();
-                            linkedHashMap.remove(xz8Var2);
-                        } else {
-                            yw7Var.c(xz8Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+    public final boolean a(Thread thread, Throwable th) {
+        if (thread == null) {
+            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
+            return false;
         }
+        if (th == null) {
+            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
+            return false;
+        }
+        if (!this.d.b()) {
+            return true;
+        }
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
+        }
+        return false;
     }
 
-    public /* synthetic */ c23(byte b) {
-        this.a = b;
+    @Override // java.lang.Thread.UncaughtExceptionHandler
+    public final void uncaughtException(Thread thread, Throwable th) {
+        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
+        AtomicBoolean atomicBoolean = this.e;
+        atomicBoolean.set(true);
+        try {
+            try {
+                if (a(thread, th)) {
+                    this.a.U0(this.b, thread, th);
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
+                }
+            } catch (Exception e) {
+                k1i k1iVar = k1i.d;
+                if (k1iVar.f(6)) {
+                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
+                }
+                if (uncaughtExceptionHandler != null) {
+                    k1iVar.h("Completed exception processing. Invoking default exception handler.");
+                } else {
+                    k1iVar.h("Completed exception processing, but no default exception handler.");
+                }
+            }
+        } finally {
+            if (uncaughtExceptionHandler != null) {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
+                }
+                uncaughtExceptionHandler.uncaughtException(thread, th);
+            } else {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
+                }
+                System.exit(1);
+            }
+            atomicBoolean.set(false);
+        }
     }
 }

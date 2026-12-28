@@ -1,41 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l32 extends FrameLayout {
-    private final Path a;
-    public final s63 b;
+public final /* synthetic */ class l32 implements ew3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    public l32(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new s63((byte) 13);
+    public /* synthetic */ l32(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float M = an.M(20.0f);
-        RectF rectF = an.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, q28.d4, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), an.M(6.0f) + getPaddingTop());
-        s63 s63Var = this.b;
-        s63Var.l(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - an.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        s63Var.l(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    @Override // ew3
+    public final void a(xxa xxaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        float f3 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                o32 o32Var = (o32) obj;
+                o32Var.w = null;
+                if (!z) {
+                    o32Var.f = f3;
+                    o32Var.c();
+                    break;
+                } else {
+                    o32Var.h = f3;
+                    break;
+                }
+            case 1:
+                jz9 jz9Var = (jz9) obj;
+                kz9 kz9Var = jz9Var.S;
+                if (kz9Var.o0 == xxaVar) {
+                    kz9Var.o0 = null;
+                    if (!z) {
+                        jz9Var.k(f3);
+                        break;
+                    }
+                }
+                break;
+            default:
+                xjb xjbVar = (xjb) obj;
+                if (!z) {
+                    xjbVar.Q0.setTranslationY(f3);
+                    xjbVar.Q0.O = false;
+                    xjbVar.s2 = null;
+                    xjbVar.t2 = null;
+                    break;
+                }
+                break;
+        }
     }
 }

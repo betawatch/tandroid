@@ -1,18 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public class iu2 {
-    public static final /* synthetic */ long b = cz.a.objectFieldOffset(iu2.class.getDeclaredField("_handled$volatile"));
-    private volatile /* synthetic */ int _handled$volatile;
-    public final Throwable a;
-
-    public iu2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
-    }
-
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class iu2 extends yo6 {
     public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
+        return this.a + "=" + f();
     }
 }

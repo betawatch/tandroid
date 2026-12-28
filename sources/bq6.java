@@ -1,46 +1,59 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bq6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jq6 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bq6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final /* synthetic */ dq6 f;
 
-    public /* synthetic */ bq6(jq6 jq6Var, byte b) {
-        this.a = b;
-        this.b = jq6Var;
+    public bq6(dq6 dq6Var, int i, boolean z) {
+        this.f = dq6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(nm.O(11.0f));
+        textPaint.setTypeface(nm.o());
+        this.e = Math.max(nm.M(7.333f), textPaint.measureText(valueOf)) + nm.M(10.0f);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        jq6 jq6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    jq6Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            case 1:
-                if (tL_error == null) {
-                    jq6Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            default:
-                if (!(tLObject instanceof mjc)) {
-                    jq6Var.getClass();
-                    break;
-                } else {
-                    mjc mjcVar = (mjc) tLObject;
-                    jq6Var.getMessagesController().d4(mjcVar.pts, -1, mjcVar.pts_count);
-                    break;
-                }
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + nm.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + nm.M(1.0f);
+        float M3 = nm.M(17.333f) / 2.0f;
+        int i6 = this.b ? aje.xi : aje.O9;
+        dq6 dq6Var = this.f;
+        int themedColor = dq6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = dq6Var.getThemedColor(aje.m8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = nm.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float B = du2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, B, textPaint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(nm.M(5.0f) + this.e);
     }
 }

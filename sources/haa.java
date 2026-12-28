@@ -1,45 +1,77 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class haa extends c6 {
+    public final /* synthetic */ r7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ iaa c;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class haa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jaa b;
-
-    public /* synthetic */ haa(jaa jaaVar, byte b) {
-        this.a = b;
-        this.b = jaaVar;
+    public haa(iaa iaaVar, r7 r7Var, long j) {
+        this.c = iaaVar;
+        this.a = r7Var;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jaa jaaVar = this.b;
-        switch (b) {
-            case 0:
-                jaaVar.o = false;
-                jaaVar.l = false;
-                break;
-            case 1:
-                jaaVar.o = false;
-                break;
-            case 2:
-                jaaVar.k();
-                break;
-            case 3:
-                jaaVar.g(false);
-                break;
-            default:
-                if (!jaaVar.o) {
-                    jaaVar.o = true;
-                    ArrayList arrayList = new ArrayList(jaaVar.j);
-                    ms7 b0 = ms7.b0(jaaVar.a);
-                    b0.a.b(new dg9((Object) jaaVar, (Object) b0, (Object) arrayList, (byte) 18));
-                    break;
-                }
-                break;
+    @Override // c6
+    public final void b(int i) {
+        a8 a8Var;
+        a8 a8Var2;
+        iaa iaaVar = this.c;
+        f5b f5bVar = iaaVar.S1;
+        if (i != 1) {
+            if (i == -1) {
+                iaaVar.dismiss();
+                return;
+            }
+            return;
         }
+        g16 g16Var = iaaVar.X1;
+        if (g16Var != null) {
+            g16Var.v();
+        }
+        g16 I = g16.I(iaaVar.c, iaaVar.K0, this.a);
+        iaaVar.X1 = I;
+        long e = b6f.h(iaaVar.a).e();
+        long j = this.b;
+        boolean w = j == e ? true : j >= 0 ? false : pe2.w(5, gj7.w1(iaaVar.a).O0(Long.valueOf(-j)));
+        a8 a8Var3 = new a8(0, I.d, I.e, false, false);
+        I.c(a8Var3);
+        I.k();
+        a8 g = I.g();
+        g.setText(ki6.M0(2131750073, null));
+        a8 g2 = I.g();
+        g2.setText(ki6.M0(2131750077, null));
+        a8 g3 = I.g();
+        g3.setText(ki6.M0(2131750072, null));
+        a8 g4 = I.g();
+        g4.setText(ki6.M0(2131750074, null));
+        if (w) {
+            I.k();
+            a8 g5 = I.g();
+            g5.setText(ki6.M0(2131750079, null));
+            a8 g6 = I.g();
+            g6.setText(ki6.M0(2131750078, null));
+            a8Var2 = g6;
+            a8Var = g5;
+        } else {
+            a8Var = null;
+            a8Var2 = null;
+        }
+        gaa gaaVar = new gaa(this, a8Var3, g, g2, g3, g4, w, a8Var, a8Var2);
+        gaaVar.run();
+        a8Var3.setOnClickListener(new zx8(this, gaaVar, (byte) 11));
+        t29.l(g, f5bVar, gaaVar, 1);
+        t29.l(g2, f5bVar, gaaVar, 2);
+        t29.l(g3, f5bVar, gaaVar, 4);
+        t29.l(g4, f5bVar, gaaVar, 8);
+        if (w) {
+            t29.l(a8Var, f5bVar, gaaVar, 256);
+            t29.l(a8Var2, f5bVar, gaaVar, 512);
+        }
+        I.q0 = true;
+        I.Q = false;
+        I.s = (short) 0;
+        I.c0();
     }
 }

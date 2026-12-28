@@ -1,22 +1,17 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class l21 {
-    public final long a;
-    public final int b;
-    public final byte[] c;
-    public final int d;
-    public final int e;
-    public final ArrayList f = new ArrayList();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l21 extends n21 {
+    @Override // n21
+    public final int b() {
+        return -47814;
+    }
 
-    public l21(long j, int i, byte[] bArr, int i2, int i3) {
-        this.a = j;
-        this.b = i;
-        this.c = bArr;
-        this.d = i2;
-        this.e = i3;
+    @Override // n21
+    public final int d() {
+        return R.raw.photo_pen;
     }
 }

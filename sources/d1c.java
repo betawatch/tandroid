@@ -1,32 +1,48 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class d1c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public TL_account.TL_birthday birthday;
-    public long contact_id;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class d1c extends TLObject {
+    public String about;
+    public int active_date;
+    public float amplitude;
+    public boolean can_self_unmute;
+    public int date;
+    public int flags;
+    public int hasCameraFrame;
+    public int hasPresentationFrame;
+    public boolean hasVoice;
+    public boolean hasVoiceDelayed;
+    public boolean just_joined;
+    public long lastActiveDate;
+    public long lastRaiseHandDate;
+    public long lastSpeakTime;
+    public int lastTypingDate;
+    public long lastVisibleDate;
+    public long lastVoiceUpdateTime;
+    public boolean left;
+    public boolean min;
+    public boolean muted;
+    public boolean muted_by_you;
+    public long paid_stars_total;
+    public cic peer;
+    public e1c presentation;
+    public String presentationEndpoint;
+    public long raise_hand_rating;
+    public boolean self;
+    public int source;
+    public boolean versioned;
+    public e1c video;
+    public String videoEndpoint;
+    public int videoIndex;
+    public boolean video_joined;
+    public int volume;
+    public boolean volume_by_admin;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "contactBirthday";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.contact_id = inputSerializedData.readInt64(z);
-        this.birthday = TL_account.TL_birthday.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(496600883);
-        outputSerializedData.writeInt64(this.contact_id);
-        this.birthday.serializeToStream(outputSerializedData);
+    public static d1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (d1c) TLObject.TLdeserialize("GroupCallParticipant", i != -341428482 ? i != 708691884 ? null : new g1c() : new h1c(), inputSerializedData, i, z);
     }
 }

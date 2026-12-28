@@ -1,38 +1,36 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class f21 {
-    public final long a;
-    public int b;
-    public d21 c;
-    public d21 d;
-    public int e;
-    public long f;
-    public boolean g;
-    public byte[] h;
-    public int i;
-    public int j;
-    public final LinkedHashMap k = new LinkedHashMap();
-    public long l;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class f21 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public ovf d;
 
-    public f21(long j) {
-        this.a = j;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        ovf ovfVar = new ovf();
+        this.d = ovfVar;
+        ovfVar.readParams(inputSerializedData, z);
     }
 
-    public final boolean a() {
-        if (this.h == null) {
-            return false;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
         }
-        Iterator it = this.k.values().iterator();
-        while (it.hasNext()) {
-            if (((n21) it.next()).i == null) {
-                return false;
-            }
-        }
-        return true;
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

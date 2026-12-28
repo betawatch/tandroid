@@ -1,39 +1,29 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class lc0 extends ge4 {
-    public final byte[] a;
-    public final byte[] b;
+public final class lc0 {
+    public final Integer a;
 
-    public lc0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public lc0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ge4) {
-            ge4 ge4Var = (ge4) obj;
-            boolean z = ge4Var instanceof lc0;
-            if (Arrays.equals(this.a, ((lc0) ge4Var).a)) {
-                if (Arrays.equals(this.b, ((lc0) ge4Var).b)) {
-                    return true;
-                }
-            }
+        if (obj instanceof lc0) {
+            return this.a.equals(((lc0) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        return "ProductData{productId=" + this.a + "}";
     }
 }

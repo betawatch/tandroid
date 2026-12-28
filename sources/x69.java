@@ -1,21 +1,35 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class x69 extends gia {
-    public final /* synthetic */ ProfileActivity e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x69 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x69(ProfileActivity profileActivity, w69 w69Var) {
-        super(w69Var);
-        this.e = profileActivity;
+    public /* synthetic */ x69(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
-    @Override // gia, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.f6 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.lambda$processRemoteMessage$6(str2, str, j);
+                break;
+            default:
+                PushListenerController.lambda$processRemoteMessage$7(str2, str, j);
+                break;
+        }
     }
 }

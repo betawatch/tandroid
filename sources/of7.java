@@ -1,154 +1,140 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class of7 implements Menu {
-    public final w66 a;
-    public final ux0 b;
-    public final Runnable c;
-    public final pi0 d;
+public final /* synthetic */ class of7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ gj7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ int g;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int i;
+    public final /* synthetic */ int j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ int l;
+    public final /* synthetic */ int m;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ long o;
+    public final /* synthetic */ int p;
+    public final /* synthetic */ boolean q;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ boolean t;
 
-    public of7(w66 w66Var, n04 n04Var) {
-        Objects.requireNonNull(n04Var);
-        ux0 ux0Var = new ux0(n04Var, (byte) 1);
-        Runnable onPremiumMenuLockClickListener = n04Var.getOnPremiumMenuLockClickListener();
-        pi0 pi0Var = new pi0(n04Var, (byte) 4);
-        this.a = w66Var;
-        this.b = ux0Var;
-        this.c = onPremiumMenuLockClickListener;
-        this.d = pi0Var;
+    public /* synthetic */ of7(gj7 gj7Var, int i, int i2, long j, long j2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
+        this.b = gj7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
     }
 
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        if (i2 != R.id.menu_quote || ((Boolean) this.d.run()).booleanValue()) {
-            Runnable runnable = this.c;
-            if ((i2 != R.id.menu_regular || runnable == null) && (runnable == null || !av4.r.contains(Integer.valueOf(i2)) || !wp7.w1(aee.w0).T3())) {
-                e53 e53Var = new e53(this, i2, (byte) 25);
-                w66 w66Var = this.a;
-                w66Var.b(0, charSequence, e53Var, false);
-                if (runnable != null && av4.r.contains(Integer.valueOf(i2))) {
-                    w66Var.P(runnable);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        switch (this.a) {
+            case 0:
+                gj7 gj7Var = this.b;
+                long j = this.e;
+                long j2 = this.f;
+                int i2 = this.c;
+                int i3 = this.d;
+                int i4 = this.g;
+                int i5 = this.h;
+                int i6 = this.i;
+                int i7 = this.j;
+                int i8 = this.k;
+                int i9 = this.l;
+                int i10 = this.m;
+                int i11 = this.n;
+                long j3 = this.o;
+                int i12 = this.p;
+                boolean z = this.q;
+                int i13 = this.r;
+                boolean z2 = this.s;
+                boolean z3 = this.t;
+                if (tLObject == null) {
+                    if (tL_error != null && "SHORTCUT_INVALID".equals(tL_error.text)) {
+                        gj7Var.b4(new rcd(), 0, j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                        break;
+                    }
+                } else {
+                    pcd pcdVar = (pcd) tLObject;
+                    if (!(pcdVar instanceof scd)) {
+                        gj7Var.b4(pcdVar, pcdVar.messages.size(), j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                        break;
+                    }
                 }
-            }
+                break;
+            default:
+                if (tLObject != null) {
+                    pcd pcdVar2 = (pcd) tLObject;
+                    if (!(pcdVar2 instanceof scd)) {
+                        int i14 = this.d;
+                        if (i14 == 0 || pcdVar2.messages.isEmpty()) {
+                            i = this.c;
+                        } else {
+                            i = ((TLRPC.Message) h50.g(1, pcdVar2.messages)).id;
+                            int size = pcdVar2.messages.size() - 1;
+                            while (true) {
+                                if (size >= 0) {
+                                    TLRPC.Message message = pcdVar2.messages.get(size);
+                                    if (message.date > i14) {
+                                        i = message.id;
+                                    } else {
+                                        size--;
+                                    }
+                                }
+                            }
+                        }
+                        this.b.b4(pcdVar2, pcdVar2.messages.size(), this.e, this.f, this.g, i, i14, false, this.h, this.i, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                        break;
+                    }
+                }
+                break;
         }
-        return null;
     }
 
-    @Override // android.view.Menu
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        return 0;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem findItem(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem getItem(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final boolean hasVisibleItems() {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final boolean performIdentifierAction(int i, int i2) {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return false;
-    }
-
-    @Override // android.view.Menu
-    public final int size() {
-        return 0;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final void clear() {
-    }
-
-    @Override // android.view.Menu
-    public final void close() {
-    }
-
-    @Override // android.view.Menu
-    public final void removeGroup(int i) {
-    }
-
-    @Override // android.view.Menu
-    public final void removeItem(int i) {
-    }
-
-    @Override // android.view.Menu
-    public final void setQwertyMode(boolean z) {
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupEnabled(int i, boolean z) {
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupVisible(int i, boolean z) {
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(CharSequence charSequence) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i) {
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        add(i, i2, i3, oo6.M0(i4, null));
-        return null;
+    public /* synthetic */ of7(gj7 gj7Var, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
+        this.b = gj7Var;
+        this.e = j;
+        this.f = j2;
+        this.c = i;
+        this.d = i2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
     }
 }

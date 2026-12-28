@@ -1,142 +1,164 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class uv9 implements iw9 {
-    public final /* synthetic */ xv9 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class uv9 extends ei0 {
+    public final vv9 h;
+    public final fg0 i;
+    public final tx9 j;
+    public final l01[] k;
+    public final float[] l;
+    public final float[] m;
+    public final float[] n;
+    public int o;
+    public int p;
+    public int q;
 
-    public uv9(xv9 xv9Var) {
-        this.a = xv9Var;
-    }
-
-    @Override // iw9
-    public final void G(jw9 jw9Var, int i, int i2) {
-        dy9 dy9Var;
-        hod textSelectionHelper;
-        xv9 xv9Var = this.a;
-        if (xv9Var.n || i == i2 || (dy9Var = xv9Var.h) == null || (textSelectionHelper = dy9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (textSelectionHelper.w() && textSelectionHelper.W == xv9Var) {
-            return;
-        }
-        xv9Var.post(new z11((Object) this, (Object) jw9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
-    }
-
-    @Override // iw9
-    public final void H1(jw9 jw9Var) {
-        jn0 jn0Var;
-        uy9 uy9Var;
-        ArrayList arrayList;
-        int indexOf;
-        xv9 xv9Var = this.a;
-        dy9 dy9Var = xv9Var.h;
-        if (dy9Var == null || (jn0Var = xv9Var.f) == null || (indexOf = (arrayList = (uy9Var = dy9Var.a).w3).indexOf(jn0Var)) < 0) {
-            return;
-        }
-        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) jn0Var.b;
-        if (!pageblockdetails.open) {
-            pageblockdetails.open = true;
-            uy9Var.j3.O(true);
-        }
-        int i = indexOf + 1;
-        if (i >= arrayList.size() || ((jn0) arrayList.get(i)).i || uy9.C3((jn0) arrayList.get(i))) {
-            return;
-        }
-        uy9Var.post(new qx9(uy9Var, (jn0) arrayList.get(i), (byte) 25));
-    }
-
-    @Override // iw9
-    public final boolean M(jw9 jw9Var) {
-        return false;
-    }
-
-    @Override // iw9
-    public final boolean Q1(boolean z) {
-        return false;
-    }
-
-    @Override // iw9
-    public final void Z0(CharSequence charSequence) {
-        dy9 dy9Var = this.a.h;
-        if (dy9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
-        }
-        dy9Var.a.D4(charSequence.toString());
-    }
-
-    @Override // iw9
-    public final void e(jw9 jw9Var) {
-        dy9 dy9Var = this.a.h;
-        if (dy9Var != null) {
-            uy9 uy9Var = dy9Var.a;
-            uy9Var.r4(jw9Var);
-            uy9Var.s3.Y(jw9Var, true);
+    public uv9(vv9 vv9Var) {
+        super(1, false);
+        this.j = new tx9();
+        this.k = new l01[]{new l01((byte) 4), new l01((byte) 4)};
+        this.l = new float[4];
+        this.m = new float[4];
+        this.n = new float[3];
+        this.h = vv9Var;
+        try {
+            fg0 fg0Var = new fg0("attribute vec4 aPosition;\nuniform vec4 uWindow;\nvarying vec2 vLocal;\nvoid main() {\n  vLocal = aPosition.xy;\n  vec2 p = uWindow.xy + aPosition.xy * uWindow.z;\n  gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);\n}\n", "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D uTexSampler;\nuniform sampler2D uRadii;\nuniform vec4 uSource;\nuniform float uAlpha;\nuniform float uEdge;\nuniform float uRim;\nuniform float uShadow;\nvarying vec2 vLocal;\nfloat shapeSample(float k) {\n  vec2 rg = texture2D(uRadii, vec2((k + 0.5) / 512.0, 0.5)).rg;\n  return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(vec2 p) {\n  float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n  float x = u * 512.0 - 0.5;\n  float i = floor(x);\n  float f = x - i;\n  float r0 = shapeSample(i - 1.0), r1 = shapeSample(i), r2 = shapeSample(i + 1.0), r3 = shapeSample(i + 2.0);\n  return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n  vec2 p = vLocal * 2.0 - 1.0;\n  float d = length(p);\n  if (uShadow > 0.0) {\n    float s = 1.0 - smoothstep(0.55, 1.0, d);\n    gl_FragColor = vec4(0.0, 0.0, 0.0, s * s * uShadow);\n    return;\n  }\n  float q = d / max(shapeRadius(p), 1e-3);\n  float a = (1.0 - smoothstep(1.0 - uEdge, 1.0, q)) * uAlpha;\n  if (a <= 0.0) discard;\n  vec2 frame = uSource.xy + vLocal * uSource.zw;\n  vec3 color = texture2D(uTexSampler, vec2(frame.x, 1.0 - frame.y)).rgb;\n  float rim = smoothstep(1.0 - uEdge * 3.5, 1.0 - uEdge, q) * (1.0 - smoothstep(1.0 - uEdge, 1.0, q));\n  color = mix(color, vec3(1.0), rim * uRim);\n  gl_FragColor = vec4(color * a, a);\n}\n");
+            this.i = fg0Var;
+            fg0Var.f("aPosition", new float[]{0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f});
+        } catch (o55 e) {
+            throw new laf(e);
         }
     }
 
-    @Override // iw9
-    public final boolean p() {
-        xv9 xv9Var = this.a;
-        dy9 dy9Var = xv9Var.h;
-        if (dy9Var == null || xv9Var.f == null) {
-            return false;
+    @Override // ei0
+    public final vua a(int i, int i2) {
+        this.o = i;
+        this.p = i2;
+        float f = this.h.a.f;
+        int min = Math.min(i, i2);
+        if (f < 1.0f) {
+            min = Math.min(min, Math.max(16, ((int) Math.ceil((min * f) / 16.0f)) << 4));
         }
-        return dy9Var.a.e5();
+        this.q = Math.min(1280, min);
+        int i3 = this.q;
+        return new vua(i3, i3);
     }
 
-    @Override // iw9
-    public final boolean v0(jw9 jw9Var) {
-        xv9 xv9Var = this.a;
-        if (xv9Var.h == null || xv9Var.f == null || jw9Var.length() != 0) {
-            return false;
+    @Override // ei0
+    public final void h(int i, long j) {
+        long j2 = j / 1000;
+        long j3 = this.h.b;
+        if (j3 > 0) {
+            j2 %= j3;
         }
-        xv9Var.h.a(xv9Var.f);
-        return true;
-    }
-
-    @Override // iw9
-    public final void w0() {
-        jn0 jn0Var;
-        xv9 xv9Var = this.a;
-        dy9 dy9Var = xv9Var.h;
-        if (dy9Var == null || (jn0Var = xv9Var.f) == null) {
-            return;
-        }
-        dy9Var.a(jn0Var);
-    }
-
-    @Override // iw9
-    public final void y1(Editable editable) {
-        xv9 xv9Var = this.a;
-        jn0 jn0Var = xv9Var.f;
-        if (jn0Var != null) {
-            jn0Var.s = true;
-            jn0Var.r = xv9Var.d.u2;
-        }
-        if (jn0Var != null) {
-            TL_iv.PageBlock pageBlock = jn0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) pageBlock).title = s2a.f(editable);
+        this.h.a.e(Math.max(0L, j2), this.j);
+        try {
+            float f = 0.0f;
+            if (this.h.c) {
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+                GLES20.glClear(TLObject.FLAG_14);
             }
+            GLES20.glUseProgram(this.i.a);
+            ncg.d();
+            this.i.j(i, 0, "uTexSampler");
+            int i2 = 3042;
+            GLES20.glEnable(3042);
+            int i3 = 1;
+            GLES20.glBlendFunc(1, 771);
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                tx9 tx9Var = this.j;
+                if (i4 >= tx9Var.e) {
+                    GLES20.glDisable(i2);
+                    ncg.d();
+                    return;
+                }
+                int i7 = tx9Var.c[i4];
+                sx9 sx9Var = tx9Var.b[i7];
+                float f2 = tx9Var.d[i4];
+                int i8 = i2;
+                int i9 = i3;
+                if ((i7 == 0 ? i6 : i5) == 0 && sx9Var.i > f) {
+                    float f3 = sx9Var.g / 2.0f;
+                    float f4 = 1.1f * f3;
+                    float[] fArr = this.l;
+                    fArr[0] = sx9Var.e - f4;
+                    fArr[i9] = ((f3 * 0.06f) + sx9Var.f) - f4;
+                    fArr[2] = f4 * 2.0f;
+                    this.i.h("uWindow", fArr);
+                    this.i.g("uShadow", sx9Var.i * 0.24f * f2);
+                    this.i.b();
+                    GLES20.glDrawArrays(5, 0, 4);
+                }
+                if (i7 == 0) {
+                    i6 = i9;
+                } else {
+                    i5 = i9;
+                }
+                f = 0.0f;
+                this.i.g("uShadow", 0.0f);
+                this.i.j(this.k[i7].r(sx9Var.h), i9, "uRadii");
+                float[] fArr2 = this.l;
+                float f5 = sx9Var.e;
+                float f6 = sx9Var.g;
+                float f7 = f6 / 2.0f;
+                fArr2[0] = f5 - f7;
+                fArr2[1] = sx9Var.f - f7;
+                fArr2[2] = f6;
+                this.i.h("uWindow", fArr2);
+                float[] fArr3 = this.m;
+                float f8 = this.o;
+                float f9 = this.p;
+                float[] fArr4 = this.n;
+                sx9Var.a(f8, f9, fArr4);
+                float f10 = fArr4[0];
+                float f11 = this.o;
+                fArr3[0] = f10 / f11;
+                float f12 = fArr4[1];
+                float f13 = this.p;
+                fArr3[1] = f12 / f13;
+                fArr3[2] = fArr4[2] / f11;
+                fArr3[3] = fArr4[2] / f13;
+                this.i.h("uSource", this.m);
+                this.i.g("uAlpha", f2);
+                this.i.g("uEdge", Math.max(0.004f, 1.5f / Math.max(1.0f, (sx9Var.g * this.q) / 2.0f)));
+                this.i.g("uRim", sx9Var.i * 0.17f);
+                this.i.b();
+                GLES20.glDrawArrays(5, 0, 4);
+                i4++;
+                i2 = i8;
+                i3 = 1;
+            }
+        } catch (o55 e) {
+            throw new laf(e, j);
         }
-        dy9 dy9Var = xv9Var.h;
-        if (dy9Var == null || xv9Var.f == null) {
-            return;
-        }
-        uy9 uy9Var = dy9Var.a;
-        jx9 jx9Var = uy9Var.U3;
-        if (jx9Var != null) {
-            jx9Var.g();
-        }
-        uy9Var.s3.onContentChanged();
     }
 
-    @Override // iw9
-    public final void v(int i, int i2) {
+    @Override // l55
+    public final void release() {
+        try {
+            this.a.b();
+            try {
+                this.i.c();
+                for (l01 l01Var : this.k) {
+                    int i = l01Var.c;
+                    if (i != 0) {
+                        GLES20.glDeleteTextures(1, new int[]{i}, 0);
+                        l01Var.c = 0;
+                    }
+                    l01Var.b = false;
+                }
+            } catch (o55 e) {
+                throw new laf(e);
+            }
+        } catch (o55 e2) {
+            throw new laf(e2);
+        }
     }
 }

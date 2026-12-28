@@ -1,98 +1,77 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.ui.l;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* loaded from: classes.dex */
-public abstract class su extends iyf {
-    public static boolean a(Object[] objArr, Object obj) {
-        int i;
-        objArr.getClass();
-        if (obj == null) {
-            int length = objArr.length;
-            i = 0;
-            while (i < length) {
-                if (objArr[i] == null) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class su implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ su(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((l) obj).l0.Q.c(true, f);
+                break;
+            case 1:
+                e31 e31Var = (e31) obj;
+                if (e31Var.a.getTranslationX() == f) {
+                    e31Var.H.b();
                     break;
                 }
-                i++;
-            }
-            i = -1;
-        } else {
-            int length2 = objArr.length;
-            for (int i2 = 0; i2 < length2; i2++) {
-                if (obj.equals(objArr[i2])) {
-                    i = i2;
+                break;
+            case 2:
+                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
+                break;
+            case 3:
+                ((xp7) ((mk4) obj).a).d.k(f);
+                break;
+            case 4:
+                ow8 ow8Var = (ow8) obj;
+                hhf hhfVar = ow8Var.c;
+                int i = hhfVar.x;
+                if (f > 0.0f) {
+                    if (i < 2) {
+                        hhfVar.c(i + 1, true);
+                    }
+                } else if (i > 0) {
+                    hhfVar.c(i - 1, true);
+                }
+                ow8Var.b = false;
+                break;
+            case 5:
+                kz9 kz9Var = ((cz9) obj).a;
+                if (kz9Var.w0 != f) {
+                    kz9Var.w0 = f;
+                    kz9Var.r();
+                    kz9Var.f.requestLayout();
                     break;
                 }
-            }
-            i = -1;
+                break;
+            case 6:
+                wz9 wz9Var = (wz9) obj;
+                wz9Var.i = f;
+                ea4 ea4Var = wz9Var.f;
+                if (ea4Var != null) {
+                    ea4Var.R(f);
+                    break;
+                }
+                break;
+            default:
+                ((jua) ((ti2) obj).c).d.k(f);
+                break;
         }
-        return i >= 0;
-    }
-
-    public static void b(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        iArr.getClass();
-        iArr2.getClass();
-        System.arraycopy(iArr, i2, iArr2, i, i3 - i2);
-    }
-
-    public static void c(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        objArr.getClass();
-        objArr2.getClass();
-        System.arraycopy(objArr, i2, objArr2, i, i3 - i2);
-    }
-
-    public static /* synthetic */ void d(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        if ((i3 & 4) != 0) {
-            i = 0;
-        }
-        c(0, i, i2, objArr, objArr2);
-    }
-
-    public static final void e(int i, int i2, Object[] objArr) {
-        objArr.getClass();
-        Arrays.fill(objArr, i, i2, (Object) null);
-    }
-
-    public static String f(Object[] objArr) {
-        objArr.getClass();
-        StringBuilder sb = new StringBuilder();
-        sb.append((CharSequence) "[");
-        int i = 0;
-        for (Object obj : objArr) {
-            i++;
-            if (i > 1) {
-                sb.append((CharSequence) ",");
-            }
-            zvb.a(sb, obj, null);
-        }
-        sb.append((CharSequence) "]");
-        return sb.toString();
-    }
-
-    public static List g(long[] jArr) {
-        jArr.getClass();
-        int length = jArr.length;
-        if (length == 0) {
-            return r94.a;
-        }
-        int i = 0;
-        if (length == 1) {
-            return bq2.a(Long.valueOf(jArr[0]));
-        }
-        ArrayList arrayList = new ArrayList(jArr.length);
-        int length2 = jArr.length;
-        while (i < length2) {
-            i = vsf.f(i, 1, jArr[i], arrayList);
-        }
-        return arrayList;
-    }
-
-    public static List h(Object[] objArr) {
-        objArr.getClass();
-        int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new iu(objArr)) : bq2.a(objArr[0]) : r94.a;
     }
 }

@@ -1,57 +1,77 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.TextView;
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class k2e implements dn9 {
-    public final /* synthetic */ n2e a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class k2e extends TLMethod {
+    public long effect;
+    public ArrayList<TLRPC.MessageEntity> entities;
+    public int flags;
+    public boolean invert_media;
+    public TLRPC.InputMedia media;
+    public String message;
+    public boolean no_webpage;
+    public p5c peer;
+    public t6c reply_to;
+    public d7c rich_message;
+    public gsc suggested_post;
 
-    public k2e(n2e n2eVar) {
-        this.a = n2eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // dn9
-    public final void e(int i, View view) {
-        n2e n2eVar = this.a;
-        ArrayList arrayList = n2eVar.d;
-        if (((m2e) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -n2eVar.c);
-            bundle.putBoolean("for_select", true);
-            h2e h2eVar = new h2e(bundle);
-            h2eVar.E0 = n2eVar.e;
-            h2eVar.w = new i2e(this);
-            n2eVar.presentFragment(h2eVar);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.saveDraft";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1391484580);
+        int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 64, this.invert_media);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.reply_to != null);
+        this.flags = flag3;
+        ArrayList<TLRPC.MessageEntity> arrayList = this.entities;
+        int flag4 = TLObject.setFlag(flag3, 8, (arrayList == null || arrayList.isEmpty()) ? false : true);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.media != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 256, this.suggested_post != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 512, this.rich_message != null);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to.serializeToStream(outputSerializedData);
         }
-        if (((m2e) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((m2e) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", n2eVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            ob9 ob9Var = new ob9(bundle2, null);
-            ob9Var.s = new j2e(this, tL_forumTopic);
-            n2eVar.presentFragment(ob9Var);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.entities);
         }
-        if (((m2e) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(n2eVar.getParentActivity());
-            String M0 = oo6.M0(2131747478, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = M0;
-            dfVar.X = oo6.M0(2131747479, null);
-            alertDialog$Builder.j(oo6.M0(2131751521, null), new i2e(this));
-            alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-            n2eVar.showDialog(dfVar);
-            TextView textView = (TextView) dfVar.d(-1);
-            if (textView != null) {
-                hrd.X(textView, fqd.k7, null);
-            }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.suggested_post.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.rich_message.serializeToStream(outputSerializedData);
         }
     }
 }

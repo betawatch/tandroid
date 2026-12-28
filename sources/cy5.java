@@ -1,20 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cy5 extends rb5 {
-    @Override // aj0
-    public final hg4[] f() {
-        return xrf.c;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class cy5 extends FrameLayout {
+    public static final /* synthetic */ int e = 0;
+    public xx5 a;
+    public by5 b;
+    public ay5 c;
+    public boolean d;
+
+    public final void a(boolean z) {
+        rs1 rs1Var;
+        if (this.d != z) {
+            this.d = z;
+            ay5 ay5Var = this.c;
+            if (ay5Var == null || (rs1Var = ((yr1) ay5Var).a.e0) == null) {
+                return;
+            }
+            rs1Var.setRoundVideoUiFrameClockActive(z);
+        }
     }
 
-    @Override // aj0
-    public final boolean p() {
-        return true;
+    public abstract View getButtonsLayout();
+
+    public abstract zx5 getCameraContainer();
+
+    public abstract RectF getCameraRect();
+
+    public abstract View getMuteImageView();
+
+    public abstract Paint getPaint();
+
+    public abstract TextureView getTextureView();
+
+    public final void setAnimationCallback(xx5 xx5Var) {
+        this.a = xx5Var;
     }
 
-    @Override // aj0
-    public final boolean x() {
-        return true;
+    public abstract void setInternalPadding(int i);
+
+    public abstract void setIsMessageTransition(boolean z);
+
+    public final void setRecordingUiFrameCallback(ay5 ay5Var) {
+        this.c = ay5Var;
+        if (ay5Var != null) {
+            boolean z = this.d;
+            rs1 rs1Var = ((yr1) ay5Var).a.e0;
+            if (rs1Var != null) {
+                rs1Var.setRoundVideoUiFrameClockActive(z);
+            }
+        }
+    }
+
+    public final void setTrimCallback(by5 by5Var) {
+        this.b = by5Var;
     }
 }

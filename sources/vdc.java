@@ -1,30 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vdc extends p8c {
-    public long gift_id;
-    public TL_stars.TL_StarGiftAuctionUserState user_state;
+public final class vdc extends ibc {
+    public ArrayList<rnc> types;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateStarGiftAuctionUserState";
+        return "messageActionSecureValuesSent";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
-        this.user_state = TL_stars.TL_StarGiftAuctionUserState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.types = Vector.deserializeEnum(inputSerializedData, new dpb((byte) 18), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-598150370);
-        outputSerializedData.writeInt64(this.gift_id);
-        this.user_state.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-648257196);
+        Vector.serializeEnum(outputSerializedData, this.types);
     }
 }

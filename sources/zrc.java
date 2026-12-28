@@ -1,29 +1,23 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zrc extends TLMethod {
-    public TL_account.inputPasskeyCredentialPublicKey credential;
+public abstract class zrc extends TLObject {
+    public boolean blocked;
+    public boolean blocked_my_stories_from;
+    public int date;
+    public TLRPC.Message message;
+    public cic peer_id;
+    public TLRPC.Reaction reaction;
+    public TL_stories.StoryItem story;
+    public long user_id;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (e5c) TLObject.TLdeserialize("passkey", -1738457409 != i ? null : new e5c(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.registerPasskey";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1437867990);
-        this.credential.serializeToStream(outputSerializedData);
+    public static zrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (zrc) TLObject.TLdeserialize("StoryView", i != -1870436597 ? i != -1329730875 ? i != -1116418231 ? null : new csc() : new asc() : new bsc(), inputSerializedData, i, z);
     }
 }

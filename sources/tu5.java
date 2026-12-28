@@ -1,23 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public abstract class tu5 extends ipb {
-    @Override // android.view.View
-    public final void invalidate() {
-        if (su5.c) {
-            su5.b.add(this);
-        } else {
-            super.invalidate();
+import java.util.Set;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class tu5 extends wq {
+    public final nh9 D() {
+        if (this.b == 0) {
+            return nh9.r;
         }
+        return new nh9(this.b, (Object[]) this.c);
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (su5.c) {
-            su5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public final void E(Object obj, Object obj2) {
+        super.x(obj, obj2);
+    }
+
+    public final void F(Set set) {
+        super.y(set);
+    }
+
+    @Override // wq
+    public final hv5 e() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override // wq
+    public final wq x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override // wq
+    public final wq y(Set set) {
+        super.y(set);
+        return this;
     }
 }

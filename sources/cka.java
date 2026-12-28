@@ -1,39 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cka extends FrameLayout {
-    public final bqd a;
-    public final TextView b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class cka extends vy2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ dka b;
+    public int c;
 
-    public cka(Context context, bqd bqdVar) {
-        super(context);
-        this.a = bqdVar;
-        hrd.h(fqd.Y6, bqdVar, this);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        rw2.t(textView, 1, 14.0f);
-        hrd.X(textView, fqd.Z6, bqdVar);
-        textView.setGravity((oo6.a0 ? 5 : 3) | 16);
-        addView(textView, hyg.d(-1, -1.0f, (oo6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cka(dka dkaVar, vy2 vy2Var) {
+        super(vy2Var);
+        this.b = dkaVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), TLObject.FLAG_30));
-    }
-
-    public void setLetter(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        hrd.X(this.b, i, this.a);
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.c(null, this);
     }
 }

@@ -1,22 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ksd extends atd {
-    public final /* synthetic */ qx1 p2;
-    public final /* synthetic */ boolean q2;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ksd(Object obj, qx1 qx1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = qx1Var;
-        this.q2 = z;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ksd extends TLMethod {
+    public v2c chatlist;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        z6d z6dVar;
+        if (279670215 != i) {
+            z6dVar = null;
+        } else {
+            z6dVar = new z6d();
+            z6dVar.invites = new ArrayList<>();
+            z6dVar.chats = new ArrayList<>();
+            z6dVar.users = new ArrayList<>();
+        }
+        return (z6d) TLObject.TLdeserialize("chatlists.exportedInvites", z6dVar, inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        ox1 ox1Var = this.p2.Na;
-        ox1Var.s(ox1Var.f, ox1Var.g, false, Boolean.valueOf(this.q2), false);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatlists.getExportedInvites";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-838608253);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

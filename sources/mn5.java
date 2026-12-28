@@ -1,74 +1,69 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class mn5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nm5 b;
-    public final /* synthetic */ on5 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mn5 {
+    public final String a;
+    public final Uri b;
+    public final Uri c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final ArrayList h;
+    public final boolean i;
+    public final long j;
+    public final long k;
+    public final dv5 l;
+    public final dv5 m;
+    public final oh9 n;
+    public final boolean o;
+    public final String p;
+    public final String q;
+    public final long r;
+    public final long s;
+    public final String t;
 
-    public /* synthetic */ mn5(on5 on5Var, nm5 nm5Var, byte b) {
-        this.a = b;
-        this.c = on5Var;
-        this.b = nm5Var;
+    public mn5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
+        evh.f(uri == null ? uri2 != null : uri2 == null);
+        this.a = str;
+        this.b = uri;
+        this.c = uri2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = j4;
+        this.h = arrayList;
+        this.i = z;
+        this.j = j5;
+        this.k = j6;
+        this.l = dv5.q(arrayList2);
+        this.m = dv5.q(arrayList3);
+        this.n = dv5.x(new a23((byte) 27), arrayList4);
+        this.o = z2;
+        this.p = str2;
+        this.q = str3;
+        this.r = j7;
+        this.s = j8;
+        this.t = str4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        on5 on5Var = this.c;
-        nm5 nm5Var = this.b;
-        switch (b) {
-            case 0:
-                on5Var.R0 = null;
-                nm5Var.I = false;
-                nm5 nm5Var2 = on5Var.I;
-                if (nm5Var2 != null) {
-                    if (nm5Var2.getParent() != null) {
-                        on5Var.removeView(on5Var.I);
-                        on5Var.I.e();
-                    }
-                    on5Var.I = null;
-                    break;
-                }
-                break;
-            case 1:
-                on5Var.y.e();
-                on5Var.r = null;
-                nm5Var.r = false;
-                if (!on5Var.b) {
-                    on5Var.d();
-                    on5Var.H = null;
-                    on5Var.d = 0L;
-                }
-                on5Var.c = on5Var.b ? 1.0f : 0.0f;
-                on5Var.j();
-                on5Var.g(false);
-                if (!on5Var.b) {
-                    on5Var.o0.setVisibility(8);
-                    on5Var.p0.setVisibility(8);
-                    on5Var.i0.setVisibility(8);
-                    on5Var.j0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (nm5Var.getParent() != null) {
-                    on5Var.removeView(nm5Var);
-                    nm5Var.e();
-                    break;
-                }
-                break;
-            default:
-                if (nm5Var.getParent() != null) {
-                    on5Var.removeView(nm5Var);
-                    nm5Var.e();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof mn5)) {
+            return false;
+        }
+        mn5 mn5Var = (mn5) obj;
+        return this.d == mn5Var.d && this.e == mn5Var.e && this.f == mn5Var.f && this.g == mn5Var.g && this.i == mn5Var.i && this.j == mn5Var.j && this.k == mn5Var.k && this.o == mn5Var.o && this.r == mn5Var.r && this.s == mn5Var.s && this.a.equals(mn5Var.a) && Objects.equals(this.b, mn5Var.b) && Objects.equals(this.c, mn5Var.c) && this.h.equals(mn5Var.h) && Objects.equals(this.l, mn5Var.l) && Objects.equals(this.m, mn5Var.m) && Objects.equals(this.n, mn5Var.n) && Objects.equals(this.p, mn5Var.p) && Objects.equals(this.q, mn5Var.q) && Objects.equals(this.t, mn5Var.t);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
     }
 }

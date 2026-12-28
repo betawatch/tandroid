@@ -1,141 +1,233 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class cne extends qne {
-    public boolean c0;
-    private final Path d0;
-    public final /* synthetic */ dne e0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class cne {
+    public static final yme a = new yme();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cne(dne dneVar, Context context) {
-        super(context, null);
-        this.e0 = dneVar;
-        this.d0 = new Path();
+    static {
+        String str = t7f.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c0) {
-            this.d0.rewind();
-            float O = an.O(24.0f);
-            RectF rectF = an.P;
-            rectF.set(0.0f, an.m, getWidth(), getHeight());
-            this.d0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.d0);
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == es6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        super.dispatchDraw(canvas);
-        if (this.c0) {
-            canvas.restore();
+        return o() - 1;
+    }
+
+    public final int d(int i, zme zmeVar, bne bneVar, int i2, boolean z) {
+        int i3 = f(i, zmeVar, false).c;
+        if (m(i3, bneVar, 0L).n != i) {
+            return i + 1;
         }
-    }
-
-    @Override // qne
-    public final boolean g(MotionEvent motionEvent) {
-        Object k0 = ((jw6) this.e0).k0();
-        if (k0 instanceof iw6) {
-            return ((iw6) k0).d0(motionEvent, false);
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
         }
-        return false;
+        return m(e, bneVar, 0L).m;
     }
 
-    @Override // qne
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override // qne
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override // qne
-    public final boolean h(MotionEvent motionEvent) {
-        Object k0 = ((jw6) this.e0).k0();
-        if (k0 instanceof iw6) {
-            return ((iw6) k0).d0(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // qne
-    public final void s(View view, View view2, int i, int i2) {
-        this.e0.h0();
-    }
-
-    @Override // android.view.View
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.c0 == z) {
-            return;
-        }
-        this.c0 = z;
-        invalidate();
-    }
-
-    @Override // qne
-    public final void t() {
-        yp3 yp3Var;
-        dne dneVar = this.e0;
-        jw6 jw6Var = (jw6) dneVar;
-        if (jw6Var.M != null) {
-            jw6Var.C0(jw6Var.c.getCurrentPosition(), true);
-            jw6Var.D0(false, 0.0f);
-        }
-        jw6Var.l0();
-        cne cneVar = jw6Var.c;
-        if (cneVar != null) {
-            int currentPosition = cneVar.getCurrentPosition();
-            jw6Var.q0(true);
-            if (currentPosition != 3) {
-                jw6Var.j0(3);
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
             }
-            Integer num = jw6Var.P;
-            if (num != null && currentPosition == jw6Var.w && (yp3Var = jw6Var.Q) != null) {
-                yp3Var.Y4(num.intValue());
-                jw6Var.P = null;
+            if (i2 != 2) {
+                vce.a();
+                return 0;
             }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
-        if (jw6Var.y) {
-            jw6Var.y = false;
-            an.h3(new ew6(jw6Var, (byte) 7));
-        }
-        dneVar.h0();
+        return i + 1;
     }
 
-    @Override // qne
-    public final void v(boolean z) {
-        dne dneVar = this.e0;
-        jw6 jw6Var = (jw6) dneVar;
-        boolean z2 = !z;
-        if (jw6Var.M != null) {
-            float positionAnimated = jw6Var.c.getPositionAnimated();
-            jw6Var.D0(z2, positionAnimated);
-            if (!z) {
-                jw6Var.C0(Math.round(positionAnimated), true);
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof cne) {
+                cne cneVar = (cne) obj;
+                if (cneVar.o() == o() && cneVar.h() == h()) {
+                    bne bneVar = new bne();
+                    zme zmeVar = new zme();
+                    bne bneVar2 = new bne();
+                    zme zmeVar2 = new zme();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == cneVar.a(true) && (c2 = c(true)) == cneVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == cneVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, zmeVar, true).equals(cneVar.f(i2, zmeVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, bneVar, 0L).equals(cneVar.m(i, bneVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public zme f(int i, zme zmeVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = es6.h;
+        } else {
+            num = null;
+            obj = null;
+        }
+        fa faVar = fa.c;
+        zmeVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return zmeVar;
+    }
+
+    public zme g(Object obj, zme zmeVar) {
+        return f(b(obj), zmeVar, true);
+    }
+
+    public int h() {
+        return 1;
+    }
+
+    public final int hashCode() {
+        int i;
+        bne bneVar = new bne();
+        zme zmeVar = new zme();
+        int o = o() + yv7.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, bneVar, 0L).hashCode();
+            i2++;
+        }
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, zmeVar, true).hashCode();
+        }
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
+    }
+
+    public final Pair i(bne bneVar, zme zmeVar, int i, long j) {
+        Pair j2 = j(bneVar, zmeVar, i, j, 0L);
+        j2.getClass();
+        return j2;
+    }
+
+    public final Pair j(bne bneVar, zme zmeVar, int i, long j, long j2) {
+        evh.j(i, o());
+        m(i, bneVar, j2);
+        if (j == -9223372036854775807L) {
+            j = bneVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
             }
         }
-        jw6Var.r0();
-        jw6Var.l0();
-        jw6Var.b.invalidate();
-        dneVar.h0();
-        dneVar.checkSystemBarColors();
+        int i2 = bneVar.m;
+        f(i2, zmeVar, false);
+        while (i2 < bneVar.n && zmeVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, zmeVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, zmeVar, true);
+        long j3 = j - zmeVar.e;
+        long j4 = zmeVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = zmeVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                vce.a();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return es6.h;
+    }
+
+    public bne m(int i, bne bneVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, bne bneVar) {
+        m(i, bneVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

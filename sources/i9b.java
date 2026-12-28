@@ -1,81 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class i9b extends ib5 implements zf4 {
-    public static final /* synthetic */ int w = 0;
-    public final ag4 f;
-    public final sw9 h;
-    public final hb5[] n;
-    public final bqd r;
-    public int s;
+public final class i9b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k9b b;
 
-    public i9b(Context context, bqd bqdVar, sw9 sw9Var) {
-        super(context);
-        this.f = new ag4(0, this, c93.h, 1600L);
-        this.h = sw9Var;
-        this.r = bqdVar;
-        int i = fqd.Fl;
-        int q1 = fqd.q1(0.09411765f, fqd.u0(i, bqdVar));
-        fqd.q1(0.1254902f, fqd.u0(i, bqdVar));
-        this.e.setColor(q1);
-        this.n = new hb5[]{hb5.c(context, bqdVar, gb5.L, 2131749314), hb5.c(context, bqdVar, gb5.x, 2131749331), hb5.c(context, bqdVar, gb5.O, 2131749312)};
-        int i2 = 0;
-        while (true) {
-            hb5[] hb5VarArr = this.n;
-            if (i2 >= hb5VarArr.length) {
-                hb5VarArr[0].f(true, false);
-                return;
-            } else {
-                this.a.addView(hb5VarArr[i2], hyg.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new v0(this, i2, (byte) 27));
-                i2++;
-            }
+    public /* synthetic */ i9b(k9b k9bVar, byte b) {
+        this.a = b;
+        this.b = k9bVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        k9b k9bVar = this.b;
+        switch (b) {
+            case 0:
+                nh0 nh0Var = k9bVar.b;
+                nh0Var.setVisibility(4);
+                nh0Var.N = false;
+                nh0 nh0Var2 = k9bVar.c;
+                nh0Var2.N = true;
+                nh0Var.C0 = (byte) 0;
+                nh0Var2.C0 = (byte) 0;
+                Window window = k9bVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                nh0 nh0Var3 = k9bVar.c;
+                nh0Var3.setVisibility(4);
+                nh0 nh0Var4 = k9bVar.b;
+                nh0Var4.C0 = (byte) 0;
+                nh0Var3.C0 = (byte) 0;
+                nh0Var4.N = true;
+                nh0Var3.N = false;
+                if (nh0Var4 instanceof lya) {
+                    nh0Var4.y0 = false;
+                    nh0Var4.d();
+                } else {
+                    nh0Var4.y0 = true;
+                    nh0Var4.x((nh0Var4.K0 * nh0Var4.k0.k) - nh0.o1);
+                    nh0Var4.c(true);
+                    nh0Var4.invalidate();
+                }
+                Window window2 = k9bVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                k9bVar.b.C0 = (byte) 0;
+                k9bVar.e.setVisibility(8);
+                break;
         }
-    }
-
-    @Override // zf4
-    public final void P(int i, float f, float f2, ag4 ag4Var) {
-        b();
-        invalidate();
-    }
-
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            hb5[] hb5VarArr = this.n;
-            hb5VarArr[i2].f(false, true);
-            hb5VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
-        }
-    }
-
-    public final void b() {
-        float f = this.f.f;
-        float Y1 = an.Y1(f / 3.0f, an.M(8.0f), getMeasuredWidth() - an.M(8.0f));
-        float Y12 = an.Y1((f + 1.0f) / 3.0f, an.M(8.0f), getMeasuredWidth() - an.M(8.0f));
-        int measuredHeight = getMeasuredHeight() - an.M(8.0f);
-        Rect rect = this.c;
-        rect.set((int) Y1, an.M(8.0f), (int) Y12, measuredHeight);
-        int M = an.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override // zf4
-    public final void e0(float f, int i) {
     }
 }

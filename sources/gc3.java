@@ -1,28 +1,26 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class gc3 extends IOException {
-    public final int a;
+public final /* synthetic */ class gc3 implements we6 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ edf b;
 
-    public gc3(int i) {
-        this.a = i;
+    @Override // we6
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                edf edfVar = this.b;
+                ((bl) obj).n(edfVar);
+                int i = edfVar.a;
+                break;
+            default:
+                ((no8) obj).e(this.b);
+                break;
+        }
     }
 
-    public gc3(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public gc3(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public gc3(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    public /* synthetic */ gc3(edf edfVar) {
+        this.b = edfVar;
     }
 }

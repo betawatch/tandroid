@@ -1,102 +1,135 @@
 // default package
 
-import android.content.Context;
-import android.opengl.GLES20;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lr9 extends xi0 {
-    public final yg0 h;
-    public final iud[] i;
-    public int j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class lr9 implements uv7 {
+    public final int a;
+    public final wa7 b;
+    public xa7 c;
+    public daf d;
+    public String e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
 
-    public lr9(Context context, boolean z) {
-        super(2, z);
-        try {
-            yg0 yg0Var = new yg0(context, R.raw.vertex_shader_transformation_es2, R.raw.fragment_shader_transformation_es2);
-            this.h = yg0Var;
-            float[] g = qkf.g();
-            yg0Var.h("uTexTransformationMatrix", g);
-            yg0Var.h("uTransformationMatrix", g);
-            yg0Var.h("uRgbMatrix", g);
-            yg0Var.f("aFramePosition", qkf.r());
-            this.i = new iud[2];
-        } catch (IOException | p95 e) {
-            throw lie.a(e, -9223372036854775807L);
-        }
+    public lr9(int i, uu6 uu6Var, wa7 wa7Var) {
+        this.a = i;
+        this.b = wa7Var;
     }
 
-    @Override // xi0, m95
-    public final void c(g95 g95Var, n95 n95Var, long j) {
-        v2h.q(this.j < 2);
-        super.c(g95Var, n95Var, j);
-        int i = this.j;
-        this.j = i + 1;
-        ArrayDeque arrayDeque = this.a.b;
-        n95 n95Var2 = arrayDeque.isEmpty() ? null : (n95) arrayDeque.getLast();
-        n95Var2.getClass();
-        this.i[i] = new iud(n95Var2, j);
-    }
-
-    @Override // xi0, m95
-    public final void flush() {
-        this.j = 0;
-        super.flush();
-    }
-
-    @Override // xi0
-    public final void h(int i, long j) {
-        yg0 yg0Var = this.h;
-        try {
-            GLES20.glUseProgram(yg0Var.a);
-            qkf.d();
-            yg0Var.j(i, 0, "uTexSampler");
-            yg0Var.b();
-            GLES20.glDrawArrays(5, 0, 4);
-        } catch (p95 e) {
-            throw lie.a(e, -9223372036854775807L);
-        }
-    }
-
-    public final void j(long j) {
-        int i = this.j;
-        if (i >= 2) {
-            iud[] iudVarArr = this.i;
-            iud iudVar = iudVarArr[1];
-            if (j >= iudVar.b) {
-                iud iudVar2 = iudVarArr[0];
-                iudVarArr[0] = iudVar;
-                this.j = i - 1;
-                super.d(iudVar2.a);
+    public static boolean c(uu6 uu6Var) {
+        if (!uu6Var.b) {
+            ArrayList arrayList = uu6Var.q;
+            ArrayList arrayList2 = (arrayList == null || arrayList.isEmpty()) ? uu6Var.p : uu6Var.q;
+            if (arrayList2 != null) {
+                int size = arrayList2.size();
+                for (int i = 0; i < size; i++) {
+                    baf bafVar = (baf) arrayList2.get(i);
+                    if (bafVar != null) {
+                        if (bafVar.a == 0) {
+                            byte b = bafVar.b;
+                            if ((b & 1) != 0 || (b & 4) != 0) {
+                                return true;
+                            }
+                        }
+                        ArrayList arrayList3 = bafVar.k;
+                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                            return true;
+                        }
+                    }
+                }
             }
         }
+        return false;
     }
 
-    public final void k() {
-        for (int i = 0; i < this.j; i++) {
-            super.d(this.i[i].a);
+    public final void a() {
+        if (this.n || this.h) {
+            return;
         }
-        this.j = 0;
-    }
-
-    @Override // m95
-    public final void release() {
-        try {
-            this.a.b();
+        this.h = true;
+        if (this.c != null && this.d != null) {
             try {
-                this.h.c();
-            } catch (p95 e) {
-                throw new lie(e);
+                MediaController.x().c(this.c);
+            } catch (Throwable unused) {
             }
-        } catch (p95 e2) {
-            throw new lie(e2);
         }
+        d();
     }
 
-    @Override // xi0, m95
-    public final void d(n95 n95Var) {
+    public final void b() {
+        if (this.n) {
+            return;
+        }
+        this.n = true;
+        d();
+        wa7 wa7Var = this.b;
+        mq9 mq9Var = (mq9) wa7Var.d;
+        IdentityHashMap identityHashMap = mq9Var.l4;
+        v67 v67Var = (v67) wa7Var.b;
+        identityHashMap.remove(v67Var);
+        v67Var.a = (byte) 3;
+        mq9Var.A4((nm0) wa7Var.c, v67Var);
+        mq9Var.s3.onContentChanged();
+    }
+
+    public final void d() {
+        yv7 f = yv7.f(this.a);
+        f.n(this, yv7.c2);
+        f.n(this, yv7.d2);
+        f.n(this, yv7.e2);
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        wa7 wa7Var = this.b;
+        nm0 nm0Var = (nm0) wa7Var.c;
+        v67 v67Var = (v67) wa7Var.b;
+        mq9 mq9Var = (mq9) wa7Var.d;
+        if (this.h || this.n || i2 != this.a || objArr.length == 0 || objArr[0] != this.c) {
+            return;
+        }
+        if (i != yv7.d2) {
+            if (i == yv7.e2) {
+                b();
+                return;
+            }
+            return;
+        }
+        long longValue = ((Long) objArr[3]).longValue();
+        v67Var.f = ((Float) objArr[4]).floatValue();
+        View L1 = mq9Var.L1(nm0Var);
+        if (L1 instanceof jr9) {
+            L1.requestLayout();
+            L1.invalidate();
+        }
+        if (longValue > 0) {
+            this.n = true;
+            d();
+            String str = this.e;
+            daf dafVar = this.d;
+            int i3 = dafVar.k;
+            int i4 = dafVar.l;
+            int ceil = (int) Math.ceil(dafVar.r / 1000.0d);
+            mq9Var.l4.remove(v67Var);
+            v67Var.b = true;
+            v67Var.e = str;
+            if (i3 > 0) {
+                v67Var.j = i3;
+            }
+            if (i4 > 0) {
+                v67Var.k = i4;
+            }
+            v67Var.l = 0;
+            v67Var.m = 0;
+            v67Var.f = 0.0f;
+            mq9Var.x4(nm0Var);
+            mq9Var.X4((nm0) wa7Var.c, v67Var, str, true, v67Var.j, v67Var.k, ceil);
+        }
     }
 }

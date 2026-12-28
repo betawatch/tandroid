@@ -1,41 +1,32 @@
 // default package
 
-import java.util.Set;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ed0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ed0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qd0 b;
 
-    public ed0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public /* synthetic */ ed0(qd0 qd0Var, byte b) {
+        this.a = b;
+        this.b = qd0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qd0 qd0Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                qd0Var.f = false;
+                break;
+            default:
+                qd0Var.x0(false, qd0Var.J ? 1.0f : 0.0f);
+                qd0Var.J = false;
+                break;
         }
-        if (obj instanceof ed0) {
-            ed0 ed0Var = (ed0) obj;
-            if (this.a == ed0Var.a && this.b == ed0Var.b && this.c.equals(ed0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
-        long j2 = this.b;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

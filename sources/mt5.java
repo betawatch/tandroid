@@ -1,2491 +1,2162 @@
 // default package
 
-import android.net.Uri;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.media.MediaMetadataRetriever;
+import android.os.SystemClock;
+import android.provider.MediaStore;
 import android.text.TextUtils;
-import android.util.Base64;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
+import android.util.Pair;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.RandomAccessFile;
+import java.util.Arrays;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.secretmedia.EncryptedFileInputStream;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class mt5 implements xd8 {
-    public final jt5 a;
-    public final ft5 b;
-    public static final Pattern c = Pattern.compile("AVERAGE-BANDWIDTH=(\\d+)\\b");
-    public static final Pattern d = Pattern.compile("VIDEO=\"((?:.|\f)+?)\"");
-    public static final Pattern e = Pattern.compile("AUDIO=\"((?:.|\f)+?)\"");
-    public static final Pattern f = Pattern.compile("SUBTITLES=\"((?:.|\f)+?)\"");
-    public static final Pattern h = Pattern.compile("CLOSED-CAPTIONS=\"((?:.|\f)+?)\"");
-    public static final Pattern n = Pattern.compile("[^-]BANDWIDTH=(\\d+)\\b");
-    public static final Pattern r = Pattern.compile("CHANNELS=\"((?:.|\f)+?)\"");
-    public static final Pattern s = Pattern.compile("SAMPLE-RATE=(\\d+)\\b");
-    public static final Pattern w = Pattern.compile("VIDEO-RANGE=(SDR|PQ|HLG)");
-    public static final Pattern x = Pattern.compile("CODECS=\"((?:.|\f)+?)\"");
-    public static final Pattern y = Pattern.compile("SUPPLEMENTAL-CODECS=\"((?:.|\f)+?)\"");
-    public static final Pattern H = Pattern.compile("MIME=\"(.+?)\"");
-    public static final Pattern I = Pattern.compile("CACHED=\"(.+?)\"");
-    public static final Pattern J = Pattern.compile("DOCID=\"(.+?)\"");
-    public static final Pattern K = Pattern.compile("DOCFILENAME=\"(.+?)\"");
-    public static final Pattern L = Pattern.compile("ACCOUNT=\"(.+?)\"");
-    public static final Pattern M = Pattern.compile("RESOLUTION=(\\d+x\\d+)");
-    public static final Pattern N = Pattern.compile("FRAME-RATE=([\\d\\.]+)\\b");
-    public static final Pattern O = Pattern.compile("SCORE=([\\d\\.]+)\\b");
-    public static final Pattern P = Pattern.compile("SERVER-URI=\"((?:.|\f)+?)\"");
-    public static final Pattern Q = Pattern.compile("PATHWAY-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern R = Pattern.compile("STABLE-VARIANT-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern S = Pattern.compile("STABLE-RENDITION-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern T = Pattern.compile("#EXT-X-TARGETDURATION:(\\d+)\\b");
-    public static final Pattern U = Pattern.compile("DURATION=([\\d\\.]+)\\b");
-    public static final Pattern V = Pattern.compile("[:,]DURATION=([\\d\\.]+)\\b");
-    public static final Pattern W = Pattern.compile("PART-TARGET=([\\d\\.]+)\\b");
-    public static final Pattern X = Pattern.compile("#EXT-X-VERSION:(\\d+)\\b");
-    public static final Pattern Y = Pattern.compile("#EXT-X-PLAYLIST-TYPE:(.+)\\b");
-    public static final Pattern Z = Pattern.compile("CAN-SKIP-UNTIL=([\\d\\.]+)\\b");
-    public static final Pattern a0 = a("CAN-SKIP-DATERANGES");
-    public static final Pattern b0 = Pattern.compile("SKIPPED-SEGMENTS=(\\d+)\\b");
-    public static final Pattern c0 = Pattern.compile("[:|,]HOLD-BACK=([\\d\\.]+)\\b");
-    public static final Pattern d0 = Pattern.compile("PART-HOLD-BACK=([\\d\\.]+)\\b");
-    public static final Pattern e0 = a("CAN-BLOCK-RELOAD");
-    public static final Pattern f0 = Pattern.compile("#EXT-X-MEDIA-SEQUENCE:(\\d+)\\b");
-    public static final Pattern g0 = Pattern.compile("#EXTINF:([\\d\\.]+)\\b");
-    public static final Pattern h0 = Pattern.compile("#EXTINF:[\\d\\.]+\\b,(.+)");
-    public static final Pattern i0 = Pattern.compile("LAST-MSN=(\\d+)\\b");
-    public static final Pattern j0 = Pattern.compile("LAST-PART=(\\d+)\\b");
-    public static final Pattern k0 = Pattern.compile("TIME-OFFSET=(-?[\\d\\.]+)\\b");
-    public static final Pattern l0 = Pattern.compile("#EXT-X-BYTERANGE:(\\d+(?:@\\d+)?)\\b");
-    public static final Pattern m0 = Pattern.compile("BYTERANGE=\"(\\d+(?:@\\d+)?)\\b\"");
-    public static final Pattern n0 = Pattern.compile("BYTERANGE-START=(\\d+)\\b");
-    public static final Pattern o0 = Pattern.compile("BYTERANGE-LENGTH=(\\d+)\\b");
-    public static final Pattern p0 = Pattern.compile("METHOD=(NONE|AES-128|SAMPLE-AES|SAMPLE-AES-CENC|SAMPLE-AES-CTR)\\s*(?:,|$)");
-    public static final Pattern q0 = Pattern.compile("KEYFORMAT=\"((?:.|\f)+?)\"");
-    public static final Pattern r0 = Pattern.compile("KEYFORMATVERSIONS=\"((?:.|\f)+?)\"");
-    public static final Pattern s0 = Pattern.compile("URI=\"((?:.|\f)+?)\"");
-    public static final Pattern t0 = Pattern.compile("IV=([^,.*]+)");
-    public static final Pattern u0 = Pattern.compile("TYPE=(AUDIO|VIDEO|SUBTITLES|CLOSED-CAPTIONS)");
-    public static final Pattern v0 = Pattern.compile("TYPE=(PART|MAP)");
-    public static final Pattern w0 = Pattern.compile("LANGUAGE=\"((?:.|\f)+?)\"");
-    public static final Pattern x0 = Pattern.compile("NAME=\"((?:.|\f)+?)\"");
-    public static final Pattern y0 = Pattern.compile("QUERYPARAM=\"((?:.|\f)+?)\"");
-    public static final Pattern z0 = Pattern.compile("GROUP-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern A0 = Pattern.compile("CHARACTERISTICS=\"((?:.|\f)+?)\"");
-    public static final Pattern B0 = Pattern.compile("INSTREAM-ID=\"((?:CC|SERVICE)\\d+)\"");
-    public static final Pattern C0 = a("AUTOSELECT");
-    public static final Pattern D0 = a("DEFAULT");
-    public static final Pattern E0 = a("FORCED");
-    public static final Pattern F0 = a("INDEPENDENT");
-    public static final Pattern G0 = a("GAP");
-    public static final Pattern H0 = a("PRECISE");
-    public static final Pattern I0 = Pattern.compile("VALUE=\"((?:.|\f)+?)\"");
-    public static final Pattern J0 = Pattern.compile("IMPORT=\"((?:.|\f)+?)\"");
-    public static final Pattern K0 = Pattern.compile("[:,]ID=\"((?:.|\f)+?)\"");
-    public static final Pattern L0 = Pattern.compile("CLASS=\"((?:.|\f)+?)\"");
-    public static final Pattern M0 = Pattern.compile("START-DATE=\"((?:.|\f)+?)\"");
-    public static final Pattern N0 = Pattern.compile("CUE=\"((?:.|\f)+?)\"");
-    public static final Pattern O0 = Pattern.compile("END-DATE=\"((?:.|\f)+?)\"");
-    public static final Pattern P0 = Pattern.compile("PLANNED-DURATION=([\\d\\.]+)\\b");
-    public static final Pattern Q0 = a("END-ON-NEXT");
-    public static final Pattern R0 = Pattern.compile("X-ASSET-URI=\"((?:.|\f)+?)\"");
-    public static final Pattern S0 = Pattern.compile("X-ASSET-LIST=\"((?:.|\f)+?)\"");
-    public static final Pattern T0 = Pattern.compile("X-RESUME-OFFSET=(-?[\\d\\.]+)\\b");
-    public static final Pattern U0 = Pattern.compile("X-PLAYOUT-LIMIT=([\\d\\.]+)\\b");
-    public static final Pattern V0 = Pattern.compile("X-SNAP=\"((?:.|\f)+?)\"");
-    public static final Pattern W0 = Pattern.compile("X-RESTRICT=\"((?:.|\f)+?)\"");
-    public static final Pattern X0 = Pattern.compile("X-CONTENT-MAY-VARY=\"((?:.|\f)+?)\"");
-    public static final Pattern Y0 = Pattern.compile("X-TIMELINE-OCCUPIES=\"((?:.|\f)+?)\"");
-    public static final Pattern Z0 = Pattern.compile("X-TIMELINE-STYLE=\"((?:.|\f)+?)\"");
-    public static final Pattern a1 = Pattern.compile("X-SKIP-CONTROL-OFFSET=([\\d\\.]+)\\b");
-    public static final Pattern b1 = Pattern.compile("X-SKIP-CONTROL-DURATION=([\\d\\.]+)\\b");
-    public static final Pattern c1 = Pattern.compile("X-SKIP-CONTROL-LABEL-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern d1 = Pattern.compile("\\{\\$([a-zA-Z0-9\\-_]+)\\}");
-    public static final Pattern e1 = Pattern.compile("\\b(X-[A-Z0-9-]+)=");
+public final class mt5 implements Runnable {
+    public Thread a;
+    public final Object b = new Object();
+    public final lt5 c;
+    public boolean d;
+    public final /* synthetic */ xt5 e;
 
-    public mt5(jt5 jt5Var, ft5 ft5Var) {
-        this.a = jt5Var;
-        this.b = ft5Var;
+    public mt5(xt5 xt5Var, lt5 lt5Var) {
+        this.e = xt5Var;
+        this.c = lt5Var;
     }
 
-    public static Pattern a(String str) {
-        return Pattern.compile(str.concat("=(NO|YES)"));
+    public static Bitmap a(Bitmap bitmap, s1d s1dVar) {
+        int i;
+        if (!s1dVar.pattern || s1dVar.settings == null) {
+            t1d t1dVar = s1dVar.settings;
+            return (t1dVar == null || !t1dVar.blur) ? bitmap : Utilities.e(bitmap);
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        t1d t1dVar2 = s1dVar.settings;
+        boolean z = true;
+        if (t1dVar2.second_background_color == 0) {
+            i = nm.X0(t1dVar2.background_color, false);
+            canvas.drawColor(ro2.p(s1dVar.settings.background_color, yv7.d4));
+        } else {
+            int i2 = t1dVar2.third_background_color;
+            int i3 = t1dVar2.background_color;
+            if (i2 == 0) {
+                int p = ro2.p(i3, yv7.d4);
+                int p2 = ro2.p(s1dVar.settings.second_background_color, yv7.d4);
+                int y0 = nm.y0(p, p2);
+                GradientDrawable gradientDrawable = new GradientDrawable(wf0.c(s1dVar.settings.rotation), new int[]{p, p2});
+                gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                gradientDrawable.draw(canvas);
+                i = y0;
+            } else {
+                int p3 = ro2.p(i3, yv7.d4);
+                int p4 = ro2.p(s1dVar.settings.second_background_color, yv7.d4);
+                int p5 = ro2.p(s1dVar.settings.third_background_color, yv7.d4);
+                int i4 = s1dVar.settings.fourth_background_color;
+                int p6 = i4 == 0 ? 0 : ro2.p(i4, yv7.d4);
+                i = wn7.j(p3, p4, p5, p6) ? -1 : -16777216;
+                wn7 wn7Var = new wn7();
+                wn7Var.q(true, p3, p4, p5, p6);
+                wn7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                wn7Var.v(s1dVar.settings.intensity, bitmap);
+                wn7Var.draw(canvas);
+                z = false;
+            }
+        }
+        if (z) {
+            Paint paint = new Paint(2);
+            paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            paint.setAlpha((int) ((s1dVar.settings.intensity / 100.0f) * 255.0f));
+            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+        }
+        return createBitmap;
     }
 
-    public static wx3 b(String str, vx3[] vx3VarArr) {
-        vx3[] vx3VarArr2 = new vx3[vx3VarArr.length];
-        for (int i = 0; i < vx3VarArr.length; i++) {
-            vx3 vx3Var = vx3VarArr[i];
-            vx3VarArr2[i] = new vx3(vx3Var.b, vx3Var.c, vx3Var.d, null);
+    public final void b(pa9 pa9Var, int i, int i2, boolean z, boolean z2) {
+        Bitmap.Config config;
+        Bitmap createBitmap;
+        Canvas canvas;
+        BitmapDrawable bitmapDrawable;
+        if (z && z2) {
+            float f = i * 1.2f;
+            float f2 = i2 * 1.2f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
+            canvas = new Canvas(createBitmap);
+            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
+        } else {
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap(i, i2, config);
+            canvas = new Canvas(createBitmap);
         }
-        return new wx3(str, true, vx3VarArr2);
+        pa9Var.b();
+        Bitmap createBitmap2 = Bitmap.createBitmap(pa9Var.b, pa9Var.c, config);
+        pa9Var.E0 = z ? pa9Var.e[0] - 1 : 0;
+        pa9Var.a(createBitmap2);
+        pa9Var.c();
+        canvas.save();
+        if (!z || !z2) {
+            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
+        }
+        Paint paint = new Paint(1);
+        paint.setFilterBitmap(true);
+        if (z && z2) {
+            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
+            bitmapDrawable = new eu5(createBitmap);
+        } else {
+            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        }
+        pa9Var.y(false);
+        createBitmap2.recycle();
+        c(bitmapDrawable);
     }
 
-    public static vx3 c(String str, String str2, HashMap hashMap, s05 s05Var) {
-        String j = j(str, r0, "1", hashMap, s05Var);
-        boolean equals = "urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed".equals(str2);
-        Pattern pattern = s0;
-        if (equals) {
-            String k = k(str, pattern, hashMap, s05Var);
-            return new vx3(k81.e, null, "video/mp4", Base64.decode(k.substring(k.indexOf(44)), 0));
-        }
-        if ("com.widevine".equals(str2)) {
-            UUID uuid = k81.e;
-            String str3 = ufe.a;
-            return new vx3(uuid, null, "hls", str.getBytes(StandardCharsets.UTF_8));
-        }
-        if (!"com.microsoft.playready".equals(str2) || !"1".equals(j)) {
-            return null;
-        }
-        String k2 = k(str, pattern, hashMap, s05Var);
-        byte[] decode = Base64.decode(k2.substring(k2.indexOf(44)), 0);
-        UUID uuid2 = k81.f;
-        return new vx3(uuid2, null, "video/mp4", o3h.a(uuid2, null, decode));
+    public final void c(BitmapDrawable bitmapDrawable) {
+        nm.h3(new va5(this, bitmapDrawable, (byte) 20));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:228:0x0a0f, code lost:
+    /* JADX WARN: Can't wrap try/catch for region: R(12:436|(2:438|(9:443|444|(1:679)(6:(2:448|(6:450|451|452|453|454|455)(1:677))(1:678)|(3:(14:(1:460)(1:(1:669)(2:670|671))|461|462|(6:464|(1:466)|469|470|471|472)|639|640|641|(3:649|650|(7:652|653|654|646|470|471|472))|643|(1:645)(1:(1:648))|646|470|471|472)(1:672)|(1:633)(13:476|477|478|479|480|(4:482|483|484|(7:486|(1:488)|489|490|(6:492|493|494|(1:610)(1:498)|499|500)(3:612|(1:614)|615)|(1:502)(1:609)|503))(1:626)|623|(0)|489|490|(0)(0)|(0)(0)|503)|619)(1:673)|504|(1:(1:511))(2:547|(3:549|(2:555|(4:565|(2:567|(1:563))|564|(0))(4:559|(2:561|(0))|564|(0)))|(5:(6:570|(1:572)(1:604)|573|(1:575)(1:603)|(2:598|599)|577)(1:605)|578|(3:584|585|586)|(1:596)|513)))|512|513)|456|(0)(0)|504|(0)(0)|512|513))|680|444|(0)|679|456|(0)(0)|504|(0)(0)|512|513) */
+    /* JADX WARN: Can't wrap try/catch for region: R(14:921|(2:923|(12:925|926|927|(1:929)(1:951)|930|931|932|933|(2:939|(1:941))|(1:943)(1:946)|944|945))|954|926|927|(0)(0)|930|931|932|933|(4:935|937|939|(0))|(0)(0)|944|945) */
+    /* JADX WARN: Can't wrap try/catch for region: R(17:(6:72|73|74|75|(1:77)(1:123)|78)|(3:80|81|(9:83|84|85|(1:117)|(3:102|(1:116)(4:105|(1:109)|110|(1:114))|115)(1:91)|92|(1:101)(1:96)|(1:98)(1:100)|99))|122|84|85|(0)|117|(0)|102|(0)|116|115|92|(1:94)|101|(0)(0)|99) */
+    /* JADX WARN: Can't wrap try/catch for region: R(24:343|(1:920)(1:350)|351|(2:353|(1:918)(1:357))(1:919)|358|(15:360|(3:362|(1:364)(1:905)|365)(2:906|(3:908|(1:910)(1:912)|911)(2:913|(2:915|916)))|366|367|368|(18:370|371|372|(6:857|858|859|860|861|862)(1:374)|375|376|377|378|379|(1:381)(2:839|(1:841)(2:842|(1:844)(2:845|(1:847)(1:848))))|382|383|384|385|(1:387)(2:830|(1:832))|388|(1:829)(9:392|394|(2:792|(12:794|(4:796|797|798|(9:800|(1:802)|803|804|805|(1:814)(1:809)|810|811|(1:813)))(1:819)|816|(0)|803|804|805|(1:807)|814|810|811|(0))(3:820|(1:822)(1:824)|823))(2:(4:782|783|784|785)(1:398)|399)|400|(1:781)(1:404)|405|(1:407)|408|(1:780)(3:414|(2:415|(1:418)(1:417))|419))|420)(3:873|(11:875|876|877|(1:879)(1:899)|880|881|882|(1:884)|885|(3:887|(2:888|(1:891)(1:890))|892)(1:895)|893)(1:901)|894)|421|422|423|(3:692|693|887)(5:425|426|427|428|a16)|514|(3:517|(1:519)(1:521)|520)|(2:527|(1:529))|530|(3:(1:543)(1:546)|544|545)(3:(1:535)(1:538)|536|537))|917|916|366|367|368|(0)(0)|421|422|423|(0)(0)|514|(3:517|(0)(0)|520)|(4:523|525|527|(0))|530|(1:532)|(0)(0)|544|545) */
+    /* JADX WARN: Code restructure failed: missing block: B:119:0x0205, code lost:
     
-        if (r5.equals(r13) == false) goto L356;
+        r0 = move-exception;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:505:0x09f5, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:120:0x0206, code lost:
     
-        if (r13.equals("POINT") == false) goto L349;
+        tg4.f(r0);
+        r7 = r7;
      */
+    /* JADX WARN: Code restructure failed: missing block: B:467:0x0ad0, code lost:
+    
+        if (r7.contains("exif") == false) goto L664;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:606:0x0c96, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:903:0x0867, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:904:0x0868, code lost:
+    
+        r35 = r3;
+        r22 = r6;
+        r23 = r7;
+        r21 = 2;
+        r32 = 0.0f;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:948:0x0d7b, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:949:0x0d7f, code lost:
+    
+        tg4.f(r0);
+        r0 = r3;
+        r3 = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:952:0x0d7d, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:953:0x0d7e, code lost:
+    
+        r3 = null;
+     */
+    /* JADX WARN: Finally extract failed */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x07e3  */
-    /* JADX WARN: Removed duplicated region for block: B:225:0x0a01  */
-    /* JADX WARN: Removed duplicated region for block: B:231:0x0a22  */
-    /* JADX WARN: Removed duplicated region for block: B:234:0x0a37  */
-    /* JADX WARN: Removed duplicated region for block: B:238:0x0a65  */
-    /* JADX WARN: Removed duplicated region for block: B:296:0x0ba3 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:501:0x0a3d  */
-    /* JADX WARN: Removed duplicated region for block: B:502:0x0a28  */
-    /* JADX WARN: Removed duplicated region for block: B:577:0x06da  */
-    /* JADX WARN: Removed duplicated region for block: B:777:0x1191  */
-    /* JADX WARN: Removed duplicated region for block: B:780:0x1194 A[SYNTHETIC] */
+    /* JADX WARN: Not initialized variable reg: 24, insn: 0x079e: MOVE (r8 I:??[int, float, boolean, short, byte, char, OBJECT, ARRAY]) = (r24 I:??[int, float, boolean, short, byte, char, OBJECT, ARRAY]) (LINE:1951), block:B:828:0x079e */
+    /* JADX WARN: Removed duplicated region for block: B:100:0x028a  */
+    /* JADX WARN: Removed duplicated region for block: B:104:0x0236 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:198:0x0302  */
+    /* JADX WARN: Removed duplicated region for block: B:215:0x0333  */
+    /* JADX WARN: Removed duplicated region for block: B:246:0x04a8  */
+    /* JADX WARN: Removed duplicated region for block: B:248:0x04b2  */
+    /* JADX WARN: Removed duplicated region for block: B:251:0x04bb  */
+    /* JADX WARN: Removed duplicated region for block: B:254:0x04ca  */
+    /* JADX WARN: Removed duplicated region for block: B:262:0x0519  */
+    /* JADX WARN: Removed duplicated region for block: B:264:0x051f  */
+    /* JADX WARN: Removed duplicated region for block: B:270:0x053b  */
+    /* JADX WARN: Removed duplicated region for block: B:277:0x04cd  */
+    /* JADX WARN: Removed duplicated region for block: B:278:0x04be  */
+    /* JADX WARN: Removed duplicated region for block: B:279:0x04b4  */
+    /* JADX WARN: Removed duplicated region for block: B:280:0x04aa  */
+    /* JADX WARN: Removed duplicated region for block: B:332:0x0365  */
+    /* JADX WARN: Removed duplicated region for block: B:334:0x036b  */
+    /* JADX WARN: Removed duplicated region for block: B:370:0x05f4  */
+    /* JADX WARN: Removed duplicated region for block: B:425:0x0a0f  */
+    /* JADX WARN: Removed duplicated region for block: B:458:0x0aa1  */
+    /* JADX WARN: Removed duplicated region for block: B:488:0x0b6a A[Catch: all -> 0x0bae, TryCatch #7 {all -> 0x0bae, blocks: (B:484:0x0b61, B:488:0x0b6a, B:489:0x0b6f, B:492:0x0b78), top: B:483:0x0b61 }] */
+    /* JADX WARN: Removed duplicated region for block: B:492:0x0b78 A[Catch: all -> 0x0bae, TRY_LEAVE, TryCatch #7 {all -> 0x0bae, blocks: (B:484:0x0b61, B:488:0x0b6a, B:489:0x0b6f, B:492:0x0b78), top: B:483:0x0b61 }] */
+    /* JADX WARN: Removed duplicated region for block: B:502:0x0ba4 A[Catch: all -> 0x0ba9, TRY_LEAVE, TryCatch #4 {all -> 0x0ba9, blocks: (B:494:0x0b7d, B:496:0x0b83, B:500:0x0b8f, B:502:0x0ba4, B:614:0x0b98), top: B:490:0x0b76 }] */
+    /* JADX WARN: Removed duplicated region for block: B:506:0x0bcd  */
+    /* JADX WARN: Removed duplicated region for block: B:516:0x0cb7 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:519:0x0cc2  */
+    /* JADX WARN: Removed duplicated region for block: B:521:0x0cc4  */
+    /* JADX WARN: Removed duplicated region for block: B:523:0x0cd9  */
+    /* JADX WARN: Removed duplicated region for block: B:529:0x0cf7  */
+    /* JADX WARN: Removed duplicated region for block: B:532:0x0d03  */
+    /* JADX WARN: Removed duplicated region for block: B:543:0x0d21  */
+    /* JADX WARN: Removed duplicated region for block: B:546:0x0d28  */
+    /* JADX WARN: Removed duplicated region for block: B:547:0x0be4 A[Catch: all -> 0x0c96, TryCatch #39 {all -> 0x0c96, blocks: (B:507:0x0bcf, B:509:0x0bd9, B:511:0x0bdf, B:547:0x0be4, B:549:0x0bea, B:553:0x0bfe, B:559:0x0c0c, B:561:0x0c12, B:563:0x0c2f, B:565:0x0c1c, B:567:0x0c22, B:570:0x0c37, B:572:0x0c44, B:573:0x0c4d), top: B:504:0x0bcb }] */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0159  */
+    /* JADX WARN: Removed duplicated region for block: B:563:0x0c2f A[Catch: all -> 0x0c96, TryCatch #39 {all -> 0x0c96, blocks: (B:507:0x0bcf, B:509:0x0bd9, B:511:0x0bdf, B:547:0x0be4, B:549:0x0bea, B:553:0x0bfe, B:559:0x0c0c, B:561:0x0c12, B:563:0x0c2f, B:565:0x0c1c, B:567:0x0c22, B:570:0x0c37, B:572:0x0c44, B:573:0x0c4d), top: B:504:0x0bcb }] */
+    /* JADX WARN: Removed duplicated region for block: B:609:0x0bab  */
+    /* JADX WARN: Removed duplicated region for block: B:612:0x0b95  */
+    /* JADX WARN: Removed duplicated region for block: B:673:0x0bc6  */
+    /* JADX WARN: Removed duplicated region for block: B:692:0x0882 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:802:0x0706 A[Catch: all -> 0x0735, TryCatch #14 {all -> 0x0735, blocks: (B:798:0x06fd, B:802:0x0706, B:803:0x070b), top: B:797:0x06fd }] */
+    /* JADX WARN: Removed duplicated region for block: B:813:0x0731 A[Catch: all -> 0x079d, TryCatch #47 {all -> 0x079d, blocks: (B:400:0x0756, B:404:0x0764, B:408:0x077b, B:415:0x078b, B:419:0x0794, B:780:0x0799, B:781:0x076d, B:805:0x0718, B:807:0x071e, B:811:0x072a, B:813:0x0731, B:822:0x0740, B:823:0x074f, B:824:0x074a), top: B:394:0x06a6 }] */
+    /* JADX WARN: Removed duplicated region for block: B:873:0x07e5  */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x0223 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x0228 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:929:0x0d68  */
+    /* JADX WARN: Removed duplicated region for block: B:935:0x0d86  */
+    /* JADX WARN: Removed duplicated region for block: B:941:0x0da4  */
+    /* JADX WARN: Removed duplicated region for block: B:943:0x0dac  */
+    /* JADX WARN: Removed duplicated region for block: B:946:0x0db1  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x0265  */
+    /* JADX WARN: Removed duplicated region for block: B:951:0x0d6b  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x0274  */
+    /* JADX WARN: Type inference failed for: r14v11 */
+    /* JADX WARN: Type inference failed for: r14v16 */
+    /* JADX WARN: Type inference failed for: r14v17 */
+    /* JADX WARN: Type inference failed for: r14v2 */
+    /* JADX WARN: Type inference failed for: r14v55 */
+    /* JADX WARN: Type inference failed for: r14v56 */
+    /* JADX WARN: Type inference failed for: r14v57 */
+    /* JADX WARN: Type inference failed for: r2v113 */
+    /* JADX WARN: Type inference failed for: r2v114 */
+    /* JADX WARN: Type inference failed for: r2v84 */
+    /* JADX WARN: Type inference failed for: r41v0, types: [mt5] */
+    /* JADX WARN: Type inference failed for: r5v10 */
+    /* JADX WARN: Type inference failed for: r5v19, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v74 */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r9v27, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r9v28 */
+    /* JADX WARN: Type inference failed for: r9v31, types: [int] */
+    /* JADX WARN: Type inference failed for: r9v33 */
+    /* JADX WARN: Type inference failed for: r9v34 */
+    /* JADX WARN: Type inference failed for: r9v4 */
+    /* JADX WARN: Type inference failed for: r9v42 */
+    /* JADX WARN: Type inference failed for: r9v5 */
+    /* JADX WARN: Type inference failed for: r9v52 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ft5 d(jt5 jt5Var, ft5 ft5Var, s63 s63Var, Uri uri, s05 s05Var) {
-        HashMap hashMap;
-        Iterator it;
-        zs5 zs5Var;
-        ArrayList arrayList;
-        LinkedHashMap linkedHashMap;
-        String str;
-        int i;
-        String str2;
-        int i2;
-        long j;
-        int i3;
-        at5 at5Var;
-        String str3;
-        long j2;
-        String str4;
-        HashMap hashMap2;
-        LinkedHashMap linkedHashMap2;
-        ArrayList arrayList2;
-        String str5;
-        TreeMap treeMap;
-        ArrayList arrayList3;
-        String str6;
-        wx3 wx3Var;
-        wx3 wx3Var2;
-        String str7;
-        int i4;
-        String str8;
-        ArrayList arrayList4;
-        ArrayList arrayList5;
-        long j3;
-        String str9;
-        int i5;
-        wx3 wx3Var3;
-        String j4;
-        String str10;
-        String str11;
-        Matcher b;
-        String str12;
-        ArrayList arrayList6;
-        ArrayList arrayList7;
-        ArrayList arrayList8;
-        ArrayList arrayList9;
-        char c2;
-        ArrayList arrayList10;
-        Matcher matcher;
+    public final void d() {
+        qle qleVar;
         boolean z;
-        ArrayList arrayList11;
-        xs5 xs5Var;
-        int i6;
-        char c3;
-        String str13;
-        long j5;
-        wx3 wx3Var4;
-        wx3 wx3Var5;
-        jt5 jt5Var2 = jt5Var;
-        ft5 ft5Var2 = ft5Var;
-        String uri2 = uri.toString();
-        boolean z2 = jt5Var2.c;
-        ct5 ct5Var = ft5Var2 != null ? ft5Var2.x : null;
-        HashMap hashMap3 = new HashMap();
-        HashMap hashMap4 = new HashMap();
-        ArrayList arrayList12 = new ArrayList();
-        ArrayList arrayList13 = new ArrayList();
-        ArrayList arrayList14 = new ArrayList();
-        ArrayList arrayList15 = new ArrayList();
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        et5 et5Var = new et5(-9223372036854775807L, false, -9223372036854775807L, -9223372036854775807L, false);
-        TreeMap treeMap2 = new TreeMap();
-        String str14 = "";
-        int i7 = 0;
-        String str15 = "";
-        ct5 ct5Var2 = ct5Var;
-        long j6 = -1;
-        boolean z3 = z2;
-        long j7 = -9223372036854775807L;
-        long j8 = -9223372036854775807L;
-        long j9 = -9223372036854775807L;
-        long j10 = 0;
-        long j11 = 0;
-        long j12 = 0;
-        long j13 = 0;
-        long j14 = 0;
-        long j15 = 0;
-        long j16 = 0;
-        long j17 = 0;
-        int i8 = 0;
-        int i9 = 0;
-        boolean z4 = false;
-        boolean z5 = false;
-        boolean z6 = false;
-        int i10 = 0;
-        int i11 = 0;
-        boolean z7 = false;
-        int i12 = 1;
-        wx3 wx3Var6 = null;
-        wx3 wx3Var7 = null;
-        String str16 = null;
-        String str17 = null;
-        at5 at5Var2 = null;
-        String str18 = null;
-        while (true) {
-            int i13 = i8;
-            String str19 = "POINT";
-            et5 et5Var2 = et5Var;
-            if (!s63Var.v()) {
-                ArrayList arrayList16 = arrayList12;
-                ArrayList arrayList17 = arrayList13;
-                ArrayList arrayList18 = arrayList14;
-                ArrayList arrayList19 = arrayList15;
-                LinkedHashMap linkedHashMap4 = linkedHashMap3;
-                at5 at5Var3 = at5Var2;
-                HashMap hashMap5 = new HashMap();
-                int i14 = i7;
-                while (i14 < arrayList18.size()) {
-                    ArrayList arrayList20 = arrayList18;
-                    bt5 bt5Var = (bt5) arrayList20.get(i14);
-                    long j18 = bt5Var.b;
-                    if (j18 == -1) {
-                        j18 = (j10 + arrayList16.size()) - (arrayList17.isEmpty() ? 1L : 0L);
-                    }
-                    int i15 = bt5Var.c;
-                    if (i15 == -1 && j7 != -9223372036854775807L) {
-                        i15 = (arrayList17.isEmpty() ? ((ct5) hxg.c(arrayList16)).y : arrayList17).size() - 1;
-                    }
-                    Uri uri3 = bt5Var.a;
-                    hashMap5.put(uri3, new bt5(uri3, j18, i15));
-                    i14++;
-                    arrayList18 = arrayList20;
-                }
-                if (at5Var3 != null) {
-                    arrayList17.add(at5Var3);
-                }
-                ArrayList arrayList21 = new ArrayList();
-                Iterator it2 = linkedHashMap4.values().iterator();
-                while (it2.hasNext()) {
-                    ys5 ys5Var = (ys5) it2.next();
-                    Uri uri4 = ys5Var.d;
-                    Uri uri5 = ys5Var.c;
-                    if (uri4 != null ? uri5 == null : uri5 != null) {
-                        long j19 = ys5Var.e;
-                        if (j19 != -9223372036854775807L) {
-                            String str20 = ys5Var.a;
-                            long j20 = ys5Var.f;
-                            hashMap = hashMap5;
-                            it = it2;
-                            long j21 = ys5Var.g;
-                            long j22 = ys5Var.h;
-                            ArrayList arrayList22 = ys5Var.i;
-                            boolean z8 = ys5Var.j;
-                            long j23 = ys5Var.k;
-                            long j24 = ys5Var.l;
-                            ArrayList arrayList23 = ys5Var.m;
-                            ArrayList arrayList24 = ys5Var.n;
-                            ArrayList arrayList25 = new ArrayList(ys5Var.b.values());
-                            Boolean bool = ys5Var.o;
-                            boolean z9 = bool == null || bool.booleanValue();
-                            String str21 = ys5Var.p;
-                            String str22 = str21 != null ? str21 : "POINT";
-                            String str23 = ys5Var.q;
-                            zs5Var = new zs5(str20, uri5, uri4, j19, j20, j21, j22, arrayList22, z8, j23, j24, arrayList23, arrayList24, arrayList25, z9, str22, str23 != null ? str23 : "HIGHLIGHT", ys5Var.r, ys5Var.s, ys5Var.t);
-                            if (zs5Var == null) {
-                                arrayList21.add(zs5Var);
-                            }
-                            it2 = it;
-                            hashMap5 = hashMap;
-                        }
-                    }
-                    hashMap = hashMap5;
-                    it = it2;
-                    zs5Var = null;
-                    if (zs5Var == null) {
-                    }
-                    it2 = it;
-                    hashMap5 = hashMap;
-                }
-                HashMap hashMap6 = hashMap5;
-                if (j12 == 0 && ft5Var != null && ft5Var.p) {
-                    j12 = ft5Var.h;
-                }
-                return new ft5(i11, uri.toString(), arrayList19, j8, z5, j12, z4, i9, j10, i12, j9, j7, z3, z6, j12 != 0, wx3Var6, arrayList16, arrayList17, et5Var2, hashMap6, arrayList21, ct5Var2);
-            }
-            String x2 = s63Var.x();
-            HashMap hashMap7 = hashMap4;
-            if (x2.startsWith("#EXT")) {
-                arrayList15.add(x2);
-            }
-            if (x2.startsWith("#EXT-X-PLAYLIST-TYPE")) {
-                String k = k(x2, Y, hashMap3, s05Var);
-                if ("VOD".equals(k)) {
-                    i11 = 1;
-                } else if ("EVENT".equals(k)) {
-                    i11 = 2;
-                }
-                i8 = i13;
-                et5Var = et5Var2;
-            } else if (x2.equals("#EXT-X-I-FRAMES-ONLY")) {
-                i8 = i13;
-                et5Var = et5Var2;
-                hashMap4 = hashMap7;
-                z7 = true;
-            } else {
-                if (x2.startsWith("#EXT-X-START")) {
-                    arrayList = arrayList15;
-                    linkedHashMap = linkedHashMap3;
-                    long parseDouble = (long) (Double.parseDouble(k(x2, k0, Collections.EMPTY_MAP, s05Var)) * 1000000.0d);
-                    z5 = f(x2, H0, s05Var);
-                    j8 = parseDouble;
-                } else {
-                    arrayList = arrayList15;
-                    linkedHashMap = linkedHashMap3;
-                    if (x2.startsWith("#EXT-X-SERVER-CONTROL")) {
-                        double g = g(x2, Z, -9.223372036854776E18d, s05Var);
-                        long j25 = g == -9.223372036854776E18d ? -9223372036854775807L : (long) (g * 1000000.0d);
-                        boolean f2 = f(x2, a0, s05Var);
-                        double g2 = g(x2, c0, -9.223372036854776E18d, s05Var);
-                        long j26 = g2 == -9.223372036854776E18d ? -9223372036854775807L : (long) (g2 * 1000000.0d);
-                        double g3 = g(x2, d0, -9.223372036854776E18d, s05Var);
-                        arrayList15 = arrayList;
-                        i8 = i13;
-                        hashMap4 = hashMap7;
-                        linkedHashMap3 = linkedHashMap;
-                        et5Var = new et5(j25, f2, j26, g3 == -9.223372036854776E18d ? -9223372036854775807L : (long) (g3 * 1000000.0d), f(x2, e0, s05Var));
-                    } else if (x2.startsWith("#EXT-X-PART-INF")) {
-                        j7 = (long) (Double.parseDouble(k(x2, W, Collections.EMPTY_MAP, s05Var)) * 1000000.0d);
-                    } else {
-                        boolean startsWith = x2.startsWith("#EXT-X-MAP");
-                        Pattern pattern = m0;
-                        Pattern pattern2 = s0;
-                        if (startsWith) {
-                            String k2 = k(x2, pattern2, hashMap3, s05Var);
-                            String j27 = j(x2, pattern, null, hashMap3, s05Var);
-                            if (j27 != null) {
-                                String str24 = ufe.a;
-                                String[] split = j27.split("@", -1);
-                                j6 = Long.parseLong(split[i7]);
-                                if (split.length > 1) {
-                                    j14 = Long.parseLong(split[1]);
-                                }
-                            }
-                            long j28 = j6;
-                            long j29 = j28 == -1 ? 0L : j14;
-                            if (str16 != null && str17 == null) {
-                                throw wd8.b("The encryption IV attribute must be present when an initialization segment is encrypted with METHOD=AES-128.", null);
-                            }
-                            ct5 ct5Var3 = new ct5(k2, j29, j28, str16, str17);
-                            String str25 = str17;
-                            if (j28 != -1) {
-                                j29 += j28;
-                            }
-                            j14 = j29;
-                            ct5Var2 = ct5Var3;
-                            i8 = i13;
-                            j6 = -1;
-                            et5Var = et5Var2;
-                            hashMap4 = hashMap7;
-                            linkedHashMap3 = linkedHashMap;
-                            arrayList15 = arrayList;
-                            str17 = str25;
-                        } else {
-                            String str26 = str17;
-                            ArrayList arrayList26 = arrayList13;
-                            ArrayList arrayList27 = arrayList14;
-                            if (x2.startsWith("#EXT-X-TARGETDURATION")) {
-                                j9 = Integer.parseInt(k(x2, T, Collections.EMPTY_MAP, s05Var)) * 1000000;
-                            } else if (x2.startsWith("#EXT-X-MEDIA-SEQUENCE")) {
-                                j13 = Long.parseLong(k(x2, f0, Collections.EMPTY_MAP, s05Var));
-                                i8 = i13;
-                                j10 = j13;
-                                et5Var = et5Var2;
-                                hashMap4 = hashMap7;
-                                linkedHashMap3 = linkedHashMap;
-                                arrayList15 = arrayList;
-                                str17 = str26;
-                                arrayList14 = arrayList27;
-                                arrayList13 = arrayList26;
-                            } else if (x2.startsWith("#EXT-X-VERSION")) {
-                                i12 = Integer.parseInt(k(x2, X, Collections.EMPTY_MAP, s05Var));
-                            } else {
-                                if (x2.startsWith("#EXT-X-DEFINE")) {
-                                    String j30 = j(x2, x0, null, hashMap3, s05Var);
-                                    String j31 = j(x2, y0, null, hashMap3, s05Var);
-                                    if (j30 != null) {
-                                        m(j30, hashMap3);
-                                        hashMap3.put(j30, k(x2, I0, hashMap3, s05Var));
-                                    } else if (j31 != null) {
-                                        m(j31, hashMap3);
-                                        String queryParameter = uri.getQueryParameter(j31);
-                                        if (queryParameter == null) {
-                                            throw wd8.b("QUERYPARAM \"" + j31 + "\" not found in playlist URI", null);
-                                        }
-                                        hashMap3.put(j31, queryParameter);
-                                    } else {
-                                        String k3 = k(x2, J0, hashMap3, s05Var);
-                                        m(k3, hashMap3);
-                                        String str27 = (String) jt5Var2.l.get(k3);
-                                        if (str27 != null) {
-                                            hashMap3.put(k3, str27);
-                                        }
-                                    }
-                                    str = str16;
-                                    i = i13;
-                                    str2 = str14;
-                                    i2 = i7;
-                                    j = j6;
-                                    i3 = i10;
-                                    at5Var = at5Var2;
-                                    str3 = str18;
-                                    j2 = j16;
-                                    str4 = str15;
-                                    hashMap2 = hashMap7;
-                                    linkedHashMap2 = linkedHashMap;
-                                    arrayList2 = arrayList26;
-                                    str5 = uri2;
-                                    treeMap = treeMap2;
-                                } else if (x2.startsWith("#EXTINF")) {
-                                    j16 = new BigDecimal(k(x2, g0, Collections.EMPTY_MAP, s05Var)).multiply(new BigDecimal(1000000L)).longValue();
-                                    str15 = j(x2, h0, str14, hashMap3, s05Var);
-                                } else if (x2.startsWith("#EXT-X-SKIP")) {
-                                    int parseInt = Integer.parseInt(k(x2, b0, Collections.EMPTY_MAP, s05Var));
-                                    v2h.q((ft5Var2 == null || !arrayList12.isEmpty()) ? i7 : 1);
-                                    String str28 = ufe.a;
-                                    long j32 = ft5Var2.k;
-                                    r06 r06Var = ft5Var2.r;
-                                    int i16 = (int) (j10 - j32);
-                                    int i17 = parseInt + i16;
-                                    if (i16 >= 0 && i17 <= r06Var.size()) {
-                                        long j33 = j15;
-                                        str17 = str26;
-                                        while (i16 < i17) {
-                                            ct5 ct5Var4 = (ct5) r06Var.get(i16);
-                                            if (j10 != ft5Var2.k) {
-                                                int i18 = (ft5Var2.j - i9) + ct5Var4.d;
-                                                r06 r06Var2 = ct5Var4.y;
-                                                ArrayList arrayList28 = new ArrayList();
-                                                int i19 = i7;
-                                                long j34 = j33;
-                                                while (i19 < r06Var2.size()) {
-                                                    at5 at5Var4 = (at5) r06Var2.get(i19);
-                                                    arrayList28.add(new at5(at5Var4.a, at5Var4.b, at5Var4.c, i18, j34, at5Var4.f, at5Var4.h, at5Var4.n, at5Var4.r, at5Var4.s, at5Var4.w, at5Var4.x, at5Var4.y));
-                                                    j34 += at5Var4.c;
-                                                    i19++;
-                                                    str14 = str14;
-                                                }
-                                                str6 = str14;
-                                                ct5Var4 = new ct5(ct5Var4.a, ct5Var4.b, ct5Var4.x, ct5Var4.c, i18, j33, ct5Var4.f, ct5Var4.h, ct5Var4.n, ct5Var4.r, ct5Var4.s, ct5Var4.w, arrayList28);
-                                            } else {
-                                                str6 = str14;
-                                            }
-                                            arrayList12.add(ct5Var4);
-                                            long j35 = ct5Var4.c;
-                                            String str29 = ct5Var4.n;
-                                            j33 += j35;
-                                            long j36 = ct5Var4.s;
-                                            if (j36 != -1) {
-                                                j14 = ct5Var4.r + j36;
-                                            }
-                                            int i20 = ct5Var4.d;
-                                            ct5 ct5Var5 = ct5Var4.b;
-                                            wx3 wx3Var8 = ct5Var4.f;
-                                            String str30 = ct5Var4.h;
-                                            if (str29 == null || !str29.equals(Long.toHexString(j13))) {
-                                                str17 = str29;
-                                            }
-                                            j13++;
-                                            i16++;
-                                            i13 = i20;
-                                            ct5Var2 = ct5Var5;
-                                            str16 = str30;
-                                            wx3Var7 = wx3Var8;
-                                            j11 = j33;
-                                            str14 = str6;
-                                        }
-                                        jt5Var2 = jt5Var;
-                                        i8 = i13;
-                                        et5Var = et5Var2;
-                                        hashMap4 = hashMap7;
-                                        linkedHashMap3 = linkedHashMap;
-                                        arrayList15 = arrayList;
-                                        arrayList14 = arrayList27;
-                                        arrayList13 = arrayList26;
-                                        j15 = j33;
-                                    }
-                                } else {
-                                    str2 = str14;
-                                    if (x2.startsWith("#EXT-X-KEY")) {
-                                        String k4 = k(x2, p0, hashMap3, s05Var);
-                                        String j37 = j(x2, q0, "identity", hashMap3, s05Var);
-                                        if ("NONE".equals(k4)) {
-                                            treeMap2.clear();
-                                            wx3Var7 = null;
-                                            str16 = null;
-                                            str17 = null;
-                                        } else {
-                                            String j38 = j(x2, t0, null, hashMap3, s05Var);
-                                            if (!"identity".equals(j37)) {
-                                                String str31 = str18;
-                                                if (str31 == null) {
-                                                    str18 = ("SAMPLE-AES-CENC".equals(k4) || "SAMPLE-AES-CTR".equals(k4)) ? "cenc" : "cbcs";
-                                                } else {
-                                                    str18 = str31;
-                                                }
-                                                vx3 c4 = c(x2, j37, hashMap3, s05Var);
-                                                if (c4 != null) {
-                                                    treeMap2.put(j37, c4);
-                                                    str17 = j38;
-                                                    wx3Var7 = null;
-                                                    str16 = null;
-                                                }
-                                            } else if ("AES-128".equals(k4)) {
-                                                str16 = k(x2, pattern2, hashMap3, s05Var);
-                                                str17 = j38;
-                                            }
-                                            str17 = j38;
-                                            str16 = null;
-                                        }
-                                        jt5Var2 = jt5Var;
-                                        i8 = i13;
-                                        et5Var = et5Var2;
-                                        hashMap4 = hashMap7;
-                                        linkedHashMap3 = linkedHashMap;
-                                        arrayList15 = arrayList;
-                                    } else {
-                                        String str32 = str18;
-                                        if (x2.startsWith("#EXT-X-BYTERANGE")) {
-                                            String k5 = k(x2, l0, hashMap3, s05Var);
-                                            String str33 = ufe.a;
-                                            String[] split2 = k5.split("@", -1);
-                                            j6 = Long.parseLong(split2[i7]);
-                                            if (split2.length > 1) {
-                                                j14 = Long.parseLong(split2[1]);
-                                            }
-                                        } else if (x2.startsWith("#EXT-X-DISCONTINUITY-SEQUENCE")) {
-                                            i9 = Integer.parseInt(x2.substring(x2.indexOf(58) + 1));
-                                            jt5Var2 = jt5Var;
-                                            str18 = str32;
-                                            i8 = i13;
-                                            et5Var = et5Var2;
-                                            hashMap4 = hashMap7;
-                                            linkedHashMap3 = linkedHashMap;
-                                            arrayList15 = arrayList;
-                                            str17 = str26;
-                                            arrayList14 = arrayList27;
-                                            arrayList13 = arrayList26;
-                                            str14 = str2;
-                                            z4 = true;
-                                        } else if (x2.equals("#EXT-X-DISCONTINUITY")) {
-                                            i8 = i13 + 1;
-                                            jt5Var2 = jt5Var;
-                                            str18 = str32;
-                                            et5Var = et5Var2;
-                                            hashMap4 = hashMap7;
-                                            linkedHashMap3 = linkedHashMap;
-                                            arrayList15 = arrayList;
-                                            str17 = str26;
-                                        } else {
-                                            if (x2.startsWith("#EXT-X-PROGRAM-DATE-TIME")) {
-                                                if (j12 == 0) {
-                                                    j12 = ufe.X(ufe.a0(x2.substring(x2.indexOf(58) + 1))) - j15;
-                                                }
-                                            } else if (x2.equals("#EXT-X-GAP")) {
-                                                jt5Var2 = jt5Var;
-                                                str18 = str32;
-                                                i8 = i13;
-                                                et5Var = et5Var2;
-                                                hashMap4 = hashMap7;
-                                                linkedHashMap3 = linkedHashMap;
-                                                arrayList15 = arrayList;
-                                                str17 = str26;
-                                                arrayList14 = arrayList27;
-                                                arrayList13 = arrayList26;
-                                                str14 = str2;
-                                                i10 = 1;
-                                            } else if (x2.equals("#EXT-X-INDEPENDENT-SEGMENTS")) {
-                                                jt5Var2 = jt5Var;
-                                                str18 = str32;
-                                                i8 = i13;
-                                                et5Var = et5Var2;
-                                                hashMap4 = hashMap7;
-                                                linkedHashMap3 = linkedHashMap;
-                                                arrayList15 = arrayList;
-                                                str17 = str26;
-                                                arrayList14 = arrayList27;
-                                                arrayList13 = arrayList26;
-                                                str14 = str2;
-                                                z3 = true;
-                                            } else if (x2.equals("#EXT-X-ENDLIST")) {
-                                                jt5Var2 = jt5Var;
-                                                str18 = str32;
-                                                i8 = i13;
-                                                et5Var = et5Var2;
-                                                hashMap4 = hashMap7;
-                                                linkedHashMap3 = linkedHashMap;
-                                                arrayList15 = arrayList;
-                                                str17 = str26;
-                                                arrayList14 = arrayList27;
-                                                arrayList13 = arrayList26;
-                                                str14 = str2;
-                                                z6 = true;
-                                            } else if (x2.startsWith("#EXT-X-RENDITION-REPORT")) {
-                                                arrayList27.add(new bt5(Uri.parse(b9h.c(uri2, k(x2, pattern2, hashMap3, s05Var))), i(x2, i0, s05Var), h(x2, j0, s05Var)));
-                                            } else if (x2.startsWith("#EXT-X-PRELOAD-HINT")) {
-                                                at5 at5Var5 = at5Var2;
-                                                if (at5Var5 == null && "PART".equals(k(x2, v0, hashMap3, s05Var))) {
-                                                    wx3 wx3Var9 = wx3Var7;
-                                                    String k6 = k(x2, pattern2, hashMap3, s05Var);
-                                                    long i21 = i(x2, n0, s05Var);
-                                                    long i22 = i(x2, o0, s05Var);
-                                                    String hexString = str16 == null ? null : str26 != null ? str26 : Long.toHexString(j13);
-                                                    if (wx3Var9 != null || treeMap2.isEmpty()) {
-                                                        wx3Var = wx3Var9;
-                                                    } else {
-                                                        vx3[] vx3VarArr = (vx3[]) treeMap2.values().toArray(new vx3[i7]);
-                                                        wx3 wx3Var10 = new wx3(str32, true, vx3VarArr);
-                                                        if (wx3Var6 == null) {
-                                                            wx3Var2 = b(str32, vx3VarArr);
-                                                            wx3Var = wx3Var10;
-                                                            if (i21 == -1 && i22 == -1) {
-                                                                str7 = str16;
-                                                                i4 = i13;
-                                                                at5Var2 = at5Var5;
-                                                            } else {
-                                                                if (i21 == -1) {
-                                                                    i21 = 0;
-                                                                }
-                                                                long j39 = j11;
-                                                                at5 at5Var6 = new at5(k6, ct5Var2, 0L, i13, j39, wx3Var, str16, hexString, i21, i22, false, false, true);
-                                                                j11 = j39;
-                                                                str7 = str16;
-                                                                i4 = i13;
-                                                                at5Var2 = at5Var6;
-                                                            }
-                                                            arrayList14 = arrayList27;
-                                                            str18 = str32;
-                                                            wx3Var6 = wx3Var2;
-                                                            wx3Var7 = wx3Var;
-                                                            i8 = i4;
-                                                            str16 = str7;
-                                                            et5Var = et5Var2;
-                                                            hashMap4 = hashMap7;
-                                                            linkedHashMap3 = linkedHashMap;
-                                                            arrayList15 = arrayList;
-                                                            str17 = str26;
-                                                            arrayList13 = arrayList26;
-                                                            str14 = str2;
-                                                            i7 = 0;
-                                                            jt5Var2 = jt5Var;
-                                                        } else {
-                                                            wx3Var = wx3Var10;
-                                                        }
-                                                    }
-                                                    wx3Var2 = wx3Var6;
-                                                    if (i21 == -1) {
-                                                    }
-                                                    if (i21 == -1) {
-                                                    }
-                                                    long j392 = j11;
-                                                    at5 at5Var62 = new at5(k6, ct5Var2, 0L, i13, j392, wx3Var, str16, hexString, i21, i22, false, false, true);
-                                                    j11 = j392;
-                                                    str7 = str16;
-                                                    i4 = i13;
-                                                    at5Var2 = at5Var62;
-                                                    arrayList14 = arrayList27;
-                                                    str18 = str32;
-                                                    wx3Var6 = wx3Var2;
-                                                    wx3Var7 = wx3Var;
-                                                    i8 = i4;
-                                                    str16 = str7;
-                                                    et5Var = et5Var2;
-                                                    hashMap4 = hashMap7;
-                                                    linkedHashMap3 = linkedHashMap;
-                                                    arrayList15 = arrayList;
-                                                    str17 = str26;
-                                                    arrayList13 = arrayList26;
-                                                    str14 = str2;
-                                                    i7 = 0;
-                                                    jt5Var2 = jt5Var;
-                                                } else {
-                                                    str = str16;
-                                                    i = i13;
-                                                    arrayList27 = arrayList27;
-                                                    str5 = uri2;
-                                                    at5Var = at5Var5;
-                                                    str3 = str32;
-                                                    treeMap = treeMap2;
-                                                    i2 = i7;
-                                                    j = j6;
-                                                    i3 = i10;
-                                                    j2 = j16;
-                                                    str4 = str15;
-                                                    hashMap2 = hashMap7;
-                                                    linkedHashMap2 = linkedHashMap;
-                                                    arrayList2 = arrayList26;
-                                                }
-                                            } else {
-                                                str = str16;
-                                                i = i13;
-                                                wx3 wx3Var11 = wx3Var7;
-                                                at5 at5Var7 = at5Var2;
-                                                if (x2.startsWith("#EXT-X-PART")) {
-                                                    String hexString2 = str == null ? null : str26 != null ? str26 : Long.toHexString(j13);
-                                                    String k7 = k(x2, pattern2, hashMap3, s05Var);
-                                                    long parseDouble2 = (long) (Double.parseDouble(k(x2, U, Collections.EMPTY_MAP, s05Var)) * 1000000.0d);
-                                                    boolean f3 = f(x2, F0, s05Var) | (z3 && arrayList26.isEmpty());
-                                                    boolean f4 = f(x2, G0, s05Var);
-                                                    String j40 = j(x2, pattern, null, hashMap3, s05Var);
-                                                    if (j40 != null) {
-                                                        String str34 = ufe.a;
-                                                        String[] split3 = j40.split("@", -1);
-                                                        j5 = Long.parseLong(split3[0]);
-                                                        str13 = uri2;
-                                                        if (split3.length > 1) {
-                                                            j17 = Long.parseLong(split3[1]);
-                                                        }
-                                                    } else {
-                                                        str13 = uri2;
-                                                        j5 = -1;
-                                                    }
-                                                    if (j5 == -1) {
-                                                        j17 = 0;
-                                                    }
-                                                    if (wx3Var11 != null || treeMap2.isEmpty()) {
-                                                        wx3Var4 = wx3Var11;
-                                                    } else {
-                                                        vx3[] vx3VarArr2 = (vx3[]) treeMap2.values().toArray(new vx3[0]);
-                                                        wx3 wx3Var12 = new wx3(str32, true, vx3VarArr2);
-                                                        if (wx3Var6 == null) {
-                                                            wx3Var5 = b(str32, vx3VarArr2);
-                                                            wx3Var4 = wx3Var12;
-                                                            long j41 = j11;
-                                                            arrayList26.add(new at5(k7, ct5Var2, parseDouble2, i, j41, wx3Var4, str, hexString2, j17, j5, f4, f3, false));
-                                                            j11 = j41 + parseDouble2;
-                                                            if (j5 != -1) {
-                                                                j17 += j5;
-                                                            }
-                                                            arrayList14 = arrayList27;
-                                                            str18 = str32;
-                                                            wx3Var6 = wx3Var5;
-                                                            arrayList13 = arrayList26;
-                                                            wx3Var7 = wx3Var4;
-                                                            i8 = i;
-                                                            str16 = str;
-                                                            uri2 = str13;
-                                                            et5Var = et5Var2;
-                                                            hashMap4 = hashMap7;
-                                                            linkedHashMap3 = linkedHashMap;
-                                                            arrayList15 = arrayList;
-                                                            str17 = str26;
-                                                            str14 = str2;
-                                                            i7 = 0;
-                                                            jt5Var2 = jt5Var;
-                                                            at5Var2 = at5Var7;
-                                                        } else {
-                                                            wx3Var4 = wx3Var12;
-                                                        }
-                                                    }
-                                                    wx3Var5 = wx3Var6;
-                                                    long j412 = j11;
-                                                    arrayList26.add(new at5(k7, ct5Var2, parseDouble2, i, j412, wx3Var4, str, hexString2, j17, j5, f4, f3, false));
-                                                    j11 = j412 + parseDouble2;
-                                                    if (j5 != -1) {
-                                                    }
-                                                    arrayList14 = arrayList27;
-                                                    str18 = str32;
-                                                    wx3Var6 = wx3Var5;
-                                                    arrayList13 = arrayList26;
-                                                    wx3Var7 = wx3Var4;
-                                                    i8 = i;
-                                                    str16 = str;
-                                                    uri2 = str13;
-                                                    et5Var = et5Var2;
-                                                    hashMap4 = hashMap7;
-                                                    linkedHashMap3 = linkedHashMap;
-                                                    arrayList15 = arrayList;
-                                                    str17 = str26;
-                                                    str14 = str2;
-                                                    i7 = 0;
-                                                    jt5Var2 = jt5Var;
-                                                    at5Var2 = at5Var7;
-                                                } else {
-                                                    str5 = uri2;
-                                                    if (x2.startsWith("#EXT-X-DATERANGE")) {
-                                                        if (j(x2, L0, str2, hashMap3, s05Var).equals("com.apple.hls.interstitial")) {
-                                                            String k8 = k(x2, K0, hashMap3, s05Var);
-                                                            String j42 = j(x2, R0, null, hashMap3, s05Var);
-                                                            Uri parse = j42 != null ? Uri.parse(j42) : null;
-                                                            arrayList4 = arrayList26;
-                                                            String j43 = j(x2, S0, null, hashMap3, s05Var);
-                                                            Uri parse2 = j43 != null ? Uri.parse(j43) : null;
-                                                            wx3Var7 = wx3Var11;
-                                                            String j44 = j(x2, M0, null, hashMap3, s05Var);
-                                                            long X2 = j44 != null ? ufe.X(ufe.a0(j44)) : -9223372036854775807L;
-                                                            String j45 = j(x2, O0, null, hashMap3, s05Var);
-                                                            long X3 = j45 != null ? ufe.X(ufe.a0(j45)) : -9223372036854775807L;
-                                                            ArrayList arrayList29 = new ArrayList();
-                                                            str2 = str2;
-                                                            String j46 = j(x2, N0, null, hashMap3, s05Var);
-                                                            if (j46 != null) {
-                                                                String str35 = ufe.a;
-                                                                treeMap = treeMap2;
-                                                                String[] split4 = j46.split(",", -1);
-                                                                int length = split4.length;
-                                                                int i23 = 0;
-                                                                while (i23 < length) {
-                                                                    int i24 = i23;
-                                                                    String trim = split4[i23].trim();
-                                                                    trim.getClass();
-                                                                    switch (trim.hashCode()) {
-                                                                        case 79491:
-                                                                            i6 = length;
-                                                                            if (trim.equals("PRE")) {
-                                                                                c3 = 0;
-                                                                                break;
-                                                                            }
-                                                                            c3 = 65535;
-                                                                            break;
-                                                                        case 2430593:
-                                                                            i6 = length;
-                                                                            if (trim.equals("ONCE")) {
-                                                                                c3 = 1;
-                                                                                break;
-                                                                            }
-                                                                            c3 = 65535;
-                                                                            break;
-                                                                        case 2461856:
-                                                                            i6 = length;
-                                                                            if (trim.equals("POST")) {
-                                                                                c3 = 2;
-                                                                                break;
-                                                                            }
-                                                                            c3 = 65535;
-                                                                            break;
-                                                                        default:
-                                                                            i6 = length;
-                                                                            c3 = 65535;
-                                                                            break;
-                                                                    }
-                                                                    switch (c3) {
-                                                                        case 0:
-                                                                        case 1:
-                                                                        case 2:
-                                                                            arrayList29.add(trim);
-                                                                            break;
-                                                                    }
-                                                                    i23 = i24 + 1;
-                                                                    length = i6;
-                                                                }
-                                                            } else {
-                                                                treeMap = treeMap2;
-                                                            }
-                                                            arrayList27 = arrayList27;
-                                                            double g4 = g(x2, V, -1.0d, s05Var);
-                                                            long j47 = g4 >= 0.0d ? (long) (g4 * 1000000.0d) : -9223372036854775807L;
-                                                            at5 at5Var8 = at5Var7;
-                                                            double g5 = g(x2, P0, -1.0d, s05Var);
-                                                            long j48 = g5 >= 0.0d ? (long) (g5 * 1000000.0d) : -9223372036854775807L;
-                                                            boolean f5 = f(x2, Q0, s05Var);
-                                                            double g6 = g(x2, T0, Double.MIN_VALUE, s05Var);
-                                                            long j49 = g6 != Double.MIN_VALUE ? (long) (g6 * 1000000.0d) : -9223372036854775807L;
-                                                            double g7 = g(x2, U0, -1.0d, s05Var);
-                                                            long j50 = g7 >= 0.0d ? (long) (g7 * 1000000.0d) : -9223372036854775807L;
-                                                            ArrayList arrayList30 = new ArrayList();
-                                                            String j51 = j(x2, V0, null, hashMap3, s05Var);
-                                                            if (j51 != null) {
-                                                                String str36 = ufe.a;
-                                                                String[] split5 = j51.split(",", -1);
-                                                                int length2 = split5.length;
-                                                                str8 = str32;
-                                                                int i25 = 0;
-                                                                while (i25 < length2) {
-                                                                    int i26 = i25;
-                                                                    String trim2 = split5[i25].trim();
-                                                                    trim2.getClass();
-                                                                    String[] strArr = split5;
-                                                                    if (trim2.equals("IN") || trim2.equals("OUT")) {
-                                                                        arrayList30.add(trim2);
-                                                                    }
-                                                                    i25 = i26 + 1;
-                                                                    split5 = strArr;
-                                                                }
-                                                            } else {
-                                                                str8 = str32;
-                                                            }
-                                                            ArrayList arrayList31 = new ArrayList();
-                                                            String j52 = j(x2, W0, null, hashMap3, s05Var);
-                                                            if (j52 != null) {
-                                                                String str37 = ufe.a;
-                                                                String[] split6 = j52.split(",", -1);
-                                                                int length3 = split6.length;
-                                                                int i27 = 0;
-                                                                while (i27 < length3) {
-                                                                    String[] strArr2 = split6;
-                                                                    String trim3 = split6[i27].trim();
-                                                                    trim3.getClass();
-                                                                    int i28 = length3;
-                                                                    if (trim3.equals("JUMP") || trim3.equals("SKIP")) {
-                                                                        arrayList31.add(trim3);
-                                                                    }
-                                                                    i27++;
-                                                                    length3 = i28;
-                                                                    split6 = strArr2;
-                                                                }
-                                                            }
-                                                            Boolean valueOf = j(x2, X0, null, hashMap3, s05Var) != null ? Boolean.valueOf(!r4.equals("NO")) : null;
-                                                            String j53 = j(x2, Y0, null, hashMap3, s05Var);
-                                                            if (j53 != null) {
-                                                                if (j53.equals("RANGE")) {
-                                                                    str19 = "RANGE";
-                                                                }
-                                                                j4 = j(x2, Z0, null, hashMap3, s05Var);
-                                                                if (j4 != null) {
-                                                                    str10 = "PRIMARY";
-                                                                    if (!j4.equals("PRIMARY")) {
-                                                                        str10 = "HIGHLIGHT";
-                                                                    }
-                                                                    double g8 = g(x2, a1, -1.0d, s05Var);
-                                                                    long j54 = g8 >= 0.0d ? (long) (g8 * 1000000.0d) : -9223372036854775807L;
-                                                                    str11 = str19;
-                                                                    double g9 = g(x2, b1, -1.0d, s05Var);
-                                                                    long j55 = g9 >= 0.0d ? (long) (g9 * 1000000.0d) : -9223372036854775807L;
-                                                                    String j56 = j(x2, c1, null, hashMap3, s05Var);
-                                                                    ArrayList arrayList32 = new ArrayList();
-                                                                    String substring = x2.substring(17);
-                                                                    int i29 = s05.b;
-                                                                    b = s05Var.b(e1, substring);
-                                                                    while (true) {
-                                                                        str12 = str11;
-                                                                        if (b.find()) {
-                                                                            String group = b.group();
-                                                                            group.getClass();
-                                                                            at5 at5Var9 = at5Var8;
-                                                                            switch (group.hashCode()) {
-                                                                                case -2136701954:
-                                                                                    if (group.equals("X-SNAP=")) {
-                                                                                        c2 = 0;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case -1843050726:
-                                                                                    if (group.equals("X-CONTENT-MAY-VARY=")) {
-                                                                                        c2 = 1;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case -148960310:
-                                                                                    if (group.equals("X-PLAYOUT-LIMIT=")) {
-                                                                                        c2 = 2;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case -36345757:
-                                                                                    if (group.equals("X-TIMELINE-STYLE=")) {
-                                                                                        c2 = 3;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 397239341:
-                                                                                    if (group.equals("X-ASSET-LIST=")) {
-                                                                                        c2 = 4;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 850193465:
-                                                                                    if (group.equals("X-TIMELINE-OCCUPIES=")) {
-                                                                                        c2 = 5;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1065650400:
-                                                                                    if (group.equals("X-SKIP-CONTROL-DURATION=")) {
-                                                                                        c2 = 6;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1274498945:
-                                                                                    if (group.equals("X-SKIP-CONTROL-OFFSET=")) {
-                                                                                        c2 = 7;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1472528844:
-                                                                                    if (group.equals("X-RESTRICT=")) {
-                                                                                        c2 = '\b';
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1748487807:
-                                                                                    if (group.equals("X-RESUME-OFFSET=")) {
-                                                                                        c2 = '\t';
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 1814205923:
-                                                                                    if (group.equals("X-ASSET-URI=")) {
-                                                                                        c2 = '\n';
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                case 2080546752:
-                                                                                    if (group.equals("X-SKIP-CONTROL-LABEL-ID=")) {
-                                                                                        c2 = 11;
-                                                                                        break;
-                                                                                    }
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                                default:
-                                                                                    c2 = 65535;
-                                                                                    break;
-                                                                            }
-                                                                            switch (c2) {
-                                                                                case 0:
-                                                                                case 1:
-                                                                                case 2:
-                                                                                case 3:
-                                                                                case 4:
-                                                                                case 5:
-                                                                                case 6:
-                                                                                case 7:
-                                                                                case '\b':
-                                                                                case '\t':
-                                                                                case '\n':
-                                                                                case 11:
-                                                                                    arrayList10 = arrayList29;
-                                                                                    matcher = b;
-                                                                                    z = f5;
-                                                                                    arrayList11 = arrayList12;
-                                                                                    break;
-                                                                                default:
-                                                                                    matcher = b;
-                                                                                    String n2 = rw2.n(1, 0, group);
-                                                                                    String concat = n2.concat("=");
-                                                                                    int length4 = concat.length() + substring.indexOf(concat);
-                                                                                    z = f5;
-                                                                                    String substring2 = substring.substring(length4, (substring.length() == length4 + 1 ? 1 : 2) + length4);
-                                                                                    if (substring2.startsWith("\"")) {
-                                                                                        xs5Var = new xs5(0, n2, k(substring, Pattern.compile(n2.concat("=\"((?:.|\f)+?)\"")), hashMap3, s05Var));
-                                                                                        arrayList11 = arrayList12;
-                                                                                        arrayList10 = arrayList29;
-                                                                                    } else if (substring2.equals("0x") || substring2.equals("0X")) {
-                                                                                        arrayList11 = arrayList12;
-                                                                                        arrayList10 = arrayList29;
-                                                                                        xs5Var = new xs5(1, n2, k(substring, Pattern.compile(n2.concat("=(0[xX][A-F0-9]+)")), hashMap3, s05Var));
-                                                                                    } else {
-                                                                                        arrayList11 = arrayList12;
-                                                                                        arrayList10 = arrayList29;
-                                                                                        xs5Var = new xs5(n2, Double.parseDouble(k(substring, Pattern.compile(n2.concat("=([\\d\\.]+)\\b")), Collections.EMPTY_MAP, s05Var)));
-                                                                                    }
-                                                                                    arrayList32.add(xs5Var);
-                                                                                    break;
-                                                                            }
-                                                                            arrayList12 = arrayList11;
-                                                                            str11 = str12;
-                                                                            b = matcher;
-                                                                            f5 = z;
-                                                                            arrayList29 = arrayList10;
-                                                                            at5Var8 = at5Var9;
-                                                                        } else {
-                                                                            ArrayList arrayList33 = arrayList29;
-                                                                            at5Var = at5Var8;
-                                                                            boolean z10 = f5;
-                                                                            linkedHashMap2 = linkedHashMap;
-                                                                            ArrayList arrayList34 = arrayList12;
-                                                                            ys5 ys5Var2 = linkedHashMap2.containsKey(k8) ? (ys5) linkedHashMap2.get(k8) : new ys5(k8);
-                                                                            if (parse == null) {
-                                                                                ys5Var2.getClass();
-                                                                            } else {
-                                                                                Uri uri6 = ys5Var2.c;
-                                                                                if (uri6 != null) {
-                                                                                    v2h.i(uri6.equals(parse), "Can't change assetUri from %s to %s", ys5Var2.c, parse);
-                                                                                }
-                                                                                ys5Var2.c = parse;
-                                                                            }
-                                                                            if (parse2 != null) {
-                                                                                Uri uri7 = ys5Var2.d;
-                                                                                if (uri7 != null) {
-                                                                                    v2h.i(uri7.equals(parse2), "Can't change assetListUri from %s to %s", ys5Var2.d, parse2);
-                                                                                }
-                                                                                ys5Var2.d = parse2;
-                                                                            }
-                                                                            if (X2 != -9223372036854775807L) {
-                                                                                long j57 = ys5Var2.e;
-                                                                                if (j57 != -9223372036854775807L) {
-                                                                                    v2h.g(j57 == X2, "Can't change startDateUnixUs from %s to %s", j57, X2);
-                                                                                }
-                                                                                ys5Var2.e = X2;
-                                                                            }
-                                                                            if (X3 != -9223372036854775807L) {
-                                                                                long j58 = ys5Var2.f;
-                                                                                if (j58 != -9223372036854775807L) {
-                                                                                    v2h.g(j58 == X3, "Can't change endDateUnixUs from %s to %s", j58, X3);
-                                                                                }
-                                                                                ys5Var2.f = X3;
-                                                                            }
-                                                                            if (j47 != -9223372036854775807L) {
-                                                                                long j59 = ys5Var2.g;
-                                                                                if (j59 != -9223372036854775807L) {
-                                                                                    v2h.g(j59 == j47, "Can't change durationUs from %s to %s", j59, j47);
-                                                                                }
-                                                                                ys5Var2.g = j47;
-                                                                            }
-                                                                            if (j48 != -9223372036854775807L) {
-                                                                                long j60 = ys5Var2.h;
-                                                                                if (j60 != -9223372036854775807L) {
-                                                                                    v2h.g(j60 == j48, "Can't change plannedDurationUs from %s to %s", j60, j48);
-                                                                                }
-                                                                                ys5Var2.h = j48;
-                                                                            }
-                                                                            if (arrayList33.isEmpty()) {
-                                                                                arrayList5 = arrayList34;
-                                                                            } else {
-                                                                                if (ys5Var2.i.isEmpty()) {
-                                                                                    arrayList5 = arrayList34;
-                                                                                    arrayList6 = arrayList33;
-                                                                                } else {
-                                                                                    arrayList6 = arrayList33;
-                                                                                    boolean equals = ys5Var2.i.equals(arrayList6);
-                                                                                    StringBuilder sb = new StringBuilder("Can't change cue from ");
-                                                                                    ArrayList arrayList35 = ys5Var2.i;
-                                                                                    StringBuilder sb2 = new StringBuilder();
-                                                                                    Iterator it3 = arrayList35.iterator();
-                                                                                    if (it3.hasNext()) {
-                                                                                        arrayList5 = arrayList34;
-                                                                                        Object next = it3.next();
-                                                                                        while (true) {
-                                                                                            sb2.append((CharSequence) next);
-                                                                                            if (it3.hasNext()) {
-                                                                                                sb2.append((CharSequence) ", ");
-                                                                                                next = it3.next();
-                                                                                            }
-                                                                                        }
-                                                                                    } else {
-                                                                                        arrayList5 = arrayList34;
-                                                                                    }
-                                                                                    sb.append(sb2.toString());
-                                                                                    sb.append(" to ");
-                                                                                    StringBuilder sb3 = new StringBuilder();
-                                                                                    Iterator it4 = arrayList6.iterator();
-                                                                                    if (it4.hasNext()) {
-                                                                                        Object next2 = it4.next();
-                                                                                        while (true) {
-                                                                                            sb3.append((CharSequence) next2);
-                                                                                            if (it4.hasNext()) {
-                                                                                                sb3.append((CharSequence) ", ");
-                                                                                                next2 = it4.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb.append(sb3.toString());
-                                                                                    v2h.e(sb.toString(), equals);
-                                                                                }
-                                                                                ys5Var2.i = arrayList6;
-                                                                            }
-                                                                            if (z10) {
-                                                                                ys5Var2.j = true;
-                                                                            }
-                                                                            if (j49 != -9223372036854775807L) {
-                                                                                long j61 = ys5Var2.k;
-                                                                                if (j61 != -9223372036854775807L) {
-                                                                                    v2h.g(j61 == j49, "Can't change resumeOffsetUs from %s to %s", j61, j49);
-                                                                                }
-                                                                                ys5Var2.k = j49;
-                                                                            }
-                                                                            if (j50 != -9223372036854775807L) {
-                                                                                long j62 = ys5Var2.l;
-                                                                                if (j62 != -9223372036854775807L) {
-                                                                                    v2h.g(j62 == j50, "Can't change playoutLimitUs from %s to %s", j62, j50);
-                                                                                }
-                                                                                ys5Var2.l = j50;
-                                                                            }
-                                                                            if (!arrayList30.isEmpty()) {
-                                                                                if (ys5Var2.m.isEmpty()) {
-                                                                                    arrayList9 = arrayList30;
-                                                                                } else {
-                                                                                    arrayList9 = arrayList30;
-                                                                                    boolean equals2 = ys5Var2.m.equals(arrayList9);
-                                                                                    StringBuilder sb4 = new StringBuilder("Can't change snapTypes from ");
-                                                                                    ArrayList arrayList36 = ys5Var2.m;
-                                                                                    StringBuilder sb5 = new StringBuilder();
-                                                                                    Iterator it5 = arrayList36.iterator();
-                                                                                    if (it5.hasNext()) {
-                                                                                        Object next3 = it5.next();
-                                                                                        while (true) {
-                                                                                            sb5.append((CharSequence) next3);
-                                                                                            if (it5.hasNext()) {
-                                                                                                sb5.append((CharSequence) ", ");
-                                                                                                next3 = it5.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb4.append(sb5.toString());
-                                                                                    sb4.append(" to ");
-                                                                                    StringBuilder sb6 = new StringBuilder();
-                                                                                    Iterator it6 = arrayList9.iterator();
-                                                                                    if (it6.hasNext()) {
-                                                                                        Object next4 = it6.next();
-                                                                                        while (true) {
-                                                                                            sb6.append((CharSequence) next4);
-                                                                                            if (it6.hasNext()) {
-                                                                                                sb6.append((CharSequence) ", ");
-                                                                                                next4 = it6.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb4.append(sb6.toString());
-                                                                                    v2h.e(sb4.toString(), equals2);
-                                                                                }
-                                                                                ys5Var2.m = arrayList9;
-                                                                            }
-                                                                            if (!arrayList31.isEmpty()) {
-                                                                                if (ys5Var2.n.isEmpty()) {
-                                                                                    arrayList8 = arrayList31;
-                                                                                } else {
-                                                                                    arrayList8 = arrayList31;
-                                                                                    boolean equals3 = ys5Var2.n.equals(arrayList8);
-                                                                                    StringBuilder sb7 = new StringBuilder("Can't change restrictions from ");
-                                                                                    ArrayList arrayList37 = ys5Var2.n;
-                                                                                    StringBuilder sb8 = new StringBuilder();
-                                                                                    Iterator it7 = arrayList37.iterator();
-                                                                                    if (it7.hasNext()) {
-                                                                                        Object next5 = it7.next();
-                                                                                        while (true) {
-                                                                                            sb8.append((CharSequence) next5);
-                                                                                            if (it7.hasNext()) {
-                                                                                                sb8.append((CharSequence) ", ");
-                                                                                                next5 = it7.next();
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb7.append(sb8.toString());
-                                                                                    sb7.append(" to ");
-                                                                                    StringBuilder sb9 = new StringBuilder();
-                                                                                    Iterator it8 = arrayList8.iterator();
-                                                                                    if (it8.hasNext()) {
-                                                                                        while (true) {
-                                                                                            sb9.append((CharSequence) it8.next());
-                                                                                            if (it8.hasNext()) {
-                                                                                                sb9.append((CharSequence) ", ");
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                    sb7.append(sb9.toString());
-                                                                                    v2h.e(sb7.toString(), equals3);
-                                                                                }
-                                                                                ys5Var2.n = arrayList8;
-                                                                            }
-                                                                            HashMap hashMap8 = ys5Var2.b;
-                                                                            if (!arrayList32.isEmpty()) {
-                                                                                int i30 = 0;
-                                                                                while (i30 < arrayList32.size()) {
-                                                                                    xs5 xs5Var2 = (xs5) arrayList32.get(i30);
-                                                                                    String str38 = xs5Var2.a;
-                                                                                    xs5 xs5Var3 = (xs5) hashMap8.get(str38);
-                                                                                    if (xs5Var3 != null) {
-                                                                                        boolean equals4 = xs5Var3.equals(xs5Var2);
-                                                                                        arrayList7 = arrayList32;
-                                                                                        Object[] objArr = {str38, xs5Var3.d, Double.valueOf(xs5Var3.c), xs5Var2.d, Double.valueOf(xs5Var2.c)};
-                                                                                        if (!equals4) {
-                                                                                            no6.j(t5h.a("Can't change %s from %s %s to %s %s", objArr));
-                                                                                            return null;
-                                                                                        }
-                                                                                    } else {
-                                                                                        arrayList7 = arrayList32;
-                                                                                    }
-                                                                                    hashMap8.put(str38, xs5Var2);
-                                                                                    i30++;
-                                                                                    arrayList32 = arrayList7;
-                                                                                }
-                                                                            }
-                                                                            if (valueOf != null) {
-                                                                                Boolean bool2 = ys5Var2.o;
-                                                                                if (bool2 != null) {
-                                                                                    v2h.i(bool2.equals(valueOf), "Can't change contentMayVary from %s to %s", ys5Var2.o, valueOf);
-                                                                                }
-                                                                                ys5Var2.o = valueOf;
-                                                                            }
-                                                                            if (str12 != null) {
-                                                                                String str39 = ys5Var2.p;
-                                                                                if (str39 != null) {
-                                                                                    v2h.i(str39.equals(str12), "Can't change timelineOccupies from %s to %s", ys5Var2.p, str12);
-                                                                                }
-                                                                                ys5Var2.p = str12;
-                                                                            }
-                                                                            if (str10 != null) {
-                                                                                String str40 = ys5Var2.q;
-                                                                                if (str40 != null) {
-                                                                                    v2h.i(str40.equals(str10), "Can't change timelineStyle from %s to %s", ys5Var2.q, str10);
-                                                                                }
-                                                                                ys5Var2.q = str10;
-                                                                            }
-                                                                            if (j54 != -9223372036854775807L) {
-                                                                                long j63 = ys5Var2.r;
-                                                                                if (j63 != -9223372036854775807L) {
-                                                                                    v2h.g(j63 == j54, "Can't change skipControlOffsetUs from %s to %s", j63, j54);
-                                                                                }
-                                                                                ys5Var2.r = j54;
-                                                                            }
-                                                                            if (j55 != -9223372036854775807L) {
-                                                                                long j64 = ys5Var2.s;
-                                                                                if (j64 != -9223372036854775807L) {
-                                                                                    v2h.g(j64 == j55, "Can't change skipControlDurationUs from %s to %s", j64, j55);
-                                                                                }
-                                                                                ys5Var2.s = j55;
-                                                                            }
-                                                                            if (j56 != null) {
-                                                                                String str41 = ys5Var2.t;
-                                                                                if (str41 != null) {
-                                                                                    v2h.i(str41.equals(j56), "Can't change skipControlLabelId from %s to %s", ys5Var2.t, j56);
-                                                                                }
-                                                                                ys5Var2.t = j56;
-                                                                            }
-                                                                            linkedHashMap2.put(k8, ys5Var2);
-                                                                            str3 = str8;
-                                                                            j = j6;
-                                                                            i3 = i10;
-                                                                            j2 = j16;
-                                                                            str4 = str15;
-                                                                            hashMap2 = hashMap7;
-                                                                            arrayList3 = arrayList5;
-                                                                            arrayList2 = arrayList4;
-                                                                            i2 = 0;
-                                                                            jt5Var2 = jt5Var;
-                                                                            linkedHashMap3 = linkedHashMap2;
-                                                                            arrayList13 = arrayList2;
-                                                                            i7 = i2;
-                                                                            arrayList12 = arrayList3;
-                                                                            str15 = str4;
-                                                                            j16 = j2;
-                                                                            i8 = i;
-                                                                            str16 = str;
-                                                                            i10 = i3;
-                                                                            uri2 = str5;
-                                                                            treeMap2 = treeMap;
-                                                                            et5Var = et5Var2;
-                                                                            str17 = str26;
-                                                                            arrayList14 = arrayList27;
-                                                                            at5Var2 = at5Var;
-                                                                            ft5Var2 = ft5Var;
-                                                                            hashMap4 = hashMap2;
-                                                                            str18 = str3;
-                                                                            j6 = j;
-                                                                            arrayList15 = arrayList;
-                                                                            str14 = str2;
-                                                                        }
-                                                                    }
-                                                                }
-                                                                str10 = null;
-                                                                double g82 = g(x2, a1, -1.0d, s05Var);
-                                                                if (g82 >= 0.0d) {
-                                                                }
-                                                                str11 = str19;
-                                                                double g92 = g(x2, b1, -1.0d, s05Var);
-                                                                if (g92 >= 0.0d) {
-                                                                }
-                                                                String j562 = j(x2, c1, null, hashMap3, s05Var);
-                                                                ArrayList arrayList322 = new ArrayList();
-                                                                String substring3 = x2.substring(17);
-                                                                int i292 = s05.b;
-                                                                b = s05Var.b(e1, substring3);
-                                                                while (true) {
-                                                                    str12 = str11;
-                                                                    if (b.find()) {
-                                                                    }
-                                                                    arrayList12 = arrayList11;
-                                                                    str11 = str12;
-                                                                    b = matcher;
-                                                                    f5 = z;
-                                                                    arrayList29 = arrayList10;
-                                                                    at5Var8 = at5Var9;
-                                                                }
-                                                            }
-                                                            str19 = null;
-                                                            j4 = j(x2, Z0, null, hashMap3, s05Var);
-                                                            if (j4 != null) {
-                                                            }
-                                                            str10 = null;
-                                                            double g822 = g(x2, a1, -1.0d, s05Var);
-                                                            if (g822 >= 0.0d) {
-                                                            }
-                                                            str11 = str19;
-                                                            double g922 = g(x2, b1, -1.0d, s05Var);
-                                                            if (g922 >= 0.0d) {
-                                                            }
-                                                            String j5622 = j(x2, c1, null, hashMap3, s05Var);
-                                                            ArrayList arrayList3222 = new ArrayList();
-                                                            String substring32 = x2.substring(17);
-                                                            int i2922 = s05.b;
-                                                            b = s05Var.b(e1, substring32);
-                                                            while (true) {
-                                                                str12 = str11;
-                                                                if (b.find()) {
-                                                                }
-                                                                arrayList12 = arrayList11;
-                                                                str11 = str12;
-                                                                b = matcher;
-                                                                f5 = z;
-                                                                arrayList29 = arrayList10;
-                                                                at5Var8 = at5Var9;
-                                                            }
-                                                        } else {
-                                                            str2 = str2;
-                                                        }
-                                                    }
-                                                    arrayList27 = arrayList27;
-                                                    at5Var = at5Var7;
-                                                    str8 = str32;
-                                                    arrayList4 = arrayList26;
-                                                    wx3Var7 = wx3Var11;
-                                                    treeMap = treeMap2;
-                                                    linkedHashMap2 = linkedHashMap;
-                                                    arrayList5 = arrayList12;
-                                                    if (x2.startsWith("#")) {
-                                                        str3 = str8;
-                                                        j = j6;
-                                                        i3 = i10;
-                                                        j2 = j16;
-                                                        str4 = str15;
-                                                        hashMap2 = hashMap7;
-                                                        arrayList3 = arrayList5;
-                                                        arrayList2 = arrayList4;
-                                                        i2 = 0;
-                                                        jt5Var2 = jt5Var;
-                                                        linkedHashMap3 = linkedHashMap2;
-                                                        arrayList13 = arrayList2;
-                                                        i7 = i2;
-                                                        arrayList12 = arrayList3;
-                                                        str15 = str4;
-                                                        j16 = j2;
-                                                        i8 = i;
-                                                        str16 = str;
-                                                        i10 = i3;
-                                                        uri2 = str5;
-                                                        treeMap2 = treeMap;
-                                                        et5Var = et5Var2;
-                                                        str17 = str26;
-                                                        arrayList14 = arrayList27;
-                                                        at5Var2 = at5Var;
-                                                        ft5Var2 = ft5Var;
-                                                        hashMap4 = hashMap2;
-                                                        str18 = str3;
-                                                        j6 = j;
-                                                        arrayList15 = arrayList;
-                                                        str14 = str2;
-                                                    } else {
-                                                        String hexString3 = str == null ? null : str26 != null ? str26 : Long.toHexString(j13);
-                                                        long j65 = j13 + 1;
-                                                        String l = l(x2, hashMap3, s05Var);
-                                                        ct5 ct5Var6 = (ct5) hashMap7.get(l);
-                                                        if (j6 == -1) {
-                                                            j3 = 0;
-                                                        } else {
-                                                            if (z7 && ct5Var2 == null && ct5Var6 == null) {
-                                                                ct5Var6 = new ct5(l, 0L, j14, null, null);
-                                                                hashMap7.put(l, ct5Var6);
-                                                            }
-                                                            j3 = j14;
-                                                        }
-                                                        if (wx3Var7 != null || treeMap.isEmpty()) {
-                                                            str9 = str8;
-                                                            i5 = 0;
-                                                            wx3Var3 = wx3Var7;
-                                                        } else {
-                                                            i5 = 0;
-                                                            vx3[] vx3VarArr3 = (vx3[]) treeMap.values().toArray(new vx3[0]);
-                                                            str9 = str8;
-                                                            wx3 wx3Var13 = new wx3(str9, true, vx3VarArr3);
-                                                            if (wx3Var6 == null) {
-                                                                wx3Var6 = b(str9, vx3VarArr3);
-                                                            }
-                                                            wx3Var3 = wx3Var13;
-                                                        }
-                                                        String str42 = hexString3;
-                                                        long j66 = j6;
-                                                        long j67 = j15;
-                                                        long j68 = j16;
-                                                        arrayList5.add(new ct5(l, ct5Var2 != null ? ct5Var2 : ct5Var6, str15, j68, i, j67, wx3Var3, str, str42, j3, j66, i10, arrayList4));
-                                                        long j69 = j67 + j68;
-                                                        ArrayList arrayList38 = new ArrayList();
-                                                        if (j6 != -1) {
-                                                            j3 += j66;
-                                                        }
-                                                        j14 = j3;
-                                                        linkedHashMap3 = linkedHashMap2;
-                                                        j13 = j65;
-                                                        hashMap4 = hashMap7;
-                                                        j15 = j69;
-                                                        i7 = i5;
-                                                        i10 = i7;
-                                                        i8 = i;
-                                                        wx3Var7 = wx3Var3;
-                                                        str16 = str;
-                                                        uri2 = str5;
-                                                        j6 = -1;
-                                                        j16 = 0;
-                                                        et5Var = et5Var2;
-                                                        str17 = str26;
-                                                        arrayList14 = arrayList27;
-                                                        at5Var2 = at5Var;
-                                                        str14 = str2;
-                                                        str15 = str14;
-                                                        ft5Var2 = ft5Var;
-                                                        arrayList13 = arrayList38;
-                                                        j11 = j15;
-                                                        arrayList12 = arrayList5;
-                                                        treeMap2 = treeMap;
-                                                        jt5Var2 = jt5Var;
-                                                        str18 = str9;
-                                                        arrayList15 = arrayList;
-                                                    }
-                                                }
-                                            }
-                                            str = str16;
-                                            i = i13;
-                                            str3 = str32;
-                                            treeMap = treeMap2;
-                                            i2 = i7;
-                                            j = j6;
-                                            i3 = i10;
-                                            at5Var = at5Var2;
-                                            j2 = j16;
-                                            str4 = str15;
-                                            hashMap2 = hashMap7;
-                                            linkedHashMap2 = linkedHashMap;
-                                            arrayList2 = arrayList26;
-                                            str5 = uri2;
-                                        }
-                                        jt5Var2 = jt5Var;
-                                        str18 = str32;
-                                        i8 = i13;
-                                        et5Var = et5Var2;
-                                        hashMap4 = hashMap7;
-                                        linkedHashMap3 = linkedHashMap;
-                                        arrayList15 = arrayList;
-                                        str17 = str26;
-                                    }
-                                    arrayList14 = arrayList27;
-                                    arrayList13 = arrayList26;
-                                    str14 = str2;
-                                }
-                                arrayList3 = arrayList12;
-                                jt5Var2 = jt5Var;
-                                linkedHashMap3 = linkedHashMap2;
-                                arrayList13 = arrayList2;
-                                i7 = i2;
-                                arrayList12 = arrayList3;
-                                str15 = str4;
-                                j16 = j2;
-                                i8 = i;
-                                str16 = str;
-                                i10 = i3;
-                                uri2 = str5;
-                                treeMap2 = treeMap;
-                                et5Var = et5Var2;
-                                str17 = str26;
-                                arrayList14 = arrayList27;
-                                at5Var2 = at5Var;
-                                ft5Var2 = ft5Var;
-                                hashMap4 = hashMap2;
-                                str18 = str3;
-                                j6 = j;
-                                arrayList15 = arrayList;
-                                str14 = str2;
-                            }
-                            i8 = i13;
-                            et5Var = et5Var2;
-                            hashMap4 = hashMap7;
-                            linkedHashMap3 = linkedHashMap;
-                            arrayList15 = arrayList;
-                            str17 = str26;
-                            arrayList14 = arrayList27;
-                            arrayList13 = arrayList26;
-                        }
-                    }
-                }
-                i8 = i13;
-                et5Var = et5Var2;
-                linkedHashMap3 = linkedHashMap;
-                arrayList15 = arrayList;
-            }
-            hashMap4 = hashMap7;
-        }
-        throw new lt5();
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Can't wrap try/catch for region: R(31:52|(1:54)(1:147)|55|(2:57|(26:59|60|(1:143)(7:77|(1:79)|80|(1:82)(4:127|(2:128|(3:130|(1:138)(4:132|(1:134)|135|136)|137)(1:139))|140|(3:142|(1:85)(1:126)|86))|83|(0)(0)|86)|87|(2:89|(0))(1:125)|124|92|(1:94)(1:123)|95|96|(1:98)|99|(1:101)(2:117|(1:119)(3:120|121|122))|102|103|104|105|106|107|108|109|(1:111)|112|14|15|16)(1:144))(1:146)|145|60|(0)|143|87|(0)(0)|124|92|(0)(0)|95|96|(0)|99|(0)(0)|102|103|104|105|106|107|108|109|(0)|112|14|15|16) */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x02c4, code lost:
-    
-        if (r6 > 0) goto L109;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0314  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x0393  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x031f  */
-    /* JADX WARN: Removed duplicated region for block: B:123:0x02df  */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x02c7  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x0275  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x026f  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x02ab  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x02d8  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x02ea  */
-    /* JADX WARN: Type inference failed for: r29v1 */
-    /* JADX WARN: Type inference failed for: r29v13 */
-    /* JADX WARN: Type inference failed for: r29v5 */
-    /* JADX WARN: Type inference failed for: r3v7, types: [java.util.List] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static jt5 e(s63 s63Var, Uri uri, s05 s05Var) {
-        int i;
-        int i2;
-        char c2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        it5 it5Var;
+        boolean z2;
+        Bitmap bitmap;
+        Object obj;
+        byte[] bArr;
+        s6a s6aVar;
+        boolean z3;
+        boolean z4;
         String str;
-        int parseInt;
+        Long l;
+        boolean z5;
+        boolean z6;
+        boolean z7;
         String str2;
-        it5 it5Var2;
+        Long l2;
+        boolean z8;
+        float f;
+        float f2;
+        float f3;
+        boolean z9;
+        boolean z10;
+        Bitmap bitmap2;
+        boolean z11;
+        boolean z12;
+        boolean z13;
+        boolean z14;
+        boolean z15;
+        boolean z16;
+        boolean z17;
+        boolean z18;
+        ?? r9;
+        boolean z19;
+        boolean z20;
+        ?? r14;
+        boolean z21;
+        int i;
+        ?? r5;
+        boolean z22;
+        float f4;
+        boolean z23;
+        Bitmap createScaledBitmap;
         String str3;
-        it5 it5Var3;
-        HashMap hashMap;
-        HashSet hashSet;
-        int i3;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        ArrayList arrayList5;
-        ArrayList arrayList6;
-        ArrayList arrayList7;
-        int i4;
+        Object obj2;
+        Bitmap bitmap3;
+        boolean z24;
+        Bitmap createScaledBitmap2;
+        Bitmap bitmap4;
+        s6a s6aVar2;
+        Bitmap bitmap5;
+        s6a s6aVar3;
+        boolean z25;
+        int i2;
+        FileInputStream fileInputStream;
+        Pair O0;
+        ?? intValue;
+        int intValue2;
+        Bitmap bitmap6;
+        Rect rect;
+        s6a s6aVar4;
         String str4;
+        int i3;
+        boolean z26;
+        boolean z27;
+        boolean z28;
+        boolean z29;
+        boolean z30;
+        boolean z31;
+        boolean z32;
+        boolean z33;
+        boolean z34;
+        boolean z35;
+        boolean z36;
+        boolean z37;
+        boolean z38;
+        int i4;
+        boolean z39;
+        Long l3;
         String str5;
-        String y2;
-        kq2 kq2Var;
-        String j;
-        String str6;
+        byte[] bArr2;
+        boolean z40;
+        boolean z41;
+        boolean z42;
+        boolean z43;
+        boolean z44;
+        Bitmap bitmap7;
+        MediaMetadataRetriever mediaMetadataRetriever;
+        cm0 cm0Var;
+        long j;
         int i5;
+        boolean z45;
+        rn rnVar;
         int i6;
-        Uri d2;
-        ArrayList arrayList8;
-        HashMap hashMap2;
-        ArrayList arrayList9;
-        kq2 kq2Var2;
-        String sb;
-        String uri2 = uri.toString();
-        HashMap hashMap3 = new HashMap();
-        HashMap hashMap4 = new HashMap();
-        ArrayList arrayList10 = new ArrayList();
-        ArrayList arrayList11 = new ArrayList();
-        ArrayList arrayList12 = new ArrayList();
-        ArrayList arrayList13 = new ArrayList();
-        ArrayList arrayList14 = new ArrayList();
-        ArrayList arrayList15 = new ArrayList();
-        ArrayList arrayList16 = new ArrayList();
-        ArrayList arrayList17 = new ArrayList();
-        boolean z = false;
-        boolean z2 = false;
-        si4 si4Var = null;
-        while (true) {
-            boolean v = s63Var.v();
-            Pattern pattern = s0;
-            ArrayList arrayList18 = arrayList14;
-            Pattern pattern2 = x0;
-            boolean z3 = z;
-            boolean z4 = z2;
-            if (!v) {
-                ArrayList arrayList19 = arrayList10;
-                HashMap hashMap5 = hashMap3;
-                ArrayList arrayList20 = arrayList15;
-                ArrayList arrayList21 = arrayList17;
-                ArrayList arrayList22 = arrayList11;
-                ArrayList arrayList23 = arrayList12;
-                ArrayList arrayList24 = arrayList13;
-                ArrayList arrayList25 = arrayList16;
-                ArrayList arrayList26 = new ArrayList();
-                HashSet hashSet2 = new HashSet();
-                int i7 = 0;
-                while (i7 < arrayList19.size()) {
-                    it5 it5Var4 = (it5) arrayList19.get(i7);
-                    Uri uri3 = it5Var4.a;
-                    bx4 bx4Var = it5Var4.b;
-                    if (hashSet2.add(uri3)) {
-                        v2h.q(bx4Var.m == null);
-                        ArrayList arrayList27 = (ArrayList) hashMap5.get(it5Var4.a);
-                        arrayList27.getClass();
-                        hashMap = hashMap5;
-                        hashSet = hashSet2;
-                        ys7 ys7Var = new ys7(new xt5(null, null, arrayList27));
-                        ax4 a = bx4Var.a();
-                        a.l = ys7Var;
-                        arrayList26.add(new it5(it5Var4.a, new bx4(a), it5Var4.c, it5Var4.d, it5Var4.e, it5Var4.f, it5Var4.g, it5Var4.h));
-                    } else {
-                        hashMap = hashMap5;
-                        hashSet = hashSet2;
-                    }
-                    i7++;
-                    hashSet2 = hashSet;
-                    hashMap5 = hashMap;
-                }
-                int i8 = 0;
-                ArrayList arrayList28 = null;
-                bx4 bx4Var2 = null;
-                while (i8 < arrayList20.size()) {
-                    ArrayList arrayList29 = arrayList20;
-                    String str7 = (String) arrayList29.get(i8);
-                    String k = k(str7, z0, hashMap4, s05Var);
-                    String k2 = k(str7, pattern2, hashMap4, s05Var);
-                    ArrayList arrayList30 = arrayList28;
-                    ArrayList arrayList31 = arrayList26;
-                    String j2 = j(str7, S, null, hashMap4, s05Var);
-                    ax4 ax4Var = new ax4();
-                    ax4Var.a = cz6.n(k, ":", k2);
-                    ax4Var.b = k2;
-                    ax4Var.r = ht7.n("application/x-mpegURL");
-                    boolean f2 = f(str7, D0, s05Var);
-                    ?? r29 = f2;
-                    if (f(str7, E0, s05Var)) {
-                        r29 = (f2 ? 1 : 0) | 2;
-                    }
-                    ax4Var.e = f(str7, C0, s05Var) ? r29 | 4 : r29;
-                    bx4 bx4Var3 = bx4Var2;
-                    String j3 = j(str7, A0, null, hashMap4, s05Var);
-                    if (TextUtils.isEmpty(j3)) {
-                        i2 = i8;
-                        i = 0;
-                    } else {
-                        String str8 = ufe.a;
-                        String[] split = j3.split(",", -1);
-                        i = ufe.m(split, "public.accessibility.describes-video") ? 512 : 0;
-                        i2 = i8;
-                        if (ufe.m(split, "public.accessibility.transcribes-spoken-dialog")) {
-                            i |= TLObject.FLAG_12;
-                        }
-                        if (ufe.m(split, "public.accessibility.describes-music-and-sound")) {
-                            i |= 1024;
-                        }
-                        if (ufe.m(split, "public.easy-to-read")) {
-                            i |= TLObject.FLAG_13;
-                        }
-                    }
-                    ax4Var.f = i;
-                    ax4Var.d = j(str7, w0, null, hashMap4, s05Var);
-                    String j4 = j(str7, pattern, null, hashMap4, s05Var);
-                    Uri d3 = j4 == null ? null : b9h.d(uri2, j4);
-                    String str9 = uri2;
-                    ys7 ys7Var2 = new ys7(new xt5(k, k2, Collections.EMPTY_LIST));
-                    String k3 = k(str7, u0, hashMap4, s05Var);
-                    switch (k3.hashCode()) {
-                        case -959297733:
-                            if (k3.equals("SUBTITLES")) {
-                                c2 = 0;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case -333210994:
-                            if (k3.equals("CLOSED-CAPTIONS")) {
-                                c2 = 1;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 62628790:
-                            if (k3.equals("AUDIO")) {
-                                c2 = 2;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 81665115:
-                            if (k3.equals("VIDEO")) {
-                                c2 = 3;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        default:
-                            c2 = 65535;
-                            break;
-                    }
-                    switch (c2) {
-                        case 0:
-                            arrayList2 = arrayList23;
-                            int i9 = 0;
-                            while (true) {
-                                if (i9 < arrayList19.size()) {
-                                    it5 it5Var5 = (it5) arrayList19.get(i9);
-                                    if (k.equals(it5Var5.e)) {
-                                        it5Var = it5Var5;
-                                    } else {
-                                        i9++;
-                                    }
-                                } else {
-                                    it5Var = null;
-                                }
-                            }
-                            if (it5Var != null) {
-                                String y3 = ufe.y(3, it5Var.b.l);
-                                ax4Var.k = y3;
-                                str = ht7.d(y3);
-                            } else {
-                                str = null;
-                            }
-                            if (str == null) {
-                                str = "text/vtt";
-                            }
-                            ax4Var.s = ht7.n(str);
-                            ax4Var.l = ys7Var2;
-                            if (d3 != null) {
-                                arrayList = arrayList24;
-                                arrayList.add(new ht5(d3, new bx4(ax4Var), k, k2, j2));
-                            } else {
-                                arrayList = arrayList24;
-                                flf.g("HlsPlaylistParser", "EXT-X-MEDIA tag with missing mandatory URI attribute: skipping");
-                            }
-                            arrayList28 = arrayList30;
-                            bx4Var2 = bx4Var3;
-                            break;
-                        case 1:
-                            arrayList2 = arrayList23;
-                            String k4 = k(str7, B0, hashMap4, s05Var);
-                            if (k4.startsWith("CC")) {
-                                parseInt = Integer.parseInt(k4.substring(2));
-                                str2 = "application/cea-608";
-                            } else {
-                                parseInt = Integer.parseInt(k4.substring(7));
-                                str2 = "application/cea-708";
-                            }
-                            ArrayList arrayList32 = arrayList30 == null ? new ArrayList() : arrayList30;
-                            ax4Var.s = ht7.n(str2);
-                            ax4Var.S = parseInt;
-                            arrayList32.add(new bx4(ax4Var));
-                            arrayList28 = arrayList32;
-                            arrayList = arrayList24;
-                            bx4Var2 = bx4Var3;
-                            break;
-                        case 2:
-                            ArrayList arrayList33 = arrayList22;
-                            int i10 = 0;
-                            while (true) {
-                                if (i10 < arrayList19.size()) {
-                                    it5Var2 = (it5) arrayList19.get(i10);
-                                    if (!k.equals(it5Var2.d)) {
-                                        i10++;
-                                    }
-                                } else {
-                                    it5Var2 = null;
-                                }
-                            }
-                            if (it5Var2 != null) {
-                                String y4 = ufe.y(1, it5Var2.b.l);
-                                ax4Var.k = y4;
-                                str3 = ht7.d(y4);
-                            } else {
-                                str3 = null;
-                            }
-                            arrayList22 = arrayList33;
-                            String j5 = j(str7, r, null, hashMap4, s05Var);
-                            if (j5 != null) {
-                                String str10 = ufe.a;
-                                ax4Var.M = Integer.parseInt(j5.split("/", 2)[0]);
-                                if ("audio/eac3".equals(str3) && j5.endsWith("/JOC")) {
-                                    ax4Var.k = "ec+3";
-                                    str3 = "audio/eac3-joc";
-                                }
-                            }
-                            int h2 = h(str7, s, s05Var);
-                            if (h2 != -1) {
-                                ax4Var.O = h2;
-                            }
-                            ax4Var.s = ht7.n(str3);
-                            if (d3 == null) {
-                                arrayList2 = arrayList23;
-                                if (it5Var2 != null) {
-                                    bx4 bx4Var4 = new bx4(ax4Var);
-                                    arrayList28 = arrayList30;
-                                    bx4Var2 = bx4Var4;
-                                    arrayList = arrayList24;
-                                    break;
-                                }
-                            } else {
-                                ax4Var.l = ys7Var2;
-                                arrayList2 = arrayList23;
-                                arrayList2.add(new ht5(d3, new bx4(ax4Var), k, k2, j2));
-                            }
-                            arrayList = arrayList24;
-                            arrayList28 = arrayList30;
-                            bx4Var2 = bx4Var3;
-                            break;
-                        case 3:
-                            int i11 = 0;
-                            while (true) {
-                                if (i11 < arrayList19.size()) {
-                                    it5Var3 = (it5) arrayList19.get(i11);
-                                    if (!k.equals(it5Var3.c)) {
-                                        i11++;
-                                    }
-                                } else {
-                                    it5Var3 = null;
-                                }
-                            }
-                            if (it5Var3 != null) {
-                                bx4 bx4Var5 = it5Var3.b;
-                                String y5 = ufe.y(2, bx4Var5.l);
-                                ax4Var.k = y5;
-                                ax4Var.s = ht7.n(ht7.d(y5));
-                                ax4Var.z = bx4Var5.A;
-                                ax4Var.A = bx4Var5.B;
-                                ax4Var.a(bx4Var5.F);
-                            }
-                            if (d3 != null) {
-                                ax4Var.l = ys7Var2;
-                                arrayList22.add(new ht5(d3, new bx4(ax4Var), k, k2, j2));
-                            }
-                        default:
-                            arrayList = arrayList24;
-                            arrayList2 = arrayList23;
-                            arrayList28 = arrayList30;
-                            bx4Var2 = bx4Var3;
-                            break;
-                    }
-                    i8 = i2 + 1;
-                    arrayList23 = arrayList2;
-                    arrayList20 = arrayList29;
-                    arrayList24 = arrayList;
-                    arrayList26 = arrayList31;
-                    uri2 = str9;
-                }
-                return new jt5(uri.toString(), arrayList21, arrayList26, arrayList22, arrayList23, arrayList24, arrayList18, bx4Var2, z3 ? Collections.EMPTY_LIST : arrayList28, z4, hashMap4, arrayList25, si4Var);
+        int i7;
+        boolean z46;
+        String str6;
+        int i8;
+        boolean z47;
+        int i9;
+        int i10;
+        int i11;
+        boolean z48;
+        boolean z49;
+        boolean z50;
+        boolean z51;
+        boolean z52;
+        int i12;
+        String str7;
+        ?? r2;
+        Throwable th;
+        RandomAccessFile randomAccessFile;
+        RandomAccessFile randomAccessFile2;
+        boolean z53;
+        cm0 cm0Var2;
+        cm0 cm0Var3;
+        int i13;
+        int i14;
+        pa9 pa9Var;
+        pa9 pa9Var2;
+        byte[] bArr3;
+        boolean z54;
+        int i15;
+        boolean z55;
+        boolean z56;
+        boolean z57;
+        boolean z58;
+        int i16;
+        int i17;
+        String str8;
+        int i18;
+        int i19;
+        synchronized (this.b) {
+            this.a = Thread.currentThread();
+            Thread.interrupted();
+            if (this.d) {
+                return;
             }
-            String x2 = s63Var.x();
-            ArrayList arrayList34 = arrayList13;
-            if (x2.startsWith("#EXT")) {
-                arrayList17.add(x2);
+            lt5 lt5Var = this.c;
+            yt5 yt5Var = lt5Var.i;
+            TLRPC.PhotoSize photoSize = yt5Var.k;
+            if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                Bitmap B = xt5.B("b", ((TLRPC.TL_photoStrippedSize) photoSize).bytes);
+                c(B != null ? new BitmapDrawable(B) : null);
+                return;
             }
-            boolean startsWith = x2.startsWith("#EXT-X-I-FRAME-STREAM-INF");
-            ArrayList arrayList35 = arrayList17;
-            if (x2.startsWith("#EXT-X-DEFINE")) {
-                String j6 = j(x2, pattern2, null, hashMap4, s05Var);
-                if (j6 != null) {
-                    m(j6, hashMap4);
-                    hashMap4.put(j6, k(x2, I0, hashMap4, s05Var));
-                } else {
-                    String k5 = k(x2, y0, hashMap4, s05Var);
-                    m(k5, hashMap4);
-                    String queryParameter = uri.getQueryParameter(k5);
-                    if (queryParameter == null) {
-                        throw wd8.b("QUERYPARAM \"" + k5 + "\" not found in playlist URI", null);
-                    }
-                    hashMap4.put(k5, queryParameter);
+            byte b = lt5Var.l;
+            if (b == 5) {
+                try {
+                    lt5 lt5Var2 = this.c;
+                    qleVar = new qle(lt5Var2.p, (zs3) lt5Var2.i.i);
+                } catch (Throwable th2) {
+                    tg4.f(th2);
+                    qleVar = null;
                 }
-            } else if (x2.equals("#EXT-X-INDEPENDENT-SEGMENTS")) {
-                ArrayList arrayList36 = arrayList10;
-                hashMap2 = hashMap3;
-                arrayList8 = arrayList36;
-                arrayList6 = arrayList15;
-                arrayList5 = arrayList11;
-                arrayList4 = arrayList12;
-                arrayList3 = arrayList16;
-                z = z3;
+                c(qleVar);
+                return;
+            }
+            boolean z59 = false;
+            if (b == 3 || b == 4) {
+                Point point = nm.q;
+                int i20 = point.x;
+                int i21 = point.y;
+                String str9 = lt5Var.f;
+                if (str9 != null) {
+                    String[] split = str9.split("_");
+                    if (split.length >= 2) {
+                        z = false;
+                        float parseFloat = Float.parseFloat(split[0]);
+                        z2 = true;
+                        float parseFloat2 = Float.parseFloat(split[1]);
+                        float f5 = nm.p;
+                        int i22 = (int) (parseFloat2 * f5);
+                        i20 = (int) (parseFloat * f5);
+                        i21 = i22;
+                        lt5 lt5Var3 = this.c;
+                        job jobVar = mob.l(lt5Var3.p, i20, i21, lt5Var3.l != 4 ? z2 : z);
+                        bitmap = jobVar.d();
+                        job jobVar2 = jobVar;
+                        if (bitmap != null && !TextUtils.isEmpty(this.c.f) && this.c.f.contains("wallpaper")) {
+                            obj = this.c.j;
+                            if (obj instanceof s1d) {
+                                bitmap = a(bitmap, (s1d) obj);
+                            }
+                        }
+                        c(ysf.a(bitmap, jobVar2 != null ? jobVar2.e() : null));
+                        return;
+                    }
+                }
+                z = false;
                 z2 = true;
-                HashMap hashMap6 = hashMap2;
-                arrayList10 = arrayList8;
-                hashMap3 = hashMap6;
-                arrayList14 = arrayList18;
-                arrayList13 = arrayList34;
-                arrayList17 = arrayList35;
-                arrayList16 = arrayList3;
-                arrayList12 = arrayList4;
-                arrayList11 = arrayList5;
-                arrayList15 = arrayList6;
-            } else if (x2.startsWith("#EXT-X-MEDIA")) {
-                arrayList15.add(x2);
-            } else if (x2.startsWith("#EXT-X-SESSION-KEY")) {
-                vx3 c3 = c(x2, j(x2, q0, "identity", hashMap4, s05Var), hashMap4, s05Var);
-                if (c3 != null) {
-                    String k6 = k(x2, p0, hashMap4, s05Var);
-                    arrayList16.add(new wx3(("SAMPLE-AES-CENC".equals(k6) || "SAMPLE-AES-CTR".equals(k6)) ? "cenc" : "cbcs", true, c3));
+                lt5 lt5Var32 = this.c;
+                job jobVar3 = mob.l(lt5Var32.p, i20, i21, lt5Var32.l != 4 ? z2 : z);
+                bitmap = jobVar3.d();
+                job jobVar22 = jobVar3;
+                if (bitmap != null) {
+                    obj = this.c.j;
+                    if (obj instanceof s1d) {
+                    }
+                }
+                c(ysf.a(bitmap, jobVar22 != null ? jobVar22.e() : null));
+                return;
+            }
+            if (b == 1) {
+                int min = Math.min(512, nm.M(170.6f));
+                int min2 = Math.min(512, nm.M(170.6f));
+                String str10 = this.c.f;
+                if (str10 != null) {
+                    String[] split2 = str10.split("_");
+                    if (split2.length >= 2) {
+                        float parseFloat3 = Float.parseFloat(split2[0]);
+                        float parseFloat4 = Float.parseFloat(split2[1]);
+                        int i23 = (int) (nm.p * parseFloat3);
+                        int min3 = Math.min(512, i23);
+                        int i24 = (int) (parseFloat4 * nm.p);
+                        int min4 = Math.min(512, i24);
+                        if (parseFloat3 > 90.0f || parseFloat4 > 90.0f || this.c.f.contains("nolimit")) {
+                            min2 = min4;
+                            z55 = false;
+                            i19 = min3;
+                        } else {
+                            int min5 = Math.min(i23, yv7.p2);
+                            min2 = Math.min(i24, yv7.p2);
+                            z55 = true;
+                            i19 = min5;
+                        }
+                        boolean z60 = (split2.length >= 3 && "pcache".equals(split2[2])) || this.c.f.contains("pcache") || !(this.c.f.contains("nolimit") || fna.o() == 2);
+                        z51 = this.c.f.contains("lastframe");
+                        i15 = 4;
+                        z57 = this.c.f.contains("lastreactframe");
+                        if (z57) {
+                            z51 = true;
+                        }
+                        if (this.c.f.contains("firstframe")) {
+                            z56 = true;
+                            i16 = i19;
+                            z58 = z60;
+                        } else {
+                            z56 = false;
+                            i16 = i19;
+                            z58 = z60;
+                        }
+                    } else {
+                        i15 = 4;
+                        z55 = false;
+                        z56 = false;
+                        z57 = false;
+                        z58 = false;
+                        z51 = false;
+                        i16 = min;
+                    }
+                    if (split2.length >= 3) {
+                        i17 = 3;
+                        if ("nr".equals(split2[2])) {
+                            i11 = 2;
+                        } else if ("nrs".equals(split2[2])) {
+                            i11 = 3;
+                        } else if ("dice".equals(split2[2])) {
+                            str8 = split2[3];
+                            i11 = 2;
+                            if (split2.length >= 5) {
+                                if (!"c1".equals(split2[i15])) {
+                                    if ("c2".equals(split2[i15])) {
+                                        i10 = i16;
+                                        z52 = z55;
+                                        i12 = i17;
+                                    } else if ("c3".equals(split2[i15])) {
+                                        i10 = i16;
+                                        z52 = z55;
+                                        i12 = i15;
+                                    } else if ("c4".equals(split2[i15])) {
+                                        i10 = i16;
+                                        z52 = z55;
+                                        i12 = 5;
+                                    } else {
+                                        i18 = "c5".equals(split2[i15]) ? 6 : 12;
+                                    }
+                                    i9 = min2;
+                                    str7 = str8;
+                                    z49 = z57;
+                                    r2 = i16;
+                                    z48 = z56;
+                                    z50 = z58;
+                                }
+                                z52 = z55;
+                                i12 = i18;
+                                i9 = min2;
+                                i10 = i16;
+                                str7 = str8;
+                                z49 = z57;
+                                r2 = i16;
+                                z48 = z56;
+                                z50 = z58;
+                            }
+                            i10 = i16;
+                            z52 = z55;
+                            i12 = 0;
+                            i9 = min2;
+                            str7 = str8;
+                            z49 = z57;
+                            r2 = i16;
+                            z48 = z56;
+                            z50 = z58;
+                        }
+                        str8 = null;
+                        if (split2.length >= 5) {
+                        }
+                        i10 = i16;
+                        z52 = z55;
+                        i12 = 0;
+                        i9 = min2;
+                        str7 = str8;
+                        z49 = z57;
+                        r2 = i16;
+                        z48 = z56;
+                        z50 = z58;
+                    } else {
+                        i17 = 3;
+                    }
+                    i11 = 1;
+                    str8 = null;
+                    if (split2.length >= 5) {
+                    }
+                    i10 = i16;
+                    z52 = z55;
+                    i12 = 0;
+                    i9 = min2;
+                    str7 = str8;
+                    z49 = z57;
+                    r2 = i16;
+                    z48 = z56;
+                    z50 = z58;
+                } else {
+                    i9 = min2;
+                    i10 = min;
+                    i11 = 1;
+                    z48 = false;
+                    z49 = false;
+                    z50 = false;
+                    z51 = false;
+                    z52 = false;
+                    i12 = 0;
+                    str7 = null;
+                    r2 = min;
+                }
+                try {
+                    if (str7 != null) {
+                        pa9Var2 = "🎰".equals(str7) ? new nva(str7, i10, i9) : new oa9(str7, i10, i9);
+                        i13 = i9;
+                        i14 = i10;
+                    } else {
+                        try {
+                            randomAccessFile2 = new RandomAccessFile(this.c.p, "r");
+                            try {
+                                bArr3 = this.c.m == 1 ? xt5.L : xt5.K;
+                                randomAccessFile2.readFully(bArr3, 0, 2);
+                            } catch (Exception e) {
+                                e = e;
+                                tg4.g(e, false);
+                                if (randomAccessFile2 != null) {
+                                    try {
+                                        randomAccessFile2.close();
+                                    } catch (Exception e2) {
+                                        tg4.f(e2);
+                                    }
+                                }
+                                z53 = false;
+                                if (!z51) {
+                                }
+                                z50 = false;
+                                if (z50) {
+                                }
+                                cm0Var2 = new cm0();
+                                if (z51) {
+                                }
+                                cm0Var2.c = true;
+                                cm0Var3 = cm0Var2;
+                                yt5 yt5Var2 = this.c.i;
+                                if (yt5Var2 == null) {
+                                }
+                                if (z53) {
+                                }
+                                pa9Var2 = pa9Var;
+                                if (z51) {
+                                }
+                                b(pa9Var2, i13, i14, z51, z49);
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            randomAccessFile2 = null;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            randomAccessFile = null;
+                            if (randomAccessFile == null) {
+                                throw th;
+                            }
+                            try {
+                                randomAccessFile.close();
+                                throw th;
+                            } catch (Exception e4) {
+                                tg4.f(e4);
+                                throw th;
+                            }
+                        }
+                        if (bArr3[0] == 31) {
+                            if (bArr3[1] == -117) {
+                                z54 = true;
+                                randomAccessFile2.close();
+                                z53 = z54;
+                                if (!z51 || z48) {
+                                    z50 = false;
+                                }
+                                if (!z50 || z51 || z48) {
+                                    cm0Var2 = new cm0();
+                                    if (!z51 || z48) {
+                                        cm0Var2.c = true;
+                                    } else {
+                                        String str11 = this.c.f;
+                                        if (str11 != null && str11.contains("compress")) {
+                                            cm0Var2.a = (byte) 60;
+                                        }
+                                        String str12 = this.c.f;
+                                        if (str12 != null && str12.contains("flbk")) {
+                                            cm0Var2.b = true;
+                                        }
+                                    }
+                                    cm0Var3 = cm0Var2;
+                                } else {
+                                    cm0Var3 = null;
+                                }
+                                yt5 yt5Var22 = this.c.i;
+                                boolean z61 = yt5Var22 == null && xa7.O4(yt5Var22.i);
+                                if (z53) {
+                                    File file = this.c.p;
+                                    i13 = i9;
+                                    i14 = i10;
+                                    pa9Var = new pa9(file, xt5.k(file), i14, i13, cm0Var3, z52, i12, z61);
+                                } else {
+                                    i13 = i9;
+                                    i14 = i10;
+                                    pa9Var = new pa9(this.c.p, null, i14, i13, cm0Var3, z52, i12, z61);
+                                }
+                                pa9Var2 = pa9Var;
+                            }
+                        }
+                        z54 = false;
+                        randomAccessFile2.close();
+                        z53 = z54;
+                        if (!z51) {
+                        }
+                        z50 = false;
+                        if (z50) {
+                        }
+                        cm0Var2 = new cm0();
+                        if (z51) {
+                        }
+                        cm0Var2.c = true;
+                        cm0Var3 = cm0Var2;
+                        yt5 yt5Var222 = this.c.i;
+                        if (yt5Var222 == null) {
+                        }
+                        if (z53) {
+                        }
+                        pa9Var2 = pa9Var;
+                    }
+                    if (!z51 || z48) {
+                        b(pa9Var2, i13, i14, z51, z49);
+                    } else {
+                        pa9Var2.G(i11);
+                        c(pa9Var2);
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    randomAccessFile = r2;
                 }
             } else {
-                boolean startsWith2 = x2.startsWith("#EXT-X-CONTENT-STEERING");
-                Pattern pattern3 = Q;
-                if (startsWith2) {
-                    if (si4Var != null) {
-                        throw wd8.b("The #EXT-X-CONTENT-STEERING tag must not appear more than once in a multivariant playlist", null);
-                    }
-                    ArrayList arrayList37 = arrayList10;
-                    hashMap2 = hashMap3;
-                    arrayList8 = arrayList37;
-                    arrayList6 = arrayList15;
-                    arrayList5 = arrayList11;
-                    arrayList4 = arrayList12;
-                    si4Var = new si4(b9h.d(uri2, k(x2, P, hashMap4, s05Var)), j(x2, pattern3, null, hashMap4, s05Var), (byte) 7);
-                    arrayList3 = arrayList16;
-                    z = z3;
-                    z2 = z4;
-                    HashMap hashMap62 = hashMap2;
-                    arrayList10 = arrayList8;
-                    hashMap3 = hashMap62;
-                    arrayList14 = arrayList18;
-                    arrayList13 = arrayList34;
-                    arrayList17 = arrayList35;
-                    arrayList16 = arrayList3;
-                    arrayList12 = arrayList4;
-                    arrayList11 = arrayList5;
-                    arrayList15 = arrayList6;
-                } else if (x2.startsWith("#EXT-X-STREAM-INF") || startsWith) {
-                    boolean contains = z3 | x2.contains("CLOSED-CAPTIONS=NONE");
-                    if (startsWith) {
-                        z3 = contains;
-                        i3 = 16384;
-                    } else {
-                        z3 = contains;
-                        i3 = 0;
-                    }
-                    arrayList3 = arrayList16;
-                    int parseInt2 = Integer.parseInt(k(x2, n, Collections.EMPTY_MAP, s05Var));
-                    int h3 = h(x2, c, s05Var);
-                    arrayList4 = arrayList12;
-                    arrayList5 = arrayList11;
-                    String j7 = j(x2, w, null, hashMap4, s05Var);
-                    arrayList6 = arrayList15;
-                    String j8 = j(x2, x, null, hashMap4, s05Var);
-                    HashMap hashMap7 = hashMap3;
-                    String j9 = j(x2, y, null, hashMap4, s05Var);
-                    if (j9 != null) {
-                        String str11 = ufe.a;
-                        String[] split2 = j9.split(",", 2)[0].split("/", -1);
-                        str4 = split2[0];
-                        if (split2.length > 1) {
-                            str5 = split2[1];
-                            arrayList7 = arrayList10;
-                            i4 = 2;
-                            y2 = ufe.y(i4, j8);
-                            if (ht7.j(y2, str4) || (str4 != null && (j7 == null || str5 == null || ((j7.equals("PQ") && !str5.equals("db1p")) || ((j7.equals("SDR") && !str5.equals("db2g")) || (j7.equals("HLG") && !str5.startsWith("db4"))))))) {
-                                kq2Var = null;
-                            } else {
-                                kq2 z5 = ufe.z(j8, str4, str5);
-                                if (str4 == null) {
-                                    str4 = y2;
-                                }
-                                String[] j02 = ufe.j0(j8);
-                                if (j02.length == 0) {
-                                    kq2Var2 = z5;
-                                } else {
-                                    StringBuilder sb2 = new StringBuilder();
-                                    int length = j02.length;
-                                    int i12 = 0;
-                                    while (true) {
-                                        kq2Var2 = z5;
-                                        if (i12 >= length) {
-                                            break;
-                                        }
-                                        String str12 = j02[i12];
-                                        String[] strArr = j02;
-                                        int i13 = length;
-                                        if (2 != ht7.h(ht7.d(str12))) {
-                                            if (sb2.length() > 0) {
-                                                sb2.append(",");
-                                            }
-                                            sb2.append(str12);
-                                        }
-                                        i12++;
-                                        z5 = kq2Var2;
-                                        length = i13;
-                                        j02 = strArr;
-                                    }
-                                    if (sb2.length() > 0) {
-                                        sb = sb2.toString();
-                                        j8 = sb == null ? jl4.r(str4, ",", sb) : str4;
-                                        kq2Var = kq2Var2;
-                                    }
-                                }
-                                sb = null;
-                                if (sb == null) {
-                                }
-                                kq2Var = kq2Var2;
-                            }
-                            boolean equals = TextUtils.equals(j(x2, I, null, hashMap4, s05Var), "true");
-                            String j10 = j(x2, H, null, hashMap4, s05Var);
-                            String j11 = j(x2, J, null, hashMap4, s05Var);
-                            String j12 = j(x2, K, null, hashMap4, s05Var);
-                            String j13 = j(x2, L, null, hashMap4, s05Var);
-                            j = j(x2, M, null, hashMap4, s05Var);
-                            if (j == null) {
-                                str6 = j11;
-                                String[] split3 = j.split("x", -1);
-                                i6 = Integer.parseInt(split3[0]);
-                                i5 = Integer.parseInt(split3[1]);
-                                if (i6 > 0) {
-                                }
-                            } else {
-                                str6 = j11;
-                            }
-                            i5 = -1;
-                            i6 = -1;
-                            String j14 = j(x2, N, null, hashMap4, s05Var);
-                            float parseFloat = j14 == null ? Float.parseFloat(j14) : -1.0f;
-                            String j15 = j(x2, O, null, hashMap4, s05Var);
-                            float parseFloat2 = j15 != null ? Float.parseFloat(j15) : -1.0f;
-                            String j16 = j(x2, pattern3, null, hashMap4, s05Var);
-                            String j17 = j(x2, d, null, hashMap4, s05Var);
-                            String j18 = j(x2, e, null, hashMap4, s05Var);
-                            String j19 = j(x2, f, null, hashMap4, s05Var);
-                            String j20 = j(x2, h, null, hashMap4, s05Var);
-                            String j21 = j(x2, R, null, hashMap4, s05Var);
-                            if (!startsWith) {
-                                d2 = b9h.d(uri2, k(x2, pattern, hashMap4, s05Var));
-                            } else {
-                                if (!s63Var.v()) {
-                                    throw wd8.b("#EXT-X-STREAM-INF must be followed by another line", null);
-                                }
-                                d2 = b9h.d(uri2, l(s63Var.x(), hashMap4, s05Var));
-                            }
-                            Uri uri4 = d2;
-                            ax4 ax4Var2 = new ax4();
-                            ax4Var2.a = Integer.toString(arrayList7.size());
-                            ax4Var2.r = ht7.n("application/x-mpegURL");
-                            ax4Var2.k = j8;
-                            ax4Var2.i = h3;
-                            ax4Var2.j = parseInt2;
-                            ax4Var2.z = i6;
-                            ax4Var2.A = i5;
-                            ax4Var2.a(parseFloat);
-                            ax4Var2.g = parseFloat2;
-                            ax4Var2.f = i3;
-                            ax4Var2.K = kq2Var;
-                            ax4Var2.n = equals;
-                            ax4Var2.s = ht7.n(j10);
-                            ax4Var2.o = Long.parseLong(str6);
-                            ax4Var2.p = j12;
-                            ax4Var2.q = Integer.parseInt(j13);
-                            arrayList8 = arrayList7;
-                            arrayList8.add(new it5(uri4, new bx4(ax4Var2), j17, j18, j19, j20, j16, j21));
-                            hashMap2 = hashMap7;
-                            arrayList9 = (ArrayList) hashMap2.get(uri4);
-                            if (arrayList9 == null) {
-                                arrayList9 = new ArrayList();
-                                hashMap2.put(uri4, arrayList9);
-                            }
-                            arrayList9.add(new wt5(h3, j17, parseInt2, j18, j19, j20));
-                            z = z3;
-                            z2 = z4;
-                            HashMap hashMap622 = hashMap2;
-                            arrayList10 = arrayList8;
-                            hashMap3 = hashMap622;
-                            arrayList14 = arrayList18;
-                            arrayList13 = arrayList34;
-                            arrayList17 = arrayList35;
-                            arrayList16 = arrayList3;
-                            arrayList12 = arrayList4;
-                            arrayList11 = arrayList5;
-                            arrayList15 = arrayList6;
+                int i25 = 4;
+                if (b != 2) {
+                    File file2 = lt5Var.p;
+                    boolean z62 = (lt5Var.h == null && (lt5Var.r == null || file2 == null || !file2.getAbsolutePath().endsWith(".enc"))) ? false : true;
+                    lt5 lt5Var4 = this.c;
+                    r6a r6aVar = lt5Var4.h;
+                    if (r6aVar != null) {
+                        s6a s6aVar5 = r6aVar.a;
+                        rmc rmcVar = r6aVar.b;
+                        if (rmcVar == null || (bArr2 = rmcVar.file_hash) == null) {
+                            bArr = r6aVar.f;
+                            s6aVar = s6aVar5;
                         } else {
-                            arrayList7 = arrayList10;
-                            i4 = 2;
+                            bArr = bArr2;
+                            s6aVar = s6aVar5;
                         }
                     } else {
-                        arrayList7 = arrayList10;
-                        i4 = 2;
-                        str4 = null;
+                        bArr = null;
+                        s6aVar = null;
                     }
-                    str5 = null;
-                    y2 = ufe.y(i4, j8);
-                    if (ht7.j(y2, str4)) {
-                    }
-                    kq2Var = null;
-                    boolean equals2 = TextUtils.equals(j(x2, I, null, hashMap4, s05Var), "true");
-                    String j102 = j(x2, H, null, hashMap4, s05Var);
-                    String j112 = j(x2, J, null, hashMap4, s05Var);
-                    String j122 = j(x2, K, null, hashMap4, s05Var);
-                    String j132 = j(x2, L, null, hashMap4, s05Var);
-                    j = j(x2, M, null, hashMap4, s05Var);
-                    if (j == null) {
-                    }
-                    i5 = -1;
-                    i6 = -1;
-                    String j142 = j(x2, N, null, hashMap4, s05Var);
-                    if (j142 == null) {
-                    }
-                    String j152 = j(x2, O, null, hashMap4, s05Var);
-                    float parseFloat22 = j152 != null ? Float.parseFloat(j152) : -1.0f;
-                    String j162 = j(x2, pattern3, null, hashMap4, s05Var);
-                    String j172 = j(x2, d, null, hashMap4, s05Var);
-                    String j182 = j(x2, e, null, hashMap4, s05Var);
-                    String j192 = j(x2, f, null, hashMap4, s05Var);
-                    String j202 = j(x2, h, null, hashMap4, s05Var);
-                    String j212 = j(x2, R, null, hashMap4, s05Var);
-                    if (!startsWith) {
-                    }
-                    Uri uri42 = d2;
-                    ax4 ax4Var22 = new ax4();
-                    ax4Var22.a = Integer.toString(arrayList7.size());
-                    ax4Var22.r = ht7.n("application/x-mpegURL");
-                    ax4Var22.k = j8;
-                    ax4Var22.i = h3;
-                    ax4Var22.j = parseInt2;
-                    ax4Var22.z = i6;
-                    ax4Var22.A = i5;
-                    ax4Var22.a(parseFloat);
-                    ax4Var22.g = parseFloat22;
-                    ax4Var22.f = i3;
-                    ax4Var22.K = kq2Var;
-                    ax4Var22.n = equals2;
-                    ax4Var22.s = ht7.n(j102);
-                    ax4Var22.o = Long.parseLong(str6);
-                    ax4Var22.p = j122;
-                    ax4Var22.q = Integer.parseInt(j132);
-                    arrayList8 = arrayList7;
-                    arrayList8.add(new it5(uri42, new bx4(ax4Var22), j172, j182, j192, j202, j162, j212));
-                    hashMap2 = hashMap7;
-                    arrayList9 = (ArrayList) hashMap2.get(uri42);
-                    if (arrayList9 == null) {
-                    }
-                    arrayList9.add(new wt5(h3, j172, parseInt2, j182, j192, j202));
-                    z = z3;
-                    z2 = z4;
-                    HashMap hashMap6222 = hashMap2;
-                    arrayList10 = arrayList8;
-                    hashMap3 = hashMap6222;
-                    arrayList14 = arrayList18;
-                    arrayList13 = arrayList34;
-                    arrayList17 = arrayList35;
-                    arrayList16 = arrayList3;
-                    arrayList12 = arrayList4;
-                    arrayList11 = arrayList5;
-                    arrayList15 = arrayList6;
-                }
-            }
-            ArrayList arrayList38 = arrayList10;
-            hashMap2 = hashMap3;
-            arrayList8 = arrayList38;
-            arrayList6 = arrayList15;
-            arrayList5 = arrayList11;
-            arrayList4 = arrayList12;
-            arrayList3 = arrayList16;
-            z = z3;
-            z2 = z4;
-            HashMap hashMap62222 = hashMap2;
-            arrayList10 = arrayList8;
-            hashMap3 = hashMap62222;
-            arrayList14 = arrayList18;
-            arrayList13 = arrayList34;
-            arrayList17 = arrayList35;
-            arrayList16 = arrayList3;
-            arrayList12 = arrayList4;
-            arrayList11 = arrayList5;
-            arrayList15 = arrayList6;
-        }
-    }
-
-    public static boolean f(String str, Pattern pattern, s05 s05Var) {
-        int i = s05.b;
-        Matcher b = s05Var.b(pattern, str);
-        if (b.find()) {
-            return "YES".equals(b.group(1));
-        }
-        return false;
-    }
-
-    public static double g(String str, Pattern pattern, double d2, s05 s05Var) {
-        int i = s05.b;
-        Matcher b = s05Var.b(pattern, str);
-        if (!b.find()) {
-            return d2;
-        }
-        String group = b.group(1);
-        group.getClass();
-        return Double.parseDouble(group);
-    }
-
-    public static int h(String str, Pattern pattern, s05 s05Var) {
-        int i = s05.b;
-        Matcher b = s05Var.b(pattern, str);
-        if (!b.find()) {
-            return -1;
-        }
-        String group = b.group(1);
-        group.getClass();
-        return Integer.parseInt(group);
-    }
-
-    public static long i(String str, Pattern pattern, s05 s05Var) {
-        int i = s05.b;
-        Matcher b = s05Var.b(pattern, str);
-        if (!b.find()) {
-            return -1L;
-        }
-        String group = b.group(1);
-        group.getClass();
-        return Long.parseLong(group);
-    }
-
-    public static String j(String str, Pattern pattern, String str2, Map map, s05 s05Var) {
-        int i = s05.b;
-        Matcher b = s05Var.b(pattern, str);
-        if (b.find()) {
-            str2 = b.group(1);
-            str2.getClass();
-        }
-        return (map.isEmpty() || str2 == null) ? str2 : l(str2, map, s05Var);
-    }
-
-    public static String k(String str, Pattern pattern, Map map, s05 s05Var) {
-        String j = j(str, pattern, null, map, s05Var);
-        if (j != null) {
-            return j;
-        }
-        throw wd8.b("Couldn't match " + pattern.pattern() + " in " + str, null);
-    }
-
-    public static String l(String str, Map map, s05 s05Var) {
-        int i = s05.b;
-        Matcher b = s05Var.b(d1, str);
-        StringBuffer stringBuffer = new StringBuffer();
-        while (b.find()) {
-            String group = b.group(1);
-            if (map.containsKey(group)) {
-                b.appendReplacement(stringBuffer, Matcher.quoteReplacement((String) map.get(group)));
-            }
-        }
-        b.appendTail(stringBuffer);
-        return stringBuffer.toString();
-    }
-
-    public static void m(String str, HashMap hashMap) {
-        if (hashMap.containsKey(str)) {
-            throw wd8.b("duplicate variable name \"" + str + "\"", null);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0071 A[Catch: all -> 0x00ff, LOOP:0: B:12:0x0071->B:37:0x0071, LOOP_START, TryCatch #0 {all -> 0x00ff, blocks: (B:3:0x0019, B:5:0x0022, B:7:0x002a, B:9:0x0032, B:12:0x0071, B:14:0x0077, B:17:0x0081, B:51:0x0089, B:19:0x0096, B:21:0x009e, B:23:0x00a6, B:25:0x00ae, B:27:0x00b6, B:29:0x00be, B:31:0x00c6, B:33:0x00ce, B:35:0x00d6, B:39:0x00da, B:56:0x00f8, B:57:0x00fe, B:61:0x0039, B:63:0x003f, B:68:0x0048, B:70:0x0050, B:74:0x0059, B:76:0x005f, B:78:0x0065, B:80:0x006a), top: B:2:0x0019 }] */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00f8 A[Catch: all -> 0x00ff, TRY_ENTER, TryCatch #0 {all -> 0x00ff, blocks: (B:3:0x0019, B:5:0x0022, B:7:0x002a, B:9:0x0032, B:12:0x0071, B:14:0x0077, B:17:0x0081, B:51:0x0089, B:19:0x0096, B:21:0x009e, B:23:0x00a6, B:25:0x00ae, B:27:0x00b6, B:29:0x00be, B:31:0x00c6, B:33:0x00ce, B:35:0x00d6, B:39:0x00da, B:56:0x00f8, B:57:0x00fe, B:61:0x0039, B:63:0x003f, B:68:0x0048, B:70:0x0050, B:74:0x0059, B:76:0x005f, B:78:0x0065, B:80:0x006a), top: B:2:0x0019 }] */
-    @Override // xd8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object X0(Uri uri, hc3 hc3Var) {
-        String trim;
-        Object e2;
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(hc3Var));
-        ArrayDeque arrayDeque = new ArrayDeque();
-        s05 s05Var = new s05(16, 0.75f, true, (byte) 1);
-        try {
-            int read = bufferedReader.read();
-            boolean z = false;
-            if (read == 239) {
-                if (bufferedReader.read() == 187 && bufferedReader.read() == 191) {
-                    read = bufferedReader.read();
-                }
-                if (z) {
-                    throw wd8.b("Input does not start with the #EXTM3U header.", null);
-                }
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        ufe.h(bufferedReader);
-                        throw wd8.b("Failed to parse the playlist, could not identify any tags.", null);
-                    }
-                    trim = readLine.trim();
-                    if (!trim.isEmpty()) {
-                        if (trim.startsWith("#EXT-X-STREAM-INF")) {
-                            arrayDeque.add(trim);
-                            e2 = e(new s63(arrayDeque, bufferedReader), uri, s05Var);
-                            break;
+                    String str13 = lt5Var4.i.g;
+                    if (str13 != null) {
+                        if (str13.startsWith("thumb://")) {
+                            int indexOf = str13.indexOf(":", 8);
+                            if (indexOf >= 0) {
+                                l = Long.valueOf(Long.parseLong(str13.substring(8, indexOf)));
+                                str5 = str13.substring(indexOf + 1);
+                            } else {
+                                str5 = null;
+                                l = null;
+                            }
+                            str = str5;
+                            z6 = false;
+                            z5 = false;
+                        } else if (str13.startsWith("vthumb://")) {
+                            int indexOf2 = str13.indexOf(":", 9);
+                            if (indexOf2 >= 0) {
+                                l3 = Long.valueOf(Long.parseLong(str13.substring(9, indexOf2)));
+                                z39 = true;
+                            } else {
+                                z39 = false;
+                                l3 = null;
+                            }
+                            l = l3;
+                            z6 = z39;
+                            z5 = false;
+                            str = null;
+                        } else if (!str13.startsWith("http")) {
+                            z4 = false;
+                            z3 = false;
+                            str = null;
+                            l = null;
+                            z6 = z4;
+                            z5 = z3;
                         }
-                        if (trim.startsWith("#EXT-X-TARGETDURATION") || trim.startsWith("#EXT-X-MEDIA-SEQUENCE") || trim.startsWith("#EXTINF") || trim.startsWith("#EXT-X-KEY") || trim.startsWith("#EXT-X-BYTERANGE") || trim.equals("#EXT-X-DISCONTINUITY") || trim.equals("#EXT-X-DISCONTINUITY-SEQUENCE") || trim.equals("#EXT-X-ENDLIST")) {
-                            break;
+                        BitmapFactory.Options options = new BitmapFactory.Options();
+                        options.inSampleSize = 1;
+                        boolean z63 = this.e.z;
+                        str4 = this.c.f;
+                        if (str4 == null) {
+                            f = 0.0f;
+                            try {
+                                String[] split3 = str4.split("_");
+                                if (split3.length >= 2) {
+                                    try {
+                                        f2 = Float.parseFloat(split3[0]) * nm.p;
+                                    } catch (Throwable th5) {
+                                        th = th5;
+                                        z29 = z62;
+                                        str2 = str;
+                                        l2 = l;
+                                        z30 = 2;
+                                        z11 = false;
+                                        f2 = 0.0f;
+                                        f3 = 0.0f;
+                                        z31 = z63;
+                                    }
+                                    try {
+                                        f3 = Float.parseFloat(split3[1]) * nm.p;
+                                    } catch (Throwable th6) {
+                                        th = th6;
+                                        z29 = z62;
+                                        str2 = str;
+                                        l2 = l;
+                                        z30 = 2;
+                                        z11 = false;
+                                        f3 = 0.0f;
+                                        z31 = z63;
+                                        bitmap2 = null;
+                                        z18 = z31;
+                                        z17 = z30;
+                                        z16 = z29;
+                                        r9 = 1;
+                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                        r14 = z18;
+                                        z20 = z17;
+                                        z19 = z16;
+                                        float f6 = f3;
+                                        if (this.c.m != r9) {
+                                        }
+                                        Thread.interrupted();
+                                        if (y21.a) {
+                                        }
+                                        if (bitmap2 != null) {
+                                        }
+                                        str3 = this.c.f;
+                                        if (str3 == null) {
+                                        }
+                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                        return;
+                                    }
+                                } else {
+                                    f2 = 0.0f;
+                                    f3 = 0.0f;
+                                }
+                                try {
+                                    boolean z64 = 2;
+                                    try {
+                                        z11 = this.c.f.contains("b2r") ? 4 : this.c.f.contains("b2") ? 3 : this.c.f.contains("b1") ? 2 : this.c.f.contains("b");
+                                        try {
+                                            z59 = this.c.f.contains("i");
+                                            try {
+                                                if (this.c.f.contains("f")) {
+                                                    z63 = true;
+                                                } else {
+                                                    z63 = z63;
+                                                    if (this.c.f.contains("F")) {
+                                                        z63 = false;
+                                                    }
+                                                }
+                                                if (f2 == 0.0f || f3 == 0.0f) {
+                                                    z32 = z62;
+                                                    str2 = str;
+                                                    l2 = l;
+                                                    z33 = z11;
+                                                } else {
+                                                    options.inJustDecodeBounds = true;
+                                                    try {
+                                                        try {
+                                                            if (l == null || str != null) {
+                                                                str2 = str;
+                                                                l2 = l;
+                                                                if (s6aVar != null) {
+                                                                    RandomAccessFile randomAccessFile3 = new RandomAccessFile(file2, "r");
+                                                                    int length = (int) randomAccessFile3.length();
+                                                                    ThreadLocal threadLocal = xt5.I;
+                                                                    byte[] bArr4 = (byte[]) threadLocal.get();
+                                                                    if (bArr4 != null) {
+                                                                        z36 = z62;
+                                                                        try {
+                                                                            z35 = z36;
+                                                                            if (bArr4.length >= length) {
+                                                                                z36 = z36;
+                                                                                if (bArr4 == null) {
+                                                                                    bArr4 = new byte[length];
+                                                                                    threadLocal.set(bArr4);
+                                                                                }
+                                                                                randomAccessFile3.readFully(bArr4, 0, length);
+                                                                                randomAccessFile3.close();
+                                                                                EncryptedFileInputStream.decryptBytesWithKeyFile(bArr4, 0, length, s6aVar);
+                                                                                z33 = z11;
+                                                                                z37 = (bArr == null && Arrays.equals(Utilities.o((long) length, bArr4, 0), bArr)) ? false : true;
+                                                                                int i26 = bArr4[0] & 255;
+                                                                                int i27 = length - i26;
+                                                                                z38 = z36;
+                                                                                if (!z37) {
+                                                                                    BitmapFactory.decodeByteArray(bArr4, i26, i27, options);
+                                                                                    z38 = z36;
+                                                                                }
+                                                                            }
+                                                                        } catch (Throwable th7) {
+                                                                            th = th7;
+                                                                            z31 = z63;
+                                                                            z30 = z64;
+                                                                            z29 = z36;
+                                                                            bitmap2 = null;
+                                                                            z18 = z31;
+                                                                            z17 = z30;
+                                                                            z16 = z29;
+                                                                            r9 = 1;
+                                                                            tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                            r14 = z18;
+                                                                            z20 = z17;
+                                                                            z19 = z16;
+                                                                            float f62 = f3;
+                                                                            if (this.c.m != r9) {
+                                                                            }
+                                                                            Thread.interrupted();
+                                                                            if (y21.a) {
+                                                                            }
+                                                                            if (bitmap2 != null) {
+                                                                            }
+                                                                            str3 = this.c.f;
+                                                                            if (str3 == null) {
+                                                                            }
+                                                                            c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                            return;
+                                                                        }
+                                                                    } else {
+                                                                        z35 = z62;
+                                                                    }
+                                                                    bArr4 = null;
+                                                                    z36 = z35;
+                                                                    if (bArr4 == null) {
+                                                                    }
+                                                                    randomAccessFile3.readFully(bArr4, 0, length);
+                                                                    randomAccessFile3.close();
+                                                                    EncryptedFileInputStream.decryptBytesWithKeyFile(bArr4, 0, length, s6aVar);
+                                                                    z33 = z11;
+                                                                    if (bArr == null) {
+                                                                    }
+                                                                    int i262 = bArr4[0] & 255;
+                                                                    int i272 = length - i262;
+                                                                    z38 = z36;
+                                                                    if (!z37) {
+                                                                    }
+                                                                } else {
+                                                                    boolean z65 = z62;
+                                                                    z33 = z11;
+                                                                    FileInputStream encryptedFileInputStream = z65 ? new EncryptedFileInputStream(file2, this.c.r) : new FileInputStream(file2);
+                                                                    BitmapFactory.decodeStream(encryptedFileInputStream, null, options);
+                                                                    encryptedFileInputStream.close();
+                                                                    z38 = z65;
+                                                                }
+                                                            } else {
+                                                                if (z6) {
+                                                                    try {
+                                                                        str2 = str;
+                                                                        l2 = l;
+                                                                        MediaStore.Video.Thumbnails.getThumbnail(a.b.getContentResolver(), l2.longValue(), 1, options);
+                                                                    } catch (Throwable th8) {
+                                                                        th = th8;
+                                                                        str2 = str;
+                                                                        l2 = l;
+                                                                        z29 = z62;
+                                                                        z31 = z63;
+                                                                        z30 = z64;
+                                                                        bitmap2 = null;
+                                                                        z18 = z31;
+                                                                        z17 = z30;
+                                                                        z16 = z29;
+                                                                        r9 = 1;
+                                                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                        r14 = z18;
+                                                                        z20 = z17;
+                                                                        z19 = z16;
+                                                                        float f622 = f3;
+                                                                        if (this.c.m != r9) {
+                                                                        }
+                                                                        Thread.interrupted();
+                                                                        if (y21.a) {
+                                                                        }
+                                                                        if (bitmap2 != null) {
+                                                                        }
+                                                                        str3 = this.c.f;
+                                                                        if (str3 == null) {
+                                                                        }
+                                                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                        return;
+                                                                    }
+                                                                } else {
+                                                                    str2 = str;
+                                                                    l2 = l;
+                                                                    MediaStore.Images.Thumbnails.getThumbnail(a.b.getContentResolver(), l2.longValue(), 1, options);
+                                                                }
+                                                                z38 = z62;
+                                                                z33 = z11;
+                                                            }
+                                                            float f7 = options.outWidth;
+                                                            float f8 = options.outHeight;
+                                                            float min6 = (f2 < f3 || f7 <= f8) ? Math.min(f7 / f2, f8 / f3) : Math.max(f7 / f2, f8 / f3);
+                                                            if (min6 < 1.2f) {
+                                                                min6 = 1.0f;
+                                                            }
+                                                            options.inJustDecodeBounds = false;
+                                                            if (min6 <= 1.0f || (f7 <= f2 && f8 <= f3)) {
+                                                                options.inSampleSize = (int) min6;
+                                                                z32 = z38;
+                                                            } else {
+                                                                int i28 = 1;
+                                                                while (true) {
+                                                                    i4 = i28 << 1;
+                                                                    if ((i28 << 2) >= min6) {
+                                                                        break;
+                                                                    } else {
+                                                                        i28 = i4;
+                                                                    }
+                                                                }
+                                                                options.inSampleSize = i4;
+                                                                z32 = z38;
+                                                            }
+                                                        } catch (Throwable th9) {
+                                                            th = th9;
+                                                        }
+                                                    } catch (Throwable th10) {
+                                                        th = th10;
+                                                        z11 = z34;
+                                                        z31 = z63;
+                                                        z30 = z64;
+                                                    }
+                                                }
+                                                z11 = z33;
+                                                bitmap2 = null;
+                                                z28 = z63;
+                                                z27 = z64;
+                                                z26 = z32;
+                                            } catch (Throwable th11) {
+                                                th = th11;
+                                                z29 = z62;
+                                                str2 = str;
+                                                l2 = l;
+                                                z31 = z63;
+                                                z30 = z64;
+                                            }
+                                        } catch (Throwable th12) {
+                                            th = th12;
+                                            z14 = z62;
+                                            str2 = str;
+                                            l2 = l;
+                                            bitmap2 = null;
+                                            z15 = z64;
+                                            z59 = false;
+                                            z18 = z63;
+                                            z17 = z15;
+                                            z16 = z14;
+                                            r9 = 1;
+                                            tg4.g(th, !(th instanceof FileNotFoundException));
+                                            r14 = z18;
+                                            z20 = z17;
+                                            z19 = z16;
+                                            float f6222 = f3;
+                                            if (this.c.m != r9) {
+                                            }
+                                            Thread.interrupted();
+                                            if (y21.a) {
+                                            }
+                                            if (bitmap2 != null) {
+                                            }
+                                            str3 = this.c.f;
+                                            if (str3 == null) {
+                                            }
+                                            c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                            return;
+                                        }
+                                    } catch (Throwable th13) {
+                                        th = th13;
+                                        z12 = z62;
+                                        str2 = str;
+                                        l2 = l;
+                                        z13 = z64;
+                                        bitmap2 = null;
+                                        z10 = z13;
+                                        z9 = z12;
+                                        z11 = false;
+                                        z15 = z10;
+                                        z14 = z9;
+                                        z59 = false;
+                                        z18 = z63;
+                                        z17 = z15;
+                                        z16 = z14;
+                                        r9 = 1;
+                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                        r14 = z18;
+                                        z20 = z17;
+                                        z19 = z16;
+                                        float f62222 = f3;
+                                        if (this.c.m != r9) {
+                                        }
+                                        Thread.interrupted();
+                                        if (y21.a) {
+                                        }
+                                        if (bitmap2 != null) {
+                                        }
+                                        str3 = this.c.f;
+                                        if (str3 == null) {
+                                        }
+                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                        return;
+                                    }
+                                } catch (Throwable th14) {
+                                    th = th14;
+                                    z12 = z62;
+                                    str2 = str;
+                                    l2 = l;
+                                    z13 = 2;
+                                }
+                            } catch (Throwable th15) {
+                                th = th15;
+                                z7 = z62;
+                                str2 = str;
+                                l2 = l;
+                                z8 = 2;
+                                f2 = f;
+                                f3 = f2;
+                                z13 = z8;
+                                z12 = z7;
+                                bitmap2 = null;
+                                z10 = z13;
+                                z9 = z12;
+                                z11 = false;
+                                z15 = z10;
+                                z14 = z9;
+                                z59 = false;
+                                z18 = z63;
+                                z17 = z15;
+                                z16 = z14;
+                                r9 = 1;
+                                tg4.g(th, !(th instanceof FileNotFoundException));
+                                r14 = z18;
+                                z20 = z17;
+                                z19 = z16;
+                                float f622222 = f3;
+                                if (this.c.m != r9) {
+                                }
+                                Thread.interrupted();
+                                if (y21.a) {
+                                }
+                                if (bitmap2 != null) {
+                                }
+                                str3 = this.c.f;
+                                if (str3 == null) {
+                                }
+                                c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                return;
+                            }
+                        } else {
+                            z7 = z62;
+                            str2 = str;
+                            l2 = l;
+                            z8 = 2;
+                            f = 0.0f;
+                            if (str2 != null) {
+                                try {
+                                    options.inJustDecodeBounds = true;
+                                    options.inPreferredConfig = z63 ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
+                                    FileInputStream fileInputStream2 = new FileInputStream(file2);
+                                    bitmap2 = BitmapFactory.decodeStream(fileInputStream2, null, options);
+                                    try {
+                                        fileInputStream2.close();
+                                        int i29 = options.outWidth;
+                                        int i30 = options.outHeight;
+                                        options.inJustDecodeBounds = false;
+                                        float min7 = (Math.min(i30, i29) / Math.max(66, Math.min(nm.f1().x, nm.f1().y))) * 6.0f;
+                                        if (min7 < 1.0f) {
+                                            min7 = 1.0f;
+                                        }
+                                        if (min7 > 1.0f) {
+                                            int i31 = 1;
+                                            while (true) {
+                                                i3 = i31 << 1;
+                                                if ((i31 << 2) > min7) {
+                                                    break;
+                                                } else {
+                                                    i31 = i3;
+                                                }
+                                            }
+                                            options.inSampleSize = i3;
+                                        } else {
+                                            options.inSampleSize = (int) min7;
+                                        }
+                                        f2 = 0.0f;
+                                        f3 = 0.0f;
+                                    } catch (Throwable th16) {
+                                        th = th16;
+                                        f2 = 0.0f;
+                                        f3 = 0.0f;
+                                        z10 = z8;
+                                        z9 = z7;
+                                        z11 = false;
+                                        z15 = z10;
+                                        z14 = z9;
+                                        z59 = false;
+                                        z18 = z63;
+                                        z17 = z15;
+                                        z16 = z14;
+                                        r9 = 1;
+                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                        r14 = z18;
+                                        z20 = z17;
+                                        z19 = z16;
+                                        float f6222222 = f3;
+                                        if (this.c.m != r9) {
+                                        }
+                                        Thread.interrupted();
+                                        if (y21.a) {
+                                        }
+                                        if (bitmap2 != null) {
+                                        }
+                                        str3 = this.c.f;
+                                        if (str3 == null) {
+                                        }
+                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                        return;
+                                    }
+                                } catch (Throwable th17) {
+                                    th = th17;
+                                    f2 = f;
+                                    f3 = f2;
+                                    z13 = z8;
+                                    z12 = z7;
+                                    bitmap2 = null;
+                                    z10 = z13;
+                                    z9 = z12;
+                                    z11 = false;
+                                    z15 = z10;
+                                    z14 = z9;
+                                    z59 = false;
+                                    z18 = z63;
+                                    z17 = z15;
+                                    z16 = z14;
+                                    r9 = 1;
+                                    tg4.g(th, !(th instanceof FileNotFoundException));
+                                    r14 = z18;
+                                    z20 = z17;
+                                    z19 = z16;
+                                    float f62222222 = f3;
+                                    if (this.c.m != r9) {
+                                    }
+                                    Thread.interrupted();
+                                    if (y21.a) {
+                                    }
+                                    if (bitmap2 != null) {
+                                    }
+                                    str3 = this.c.f;
+                                    if (str3 == null) {
+                                    }
+                                    c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                    return;
+                                }
+                            } else {
+                                f2 = 0.0f;
+                                f3 = 0.0f;
+                                bitmap2 = null;
+                            }
+                            z11 = false;
+                            z59 = false;
+                            z28 = z63;
+                            z27 = z8;
+                            z26 = z7;
                         }
-                        arrayDeque.add(trim);
+                        r9 = 1;
+                        r14 = z28;
+                        z20 = z27;
+                        z19 = z26;
+                        float f622222222 = f3;
+                        if (this.c.m != r9) {
+                            try {
+                                SystemClock.elapsedRealtime();
+                            } catch (Throwable th18) {
+                                th = th18;
+                                z21 = false;
+                            }
+                            synchronized (this.b) {
+                                if (this.d) {
+                                    return;
+                                }
+                                if (s6aVar != null) {
+                                    RandomAccessFile randomAccessFile4 = new RandomAccessFile(file2, "r");
+                                    int length2 = (int) randomAccessFile4.length();
+                                    ThreadLocal threadLocal2 = xt5.J;
+                                    byte[] bArr5 = (byte[]) threadLocal2.get();
+                                    if (bArr5 == null || bArr5.length < length2) {
+                                        bArr5 = null;
+                                    }
+                                    if (bArr5 == null) {
+                                        bArr5 = new byte[length2];
+                                        threadLocal2.set(bArr5);
+                                    }
+                                    randomAccessFile4.readFully(bArr5, 0, length2);
+                                    randomAccessFile4.close();
+                                    EncryptedFileInputStream.decryptBytesWithKeyFile(bArr5, 0, length2, s6aVar);
+                                    z22 = z11;
+                                    f4 = 20.0f;
+                                    boolean z66 = bArr == null || !Arrays.equals(Utilities.o((long) length2, bArr5, 0), bArr);
+                                    int i32 = bArr5[0] & 255;
+                                    int i33 = length2 - i32;
+                                    if (!z66) {
+                                        bitmap2 = BitmapFactory.decodeByteArray(bArr5, i32, i33, options);
+                                    }
+                                } else {
+                                    z22 = z11;
+                                    f4 = 20.0f;
+                                    FileInputStream encryptedFileInputStream2 = z19 ? new EncryptedFileInputStream(file2, this.c.r) : new FileInputStream(file2);
+                                    bitmap2 = BitmapFactory.decodeStream(encryptedFileInputStream2, null, options);
+                                    encryptedFileInputStream2.close();
+                                }
+                                if (bitmap2 == null) {
+                                    if (file2.length() == 0 || this.c.f == null) {
+                                        file2.delete();
+                                    }
+                                    z21 = false;
+                                } else {
+                                    if (this.c.f != null) {
+                                        float width = bitmap2.getWidth();
+                                        float height = bitmap2.getHeight();
+                                        if (f2 != f && width != f2 && width > f2 + f4 && bitmap2 != (createScaledBitmap = Bitmap.createScaledBitmap(bitmap2, (int) f2, (int) (height / (width / f2)), true))) {
+                                            bitmap2.recycle();
+                                            bitmap2 = createScaledBitmap;
+                                        }
+                                    }
+                                    if (z59) {
+                                        z21 = Utilities.needInvert(bitmap2) != 0;
+                                    } else {
+                                        z21 = false;
+                                    }
+                                    ?? r8 = z22;
+                                    try {
+                                        if (r8 == 1) {
+                                            if (bitmap2.getConfig() == Bitmap.Config.ARGB_8888) {
+                                                Utilities.blurBitmap(bitmap2, 3);
+                                            }
+                                        } else if (r8 != z20) {
+                                            if (r8 != 3) {
+                                                z23 = 4;
+                                                if (r8 == 4) {
+                                                }
+                                            } else {
+                                                z23 = 4;
+                                            }
+                                            if (bitmap2.getConfig() == Bitmap.Config.ARGB_8888) {
+                                                if (r8 == z23) {
+                                                    Bitmap createBitmap = Bitmap.createBitmap(bitmap2.getWidth(), bitmap2.getHeight(), bitmap2.getConfig());
+                                                    Canvas canvas = new Canvas(createBitmap);
+                                                    canvas.save();
+                                                    canvas.scale(1.2f, 1.2f, bitmap2.getWidth() / 2.0f, bitmap2.getHeight() / 2.0f);
+                                                    float f9 = f;
+                                                    canvas.drawBitmap(bitmap2, f9, f9, (Paint) null);
+                                                    canvas.restore();
+                                                    Path path = new Path();
+                                                    path.addCircle(bitmap2.getWidth() / 2.0f, bitmap2.getHeight() / 2.0f, Math.min(bitmap2.getWidth(), bitmap2.getHeight()) / 2.0f, Path.Direction.CW);
+                                                    canvas.clipPath(path);
+                                                    canvas.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
+                                                    bitmap2.recycle();
+                                                    bitmap2 = createBitmap;
+                                                }
+                                                Utilities.blurBitmap(bitmap2, 7);
+                                                Utilities.blurBitmap(bitmap2, 7);
+                                                Utilities.blurBitmap(bitmap2, 7);
+                                            }
+                                        } else if (bitmap2.getConfig() == Bitmap.Config.ARGB_8888) {
+                                            Utilities.blurBitmap(bitmap2, 1);
+                                        }
+                                    } catch (Throwable th19) {
+                                        th = th19;
+                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                        i = 0;
+                                        r5 = 0;
+                                        Thread.interrupted();
+                                        if (y21.a) {
+                                        }
+                                        if (bitmap2 != null) {
+                                        }
+                                        str3 = this.c.f;
+                                        if (str3 == null) {
+                                        }
+                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                        return;
+                                    }
+                                }
+                                i = 0;
+                                r5 = 0;
+                            }
+                        } else {
+                            try {
+                                SystemClock.elapsedRealtime();
+                                try {
+                                } catch (Throwable th20) {
+                                    th = th20;
+                                    bitmap2 = r9;
+                                }
+                            } catch (Throwable th21) {
+                                th = th21;
+                            }
+                            synchronized (this.b) {
+                                try {
+                                    if (this.d) {
+                                        return;
+                                    }
+                                    if (r14 == 0) {
+                                        lt5 lt5Var5 = this.c;
+                                        if (lt5Var5.f != null && !z11 && lt5Var5.i.g == null) {
+                                            options.inPreferredConfig = Bitmap.Config.RGB_565;
+                                            options.inDither = false;
+                                            if (l2 == null && str2 == null) {
+                                                if (!z6) {
+                                                    bitmap2 = MediaStore.Images.Thumbnails.getThumbnail(a.b.getContentResolver(), l2.longValue(), 1, options);
+                                                } else if (l2.longValue() == 0) {
+                                                    try {
+                                                        rn rnVar2 = new rn(file2, true, 0L, 0, null, null, null, 0L, 0, true);
+                                                        bitmap3 = rnVar2.q(0L, true);
+                                                        rnVar2.u();
+                                                    } catch (Throwable th22) {
+                                                        th = th22;
+                                                        file2 = file2;
+                                                        z21 = false;
+                                                        s6aVar = null;
+                                                        i25 = 0;
+                                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                                        i = i25;
+                                                        r5 = s6aVar;
+                                                        Thread.interrupted();
+                                                        if (y21.a) {
+                                                        }
+                                                        if (bitmap2 != null) {
+                                                        }
+                                                        str3 = this.c.f;
+                                                        if (str3 == null) {
+                                                        }
+                                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                        return;
+                                                    }
+                                                } else {
+                                                    bitmap2 = MediaStore.Video.Thumbnails.getThumbnail(a.b.getContentResolver(), l2.longValue(), 1, options);
+                                                }
+                                                if (bitmap2 == null) {
+                                                    if (bitmap2 == null) {
+                                                        if (s6aVar != null) {
+                                                            fileInputStream = new EncryptedFileInputStream(file2, s6aVar);
+                                                        } else if (z19) {
+                                                            fileInputStream = new EncryptedFileInputStream(file2, this.c.r);
+                                                        } else {
+                                                            try {
+                                                                fileInputStream = new FileInputStream(file2);
+                                                            } catch (Throwable th23) {
+                                                                th = th23;
+                                                                bitmap2 = bitmap2;
+                                                                z21 = false;
+                                                                s6aVar = null;
+                                                                i25 = 0;
+                                                                tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                i = i25;
+                                                                r5 = s6aVar;
+                                                                Thread.interrupted();
+                                                                if (y21.a) {
+                                                                }
+                                                                if (bitmap2 != null) {
+                                                                }
+                                                                str3 = this.c.f;
+                                                                if (str3 == null) {
+                                                                }
+                                                                c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                return;
+                                                            }
+                                                        }
+                                                        lt5 lt5Var6 = this.c;
+                                                        ?? r92 = lt5Var6.i.i instanceof TLRPC.TL_document;
+                                                        try {
+                                                        } catch (Throwable th24) {
+                                                            th = th24;
+                                                            s6aVar = r92;
+                                                            bitmap2 = r14;
+                                                        }
+                                                        try {
+                                                            try {
+                                                                if (r92 == 0) {
+                                                                    String str14 = lt5Var6.f;
+                                                                    if (str14 != null) {
+                                                                    }
+                                                                    r14 = bitmap2;
+                                                                    rect = null;
+                                                                    r92 = 0;
+                                                                    i25 = 0;
+                                                                    bitmap4 = BitmapFactory.decodeStream(fileInputStream, rect, options);
+                                                                    fileInputStream.close();
+                                                                    s6aVar2 = r92;
+                                                                }
+                                                                if (s6aVar == null) {
+                                                                    try {
+                                                                        if (this.c.r == null) {
+                                                                            bitmap6 = bitmap2;
+                                                                            i25 = intValue2;
+                                                                            fileInputStream.getChannel().position(0L);
+                                                                            rect = null;
+                                                                            r92 = intValue;
+                                                                            r14 = bitmap6;
+                                                                            bitmap4 = BitmapFactory.decodeStream(fileInputStream, rect, options);
+                                                                            fileInputStream.close();
+                                                                            s6aVar2 = r92;
+                                                                        }
+                                                                    } catch (Throwable th25) {
+                                                                        th = th25;
+                                                                        i25 = intValue2;
+                                                                        s6aVar4 = intValue;
+                                                                        s6aVar = s6aVar4;
+                                                                        z21 = false;
+                                                                        tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                        i = i25;
+                                                                        r5 = s6aVar;
+                                                                        Thread.interrupted();
+                                                                        if (y21.a) {
+                                                                        }
+                                                                        if (bitmap2 != null) {
+                                                                        }
+                                                                        str3 = this.c.f;
+                                                                        if (str3 == null) {
+                                                                        }
+                                                                        c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                        return;
+                                                                    }
+                                                                }
+                                                                fileInputStream.close();
+                                                                s6aVar2 = r92;
+                                                            } catch (Throwable th26) {
+                                                                th = th26;
+                                                                bitmap2 = bitmap4;
+                                                                s6aVar4 = r92;
+                                                                s6aVar = s6aVar4;
+                                                                z21 = false;
+                                                                tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                i = i25;
+                                                                r5 = s6aVar;
+                                                                Thread.interrupted();
+                                                                if (y21.a) {
+                                                                }
+                                                                if (bitmap2 != null) {
+                                                                }
+                                                                str3 = this.c.f;
+                                                                if (str3 == null) {
+                                                                }
+                                                                c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                return;
+                                                            }
+                                                            intValue2 = ((Integer) O0.second).intValue();
+                                                            Bitmap bitmap8 = bitmap2;
+                                                            i25 = intValue2;
+                                                            fileInputStream.close();
+                                                            bitmap6 = bitmap8;
+                                                            if (s6aVar != null) {
+                                                                fileInputStream = new EncryptedFileInputStream(file2, s6aVar);
+                                                                bitmap6 = bitmap8;
+                                                            } else if (z19) {
+                                                                fileInputStream = new EncryptedFileInputStream(file2, this.c.r);
+                                                                bitmap6 = bitmap8;
+                                                            }
+                                                            rect = null;
+                                                            r92 = intValue;
+                                                            r14 = bitmap6;
+                                                            bitmap4 = BitmapFactory.decodeStream(fileInputStream, rect, options);
+                                                        } catch (Throwable th27) {
+                                                            th = th27;
+                                                            s6aVar = intValue;
+                                                            bitmap2 = bitmap2;
+                                                            z21 = false;
+                                                            i25 = 0;
+                                                            tg4.g(th, !(th instanceof FileNotFoundException));
+                                                            i = i25;
+                                                            r5 = s6aVar;
+                                                            Thread.interrupted();
+                                                            if (y21.a) {
+                                                            }
+                                                            if (bitmap2 != null) {
+                                                            }
+                                                            str3 = this.c.f;
+                                                            if (str3 == null) {
+                                                            }
+                                                            c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                            return;
+                                                        }
+                                                        O0 = nm.O0(fileInputStream);
+                                                        intValue = ((Integer) O0.first).intValue();
+                                                    } else {
+                                                        bitmap4 = bitmap2;
+                                                        s6aVar2 = null;
+                                                        i25 = 0;
+                                                    }
+                                                    if (bitmap4 != null || (s6aVar == null && !z19)) {
+                                                        bitmap5 = bitmap4;
+                                                        z24 = z11;
+                                                        s6aVar3 = s6aVar2;
+                                                    } else {
+                                                        try {
+                                                            RandomAccessFile randomAccessFile5 = new RandomAccessFile(file2, "r");
+                                                            bitmap5 = bitmap4;
+                                                            try {
+                                                                int length3 = (int) randomAccessFile5.length();
+                                                                ThreadLocal threadLocal3 = xt5.I;
+                                                                byte[] bArr6 = (byte[]) threadLocal3.get();
+                                                                try {
+                                                                    if (bArr6 != null) {
+                                                                        z24 = z11;
+                                                                        try {
+                                                                            if (bArr6.length >= length3) {
+                                                                                if (bArr6 == null) {
+                                                                                    bArr6 = new byte[length3];
+                                                                                    threadLocal3.set(bArr6);
+                                                                                }
+                                                                                randomAccessFile5.readFully(bArr6, 0, length3);
+                                                                                randomAccessFile5.close();
+                                                                                if (s6aVar == null) {
+                                                                                    EncryptedFileInputStream.decryptBytesWithKeyFile(bArr6, 0, length3, s6aVar);
+                                                                                    s6aVar = s6aVar2;
+                                                                                    z25 = bArr == null || !Arrays.equals(Utilities.o((long) length3, bArr6, 0), bArr);
+                                                                                    i2 = bArr6[0] & 255;
+                                                                                    length3 -= i2;
+                                                                                } else {
+                                                                                    s6aVar = s6aVar2;
+                                                                                    if (z19) {
+                                                                                        EncryptedFileInputStream.decryptBytesWithKeyFile(bArr6, 0, length3, this.c.r);
+                                                                                    }
+                                                                                    z25 = false;
+                                                                                    i2 = 0;
+                                                                                }
+                                                                                bitmap2 = z25 ? BitmapFactory.decodeByteArray(bArr6, i2, length3, options) : bitmap5;
+                                                                                s6aVar = s6aVar;
+                                                                            }
+                                                                        } catch (Throwable th28) {
+                                                                            th = th28;
+                                                                            s6aVar = s6aVar2;
+                                                                            try {
+                                                                                tg4.f(th);
+                                                                                s6aVar3 = s6aVar;
+                                                                                bitmap2 = bitmap5;
+                                                                                s6aVar = s6aVar3;
+                                                                                if (bitmap2 != null) {
+                                                                                }
+                                                                                z21 = false;
+                                                                            } catch (Throwable th29) {
+                                                                                th = th29;
+                                                                                bitmap2 = bitmap5;
+                                                                                z21 = false;
+                                                                                tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                                i = i25;
+                                                                                r5 = s6aVar;
+                                                                                Thread.interrupted();
+                                                                                if (y21.a) {
+                                                                                }
+                                                                                if (bitmap2 != null) {
+                                                                                }
+                                                                                str3 = this.c.f;
+                                                                                if (str3 == null) {
+                                                                                }
+                                                                                c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                                return;
+                                                                            }
+                                                                            i = i25;
+                                                                            r5 = s6aVar;
+                                                                            Thread.interrupted();
+                                                                            if (y21.a) {
+                                                                            }
+                                                                            if (bitmap2 != null) {
+                                                                            }
+                                                                            str3 = this.c.f;
+                                                                            if (str3 == null) {
+                                                                            }
+                                                                            c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                            return;
+                                                                        }
+                                                                    } else {
+                                                                        z24 = z11;
+                                                                    }
+                                                                    if (s6aVar == null) {
+                                                                    }
+                                                                    bitmap2 = z25 ? BitmapFactory.decodeByteArray(bArr6, i2, length3, options) : bitmap5;
+                                                                    s6aVar = s6aVar;
+                                                                } catch (Throwable th30) {
+                                                                    th = th30;
+                                                                    tg4.f(th);
+                                                                    s6aVar3 = s6aVar;
+                                                                    bitmap2 = bitmap5;
+                                                                    s6aVar = s6aVar3;
+                                                                    if (bitmap2 != null) {
+                                                                    }
+                                                                    z21 = false;
+                                                                    i = i25;
+                                                                    r5 = s6aVar;
+                                                                    Thread.interrupted();
+                                                                    if (y21.a) {
+                                                                    }
+                                                                    if (bitmap2 != null) {
+                                                                    }
+                                                                    str3 = this.c.f;
+                                                                    if (str3 == null) {
+                                                                    }
+                                                                    c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                    return;
+                                                                }
+                                                                bArr6 = null;
+                                                                if (bArr6 == null) {
+                                                                }
+                                                                randomAccessFile5.readFully(bArr6, 0, length3);
+                                                                randomAccessFile5.close();
+                                                            } catch (Throwable th31) {
+                                                                th = th31;
+                                                                z24 = z11;
+                                                                s6aVar = s6aVar2;
+                                                                tg4.f(th);
+                                                                s6aVar3 = s6aVar;
+                                                                bitmap2 = bitmap5;
+                                                                s6aVar = s6aVar3;
+                                                                if (bitmap2 != null) {
+                                                                }
+                                                                z21 = false;
+                                                                i = i25;
+                                                                r5 = s6aVar;
+                                                                Thread.interrupted();
+                                                                if (y21.a) {
+                                                                }
+                                                                if (bitmap2 != null) {
+                                                                }
+                                                                str3 = this.c.f;
+                                                                if (str3 == null) {
+                                                                }
+                                                                c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                return;
+                                                            }
+                                                        } catch (Throwable th32) {
+                                                            th = th32;
+                                                            bitmap5 = bitmap4;
+                                                        }
+                                                    }
+                                                    bitmap2 = bitmap5;
+                                                    s6aVar = s6aVar3;
+                                                } else {
+                                                    z24 = z11;
+                                                    s6aVar = null;
+                                                    i25 = 0;
+                                                }
+                                                if (bitmap2 != null) {
+                                                    if (z5 && (file2.length() == 0 || this.c.f == null)) {
+                                                        file2.delete();
+                                                    }
+                                                } else if (this.c.f != null) {
+                                                    float width2 = bitmap2.getWidth();
+                                                    float height2 = bitmap2.getHeight();
+                                                    if (f2 != 0.0f && width2 != f2 && width2 > f2 + 20.0f) {
+                                                        if (width2 <= height2 || f2 <= f622222222) {
+                                                            float f10 = height2 / f622222222;
+                                                            if (f10 > 1.0f) {
+                                                                createScaledBitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width2 / f10), (int) f622222222, true);
+                                                                if (bitmap2 != createScaledBitmap2) {
+                                                                    bitmap2.recycle();
+                                                                    bitmap2 = createScaledBitmap2;
+                                                                }
+                                                            }
+                                                            createScaledBitmap2 = bitmap2;
+                                                            if (bitmap2 != createScaledBitmap2) {
+                                                            }
+                                                        } else {
+                                                            float f11 = width2 / f2;
+                                                            if (f11 > 1.0f) {
+                                                                createScaledBitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) f2, (int) (height2 / f11), true);
+                                                                if (bitmap2 != createScaledBitmap2) {
+                                                                }
+                                                            }
+                                                            createScaledBitmap2 = bitmap2;
+                                                            if (bitmap2 != createScaledBitmap2) {
+                                                            }
+                                                        }
+                                                    }
+                                                    if (bitmap2 != null) {
+                                                        if (z59) {
+                                                            Bitmap createScaledBitmap3 = bitmap2.getWidth() * bitmap2.getHeight() > 22500 ? Bitmap.createScaledBitmap(bitmap2, 100, 100, false) : bitmap2;
+                                                            boolean z67 = Utilities.needInvert(createScaledBitmap3) != 0;
+                                                            if (createScaledBitmap3 != bitmap2) {
+                                                                try {
+                                                                    createScaledBitmap3.recycle();
+                                                                } catch (Throwable th33) {
+                                                                    th = th33;
+                                                                    z21 = z67;
+                                                                    tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                    i = i25;
+                                                                    r5 = s6aVar;
+                                                                    Thread.interrupted();
+                                                                    if (y21.a) {
+                                                                    }
+                                                                    if (bitmap2 != null) {
+                                                                    }
+                                                                    str3 = this.c.f;
+                                                                    if (str3 == null) {
+                                                                    }
+                                                                    c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                    return;
+                                                                }
+                                                            }
+                                                            z21 = z67;
+                                                        } else {
+                                                            z21 = false;
+                                                        }
+                                                        if (z24 && (height2 > 100.0f || width2 > 100.0f)) {
+                                                            try {
+                                                                height2 = 80.0f;
+                                                                bitmap2 = Bitmap.createScaledBitmap(bitmap2, 80, 80, false);
+                                                                width2 = 80.0f;
+                                                            } catch (Throwable th34) {
+                                                                th = th34;
+                                                                tg4.g(th, !(th instanceof FileNotFoundException));
+                                                                i = i25;
+                                                                r5 = s6aVar;
+                                                                Thread.interrupted();
+                                                                if (y21.a) {
+                                                                }
+                                                                if (bitmap2 != null) {
+                                                                }
+                                                                str3 = this.c.f;
+                                                                if (str3 == null) {
+                                                                }
+                                                                c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                                                                return;
+                                                            }
+                                                        }
+                                                        if (z24 && height2 < 100.0f && width2 < 100.0f && bitmap2.getConfig() == Bitmap.Config.ARGB_8888) {
+                                                            Utilities.blurBitmap(bitmap2, 3);
+                                                        }
+                                                        i = i25;
+                                                        r5 = s6aVar;
+                                                    }
+                                                }
+                                                z21 = false;
+                                                i = i25;
+                                                r5 = s6aVar;
+                                            } else {
+                                                bitmap3 = bitmap2;
+                                            }
+                                            bitmap2 = bitmap3;
+                                            if (bitmap2 == null) {
+                                            }
+                                            if (bitmap2 != null) {
+                                            }
+                                            z21 = false;
+                                            i = i25;
+                                            r5 = s6aVar;
+                                        }
+                                    }
+                                    options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                    options.inDither = false;
+                                    if (l2 == null) {
+                                    }
+                                    bitmap3 = bitmap2;
+                                    bitmap2 = bitmap3;
+                                    if (bitmap2 == null) {
+                                    }
+                                    if (bitmap2 != null) {
+                                    }
+                                    z21 = false;
+                                    i = i25;
+                                    r5 = s6aVar;
+                                } catch (Throwable th35) {
+                                    th = th35;
+                                    while (true) {
+                                        try {
+                                            throw th;
+                                        } catch (Throwable th36) {
+                                            th = th36;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        Thread.interrupted();
+                        if (y21.a && z19) {
+                            StringBuilder sb = new StringBuilder("Image Loader image is empty = ");
+                            sb.append(bitmap2 != null);
+                            sb.append(" ");
+                            sb.append(file2);
+                            tg4.d(sb.toString());
+                        }
+                        if (bitmap2 != null && !TextUtils.isEmpty(this.c.f) && this.c.f.contains("wallpaper")) {
+                            obj2 = this.c.j;
+                            if (obj2 instanceof s1d) {
+                                bitmap2 = a(bitmap2, (s1d) obj2);
+                            }
+                        }
+                        str3 = this.c.f;
+                        if ((str3 == null && str3.contains("ignoreOrientation")) || (!z21 && r5 == 0 && i == 0)) {
+                            c(bitmap2 != null ? new BitmapDrawable(bitmap2) : null);
+                            return;
+                        } else {
+                            c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                            return;
+                        }
                     }
+                    z3 = true;
+                    z4 = false;
+                    str = null;
+                    l = null;
+                    z6 = z4;
+                    z5 = z3;
+                    BitmapFactory.Options options2 = new BitmapFactory.Options();
+                    options2.inSampleSize = 1;
+                    boolean z632 = this.e.z;
+                    str4 = this.c.f;
+                    if (str4 == null) {
+                    }
+                    r9 = 1;
+                    r14 = z28;
+                    z20 = z27;
+                    z19 = z26;
+                    float f6222222222 = f3;
+                    if (this.c.m != r9) {
+                    }
+                    Thread.interrupted();
+                    if (y21.a) {
+                        StringBuilder sb2 = new StringBuilder("Image Loader image is empty = ");
+                        sb2.append(bitmap2 != null);
+                        sb2.append(" ");
+                        sb2.append(file2);
+                        tg4.d(sb2.toString());
+                    }
+                    if (bitmap2 != null) {
+                        obj2 = this.c.j;
+                        if (obj2 instanceof s1d) {
+                        }
+                    }
+                    str3 = this.c.f;
+                    if (str3 == null) {
+                    }
+                    c(bitmap2 != null ? new gb4(bitmap2, r5, i) : null);
+                    return;
                 }
-                arrayDeque.add(trim);
-                e2 = d(this.a, this.b, new s63(arrayDeque, bufferedReader), uri, s05Var);
-                return e2;
-            }
-            while (read != -1 && Character.isWhitespace(read)) {
-                read = bufferedReader.read();
-            }
-            int i = 0;
-            while (true) {
-                if (i >= 7) {
-                    while (read != -1 && Character.isWhitespace(read) && !ufe.R(read)) {
-                        read = bufferedReader.read();
+                long j2 = yt5Var.j;
+                String str15 = lt5Var.f;
+                if (str15 != null) {
+                    String[] split4 = str15.split("_");
+                    if (split4.length >= 2) {
+                        float parseFloat5 = Float.parseFloat(split4[0]);
+                        float parseFloat6 = Float.parseFloat(split4[1]);
+                        if (parseFloat5 <= 90.0f && parseFloat6 <= 90.0f && !this.c.f.contains("nolimit")) {
+                            z40 = true;
+                            i8 = 0;
+                            z47 = false;
+                            boolean z68 = false;
+                            boolean z69 = false;
+                            boolean z70 = false;
+                            while (i8 < split4.length) {
+                                boolean z71 = z68;
+                                if ("pcache".equals(split4[i8])) {
+                                    z71 = true;
+                                }
+                                if ("firstframe".equals(split4[i8])) {
+                                    z47 = true;
+                                }
+                                boolean z72 = z70;
+                                if ("nostream".equals(split4[i8])) {
+                                    z72 = true;
+                                }
+                                if ("pframe".equals(split4[i8])) {
+                                    z69 = true;
+                                }
+                                i8++;
+                                z68 = z71;
+                                z69 = z69;
+                                z70 = z72;
+                            }
+                            if (z47) {
+                                z70 = true;
+                            }
+                            z44 = z47;
+                            z41 = z68;
+                            z42 = z69;
+                            z43 = z70;
+                        }
                     }
-                    z = ufe.R(read);
+                    z40 = false;
+                    i8 = 0;
+                    z47 = false;
+                    boolean z682 = false;
+                    boolean z692 = false;
+                    boolean z702 = false;
+                    while (i8 < split4.length) {
+                    }
+                    if (z47) {
+                    }
+                    z44 = z47;
+                    z41 = z682;
+                    z42 = z692;
+                    z43 = z702;
                 } else {
-                    if (read != "#EXTM3U".charAt(i)) {
-                        break;
+                    z40 = false;
+                    z41 = false;
+                    z42 = false;
+                    z43 = false;
+                    z44 = false;
+                }
+                if (z42) {
+                    try {
+                        mediaMetadataRetriever = new MediaMetadataRetriever();
+                        mediaMetadataRetriever.setDataSource(this.c.p.getAbsolutePath());
+                        bitmap7 = mediaMetadataRetriever.getFrameAtTime(2L);
+                    } catch (Exception e5) {
+                        e = e5;
+                        bitmap7 = null;
                     }
-                    read = bufferedReader.read();
-                    i++;
+                    try {
+                        mediaMetadataRetriever.release();
+                    } catch (Exception e6) {
+                        e = e6;
+                        e.printStackTrace();
+                        Thread.interrupted();
+                        if (bitmap7 != null) {
+                        }
+                    }
+                    Thread.interrupted();
+                    if (bitmap7 != null) {
+                        c(null);
+                        return;
+                    } else {
+                        c(new BitmapDrawable(bitmap7));
+                        return;
+                    }
+                }
+                if (!z41 || z44) {
+                    cm0Var = null;
+                } else {
+                    cm0 cm0Var4 = new cm0();
+                    String str16 = this.c.f;
+                    if (str16 != null && str16.contains("compress")) {
+                        cm0Var4.a = (byte) 60;
+                    }
+                    cm0Var = cm0Var4;
+                }
+                if (xt5.E(this.c.f) || "g".equals(this.c.f) || "gl".equals(this.c.f)) {
+                    TLRPC.Document document = this.c.i.i;
+                    if (!(document instanceof TLRPC.TL_documentEncrypted) && !z41) {
+                        TLRPC.Document document2 = vs8.B(document) ? this.c.i.i : null;
+                        lt5 lt5Var7 = this.c;
+                        if (document2 != null) {
+                            j = lt5Var7.k;
+                            i5 = 1;
+                        } else {
+                            j = lt5Var7.i.r;
+                            i5 = 0;
+                        }
+                        int i34 = lt5Var7.n;
+                        int i35 = i34 > 1 ? i34 : i5;
+                        lt5 lt5Var8 = this.c;
+                        rn rnVar3 = new rn(lt5Var8.p, z44, z43 ? 0L : j, lt5Var8.a ? 1 : 0, z43 ? null : document2, (document2 != null || z43) ? null : lt5Var8.i, lt5Var8.j, j2, lt5Var8.o, false, 0, 0, cm0Var, i35, !"gl".equals(lt5Var8.f));
+                        z45 = z44;
+                        boolean z73 = (document2 != null && "video/webm".equals(document2.mime_type)) || xa7.a5(document2) || xt5.E(this.c.f);
+                        rnVar3.r0 = z73;
+                        if (z73) {
+                            rnVar3.b = false;
+                            rnVar3.x0 = true;
+                        }
+                        rnVar = rnVar3;
+                        if (!z45) {
+                            rnVar.A(z40);
+                            Thread.interrupted();
+                            c(rnVar);
+                            return;
+                        }
+                        Bitmap q = rnVar.q(0L, false);
+                        Thread.interrupted();
+                        rnVar.u();
+                        if (q == null) {
+                            c(null);
+                            return;
+                        } else {
+                            c(new BitmapDrawable(q));
+                            return;
+                        }
+                    }
+                }
+                z45 = z44;
+                String str17 = this.c.f;
+                if (str17 != null) {
+                    String[] split5 = str17.split("_");
+                    if (split5.length >= 2) {
+                        float parseFloat7 = Float.parseFloat(split5[0]);
+                        float parseFloat8 = Float.parseFloat(split5[1]);
+                        float f12 = nm.p;
+                        i7 = (int) (parseFloat8 * f12);
+                        i6 = (int) (parseFloat7 * f12);
+                        boolean z74 = !z45 || ((str6 = this.c.f) != null && ("d".equals(str6) || this.c.f.contains("_d")));
+                        int i36 = (!z43 ? null : this.c.i.i) == null ? 1 : 0;
+                        int i37 = this.c.n;
+                        int i38 = i37 <= 1 ? i37 : i36;
+                        lt5 lt5Var9 = this.c;
+                        rnVar = new rn(lt5Var9.p, z74, 0L, lt5Var9.a ? 1 : 0, !z43 ? null : lt5Var9.i.i, null, null, j2, lt5Var9.o, false, i6, i7, cm0Var, i38, true);
+                        TLRPC.Document document3 = this.c.i.i;
+                        z46 = (document3 == null && "video/webm".equals(document3.mime_type)) || xa7.a5(this.c.i.i) || xt5.E(this.c.f);
+                        rnVar.r0 = z46;
+                        if (z46) {
+                            rnVar.b = false;
+                            rnVar.x0 = true;
+                        }
+                        if (!z45) {
+                        }
+                    }
+                }
+                i6 = 0;
+                i7 = 0;
+                if (z45) {
+                }
+                if ((!z43 ? null : this.c.i.i) == null) {
+                }
+                int i372 = this.c.n;
+                if (i372 <= 1) {
+                }
+                lt5 lt5Var92 = this.c;
+                rnVar = new rn(lt5Var92.p, z74, 0L, lt5Var92.a ? 1 : 0, !z43 ? null : lt5Var92.i.i, null, null, j2, lt5Var92.o, false, i6, i7, cm0Var, i38, true);
+                TLRPC.Document document32 = this.c.i.i;
+                if (document32 == null) {
+                }
+                rnVar.r0 = z46;
+                if (z46) {
+                }
+                if (!z45) {
                 }
             }
-            if (z) {
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            d();
+            synchronized (this.b) {
+                this.a = null;
             }
-        } finally {
-            ufe.h(bufferedReader);
+            Thread.interrupted();
+        } catch (Throwable th) {
+            synchronized (this.b) {
+                this.a = null;
+                Thread.interrupted();
+                throw th;
+            }
         }
     }
 }

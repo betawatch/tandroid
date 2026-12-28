@@ -1,61 +1,152 @@
 // default package
 
-import android.view.View;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jj2 implements gs7, ve, en9, fn9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gk2 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jj2 {
+    public final String a;
+    public final uz6 b;
+    public final Uri c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public /* synthetic */ jj2(gk2 gk2Var, byte b) {
-        this.a = b;
-        this.b = gk2Var;
-    }
-
-    @Override // en9
-    public final void d(float f, float f2, int i, View view) {
-        this.b.A0(i, view);
-    }
-
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        gk2 gk2Var = this.b;
-        if (gk2Var.getParentActivity() != null) {
-            un9 adapter = gk2Var.c.getAdapter();
-            ck2 ck2Var = gk2Var.a;
-            if (adapter == ck2Var) {
-                return gk2Var.q0(ck2Var.E(i), false, view);
-            }
-        }
-        return false;
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        gk2 gk2Var = this.b;
-        switch (b) {
-            case 1:
-                gk2Var.G0();
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public jj2(ij2 ij2Var) {
+        String str;
+        int i;
+        uz6 uz6Var;
+        Bundle bundle;
+        StringBuilder sb;
+        StringBuilder sb2;
+        String str2;
+        String str3;
+        int i2;
+        str = (String) ij2Var.c;
+        this.a = str;
+        str.getClass();
+        i = 3;
+        switch (str) {
+            case "image/jpeg":
+            case "image/png":
+                i = 4;
+                uz6Var = (uz6) ij2Var.h;
+                uz6Var = uz6Var == null ? new uz6(i) : uz6Var;
+                bundle = uz6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) ij2Var.e;
+                if (str2 != null) {
+                    sb.append(str2);
+                }
+                str3 = (String) ij2Var.f;
+                if (str3 != null) {
+                    sb2.append(str3);
+                }
+                i2 = ij2Var.a;
+                if (i2 != 0 && ij2Var.b != 0) {
+                    uz6.d(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
+                    int i3 = ij2Var.b;
+                    uz6.d(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
+                    if (sb2.length() > 0) {
+                        sb2.append(' ');
+                    }
+                    sb2.append("(");
+                    sb2.append(ij2Var.a);
+                    sb2.append("x");
+                    sb2.append(ij2Var.b);
+                    sb2.append(")");
+                }
+                if (sb.length() > 0) {
+                    uz6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
+                } else {
+                    uz6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
+                }
+                if (sb2.length() > 0) {
+                    uz6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
+                    break;
+                }
+                break;
+            case "application/x-mpegURL":
+            case "video/mp4":
+                i = 1;
+                uz6Var = (uz6) ij2Var.h;
+                if (uz6Var == null) {
+                }
+                bundle = uz6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) ij2Var.e;
+                if (str2 != null) {
+                }
+                str3 = (String) ij2Var.f;
+                if (str3 != null) {
+                }
+                i2 = ij2Var.a;
+                if (i2 != 0) {
+                    uz6.d(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
+                    int i32 = ij2Var.b;
+                    uz6.d(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
+                    if (sb2.length() > 0) {
+                    }
+                    sb2.append("(");
+                    sb2.append(ij2Var.a);
+                    sb2.append("x");
+                    sb2.append(ij2Var.b);
+                    sb2.append(")");
+                    break;
+                }
+                if (sb.length() > 0) {
+                }
+                if (sb2.length() > 0) {
+                }
                 break;
             default:
-                gk2Var.finishFragment();
+                if (!str.startsWith("audio/")) {
+                    uz6Var = null;
+                    break;
+                }
+                uz6Var = (uz6) ij2Var.h;
+                if (uz6Var == null) {
+                }
+                bundle = uz6Var.b;
+                sb = new StringBuilder();
+                sb2 = new StringBuilder();
+                str2 = (String) ij2Var.e;
+                if (str2 != null) {
+                }
+                str3 = (String) ij2Var.f;
+                if (str3 != null) {
+                }
+                i2 = ij2Var.a;
+                if (i2 != 0) {
+                }
+                if (sb.length() > 0) {
+                }
+                if (sb2.length() > 0) {
+                }
                 break;
         }
-    }
-
-    @Override // gs7
-    public final void run(long j) {
-        this.b.B0(j);
-    }
-
-    @Override // en9
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // en9
-    public final void q(View view, float f, float f2) {
+        this.b = uz6Var;
+        this.c = (Uri) ij2Var.g;
+        this.d = (String) ij2Var.d;
+        this.e = ij2Var.a;
+        this.f = ij2Var.b;
     }
 }

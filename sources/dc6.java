@@ -1,66 +1,22 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dc6 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lo6 b;
+public final class dc6 extends ie0 {
+    public final /* synthetic */ u91 e;
 
-    public /* synthetic */ dc6(lo6 lo6Var, byte b) {
-        this.a = b;
-        this.b = lo6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dc6(u91 u91Var, Context context) {
+        super(context, false);
+        this.e = u91Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        lo6 lo6Var = this.b;
-        lo6 lo6Var2 = (lo6) obj;
-        lo6 lo6Var3 = (lo6) obj2;
-        switch (b) {
-            case 0:
-                if (lo6Var2 != lo6Var) {
-                    if (lo6Var3 != lo6Var) {
-                        int i = lo6Var2.k;
-                        int i2 = lo6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (lo6Var2 != lo6Var) {
-                    if (lo6Var3 != lo6Var) {
-                        List list = z7e.S;
-                        int indexOf = list.indexOf(lo6Var2.f);
-                        int indexOf2 = list.indexOf(lo6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = lo6Var2.k;
-                            int i4 = lo6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
-        return -1;
+    @Override // ie0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(Math.min(3, ((fc6) this.e.d).x) == 0 ? 0 : mq1.i(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

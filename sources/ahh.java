@@ -1,38 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class ahh {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = dhh.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    no6.j(uwb.i(i2, "negative size: "));
-                    return;
+public final class ahh extends i5f {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ahh(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // i5f
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    }
+
+    @Override // i5f
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    }
+
+    @Override // i5f
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!ohh.g) {
+                    ohh.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    ohh.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
                 }
-                a = dhh.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
+            default:
+                if (!ohh.g) {
+                    ohh.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    ohh.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : dhh.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // i5f
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!ohh.g) {
+                    ohh.d(obj, j, b);
+                    break;
+                } else {
+                    ohh.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!ohh.g) {
+                    ohh.d(obj, j, b);
+                    break;
+                } else {
+                    ohh.c(obj, j, b);
+                    break;
+                }
         }
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return dhh.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override // i5f
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
         }
-        if (i2 >= 0) {
-            return dhh.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+    }
+
+    @Override // i5f
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
         }
-        no6.j(uwb.i(i2, "negative size: "));
-        return null;
+    }
+
+    @Override // i5f
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!ohh.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!ohh.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return ohh.k(obj, j);
     }
 }

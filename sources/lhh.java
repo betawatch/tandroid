@@ -1,45 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class lhh {
-    public Object a;
-    public loh b;
-    public jqh c;
-    public boolean d;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.os.Build;
 
-    public final void a(Object obj) {
-        this.d = true;
-        loh lohVar = this.b;
-        if (lohVar != null) {
-            xmh xmhVar = lohVar.b;
-            xmhVar.getClass();
-            if (obj == null) {
-                obj = dfh.h;
-            }
-            if (dfh.f.d(xmhVar, null, obj)) {
-                dfh.d(xmhVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class lhh {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+    public static Boolean e;
+    public static Boolean f;
+    public static Boolean g;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
+            f = bool;
         }
+        return bool.booleanValue();
     }
 
-    public final void finalize() {
-        jqh jqhVar;
-        loh lohVar = this.b;
-        if (lohVar != null) {
-            xmh xmhVar = lohVar.b;
-            if (!xmhVar.isDone()) {
-                if (dfh.f.d(xmhVar, null, new ggg(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    dfh.d(xmhVar);
-                }
+    public static boolean b(Resources resources) {
+        boolean z = false;
+        if (resources == null) {
+            return false;
+        }
+        Boolean bool = d;
+        if (bool == null) {
+            Configuration configuration = resources.getConfiguration();
+            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
+                z = true;
             }
+            bool = Boolean.valueOf(z);
+            d = bool;
         }
-        if (this.d || (jqhVar = this.c) == null) {
-            return;
+        return bool.booleanValue();
+    }
+
+    public static boolean c(Context context) {
+        Resources resources = context.getResources();
+        if (resources == null) {
+            return false;
         }
-        jqhVar.i(null);
+        Boolean bool = b;
+        if (bool == null) {
+            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
+            b = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean d(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = g;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
+            g = bool;
+        }
+        return bool.booleanValue();
     }
 }

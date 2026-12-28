@@ -1,88 +1,43 @@
 // default package
 
-import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class fa {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public static final String q;
-    public static final String r;
-    public static final String s;
+    public static final fa c = new fa(new da[0]);
+    public static final da d;
+    public static final String e;
     public final int a;
-    public final Uri[] b;
-    public final x57[] c;
-    public final int[] d;
-    public final long[] e;
-    public final String[] f;
-    public final ga[] g;
+    public final da[] b;
 
     static {
-        String str = ufe.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
-        o = "7";
-        p = "8";
-        q = "9";
-        r = "a";
-        s = "b";
+        da daVar = new da(-1, new int[0], new nz6[0], new long[0], new String[0], new ea[0]);
+        int[] iArr = daVar.d;
+        int length = iArr.length;
+        int max = Math.max(0, length);
+        int[] copyOf = Arrays.copyOf(iArr, max);
+        Arrays.fill(copyOf, length, max, 0);
+        long[] jArr = daVar.e;
+        int length2 = jArr.length;
+        int max2 = Math.max(0, length2);
+        long[] copyOf2 = Arrays.copyOf(jArr, max2);
+        Arrays.fill(copyOf2, length2, max2, -9223372036854775807L);
+        nz6[] nz6VarArr = (nz6[]) Arrays.copyOf(daVar.c, 0);
+        String[] strArr = (String[]) Arrays.copyOf(daVar.f, 0);
+        ea[] eaVarArr = daVar.g;
+        d = new da(0, copyOf, nz6VarArr, copyOf2, strArr, (ea[]) Arrays.copyOf(eaVarArr, Math.max(0, eaVarArr.length)));
+        String str = t7f.a;
+        e = "1";
     }
 
-    public fa(int i2, int[] iArr, x57[] x57VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
-        Uri uri;
-        int i3 = 0;
-        v2h.f(iArr.length == x57VarArr.length);
-        v2h.f(iArr.length == gaVarArr.length);
-        this.a = i2;
-        this.d = iArr;
-        this.c = x57VarArr;
-        this.e = jArr;
-        this.b = new Uri[x57VarArr.length];
-        while (true) {
-            Uri[] uriArr = this.b;
-            if (i3 >= uriArr.length) {
-                this.f = strArr;
-                this.g = gaVarArr;
-                return;
-            }
-            x57 x57Var = x57VarArr[i3];
-            if (x57Var == null) {
-                uri = null;
-            } else {
-                s57 s57Var = x57Var.b;
-                s57Var.getClass();
-                uri = s57Var.a;
-            }
-            uriArr[i3] = uri;
-            i3++;
-        }
+    public fa(da[] daVarArr) {
+        this.a = daVarArr.length;
+        this.b = daVarArr;
     }
 
-    public final int a(int i2) {
-        int i3;
-        int i4 = i2 + 1;
-        while (true) {
-            int[] iArr = this.d;
-            if (i4 >= iArr.length || (i3 = iArr[i4]) == 0 || i3 == 1) {
-                break;
-            }
-            i4++;
-        }
-        return i4;
+    public final da a(int i) {
+        return i < 0 ? d : this.b[i];
     }
 
     public final boolean equals(Object obj) {
@@ -93,10 +48,53 @@ public final class fa {
             return false;
         }
         fa faVar = (fa) obj;
-        return this.a == faVar.a && Arrays.equals(this.c, faVar.c) && Arrays.equals(this.d, faVar.d) && Arrays.equals(this.e, faVar.e) && Arrays.equals(this.f, faVar.f) && Arrays.equals(this.g, faVar.g);
+        return this.a == faVar.a && Arrays.equals(this.b, faVar.b);
     }
 
     public final int hashCode() {
-        return (Arrays.hashCode(this.g) + ((((Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + ((Arrays.hashCode(this.c) + (((this.a * 31) - 1) * 961)) * 31)) * 31)) * 29791) + Arrays.hashCode(this.f)) * 31)) * 31;
+        return Arrays.hashCode(this.b) + (((this.a * 29791) + 1) * 961);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("AdPlaybackState(adsId=null, adResumePositionUs=0, adGroups=[");
+        int i = 0;
+        while (true) {
+            da[] daVarArr = this.b;
+            if (i >= daVarArr.length) {
+                sb.append("])");
+                return sb.toString();
+            }
+            sb.append("adGroup(timeUs=0, contentResumeOffsetUs=0, ads=[");
+            daVarArr[i].getClass();
+            daVarArr[i].getClass();
+            for (int i2 = 0; i2 < daVarArr[i].d.length; i2++) {
+                sb.append("ad(state=");
+                int i3 = daVarArr[i].d[i2];
+                if (i3 == 0) {
+                    sb.append('_');
+                } else if (i3 == 1) {
+                    sb.append('R');
+                } else if (i3 == 2) {
+                    sb.append('S');
+                } else if (i3 == 3) {
+                    sb.append('P');
+                } else if (i3 != 4) {
+                    sb.append('?');
+                } else {
+                    sb.append('!');
+                }
+                sb.append(", durationUs=");
+                sb.append(daVarArr[i].e[i2]);
+                sb.append(')');
+                if (i2 < daVarArr[i].d.length - 1) {
+                    sb.append(", ");
+                }
+            }
+            sb.append("])");
+            if (i < daVarArr.length - 1) {
+                sb.append(", ");
+            }
+            i++;
+        }
     }
 }

@@ -1,76 +1,38 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class std extends b86 {
-    public static final /* synthetic */ long h = cz.a.objectFieldOffset(std.class.getDeclaredField("_state$volatile"));
-    private volatile /* synthetic */ int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public tv3 f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class std extends TLMethod {
+    private int flags;
+    public ArrayList<p5c> id;
+    public int limit;
+    public boolean my_stories_from;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // b86
-    public final boolean k() {
-        return true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.setBlocked";
     }
 
-    @Override // b86
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
-                    return;
-                }
-                n(intVolatile);
-                throw null;
-            }
-            std stdVar = this;
-            if (unsafe.compareAndSwapInt(stdVar, h, intVolatile, 2)) {
-                stdVar.e.interrupt();
-                unsafe.putIntVolatile(stdVar, j, 3);
-                return;
-            }
-            this = stdVar;
-        }
-    }
-
-    public final void m() {
-        std stdVar;
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == 0) {
-                stdVar = this;
-                if (unsafe.compareAndSwapInt(stdVar, j, intVolatile, 1)) {
-                    tv3 tv3Var = stdVar.f;
-                    if (tv3Var != null) {
-                        tv3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                stdVar = this;
-            }
-            this = stdVar;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1798939530);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

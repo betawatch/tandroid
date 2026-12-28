@@ -1,39 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum gyd extends izd {
-    public gyd() {
-        super("CommentStartDash", 45);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gyd extends TLMethod {
+    public int hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return nbd.a(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        iwd iwdVar = swdVar.n;
-        char d = hn1Var.d();
-        hyd hydVar = izd.n0;
-        if (d == 0) {
-            swdVar.m(this);
-            iwdVar.e.append((char) 65533);
-            swdVar.c = hydVar;
-            return;
-        }
-        if (d == '-') {
-            swdVar.c = izd.m0;
-            return;
-        }
-        dxd dxdVar = izd.a;
-        if (d == '>') {
-            swdVar.m(this);
-            swdVar.i();
-            swdVar.c = dxdVar;
-        } else if (d != 65535) {
-            iwdVar.e.append(d);
-            swdVar.c = hydVar;
-        } else {
-            swdVar.l(this);
-            swdVar.i();
-            swdVar.c = dxdVar;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getEmojiStatusGroups";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(785209037);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

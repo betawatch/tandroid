@@ -1,213 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zq2 extends View {
-    public final Paint a;
-    public final int[] b;
-    public final Paint c;
-    public final LongSparseArray d;
-    public long e;
-    private Path f;
-    public final float[] h;
-    public final HashMap n;
-    public final /* synthetic */ dr2 r;
+public final /* synthetic */ class zq2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zq2(dr2 dr2Var, Context context) {
-        super(context);
-        this.r = dr2Var;
-        this.a = new Paint(1);
-        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new LongSparseArray();
-        this.e = Long.MIN_VALUE;
-        this.f = new Path();
-        this.h = new float[8];
-        this.n = new HashMap();
-        setPadding(an.M(14.0f), an.M(3.0f), an.M(14.0f), an.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        for (int i = 0; i < 12; i++) {
-            for (int i2 = 0; i2 < 10; i2++) {
-                if (i2 == 0) {
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(fr2.f(i / 11.0f, -1, -16777216)));
-                } else {
-                    int[] iArr = this.b;
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(i2 < 6 ? fr2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216) : fr2.f(uwb.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1)));
+    public /* synthetic */ zq2(uv7 uv7Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = uv7Var;
+        this.c = z;
+        this.b = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        byte b3 = 0;
+        boolean z = this.c;
+        long j = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                br2 br2Var = (br2) obj;
+                br2Var.i = null;
+                br2Var.g.l(j);
+                for (int size = br2Var.j.size() - 1; size >= 0; size--) {
+                    if (fj3.n(((nxb) br2Var.j.get(size)).peer) == j) {
+                        br2Var.j.remove(size);
+                    }
                 }
-            }
-        }
-    }
-
-    public final void a(int i) {
-        for (Map.Entry entry : this.n.entrySet()) {
-            if (((Integer) entry.getValue()).intValue() == i) {
-                long longValue = ((Long) entry.getKey()).longValue();
-                b((int) (longValue >> 16), (int) (longValue - (r5 << 16)));
-                return;
-            }
-        }
-        this.e = Long.MIN_VALUE;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        long j = (i << 16) + i2;
-        this.e = j;
-        LongSparseArray longSparseArray = this.d;
-        if (longSparseArray.get(j) == null) {
-            longSparseArray.put(this.e, Float.valueOf(0.0f));
-        }
-        invalidate();
-    }
-
-    public final void c(MotionEvent motionEvent) {
-        int width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12;
-        int height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10;
-        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / width);
-        int y = (int) (motionEvent.getY() / height);
-        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
-        if (num != null) {
-            int intValue = num.intValue();
-            int i = dr2.s1;
-            this.r.A0(intValue, 3);
-            b(x, y);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        HashMap hashMap;
-        super.onDraw(canvas);
-        RectF rectF = an.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.save();
-        dr2 dr2Var = this.r;
-        path = dr2Var.n1;
-        path.rewind();
-        path2 = dr2Var.n1;
-        float f = 10.0f;
-        path2.addRoundRect(rectF, an.M(10.0f), an.M(10.0f), Path.Direction.CW);
-        path3 = dr2Var.n1;
-        canvas.clipPath(path3);
-        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
-        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
-        int i = 0;
-        while (true) {
-            hashMap = this.n;
-            if (i >= 12) {
+                br2Var.a();
+                ar2 ar2Var = br2Var.h;
+                if (ar2Var != null) {
+                    ar2Var.O();
+                }
+                gj7 w1 = gj7.w1(br2Var.d);
+                long j2 = br2Var.e;
+                yq2 yq2Var = new yq2(br2Var, b2);
+                xsd xsdVar = new xsd();
+                xsdVar.community = w1.j1(j2);
+                xsdVar.peer = w1.n1(j);
+                xsdVar.reject = !z;
+                w1.getConnectionsManager().sendRequestTyped(xsdVar, new lc(b3), new a15((Object) w1, j2, (Object) yq2Var, (byte) 3));
                 break;
-            }
-            for (int i2 = 0; i2 < 10; i2++) {
-                Integer num = (Integer) hashMap.get(Long.valueOf((i << 16) + i2));
-                if (num != null) {
-                    int intValue = num.intValue();
-                    Paint paint = this.a;
-                    paint.setColor(intValue);
-                    RectF rectF2 = an.P;
-                    rectF2.set((i * width) + getPaddingLeft(), (i2 * height) + getPaddingTop(), ((i + 1) * width) + getPaddingLeft(), ((i2 + 1) * height) + getPaddingTop());
-                    canvas.drawRect(rectF2, paint);
+            case 1:
+                ((xp7) ((mk4) obj).a).d.h(j, z);
+                break;
+            case 2:
+                HashSet hashSet = ((xx7) obj).y;
+                if (z) {
+                    hashSet.add(Long.valueOf(j));
+                    break;
+                } else {
+                    hashSet.remove(Long.valueOf(j));
+                    break;
                 }
-            }
-            i++;
-        }
-        canvas.restore();
-        int i3 = 0;
-        while (true) {
-            LongSparseArray longSparseArray = this.d;
-            if (i3 >= longSparseArray.size()) {
-                return;
-            }
-            long keyAt = longSparseArray.keyAt(i3);
-            float floatValue = ((Float) longSparseArray.valueAt(i3)).floatValue();
-            float min = this.e == keyAt ? Math.min(1.0f, floatValue + 0.045714285f) : Math.max(0.0f, floatValue - 0.10666667f);
-            float f2 = f;
-            int i4 = (int) (keyAt >> 16);
-            int i5 = (int) (keyAt - (i4 << 16));
-            Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
-            Paint paint2 = this.c;
-            if (num2 != null) {
-                paint2.setColor(an.B(num2.intValue()) > 0.721f ? -15658735 : -1);
-            }
-            paint2.setStrokeWidth(c93.h.getInterpolation(min) * an.M(3.0f));
-            this.f.rewind();
-            RectF rectF3 = an.P;
-            float f3 = width;
-            float f4 = height;
-            HashMap hashMap2 = hashMap;
-            rectF3.set((i4 * width) + getPaddingLeft(), (i5 * height) + getPaddingTop(), ((i4 + 1) * f3) + getPaddingLeft(), ((i5 + 1) * f4) + getPaddingTop());
-            float M = (i4 == 0 && i5 == 0) ? an.M(f2) : 0.0f;
-            float[] fArr = this.h;
-            fArr[1] = M;
-            fArr[0] = M;
-            float M2 = (i4 == 11 && i5 == 0) ? an.M(f2) : 0.0f;
-            fArr[3] = M2;
-            fArr[2] = M2;
-            float M3 = (i4 == 11 && i5 == 9) ? an.M(f2) : 0.0f;
-            fArr[5] = M3;
-            fArr[4] = M3;
-            float M4 = (i4 == 0 && i5 == 9) ? an.M(f2) : 0.0f;
-            fArr[7] = M4;
-            fArr[6] = M4;
-            this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
-            canvas.drawPath(this.f, paint2);
-            if (min > 0.0f || this.e == keyAt) {
-                if (min < 1.0f) {
-                    invalidate();
+            case 3:
+                ((jua) ((ti2) obj).c).d.h(j, z);
+                break;
+            case 4:
+                j8b j8bVar = (j8b) obj;
+                j8bVar.y1 = j;
+                j8bVar.x1 = j;
+                if (z) {
+                    ig6 ig6Var = j8bVar.z1;
+                    ig6Var.c = j;
+                    j8bVar.A1.set(ig6Var);
                 }
-                longSparseArray.setValueAt(i3, Float.valueOf(min));
-            } else {
-                longSparseArray.removeAt(i3);
-                i3--;
-                invalidate();
-            }
-            i3++;
-            f = f2;
-            width = f3;
-            height = f4;
-            hashMap = hashMap2;
+                j8bVar.D0();
+                j8bVar.C1.a(true, true);
+                i8b i8bVar = j8bVar.w1;
+                if (i8bVar != null) {
+                    i8bVar.setMyPrivacy(j8bVar.x1);
+                    break;
+                }
+                break;
+            case 5:
+                xhb xhbVar = (xhb) obj;
+                cib cibVar = xhbVar.d0;
+                if (z) {
+                    int i = cib.W1;
+                    gj7.w1(cibVar.a).g3(Long.valueOf(j), new v24(xhbVar, j, b2), yv7.d3);
+                    break;
+                } else {
+                    int i2 = cib.W1;
+                    gj7.w1(cibVar.a).j3(0, j, true);
+                    break;
+                }
+            default:
+                tte tteVar = (tte) obj;
+                tteVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
+                tteVar.a.l(j);
+                tteVar.b.l(j);
+                tteVar.d.delete(j);
+                tteVar.b(j);
+                tub O0 = tteVar.getMessagesController().O0(Long.valueOf(j));
+                if (O0 != null && (O0.forum || O0.monoforum)) {
+                    tteVar.o(0, j, z);
+                }
+                tteVar.z(j, true);
+                break;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x000d, code lost:
-    
-        if (r0 != 3) goto L14;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                c(motionEvent);
-            } else if (actionMasked == 2) {
-                c(motionEvent);
-            }
-            getParent().requestDisallowInterceptTouchEvent(false);
-        } else {
-            c(motionEvent);
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        return true;
+    public /* synthetic */ zq2(Object obj, long j, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = z;
     }
 }

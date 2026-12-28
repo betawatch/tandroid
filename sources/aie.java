@@ -1,37 +1,109 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.opengl.GLES20;
+import java.util.ArrayDeque;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aie extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public bie b;
-    public byte c;
+public final class aie {
+    public final ArrayDeque a;
+    public final ArrayDeque b;
+    public final byte c;
+    public final boolean d;
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public aie(int i, boolean z) {
+        this.d = z;
+        this.c = i;
+        this.a = new ArrayDeque(i);
+        this.b = new ArrayDeque(i);
+    }
+
+    public final void a(f55 f55Var, int i, int i2) {
+        int i3;
+        f55 f55Var2;
+        int i4;
+        int i5;
+        ArrayDeque arrayDeque = this.a;
+        evh.q(arrayDeque.isEmpty());
+        evh.q(this.b.isEmpty());
+        for (int i6 = 0; i6 < this.c; i6++) {
+            if (this.d) {
+                ncg.a(i, i2);
+                int[] iArr = new int[1];
+                GLES20.glGenTextures(1, iArr, 0);
+                ncg.d();
+                i3 = iArr[0];
+                ncg.b(3553, i3, 9729);
+                i4 = i;
+                i5 = i2;
+                GLES20.glTexImage2D(3553, 0, 34842, i4, i5, 0, 6408, 5131, null);
+                ncg.d();
+                f55Var2 = f55Var;
+            } else {
+                ncg.a(i, i2);
+                int[] iArr2 = new int[1];
+                GLES20.glGenTextures(1, iArr2, 0);
+                ncg.d();
+                i3 = iArr2[0];
+                ncg.b(3553, i3, 9729);
+                GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+                ncg.d();
+                f55Var2 = f55Var;
+                i4 = i;
+                i5 = i2;
+            }
+            arrayDeque.add(f55Var2.j(i3, i4, i5));
         }
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (TextUtils.isEmpty(this.a)) {
+    public final void b() {
+        Iterator e = e();
+        while (true) {
+            r16 r16Var = (r16) e;
+            if (!r16Var.hasNext()) {
+                this.a.clear();
+                this.b.clear();
+                return;
+            }
+            ((m55) r16Var.next()).a();
+        }
+    }
+
+    public final void c(f55 f55Var, int i, int i2) {
+        if (!((r16) e()).hasNext()) {
+            a(f55Var, i, i2);
             return;
         }
-        outputSerializedData.writeString(this.a);
+        m55 m55Var = (m55) ((r16) e()).next();
+        if (m55Var.c == i && m55Var.d == i2) {
+            return;
+        }
+        b();
+        a(f55Var, i, i2);
+    }
+
+    public final int d() {
+        return !((r16) e()).hasNext() ? this.c : this.a.size();
+    }
+
+    public final Iterator e() {
+        Iterable[] iterableArr = {this.a, this.b};
+        for (int i = 0; i < 2; i++) {
+            iterableArr[i].getClass();
+        }
+        return new yr4(iterableArr).iterator();
+    }
+
+    public final m55 f() {
+        ArrayDeque arrayDeque = this.a;
+        if (arrayDeque.isEmpty()) {
+            vce.b("Textures are all in use. Please release in-use textures before calling useTexture.");
+            return null;
+        }
+        m55 m55Var = (m55) arrayDeque.remove();
+        this.b.add(m55Var);
+        return m55Var;
     }
 }

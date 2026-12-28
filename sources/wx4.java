@@ -1,17 +1,9 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class wx4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+public abstract class wx4 extends vx4 {
+    public wx4(int i, Class cls, String str, String str2, int i2) {
+        super(i, ib1.NO_RECEIVER, cls, str, str2, i2);
+    }
 }

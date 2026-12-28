@@ -1,24 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class e2h extends c4 {
-    public static final Parcelable.Creator<e2h> CREATOR = new wrg((byte) 5);
-    public int a;
-    public boolean b;
+public final class e2h implements mz7 {
+    public static final e2h a = new e2h();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        int i2 = this.a;
-        s4h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        s4h.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        s4h.s(parcel, r);
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

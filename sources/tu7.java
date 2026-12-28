@@ -1,51 +1,76 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tu7 implements ws7 {
-    public final float a;
-    public final su7 b;
-    public final su7 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tu7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zu7 b;
+    public final /* synthetic */ TLRPC.Message c;
 
-    public tu7(float f, su7 su7Var, su7 su7Var2) {
-        this.a = f;
-        this.b = su7Var;
-        this.c = su7Var2;
+    public /* synthetic */ tu7(zu7 zu7Var, TLRPC.Message message, byte b) {
+        this.a = b;
+        this.b = zu7Var;
+        this.c = message;
     }
 
-    @Override // ws7
-    public final bx4 a() {
-        return null;
-    }
-
-    @Override // ws7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tu7)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Message message = this.c;
+        zu7 zu7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!zu7Var.e(message, zu7.l(zu7Var.a))) {
+                    zu7Var.b(message, new tu7(zu7Var, message, (byte) 3));
+                    break;
+                } else {
+                    zu7Var.b.a(message);
+                    break;
+                }
+            case 1:
+                zu7Var.getClass();
+                zu7Var.b(message, new tu7(zu7Var, message, (byte) 2));
+                break;
+            case 2:
+                ArrayList arrayList = zu7Var.i;
+                HashSet hashSet = zu7Var.e;
+                ts7 ts7Var = zu7Var.b;
+                String l = zu7.l(zu7Var.a);
+                if (!zu7Var.e(message, l)) {
+                    String a = zu7.a(message, l);
+                    if (zu7Var.m((String) zu7Var.c.get(zu7.g(message)), l) && !zu7Var.f.contains(a) && !hashSet.contains(a)) {
+                        hashSet.add(a);
+                        arrayList.add(message);
+                        ts7Var.a(message);
+                        zu7Var.k = message.message.length() + zu7Var.k;
+                        if (arrayList.size() < 20 && zu7Var.k < 32000) {
+                            if (zu7Var.j == null) {
+                                su7 su7Var = new su7(zu7Var, (byte) 0);
+                                zu7Var.j = su7Var;
+                                nm.i3(su7Var, 80L);
+                                break;
+                            }
+                        } else {
+                            su7 su7Var2 = zu7Var.j;
+                            if (su7Var2 != null) {
+                                nm.r(su7Var2);
+                            }
+                            zu7Var.c();
+                            break;
+                        }
+                    }
+                } else {
+                    ts7Var.a(message);
+                    break;
+                }
+                break;
+            default:
+                zu7Var.b.a(message);
+                break;
         }
-        tu7 tu7Var = (tu7) obj;
-        return Float.compare(this.a, tu7Var.a) == 0 && Objects.equals(this.b, tu7Var.b) && Objects.equals(this.c, tu7Var.c);
-    }
-
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        su7 su7Var = this.b;
-        int hashCode = (floatToIntBits + (su7Var != null ? su7Var.hashCode() : 0)) * 31;
-        su7 su7Var2 = this.c;
-        return hashCode + (su7Var2 != null ? su7Var2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override // ws7
-    public final void b(d67 d67Var) {
     }
 }

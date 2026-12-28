@@ -1,92 +1,41 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
 
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class n9g implements ListIterator {
-    public final /* synthetic */ byte a;
-    public ListIterator b;
+public final class n9g {
+    public final Context a;
+    public final String b;
+    public final d8g c;
+    public final bf1 d;
+    public final ueg e;
 
-    public n9g(irh irhVar, int i) {
-        this.a = (byte) 2;
-        this.b = irhVar.a.listIterator(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public n9g(Context context, bf1 bf1Var, ueg uegVar) {
+        String s;
+        boolean isEmpty = DesugarCollections.unmodifiableList(bf1Var.b).isEmpty();
+        String str = bf1Var.a;
+        if (isEmpty) {
+            s = eug.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(bf1Var.b);
+            if (str == null) {
+                ji6.l("applicationId cannot be null");
+                throw null;
+            }
+            if (unmodifiableList == null) {
+                ji6.l("namespaces cannot be null");
+                throw null;
+            }
+            s = ck9.s(new ck9(str, unmodifiableList));
         }
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        switch (this.a) {
-        }
-        return this.b.hasPrevious();
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final /* synthetic */ Object next() {
-        switch (this.a) {
-        }
-        return (String) this.b.next();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        switch (this.a) {
-        }
-        return this.b.nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ Object previous() {
-        switch (this.a) {
-        }
-        return (String) this.b.previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        switch (this.a) {
-        }
-        return this.b.previousIndex();
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+        this.c = new d8g(this);
+        this.a = context.getApplicationContext();
+        dvh.f(s);
+        this.b = s;
+        this.d = bf1Var;
+        this.e = uegVar;
     }
 }

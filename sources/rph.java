@@ -1,29 +1,41 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rph extends p9f implements tph {
-    public final pph Z(h68 h68Var, zph zphVar) {
-        pph pphVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = frf.a;
-        obtain.writeStrongBinder(h68Var);
-        obtain.writeInt(1);
-        zphVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            pphVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
-            pphVar = queryLocalInterface instanceof pph ? (pph) queryLocalInterface : new pph(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
+public final class rph implements fwh {
+    public static final rph b = new rph(0);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ rph(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // fwh
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return oph.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        T.recycle();
-        return pphVar;
+    }
+
+    @Override // fwh
+    public final tyh zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!oph.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (tyh) oph.f(cls.asSubclass(oph.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

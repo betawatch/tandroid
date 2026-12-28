@@ -1,25 +1,47 @@
 // default package
 
-import java.util.Set;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e8e implements d8e {
-    public final Set a;
-    public final ld0 b;
-    public final g8e c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class e8e extends TLMethod {
+    public h4c call;
+    public int limit;
+    public String offset;
+    public ArrayList<p5c> ids = new ArrayList<>();
+    public ArrayList<Integer> sources = new ArrayList<>();
 
-    public e8e(Set set, ld0 ld0Var, g8e g8eVar) {
-        this.a = set;
-        this.b = ld0Var;
-        this.c = g8eVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        sgd sgdVar;
+        if (-193506890 != i) {
+            sgdVar = null;
+        } else {
+            sgdVar = new sgd();
+            sgdVar.participants = new ArrayList<>();
+            sgdVar.chats = new ArrayList<>();
+            sgdVar.users = new ArrayList<>();
+        }
+        return (sgd) TLObject.TLdeserialize("phone.groupParticipants", sgdVar, inputSerializedData, i, z);
     }
 
-    public final f8e a(String str, ka4 ka4Var, p5e p5eVar) {
-        Set set = this.a;
-        if (set.contains(ka4Var)) {
-            return new f8e(this.b, str, ka4Var, p5eVar, this.c);
-        }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", ka4Var, set));
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "phone.getGroupParticipants";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-984033109);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.ids);
+        Vector.serializeInt(outputSerializedData, this.sources);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

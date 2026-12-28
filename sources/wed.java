@@ -1,40 +1,60 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wed extends TLMethod {
-    public TLRPC.InputGroupCall call;
-    public int limit;
-    public String offset;
-    public ArrayList<TLRPC.InputPeer> ids = new ArrayList<>();
-    public ArrayList<Integer> sources = new ArrayList<>();
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class wed extends ved {
+    public long admin_disallowed_chat_id;
+    public String disallowed_country;
+    private int flags;
+    public int joined_too_early_date;
+    public boolean participating;
+    public boolean preparing_results;
+    public int start_date;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_phone.groupParticipants.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.giveawayInfo";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "phone.getGroupParticipants";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.participating = TLObject.hasFlag(readInt32, 1);
+        this.preparing_results = TLObject.hasFlag(this.flags, 8);
+        this.start_date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.joined_too_early_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.admin_disallowed_chat_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.disallowed_country = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-984033109);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.ids);
-        Vector.serializeInt(outputSerializedData, this.sources);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1130879648);
+        int flag = TLObject.setFlag(this.flags, 1, this.participating);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.preparing_results);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.start_date);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.joined_too_early_date);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt64(this.admin_disallowed_chat_id);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.disallowed_country);
+        }
     }
 }

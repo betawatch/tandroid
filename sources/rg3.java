@@ -1,32 +1,38 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rg3 implements dv2 {
+public final /* synthetic */ class rg3 implements paf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zg9 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ rg3(zg9 zg9Var, byte b) {
+    public /* synthetic */ rg3(Object obj, byte b) {
         this.a = b;
-        this.b = zg9Var;
+        this.b = obj;
     }
 
-    @Override // dv2
-    public final Object x(iq2 iq2Var) {
-        FirebaseMessaging lambda$getComponents$0;
+    @Override // paf
+    public final void run() {
         byte b = this.a;
-        zg9 zg9Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                return new tg3((Context) iq2Var.a(Context.class), ((xq4) iq2Var.a(xq4.class)).d(), iq2Var.G(qr5.class), iq2Var.c(bj3.class), (Executor) iq2Var.g(zg9Var));
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                gxe gxeVar = ((pfe) obj).d;
+                gxeVar.getClass();
+                gxeVar.v();
+                mb3.c();
+                break;
+            case 2:
+                ((gxe) obj).C();
+                break;
             default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(zg9Var, iq2Var);
-                return lambda$getComponents$0;
+                ((vs2) obj).e();
+                break;
         }
     }
 }

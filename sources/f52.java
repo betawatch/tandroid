@@ -1,107 +1,76 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f52 implements RequestDelegate {
+public final /* synthetic */ class f52 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ m52 b;
 
-    public /* synthetic */ f52(int i, jt2 jt2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = jt2Var;
+    public /* synthetic */ f52(m52 m52Var, byte b) {
+        this.a = b;
+        this.b = m52Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00b3  */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hh7 hh7Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 14;
-        int i = this.b;
-        Object obj = this.c;
+        m52 m52Var = this.b;
         switch (b) {
             case 0:
-                an.h3(new bs7((m52) obj, tLObject, i, b2));
+                if (m52Var.Z0 && !m52Var.c0) {
+                    m52Var.q0();
+                    if (m52Var.a1) {
+                        m52Var.r0();
+                        break;
+                    }
+                }
                 break;
             case 1:
-                an.h3(new z17(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
+                if (!m52Var.E0) {
+                    m52Var.D0.setVisibility(4);
+                    break;
+                }
                 break;
             case 2:
-                an.h3(new z17(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
+                m52Var.o0();
                 break;
             case 3:
-                an.h3(new nf5(obj, (Object) tLObject, i, (byte) 11));
+                EditTextBoldCursor editTextBoldCursor = m52Var.k0;
+                v22 v22Var = m52Var.d;
+                if (!m52Var.c0 && !m52Var.b1 && !v22Var.Q && m52Var.Z0 && m52Var.h1 == null && editTextBoldCursor.hasFocus() && m52Var.isShown()) {
+                    v22Var.v(editTextBoldCursor);
+                    break;
+                }
                 break;
             case 4:
-                an.h3(new q79(obj, (Object) tLObject, i, (byte) 15));
+                if (!m52Var.c0 && m52Var.Z0 && m52Var.isShown()) {
+                    m52Var.r0();
+                    break;
+                }
                 break;
             case 5:
-                hdb hdbVar = (hdb) obj;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
-                        TLRPC.Message message = messages_messages.messages.get(i2);
-                        if (message != null && message.id == i) {
-                            TLRPC.MessageAction messageAction = message.action;
-                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
-                                hh7Var = new hh7(hdbVar.a, message, false, false);
-                                hh7Var.Z5();
-                                if (hh7Var == null) {
-                                    an.h3(new hxa(hdbVar, tLObject, hh7Var, b2));
-                                    break;
-                                }
-                            }
-                        }
+                if (!m52Var.c0) {
+                    float f = m52Var.B0;
+                    if (f < 1.0f && m52Var.A0 == null) {
+                        xxa xxaVar = new xxa(new op4(f));
+                        m52Var.A0 = xxaVar;
+                        yxa yxaVar = new yxa(1.0f);
+                        yxaVar.a(0.55f);
+                        yxaVar.b(65.0f);
+                        xxaVar.m = yxaVar;
+                        m52Var.A0.f(0.001f);
+                        m52Var.A0.b(new j30(m52Var, (byte) 3));
+                        m52Var.A0.a(new yx0(m52Var, (byte) 5));
+                        m52Var.A0.h();
+                        break;
                     }
                 }
-                hh7Var = null;
-                if (hh7Var == null) {
-                }
-                break;
-            case 6:
-                an.h3(new q79(obj, i, (Object) tLObject, (byte) 19));
-                break;
-            case 7:
-                an.h3(new q79((Object) tLObject, i, obj, (byte) 24));
-                break;
-            case 8:
-                gob gobVar = (gob) obj;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    ArrayList arrayList = new ArrayList();
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
-                        arrayList.add(gobVar.y(tL_stories_stories.stories.get(i3)));
-                    }
-                    an.h3(new iwa((Object) gobVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 8));
-                    break;
-                } else {
-                    an.h3(new dob(gobVar, (byte) 0));
-                    break;
-                }
-            case 9:
-                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
                 break;
             default:
-                an.h3(new ktd(obj, i, (Object) tLObject, (byte) 13));
+                m52Var.k1 = false;
                 break;
         }
-    }
-
-    public /* synthetic */ f52(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
     }
 }

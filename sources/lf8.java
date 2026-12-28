@@ -1,39 +1,55 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lf8 implements RequestDelegate {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lf8 implements d8f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rg8 b;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ d8f d;
 
-    public /* synthetic */ lf8(rg8 rg8Var, byte b) {
+    public /* synthetic */ lf8(String[] strArr, Activity activity, d8f d8fVar, byte b) {
         this.a = b;
-        this.b = rg8Var;
+        this.b = strArr;
+        this.c = activity;
+        this.d = d8fVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // d8f
+    public final void a(Object obj) {
         byte b = this.a;
-        rg8 rg8Var = this.b;
+        boolean z = false;
+        d8f d8fVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
         switch (b) {
             case 0:
-                rg8Var.getClass();
-                an.h3(new h98((Object) rg8Var, (Object) tL_error, (Object) tLObject, (byte) 1));
-                break;
-            case 1:
-                rg8Var.getClass();
-                an.h3(new n18(rg8Var, tL_error, (byte) 22));
-                break;
-            case 2:
-                rg8Var.getClass();
-                an.h3(new hf8(rg8Var, (byte) 4));
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+                d8fVar.a(Boolean.valueOf(z));
                 break;
             default:
-                an.h3(new n18(rg8Var, tLObject, (byte) 21));
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length2) {
+                        z = true;
+                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                        i2++;
+                    }
+                }
+                d8fVar.a(Boolean.valueOf(z));
                 break;
         }
     }

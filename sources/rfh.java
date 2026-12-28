@@ -1,121 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum rfh implements csf {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(q28.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(q28.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(q28.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(q28.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(q28.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(q28.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(q28.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(q28.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(q28.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(q28.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.A1),
-    c(q28.e3),
-    d(q28.f3),
-    e(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(q28.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(q28.j3),
-    f(q28.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(q28.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF465(q28.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF478(q28.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF491(q28.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF504(q28.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF517(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF530(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF543(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF556(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF569(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF582(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF595(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF608(407),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF621(500),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF634(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF647(600),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF660(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF673(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF686(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF699(9999);
+public abstract class rfh {
+    protected int zza;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rfh(int i) {
-        this.a = i;
+    public static void a(List list, List list2) {
+        Charset charset = hqh.a;
+        list.getClass();
+        if (list instanceof fth) {
+            List zzd = ((fth) list).zzd();
+            fth fthVar = (fth) list2;
+            int size = list2.size();
+            for (Object obj : zzd) {
+                if (obj == null) {
+                    int size2 = fthVar.size() - size;
+                    StringBuilder sb = new StringBuilder(37);
+                    sb.append("Element at index ");
+                    sb.append(size2);
+                    sb.append(" is null.");
+                    String sb2 = sb.toString();
+                    for (int size3 = fthVar.size() - 1; size3 >= size; size3--) {
+                        fthVar.remove(size3);
+                    }
+                    i1g.h(sb2);
+                    return;
+                }
+                if (obj instanceof tkh) {
+                    fthVar.f((tkh) obj);
+                } else {
+                    fthVar.add((String) obj);
+                }
+            }
+            return;
+        }
+        if (list instanceof ayh) {
+            list2.addAll(list);
+            return;
+        }
+        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
+            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
+        }
+        int size4 = list2.size();
+        for (Object obj2 : list) {
+            if (obj2 == null) {
+                int size5 = list2.size() - size4;
+                StringBuilder sb3 = new StringBuilder(37);
+                sb3.append("Element at index ");
+                sb3.append(size5);
+                sb3.append(" is null.");
+                String sb4 = sb3.toString();
+                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
+                    list2.remove(size6);
+                }
+                i1g.h(sb4);
+                return;
+            }
+            list2.add(obj2);
+        }
     }
 
-    @Override // csf
-    public final int zza() {
-        return this.a;
-    }
+    public abstract void b(int i);
+
+    public abstract int c();
 }

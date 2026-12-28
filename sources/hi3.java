@@ -1,204 +1,35 @@
 // default package
 
-import android.util.Log;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class hi3 {
-    public final ViewGroup a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public boolean d;
-    public boolean e;
+    public static final hi3 c = new hi3(new gn7());
+    public static final String d;
+    public static final String e;
+    public final int a = 0;
+    public final int b = 0;
 
-    public hi3(ViewGroup viewGroup) {
-        viewGroup.getClass();
-        this.a = viewGroup;
-        this.b = new ArrayList();
-        this.c = new ArrayList();
+    static {
+        String str = t7f.a;
+        d = "1";
+        e = "2";
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        if (az4.K(2)) {
-            Log.v("FragmentManager", "Collecting Effects");
-        }
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
-        }
-        ListIterator listIterator = arrayList.listIterator(arrayList.size());
-        if (listIterator.hasPrevious()) {
-            throw null;
-        }
-        if (az4.K(2)) {
-            Log.v("FragmentManager", "Executing operations from null to null");
-        }
-        if (arrayList.isEmpty()) {
-            throw new NoSuchElementException("List is empty.");
-        }
-        throw null;
+    public hi3(gn7 gn7Var) {
     }
 
-    public final void b() {
-        if (!this.a.isAttachedToWindow()) {
-            c();
-            this.e = false;
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        synchronized (this.b) {
-            ArrayList arrayList = new ArrayList(this.c);
-            this.c.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u6b u6bVar = (u6b) obj;
-                if (!this.b.isEmpty()) {
-                    throw null;
-                }
-                u6bVar.getClass();
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                u6b u6bVar2 = (u6b) obj2;
-                if (this.d) {
-                    if (az4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + u6bVar2);
-                    }
-                    u6bVar2.b();
-                    throw null;
-                }
-                if (az4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + u6bVar2);
-                }
-                u6bVar2.a(this.a);
-                this.d = false;
-                this.c.add(u6bVar2);
-            }
-            if (this.b.isEmpty()) {
-                return;
-            }
-            e();
-            ArrayList arrayList2 = new ArrayList(this.b);
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            this.b.clear();
-            this.c.addAll(arrayList2);
-            if (az4.K(2)) {
-                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
-            }
-            a(arrayList2, this.e);
-            throw null;
+        if (!(obj instanceof hi3)) {
+            return false;
         }
+        hi3 hi3Var = (hi3) obj;
+        return this.a == hi3Var.a && this.b == hi3Var.b;
     }
 
-    public final void c() {
-        String str;
-        String str2;
-        if (az4.K(2)) {
-            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
-        }
-        boolean isAttachedToWindow = this.a.isAttachedToWindow();
-        synchronized (this.b) {
-            e();
-            d(this.b);
-            ArrayList arrayList = new ArrayList(this.c);
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((u6b) obj).getClass();
-            }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                u6b u6bVar = (u6b) obj2;
-                if (az4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str2 = "";
-                    } else {
-                        str2 = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + u6bVar);
-                }
-                u6bVar.a(this.a);
-            }
-            ArrayList arrayList2 = new ArrayList(this.b);
-            int size3 = arrayList2.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList2.get(i4);
-                i4++;
-                ((u6b) obj3).getClass();
-            }
-            int size4 = arrayList2.size();
-            while (i < size4) {
-                Object obj4 = arrayList2.get(i);
-                i++;
-                u6b u6bVar2 = (u6b) obj4;
-                if (az4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str = "";
-                    } else {
-                        str = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + u6bVar2);
-                }
-                u6bVar2.a(this.a);
-            }
-        }
-    }
-
-    public final void d(ArrayList arrayList) {
-        if (arrayList.size() > 0) {
-            throw null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((u6b) obj).getClass();
-            gq2.e(null, arrayList2);
-        }
-        List l = aq2.l(aq2.n(arrayList2));
-        int size2 = l.size();
-        for (int i2 = 0; i2 < size2; i2++) {
-            t6b t6bVar = (t6b) l.get(i2);
-            t6bVar.getClass();
-            ViewGroup viewGroup = this.a;
-            viewGroup.getClass();
-            if (!t6bVar.a) {
-                t6bVar.c(viewGroup);
-            }
-            t6bVar.a = true;
-        }
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((u6b) obj).getClass();
-        }
+    public final int hashCode() {
+        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

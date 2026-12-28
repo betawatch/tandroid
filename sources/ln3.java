@@ -1,70 +1,72 @@
 // default package
 
-import android.text.TextUtils;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ln3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
+public final /* synthetic */ class ln3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ ln3(yp3 yp3Var, int i, long j, TLRPC.Chat chat, boolean z, boolean z2) {
-        this.f = yp3Var;
-        this.e = i;
-        this.b = j;
-        this.h = chat;
-        this.c = z;
-        this.d = z2;
+    public /* synthetic */ ln3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
             case 0:
-                ((yp3) this.f).R4(this.e, this.b, (TLRPC.Chat) this.h, this.c, this.d);
-                return;
+                nm.h3(new mn3((rn3) obj2, this.b, (q2e) obj, this.d, tLObject, (byte) 0));
+                break;
+            case 1:
+                nm.h3(new mn3((tn3) obj2, this.b, (q2e) obj, this.d, tLObject, (byte) 1));
+                break;
+            case 2:
+                nm.h3(new mn3((vfa) obj2, tLObject, (hfa) obj, this.d, this.b));
+                break;
+            case 3:
+                nm.h3(new mn3((f5b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                break;
             default:
-                d3b d3bVar = (d3b) this.f;
-                long j = this.b;
-                boolean z = this.c;
-                boolean z2 = this.d;
-                String str = (String) this.h;
-                int i = this.e;
-                synchronized (d3bVar) {
-                    if (j > d3bVar.e) {
-                        d3bVar.e = j;
-                        d3bVar.z().edit().putLong("simb_seq", d3bVar.e).commit();
-                    }
-                }
-                d3bVar.R.i = d3bVar.j("login");
-                if (z) {
-                    if (z2 || d3bVar.q(d3bVar.a())) {
-                        if (!TextUtils.equals(str, d3bVar.a())) {
-                            i = -1;
-                        }
-                        d3bVar.Q = i;
-                        d3bVar.M = z2;
-                        d3bVar.u(null);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                break;
         }
     }
 
-    public /* synthetic */ ln3(d3b d3bVar, long j, boolean z, boolean z2, String str, int i) {
-        this.f = d3bVar;
-        this.b = j;
-        this.c = z;
-        this.d = z2;
-        this.h = str;
-        this.e = i;
+    public /* synthetic */ ln3(vfa vfaVar, hfa hfaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = vfaVar;
+        this.c = hfaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ ln3(f5b f5bVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = f5bVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public /* synthetic */ ln3(o4f o4fVar, int i, q2e q2eVar, boolean z, byte b) {
+        this.a = b;
+        this.e = o4fVar;
+        this.b = i;
+        this.c = q2eVar;
+        this.d = z;
     }
 }

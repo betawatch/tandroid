@@ -1,54 +1,55 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ql5 extends jpg {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ tl5 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ql5 {
+    public final int c;
+    public ame e;
+    public boolean f;
+    public int g;
+    public int h;
+    public cic i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    public ql5(tl5 tl5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = tl5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public ql5(int i) {
+        this.c = i;
     }
 
-    @Override // jpg
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override // jpg
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        tl5 tl5Var = this.c;
-        if (i < size && i2 < tl5Var.e.size()) {
-            return ((wg2) arrayList.get(i)).equals(tl5Var.e.get(i2));
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = tl5Var.e;
-        ArrayList arrayList3 = tl5Var.e;
-        ArrayList arrayList4 = tl5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return hh7.F1((i < arrayList.size() ? ((wg2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == hh7.F1((i2 < arrayList3.size() ? ((wg2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        ame ameVar = this.e;
+        if (ameVar != null) {
+            ameVar.run();
+            this.e = null;
         }
-        return hh7.F1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == hh7.F1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
     }
 
-    @Override // jpg
-    public final int c() {
-        tl5 tl5Var = this.c;
-        return tl5Var.f.size() + tl5Var.e.size();
-    }
-
-    @Override // jpg
-    public final int d() {
-        return this.b.size() + this.a.size();
+    public final int b() {
+        int i = this.l >= this.a.size() - 1 ? 0 : 1;
+        return this.l > 0 ? i | 2 : i;
     }
 }

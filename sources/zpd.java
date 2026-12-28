@@ -1,27 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum zpd {
-    h(fqd.jg, fqd.kg, fqd.lg, fqd.yg, fqd.zg, fqd.Ag),
-    n(fqd.mg, fqd.ng, fqd.og, fqd.Bg, fqd.Cg, fqd.Dg),
-    r(fqd.pg, fqd.qg, fqd.rg, fqd.Eg, fqd.Fg, fqd.Gg),
-    s(fqd.sg, fqd.tg, fqd.ug, fqd.Hg, fqd.Ig, fqd.Jg),
-    w(fqd.vg, fqd.wg, fqd.xg, fqd.Kg, fqd.Lg, fqd.Mg);
+public final class zpd extends TLMethod {
+    public b9c bot;
+    public int commission_permille;
+    public int duration_months;
+    public int flags;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kqc.a(inputSerializedData, i, z);
+    }
 
-    zpd(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "bots.updateStarRefProgram";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2005621427);
+        outputSerializedData.writeInt32(this.flags);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.commission_permille);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.duration_months);
+        }
     }
 }

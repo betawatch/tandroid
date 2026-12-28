@@ -1,16 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class e50 extends Exception {
-    public final b50 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public interface e50 {
+    void a(String str);
 
-    public e50(String str, b50 b50Var) {
-        super(str + " " + b50Var);
-        this.a = b50Var;
-    }
-
-    public e50(b50 b50Var) {
-        this("Unhandled input format:", b50Var);
-    }
+    void b(String str, Throwable th);
 }

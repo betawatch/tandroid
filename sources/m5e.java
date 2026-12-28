@@ -1,51 +1,38 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class m5e {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class m5e extends TLMethod {
+    public int flags;
+    public int limit;
+    public int offset_date;
+    public String offset_link;
+    public p5c peer;
 
-    public m5e(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ted.a(inputSerializedData, i, z);
     }
 
-    public final hs a() {
-        hs hsVar = new hs();
-        hsVar.a = this.a;
-        hsVar.c = this.b;
-        hsVar.d = this.c;
-        hsVar.b = this.d;
-        return hsVar;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getConnectedStarRefBots";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1483318611);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.offset_date);
+            outputSerializedData.writeString(this.offset_link);
         }
-        if (!(obj instanceof m5e)) {
-            return false;
-        }
-        m5e m5eVar = (m5e) obj;
-        return this.a == m5eVar.a && Objects.equals(this.b, m5eVar.b) && Objects.equals(this.c, m5eVar.c) && this.d == m5eVar.d;
-    }
-
-    public final int hashCode() {
-        int i = this.a * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        return ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
+        outputSerializedData.writeInt32(this.limit);
     }
 }

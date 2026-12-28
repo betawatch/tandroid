@@ -13,22 +13,124 @@ import android.graphics.Shader;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.AudioProfile;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Process;
+import android.provider.Settings;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.window.OnBackInvokedDispatcher;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class t4 {
-    public static Paint a(Bitmap bitmap) {
+    public static void a(s7c s7cVar, ArrayList arrayList, boolean z, int i) {
+        int size = arrayList.size();
+        r7c r7cVar = null;
+        r7c r7cVar2 = null;
+        r7c r7cVar3 = null;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            r7c r7cVar4 = (r7c) obj;
+            if ((r7cVar4.flags & 1) != 0) {
+                i2++;
+                if (r7cVar4.subscription_id == i) {
+                    r7cVar3 = r7cVar4;
+                }
+            }
+            if (r7cVar4.number_readable) {
+                i3++;
+            }
+            if (r7cVar4.number_matches && (r7cVar2 == null || r7cVar4 == r7cVar3)) {
+                r7cVar2 = r7cVar4;
+            }
+        }
+        if (!z) {
+            s7cVar.status = apc.c;
+            boolean z2 = i > 0;
+            if (r7cVar3 != null) {
+                s7cVar.matched_subscription_id = r7cVar3.subscription_id;
+                s7cVar.flags |= 2;
+                return;
+            } else {
+                if (z2) {
+                    return;
+                }
+                if (arrayList.size() == 1 && i2 == 1) {
+                    s7cVar.matched_subscription_id = ((r7c) arrayList.get(0)).subscription_id;
+                    s7cVar.flags |= 2;
+                    return;
+                } else {
+                    if (arrayList.size() > 1) {
+                        s7cVar.ambiguous = true;
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
+        if (r7cVar2 != null) {
+            s7cVar.status = apc.a;
+            s7cVar.matched_subscription_id = r7cVar2.subscription_id;
+            s7cVar.flags |= 2;
+            return;
+        }
+        if (i3 == arrayList.size()) {
+            s7cVar.status = apc.d;
+            if (r7cVar3 != null) {
+                s7cVar.matched_subscription_id = r7cVar3.subscription_id;
+                s7cVar.flags |= 2;
+                return;
+            }
+            return;
+        }
+        s7cVar.status = apc.b;
+        if (r7cVar3 != null && !r7cVar3.number_readable) {
+            s7cVar.matched_subscription_id = r7cVar3.subscription_id;
+            s7cVar.flags |= 2;
+            return;
+        }
+        if (i <= 0) {
+            int size2 = arrayList.size();
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < size2) {
+                Object obj2 = arrayList.get(i6);
+                i6++;
+                r7c r7cVar5 = (r7c) obj2;
+                if (!r7cVar5.number_readable) {
+                    i5++;
+                    r7cVar = r7cVar5;
+                }
+            }
+            if (i5 != 1 || (r7cVar.flags & 1) == 0) {
+                s7cVar.ambiguous = i5 > 1;
+            } else {
+                s7cVar.matched_subscription_id = r7cVar.subscription_id;
+                s7cVar.flags |= 2;
+            }
+        }
+    }
+
+    public static Paint b(Bitmap bitmap) {
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
         if (Build.VERSION.SDK_INT >= 33) {
@@ -40,11 +142,11 @@ public abstract class t4 {
         return paint;
     }
 
-    public static void b(Canvas canvas, s4e s4eVar, int i, Paint paint) {
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) s4eVar.c, 0, (float[]) s4eVar.d, 0, (int[]) s4eVar.f, 0, (short[]) s4eVar.e, 0, i * 6, paint);
+    public static void c(Canvas canvas, gxe gxeVar, int i, Paint paint) {
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) gxeVar.c, 0, (float[]) gxeVar.d, 0, (int[]) gxeVar.f, 0, (short[]) gxeVar.e, 0, i * 6, paint);
     }
 
-    public static ArrayList c(Context context) {
+    public static ArrayList d(Context context) {
         List<ActivityManager.RunningAppProcessInfo> list;
         context.getClass();
         int i = context.getApplicationInfo().uid;
@@ -52,7 +154,7 @@ public abstract class t4 {
         Object systemService = context.getSystemService("activity");
         ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
         if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = r94.a;
+            list = c64.a;
         }
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
@@ -71,7 +173,7 @@ public abstract class t4 {
                 arrayList2.add(obj2);
             }
         }
-        ArrayList arrayList3 = new ArrayList(cq2.d(arrayList2, 10));
+        ArrayList arrayList3 = new ArrayList(on2.c(arrayList2, 10));
         int size2 = arrayList2.size();
         while (i2 < size2) {
             Object obj3 = arrayList2.get(i2);
@@ -79,109 +181,477 @@ public abstract class t4 {
             ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
             String str2 = runningAppProcessInfo.processName;
             str2.getClass();
-            arrayList3.add(new n49(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, g46.a(runningAppProcessInfo.processName, str)));
+            arrayList3.add(new yw8(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, uy5.a(runningAppProcessInfo.processName, str)));
         }
         return arrayList3;
     }
 
-    public static f20 d(AudioManager audioManager, c20 c20Var, r06 r06Var, List list) {
-        List<AudioProfile> directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(c20Var.b());
+    public static q10 e(AudioManager audioManager, n10 n10Var, dv5 dv5Var, List list) {
+        List<AudioProfile> directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(n10Var.b());
         HashMap hashMap = new HashMap();
-        hashMap.put(2, new HashSet(lwg.a(12)));
+        hashMap.put(2, new HashSet(eph.a(12)));
         for (int i = 0; i < directProfilesForAttributes.size(); i++) {
             AudioProfile audioProfile = directProfilesForAttributes.get(i);
             if (audioProfile.getEncapsulationType() != 1) {
                 int format = audioProfile.getFormat();
-                if (ufe.P(format) || f20.h.containsKey(Integer.valueOf(format))) {
+                if (t7f.P(format) || q10.h.containsKey(Integer.valueOf(format))) {
                     if (hashMap.containsKey(Integer.valueOf(format))) {
                         Set set = (Set) hashMap.get(Integer.valueOf(format));
                         set.getClass();
-                        set.addAll(lwg.a(audioProfile.getChannelMasks()));
+                        set.addAll(eph.a(audioProfile.getChannelMasks()));
                     } else {
-                        hashMap.put(Integer.valueOf(format), new HashSet(lwg.a(audioProfile.getChannelMasks())));
+                        hashMap.put(Integer.valueOf(format), new HashSet(eph.a(audioProfile.getChannelMasks())));
                     }
                 }
             }
         }
-        p06 p = r06.p();
+        bv5 p = dv5.p();
         for (Map.Entry entry : hashMap.entrySet()) {
-            p.c(new e20(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
+            p.c(new p10(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
         }
-        return new f20(p.g(), r06Var, list);
+        return new q10(p.g(), dv5Var, list);
     }
 
-    public static AudioDeviceInfo e(AudioManager audioManager, c20 c20Var) {
+    public static AudioDeviceInfo f(AudioManager audioManager, n10 n10Var) {
         audioManager.getClass();
-        List<AudioDeviceInfo> audioDevicesForAttributes = audioManager.getAudioDevicesForAttributes(c20Var.b());
+        List<AudioDeviceInfo> audioDevicesForAttributes = audioManager.getAudioDevicesForAttributes(n10Var.b());
         if (audioDevicesForAttributes.isEmpty()) {
             return null;
         }
         return audioDevicesForAttributes.get(0);
     }
 
-    public static n49 f(Context context) {
+    public static yw8 g(Context context) {
         Object obj;
         String j;
         context.getClass();
         int myPid = Process.myPid();
-        ArrayList c = c(context);
-        int size = c.size();
+        ArrayList d = d(context);
+        int size = d.size();
         int i = 0;
         while (true) {
             if (i >= size) {
                 obj = null;
                 break;
             }
-            obj = c.get(i);
+            obj = d.get(i);
             i++;
-            if (((n49) obj).b == myPid) {
+            if (((yw8) obj).b == myPid) {
                 break;
             }
         }
-        n49 n49Var = (n49) obj;
-        if (n49Var != null) {
-            return n49Var;
+        yw8 yw8Var = (yw8) obj;
+        if (yw8Var != null) {
+            return yw8Var;
         }
         int i2 = Build.VERSION.SDK_INT;
         if (i2 > 33) {
             j = Process.myProcessName();
             j.getClass();
-        } else if ((i2 < 28 || (j = Application.getProcessName()) == null) && (j = fq.j()) == null) {
+        } else if ((i2 < 28 || (j = Application.getProcessName()) == null) && (j = sp.j()) == null) {
             j = "";
         }
-        return new n49(myPid, 0, j, false);
+        return new yw8(myPid, 0, j, false);
     }
 
-    public static Object g(Bundle bundle) {
+    public static Object h(Bundle bundle) {
         return bundle.getParcelable("RESULT_DATA", Intent.class);
     }
 
-    public static String h(AccessibilityNodeInfo accessibilityNodeInfo) {
+    public static String i(AccessibilityNodeInfo accessibilityNodeInfo) {
         return accessibilityNodeInfo.getUniqueId();
     }
 
-    public static boolean i(AccessibilityNodeInfo accessibilityNodeInfo) {
+    public static boolean j(Context context) {
+        return context.checkSelfPermission(l()) == 0;
+    }
+
+    public static boolean k(AccessibilityNodeInfo accessibilityNodeInfo) {
         return accessibilityNodeInfo.isTextSelectable();
     }
 
-    public static tq j(cpe cpeVar, uoe uoeVar) {
-        OnBackInvokedDispatcher findOnBackInvokedDispatcher = cpeVar.findOnBackInvokedDispatcher();
+    public static String l() {
+        return Build.VERSION.SDK_INT >= 29 ? "android.permission.READ_PHONE_NUMBERS" : "android.permission.READ_PHONE_STATE";
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(10:(3:116|117|118)|(3:120|121|(8:123|124|125|126|127|(1:129)(3:132|(2:133|(2:135|(1:137)(1:138))(2:141|142))|139)|130|131))(1:146)|145|124|125|126|127|(0)(0)|130|131) */
+    /* JADX WARN: Code restructure failed: missing block: B:105:0x01e8, code lost:
+    
+        if (android.text.TextUtils.isEmpty(q(r5)) != false) goto L148;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x01af, code lost:
+    
+        if (r2.isEmpty() == false) goto L132;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:144:0x0176, code lost:
+    
+        r2 = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x01d8, code lost:
+    
+        if (android.text.TextUtils.isEmpty(q(r5)) != false) goto L145;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x0234, code lost:
+    
+        if (r2.endsWith(r3) != false) goto L169;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:129:0x017d  */
+    /* JADX WARN: Removed duplicated region for block: B:132:0x0181 A[Catch: all -> 0x028c, TryCatch #4 {all -> 0x028c, blocks: (B:8:0x002a, B:13:0x003a, B:17:0x0049, B:23:0x0074, B:27:0x0080, B:29:0x008e, B:35:0x00d3, B:38:0x023e, B:40:0x00d8, B:41:0x00db, B:45:0x00f0, B:46:0x00f4, B:48:0x00fa, B:121:0x0163, B:124:0x016f, B:127:0x0177, B:131:0x01b1, B:86:0x0202, B:88:0x0213, B:90:0x0219, B:92:0x021f, B:94:0x0229, B:97:0x0230, B:100:0x0239, B:114:0x023b, B:132:0x0181, B:133:0x0185, B:135:0x018b, B:137:0x0198, B:139:0x01ab, B:162:0x00e6, B:166:0x00a9, B:167:0x00ad, B:169:0x00b3, B:177:0x00cb, B:183:0x0243, B:188:0x024f, B:190:0x0264, B:192:0x026e, B:202:0x0045), top: B:7:0x002a }] */
+    /* JADX WARN: Removed duplicated region for block: B:185:0x0249  */
+    /* JADX WARN: Removed duplicated region for block: B:192:0x026e A[Catch: all -> 0x028c, TRY_LEAVE, TryCatch #4 {all -> 0x028c, blocks: (B:8:0x002a, B:13:0x003a, B:17:0x0049, B:23:0x0074, B:27:0x0080, B:29:0x008e, B:35:0x00d3, B:38:0x023e, B:40:0x00d8, B:41:0x00db, B:45:0x00f0, B:46:0x00f4, B:48:0x00fa, B:121:0x0163, B:124:0x016f, B:127:0x0177, B:131:0x01b1, B:86:0x0202, B:88:0x0213, B:90:0x0219, B:92:0x021f, B:94:0x0229, B:97:0x0230, B:100:0x0239, B:114:0x023b, B:132:0x0181, B:133:0x0185, B:135:0x018b, B:137:0x0198, B:139:0x01ab, B:162:0x00e6, B:166:0x00a9, B:167:0x00ad, B:169:0x00b3, B:177:0x00cb, B:183:0x0243, B:188:0x024f, B:190:0x0264, B:192:0x026e, B:202:0x0045), top: B:7:0x002a }] */
+    /* JADX WARN: Removed duplicated region for block: B:194:0x007f  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x007a A[Catch: all -> 0x00a3, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00a3, blocks: (B:11:0x0034, B:16:0x0040, B:26:0x007a, B:32:0x0095, B:164:0x009c), top: B:9:0x0032 }] */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x008e A[Catch: all -> 0x028c, TRY_LEAVE, TryCatch #4 {all -> 0x028c, blocks: (B:8:0x002a, B:13:0x003a, B:17:0x0049, B:23:0x0074, B:27:0x0080, B:29:0x008e, B:35:0x00d3, B:38:0x023e, B:40:0x00d8, B:41:0x00db, B:45:0x00f0, B:46:0x00f4, B:48:0x00fa, B:121:0x0163, B:124:0x016f, B:127:0x0177, B:131:0x01b1, B:86:0x0202, B:88:0x0213, B:90:0x0219, B:92:0x021f, B:94:0x0229, B:97:0x0230, B:100:0x0239, B:114:0x023b, B:132:0x0181, B:133:0x0185, B:135:0x018b, B:137:0x0198, B:139:0x01ab, B:162:0x00e6, B:166:0x00a9, B:167:0x00ad, B:169:0x00b3, B:177:0x00cb, B:183:0x0243, B:188:0x024f, B:190:0x0264, B:192:0x026e, B:202:0x0045), top: B:7:0x002a }] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x0201  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static e51 m(int i, Context context, String str) {
+        boolean z;
+        SubscriptionManager subscriptionManager;
+        List<SubscriptionInfo> activeSubscriptionInfoList;
+        ArrayList<r7c> arrayList;
+        int i2;
+        SubscriptionInfo subscriptionInfo;
+        int i3;
+        int simState;
+        int i4;
+        boolean z2;
+        SubscriptionInfo subscriptionInfo2;
+        int t;
+        String str2;
+        String str3;
+        String trim;
+        TelephonyManager telephonyManager;
+        String str4;
+        boolean z3;
+        int i5;
+        s7c s7cVar = new s7c();
+        s7cVar.env = n(context);
+        byte b = 14;
+        boolean z4 = false;
+        if (!u4.o(context)) {
+            s7cVar.status = apc.f;
+            s7cVar.active_subscription_count = 0;
+            s7cVar.flags |= 16;
+            return new e51(s7cVar, z4, b);
+        }
+        Object obj = null;
+        boolean z5 = true;
+        try {
+            TelephonyManager telephonyManager2 = (TelephonyManager) context.getSystemService("phone");
+            try {
+                if (telephonyManager2 == null) {
+                    return new e51(obj, z5, b);
+                }
+                int min = Math.min(8, Math.max(1, Build.VERSION.SDK_INT >= 30 ? telephonyManager2.getActiveModemCount() : telephonyManager2.getPhoneCount()));
+                boolean j = j(context);
+                boolean z6 = context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0;
+                if (z6) {
+                    try {
+                        subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    } catch (Throwable unused) {
+                    }
+                    if (subscriptionManager != null) {
+                        activeSubscriptionInfoList = subscriptionManager.getActiveSubscriptionInfoList();
+                        int defaultDataSubscriptionId = Build.VERSION.SDK_INT < 24 ? SubscriptionManager.getDefaultDataSubscriptionId() : -1;
+                        arrayList = new ArrayList<>();
+                        i2 = 0;
+                        int i6 = 0;
+                        int i7 = 0;
+                        int i8 = 0;
+                        while (i2 < min) {
+                            int i9 = Build.VERSION.SDK_INT;
+                            if (i9 >= 26) {
+                                simState = telephonyManager2.getSimState(i2);
+                            } else if (i2 == 0) {
+                                simState = telephonyManager2.getSimState();
+                            } else {
+                                if (activeSubscriptionInfoList != null) {
+                                    Iterator<SubscriptionInfo> it = activeSubscriptionInfoList.iterator();
+                                    while (it.hasNext()) {
+                                        subscriptionInfo = it.next();
+                                        if (subscriptionInfo.getSimSlotIndex() == i2) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                subscriptionInfo = null;
+                                i3 = subscriptionInfo != null ? 5 : 0;
+                                if (i3 == 0) {
+                                    if (!z6) {
+                                        i7++;
+                                        i4 = i2;
+                                        i2 = i4 + 1;
+                                        z5 = true;
+                                    }
+                                    i8++;
+                                    i4 = i2;
+                                    i2 = i4 + 1;
+                                    z5 = true;
+                                }
+                                if (i3 != z5) {
+                                    if (i3 != 5) {
+                                        i6++;
+                                        i4 = i2;
+                                        i2 = i4 + 1;
+                                        z5 = true;
+                                    } else {
+                                        r7c r7cVar = new r7c();
+                                        r7cVar.slot_index = i2;
+                                        if (i9 >= 26 || i2 == 0) {
+                                            r7cVar.sim_state = i3;
+                                            r7cVar.flags |= 128;
+                                        }
+                                        if (activeSubscriptionInfoList != null) {
+                                            Iterator<SubscriptionInfo> it2 = activeSubscriptionInfoList.iterator();
+                                            while (it2.hasNext()) {
+                                                subscriptionInfo2 = it2.next();
+                                                z2 = z5;
+                                                if (subscriptionInfo2.getSimSlotIndex() == i2) {
+                                                    break;
+                                                }
+                                                z5 = z2;
+                                            }
+                                        }
+                                        z2 = z5;
+                                        subscriptionInfo2 = null;
+                                        if (i9 >= 29) {
+                                            try {
+                                                t = u4.t(context, i2);
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                z = z2;
+                                                tg4.g(th, z);
+                                                return new e51((Object) null, z, (byte) 14);
+                                            }
+                                        } else {
+                                            t = -1;
+                                        }
+                                        if (t <= 0 && subscriptionInfo2 != null) {
+                                            t = subscriptionInfo2.getSubscriptionId();
+                                        }
+                                        if (t > 0) {
+                                            r7cVar.subscription_id = t;
+                                            r7cVar.flags |= 1;
+                                            r7cVar.data_default = t == defaultDataSubscriptionId ? z2 : false;
+                                        }
+                                        if (subscriptionInfo2 != null && i9 >= 28) {
+                                            r7cVar.embedded = subscriptionInfo2.isEmbedded();
+                                        }
+                                        TelephonyManager createForSubscriptionId = (t <= 0 || i9 < 24) ? min == z2 ? telephonyManager2 : null : telephonyManager2.createForSubscriptionId(t);
+                                        if (createForSubscriptionId != null) {
+                                            try {
+                                                str2 = createForSubscriptionId.getSimOperator();
+                                            } catch (Throwable unused2) {
+                                                str2 = null;
+                                            }
+                                            if (str2 != null) {
+                                                i4 = i2;
+                                                if (str2.matches("[0-9]{5,6}")) {
+                                                    r7cVar.home_mcc_mnc = str2;
+                                                    str3 = createForSubscriptionId.getSimOperatorName();
+                                                    if (TextUtils.isEmpty(str3)) {
+                                                        trim = str3.trim();
+                                                        while (true) {
+                                                            if (!trim.isEmpty()) {
+                                                                telephonyManager = createForSubscriptionId;
+                                                                if (trim.getBytes(StandardCharsets.UTF_8).length <= 32) {
+                                                                    break;
+                                                                }
+                                                                trim = trim.substring(0, trim.offsetByCodePoints(trim.length(), -1));
+                                                                createForSubscriptionId = telephonyManager;
+                                                            } else {
+                                                                telephonyManager = createForSubscriptionId;
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        telephonyManager = createForSubscriptionId;
+                                                    }
+                                                    trim = null;
+                                                    r7cVar.carrier = trim;
+                                                }
+                                            } else {
+                                                i4 = i2;
+                                            }
+                                            str2 = null;
+                                            r7cVar.home_mcc_mnc = str2;
+                                            str3 = createForSubscriptionId.getSimOperatorName();
+                                            if (TextUtils.isEmpty(str3)) {
+                                            }
+                                            trim = null;
+                                            r7cVar.carrier = trim;
+                                        } else {
+                                            i4 = i2;
+                                            telephonyManager = createForSubscriptionId;
+                                        }
+                                        if (j && t > 0) {
+                                            try {
+                                                i5 = Build.VERSION.SDK_INT;
+                                                if (i5 >= 33) {
+                                                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                                                    str4 = subscriptionManager2 != null ? subscriptionManager2.getPhoneNumber(t) : null;
+                                                }
+                                                if (telephonyManager != null) {
+                                                    str4 = telephonyManager.getLine1Number();
+                                                }
+                                            } catch (Throwable unused3) {
+                                            }
+                                            if (subscriptionInfo2 != null && i5 < 33) {
+                                                String number = subscriptionInfo2.getNumber();
+                                                if (!TextUtils.isEmpty(q(number))) {
+                                                    str4 = number;
+                                                    if (str4 != null) {
+                                                        r7cVar.number_readable = true;
+                                                        String q = q(str4);
+                                                        String q2 = q(str);
+                                                        if (q.length() >= 7 && q2.length() >= 7) {
+                                                            if (!q.equals(q2)) {
+                                                                if (q.length() < q2.length()) {
+                                                                    if (q2.endsWith(q)) {
+                                                                    }
+                                                                }
+                                                                r7cVar.number_matches = z3;
+                                                            }
+                                                            z3 = true;
+                                                            r7cVar.number_matches = z3;
+                                                        }
+                                                        z3 = false;
+                                                        r7cVar.number_matches = z3;
+                                                    }
+                                                }
+                                            }
+                                            str4 = null;
+                                            if (str4 != null) {
+                                            }
+                                        }
+                                        arrayList.add(r7cVar);
+                                        i2 = i4 + 1;
+                                        z5 = true;
+                                    }
+                                }
+                                i8++;
+                                i4 = i2;
+                                i2 = i4 + 1;
+                                z5 = true;
+                            }
+                            i3 = simState;
+                            if (i3 != z5) {
+                            }
+                            i8++;
+                            i4 = i2;
+                            i2 = i4 + 1;
+                            z5 = true;
+                        }
+                        if (arrayList.isEmpty()) {
+                            s7cVar.slots = arrayList;
+                            s7cVar.active_subscription_count = arrayList.size();
+                            s7cVar.flags |= 16;
+                            a(s7cVar, arrayList, j, i);
+                            return new e51((Object) s7cVar, false, (byte) 14);
+                        }
+                        if (i6 > 0 || i7 > 0 || i8 == 0) {
+                            return new e51((Object) null, true, (byte) 14);
+                        }
+                        s7cVar.status = apc.e;
+                        s7cVar.active_subscription_count = 0;
+                        s7cVar.flags |= 16;
+                        return new e51((Object) s7cVar, false, (byte) 14);
+                    }
+                }
+                activeSubscriptionInfoList = null;
+                if (Build.VERSION.SDK_INT < 24) {
+                }
+                arrayList = new ArrayList<>();
+                i2 = 0;
+                int i62 = 0;
+                int i72 = 0;
+                int i82 = 0;
+                while (i2 < min) {
+                }
+                if (arrayList.isEmpty()) {
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                z = true;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            z = true;
+        }
+    }
+
+    public static p7c n(Context context) {
+        p7c p7cVar = new p7c();
+        String str = null;
+        try {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+            Network activeNetwork = connectivityManager != null ? connectivityManager.getActiveNetwork() : null;
+            NetworkCapabilities networkCapabilities = activeNetwork != null ? connectivityManager.getNetworkCapabilities(activeNetwork) : null;
+            if (networkCapabilities != null) {
+                p7cVar.wifi = networkCapabilities.hasTransport(1) || networkCapabilities.hasTransport(3);
+                p7cVar.cellular = networkCapabilities.hasTransport(0);
+                p7cVar.vpn = networkCapabilities.hasTransport(4);
+            }
+        } catch (Throwable unused) {
+        }
+        try {
+            p7cVar.airplane = Settings.Global.getInt(context.getContentResolver(), "airplane_mode_on", 0) != 0;
+        } catch (Throwable unused2) {
+        }
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            if (telephonyManager != null && !p7cVar.airplane) {
+                p7cVar.roaming = telephonyManager.isNetworkRoaming();
+                String networkOperator = telephonyManager.getNetworkOperator();
+                if (networkOperator != null && networkOperator.matches("[0-9]{5,6}")) {
+                    str = networkOperator;
+                }
+                p7cVar.network_mcc_mnc = str;
+            }
+        } catch (Throwable unused3) {
+        }
+        return p7cVar;
+    }
+
+    public static gq o(ghf ghfVar, xgf xgfVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = ghfVar.findOnBackInvokedDispatcher();
         if (findOnBackInvokedDispatcher == null) {
             return null;
         }
-        tq tqVar = new tq(uoeVar, (byte) 6);
-        findOnBackInvokedDispatcher.registerOnBackInvokedCallback(0, tqVar);
-        return tqVar;
+        gq gqVar = new gq(xgfVar, (byte) 6);
+        findOnBackInvokedDispatcher.registerOnBackInvokedCallback(0, gqVar);
+        return gqVar;
     }
 
-    public static void k(ShortcutInfo.Builder builder) {
+    public static void p(ShortcutInfo.Builder builder) {
         builder.setExcludedFromSurfaces(0);
     }
 
-    public static void l(cpe cpeVar, tq tqVar) {
-        OnBackInvokedDispatcher findOnBackInvokedDispatcher = cpeVar.findOnBackInvokedDispatcher();
+    public static String q(String str) {
+        if (str == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        for (int i2 = 0; i2 < str.length(); i2++) {
+            char charAt = str.charAt(i2);
+            if (charAt >= '0' && charAt <= '9') {
+                sb.append(charAt);
+            }
+        }
+        while (i < sb.length() && sb.charAt(i) == '0') {
+            i++;
+        }
+        return sb.substring(i);
+    }
+
+    public static void r(ghf ghfVar, gq gqVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = ghfVar.findOnBackInvokedDispatcher();
         if (findOnBackInvokedDispatcher != null) {
-            findOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(tqVar);
+            findOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(gqVar);
         }
     }
 }

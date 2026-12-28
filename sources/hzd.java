@@ -1,29 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public enum hzd extends izd {
-    public hzd() {
-        super("EndTagOpen", 8);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class hzd extends TLMethod {
+    public int msg_id;
+    public p5c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ehc) TLObject.TLdeserialize("outboxReadDate", 1001931436 != i ? null : new ehc(), inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        boolean j = hn1Var.j();
-        dxd dxdVar = izd.a;
-        if (j) {
-            swdVar.l(this);
-            swdVar.h("</");
-            swdVar.c = dxdVar;
-        } else if (hn1Var.o()) {
-            swdVar.d(false);
-            swdVar.c = izd.r;
-        } else if (hn1Var.m('>')) {
-            swdVar.m(this);
-            swdVar.a(dxdVar);
-        } else {
-            swdVar.m(this);
-            swdVar.a(izd.j0);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getOutboxReadDate";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1941176739);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

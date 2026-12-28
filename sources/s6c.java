@@ -1,12 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class s6c extends TLObject {
-    public static s6c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (s6c) TLObject.TLdeserialize("SecurePlainData", i != 569137759 ? i != 2103482845 ? null : new u6c() : new t6c(), inputSerializedData, i, z);
+public final class s6c extends q6c {
+    public int shortcut_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputQuickReplyShortcutId";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.shortcut_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(18418929);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

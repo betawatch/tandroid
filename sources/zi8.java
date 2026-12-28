@@ -1,43 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class zi8 extends bj8 {
-    public int K;
-    public final /* synthetic */ xj8 L;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zi8(xj8 xj8Var, Context context, bqd bqdVar) {
-        super(context, bqdVar);
-        this.L = xj8Var;
-        this.K = 0;
-    }
-
-    @Override // bj8
-    public final void a() {
-        xj8 xj8Var = this.L;
-        if (xj8Var.getParentActivity() != null) {
-            an.p3(xj8Var.getParentActivity(), xj8Var.isLightStatusBar());
+public final /* synthetic */ class zi8 implements ValueAnimator.AnimatorUpdateListener {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        s31 s31Var;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        n41 n41Var = n41.x;
+        if (n41Var == null || (s31Var = n41Var.e) == null) {
+            return;
         }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.K != actionBarButtonColor) {
-            ImageView imageView = xj8Var.N;
-            if (imageView != null) {
-                this.K = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = xj8Var.O;
-            if (imageView2 != null) {
-                this.K = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-        }
-        xj8Var.S0();
-        xj8Var.L0();
+        s31Var.updatePosition();
     }
 }

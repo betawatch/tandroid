@@ -1,44 +1,37 @@
 // default package
 
-import android.animation.TypeEvaluator;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class tp implements TypeEvaluator {
-    public hh8[] a;
+public final class tp {
+    public final int a;
+    public final mp b;
+    public final jp c;
+    public final String d;
 
-    @Override // android.animation.TypeEvaluator
-    public final Object evaluate(float f, Object obj, Object obj2) {
-        hh8[] hh8VarArr = (hh8[]) obj;
-        hh8[] hh8VarArr2 = (hh8[]) obj2;
-        if (!y1h.a(hh8VarArr, hh8VarArr2)) {
-            no6.j("Can't interpolate between two incompatible pathData");
-            return null;
+    public tp(mp mpVar, jp jpVar, String str) {
+        this.b = mpVar;
+        this.c = jpVar;
+        this.d = str;
+        this.a = Arrays.hashCode(new Object[]{mpVar, jpVar, str});
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
-        if (!y1h.a(this.a, hh8VarArr)) {
-            this.a = y1h.e(hh8VarArr);
+        if (obj == this) {
+            return true;
         }
-        int i = 0;
-        while (true) {
-            int length = hh8VarArr.length;
-            hh8[] hh8VarArr3 = this.a;
-            if (i >= length) {
-                return hh8VarArr3;
-            }
-            hh8 hh8Var = hh8VarArr3[i];
-            hh8 hh8Var2 = hh8VarArr[i];
-            hh8 hh8Var3 = hh8VarArr2[i];
-            hh8Var.getClass();
-            hh8Var.a = hh8Var2.a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = hh8Var2.b;
-                if (i2 < fArr.length) {
-                    hh8Var.b[i2] = (hh8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
-                    i2++;
-                }
-            }
-            i++;
+        if (!(obj instanceof tp)) {
+            return false;
         }
+        tp tpVar = (tp) obj;
+        return tth.a(this.b, tpVar.b) && tth.a(this.c, tpVar.c) && tth.a(this.d, tpVar.d);
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

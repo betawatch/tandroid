@@ -1,53 +1,177 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Trace;
+import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class bx extends HorizontalScrollView {
-    public final /* synthetic */ xu5 a;
-    public final /* synthetic */ dx b;
+public final class bx implements Runnable {
+    public static final /* synthetic */ bx b = new bx(14);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bx(dx dxVar, Activity activity, xu5 xu5Var) {
-        super(activity);
-        this.b = dxVar;
-        this.a = xu5Var;
+    public bx(x6b x6bVar, int i) {
+        this.a = (byte) 1;
     }
 
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        dx dxVar;
-        TL_iv.pageBlockPreformatted pageblockpreformatted;
-        super.onScrollChanged(i, i2, i3, i4);
-        xu5 xu5Var = this.a;
-        if (xu5Var.d != null) {
-            xu5Var.d = null;
-            xu5Var.f = null;
-        }
-        dx dxVar2 = this.b;
-        TL_iv.pageBlockPreformatted pageblockpreformatted2 = dxVar2.f;
-        if (pageblockpreformatted2 == null || !pageblockpreformatted2.diff || dxVar2.n) {
-            return;
-        }
-        bz bzVar = dxVar2.b;
-        if (bzVar != null) {
-            bzVar.L = i;
-        }
-        if (dxVar2.getParent() instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) dxVar2.getParent();
-            for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
-                View childAt = viewGroup.getChildAt(i5);
-                if (childAt != dxVar2 && (childAt instanceof dx) && (pageblockpreformatted = (dxVar = (dx) childAt).f) != null && pageblockpreformatted.diff) {
-                    dxVar.n = true;
-                    dxVar.d.scrollTo(i, 0);
-                    dxVar.n = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ArrayList arrayList = ks3.j;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    ks3.j = null;
+                    return;
                 }
-            }
+                ArrayList arrayList2 = ks3.j;
+                ks3.j = null;
+                if (ks3.k == null) {
+                    int max = Math.max(1, Runtime.getRuntime().availableProcessors());
+                    ks3 ks3Var = new ks3();
+                    ks3Var.a = new ArrayList(10);
+                    ks3Var.b = new SparseIntArray();
+                    ks3Var.c = new ArrayList(10);
+                    ks3Var.i = new o1(ks3Var, (byte) 28);
+                    ks3Var.d = max;
+                    ks3Var.f = Utilities.b.nextInt();
+                    ks3.k = ks3Var;
+                }
+                Utilities.e.b(new kg(arrayList2, (byte) 4));
+                return;
+            case 7:
+                try {
+                    int i = pwe.a;
+                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
+                    if (c14.j != null) {
+                        c14.a().c();
+                    }
+                    Trace.endSection();
+                    return;
+                } catch (Throwable th) {
+                    int i2 = pwe.a;
+                    Trace.endSection();
+                    throw th;
+                }
+            case 8:
+                return;
+            case 9:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                return;
+            case 10:
+                Utilities.b.nextInt();
+                a95[] a95VarArr = teb.a;
+                yv7.f(b6f.w0).k(2, 0);
+                nm.i3(teb.o, 1000L);
+                LaunchActivity.R().getFragmentView();
+                return;
+            case 11:
+                aje.j = false;
+                aje.l(false);
+                return;
+            case 12:
+                aje.k = false;
+                aje.l(true);
+                return;
+            case 13:
+                eif eifVar = eif.X;
+                if (eifVar != null) {
+                    dif difVar = eifVar.b;
+                    int i3 = dif.h;
+                    nm.r(difVar.f.R);
+                    return;
+                }
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            default:
+                return;
         }
+    }
+
+    public /* synthetic */ bx(m73 m73Var, String str, Bundle bundle, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ bx(Binder binder, Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ bx(Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ bx(byte b2) {
+        this.a = b2;
+    }
+
+    public bx(m73 m73Var, int i, Bundle bundle) {
+        this.a = (byte) 2;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final /* synthetic */ void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k() {
+    }
+
+    private final void l() {
+    }
+
+    private final void m() {
+    }
+
+    private final void n() {
+    }
+
+    private final void o() {
+    }
+
+    private final void p() {
     }
 }

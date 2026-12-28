@@ -1,15 +1,25 @@
 // default package
 
-import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ma3 {
-    public final pu2 a;
-    public final HashSet b = new HashSet();
-    public final HashSet c = new HashSet();
+public final class ma3 extends vy2 {
+    public sg9 a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ oa3 c;
+    public int d;
 
-    public ma3(pu2 pu2Var) {
-        this.a = pu2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ma3(oa3 oa3Var, vy2 vy2Var) {
+        super(vy2Var);
+        this.c = oa3Var;
+    }
+
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.i(null, false, this);
     }
 }

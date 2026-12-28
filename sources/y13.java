@@ -1,186 +1,244 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
+import android.app.ActivityManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.hardware.SensorManager;
+import android.os.Environment;
+import android.os.StatFs;
+import android.util.Log;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public class y13 extends Path {
-    public static ArrayList g;
-    public final ArrayList a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class y13 {
+    public static final HashMap f;
+    public static final String g;
+    public final Context a;
+    public final ms5 b;
+    public final ps c;
+    public final jf4 d;
+    public final wd1 e;
 
-    public y13() {
-        this.b = false;
-        this.c = true;
-        this.d = 0.0f;
-        this.a = new ArrayList(1);
+    static {
+        HashMap hashMap = new HashMap();
+        f = hashMap;
+        mq1.p(5, hashMap, "armeabi", 6, "armeabi-v7a");
+        mq1.p(9, hashMap, "arm64-v8a", 0, "x86");
+        hashMap.put("x86_64", 1);
+        Locale locale = Locale.US;
+        g = "Crashlytics Android SDK/20.1.1";
     }
 
-    public final void a() {
-        if (Build.VERSION.SDK_INT < 34 || !this.c || this.b) {
-            return;
-        }
-        b(this.a);
-        this.b = true;
+    public y13(Context context, ms5 ms5Var, ps psVar, jf4 jf4Var, wd1 wd1Var) {
+        this.a = context;
+        this.b = ms5Var;
+        this.c = psVar;
+        this.d = jf4Var;
+        this.e = wd1Var;
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(RectF rectF, Path.Direction direction) {
-        if (Build.VERSION.SDK_INT < 34 || !this.c) {
-            float f = rectF.left;
-            int i = this.e;
-            float f2 = f - i;
-            float f3 = rectF.top;
-            int i2 = this.f;
-            super.addRect(f2, f3 - i2, rectF.right + i, rectF.bottom + i2, direction);
-            return;
+    public static ab0 c(fha fhaVar, int i) {
+        String str = (String) fhaVar.c;
+        String str2 = (String) fhaVar.b;
+        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) fhaVar.d;
+        int i2 = 0;
+        if (stackTraceElementArr == null) {
+            stackTraceElementArr = new StackTraceElement[0];
         }
-        ArrayList arrayList = this.a;
-        if (arrayList.size() <= 0 || !((RectF) w50.g(1, arrayList)).contains(rectF)) {
-            if (arrayList.size() <= 0 || Math.abs(rectF.top - ((RectF) w50.g(1, arrayList)).top) > this.d || Math.abs(rectF.bottom - ((RectF) w50.g(1, arrayList)).bottom) > this.d) {
-                ArrayList arrayList2 = g;
-                RectF rectF2 = (arrayList2 == null || arrayList2.size() <= 0) ? new RectF() : (RectF) g.remove(0);
-                rectF2.set(rectF);
-                arrayList.add(rectF2);
-            } else {
-                ((RectF) w50.g(1, arrayList)).union(rectF);
+        fha fhaVar2 = (fha) fhaVar.e;
+        if (i >= 8) {
+            fha fhaVar3 = fhaVar2;
+            while (fhaVar3 != null) {
+                fhaVar3 = (fha) fhaVar3.e;
+                i2++;
             }
-            this.b = false;
         }
+        int i3 = i2;
+        List d = d(stackTraceElementArr, 4);
+        if (d == null) {
+            i1g.h("Null frames");
+            return null;
+        }
+        byte b = (byte) (0 | 1);
+        ab0 c = (fhaVar2 == null || i3 != 0) ? null : c(fhaVar2, i + 1);
+        if (b == 1) {
+            return new ab0(str, str2, d, c, i3);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((b & 1) == 0) {
+            sb.append(" overflowCount");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 
-    public final void b(List list) {
-        if (list.isEmpty()) {
-            return;
+    public static List d(StackTraceElement[] stackTraceElementArr, int i) {
+        ArrayList arrayList = new ArrayList();
+        for (StackTraceElement stackTraceElement : stackTraceElementArr) {
+            db0 db0Var = new db0();
+            db0Var.e = i;
+            db0Var.f = (byte) (db0Var.f | 4);
+            long j = 0;
+            long max = stackTraceElement.isNativeMethod() ? Math.max(stackTraceElement.getLineNumber(), 0L) : 0L;
+            String str = stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName();
+            String fileName = stackTraceElement.getFileName();
+            if (!stackTraceElement.isNativeMethod() && stackTraceElement.getLineNumber() > 0) {
+                j = stackTraceElement.getLineNumber();
+            }
+            db0Var.a = max;
+            byte b = (byte) (db0Var.f | 1);
+            db0Var.b = str;
+            db0Var.c = fileName;
+            db0Var.d = j;
+            db0Var.f = (byte) (b | 2);
+            arrayList.add(db0Var.a());
         }
-        boolean z = false;
-        if (list.size() == 1) {
-            super.addRect(((RectF) list.get(0)).left - this.e, ((RectF) list.get(0)).top - this.f, ((RectF) list.get(0)).right + this.e, ((RectF) list.get(0)).bottom + this.f, Path.Direction.CW);
-            return;
+        return DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public static bb0 e() {
+        return new bb0(0L, "0", "0");
+    }
+
+    public final List a() {
+        byte b = (byte) (((byte) (0 | 1)) | 2);
+        ps psVar = this.c;
+        String str = psVar.e;
+        if (str == null) {
+            i1g.h("Null name");
+            return null;
         }
-        RectF rectF = (RectF) list.get(0);
-        int size = list.size() - 1;
-        super.moveTo(rectF.left - this.e, rectF.top - this.f);
-        for (int i = 1; i < list.size(); i++) {
-            RectF rectF2 = (RectF) list.get(i);
-            if (rectF2.width() != 0.0f) {
-                float f = rectF.bottom;
-                int i2 = this.f;
-                float f2 = f + i2;
-                float f3 = rectF2.top;
-                if (f2 >= f3 - i2) {
-                    float f4 = rectF.left;
-                    if (f4 <= rectF2.right) {
-                        float f5 = rectF.right;
-                        float f6 = rectF2.left;
-                        if (f5 >= f6) {
-                            if (f4 != f6) {
-                                super.lineTo(f4 - this.e, f3);
-                                super.lineTo(rectF2.left - this.e, rectF2.top);
-                            }
-                            rectF = rectF2;
-                        }
-                    }
+        String str2 = psVar.b;
+        if (b == 3) {
+            return Collections.singletonList(new za0(str, str2, 0L, 0L));
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((b & 1) == 0) {
+            sb.append(" baseAddress");
+        }
+        if ((b & 2) == 0) {
+            sb.append(" size");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005a A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a3  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final hb0 b(int i) {
+        boolean z;
+        Float f2;
+        long j;
+        Intent registerReceiver;
+        int intExtra;
+        int intExtra2;
+        Context context = this.a;
+        boolean z2 = false;
+        try {
+            registerReceiver = context.registerReceiver(null, new IntentFilter("android.intent.action.BATTERY_CHANGED"));
+        } catch (IllegalStateException e) {
+            e = e;
+            z = false;
+        }
+        if (registerReceiver != null) {
+            int intExtra3 = registerReceiver.getIntExtra("status", -1);
+            z = intExtra3 != -1 && (intExtra3 == 2 || intExtra3 == 5);
+            try {
+                intExtra = registerReceiver.getIntExtra("level", -1);
+                intExtra2 = registerReceiver.getIntExtra("scale", -1);
+            } catch (IllegalStateException e2) {
+                e = e2;
+                Log.e("FirebaseCrashlytics", "An error occurred getting battery state.", e);
+                f2 = null;
+                if (f2 != null) {
                 }
-                z = true;
-                size = i;
-                break;
-            }
-        }
-        super.lineTo(rectF.left - this.e, rectF.bottom + this.f);
-        super.lineTo(rectF.right + this.e, rectF.bottom + this.f);
-        for (int i3 = size - 1; i3 >= 0; i3--) {
-            RectF rectF3 = (RectF) list.get(i3);
-            if (rectF3.width() != 0.0f) {
-                float f7 = rectF.right;
-                if (f7 != rectF3.right) {
-                    super.lineTo(f7 + this.e, rectF.top);
-                    super.lineTo(rectF3.right + this.e, rectF.top);
+                if (z) {
                 }
-                rectF = rectF3;
+                if (!ep2.h()) {
+                }
+                long a = ep2.a(context);
+                ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+                ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
+                j = a - memoryInfo.availMem;
+                if (j <= 0) {
+                }
+                long blockSize = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
+                gb0 gb0Var = new gb0();
+                gb0Var.a = r5;
+                gb0Var.b = r0;
+                byte b = (byte) (gb0Var.g | 1);
+                gb0Var.c = z2;
+                gb0Var.d = i;
+                gb0Var.e = j;
+                gb0Var.f = (r6.getBlockCount() * blockSize) - (blockSize * r6.getAvailableBlocks());
+                gb0Var.g = (byte) (((byte) (((byte) (((byte) (b | 2)) | 4)) | 8)) | 16);
+                return gb0Var.a();
             }
+            if (intExtra != -1 && intExtra2 != -1) {
+                f2 = Float.valueOf(intExtra / intExtra2);
+                Double valueOf = f2 != null ? Double.valueOf(f2.doubleValue()) : null;
+                int i2 = (z || f2 == null) ? 1 : ((double) f2.floatValue()) < 0.99d ? 2 : 3;
+                if (!ep2.h() && ((SensorManager) context.getSystemService("sensor")).getDefaultSensor(8) != null) {
+                    z2 = true;
+                }
+                long a2 = ep2.a(context);
+                ActivityManager.MemoryInfo memoryInfo2 = new ActivityManager.MemoryInfo();
+                ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo2);
+                j = a2 - memoryInfo2.availMem;
+                if (j <= 0) {
+                    j = 0;
+                }
+                long blockSize2 = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
+                gb0 gb0Var2 = new gb0();
+                gb0Var2.a = valueOf;
+                gb0Var2.b = i2;
+                byte b2 = (byte) (gb0Var2.g | 1);
+                gb0Var2.c = z2;
+                gb0Var2.d = i;
+                gb0Var2.e = j;
+                gb0Var2.f = (r6.getBlockCount() * blockSize2) - (blockSize2 * r6.getAvailableBlocks());
+                gb0Var2.g = (byte) (((byte) (((byte) (((byte) (b2 | 2)) | 4)) | 8)) | 16);
+                return gb0Var2.a();
+            }
+        } else {
+            z = false;
         }
-        super.lineTo(rectF.right + this.e, rectF.top - this.f);
-        super.close();
+        f2 = null;
+        if (f2 != null) {
+        }
         if (z) {
-            b(list.subList(size, list.size()));
         }
-    }
-
-    @Override // android.graphics.Path
-    public void reset() {
-        super.reset();
-        if (Build.VERSION.SDK_INT < 34 || !this.c) {
-            return;
+        if (!ep2.h()) {
+            z2 = true;
         }
-        ArrayList arrayList = g;
-        ArrayList arrayList2 = this.a;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            g = arrayList;
+        long a22 = ep2.a(context);
+        ActivityManager.MemoryInfo memoryInfo22 = new ActivityManager.MemoryInfo();
+        ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo22);
+        j = a22 - memoryInfo22.availMem;
+        if (j <= 0) {
         }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.b = false;
-    }
-
-    @Override // android.graphics.Path
-    public final void rewind() {
-        super.rewind();
-        if (Build.VERSION.SDK_INT < 34 || !this.c) {
-            return;
-        }
-        ArrayList arrayList = g;
-        ArrayList arrayList2 = this.a;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            g = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.b = false;
-    }
-
-    public y13(int i) {
-        this.b = false;
-        this.c = true;
-        this.d = 0.0f;
-        this.a = new ArrayList(i);
-    }
-
-    @Override // android.graphics.Path
-    public void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = this.a;
-            if (arrayList.size() <= 0 || !((RectF) w50.g(1, arrayList)).contains(f, f2, f3, f4)) {
-                if (arrayList.size() > 0 && Math.abs(f2 - ((RectF) w50.g(1, arrayList)).top) <= this.d && Math.abs(f4 - ((RectF) w50.g(1, arrayList)).bottom) <= this.d) {
-                    ((RectF) w50.g(1, arrayList)).union(f, f2, f3, f4);
-                } else {
-                    ArrayList arrayList2 = g;
-                    if (arrayList2 != null && arrayList2.size() > 0) {
-                        rectF = (RectF) g.remove(0);
-                    } else {
-                        rectF = new RectF();
-                    }
-                    rectF.set(f, f2, f3, f4);
-                    arrayList.add(rectF);
-                }
-                this.b = false;
-                return;
-            }
-            return;
-        }
-        int i = this.e;
-        int i2 = this.f;
-        super.addRect(f - i, f2 - i2, f3 + i, f4 + i2, direction);
+        long blockSize22 = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
+        gb0 gb0Var22 = new gb0();
+        gb0Var22.a = valueOf;
+        gb0Var22.b = i2;
+        byte b22 = (byte) (gb0Var22.g | 1);
+        gb0Var22.c = z2;
+        gb0Var22.d = i;
+        gb0Var22.e = j;
+        gb0Var22.f = (r6.getBlockCount() * blockSize22) - (blockSize22 * r6.getAvailableBlocks());
+        gb0Var22.g = (byte) (((byte) (((byte) (((byte) (b22 | 2)) | 4)) | 8)) | 16);
+        return gb0Var22.a();
     }
 }

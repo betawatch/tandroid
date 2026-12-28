@@ -1,33 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class so1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qx1 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ so1(qx1 qx1Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = qx1Var;
-        this.c = j;
-        this.d = j2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class so1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g16 b;
+
+    public /* synthetic */ so1(g16 g16Var, sd sdVar) {
+        this.a = (byte) 1;
+        this.b = g16Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        qx1 qx1Var = this.b;
+        g16 g16Var = this.b;
         switch (b) {
             case 0:
-                qx1Var.fa(j2, j);
+                g16Var.s();
+                break;
+            case 1:
+                if (g16Var.Q) {
+                    g16Var.v();
+                    break;
+                }
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                g16Var.s();
                 break;
             default:
-                qx1Var.D9(j2, j);
+                g16Var.s();
                 break;
         }
+    }
+
+    public /* synthetic */ so1(g16 g16Var, byte b) {
+        this.a = b;
+        this.b = g16Var;
     }
 }

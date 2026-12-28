@@ -1,61 +1,60 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class oqb extends TLObject {
-    public final TL_stories.StoryItem a;
-    public int b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class oqb extends TLObject {
+    public TL_bots.botAppSettings app_settings;
+    public ArrayList<lqb> commands = new ArrayList<>();
+    public String description;
+    public TLRPC.Document description_document;
+    public TLRPC.Photo description_photo;
+    public int flags;
+    public boolean has_preview_medias;
+    public jrb menu_button;
+    public String privacy_policy_url;
+    public long user_id;
+    public TL_bots.BotVerifierSettings verifier_settings;
 
-    public oqb(TL_stories.StoryItem storyItem) {
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
-        this.b = i;
-        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
-        this.b = i2;
-        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        boolean z2 = (readInt32 & 1) != 0;
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
+    public static oqb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject rqbVar;
+        switch (i) {
+            case -2109505932:
+                rqbVar = new rqb();
+                break;
+            case -1892676777:
+                rqbVar = new qqb();
+                break;
+            case TL_bots.TL_botInfo_layer131.constructor /* -1729618630 */:
+                rqbVar = new TL_bots.TL_botInfo_layer131();
+                break;
+            case TL_bots.TL_botInfoEmpty_layer48.constructor /* -1154598962 */:
+                rqbVar = new TL_bots.TL_botInfoEmpty_layer48();
+                break;
+            case TL_bots.TL_botInfo_layer140.constructor /* -468280483 */:
+                rqbVar = new TL_bots.TL_botInfo_layer140();
+                break;
+            case TL_bots.TL_botInfo_layer48.constructor /* 164583517 */:
+                rqbVar = new TL_bots.TL_botInfo_layer48();
+                break;
+            case TL_bots.TL_botInfo_layer139.constructor /* 460632885 */:
+                rqbVar = new TL_bots.TL_botInfo_layer139();
+                break;
+            case 912290611:
+                rqbVar = new sqb();
+                break;
+            case pqb.constructor /* 1300890265 */:
+                rqbVar = new pqb();
+                break;
+            default:
+                rqbVar = null;
+                break;
         }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
-        }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
-        }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
-        }
+        return (oqb) TLObject.TLdeserialize("BotInfo", rqbVar, inputSerializedData, i, z);
     }
 }

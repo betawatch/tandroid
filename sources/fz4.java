@@ -1,14 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fz4 extends RuntimeException {
-    public final xx4 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fz4(xx4 xx4Var, String str) {
-        super(str);
-        xx4Var.getClass();
-        this.a = xx4Var;
-    }
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface fz4 {
+    boolean b(uu6 uu6Var);
 }

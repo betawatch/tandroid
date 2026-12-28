@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public enum dr6 implements zc9 {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class dr6 {
+    public static final cr6 a;
+    public static final cr6 b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    dr6(int i) {
-        this.a = i;
-    }
-
-    @Override // zc9
-    public final int a() {
-        return this.a;
+    static {
+        f59 f59Var = f59.c;
+        cr6 cr6Var = null;
+        try {
+            cr6Var = (cr6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = cr6Var;
+        b = new cr6();
     }
 }

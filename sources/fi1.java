@@ -1,62 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class fi1 extends vh2 {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ e w;
+public final class fi1 extends la {
+    public final String c;
+    public final TL_stories.Boost d;
+    public gkc e;
+    public boolean f;
+    public final int g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fi1(e eVar, Context context, byte b) {
-        super(context);
-        this.s = b;
-        this.w = eVar;
-        setOrientation(1);
+    public fi1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        gi1 gi1Var;
-        byte b = this.s;
-        e eVar = this.w;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (gi1Var = ((ti1) eVar).K0) != null) {
-                    gi1Var.dismiss();
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-                    ((qx1) eVar).T5(true);
-                }
-                break;
+    public final boolean equals(Object obj) {
+        gkc gkcVar;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
-        return super.dispatchKeyEvent(keyEvent);
+        if (obj == null || fi1.class != obj.getClass()) {
+            return false;
+        }
+        fi1 fi1Var = (fi1) obj;
+        TL_stories.Boost boost = fi1Var.d;
+        boolean z2 = fi1Var.f;
+        gkc gkcVar2 = this.e;
+        if (gkcVar2 != null && (gkcVar = fi1Var.e) != null) {
+            return gkcVar2.id == gkcVar.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == fi1Var.g;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        gi1 gi1Var;
-        byte b = this.s;
-        e eVar = this.w;
-        switch (b) {
-            case 0:
-                boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-                if (motionEvent.getAction() == 0 && !dispatchTouchEvent && (gi1Var = ((ti1) eVar).K0) != null) {
-                    gi1Var.dismiss();
-                }
-                return dispatchTouchEvent;
-            default:
-                boolean dispatchTouchEvent2 = super.dispatchTouchEvent(motionEvent);
-                if (motionEvent.getAction() == 0 && !dispatchTouchEvent2) {
-                    ((qx1) eVar).T5(true);
-                }
-                return dispatchTouchEvent2;
-        }
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public fi1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

@@ -1,75 +1,65 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class wb9 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final go f;
-    public final go g;
-    public final go h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+public final class wb9 extends of9 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ wie e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ dc9 h;
 
-    public wb9(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        je0 je0Var = new je0((bqd) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        c93 c93Var = c93.h;
-        this.f = new go(420L, profileStoriesView, c93Var);
-        this.g = new go(420L, profileStoriesView, c93Var);
-        this.h = new go(420L, profileStoriesView, c93Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.p0(an.M(200.0f));
-        imageReceiver.o0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.H();
+    public wb9(dc9 dc9Var, int i, Context context, wie wieVar, boolean z) {
+        this.h = dc9Var;
+        this.c = i;
+        this.d = context;
+        this.e = wieVar;
+        this.f = z;
+    }
+
+    @Override // of9
+    public final int b() {
+        dc9 dc9Var = this.h;
+        return dc9Var.n.size() + ((dc9Var.L.isEmpty() || gj7.w1(this.c).T3()) ? 0 : 1);
+    }
+
+    @Override // of9
+    public final int d(int i) {
+        return i < this.h.n.size() ? 0 : 1;
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        if (kg9Var.f == 0) {
+            ((sb9) kg9Var.a).setUserReaction((kfc) this.h.n.get(i));
         }
-        cd5[] cd5VarArr = epb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject f2 = wp7.w1(imageReceiver.d).f2(storyItem.dialogId);
-            je0Var.k(f2);
-            imageReceiver.T(f2, je0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Y(mz5.c(gk4.y(document.thumbs, an.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, lz5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
+    }
+
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        FrameLayout sb9Var;
+        if (i != 0) {
+            dc9 dc9Var = this.h;
+            t97 t97Var = dc9Var.N;
+            if (t97Var == null) {
+                dc9Var.e();
+            } else if (t97Var.getParent() != null) {
+                ((ViewGroup) dc9Var.N.getParent()).removeView(dc9Var.N);
             }
-            photo = messageMedia.photo;
+            Context context = this.d;
+            sb9Var = new FrameLayout(context);
+            View view = new View(context);
+            cke.i(view, cke.K(0.06f, aje.y8), this.e);
+            sb9Var.addView(view, nqh.c(8.0f, -1));
+            sb9Var.addView(dc9Var.N, nqh.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
         } else {
-            photo = null;
+            sb9Var = new sb9(0, this.c, this.e, this.d, true, this.f);
         }
-        if (photo == null || (arrayList = photo.sizes) == null) {
-            imageReceiver.f();
-        } else {
-            imageReceiver.X(null, null, mz5.i(gk4.y(arrayList, an.M(25.0f), false, null, true), photo), "25_25", null, null, lz5.i(photo.sizes), 0L, null, storyItem, 0);
-        }
+        return new ue9(sb9Var);
     }
 }

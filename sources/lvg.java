@@ -1,15 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class lvg {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+public final class lvg {
+    public static final lvg b;
+    public static final lvg c;
+    public final CancellationException a;
+
+    static {
+        if (a7i.d) {
+            c = null;
+            b = null;
+        } else {
+            c = new lvg(null);
+            b = new lvg(null);
         }
-        return null;
+    }
+
+    public lvg(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

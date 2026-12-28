@@ -1,19 +1,53 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class xff implements IInterface {
-    public final IBinder a;
+public final class xff {
+    public final WeakReference a;
 
-    public xff(IBinder iBinder) {
-        this.a = iBinder;
+    public xff(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(agf agfVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (agfVar != null) {
+                view.animate().setListener(new e98((Object) agfVar, view, (byte) 24));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
+        }
     }
 }

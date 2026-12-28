@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class c2 implements z13 {
-    public final a23 a;
+public abstract class c2 implements fz2 {
+    public final gz2 a;
 
-    public c2(a23 a23Var) {
-        this.a = a23Var;
+    public c2(gz2 gz2Var) {
+        this.a = gz2Var;
     }
 
-    @Override // b23
-    public final Object fold(Object obj, j15 j15Var) {
-        return j15Var.invoke(obj, this);
+    @Override // hz2
+    public final Object fold(Object obj, kx4 kx4Var) {
+        return kx4Var.invoke(obj, this);
     }
 
-    @Override // b23
-    public z13 get(a23 a23Var) {
-        return wkg.a(this, a23Var);
+    @Override // hz2
+    public fz2 get(gz2 gz2Var) {
+        return wdh.a(this, gz2Var);
     }
 
-    @Override // z13
-    public final a23 getKey() {
+    @Override // fz2
+    public final gz2 getKey() {
         return this.a;
     }
 
-    @Override // b23
-    public b23 minusKey(a23 a23Var) {
-        return wkg.b(this, a23Var);
+    @Override // hz2
+    public hz2 minusKey(gz2 gz2Var) {
+        return wdh.b(this, gz2Var);
     }
 
-    @Override // b23
-    public final b23 plus(b23 b23Var) {
-        return wkg.c(this, b23Var);
+    @Override // hz2
+    public final hz2 plus(hz2 hz2Var) {
+        return wdh.c(this, hz2Var);
     }
 }

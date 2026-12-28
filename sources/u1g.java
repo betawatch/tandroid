@@ -1,145 +1,412 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import j$.lang.Iterable$-CC;
+import j$.util.Collection;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
+import java.io.Serializable;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class u1g extends h1g implements List, RandomAccess {
-    public static final m1g b = new m1g(a2g.e, 0);
+public abstract class u1g extends AbstractCollection implements Serializable, Collection {
+    public static final Object[] b = new Object[0];
+    public static final Object[] c = new Object[0];
+    public static final Object[] d = new Object[0];
+    public static final Object[] e = new Object[0];
+    public static final Object[] f = new Object[0];
+    public static final Object[] h = new Object[0];
+    public final /* synthetic */ byte a;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public /* synthetic */ u1g(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // h1g
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        return size;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean addAll(java.util.Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (kch.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-                m1g listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !kch.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public abstract int c(Object[] objArr);
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.lang.Iterable, j$.util.Collection
+    public final /* synthetic */ void forEach(Consumer consumer) {
+        byte b2 = this.a;
+        Iterable$-CC.$default$forEach(this, consumer);
+    }
+
+    public int g() {
+        return 0;
+    }
+
+    public int h() {
+        return 0;
+    }
+
+    public abstract Object[] k();
+
+    public abstract int l(Object[] objArr);
+
+    public abstract int m();
+
+    public int n() {
+        return 0;
+    }
+
+    public abstract Object[] o();
+
+    public int p(Object[] objArr) {
+        b5f u = u();
+        int i = 0;
+        while (u.hasNext()) {
+            objArr[i] = u.next();
+            i++;
         }
         return i;
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    @Override // java.util.Collection
+    public final /* synthetic */ Stream parallelStream() {
+        byte b2 = this.a;
+        return Stream.Wrapper.convert(parallelStream());
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public int q() {
+        switch (this.a) {
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+            default:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: m */
-    public u1g subList(int i, int i2) {
-        lch.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? a2g.e : new n1g(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final m1g listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? b : new m1g(this, i);
-        }
-        av3.f(lch.c(i, size, "index"));
+    public Object[] r() {
         return null;
     }
 
-    @Override // java.util.List
-    public final Object remove(int i) {
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean removeAll(java.util.Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ boolean removeIf(Predicate predicate) {
+        byte b2 = this.a;
+        return Collection.-CC.$default$removeIf(this, predicate);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean retainAll(java.util.Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public int s() {
+        switch (this.a) {
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
+    public final Spliterator spliterator() {
+        switch (this.a) {
+        }
+        return Spliterators.spliterator(this, 1296);
+    }
+
+    @Override // java.util.Collection
+    public final /* synthetic */ java.util.stream.Stream stream() {
+        byte b2 = this.a;
+        return Stream.Wrapper.convert(stream());
+    }
+
+    public int t() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                int size = size();
+                int length = objArr.length;
+                if (length < size) {
+                    Object[] k = k();
+                    if (k != null) {
+                        break;
+                    } else {
+                        if (length != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size);
+                    }
+                } else if (length > size) {
+                    objArr[size] = null;
+                }
+                c(objArr);
+                break;
+            case 1:
+                objArr.getClass();
+                int size2 = size();
+                int length2 = objArr.length;
+                if (length2 < size2) {
+                    Object[] o = o();
+                    if (o != null) {
+                        break;
+                    } else {
+                        if (length2 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size2);
+                    }
+                } else if (length2 > size2) {
+                    objArr[size2] = null;
+                }
+                l(objArr);
+                break;
+            case 2:
+                objArr.getClass();
+                int size3 = size();
+                int length3 = objArr.length;
+                if (length3 < size3) {
+                    Object[] v = v();
+                    if (v != null) {
+                        break;
+                    } else {
+                        if (length3 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size3);
+                    }
+                } else if (length3 > size3) {
+                    objArr[size3] = null;
+                }
+                p(objArr);
+                break;
+            case 3:
+                objArr.getClass();
+                int size4 = size();
+                int length4 = objArr.length;
+                if (length4 < size4) {
+                    Object[] r = r();
+                    if (r != null) {
+                        break;
+                    } else {
+                        if (length4 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size4);
+                    }
+                } else if (length4 > size4) {
+                    objArr[size4] = null;
+                }
+                w(objArr);
+                break;
+            case 4:
+                objArr.getClass();
+                int size5 = size();
+                int length5 = objArr.length;
+                if (length5 < size5) {
+                    Object[] v2 = v();
+                    if (v2 != null) {
+                        break;
+                    } else {
+                        if (length5 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size5);
+                    }
+                } else if (length5 > size5) {
+                    objArr[size5] = null;
+                }
+                p(objArr);
+                break;
+            default:
+                objArr.getClass();
+                int size6 = size();
+                int length6 = objArr.length;
+                if (length6 < size6) {
+                    Object[] x = x();
+                    if (x != null) {
+                        break;
+                    } else {
+                        if (length6 != 0) {
+                            objArr = Arrays.copyOf(objArr, 0);
+                        }
+                        objArr = Arrays.copyOf(objArr, size6);
+                    }
+                } else if (length6 > size6) {
+                    objArr[size6] = null;
+                }
+                p(objArr);
+                break;
+        }
+        return objArr;
+    }
+
+    public abstract b5f u();
+
+    public Object[] v() {
+        byte b2 = this.a;
+        return null;
+    }
+
+    public abstract int w(Object[] objArr);
+
+    public Object[] x() {
+        return null;
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
+        byte b2 = this.a;
+        return Collection.-CC.$default$parallelStream(this);
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ j$.util.stream.Stream stream() {
+        byte b2 = this.a;
+        return Collection.-CC.$default$stream(this);
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable
+    public final /* synthetic */ java.util.Spliterator spliterator() {
+        byte b2 = this.a;
+        return Spliterator.Wrapper.convert(spliterator());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray() {
+        switch (this.a) {
+            case 0:
+                return toArray(b);
+            case 1:
+                return toArray(c);
+            case 2:
+                return toArray(d);
+            case 3:
+                return toArray(e);
+            case 4:
+                return toArray(f);
+            default:
+                return toArray(h);
+        }
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        byte b2 = this.a;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
     }
 }

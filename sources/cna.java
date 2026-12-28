@@ -1,37 +1,56 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cna implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xoa b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ List d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cna extends c3f {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ cna(xoa xoaVar, String str, List list, byte b) {
-        this.a = b;
-        this.b = xoaVar;
-        this.c = str;
-        this.d = list;
+    static {
+        c3f.h(new cna());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        xoa xoaVar = this.b;
-        switch (b) {
-            case 0:
-                xoaVar.r.remove(str);
-                list.remove(str);
-                break;
-            default:
-                xoaVar.r.remove(str);
-                list.remove(str);
-                break;
+    public static d3f i(mu6 mu6Var, e8f e8fVar) {
+        d3f M = d3f.M(cna.class);
+        M.H = mu6Var;
+        M.I = e8fVar;
+        return M;
+    }
+
+    @Override // c3f
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        dna dnaVar = (dna) view;
+        Object obj = d3fVar.H;
+        if (obj instanceof xa7) {
+            dnaVar.f((xa7) obj, z);
+        } else if (obj instanceof mu6) {
+            mu6 mu6Var = (mu6) obj;
+            dnaVar.setTag(mu6Var);
+            dnaVar.f(mu6Var.e, z);
         }
+        Object obj2 = d3fVar.I;
+        if (obj2 instanceof e8f) {
+            dnaVar.setNeedPlayMessageListener((e8f) obj2);
+        }
+        dnaVar.e(d3fVar.e, false);
+    }
+
+    @Override // c3f
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d && d3fVar.H == d3fVar2.H;
+    }
+
+    @Override // c3f
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        dna dnaVar = new dna(0, wieVar, context);
+        dnaVar.setCheckForButtonPress(true);
+        return dnaVar;
+    }
+
+    @Override // c3f
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        return d3fVar.d == d3fVar2.d && d3fVar.H == d3fVar2.H;
     }
 }

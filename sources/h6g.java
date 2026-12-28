@@ -1,19 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class h6g implements f68 {
-    public static final h6g a = new h6g();
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-    static {
-        uwb.w(uwb.o(thf.class, uwb.q(uwb.o(thf.class, uwb.q(uwb.o(thf.class, new sgf(1)), 2)), 3)));
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class h6g {
+    public nh6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile zy g;
+    public volatile zy h;
+    public final Semaphore i;
+    public final Set j;
+
+    public h6g(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
-        throw null;
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        zy zyVar = this.g;
+        Executor executor = this.f;
+        if (zyVar.b == 1) {
+            zyVar.b = 2;
+            executor.execute(zyVar.a);
+            return;
+        }
+        int F = vs8.F(zyVar.b);
+        if (F == 1) {
+            vce.b("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            vce.b("We should never reach this state");
+        } else {
+            vce.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        zy zyVar = this.h;
+        zy zyVar2 = this.g;
+        if (zyVar != null) {
+            zyVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        zyVar2.getClass();
+        zy zyVar3 = this.g;
+        zyVar3.c.set(true);
+        boolean cancel = zyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new zy(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

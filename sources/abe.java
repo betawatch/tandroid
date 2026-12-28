@@ -1,39 +1,34 @@
 // default package
 
-import android.text.TextPaint;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class abe extends dbe {
-    public static boolean h = true;
-    public final int e;
-    public final xod f;
+public final class abe extends TLMethod {
+    public ArrayList<Integer> id;
+    public p5c peer;
+    public boolean pinned;
 
-    public abe(String str, int i, xod xodVar) {
-        super(str, (xod) null);
-        this.e = i;
-        this.f = xodVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserializeInt(inputSerializedData, i, z);
     }
 
-    @Override // dbe, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(fqd.v0(null, z ? fqd.Sc : fqd.Qc, false));
-            } else {
-                textPaint.setColor(fqd.v0(null, z ? fqd.Rc : fqd.Pc, false));
-            }
-        }
-        xod xodVar = this.f;
-        if (xodVar != null) {
-            xodVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.togglePinned";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1703566865);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeBool(this.pinned);
     }
 }

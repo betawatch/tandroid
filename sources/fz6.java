@@ -1,40 +1,71 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz6 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class fz6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final hv5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final dv5 g;
+    public final byte[] h;
 
-    public /* synthetic */ fz6(jz6 jz6Var, byte b) {
-        this.a = b;
-        this.b = jz6Var;
+    static {
+        String str = t7f.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jz6 jz6Var = this.b;
-        switch (b) {
-            case 0:
-                jz6Var.j0();
-                break;
-            default:
-                Activity parentActivity = jz6Var.getParentActivity();
-                Activity parentActivity2 = jz6Var.getParentActivity();
-                jv3 jv3Var = oua.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                break;
+    public fz6(ez6 ez6Var) {
+        evh.q((ez6Var.f && ez6Var.b == null) ? false : true);
+        UUID uuid = ez6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = ez6Var.b;
+        this.c = ez6Var.c;
+        this.d = ez6Var.d;
+        this.f = ez6Var.f;
+        this.e = ez6Var.e;
+        this.g = ez6Var.g;
+        byte[] bArr = ez6Var.h;
+        this.h = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fz6)) {
+            return false;
+        }
+        fz6 fz6Var = (fz6) obj;
+        return this.a.equals(fz6Var.a) && Objects.equals(this.b, fz6Var.b) && Objects.equals(this.c, fz6Var.c) && this.d == fz6Var.d && this.f == fz6Var.f && this.e == fz6Var.e && this.g.equals(fz6Var.g) && Arrays.equals(this.h, fz6Var.h);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        return Arrays.hashCode(this.h) + ((this.g.hashCode() + ((((((((this.c.hashCode() + ((hashCode + (uri != null ? uri.hashCode() : 0)) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

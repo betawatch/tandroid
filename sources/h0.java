@@ -4,9 +4,9 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class h0 extends cnd {
+public final class h0 extends xfe {
     public boolean O;
     public float P;
     public float Q;
@@ -22,16 +22,16 @@ public final class h0 extends cnd {
         }
         int measuredHeight = childAt.getMeasuredHeight();
         int measuredHeight2 = valueTextView.getMeasuredHeight();
-        int M = an.M(3.0f);
-        float M2 = (an.M(60.0f) - ((measuredHeight + M) + measuredHeight2)) / 2.0f;
-        childAt.setTranslationY(an.V1((an.M(50.0f) - measuredHeight) / 2.0f, M2, this.P) - childAt.getTop());
-        valueTextView.setTranslationY((((1.0f - this.P) * an.M(5.0f)) + ((M2 + measuredHeight) + M)) - valueTextView.getTop());
+        int M = nm.M(3.0f);
+        float M2 = (nm.M(60.0f) - ((measuredHeight + M) + measuredHeight2)) / 2.0f;
+        childAt.setTranslationY(nm.V1((nm.M(50.0f) - measuredHeight) / 2.0f, M2, this.P) - childAt.getTop());
+        valueTextView.setTranslationY((((1.0f - this.P) * nm.M(5.0f)) + ((M2 + measuredHeight) + M)) - valueTextView.getTop());
         valueTextView.setAlpha(this.P);
     }
 
-    @Override // cnd, android.widget.FrameLayout, android.view.View
+    @Override // xfe, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        setMeasuredDimension(getMeasuredWidth(), Math.round(an.Y1(this.P, an.M(50.0f), an.M(60.0f))));
+        setMeasuredDimension(getMeasuredWidth(), Math.round(nm.Y1(this.P, nm.M(50.0f), nm.M(60.0f))));
     }
 }

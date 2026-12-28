@@ -1,76 +1,84 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.q;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class oq2 extends EditTextBoldCursor {
-    public final /* synthetic */ byte Q1;
-    public final /* synthetic */ int R1;
-    public final /* synthetic */ q S1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class oq2 extends rq2 {
+    public final cg0 h;
+    public final sd0 n;
+    public final /* synthetic */ tq2 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oq2(q qVar, Context context, int i, byte b) {
-        super(context);
-        this.Q1 = b;
-        this.S1 = qVar;
-        this.R1 = i;
+    public oq2(tq2 tq2Var, Context context) {
+        super(tq2Var, context);
+        this.r = tq2Var;
+        byte b = 4;
+        t4f t4fVar = new t4f(context, tq2Var.a, 0, false, new iq2(tq2Var, b), new jq2(tq2Var, (byte) 3), new jq2(tq2Var, b), tq2Var.K0);
+        this.d = t4fVar;
+        t4fVar.z1();
+        t4f t4fVar2 = this.d;
+        t4fVar2.j3.r = false;
+        t4fVar2.setClipToPadding(false);
+        this.d.setPadding(0, 0, 0, nm.M(60.0f) + nm.n);
+        nm.F2(this.b);
+        this.c.addView(tq2Var.y1, nqh.g());
+        this.c.addView(this.d, nqh.g());
+        this.c.addView(tq2Var.A1, nqh.g());
+        a aVar = new a(context, tq2Var.K0);
+        this.a = aVar;
+        aVar.setOccupyStatusBar(false);
+        cke.l(this.a, 5, aje.A6, tq2Var.K0);
+        cke.l(this.a, 3, aje.t8, tq2Var.K0);
+        this.a.setBackButtonImage(R.drawable.ic_ab_back);
+        cke.l(this.a, 1, aje.s8, tq2Var.K0);
+        this.a.setTitle(fj3.l(tq2Var.o1));
+        this.a.getTitleTextView().setTranslationX(-nm.M(18.0f));
+        this.a.setActionBarMenuOnItemClick(new fi2(this, (byte) 5));
+        sd0 sd0Var = new sd0(tq2Var.o1);
+        this.n = sd0Var;
+        cg0 cg0Var = new cg0(getContext());
+        this.h = cg0Var;
+        cg0Var.setRoundRadius(nm.M(9.0f));
+        cg0Var.g(tq2Var.o1, sd0Var);
+        this.a.addView(cg0Var, nqh.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
+        this.c.addView(this.a, nqh.e(-1, 56, 48));
+        this.c.addView(tq2Var.w1, nqh.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+        r6 y = this.a.y();
+        y.setGlassMode(true);
+        y.setTranslationX(-nm.M(7.0f));
+        y.a(3, R.drawable.outline_header_search);
+        if (pe2.N(tq2Var.o1)) {
+            y.a(2, R.drawable.msg_download_settings);
+        }
+        v61 v61Var = new v61(tq2Var.K0, getContext(), true);
+        v61Var.f();
+        if (pe2.w(27, tq2Var.o1)) {
+            so2 so2Var = new so2(R.drawable.filled_add_album, 0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+            spannableStringBuilder.append((CharSequence) ki6.M0(2131751912, null));
+            spannableStringBuilder.setSpan(so2Var, 0, 1, 33);
+            v61Var.setText(spannableStringBuilder);
+        } else {
+            v61Var.setText(ki6.M0(2131747396, null));
+        }
+        tq2Var.q1 = v61Var;
+        v61Var.setOnClickListener(new o81(this, (byte) 22));
+        this.c.addView(v61Var, nqh.f(48.0f, -1, 80, nm.M(12.0f), 0, nm.M(12.0f), nm.M(12.0f) + nm.n));
+        a();
     }
 
-    @Override // android.view.View
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.Q1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = an.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
-        }
+    @Override // rq2
+    public final float b() {
+        return qkh.a(this.r.k1.e) * super.b();
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.Q1) {
-            case 1:
-                super.invalidate();
-                this.S1.I[this.R1 - 1].invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.S1.I;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.R1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        an.J3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (isFocused()) {
-                    an.J3(this);
-                    return super.onTouchEvent(motionEvent);
-                }
-                requestFocus();
-                return false;
-        }
+    @Override // rq2
+    public final void c() {
+        super.c();
+        this.r.w1.setTranslationY(Math.max(nm.M(8.0f) + nm.m, b() + nm.M(4.0f)));
     }
 }

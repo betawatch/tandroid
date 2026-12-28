@@ -1,43 +1,99 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ief implements Runnable {
-    public static final ek0 c = new ek0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final okb b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ief implements lp5 {
+    public final ViewGroup c;
+    public final aj5 d;
+    public final ViewGroup e;
+    public boolean h;
+    public final RectF a = new RectF();
+    public final PointF b = new PointF();
+    public final RectF f = new RectF();
 
-    public ief(String str) {
-        t2h.f(str);
-        this.a = str;
-        this.b = new okb(null, (byte) 0);
+    public ief(ViewGroup viewGroup, ViewGroup viewGroup2, aj5 aj5Var) {
+        this.c = viewGroup;
+        this.d = aj5Var;
+        this.e = viewGroup2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ek0 ek0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(ek0Var.b, ek0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            ek0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(ek0Var.b, ek0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(ek0Var.b, ek0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // lp5
+    public final void a(wmb wmbVar, RectF rectF) {
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (!wff.b(viewGroup, viewGroup2, pointF)) {
+            wmbVar.b = true;
+            return;
         }
-        this.b.a(status);
+        if (!(viewGroup instanceof lp5) || this.h) {
+            wmbVar.b = true;
+            return;
+        }
+        wmbVar.c(pointF.x);
+        wmbVar.c(pointF.y);
+        RectF rectF2 = this.f;
+        rectF2.set(rectF);
+        rectF.offset(-pointF.x, -pointF.y);
+        ((lp5) viewGroup).a(wmbVar, rectF);
+        rectF.set(rectF2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // lp5
+    public final void e(Canvas canvas, RectF rectF) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (wff.b(viewGroup, viewGroup2, pointF)) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(pointF.x, pointF.y);
+            if (!(viewGroup instanceof lp5) || this.h) {
+                for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                    View childAt = viewGroup.getChildAt(i);
+                    RectF rectF2 = this.a;
+                    if (wff.c(childAt, viewGroup2, rectF2) && rectF2.intersect(rectF)) {
+                        aj5 aj5Var = this.d;
+                        byte b = aj5Var.a;
+                        Object obj = aj5Var.b;
+                        switch (b) {
+                            case 0:
+                                ((kf9) obj).drawChild(canvas, childAt, uptimeMillis);
+                                break;
+                            case 1:
+                                ProfileActivity profileActivity = (ProfileActivity) obj;
+                                RectF rectF3 = ProfileActivity.o7;
+                                if (childAt != profileActivity.R) {
+                                    profileActivity.a.drawChild(canvas, childAt, uptimeMillis);
+                                    break;
+                                } else {
+                                    break;
+                                }
+                            default:
+                                ((hue) obj).drawChild(canvas, childAt, uptimeMillis);
+                                break;
+                        }
+                    }
+                }
+            } else {
+                RectF rectF4 = this.f;
+                rectF4.set(rectF);
+                rectF.offset(-pointF.x, -pointF.y);
+                ((lp5) viewGroup).e(canvas, rectF);
+                rectF.set(rectF4);
+            }
+            canvas.restore();
+        }
     }
 }

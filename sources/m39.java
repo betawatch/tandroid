@@ -1,783 +1,373 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Locale;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class m39 extends on9 {
-    public final Context c;
-    public final /* synthetic */ PrivacyControlActivity d;
+public class m39 extends View {
+    public final l61 H;
+    public int I;
+    public boolean J;
+    public float K;
+    public int L;
+    public boolean M;
+    public RadialGradient N;
+    public float O;
+    public final Paint P;
+    public final Matrix Q;
+    public in0 R;
+    public float S;
+    public float T;
+    public final PorterDuffColorFilter a;
+    public final PorterDuffColorFilter b;
+    public qfe c;
+    public qfe d;
+    public m39 e;
+    public m39 f;
+    public final Paint h;
+    public final Paint n;
+    private final Path r;
+    public final Drawable s;
+    public final RectF w;
+    public final Paint x;
+    private final Path y;
 
-    public m39(PrivacyControlActivity privacyControlActivity, Context context) {
-        this.d = privacyControlActivity;
-        this.c = context;
+    public m39(Context context) {
+        super(context);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.a = new PorterDuffColorFilter(-1, mode);
+        this.b = new PorterDuffColorFilter(-16777216, mode);
+        this.h = new Paint();
+        Paint paint = new Paint();
+        this.n = paint;
+        Path path = new Path();
+        this.r = path;
+        this.w = new RectF();
+        this.x = new Paint(1);
+        this.y = new Path();
+        this.H = new l61(this);
+        this.I = -1;
+        this.P = new Paint(1);
+        this.Q = new Matrix();
+        this.s = h50.e(context, R.drawable.files_music);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        path.moveTo(0.0f, -nm.O(3.33f));
+        path.lineTo(nm.O(3.16f), 0.0f);
+        path.lineTo(0.0f, nm.O(3.33f));
+        setColor(null);
+        e("Author", " - Title");
     }
 
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int b = qo9Var.b();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (b == privacyControlActivity.g0) {
-            i7 = ((e) privacyControlActivity).currentAccount;
-            if (!a03.r(i7).t(3)) {
-                return true;
-            }
+    public final void a() {
+        boolean z = this.K < 0.8f && nm.B(this.L) > 0.72f;
+        this.I = z ? -16777216 : -1;
+        this.s.setColorFilter(z ? this.b : this.a);
+        this.h.setColor(this.I);
+        this.n.setColor(aje.q1(0.85f, this.I));
+        invalidate();
+    }
+
+    public void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        int M = nm.M(13.0f);
+        int i = (int) height;
+        int i2 = M / 2;
+        int i3 = i - i2;
+        int i4 = i + i2;
+        Drawable drawable = this.s;
+        drawable.setBounds(0, i3, M, i4);
+        drawable.draw(canvas);
+        canvas.translate(nm.M(16.6f), 0.0f);
+        this.c.c(0.0f, height, f, this.I, canvas);
+        canvas.translate(this.c.j(), 0.0f);
+        this.d.c(0.0f, height, f * 0.85f, this.I, canvas);
+        canvas.translate(this.d.j(), 0.0f);
+        float O = nm.O(1.16f);
+        Paint paint = this.n;
+        paint.setStrokeWidth(O);
+        canvas.translate(nm.O(4.8f), height);
+        canvas.drawPath(this.r, paint);
+    }
+
+    public float c(float f) {
+        float max = Math.max(0.0f, ((f - nm.M(16.0f)) - nm.M(16.6f)) - nm.M(8.0f));
+        qfe qfeVar = this.c;
+        qfeVar.p = max / 2.0f;
+        this.d.p = Math.max(0.0f, max - qfeVar.j());
+        return this.d.j() + this.c.j() + nm.M(16.6f) + nm.M(8.0f);
+    }
+
+    public final void d(int i, boolean z) {
+        m39 m39Var = this.e;
+        if (m39Var != null) {
+            m39Var.d(i, z);
         }
-        i = privacyControlActivity.currentPhotoForRestRow;
-        if (b == i || b == privacyControlActivity.e0) {
-            return true;
+        if (this.L == i && this.M == z) {
+            return;
         }
-        i2 = privacyControlActivity.photoForRestRow;
-        if (b == i2) {
-            return true;
-        }
-        i3 = privacyControlActivity.readRow;
-        if (b == i3) {
-            return true;
-        }
-        i4 = privacyControlActivity.showGiftIconRow;
-        if (b == i4 || b == privacyControlActivity.j0 || b == privacyControlActivity.s0 || b == privacyControlActivity.t0 || b == privacyControlActivity.u0 || b == privacyControlActivity.r0 || b == privacyControlActivity.q0) {
-            return true;
-        }
-        if (privacyControlActivity.H == 12 && privacyControlActivity.G0()) {
+        this.L = i;
+        this.M = z;
+        this.N = null;
+        this.x.setColor(i);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (Utilities.l(this.T / nm.M(21.0f)) <= 0.0f) {
             return false;
         }
-        i5 = privacyControlActivity.nobodyRow;
-        if (b == i5 || b == privacyControlActivity.T || b == privacyControlActivity.l0) {
-            return true;
+        int action = motionEvent.getAction();
+        RectF rectF = this.w;
+        l61 l61Var = this.H;
+        if (action == 0) {
+            l61Var.c(rectF.contains(motionEvent.getX(), motionEvent.getY()));
+        } else if (motionEvent.getAction() == 2 && l61Var.i) {
+            if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                l61Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 3) {
+            l61Var.c(false);
+        } else if (motionEvent.getAction() == 1) {
+            if (l61Var.i) {
+                performClick();
+            }
+            l61Var.c(false);
         }
-        i6 = privacyControlActivity.everybodyRow;
-        return b == i6 || b == privacyControlActivity.Y || b == privacyControlActivity.X;
+        return l61Var.i;
     }
 
-    public final int E(ArrayList arrayList) {
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            long longValue = ((Long) arrayList.get(i2)).longValue();
-            if (longValue > 0) {
-                i++;
+    public final void e(String str, String str2) {
+        this.c = new qfe(str, 11.0f, nm.o());
+        this.d = new qfe(str2, 11.0f, null);
+        setContentDescription(ki6.M0(2131754794, null) + " " + ((Object) str) + " — " + ((Object) str2));
+    }
+
+    public final void f(float f, float f2) {
+        m39 m39Var = this.e;
+        if (m39Var != null) {
+            m39Var.f(f, f2);
+        }
+        this.T = f2;
+        setTranslationY(f - nm.M(12.0f));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float c;
+        float width;
+        if (this.c == null || this.d == null) {
+            return;
+        }
+        float l = Utilities.l(this.T / nm.M(21.0f));
+        float a = this.H.a(0.02f);
+        if (l <= 0.0f) {
+            in0 in0Var = this.R;
+            if (in0Var != null) {
+                in0Var.setAlpha(0);
+                return;
+            }
+            return;
+        }
+        int width2 = getWidth() - (nm.M(12.0f) << 1);
+        m39 m39Var = this.e;
+        if (m39Var == null) {
+            m39Var = this.f;
+        }
+        if (m39Var == null || m39Var.getVisibility() != 0) {
+            c = c(width2) + nm.M(16.0f);
+            width = (getWidth() - c) / 2.0f;
+        } else {
+            m39 m39Var2 = this.f;
+            if (m39Var2 == null) {
+                m39Var2 = this;
+            }
+            m39 m39Var3 = this.e;
+            if (m39Var3 == null) {
+                m39Var3 = this;
+            }
+            float f = width2;
+            c = m39Var3.c(f / 2.0f) + nm.M(16.0f);
+            float c2 = m39Var2.c(Math.max(0.0f, (f - c) - nm.M(6.0f))) + nm.M(16.0f);
+            width = (((getWidth() - c2) - nm.M(6.0f)) - c) / 2.0f;
+            if (this.f != null) {
+                width += c2 + nm.M(6.0f);
             } else {
-                TLRPC.Chat O0 = this.d.getMessagesController().O0(Long.valueOf(-longValue));
-                if (O0 != null) {
-                    i += O0.participants_count;
-                }
+                c = c2;
             }
         }
-        return i;
+        RectF rectF = this.w;
+        rectF.set(width, nm.M(10.0f), c + width, (nm.M(17.0f) * l) + nm.M(10.0f));
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), getHeight() / 2.0f);
+        if (this.R != null) {
+            float height = rectF.height() / 2.0f;
+            if (this.S != height) {
+                this.S = height;
+                this.R.s(height);
+            }
+            this.R.setBounds((int) rectF.left, (int) rectF.top, (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
+            this.R.setAlpha((int) (255.0f * l));
+            this.R.draw(canvas);
+        } else {
+            float f2 = this.M ? 0.1f : 1.0f;
+            Paint paint = this.x;
+            paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            int alpha = paint.getAlpha();
+            paint.setAlpha((int) (alpha * l * f2));
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+            paint.setAlpha(alpha);
+            if (this.M && this.L != 0) {
+                RadialGradient radialGradient = this.N;
+                Paint paint2 = this.P;
+                if (radialGradient == null || this.O != rectF.width()) {
+                    this.O = rectF.width();
+                    RadialGradient radialGradient2 = new RadialGradient(rectF.width() / 2.0f, nm.M(17.0f) / 2.0f, rectF.width() * 0.65f, aje.q1(0.8f, this.L), this.L, Shader.TileMode.CLAMP);
+                    this.N = radialGradient2;
+                    paint2.setShader(radialGradient2);
+                }
+                float f3 = rectF.left;
+                float f4 = rectF.top;
+                Matrix matrix = this.Q;
+                matrix.setTranslate(f3, f4);
+                this.N.setLocalMatrix(matrix);
+                paint2.setAlpha((int) (255.0f * l));
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+            }
+        }
+        this.y.rewind();
+        this.y.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.y);
+        canvas.translate(rectF.left + nm.M(8.0f), 0.0f);
+        b(canvas, l);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // un9
-    public final int b() {
-        return this.d.w0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(37.0f), TLObject.FLAG_30));
     }
 
-    @Override // un9
-    public final int d(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (i == privacyControlActivity.X || i == privacyControlActivity.Y || i == privacyControlActivity.g0 || i == privacyControlActivity.j0) {
-            return 0;
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        m39 m39Var = this.e;
+        if (m39Var != null) {
+            m39Var.setAlpha(f);
         }
-        if (i == privacyControlActivity.Z || i == privacyControlActivity.U || i == privacyControlActivity.V || i == privacyControlActivity.o0 || i == privacyControlActivity.h0 || i == privacyControlActivity.e0 || i == privacyControlActivity.i0 || i == privacyControlActivity.k0) {
-            return 1;
-        }
-        i2 = privacyControlActivity.setBirthdayRow;
-        if (i == i2 || i == privacyControlActivity.p0 || i == privacyControlActivity.v0) {
-            return 1;
-        }
-        if (i == privacyControlActivity.S || i == privacyControlActivity.m0 || i == privacyControlActivity.W || i == privacyControlActivity.f0 || i == privacyControlActivity.a0) {
-            return 2;
-        }
-        i3 = privacyControlActivity.giftTypesHeaderRow;
-        if (i == i3) {
-            return 2;
-        }
-        i4 = privacyControlActivity.everybodyRow;
-        if (i == i4 || i == privacyControlActivity.T) {
-            return 3;
-        }
-        i5 = privacyControlActivity.nobodyRow;
-        if (i == i5 || i == privacyControlActivity.l0 || i == privacyControlActivity.b0 || i == privacyControlActivity.c0) {
-            return 3;
-        }
-        if (i == privacyControlActivity.R) {
-            return 4;
-        }
-        if (i == privacyControlActivity.d0) {
-            return 5;
-        }
-        i6 = privacyControlActivity.photoForRestRow;
-        if (i == i6) {
-            return 6;
-        }
-        i7 = privacyControlActivity.currentPhotoForRestRow;
-        if (i == i7) {
-            return 7;
-        }
-        i8 = privacyControlActivity.readRow;
-        if (i == i8) {
-            return 8;
-        }
-        i9 = privacyControlActivity.showGiftIconRow;
-        if (i == i9 || i == privacyControlActivity.s0 || i == privacyControlActivity.t0 || i == privacyControlActivity.u0 || i == privacyControlActivity.q0 || i == privacyControlActivity.r0) {
-            return 8;
-        }
-        i10 = privacyControlActivity.priceRow;
-        if (i == i10) {
-            return 9;
-        }
-        return i == privacyControlActivity.n0 ? 10 : 0;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:153:0x0237, code lost:
+    public void setColor(xi7 xi7Var) {
+        this.J = xi7Var != null;
+        m39 m39Var = this.e;
+        if (m39Var != null) {
+            m39Var.setColor(xi7Var);
+        }
+        invalidate();
+    }
+
+    public void setGlassFactory(kn0 kn0Var) {
+        m39 m39Var = this.e;
+        if (m39Var != null) {
+            m39Var.setGlassFactory(kn0Var);
+        }
+        this.R = kn0Var != null ? kn0Var.c(this, d19.p, false) : null;
+        this.S = 0.0f;
+        invalidate();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0054, code lost:
     
-        if (r16.d.getUserConfig().p() == false) goto L112;
+        if (android.text.TextUtils.isEmpty(r0) != false) goto L27;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:186:0x031d, code lost:
-    
-        if (r16.d.getUserConfig().p() == false) goto L166;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0254  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x0276  */
-    /* JADX WARN: Removed duplicated region for block: B:171:0x033a  */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x034e  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0367  */
-    /* JADX WARN: Removed duplicated region for block: B:88:? A[RETURN, SYNTHETIC] */
-    @Override // un9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(qo9 qo9Var, int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15 = qo9Var.f;
-        final byte b = 1;
-        r14 = 0;
-        int i16 = 0;
-        r14 = 0;
-        int i17 = 0;
-        r14 = 0;
-        int i18 = 0;
-        r14 = 0;
-        int i19 = 0;
-        r14 = 0;
-        int i20 = 0;
-        if (i15 == 0) {
-            wod wodVar = (wod) qo9Var.a;
-            hrd.X(wodVar.getTextView(), fqd.A6, this.d.getResourceProvider());
-            PrivacyControlActivity privacyControlActivity = this.d;
-            if (i == privacyControlActivity.X) {
-                String G = privacyControlActivity.L.size() != 0 ? oo6.G(E(this.d.L), "Users", new Object[0]) : oo6.M0(2131751084, null);
-                PrivacyControlActivity privacyControlActivity2 = this.d;
-                if (privacyControlActivity2.I[privacyControlActivity2.N == 2 ? (char) 0 : (char) 1]) {
-                    ArrayList arrayList = privacyControlActivity2.L;
-                    G = (arrayList == null || arrayList.isEmpty()) ? oo6.a0(null, null, 2131746346, new Object[0]) : oo6.a0(null, null, 2131746345, G);
-                }
-                PrivacyControlActivity privacyControlActivity3 = this.d;
-                if (privacyControlActivity3.H != 10) {
-                    boolean[] zArr = privacyControlActivity3.J;
-                    byte b2 = privacyControlActivity3.N;
-                    if (zArr[b2] && b2 != 0) {
-                        ArrayList arrayList2 = privacyControlActivity3.L;
-                        G = (arrayList2 == null || arrayList2.isEmpty()) ? oo6.a0(null, null, 2131746333, new Object[0]) : oo6.a0(null, null, 2131746332, G);
-                    }
-                }
-                int i21 = this.d.H;
-                if (i21 == 10) {
-                    wodVar.c(oo6.M0(2131746315, null), G, false, false);
-                } else if (i21 == 0 || i21 == 4 || i21 == 9 || i21 == 14) {
-                    wodVar.c(oo6.M0(2131754221, null), G, false, this.d.Y != -1);
-                } else {
-                    wodVar.c(oo6.M0(2131754222, null), G, false, this.d.Y != -1);
-                }
-                if (this.d.H == 12) {
-                    wodVar.setEnabled(!r0.G0());
-                    return;
-                }
-                return;
-            }
-            if (i != privacyControlActivity.Y) {
-                if (i == privacyControlActivity.g0) {
-                    i2 = ((e) privacyControlActivity).currentAccount;
-                    wodVar.c(oo6.M0(2131746365, null), a03.r(i2).t(3) ? oo6.M0(2131748418, null) : PrivacySettingsActivity.I0(this.d.getAccountInstance(), 3), false, false);
-                    return;
-                } else {
-                    if (i == privacyControlActivity.j0) {
-                        wodVar.b(oo6.M0(privacyControlActivity.getUserConfig().p() ? 2131746379 : 2131746380, null), false);
-                        hrd.X(wodVar.getTextView(), fqd.h6, this.d.getResourceProvider());
-                        return;
-                    }
-                    return;
+    public void setMusicDocument(TLRPC.Document document) {
+        String str;
+        String str2;
+        int i = 0;
+        if (document != null) {
+            for (int i2 = 0; i2 < document.attributes.size(); i2++) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && !documentAttribute.voice) {
+                    str = documentAttribute.performer;
+                    break;
                 }
             }
-            String G2 = privacyControlActivity.M.size() != 0 ? oo6.G(E(this.d.M), "Users", new Object[0]) : oo6.M0(2131751084, null);
-            PrivacyControlActivity privacyControlActivity4 = this.d;
-            boolean[] zArr2 = privacyControlActivity4.J;
-            byte b3 = privacyControlActivity4.N;
-            if (zArr2[b3] && b3 == 0) {
-                ArrayList arrayList3 = privacyControlActivity4.M;
-                G2 = (arrayList3 == null || arrayList3.isEmpty()) ? oo6.a0(null, null, 2131746333, new Object[0]) : oo6.a0(null, null, 2131746332, G2);
-            }
-            int i22 = this.d.H;
-            if (i22 == 0 || i22 == 4 || i22 == 9 || i22 == 14) {
-                wodVar.c(oo6.M0(2131747925, null), G2, false, false);
-            } else {
-                wodVar.c(oo6.M0(2131747926, null), G2, false, false);
-            }
-            if (this.d.H == 12) {
-                wodVar.setEnabled(!r0.G0());
-                return;
-            }
-            return;
         }
-        if (i15 == 1) {
-            ond ondVar = (ond) qo9Var.a;
-            PrivacyControlActivity privacyControlActivity5 = this.d;
-            if (i == privacyControlActivity5.V) {
-                ondVar.setText(oo6.M0(2131746316, null));
-            } else {
-                if (i == privacyControlActivity5.U) {
-                    int i23 = privacyControlActivity5.H;
-                    if (i23 == 10) {
-                        String M0 = oo6.M0(2131746374, null);
-                        final byte b4 = r14 ? (byte) 1 : (byte) 0;
-                        ondVar.setText(an.S2(M0, -1, 0, new Runnable(this) { // from class: j39
-                            public final /* synthetic */ m39 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b5 = b4;
-                                m39 m39Var = this.b;
-                                switch (b5) {
-                                    case 0:
-                                        m39Var.d.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                                        break;
-                                    default:
-                                        PrivacyControlActivity privacyControlActivity6 = m39Var.d;
-                                        privacyControlActivity6.showDialog((d01) dl.l(privacyControlActivity6.getParentActivity(), oo6.M0(2131751161, null), oo6.M0(2131751166, null), null, new k39(m39Var, (byte) 1), null, false, false, privacyControlActivity6.getResourceProvider()).b);
-                                        break;
-                                }
-                            }
-                        }, null));
-                    } else if (i23 == 8) {
-                        ondVar.setText(oo6.M0(2131746323, null));
-                    }
-                }
-                i3 = privacyControlActivity5.setBirthdayRow;
-                if (i == i3) {
-                    ondVar.setText(an.I2(an.S2(oo6.M0(2131746423, null), -1, 0, new Runnable(this) { // from class: j39
-                        public final /* synthetic */ m39 b;
-
-                        {
-                            this.b = this;
+        str = null;
+        if (document != null) {
+            while (true) {
+                if (i < document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = document.attributes.get(i);
+                    if (documentAttribute2 instanceof TLRPC.TL_documentAttributeAudio) {
+                        str2 = documentAttribute2.title;
+                        if (str2 == null || str2.length() == 0) {
+                            str2 = og4.D(document);
                         }
-
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b5 = b;
-                            m39 m39Var = this.b;
-                            switch (b5) {
-                                case 0:
-                                    m39Var.d.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                                    break;
-                                default:
-                                    PrivacyControlActivity privacyControlActivity6 = m39Var.d;
-                                    privacyControlActivity6.showDialog((d01) dl.l(privacyControlActivity6.getParentActivity(), oo6.M0(2131751161, null), oo6.M0(2131751166, null), null, new k39(m39Var, (byte) 1), null, false, false, privacyControlActivity6.getResourceProvider()).b);
-                                    break;
-                            }
-                        }
-                    }, null), true));
-                } else {
-                    PrivacyControlActivity privacyControlActivity6 = this.d;
-                    if (i == privacyControlActivity6.U) {
-                        int i24 = privacyControlActivity6.H;
-                        if (i24 == 6) {
-                            if (privacyControlActivity6.N == 1 && privacyControlActivity6.O == 1) {
-                                ondVar.setText(oo6.M0(2131746353, null));
-                            } else {
-                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                                Locale locale = Locale.ENGLISH;
-                                String concat = "https://t.me/+".concat(this.d.getUserConfig().d());
-                                SpannableString spannableString = new SpannableString(concat);
-                                spannableString.setSpan(new q1((Object) this, (Object) concat, (byte) 7), 0, concat.length(), 33);
-                                spannableStringBuilder.append((CharSequence) oo6.M0(2131746355, null)).append((CharSequence) "\n\n").append((CharSequence) oo6.M0(2131746352, null)).append((CharSequence) "\n").append((CharSequence) spannableString);
-                                ondVar.setText(spannableStringBuilder);
-                            }
-                        } else if (i24 == 5) {
-                            ondVar.setText(oo6.M0(2131746400, null));
-                        } else if (i24 == 4) {
-                            ondVar.setText(oo6.M0(2131746342, null));
-                        } else if (i24 == 9) {
-                            ondVar.setText(oo6.M0(2131746431, null));
-                        } else if (i24 == 14) {
-                            ondVar.setText(oo6.M0(2131746368, null));
-                        } else if (i24 == 11) {
-                            ondVar.setText(oo6.M0(2131746425, null));
-                        } else if (i24 == 12) {
-                            ondVar.setText(oo6.M0(2131746394, null));
-                        } else if (i24 == 3) {
-                            ondVar.setText(oo6.M0(2131746414, null));
-                        } else if (i24 == 2) {
-                            ondVar.setText(oo6.M0(2131742225, null));
-                        } else if (i24 == 1) {
-                            ondVar.setText(oo6.M0(2131742227, null));
-                        } else {
-                            ondVar.setText(oo6.M0(2131751608, null));
-                        }
-                    } else if (i == privacyControlActivity6.Z) {
-                        int i25 = privacyControlActivity6.H;
-                        if (i25 == 6) {
-                            ondVar.setText(oo6.M0(2131746354, null));
-                        } else if (i25 == 5) {
-                            ondVar.setText(oo6.M0(2131746399, null));
-                        } else if (i25 == 4) {
-                            byte b5 = privacyControlActivity6.N;
-                            if (b5 == 2) {
-                                ondVar.setText(an.X2(oo6.M0(2131746339, null)));
-                            } else if (b5 == 0) {
-                                ondVar.setText(an.X2(oo6.M0(2131746341, null)));
-                            } else {
-                                ondVar.setText(oo6.M0(2131746340, null));
-                            }
-                        } else if (i25 == 3) {
-                            ondVar.setText(oo6.M0(2131751606, null));
-                        } else if (i25 == 9) {
-                            ondVar.setText(oo6.M0(2131746432, null));
-                        } else if (i25 == 14) {
-                            ondVar.setText(oo6.M0(2131746369, null));
-                        } else if (i25 == 11) {
-                            ondVar.setText(oo6.M0(2131746424, null));
-                        } else if (i25 == 2) {
-                            ondVar.setText(oo6.M0(2131751609, null));
-                        } else if (i25 == 1) {
-                            ondVar.setText(oo6.M0(2131751604, null));
-                        } else if (i25 == 12) {
-                            ondVar.setText(oo6.M0(2131751605, null));
-                        } else if (i25 == 8) {
-                            ondVar.setText(oo6.M0(2131746322, null));
-                        } else if (i25 == 10) {
-                            ondVar.setText(oo6.M0(2131746313, null));
-                        } else {
-                            ondVar.setText(oo6.M0(2131751603, null));
-                        }
-                    } else if (i == privacyControlActivity6.e0) {
-                        ondVar.setText(oo6.M0(2131746831, null));
-                    } else if (i == privacyControlActivity6.i0) {
-                        ondVar.setText(oo6.M0(2131748954, null));
-                    } else if (i == privacyControlActivity6.k0) {
-                        ondVar.setText(oo6.M0(privacyControlActivity6.getUserConfig().p() ? 2131746377 : 2131746378, null));
-                    } else if (i == privacyControlActivity6.o0) {
-                        float f = privacyControlActivity6.getMessagesController().r4.Y1.f() / 1000.0f;
-                        PrivacyControlActivity privacyControlActivity7 = this.d;
-                        ondVar.setText(oo6.a0(null, null, 2131746311, fc.R0(this.d.getMessagesController().r4.Y1.f()), String.valueOf(((int) (((privacyControlActivity7.Q * f) / 1000.0d) * privacyControlActivity7.getMessagesController().r4.I3.i)) / 100.0d)));
-                    } else if (i == privacyControlActivity6.p0) {
-                        SpannableString spannableString2 = new SpannableString("g");
-                        gr2 gr2Var = new gr2(R.drawable.msg_input_gift, 0);
-                        gr2Var.L = 0.583f;
-                        gr2Var.M = 0.583f;
-                        spannableString2.setSpan(gr2Var, 0, 1, 33);
-                        ondVar.setText(oo6.V(null, null, 2131746392, spannableString2));
-                    } else if (i == privacyControlActivity6.v0) {
-                        ondVar.setText(oo6.M0(2131746388, null));
-                    }
-                }
-            }
-            hrd.h(fqd.U6, null, ondVar);
-            return;
-        }
-        if (i15 == 2) {
-            mr5 mr5Var = (mr5) qo9Var.a;
-            PrivacyControlActivity privacyControlActivity8 = this.d;
-            if (i != privacyControlActivity8.S) {
-                if (i == privacyControlActivity8.W) {
-                    if (privacyControlActivity8.H == 10) {
-                        mr5Var.setText(oo6.M0(2131746314, null));
-                        return;
                     } else {
-                        mr5Var.setText(oo6.M0(2131754424, null));
-                        return;
+                        i++;
                     }
-                }
-                if (i == privacyControlActivity8.f0) {
-                    mr5Var.setText(oo6.M0(2131746364, null));
-                    return;
-                }
-                if (i == privacyControlActivity8.a0) {
-                    mr5Var.setText(oo6.M0(2131746350, null));
-                    return;
-                }
-                if (i == privacyControlActivity8.m0) {
-                    mr5Var.setText(oo6.M0(2131746312, null));
-                    return;
-                }
-                i4 = privacyControlActivity8.giftTypesHeaderRow;
-                if (i == i4) {
-                    mr5Var.setText(oo6.M0(2131746389, null));
-                    return;
-                }
-                return;
-            }
-            int i26 = privacyControlActivity8.H;
-            if (i26 == 6) {
-                mr5Var.setText(oo6.M0(2131746351, null));
-                return;
-            }
-            if (i26 == 5) {
-                mr5Var.setText(oo6.M0(2131746396, null));
-                return;
-            }
-            if (i26 == 4) {
-                mr5Var.setText(oo6.M0(2131746338, null));
-                return;
-            }
-            if (i26 == 9) {
-                mr5Var.setText(oo6.M0(2131746430, null));
-                return;
-            }
-            if (i26 == 14) {
-                mr5Var.setText(oo6.M0(2131746367, null));
-                return;
-            }
-            if (i26 == 3) {
-                mr5Var.setText(oo6.M0(2131747319, null));
-                return;
-            }
-            if (i26 == 2) {
-                mr5Var.setText(oo6.M0(2131742226, null));
-                return;
-            }
-            if (i26 == 1) {
-                mr5Var.setText(oo6.M0(2131742228, null));
-                return;
-            }
-            if (i26 == 8) {
-                mr5Var.setText(oo6.M0(2131746320, null));
-                return;
-            }
-            if (i26 == 10) {
-                mr5Var.setText(oo6.M0(2131746373, null));
-                return;
-            }
-            if (i26 == 11) {
-                mr5Var.setText(oo6.M0(2131746420, null));
-                return;
-            } else if (i26 == 12) {
-                mr5Var.setText(oo6.M0(2131746391, null));
-                return;
-            } else {
-                mr5Var.setText(oo6.M0(2131748651, null));
-                return;
-            }
-        }
-        if (i15 != 3) {
-            if (i15 != 8) {
-                if (i15 == 9) {
-                    h5b h5bVar = (h5b) qo9Var.a;
-                    i14 = this.d.priceRow;
-                    if (i == i14) {
-                        int[] a = h5b.a(new int[]{1, 10, 50, 100, q28.d3, q28.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, (int) this.d.getMessagesController().r4.X1.f());
-                        yb8 yb8Var = new yb8(this, (byte) 19);
-                        g5b g5bVar = new g5b();
-                        g5bVar.c = a;
-                        g5bVar.d = (byte) 20;
-                        g5bVar.e = yb8Var;
-                        PrivacyControlActivity privacyControlActivity9 = this.d;
-                        h5bVar.d((int) Utilities.k(privacyControlActivity9.Q, privacyControlActivity9.getMessagesController().r4.X1.f(), 1L), g5bVar, new k39(this, r14 ? (byte) 1 : (byte) 0));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            cnd cndVar = (cnd) qo9Var.a;
-            cndVar.setCheckBoxIcon(0);
-            i12 = this.d.readRow;
-            if (i == i12) {
-                cndVar.f(oo6.M0(2131748955, null), this.d.G0, false);
-                return;
-            }
-            i13 = this.d.showGiftIconRow;
-            if (i == i13) {
-                cndVar.f(oo6.M0(2131746393, null), this.d.I0, false);
-                return;
-            }
-            PrivacyControlActivity privacyControlActivity10 = this.d;
-            if (i == privacyControlActivity10.q0) {
-                cndVar.f(oo6.M0(2131746384, null), this.d.K0, true);
-                if (!this.d.getUserConfig().p() && this.d.K0) {
-                    i16 = R.drawable.permission_locked;
-                }
-                cndVar.setCheckBoxIcon(i16);
-                return;
-            }
-            if (i == privacyControlActivity10.r0) {
-                cndVar.f(oo6.M0(2131746387, null), this.d.M0, true);
-                if (!this.d.getUserConfig().p() && this.d.M0) {
-                    i17 = R.drawable.permission_locked;
-                }
-                cndVar.setCheckBoxIcon(i17);
-                return;
-            }
-            if (i == privacyControlActivity10.s0) {
-                cndVar.f(oo6.M0(2131746385, null), this.d.O0, true);
-                if (!this.d.getUserConfig().p() && this.d.O0) {
-                    i18 = R.drawable.permission_locked;
-                }
-                cndVar.setCheckBoxIcon(i18);
-                return;
-            }
-            if (i == privacyControlActivity10.t0) {
-                cndVar.f(oo6.M0(2131746390, null), this.d.Q0, true);
-                if (!this.d.getUserConfig().p() && this.d.Q0) {
-                    i19 = R.drawable.permission_locked;
-                }
-                cndVar.setCheckBoxIcon(i19);
-                return;
-            }
-            if (i == privacyControlActivity10.u0) {
-                cndVar.f(oo6.M0(2131746386, null), this.d.S0, false);
-                if (!this.d.getUserConfig().p() && this.d.S0) {
-                    i20 = R.drawable.permission_locked;
-                }
-                cndVar.setCheckBoxIcon(i20);
-                return;
-            }
-            return;
-        }
-        xi9 xi9Var = (xi9) qo9Var.a;
-        xi9Var.setRadioIcon(null);
-        i5 = this.d.everybodyRow;
-        if (i != i5) {
-            PrivacyControlActivity privacyControlActivity11 = this.d;
-            if (i != privacyControlActivity11.T) {
-                i11 = privacyControlActivity11.nobodyRow;
-                if (i != i11) {
-                    PrivacyControlActivity privacyControlActivity12 = this.d;
-                    if (i != privacyControlActivity12.l0) {
-                        if (i == privacyControlActivity12.c0) {
-                            xi9Var.c(oo6.M0(2131748668, null), this.d.O == 1, false);
-                        } else if (i == privacyControlActivity12.b0) {
-                            xi9Var.c(oo6.M0(2131748658, null), this.d.O == 0, true);
-                        }
-                        if (this.d.H != 12) {
-                            xi9Var.b(null, !r0.G0());
-                            return;
-                        }
-                        return;
-                    }
-                }
-            }
-        }
-        i6 = this.d.everybodyRow;
-        PrivacyControlActivity privacyControlActivity13 = this.d;
-        if (i == i6) {
-            if (privacyControlActivity13.H == 3) {
-                xi9Var.c(oo6.M0(2131747318, null), this.d.N == 0, true);
-            } else {
-                xi9Var.c(oo6.M0(2131748658, null), this.d.N == 0, true);
-            }
-        } else if (i == privacyControlActivity13.T) {
-            if (privacyControlActivity13.H != 8 || privacyControlActivity13.getUserConfig().p()) {
-                PrivacyControlActivity privacyControlActivity14 = this.d;
-                if (privacyControlActivity14.H == 10) {
-                    if (!privacyControlActivity14.getMessagesController().r4.D2.f) {
-                    }
-                }
-                i7 = this.d.H;
-                if (i7 != 3) {
-                    String M02 = oo6.M0(2131747323, null);
-                    PrivacyControlActivity privacyControlActivity15 = this.d;
-                    boolean z = privacyControlActivity15.N == 2;
-                    i10 = privacyControlActivity15.nobodyRow;
-                    xi9Var.c(M02, z, (i10 == -1 && this.d.l0 == -1) ? false : true);
-                } else if (i7 == 10) {
-                    String M03 = oo6.M0(2131746375, null);
-                    PrivacyControlActivity privacyControlActivity16 = this.d;
-                    boolean z2 = privacyControlActivity16.N == 2;
-                    i9 = privacyControlActivity16.nobodyRow;
-                    xi9Var.c(M03, z2, (i9 == -1 && this.d.l0 == -1) ? false : true);
                 } else {
-                    String M04 = oo6.M0(2131748668, null);
-                    PrivacyControlActivity privacyControlActivity17 = this.d;
-                    boolean z3 = privacyControlActivity17.N == 2;
-                    i8 = privacyControlActivity17.nobodyRow;
-                    xi9Var.c(M04, z3, (i8 == -1 && this.d.l0 == -1) ? false : true);
+                    str2 = og4.D(document);
                 }
             }
-            xi9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
-            i7 = this.d.H;
-            if (i7 != 3) {
+        }
+        str2 = null;
+        if (TextUtils.isEmpty(str)) {
+            if (TextUtils.isEmpty(str2)) {
+                str = ki6.M0(2131753854, null);
+                str2 = " - ".concat(ki6.M0(2131753853, null));
+            } else {
+                str = "";
             }
+        } else if (TextUtils.isEmpty(str2)) {
+            str2 = "";
         } else {
-            int i27 = privacyControlActivity13.l0;
-            int i28 = privacyControlActivity13.H;
-            if (i == i27) {
-                if (i28 == 10 && !privacyControlActivity13.getUserConfig().p()) {
-                    xi9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
-                }
-                xi9Var.c(oo6.M0(2131746317, null), this.d.N == 3, false);
-            } else {
-                if (i28 != 8 || privacyControlActivity13.getUserConfig().p()) {
-                    PrivacyControlActivity privacyControlActivity18 = this.d;
-                    if (privacyControlActivity18.H == 10) {
-                        if (!privacyControlActivity18.getMessagesController().r4.D2.f) {
-                        }
-                    }
-                    if (this.d.H != 3) {
-                        xi9Var.c(oo6.M0(2131747316, null), this.d.N == 1, false);
-                    } else {
-                        xi9Var.c(oo6.M0(2131748655, null), this.d.N == 1, false);
-                    }
-                }
-                xi9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
-                if (this.d.H != 3) {
-                }
-            }
+            str2 = " - " + ((Object) str2);
         }
-        if (this.d.H != 12) {
+        e(str, str2);
+    }
+
+    public void setParentExpanded(float f) {
+        m39 m39Var = this.e;
+        if (m39Var != null) {
+            m39Var.setParentExpanded(f);
+        }
+        if (this.K != f) {
+            this.K = f;
+            a();
+            invalidate();
         }
     }
 
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        int i3;
-        bqd bqdVar;
-        bqd bqdVar2;
-        bqd bqdVar3;
-        View view;
-        Context context = this.c;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        switch (i) {
-            case 0:
-                wod wodVar = new wod(context);
-                wodVar.setCanDisable(true);
-                view = wodVar;
-                break;
-            case 1:
-                view = new ond(context);
-                break;
-            case 2:
-                view = new mr5(context);
-                break;
-            case 3:
-                view = new xi9(context, null);
-                break;
-            case 4:
-                view = privacyControlActivity.d;
-                break;
-            case 5:
-            default:
-                view = new iua(context, (dd9) null);
-                break;
-            case 6:
-                ymd ymdVar = new ymd(privacyControlActivity.getParentActivity());
-                privacyControlActivity.z0 = ymdVar;
-                if (privacyControlActivity.C0 == null) {
-                    ymdVar.o(R.drawable.msg_addphoto, oo6.a0(null, null, 2131745073, new Object[0]), false);
-                } else {
-                    ymdVar.o(R.drawable.msg_addphoto, oo6.a0("UpdatePhotoForRest", null, 2131743266, new Object[0]), true);
-                }
-                privacyControlActivity.z0.setBackgroundDrawable(fqd.L0(false));
-                privacyControlActivity.z0.g(fqd.p6, fqd.o6);
-                privacyControlActivity.y0 = new qi9(R.raw.camera_outline, an.M(50.0f), an.M(50.0f), false, null);
-                privacyControlActivity.z0.e.setTranslationX(-an.M(8.0f));
-                privacyControlActivity.z0.e.setAnimation(privacyControlActivity.y0);
-                view = privacyControlActivity.z0;
-                break;
-            case 7:
-                privacyControlActivity.A0 = new vg0(privacyControlActivity.getParentActivity());
-                privacyControlActivity.B0 = new qy2(this, privacyControlActivity.getParentActivity());
-                TLRPC.PhotoSize photoSize = privacyControlActivity.C0;
-                if (photoSize != null) {
-                    TLRPC.Photo photo = privacyControlActivity.D0;
-                    vg0 vg0Var = privacyControlActivity.A0;
-                    if (photo != null) {
-                        mz5 i4 = mz5.i(photoSize, photo);
-                        i3 = ((e) privacyControlActivity).currentAccount;
-                        vg0Var.m(i4, "50_50", null, aee.h(i3).f());
-                    } else {
-                        mz5 e = mz5.e(photoSize.location);
-                        i2 = ((e) privacyControlActivity).currentAccount;
-                        vg0Var.m(e, "50_50", null, aee.h(i2).f());
-                    }
-                }
-                privacyControlActivity.B0.addView(privacyControlActivity.A0, hyg.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                privacyControlActivity.B0.k(oo6.M0(2131745853, null), false);
-                privacyControlActivity.B0.getImageView().setVisibility(0);
-                privacyControlActivity.B0.setBackgroundDrawable(fqd.L0(false));
-                qy2 qy2Var = privacyControlActivity.B0;
-                int i5 = fqd.j7;
-                qy2Var.g(i5, i5);
-                view = privacyControlActivity.B0;
-                break;
-            case 8:
-                bqdVar = ((e) privacyControlActivity).resourceProvider;
-                view = new cnd(context, bqdVar);
-                break;
-            case 9:
-                bqdVar2 = ((e) privacyControlActivity).resourceProvider;
-                view = new h5b(context, bqdVar2);
-                break;
-            case 10:
-                FrameLayout frameLayout = new FrameLayout(context);
-                bqdVar3 = ((e) privacyControlActivity).resourceProvider;
-                y71 y71Var = new y71(bqdVar3, context, true);
-                y71Var.setRoundRadius(24);
-                gr2 gr2Var = new gr2(R.drawable.msg_mini_lock3, 0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(oo6.M0(2131746318, null));
-                spannableStringBuilder.append((CharSequence) " l");
-                spannableStringBuilder.setSpan(gr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                y71Var.i(spannableStringBuilder, false, true);
-                y71Var.setOnClickListener(new py8(this, (byte) 6));
-                frameLayout.addView(y71Var, hyg.d(-1, 48.0f, q28.D1, 18.0f, 0.0f, 18.0f, 16.0f));
-                view = frameLayout;
-                break;
-        }
-        return new zm9(view);
+    public void setTrailingView(m39 m39Var) {
+        this.e = m39Var;
+        m39Var.f = this;
+        invalidate();
+        m39Var.invalidate();
     }
 }

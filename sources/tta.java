@@ -1,94 +1,186 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
+import android.content.Context;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class tta extends ImageSpan {
-    public static i5e b;
-    public final /* synthetic */ byte a = 1;
+public final class tta extends r7 {
+    public final sta F0;
+    public boolean G0;
+    public n7 H0;
+    public boolean I0;
+    public boolean J0;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public tta() {
-        super(r0, 0);
-        i5e i5eVar = b;
-        if (i5eVar == null) {
-            i5eVar = new i5e(fqd.i2);
-            b = i5eVar;
-        }
-        float textSize = fqd.i2.getTextSize() * 0.89f;
-        int i = (int) (0.02f * textSize);
-        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+    public tta(Context context, sta staVar, int i, int i2, boolean z, wie wieVar) {
+        super(context, null, i, i2, z, wieVar);
+        this.I0 = true;
+        this.J0 = true;
+        this.F0 = staVar;
+        setDelegate(new qta(staVar));
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = getDrawable();
-                canvas.save();
-                int i6 = paint.getFontMetricsInt().descent;
-                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
-                if (oo6.a0) {
-                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
+    @Override // r7
+    public final void F() {
+        n7 n7Var = this.H0;
+        if (n7Var != null) {
+            n7Var.k(getSearchField());
+        }
+    }
+
+    @Override // r7
+    public final void G(boolean z) {
+        this.F0.a.V(z, true);
+    }
+
+    @Override // r7
+    public final r7 K(n7 n7Var) {
+        this.H0 = n7Var;
+        return this;
+    }
+
+    @Override // r7
+    public final r7 M() {
+        N();
+        return this;
+    }
+
+    @Override // r7
+    public final r7 N() {
+        this.G0 = true;
+        this.F0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override // r7
+    public final void P(CharSequence charSequence, boolean z) {
+        this.F0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override // r7
+    public final boolean T(boolean z) {
+        mta mtaVar = this.F0.a;
+        if (!mtaVar.Q) {
+            return mtaVar.V(z, true);
+        }
+        mtaVar.y(z);
+        return false;
+    }
+
+    public final void X() {
+        if (this.I0) {
+            return;
+        }
+        super.setVisibility(8);
+    }
+
+    public final void Y(boolean z, boolean z2) {
+        boolean z3 = this.I0;
+        sta staVar = this.F0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                staVar.f = true;
+                staVar.requestLayout();
+                return;
+            } else {
+                if (!z || getVisibility() == 0) {
+                    return;
                 }
-                drawable.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                break;
+                super.setVisibility(0);
+                return;
+            }
         }
+        this.I0 = z;
+        if (z) {
+            setEnabled(this.J0);
+            super.setVisibility(0);
+        } else {
+            this.J0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !staVar.isLaidOut()) {
+                super.setVisibility(8);
+            }
+        }
+        if (!z2 || !staVar.a.O()) {
+            staVar.f = true;
+        }
+        staVar.requestLayout();
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                Rect bounds = getDrawable().getBounds();
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.descent;
-                    int i4 = fontMetricsInt2.ascent;
-                    int i5 = ((i3 - i4) / 2) + i4;
-                    int i6 = (bounds.bottom - bounds.top) / 2;
-                    int i7 = i5 - i6;
-                    fontMetricsInt.ascent = i7;
-                    fontMetricsInt.top = i7;
-                    int i8 = i5 + i6;
-                    fontMetricsInt.bottom = i8;
-                    fontMetricsInt.descent = i8;
-                }
-                return bounds.right;
-            default:
-                return getDrawable().getBounds().width();
-        }
+    public sta getParentMenu() {
+        return this.F0;
     }
 
-    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 1:
-                float textSize = textPaint.getTextSize() * 0.89f;
-                int i = (int) (0.02f * textSize);
-                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
-                super.updateDrawState(textPaint);
-                break;
-            default:
-                super.updateDrawState(textPaint);
-                break;
-        }
+    @Override // r7
+    public EditTextBoldCursor getSearchField() {
+        return this.F0.a.getSearchField();
     }
 
-    public /* synthetic */ tta(Drawable drawable) {
-        super(drawable);
+    public n7 getSearchListener() {
+        return this.H0;
+    }
+
+    @Override // r7
+    public vta getSubMenuOverlay() {
+        return this.F0.a.getMenuOverlay();
+    }
+
+    @Override // r7
+    public s87 getSubMenuOverlayHost() {
+        return this.F0.a;
+    }
+
+    @Override // r7
+    public final boolean j() {
+        sta staVar = this.F0;
+        return !staVar.b || staVar.a.N();
+    }
+
+    @Override // r7
+    public final void o() {
+        this.F0.a.setSearchFieldText("");
+    }
+
+    @Override // r7
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.F0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override // r7
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.F0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        sta staVar = this.F0;
+        if (staVar == null || i == 4) {
+            super.setVisibility(i);
+            return;
+        }
+        boolean z = false;
+        boolean z2 = i == 0;
+        mta mtaVar = staVar.a;
+        if (staVar.isLaidOut() && mtaVar.O() && (!staVar.b || (mtaVar.N() && mtaVar.getActionModeFactor() > 0.0f))) {
+            z = true;
+        }
+        Y(z2, z);
+    }
+
+    @Override // r7
+    public final boolean v() {
+        return this.G0;
+    }
+
+    @Override // r7
+    public final boolean w() {
+        return this.F0.a.Q;
+    }
+
+    @Override // r7
+    public final boolean x() {
+        return this.F0.a.Q;
     }
 }

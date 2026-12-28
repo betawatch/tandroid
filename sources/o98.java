@@ -1,43 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class o98 implements kd9 {
-    public static final ns7 c = new ns7(14);
-    public static final fv2 d = new fv2(6);
-    public vj3 a;
-    public volatile kd9 b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public o98(ns7 ns7Var, kd9 kd9Var) {
-        this.a = ns7Var;
-        this.b = kd9Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class o98 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ q98 b;
+
+    public o98(q98 q98Var, int i) {
+        this.b = q98Var;
+        this.a = i;
     }
 
-    public final void a(vj3 vj3Var) {
-        kd9 kd9Var;
-        kd9 kd9Var2;
-        kd9 kd9Var3 = this.b;
-        fv2 fv2Var = d;
-        if (kd9Var3 != fv2Var) {
-            vj3Var.g(kd9Var3);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        q98 q98Var = this.b;
+        if (q98Var.L || (length = editable.length()) < 1) {
             return;
         }
-        synchronized (this) {
-            kd9Var = this.b;
-            if (kd9Var != fv2Var) {
-                kd9Var2 = kd9Var;
-            } else {
-                this.a = new rt6(this.a, vj3Var, (byte) 16);
-                kd9Var2 = null;
+        int i = this.a;
+        if (length > 1) {
+            String obj = editable.toString();
+            q98Var.L = true;
+            for (int i2 = 0; i2 < Math.min(q98Var.S - i, length); i2++) {
+                if (i2 == 0) {
+                    editable.replace(0, length, obj.substring(i2, i2 + 1));
+                } else {
+                    q98Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                }
             }
+            q98Var.L = false;
         }
-        if (kd9Var2 != null) {
-            vj3Var.g(kd9Var);
+        if (i != q98Var.S - 1) {
+            int i3 = i + 1;
+            EditTextBoldCursor editTextBoldCursor = q98Var.d[i3];
+            editTextBoldCursor.setSelection(editTextBoldCursor.length());
+            q98Var.d[i3].requestFocus();
+        }
+        int i4 = q98Var.S;
+        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+            code = q98Var.getCode();
+            if (code.length() == q98Var.S) {
+                q98Var.h(null);
+            }
         }
     }
 
-    @Override // kd9
-    public final Object get() {
-        return this.b.get();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

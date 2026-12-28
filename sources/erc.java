@@ -2,40 +2,33 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class erc extends TLMethod {
-    public boolean compare_sound;
-    public boolean compare_stories;
-    private int flags;
-    public TLRPC.InputNotifyPeer peer;
+public final class erc extends TLObject {
+    public double current;
+    public double previous;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    public static erc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (erc) TLObject.TLdeserialize("statsAbsValueAndPrev", -884757282 != i ? null : new erc(), inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getNotifyExceptions";
+        return "statsAbsValueAndPrev";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.current = inputSerializedData.readDouble(z);
+        this.previous = inputSerializedData.readDouble(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1398240377);
-        int flag = TLObject.setFlag(this.flags, 2, this.compare_sound);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.compare_stories);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.peer != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-884757282);
+        outputSerializedData.writeDouble(this.current);
+        outputSerializedData.writeDouble(this.previous);
     }
 }

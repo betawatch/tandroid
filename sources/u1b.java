@@ -1,132 +1,151 @@
 // default package
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.opengl.Matrix;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class u1b {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public sm8[] i;
-    public Set j;
-    public ar6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+    public final v1b a;
+    public k0b d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new t1b(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    public u1b(v1b v1bVar) {
+        this.a = v1bVar;
     }
 
-    public final Intent b() {
-        return this.c[r1.length - 1];
+    public final void a(int i) {
+        this.b.add(new t1b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
     }
 
-    public final ShortcutInfo c() {
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(svg.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            sm8[] sm8VarArr = this.i;
-            if (sm8VarArr != null && sm8VarArr.length > 0) {
-                int length = sm8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    sm8 sm8Var = this.i[i];
-                    sm8Var.getClass();
-                    personArr[i] = fq.G(sm8Var);
-                    i++;
+    public final void b() {
+        k0b k0bVar;
+        boolean z = this.e;
+        v1b v1bVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                t1b t1bVar = (t1b) arrayList.get(this.c);
+                char c = 1;
+                this.c++;
+                int i2 = t1bVar.a;
+                int i3 = t1bVar.e;
+                float f = t1bVar.b;
+                byte b = t1bVar.d;
+                int F = vs8.F(i2);
+                if (F == 0) {
+                    wz8 wz8Var = t1bVar.h;
+                    if (wz8Var != null) {
+                        wz8Var.run();
+                    }
+                    b();
+                    return;
                 }
-                intents.setPersons(personArr);
-            }
-            ar6 ar6Var = this.k;
-            if (ar6Var != null) {
-                intents.setLocusId(ar6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            sm8[] sm8VarArr2 = this.i;
-            if (sm8VarArr2 != null && sm8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", sm8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    sm8 sm8Var2 = this.i[i];
-                    sm8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = sm8Var2.a;
-                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
-                    persistableBundle4.putString("uri", sm8Var2.c);
-                    persistableBundle4.putString("key", sm8Var2.d);
-                    persistableBundle4.putBoolean("isBot", sm8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", sm8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+                if (F == 1) {
+                    v1bVar.d = (t1bVar.c * 0.01f) + v1bVar.d;
+                    v1bVar.e = (f * 0.01f) + v1bVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
+                    return;
                 }
+                if (F == 2) {
+                    this.f = b;
+                    this.g = b;
+                    return;
+                }
+                if (F == 3) {
+                    System.arraycopy(v1bVar.c, 0, this.h, 0, 16);
+                    float f2 = t1bVar.f;
+                    float[] fArr = new float[16];
+                    Matrix.setIdentityM(fArr, 0);
+                    if (f2 != 0.0f) {
+                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                    }
+                    if (i3 == 0) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 1) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 2) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 3) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 4) {
+                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                    }
+                    this.i = fArr;
+                    this.g = b;
+                    this.f = b;
+                    this.j = v1bVar.d;
+                    this.k = v1bVar.e;
+                    return;
+                }
+                if (F != 4) {
+                    if (F == 5) {
+                        v1bVar.f = f > 0.0f;
+                        b();
+                        return;
+                    }
+                    return;
+                }
+                this.l = true;
+                z1b z1bVar = t1bVar.g;
+                int i4 = v1b.N;
+                ValueAnimator valueAnimator = v1bVar.K;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    v1bVar.K = null;
+                }
+                RectF rectF = new RectF();
+                rectF.left = z1bVar.getX() - v1bVar.getX();
+                rectF.top = z1bVar.getY() - v1bVar.getY();
+                rectF.right = rectF.left + z1bVar.getWidth();
+                rectF.bottom = rectF.top + z1bVar.getHeight();
+                nm.F2(z1bVar);
+                int childCount = v1bVar.getChildCount();
+                v1bVar.addView(z1bVar, nqh.e(64, 64, 17));
+                v1bVar.w.add(Integer.valueOf(i3));
+                v1bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                v1bVar.y.put(Integer.valueOf(childCount), rectF);
+                v1bVar.J = childCount;
+                v1bVar.I = 0.0f;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                v1bVar.K = ofFloat;
+                ofFloat.addUpdateListener(new k6a(v1bVar, (byte) 18));
+                v1bVar.K.addListener(new jxa(v1bVar, c == true ? 1 : 0));
+                v1bVar.K.setDuration(b << 4);
+                v1bVar.K.setInterpolator(h63.h);
+                v1bVar.K.start();
+                return;
             }
-            ar6 ar6Var2 = this.k;
-            if (ar6Var2 != null) {
-                this.n.putString("extraLocusId", ar6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
+        v1bVar.L = null;
+        if (this.e || (k0bVar = this.d) == null) {
+            return;
         }
-        return intents.build();
+        k0bVar.run();
+    }
+
+    public final void c(float f, float f2) {
+        this.b.add(new t1b(2, f, f2, 0, -1, 0.0f, null, null));
+    }
+
+    public final void d(boolean z) {
+        this.b.add(new t1b(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
+    }
+
+    public final void e(z1b z1bVar, int i, float f) {
+        this.b.add(new t1b(5, 0.0f, 0.0f, 32, i, f, z1bVar, null));
     }
 }

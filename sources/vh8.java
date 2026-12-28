@@ -1,205 +1,82 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class vh8 implements TextWatcher {
-    public boolean a;
-    public String b;
-    public boolean c;
-    public int d;
-    public int e;
-    public boolean f;
-    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
-    public final /* synthetic */ p n;
+public final class vh8 extends FrameLayout {
+    public th8[] a;
+    public lu6[] b;
+    public int c;
+    public uh8 d;
+    public Paint e;
 
-    public vh8(p pVar) {
-        this.n = pVar;
-    }
-
-    public final int a(String str) {
-        int i = 0;
-        while (true) {
-            char[] cArr = this.h;
-            if (i >= cArr.length) {
-                return -1;
-            }
-            int indexOf = str.indexOf(cArr[i]);
-            if (indexOf >= 0) {
-                return indexOf;
-            }
-            i++;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        String str;
-        String str2;
-        p pVar = this.n;
-        if (pVar.q0) {
+    public final void a(int i, lu6 lu6Var) {
+        this.b[i] = lu6Var;
+        th8[] th8VarArr = this.a;
+        if (lu6Var == null) {
+            th8VarArr[i].setVisibility(4);
             return;
         }
-        Long l = pVar.L0;
-        long longValue = l != null ? l.longValue() : 0L;
-        String str3 = this.b;
-        if (str3 == null) {
-            str3 = oo6.n(editable.toString());
-        }
-        int a = a(str3);
-        boolean z = a >= 0;
-        String str4 = pVar.G0.invoice.currency;
-        str4.getClass();
-        i = 10;
-        switch (str4) {
-            case "BHD":
-            case "IQD":
-            case "JOD":
-            case "KWD":
-            case "LYD":
-            case "OMR":
-            case "TND":
-                i = 1000;
-                break;
-            case "BIF":
-            case "BYR":
-            case "CLP":
-            case "CVE":
-            case "DJF":
-            case "GNF":
-            case "ISK":
-            case "JPY":
-            case "KMF":
-            case "KRW":
-            case "MGA":
-            case "PYG":
-            case "RWF":
-            case "UGX":
-            case "UYI":
-            case "VND":
-            case "VUV":
-            case "XAF":
-            case "XOF":
-            case "XPF":
-                i = 1;
-                break;
-            case "CLF":
-                i = 10000;
-                break;
-            case "MRO":
-                break;
-            default:
-                i = 100;
-                break;
-        }
-        String str5 = "";
-        if (a >= 0) {
-            str = str3.substring(0, a);
-            str2 = str3.substring(a + 1);
+        uu6 uu6Var = lu6Var.d;
+        th8 th8Var = th8VarArr[i];
+        cg0 cg0Var = (cg0) th8Var.b;
+        cg0Var.r();
+        if (uu6Var == null || uu6Var.I == null) {
+            cg0Var.setImageDrawable(aje.L4);
         } else {
-            str = str3;
-            str2 = "";
-        }
-        long longValue2 = Utilities.A(wm8.i(str, false)).longValue() * i;
-        long longValue3 = Utilities.A(wm8.i(str2, false)).longValue();
-        String valueOf = String.valueOf(longValue3);
-        String valueOf2 = String.valueOf(i - 1);
-        if (a > 0 && valueOf.length() > valueOf2.length()) {
-            longValue3 = Utilities.A(this.e - a < valueOf.length() ? valueOf.substring(0, valueOf2.length()) : valueOf.substring(valueOf.length() - valueOf2.length())).longValue();
-        }
-        Long valueOf3 = Long.valueOf(longValue2 + longValue3);
-        pVar.L0 = valueOf3;
-        if (pVar.G0.invoice.max_tip_amount != 0) {
-            long longValue4 = valueOf3.longValue();
-            long j = pVar.G0.invoice.max_tip_amount;
-            if (longValue4 > j) {
-                pVar.L0 = Long.valueOf(j);
-            }
-        }
-        int selectionStart = pVar.f[0].getSelectionStart();
-        pVar.q0 = true;
-        long longValue5 = pVar.L0.longValue();
-        EditTextBoldCursor[] editTextBoldCursorArr = pVar.f;
-        if (longValue5 == 0) {
-            editTextBoldCursorArr[0].setText("");
-        } else {
-            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
-            str5 = oo6.D0().q(pVar.L0.longValue(), false, z, true, pVar.G0.invoice.currency);
-            editTextBoldCursor.setText(str5);
-        }
-        if (longValue < pVar.L0.longValue() && longValue != 0 && this.a && selectionStart >= 0) {
-            EditTextBoldCursor editTextBoldCursor2 = pVar.f[0];
-            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
-        } else if (this.c && this.d != pVar.f[0].length()) {
-            EditTextBoldCursor editTextBoldCursor3 = pVar.f[0];
-            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
-        } else if (this.f || !z || a < 0) {
-            EditTextBoldCursor editTextBoldCursor4 = pVar.f[0];
-            editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
-        } else {
-            int a2 = a(str5);
-            EditTextBoldCursor[] editTextBoldCursorArr2 = pVar.f;
-            if (a2 > 0) {
-                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            cg0Var.s(uu6Var.J, uu6Var.K, true);
+            boolean z = uu6Var.b;
+            int i2 = uu6Var.C;
+            if (z) {
+                StringBuilder m = emb.m(i2, "vthumb://", ":");
+                m.append(uu6Var.I);
+                cg0Var.p(m.toString(), null, aje.L4);
             } else {
-                EditTextBoldCursor editTextBoldCursor5 = editTextBoldCursorArr2[0];
-                editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
+                StringBuilder m2 = emb.m(i2, "thumb://", ":");
+                m2.append(uu6Var.I);
+                cg0Var.p(m2.toString(), null, aje.L4);
             }
         }
-        this.f = z;
-        pVar.Z0();
-        this.b = null;
-        pVar.q0 = false;
+        ((TextView) th8Var.c).setText(lu6Var.c);
+        ((TextView) th8Var.d).setText(String.format("%d", Integer.valueOf(lu6Var.e.size())));
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (this.n.q0) {
-            return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View[] viewArr = this.a;
+        int M = nm.S1() ? ((nm.M(490.0f) - nm.M(12.0f)) - (nm.M(4.0f) * (this.c - 1))) / this.c : ((nm.q.x - nm.M(12.0f)) - (nm.M(4.0f) * (this.c - 1))) / this.c;
+        for (int i3 = 0; i3 < this.c; i3++) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
+            layoutParams.topMargin = nm.M(4.0f);
+            layoutParams.leftMargin = (nm.M(4.0f) + M) * i3;
+            layoutParams.width = M;
+            layoutParams.height = M;
+            layoutParams.gravity = 51;
+            viewArr[i3].setLayoutParams(layoutParams);
         }
-        this.a = !TextUtils.isEmpty(charSequence);
-        this.b = null;
-        this.d = charSequence == null ? 0 : charSequence.length();
-        this.e = i;
-        boolean z = i2 == 1 && i3 == 0;
-        this.c = z;
-        if (!z) {
-            return;
-        }
-        String n = oo6.n(charSequence);
-        char charAt = n.charAt(i);
-        int a = a(n);
-        String substring = a >= 0 ? n.substring(a + 1) : "";
-        long longValue = Utilities.A(wm8.i(substring, false)).longValue();
-        if ((charAt >= '0' && charAt <= '9') || (substring.length() != 0 && longValue == 0)) {
-            if (a <= 0 || i <= a || longValue != 0) {
-                return;
-            }
-            this.b = n.substring(0, a - 1);
-            return;
-        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(4.0f) + M, TLObject.FLAG_30));
+    }
+
+    public void setAlbumsCount(int i) {
+        int i2 = 0;
         while (true) {
-            int i4 = i - 1;
-            if (i4 < 0) {
+            th8[] th8VarArr = this.a;
+            if (i2 >= th8VarArr.length) {
+                this.c = i;
                 return;
+            } else {
+                th8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
+                i2++;
             }
-            char charAt2 = n.charAt(i4);
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                this.b = n.substring(0, i4).concat(n.substring(i));
-                return;
-            }
-            i = i4;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public void setDelegate(uh8 uh8Var) {
+        this.d = uh8Var;
     }
 }

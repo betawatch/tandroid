@@ -1,39 +1,88 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class e22 {
-    public static final e22 a;
-    public static final e22 b;
-    public static final e22 c;
-    public static final e22 d;
-    public static final e22 e;
-    public static final e22 f;
-    public static final /* synthetic */ e22[] h;
+public final class e22 implements r42 {
+    public final /* synthetic */ v22 a;
 
-    static {
-        e22 e22Var = new e22("VOICE", 0);
-        a = e22Var;
-        e22 e22Var2 = new e22("VIDEO", 1);
-        b = e22Var2;
-        e22 e22Var3 = new e22("STICKER", 2);
-        c = e22Var3;
-        e22 e22Var4 = new e22("KEYBOARD", 3);
-        d = e22Var4;
-        e22 e22Var5 = new e22("SMILE", 4);
-        e = e22Var5;
-        e22 e22Var6 = new e22("GIF", 5);
-        f = e22Var6;
-        h = new e22[]{e22Var, e22Var2, e22Var3, e22Var4, e22Var5, e22Var6};
+    public e22(v22 v22Var) {
+        this.a = v22Var;
     }
 
-    public static e22 valueOf(String str) {
-        return (e22) Enum.valueOf(e22.class, str);
+    @Override // r42
+    public final void E() {
+        v22 v22Var = this.a;
+        r42 r42Var = v22Var.b1;
+        if (r42Var != null) {
+            r42Var.E();
+            return;
+        }
+        Object obj = v22Var.n1;
+        if (obj instanceof r42) {
+            ((r42) obj).E();
+            return;
+        }
+        if (obj instanceof u98) {
+            u98 u98Var = (u98) obj;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                u98Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
+        }
     }
 
-    public static e22[] values() {
-        return (e22[]) h.clone();
+    @Override // r42
+    public final void Z() {
+        this.a.J0(true);
+    }
+
+    @Override // r42
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        v22 v22Var = this.a;
+        r42 r42Var = v22Var.b1;
+        if (r42Var != null) {
+            r42Var.m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        Object obj = v22Var.n1;
+        if (obj instanceof r42) {
+            ((r42) obj).m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        if (obj instanceof u98) {
+            u98 u98Var = (u98) obj;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                ufa ufaVar = new ufa();
+                ufaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(ufaVar);
+            }
+            u98Var.R1(arrayList4);
+        }
+    }
+
+    @Override // r42
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        v22 v22Var = this.a;
+        r42 r42Var = v22Var.b1;
+        if (r42Var != null) {
+            r42Var.o(arrayList, z, i, j);
+            return;
+        }
+        e eVar = v22Var.n1;
+        if (eVar instanceof yv1) {
+            ((yv1) eVar).o(arrayList, z, i, j);
+        } else if (eVar instanceof u98) {
+            ((u98) eVar).R1(arrayList);
+        }
     }
 }

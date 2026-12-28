@@ -1,23 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.view.View;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public interface mo4 {
-    void a(float f);
+public final class mo4 extends uo {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ Object f0;
 
-    boolean b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mo4(Runnable runnable) {
+        super(false, true, true, true, false);
+        this.e0 = (byte) 1;
+        this.f0 = runnable;
+    }
 
-    void f();
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
+            case 0:
+                ((View) obj).invalidate();
+                break;
+            case 1:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ((wwa) obj).invalidate();
+                break;
+        }
+    }
 
-    boolean i(po4 po4Var);
-
-    boolean l();
-
-    void n(int i);
-
-    void q(int i, int i2);
-
-    int r(int i);
-
-    void t(no4 no4Var, boolean z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mo4(View view, byte b) {
+        super(false, false, false, true, true);
+        this.e0 = b;
+        this.f0 = view;
+    }
 }

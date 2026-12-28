@@ -1,51 +1,25 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class at6 extends lj2 {
+    public final long s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class at6 implements ve {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ht6 b;
-
-    public /* synthetic */ at6(ht6 ht6Var, byte b) {
-        this.a = b;
-        this.b = ht6Var;
+    public at6(h93 h93Var, n93 n93Var, dt4 dt4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(h93Var, n93Var, 1, dt4Var, i, obj, j, j2, str);
+        dt4Var.getClass();
+        this.s = j3;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        ht6 ht6Var = this.b;
-        switch (b) {
-            case 0:
-                ht6Var.c(true);
-                ht6Var.U.a2(0, true, null, true);
-                ht6Var.n();
-                break;
-            case 1:
-                ht6Var.U.y0.popup = false;
-                ht6Var.h(null);
-                break;
-            case 2:
-                vu6 vu6Var = ht6Var.U;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vu6Var.getParentActivity());
-                String M0 = oo6.M0(2131743647, "TermsOfService");
-                df dfVar2 = alertDialog$Builder.a;
-                dfVar2.V = M0;
-                dfVar2.X = oo6.M0(2131743426, "TosDecline");
-                alertDialog$Builder.j(oo6.M0(2131744876, "SignUp"), new at6(ht6Var, (byte) 3));
-                alertDialog$Builder.g(oo6.M0(2131751527, "Decline"), new at6(ht6Var, (byte) 4));
-                vu6Var.showDialog(dfVar2);
-                break;
-            case 3:
-                ht6Var.U.y0.popup = false;
-                ht6Var.h(null);
-                break;
-            default:
-                ht6Var.c(true);
-                ht6Var.U.a2(0, true, null, true);
-                break;
+    public long b() {
+        long j = this.s;
+        if (j != -1) {
+            return j + 1;
         }
+        return -1L;
+    }
+
+    public boolean c() {
+        throw null;
     }
 }

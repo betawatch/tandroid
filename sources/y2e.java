@@ -1,104 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class y2e extends FrameLayout {
-    public final vg0 a;
-    public final Paint b;
-    public final RectF c;
-    public final go d;
-    public x2e e;
-    public String f;
-    public pn h;
-    public int n;
-    public boolean r;
-    public final /* synthetic */ a3e s;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class y2e extends TLMethod {
+    public boolean allow_paid_floodskip;
+    public long allow_paid_stars;
+    public boolean background;
+    public boolean clear_draft;
+    public long effect;
+    public int flags;
+    public boolean invert_media;
+    public ArrayList<t7c> multi_media = new ArrayList<>();
+    public boolean noforwards;
+    public p5c peer;
+    public q6c quick_reply_shortcut;
+    public t6c reply_to;
+    public int schedule_date;
+    public p5c send_as;
+    public boolean silent;
+    public boolean update_stickersets_order;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2e(a3e a3eVar, Context context) {
-        super(context);
-        this.s = a3eVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new go(this, 0L, 260L, c93.h);
-        setWillNotDraw(false);
-        y4h.a(this);
-        vg0 vg0Var = new vg0(context);
-        this.a = vg0Var;
-        addView(vg0Var, hyg.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(boolean z) {
-        boolean z2;
-        x2e x2eVar = this.e;
-        if (x2eVar != null) {
-            long j = x2eVar.a;
-            a3e a3eVar = this.s;
-            if (j == 0 ? x2eVar.b.equals(a3eVar.c0) : j == a3eVar.b0) {
-                z2 = true;
-                this.r = z2;
-                if (!z) {
-                    this.d.f(true, z2 ? 1.0f : 0.0f);
-                }
-                invalidate();
-            }
-        }
-        z2 = false;
-        this.r = z2;
-        if (!z) {
-        }
-        invalidate();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.sendMultiMedia";
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a3e a3eVar = this.s;
-        TextPaint textPaint = a3eVar.o0;
-        bqd bqdVar = a3eVar.e;
-        float f = this.d.f(false, this.r ? 1.0f : 0.0f);
-        int u0 = fqd.u0(fqd.lk, bqdVar);
-        RectF rectF = this.c;
-        rectF.set(an.M(3.0f), (getHeight() - an.M(28.0f)) / 2.0f, getWidth() - an.M(3.0f), (an.M(28.0f) + getHeight()) / 2.0f);
-        int f2 = fr2.f(f, fqd.u0(fqd.I5, bqdVar), u0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, an.M(10.0f), an.M(10.0f), paint);
-        int f3 = fr2.f(f, fqd.u0(fqd.A6, bqdVar), fqd.u0(fqd.ok, bqdVar));
-        pn pnVar = this.h;
-        if (pnVar != null && this.n != f3) {
-            this.n = f3;
-            pnVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(469278068);
+        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 64, this.background);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_14, this.noforwards);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, TLObject.FLAG_19, this.allow_paid_floodskip);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 1, this.reply_to != null);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, TLObject.FLAG_13, this.send_as != null);
+        this.flags = flag9;
+        int flag10 = TLObject.setFlag(flag9, 131072, this.quick_reply_shortcut != null);
+        this.flags = flag10;
+        outputSerializedData.writeInt32(flag10);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reply_to.serializeToStream(outputSerializedData);
         }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, an.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+        Vector.serialize(outputSerializedData, this.multi_media);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.schedule_date);
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = an.M(44.0f);
-        } else {
-            M = an.M(15.0f) + an.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
     }
 }

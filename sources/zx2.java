@@ -1,55 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zx2 extends yx2 implements gga {
-    public final long i;
-    public final long j;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
 
-    public zx2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zx2 implements c08, uc9 {
+    public final /* synthetic */ my2 a;
+
+    public /* synthetic */ zx2(my2 my2Var) {
+        this.a = my2Var;
     }
 
-    @Override // gga
-    public final long a() {
-        return this.j;
-    }
-
-    @Override // gga
-    public final long b() {
-        return this.b;
-    }
-
-    @Override // yx2, bga
-    public final aga e(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                dga dgaVar = new dga(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new aga(dgaVar, dgaVar);
+    @Override // uc9
+    public final void B(View view, id9 id9Var, boolean z, boolean z2) {
+        if (id9Var != null) {
+            my2 my2Var = this.a;
+            b73 reactionsWindow = my2Var.P.getReactionsWindow();
+            boolean contains = my2Var.o.contains(id9Var.f);
+            ArrayList arrayList = my2Var.o;
+            if (!contains) {
+                arrayList.add(id9Var.f);
+                if (my2Var.o.size() > 7) {
+                    my2Var.o.remove(0);
+                }
+            } else if (arrayList.size() <= 1) {
+                return;
+            } else {
+                my2Var.o.remove(id9Var.f);
+            }
+            my2Var.P.setSelectedEmojis(my2Var.o);
+            if (reactionsWindow != null) {
+                x63 x63Var = reactionsWindow.m;
+                my2Var.P.m(null, null, false);
+                if (x63Var != null) {
+                    x63Var.setSelectedReactions(my2Var.o);
+                    x63Var.setRecentReactions(my2Var.P.c0);
+                }
+                reactionsWindow.d();
             }
         }
-        return super.e(j);
     }
 
-    @Override // gga
-    public final long f(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    @Override // uc9
+    public final boolean J() {
+        return true;
     }
 
-    @Override // gga
-    public final int g() {
-        return this.e;
+    @Override // uc9
+    public final boolean L() {
+        return false;
     }
 
-    @Override // yx2, bga
-    public final long h() {
-        long j = this.i;
-        return j != -9223372036854775807L ? j : this.f;
+    @Override // uc9
+    public final boolean n0() {
+        return false;
+    }
+
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        this.a.q = nm.J0(g0gVar, false);
+        return g0gVar;
+    }
+
+    @Override // uc9
+    public final void b0() {
+    }
+
+    @Override // uc9
+    public final void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

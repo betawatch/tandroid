@@ -1,22 +1,26 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class kd extends jd {
-    public final gua n;
+public final class kd extends fd {
+    public int n;
+    public int r;
+    public boolean s;
 
-    public kd() {
-        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
-        this.n = new gua(Shader.TileMode.CLAMP);
-    }
-
-    @Override // j1f
-    public final void i0(Canvas canvas, x0f x0fVar) {
-        d(x0fVar);
-        c("shaderGradient", this.n, x0fVar.a(), x0fVar.c, b(x0fVar));
-        a(canvas, x0fVar);
+    @Override // jtf
+    public final void a0(Canvas canvas, xsf xsfVar) {
+        d(xsfVar);
+        int e = xsfVar.e();
+        if (!this.s || this.n != xsfVar.j || this.r != e) {
+            this.s = true;
+            int i = xsfVar.j;
+            this.n = i;
+            this.r = e;
+            this.b.setColorUniform("colorGradient", i);
+            this.b.setColorUniform("colorSoftLight", e);
+        }
+        a(canvas, xsfVar);
     }
 }

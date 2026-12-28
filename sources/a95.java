@@ -1,57 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class a95 extends xde {
-    public final r23 f0;
-    public TL_stories.PrepaidGiveaway g0;
+public class a95 {
+    public boolean a;
+    public boolean b;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public Shader i;
+    public boolean m;
+    public final Paint c = new Paint(1);
+    public final RectF h = new RectF();
+    public final Matrix j = new Matrix();
+    public Bitmap k = null;
+    public final int[] l = new int[4];
 
-    public a95(Context context) {
-        super(context, 0, 0, false);
-        this.f0 = new r23(context);
-    }
-
-    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
-        return this.g0;
-    }
-
-    @Override // xde, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.W) {
-            canvas.drawLine(oo6.a0 ? 0.0f : an.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(70.0f) : 0), getMeasuredHeight() - 1, fqd.h0);
+    public final int a() {
+        int i = this.d;
+        int i2 = this.e;
+        if (i2 != 0) {
+            i = ro2.f(0.5f, i, i2);
         }
+        int i3 = this.f;
+        if (i3 != 0) {
+            i = ro2.f(0.5f, i, i3);
+        }
+        int i4 = this.g;
+        return i4 != 0 ? ro2.f(0.5f, i, i4) : i;
     }
 
-    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.g0 = prepaidGiveaway;
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        r23 r23Var = this.f0;
-        je0 je0Var = this.I;
-        if (z) {
-            je0Var.f(26);
-            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
-            r23Var.c = valueOf;
-            r23Var.e = r23Var.b.measureText(valueOf);
-            r23Var.invalidateSelf();
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            je0Var.f(16);
-            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
-            if (i == 12) {
-                je0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                je0Var.h(-10703110, -12481584);
+    public final void b(float f, float f2, float f3, float f4) {
+        RectF rectF = nm.P;
+        rectF.set(f, f2, f3, f4);
+        c(rectF);
+    }
+
+    public final void c(RectF rectF) {
+        RectF rectF2 = this.h;
+        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
+            return;
+        }
+        rectF2.set(rectF);
+        e();
+    }
+
+    public final void d(int i, int i2, int i3, int i4) {
+        if (this.i != null && this.d == i && this.e == i2 && this.f == i3 && this.g == i4) {
+            return;
+        }
+        this.d = i;
+        int[] iArr = this.l;
+        iArr[0] = i;
+        this.e = i2;
+        iArr[1] = i2;
+        this.f = i3;
+        iArr[2] = i3;
+        this.g = i4;
+        iArr[3] = i4;
+        Paint paint = this.c;
+        if (i2 == 0) {
+            this.i = null;
+            paint.setShader(null);
+            paint.setColor(i);
+        } else if (i3 == 0) {
+            if (this.a && this.b) {
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
+                this.i = linearGradient;
+                paint.setShader(linearGradient);
             } else {
-                je0Var.h(-6631068, -11945404);
+                LinearGradient linearGradient2 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
+                this.i = linearGradient2;
+                paint.setShader(linearGradient2);
             }
-            String valueOf2 = String.valueOf(jq0.h() * prepaidGiveaway.quantity);
-            r23Var.c = valueOf2;
-            r23Var.e = r23Var.b.measureText(valueOf2);
-            r23Var.invalidateSelf();
+        } else if (!this.m) {
+            Bitmap bitmap = this.k;
+            if (bitmap == null) {
+                bitmap = Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888);
+                this.k = bitmap;
+            }
+            Utilities.generateGradient(bitmap, 0, 0.0f, iArr);
+            Bitmap bitmap2 = this.k;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+            this.i = bitmapShader;
+            paint.setShader(bitmapShader);
+        } else if (this.a && this.b) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
+            this.i = linearGradient3;
+            paint.setShader(linearGradient3);
+        } else {
+            LinearGradient linearGradient4 = new LinearGradient(this.a ? 80.0f : 0.0f, 0.0f, 0.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
+            this.i = linearGradient4;
+            paint.setShader(linearGradient4);
         }
-        this.b.i(r23Var);
+        e();
+    }
+
+    public void e() {
+        if (this.i == null) {
+            return;
+        }
+        RectF rectF = this.h;
+        float width = rectF.width() / 60.0f;
+        float height = rectF.height() / 80.0f;
+        Matrix matrix = this.j;
+        matrix.reset();
+        matrix.postTranslate(rectF.left, rectF.top);
+        matrix.preScale(width, height);
+        this.i.setLocalMatrix(matrix);
     }
 }

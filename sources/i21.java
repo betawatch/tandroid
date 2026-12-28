@@ -1,33 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class i21 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+import org.telegram.messenger.beta.R;
 
-    public i21(long j, int i, int i2) {
-        this.c = j;
-        this.b = i;
-        this.d = i2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class i21 extends n21 {
+    @Override // n21
+    public final float a() {
+        return 0.3f;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return uwb.j(sb, this.d, "}");
-            default:
-                return super.toString();
-        }
+    @Override // n21
+    public final int b() {
+        return -10742;
     }
 
-    public /* synthetic */ i21() {
+    @Override // n21
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // n21
+    public final int d() {
+        return R.raw.photo_marker;
+    }
+
+    @Override // n21
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override // n21
+    public final float f() {
+        return 0.4f;
+    }
+
+    @Override // n21
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override // n21
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override // n21
+    public final int k() {
+        return R.drawable.paint_elliptical_brush;
     }
 }

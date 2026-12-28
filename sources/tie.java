@@ -1,17 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public interface tie {
-    void c(lie lieVar);
+    void addColorKeys(HashSet hashSet);
 
-    void i(int i, int i2);
-
-    void j(long j, boolean z);
-
-    void j0();
-
-    void l(float f);
-
-    void q0();
+    void updateColors();
 }

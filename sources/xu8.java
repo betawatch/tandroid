@@ -1,153 +1,114 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Message;
-import java.util.Locale;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class xu8 extends HandlerThread implements Handler.Callback {
-    public oz3 a;
-    public Handler b;
-    public Error c;
-    public RuntimeException d;
-    public yu8 e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class xu8 extends FrameLayout {
+    public final int a;
+    public int b;
+    public final u91 c;
+    public final FrameLayout d;
+    public final gfb e;
+    public boolean f;
+    public boolean h;
 
-    public final void a(int i) {
-        EGLSurface eglCreatePbufferSurface;
-        this.a.getClass();
-        oz3 oz3Var = this.a;
-        int[] iArr = oz3Var.b;
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        qkf.e("eglGetDisplay failed", eglGetDisplay != null);
-        int[] iArr2 = new int[2];
-        qkf.e("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
-        oz3Var.c = eglGetDisplay;
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr3 = new int[1];
-        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, oz3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
-        boolean z = eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null;
-        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
-        String str = ufe.a;
-        qkf.e(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z);
-        EGLConfig eGLConfig = eGLConfigArr[0];
-        EGLContext eglCreateContext = EGL14.eglCreateContext(oz3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
-        qkf.e("eglCreateContext failed", eglCreateContext != null);
-        oz3Var.d = eglCreateContext;
-        EGLDisplay eGLDisplay = oz3Var.c;
-        if (i == 1) {
-            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
+    public xu8(Activity activity, int i, x73 x73Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        qzc f = b6f.h(i).f();
+        u91 u91Var = new u91(this, getContext());
+        this.c = u91Var;
+        ye8 ye8Var = new ye8(getContext(), null);
+        od0 od0Var = ye8Var.a;
+        od0Var.getAvatarDrawable().p(f);
+        od0Var.g(f, od0Var.getAvatarDrawable());
+        String r = n6f.r(f);
+        eh0 eh0Var = ye8Var.b;
+        eh0Var.l(nz3.m(r, eh0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        ye8Var.b(ki6.M0(2131745559, null), false);
+        u91Var.addView(ye8Var, nqh.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
+        u91Var.addView(imageView, nqh.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(u91Var, nqh.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        gfb gfbVar = new gfb(getContext(), x73Var);
+        this.e = gfbVar;
+        gfbVar.v0 = true;
+        gfbVar.setTranslationY(nm.M(8.0f));
+        frameLayout.addView(gfbVar, nqh.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, nqh.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(aje.Z(nm.M(22.0f), ro2.p(-16777216, yv7.G1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(ki6.M0(2131745817, null));
+        frameLayout2.addView(textView, nqh.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, nqh.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, nqh.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, nqh.c(-1.0f, -1));
+        u91Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
+    }
+
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
+                return;
+            }
+            this.f = z2;
+            view = this.c;
         } else {
-            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
-            qkf.e("eglCreatePbufferSurface failed", eglCreatePbufferSurface != null);
+            if (this.h == z2) {
+                return;
+            }
+            this.h = z2;
+            view = this.d;
         }
-        qkf.e("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
-        oz3Var.e = eglCreatePbufferSurface;
-        GLES20.glGenTextures(1, iArr, 0);
-        qkf.d();
-        SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
-        oz3Var.f = surfaceTexture;
-        surfaceTexture.setOnFrameAvailableListener(oz3Var);
-        SurfaceTexture surfaceTexture2 = this.a.f;
-        surfaceTexture2.getClass();
-        this.e = new yu8(this, surfaceTexture2, i != 0);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        this.a.getClass();
-        oz3 oz3Var = this.a;
-        oz3Var.a.removeCallbacks(oz3Var);
-        try {
-            SurfaceTexture surfaceTexture = oz3Var.f;
-            if (surfaceTexture != null) {
-                surfaceTexture.release();
-                GLES20.glDeleteTextures(1, oz3Var.b, 0);
-            }
-        } finally {
-            EGLDisplay eGLDisplay = oz3Var.c;
-            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGLDisplay eGLDisplay2 = oz3Var.c;
-                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-            }
-            EGLSurface eGLSurface2 = oz3Var.e;
-            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
-                EGL14.eglDestroySurface(oz3Var.c, oz3Var.e);
-            }
-            EGLContext eGLContext = oz3Var.d;
-            if (eGLContext != null) {
-                EGL14.eglDestroyContext(oz3Var.c, eGLContext);
-            }
-            EGL14.eglReleaseThread();
-            EGLDisplay eGLDisplay3 = oz3Var.c;
-            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGL14.eglTerminate(oz3Var.c);
-            }
-            oz3Var.c = null;
-            oz3Var.d = null;
-            oz3Var.e = null;
-            oz3Var.f = null;
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
         }
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        try {
-            if (i == 1) {
-                try {
-                    try {
-                        a(message.arg1);
-                        synchronized (this) {
-                            notify();
-                        }
-                        return true;
-                    } catch (RuntimeException e) {
-                        flf.e("PlaceholderSurface", "Failed to initialize placeholder surface", e);
-                        this.d = e;
-                        synchronized (this) {
-                            notify();
-                        }
-                    }
-                } catch (Error e2) {
-                    flf.e("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
-                    this.c = e2;
-                    synchronized (this) {
-                        notify();
-                    }
-                } catch (p95 e3) {
-                    flf.e("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
-                    this.d = new IllegalStateException(e3);
-                    synchronized (this) {
-                        notify();
-                    }
-                }
-            } else if (i == 2) {
-                try {
-                    b();
-                } finally {
-                    try {
-                        return true;
-                    } finally {
-                    }
-                }
-                return true;
-            }
-            return true;
-        } catch (Throwable th) {
-            synchronized (this) {
-                notify();
-                throw th;
-            }
-        }
+    public final void b(CharSequence charSequence) {
+        this.e.e0.b(nn.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

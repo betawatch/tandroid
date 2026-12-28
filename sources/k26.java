@@ -1,9 +1,11 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface k26 {
-    boolean b(gk3 gk3Var, int i, Bundle bundle);
+public final /* synthetic */ class k26 extends wx4 implements ww4 {
+    @Override // ww4
+    public final Object invoke(Object obj) {
+        ((l26) this.receiver).l((Throwable) obj);
+        return j4f.a;
+    }
 }

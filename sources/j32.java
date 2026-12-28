@@ -1,40 +1,89 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class j32 extends ss8 {
-    public final /* synthetic */ f17 a;
-    public final /* synthetic */ s42 b;
+public class j32 extends View implements tie {
+    public final eua a;
+    public final Paint b;
+    public float c;
+    public xxa d;
+    public final wie e;
 
-    public j32(s42 s42Var, f17 f17Var) {
-        this.b = s42Var;
-        this.a = f17Var;
+    public j32(Context context, wie wieVar) {
+        super(context);
+        eua euaVar = new eua(new zx1((byte) 3), new zx1((byte) 4));
+        euaVar.c = 100.0f;
+        this.a = euaVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = wieVar;
+        paint.setColor(aje.u0(aje.xi, wieVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override // ss8, ys8
-    public final void L(int i, die dieVar, final boolean z, final int i2, int i3, final boolean z2) {
-        s42 s42Var = this.b;
-        s42Var.x4 = true;
-        if (s42Var.g3 == null) {
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            float height = getHeight();
+            Paint paint = this.b;
+            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        xxa xxaVar = new xxa(this, this.a);
+        yxa yxaVar = new yxa();
+        yxaVar.b(400.0f);
+        yxaVar.a(1.0f);
+        xxaVar.m = yxaVar;
+        this.d = xxaVar;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        xxa xxaVar = this.d;
+        if (xxaVar == null) {
+            setLoadProgress(f);
             return;
         }
-        final f17 f17Var = this.a;
-        f17Var.s = dieVar;
-        dl.X(s42Var.Q2, 0L, s42Var.f0() + 1, new ege() { // from class: i32
-            @Override // ege
-            public final void a(Object obj) {
-                ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
-                arrayList.clear();
-                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
-                hashMap.clear();
-                arrayList.add(0);
-                hashMap.put(0, f17Var);
-                j32.this.b.g3.I0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
-            }
-        });
+        xxaVar.m.i = f * 100.0f;
+        xxaVar.h();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        try {
+            this.b.setColor(aje.u0(aje.xi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

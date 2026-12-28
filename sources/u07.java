@@ -1,175 +1,174 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class u07 implements ake {
+public final class u07 implements Comparator {
+    public static final u07 b = new u07((byte) 0);
+    public static final u07 c = new u07((byte) 1);
+    public static final u07 d = new u07((byte) 2);
+    public static final /* synthetic */ u07 e = new u07((byte) 3);
+    public static final /* synthetic */ u07 f = new u07((byte) 14);
+    public static final /* synthetic */ u07 h = new u07((byte) 15);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ hh7 c;
-    public final /* synthetic */ MediaController d;
 
-    public /* synthetic */ u07(MediaController mediaController, int i, hh7 hh7Var, byte b) {
-        this.a = b;
-        this.d = mediaController;
-        this.b = i;
-        this.c = hh7Var;
+    public u07(u98 u98Var) {
+        this.a = (byte) 10;
     }
 
-    @Override // ake
-    public final void onError(cke ckeVar, Exception exc) {
+    public static String b(TLObject tLObject) {
+        if (!(tLObject instanceof qzc)) {
+            return tLObject instanceof tub ? ((tub) tLObject).title : "";
+        }
+        qzc qzcVar = (qzc) tLObject;
+        return hx2.m(0, qzcVar.first_name, qzcVar.last_name);
+    }
+
+    public final int a(gnc gncVar) {
+        if (gncVar instanceof hnc) {
+            return 0;
+        }
+        if (gncVar instanceof lnc) {
+            return 1;
+        }
+        if (gncVar instanceof mnc) {
+            return 2;
+        }
+        if (gncVar instanceof nnc) {
+            return 3;
+        }
+        if (gncVar instanceof onc) {
+            return 4;
+        }
+        if (gncVar instanceof pnc) {
+            return 5;
+        }
+        if (gncVar instanceof jnc) {
+            return 6;
+        }
+        if (gncVar instanceof knc) {
+            return 7;
+        }
+        if (gncVar instanceof inc) {
+            return u98.p1(((inc) gncVar).field);
+        }
+        return 100;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x00eb, code lost:
+    
+        if (r5 == null) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:56:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x00f4, code lost:
+    
+        if (r5 != false) goto L54;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                lk4.g(exc, true);
-                break;
-        }
-    }
-
-    @Override // ake
-    public final void onRenderedFirstFrame() {
-        switch (this.a) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                MediaController mediaController = this.d;
-                mediaController.E();
-                gz gzVar = mediaController.P0;
-                if (gzVar != null && !gzVar.d) {
-                    mediaController.Q0 = true;
-                    gzVar.setDrawingReady(true);
-                    mediaController.R0.setTag(1);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // ake
-    public final void onSeekFinished(nl nlVar) {
-        byte b = this.a;
-    }
-
-    @Override // ake
-    public final void onSeekStarted(nl nlVar) {
-        byte b = this.a;
-    }
-
-    @Override // ake
-    public final void onStateChanged(boolean z, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                MediaController mediaController = this.d;
-                if (i2 == mediaController.q0) {
-                    mediaController.F0(this.c, null, true, z, i);
-                    break;
-                }
-                break;
-            default:
-                MediaController mediaController2 = this.d;
-                ArrayList arrayList = mediaController2.V0;
-                if (i2 == mediaController2.q0) {
-                    hh7 hh7Var = this.c;
-                    if (i == 4 || ((i == 1 || i == 2) && z && hh7Var.b0 >= 0.999f)) {
-                        hh7Var.b0 = 1.0f;
-                        q28.f(hh7Var.K1).k(q28.g2, Integer.valueOf(hh7Var.i1()), 0);
-                        if (!mediaController2.Y()) {
-                            if (arrayList.isEmpty() || (arrayList.size() <= 1 && hh7.d5(hh7Var.k))) {
-                                mediaController2.l(true, mediaController2.C(), hh7.d5(hh7Var.k), false);
-                            } else {
-                                mediaController2.S(true);
-                            }
+                return ((o27) obj).d.compareToIgnoreCase(((o27) obj2).d);
+            case 1:
+                return ((o27) obj).d.compareToIgnoreCase(((o27) obj2).d);
+            case 2:
+                return ((o27) obj).d.compareToIgnoreCase(((o27) obj2).d);
+            case 3:
+                ((g6g) obj2).getClass();
+                ((g6g) obj).getClass();
+                return 0;
+            case 4:
+                return ((tn2) obj2).b() - ((tn2) obj).b();
+            case 5:
+                zr3 zr3Var = (zr3) obj;
+                zr3 zr3Var2 = (zr3) obj2;
+                int i = zr3Var.a - zr3Var2.a;
+                return i == 0 ? zr3Var.b - zr3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof ms3 ? ((ms3) runnable2).a : 1) - (runnable instanceof ms3 ? ((ms3) runnable).a : 1);
+            case 7:
+                tz4 tz4Var = (tz4) obj;
+                tz4 tz4Var2 = (tz4) obj2;
+                RecyclerView recyclerView = tz4Var.d;
+                if ((recyclerView == null) == (tz4Var2.d == null)) {
+                    boolean z = tz4Var.a;
+                    if (z == tz4Var2.a) {
+                        int i2 = tz4Var2.b - tz4Var.b;
+                        if (i2 == 0 && (i2 = tz4Var.c - tz4Var2.c) == 0) {
+                            return 0;
                         }
-                    } else {
-                        if (mediaController2.m0 != null && mediaController2.x0 != 0.0f && (i == 3 || i == 1)) {
-                            mediaController2.m0.p0((int) (r11.U() * mediaController2.x0), false);
-                            mediaController2.x0 = 0.0f;
-                        }
-                    }
-                    if (mediaController2.m0 != null && fq.w()) {
-                        mediaController2.m0.s0(true);
-                        break;
+                        return i2;
                     }
                 }
                 break;
-        }
-    }
-
-    @Override // ake
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        switch (this.a) {
-            case 0:
-                if (this.d.I0 == null || !PhotoViewer.D0() || PhotoViewer.s0().V2 == null) {
-                    return false;
+            case 8:
+                return b((TLObject) obj).compareTo(b((TLObject) obj2));
+            case 9:
+                return ((m8b) obj).d - ((m8b) obj2).d;
+            case 10:
+                int a = a((gnc) obj);
+                int a2 = a((gnc) obj2);
+                if (a < a2) {
+                    return -1;
                 }
-                PhotoViewer.s0().W2 = surfaceTexture;
-                return true;
+                return a > a2 ? 1 : 0;
+            case 11:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
+                }
+                return 0;
+            case 12:
+                return ((zef) obj).b - ((zef) obj2).b;
+            case 13:
+                aff affVar = (aff) ((View) obj).getLayoutParams();
+                aff affVar2 = (aff) ((View) obj2).getLayoutParams();
+                boolean z2 = affVar.a;
+                return z2 != affVar2.a ? z2 ? 1 : -1 : affVar.e - affVar2.e;
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 15:
+                sc4 sc4Var = (sc4) obj2;
+                sc4 sc4Var2 = (sc4) obj;
+                return !sc4Var2.a.equals(sc4Var.a) ? sc4Var2.a.compareTo(sc4Var.a) : Long.compare(sc4Var2.b(), sc4Var.b());
+            case 16:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
             default:
-                return false;
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
         }
     }
 
-    @Override // ake
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-    }
-
-    @Override // ake
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
-                MediaController mediaController = this.d;
-                mediaController.S0 = f2;
-                gz gzVar = mediaController.P0;
-                if (gzVar != null) {
-                    gzVar.a(f2, 0);
-                    break;
-                }
-                break;
-        }
-    }
-
-    private final void c() {
-    }
-
-    private final void b(nl nlVar) {
-    }
-
-    private final void d(nl nlVar) {
-    }
-
-    private final void e(nl nlVar) {
-    }
-
-    private final void f(nl nlVar) {
-    }
-
-    private final void g(nl nlVar) {
-    }
-
-    private final void h(nl nlVar) {
-    }
-
-    private final void i(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void j(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void a(cke ckeVar, Exception exc) {
-    }
-
-    @Override // ake
-    public final void onRenderedFirstFrame(nl nlVar) {
-        byte b = this.a;
-    }
-
-    private final void k(int i, int i2, float f, int i3) {
+    public /* synthetic */ u07(byte b2) {
+        this.a = b2;
     }
 }

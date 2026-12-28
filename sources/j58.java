@@ -1,24 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class j58 extends ufa {
-    public final /* synthetic */ o58 d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-    public j58(o58 o58Var) {
-        this.d = o58Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class j58 extends z38 {
+    private Path r3;
+    public final /* synthetic */ bjb s3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j58(bjb bjbVar, Context context) {
+        super(context);
+        this.s3 = bjbVar;
+        this.r3 = new Path();
     }
 
-    @Override // ufa
-    public final void c(boolean z) {
-        this.d.a(!z);
-    }
-
-    @Override // ufa
-    public final CharSequence d() {
-        o58 o58Var = this.d;
-        fge fgeVar = o58Var.y0;
-        int i = o58Var.L;
-        return fgeVar != null ? (CharSequence) fgeVar.a(Integer.valueOf(i)) : o58Var.d(i);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.s3.getBarView();
+        RectF rectF = nm.P;
+        rectF.set(nm.Y1(r0.j1, barView.getLeft() - getLeft(), 0), nm.Y1(r0.j1, barView.getTop() - getTop(), 0), nm.Y1(r0.j1, barView.getRight() - getLeft(), getWidth()), nm.Y1(r0.j1, barView.getBottom() - getTop(), getHeight()));
+        this.r3.rewind();
+        this.r3.addRoundRect(rectF, nm.M(32.0f), nm.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.r3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

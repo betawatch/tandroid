@@ -1,47 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cle {
-    public static final cle d = new cle(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class cle extends ple {
+    public final /* synthetic */ yv1 p2;
+    public final /* synthetic */ boolean q2;
 
-    static {
-        String str = ufe.a;
-        e = "0";
-        f = "1";
-        g = "3";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cle(Object obj, yv1 yv1Var, boolean z) {
+        super(obj, null, true);
+        this.p2 = yv1Var;
+        this.q2 = z;
     }
 
-    public cle(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof cle) {
-            cle cleVar = (cle) obj;
-            if (this.a == cleVar.a && this.b == cleVar.b && this.c == cleVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((q28.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public cle(int i, int i2) {
-        this(1.0f, i, i2);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        wv1 wv1Var = this.p2.Na;
+        wv1Var.s(wv1Var.f, wv1Var.g, false, Boolean.valueOf(this.q2), false);
     }
 }

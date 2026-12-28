@@ -1,38 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class j74 extends FrameLayout {
-    public final /* synthetic */ i94 a;
+public final /* synthetic */ class j74 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n74 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j74(i94 i94Var, Context context) {
-        super(context);
-        this.a = i94Var;
+    public /* synthetic */ j74(n74 n74Var, byte b) {
+        this.a = b;
+        this.b = n74Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        i94 i94Var = this.a;
-        o74 o74Var = i94Var.M;
-        k64 k64Var = i94Var.c0;
-        v74 v74Var = i94Var.T;
-        if (view != v74Var && view != k64Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        n74 n74Var = this.b;
+        switch (b) {
+            case 0:
+                n74Var.g(nm.d2(n74Var.Q, n74Var.n0, n74Var.V.getAnimatedFraction()));
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n74Var.s0 = floatValue;
+                n74Var.setAlpha(floatValue);
+                m74 m74Var = n74Var.M;
+                if (m74Var != null) {
+                    m74Var.setScaleX(Utilities.i(n74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, n74Var.o0));
+                    n74Var.M.setScaleY(Utilities.i(n74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, n74Var.o0));
+                    n74Var.M.setAlpha(Math.max(0.0f, n74Var.s0 - 0.8f) * n74Var.o0 * 5.0f);
+                }
+                n74Var.invalidate();
+                break;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n74Var.o0 = floatValue2;
+                m74 m74Var2 = n74Var.M;
+                if (m74Var2 != null) {
+                    m74Var2.setScaleX(Utilities.i(n74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, floatValue2));
+                    n74Var.M.setScaleY(Utilities.i(n74Var.s0 * 1.25f, 1.0f, 0.0f) * nm.V1(0.9f, 1.0f, n74Var.o0));
+                    n74Var.M.setAlpha(Math.max(0.0f, n74Var.s0 - 0.8f) * n74Var.o0 * 5.0f);
+                    break;
+                }
+                break;
+            case 3:
+                n74Var.k();
+                break;
+            case 4:
+                n74Var.k();
+                break;
+            default:
+                float d2 = nm.d2(n74Var.n0, n74Var.Q, valueAnimator.getAnimatedFraction());
+                n74Var.T = d2;
+                n74Var.g(d2);
+                break;
         }
-        canvas.save();
-        float y = o74Var.getY() + o74Var.getMeasuredHeight() + 1.0f;
-        if (view == v74Var && k64Var != null) {
-            y = Math.max(y, k64Var.getY() + k64Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (an.M(16.0f) * i94Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

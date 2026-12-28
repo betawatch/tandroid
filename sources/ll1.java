@@ -1,72 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class ll1 {
-    public final int a;
-    public final int b;
-    public final float[] c;
-    public final boolean d;
-    public final boolean e;
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
 
-    public ll1(int i, int i2, float[] fArr) {
-        boolean z = false;
-        v2h.e("Input channel count must be positive.", i > 0);
-        v2h.e("Output channel count must be positive.", i2 > 0);
-        v2h.e("Coefficient array length is invalid.", fArr.length == i * i2);
-        this.a = i;
-        this.b = i2;
-        for (int i3 = 0; i3 < fArr.length; i3++) {
-            if (fArr[i3] < 0.0f) {
-                no6.j(jl4.p(i3, "Coefficient at index ", " is negative."));
-                throw null;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
             }
+            this.b = Arrays.copyOf(cArr, i3);
         }
-        this.c = fArr;
-        int i4 = 0;
-        boolean z2 = true;
-        boolean z3 = true;
-        boolean z4 = true;
-        while (i4 < i) {
-            int i5 = 0;
-            while (i5 < i2) {
-                float f = this.c[(this.b * i4) + i5];
-                boolean z5 = i4 == i5;
-                if (f != 1.0f && z5) {
-                    z4 = false;
-                }
-                if (f != 0.0f) {
-                    z2 = false;
-                    if (!z5) {
-                        z3 = false;
-                    }
-                }
-                i5++;
-            }
-            i4++;
-        }
-        this.d = z2;
-        if (this.a == this.b && z3 && z4) {
-            z = true;
-        }
-        this.e = z;
     }
 
-    public static ll1 a(int i, int i2) {
-        float[] fArr;
-        if (i == i2) {
-            fArr = new float[i2 * i2];
-            for (int i3 = 0; i3 < i2; i3++) {
-                fArr[(i2 * i3) + i3] = 1.0f;
+    public final void b() {
+        kl1 kl1Var = kl1.c;
+        char[] cArr = this.b;
+        kl1Var.getClass();
+        cArr.getClass();
+        synchronized (kl1Var) {
+            int i = kl1Var.b;
+            if (cArr.length + i < cu.a) {
+                kl1Var.b = i + cArr.length;
+                kl1Var.a.addLast(cArr);
             }
-        } else if (i == 1 && i2 == 2) {
-            fArr = new float[]{1.0f, 1.0f};
-        } else {
-            if (i != 2 || i2 != 1) {
-                throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
-            }
-            fArr = new float[]{0.5f, 0.5f};
         }
-        return new ll1(i, i2, fArr);
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

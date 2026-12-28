@@ -1,86 +1,141 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class q49 extends l94 {
-    final /* synthetic */ r49 this$0;
+public final class q49 implements jh6 {
+    public final /* synthetic */ t49 H;
+    public final Uri b;
+    public final cab c;
+    public final w37 d;
+    public final t49 e;
+    public final qt2 f;
+    public volatile boolean n;
+    public long s;
+    public axe x;
+    public boolean y;
+    public final o31 h = new o31();
+    public boolean r = true;
+    public final long a = eh6.h.getAndIncrement();
+    public n93 w = b(0, null);
 
-    /* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-    public static final class a extends l94 {
-        final /* synthetic */ r49 this$0;
+    public q49(t49 t49Var, Uri uri, h93 h93Var, w37 w37Var, t49 t49Var2, qt2 qt2Var) {
+        this.H = t49Var;
+        this.b = uri;
+        this.c = new cab(h93Var);
+        this.d = w37Var;
+        this.e = t49Var2;
+        this.f = qt2Var;
+    }
 
-        public a(r49 r49Var) {
-            this.this$0 = r49Var;
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            r49 r49Var = this.this$0;
-            int i = r49Var.a + 1;
-            r49Var.a = i;
-            if (i == 1 && r49Var.d) {
-                r49Var.f.e(tf6.ON_START);
-                r49Var.d = false;
+    @Override // jh6
+    public final void a() {
+        z83 z83Var;
+        wb4 wb4Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                n93 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                str = (list == null || list.isEmpty()) ? null : (String) list.get(0);
+                if (open != -1) {
+                    open += j;
+                    t49 t49Var = this.H;
+                    t49Var.L.post(new n49(t49Var, (byte) 0));
+                }
+                long j2 = open;
+                this.H.N = fs5.d(this.c.a.getResponseHeaders());
+                cab cabVar = this.c;
+                fs5 fs5Var = this.H.N;
+                if (fs5Var == null || (i = fs5Var.f) == -1) {
+                    z83Var = cabVar;
+                } else {
+                    z83Var = new ds5(cabVar, i, this);
+                    axe z = this.H.z(new s49(0, true));
+                    this.x = z;
+                    z.g(t49.p0);
+                }
+                this.d.S(z83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.H.N != null && (wb4Var = (wb4) this.d.c) != null) {
+                    wb4 a = wb4Var.a();
+                    if (a instanceof co7) {
+                        ((co7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    w37 w37Var = this.d;
+                    long j3 = this.s;
+                    wb4 wb4Var2 = (wb4) w37Var.c;
+                    wb4Var2.getClass();
+                    wb4Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        this.f.a();
+                        w37 w37Var2 = this.d;
+                        o31 o31Var = this.h;
+                        wb4 wb4Var3 = (wb4) w37Var2.c;
+                        wb4Var3.getClass();
+                        sd3 sd3Var = (sd3) w37Var2.d;
+                        sd3Var.getClass();
+                        i2 = wb4Var3.b(sd3Var, o31Var);
+                        long K = this.d.K();
+                        if (K > this.H.s + j) {
+                            this.f.d();
+                            t49 t49Var2 = this.H;
+                            t49Var2.L.post(t49Var2.K);
+                            j = K;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.K() != -1) {
+                    this.h.a = this.d.K();
+                }
+                ggh.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.K() != -1) {
+                    this.h.a = this.d.K();
+                }
+                ggh.a(this.c);
             }
         }
     }
 
-    public q49(r49 r49Var) {
-        this.this$0 = r49Var;
-    }
-
-    @Override // l94, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = ds9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((ds9) findFragmentByTag).a = this.this$0.n;
+    public final n93 b(long j, String str) {
+        Map map = t49.o0;
+        if (str != null && !str.startsWith("W/")) {
+            wq wqVar = new wq(4);
+            wqVar.y(map.entrySet());
+            wqVar.x("If-Range", str);
+            map = wqVar.e();
         }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.H.r;
+        Uri uri = this.b;
+        evh.l(uri, "The uri must be set.");
+        return new n93(uri, 1, null, map, j, -1L, str2, 6);
     }
 
-    @Override // l94, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        r49 r49Var = this.this$0;
-        int i = r49Var.b - 1;
-        r49Var.b = i;
-        if (i == 0) {
-            Handler handler = r49Var.e;
-            handler.getClass();
-            handler.postDelayed(r49Var.h, 700L);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        p49.a(activity, new a(this.this$0));
-    }
-
-    @Override // l94, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        r49 r49Var = this.this$0;
-        int i = r49Var.a - 1;
-        r49Var.a = i;
-        if (i == 0 && r49Var.c) {
-            r49Var.f.e(tf6.ON_STOP);
-            r49Var.d = true;
-        }
+    @Override // jh6
+    public final void e() {
+        this.n = true;
     }
 }

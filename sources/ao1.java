@@ -1,290 +1,144 @@
 // default package
 
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
 import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ao1 implements ve, ds7, j36, n36, bk9, rne, z95, m22, s71, t71, no5, ry2, ResultCallback, fn9, wx1 {
+public final /* synthetic */ class ao1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qx1 b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ ao1(qx1 qx1Var, byte b) {
+    public /* synthetic */ ao1(Object obj, float f, byte b) {
         this.a = b;
-        this.b = qx1Var;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // rne
-    public final void a(View view, RectF rectF) {
-        qx1 qx1Var = this.b;
-        qx1Var.m1.f0(rectF.top - qx1Var.q1.getBackgroundTranslationY(), rectF.left, 0.0f, qx1Var.q1.getBackgroundSizeY());
-    }
-
-    @Override // ry2
-    public final void b() {
-        qx1 qx1Var = this.b;
-        if (qx1Var.R3 != null || qx1Var.getParentActivity() == null) {
-            return;
-        }
-        qx1Var.o6();
-        qx1Var.R3.m(qx1Var.q6, qx1Var.f, 8);
-    }
-
-    @Override // bk9
-    public final void c(ArrayList arrayList) {
-        switch (this.a) {
-            case 9:
-                qx1 qx1Var = this.b;
-                if (qx1Var.getParentActivity() != null && qx1Var.getParentActivity() != null) {
-                    at1 at1Var = new at1(qx1Var, qx1Var, qx1Var.getParentActivity(), qx1Var.Na, arrayList);
-                    boolean g8 = qx1Var.g8();
-                    at1Var.j0 = g8;
-                    at1Var.h = g8;
-                    at1Var.q0 = false;
-                    qx1Var.T5(false);
-                    qx1Var.showDialog(at1Var);
-                    break;
-                }
-                break;
-            default:
-                qx1 qx1Var2 = this.b;
-                if (qx1Var2.getParentActivity() != null && qx1Var2.getParentActivity() != null) {
-                    js1 js1Var = new js1(qx1Var2, qx1Var2, qx1Var2.getParentActivity(), qx1Var2.Na, arrayList);
-                    boolean g82 = qx1Var2.g8();
-                    js1Var.j0 = g82;
-                    js1Var.h = g82;
-                    js1Var.q0 = false;
-                    qx1Var2.T5(false);
-                    qx1Var2.showDialog(js1Var);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // s71
-    public final void d(int i) {
-        qx1 qx1Var = this.b;
-        byte b = 1;
-        if (i == 1) {
-            qx1Var.ua();
-            return;
-        }
-        if (i == 2) {
-            qx1Var.ha();
-            return;
-        }
-        byte b2 = 0;
-        if (i == 3) {
-            qx1Var.W4 = true;
-            qx1Var.getMessagesController().z1(qx1Var.q6, qx1Var.c(), qx1Var.E1, true, new mp1(qx1Var, b2));
-            return;
-        }
-        if (i == 4) {
-            qx1Var.W4 = true;
-            qx1Var.getMessagesController().z1(qx1Var.q6, qx1Var.c(), qx1Var.F1, false, new mp1(qx1Var, b));
-            return;
-        }
-        if (i == 6) {
-            qx1Var.G7(true);
-            return;
-        }
-        if (i == 5) {
-            qx1Var.G7(false);
-        } else if (i == 0) {
-            y61 y61Var = qx1Var.c2;
-            if (y61Var != null) {
-                y61Var.U0(0, null);
-            }
-            qx1Var.xa();
-        }
-    }
-
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        qx1 qx1Var = this.b;
-        boolean z = false;
-        if (qx1Var.getParentActivity() != null) {
-            ge7 adapter = qx1Var.b2.getAdapter();
-            if ((adapter.M != null || adapter.N != null) && i != 0) {
-                ge7 adapter2 = qx1Var.b2.getAdapter();
-                if (adapter2.A0 != null && !adapter2.l0) {
-                    return false;
-                }
-                Object J = qx1Var.b2.getAdapter().J(i - 1);
-                if (J instanceof de7) {
-                    de7 de7Var = (de7) J;
-                    if (qx1Var.b2.getAdapter().N != null && abe.h) {
-                        qx1Var.e0.setFieldText("");
-                        du1 du1Var = qx1Var.e0;
-                        String str = de7Var.a;
-                        TLRPC.Chat chat = qx1Var.e;
-                        if (chat != null && chat.megagroup) {
-                            z = true;
-                        }
-                        du1Var.R1(null, str, true, z);
-                        return true;
-                    }
-                } else if (J instanceof String) {
-                    if (qx1Var.b2.getAdapter().N == null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, qx1Var.Na, qx1Var.getParentActivity());
-                        String M0 = oo6.M0(R.string.AppName, null);
-                        df dfVar = alertDialog$Builder.a;
-                        dfVar.V = M0;
-                        dfVar.X = oo6.M0(2131751985, null);
-                        alertDialog$Builder.j(oo6.M0(2131752022, null), new ao1(qx1Var, (byte) 25));
-                        alertDialog$Builder.g(oo6.M0(2131752532, null), null);
-                        qx1Var.showDialog(dfVar);
-                        return true;
-                    }
-                    if (abe.h) {
-                        qx1Var.e0.setFieldText("");
-                        du1 du1Var2 = qx1Var.e0;
-                        String str2 = (String) J;
-                        TLRPC.Chat chat2 = qx1Var.e;
-                        if (chat2 != null && chat2.megagroup) {
-                            z = true;
-                        }
-                        du1Var2.R1(null, str2, true, z);
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // m22
-    public final void f(boolean z, boolean z2) {
-        qx1 qx1Var = this.b;
-        qx1Var.f1.j(qx1Var.Oa.b(), z, z2);
-    }
-
-    @Override // no5
-    public final void h(int i, ArrayList arrayList) {
-        qx1 qx1Var = this.b;
-        qx1Var.getMessagesController().l(qx1Var.e, qx1Var, arrayList, i, null, null, null);
-        qx1Var.getMessagesController().j2(qx1Var.q6, qx1Var.f, qx1Var.e);
-        qx1Var.Sd(true);
-        qx1Var.pd(true);
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        qx1 qx1Var = this.b;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                lh7 lh7Var = qx1Var.C5;
-                if (lh7Var != null) {
-                    lh7Var.d(null, qx1Var.q6);
+                yv1 yv1Var = (yv1) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1Var.g9 = floatValue;
+                yv1Var.k9 = floatValue / f;
+                View view = yv1Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
                 }
-                qx1Var.L6();
                 break;
             case 1:
-                qx1Var.Ca(1);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                float f2 = ChatActivityEnterView.s9;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uy1 uy1Var = chatActivityEnterView.I0;
+                if (uy1Var != null) {
+                    uy1Var.setAlpha(1.0f - floatValue2);
+                }
+                rx1 rx1Var = chatActivityEnterView.Q4;
+                float V1 = nm.V1(1.0f, 0.6f, floatValue2);
+                rx1Var.getClass();
+                ChatActivityEnterView chatActivityEnterView2 = rx1Var.b;
+                chatActivityEnterView2.h = V1;
+                chatActivityEnterView2.E2();
+                rx1 rx1Var2 = chatActivityEnterView.S4;
+                rx1Var2.getClass();
+                ChatActivityEnterView chatActivityEnterView3 = rx1Var2.b;
+                chatActivityEnterView3.n = (1.0f - floatValue2) * f;
+                chatActivityEnterView3.E2();
                 break;
             case 2:
-                qx1Var.getMessagesController().A5(null, qx1Var.f.id);
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((t7) obj).c;
+                rx1 rx1Var3 = chatActivityEnterView4.Q4;
+                float V12 = nm.V1(0.6f, 1.0f, floatValue3);
+                rx1Var3.getClass();
+                ChatActivityEnterView chatActivityEnterView5 = rx1Var3.b;
+                chatActivityEnterView5.h = V12;
+                chatActivityEnterView5.E2();
+                rx1 rx1Var4 = chatActivityEnterView4.S4;
+                rx1Var4.getClass();
+                ChatActivityEnterView chatActivityEnterView6 = rx1Var4.b;
+                chatActivityEnterView6.n = f * floatValue3;
+                chatActivityEnterView6.E2();
+                break;
+            case 3:
+                ((o82) obj).T.setTranslationY(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 4:
-                qx1Var.finishFragment();
+                ArrayList arrayList = (ArrayList) obj;
+                float floatValue4 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    View view2 = (View) arrayList.get(i);
+                    if (view2 != null) {
+                        view2.setTranslationY(f * floatValue4);
+                    }
+                }
                 break;
             case 5:
-                iu1 iu1Var = qx1Var.I0;
-                if (iu1Var != null) {
-                    iu1Var.callOnClick();
-                    break;
-                }
+                oq4 oq4Var = (oq4) obj;
+                WindowManager.LayoutParams layoutParams = oq4Var.g;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oq4Var.F = floatValue5;
+                layoutParams.x = (int) floatValue5;
+                oq4Var.k.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                oq4Var.v();
                 break;
             case 6:
-                qx1Var.finishFragment();
+                s sVar = (s) obj;
+                float exp = (float) Math.exp(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                sVar.d2 = exp;
+                float f3 = (exp - 1.0f) / (f - 1.0f);
+                sVar.D0 = f3;
+                sVar.V.G(f3);
                 break;
-            case 11:
-                qx1Var.getLocationController().k(qx1Var.q6);
+            case 7:
+                ((iq8) obj).V.setTranslationY(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
-            case 13:
-                qx1Var.getClass();
-                qx1Var.showDialog(new mv1(qx1Var, qx1Var.getParentActivity(), qx1Var));
+            case 8:
+                w59 w59Var = (w59) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float V13 = nm.V1(0.0f, f, floatValue6);
+                w59Var.a.setTranslationX(V13);
+                w59Var.b.setTranslationX(V13);
+                ImageView imageView = w59Var.c;
+                imageView.setTranslationX(V13);
+                ji2 ji2Var = w59Var.f;
+                ji2Var.setTranslationX((ki6.a0 ? nm.M(32.0f) : -nm.M(32.0f)) + V13);
+                float f4 = (floatValue6 * 0.5f) + 0.5f;
+                ji2Var.setScaleX(f4);
+                ji2Var.setScaleY(f4);
+                ji2Var.setAlpha(floatValue6);
+                float f5 = 1.0f - floatValue6;
+                float f6 = (f5 * 0.5f) + 0.5f;
+                imageView.setScaleX(f6);
+                imageView.setScaleY(f6);
+                imageView.setAlpha(f5);
                 break;
-            case 14:
-                qx1Var.o6();
-                UndoView undoView = qx1Var.R3;
-                if (undoView != null) {
-                    undoView.j(75, 0L, null);
-                    break;
-                }
-                break;
-            case 15:
-                lh7 lh7Var2 = qx1Var.C5;
-                if (lh7Var2 != null && lh7Var2.d != null) {
-                    qx1Var.Ca(0);
-                    break;
-                }
-                break;
-            case 16:
-                qx1Var.M7(true);
-                break;
-            case 24:
-                hh7 hh7Var = (hh7) qx1Var.c5.get(Integer.valueOf(qx1Var.e5));
-                if (hh7Var == null) {
-                    hh7Var = (hh7) qx1Var.L6[0].get(qx1Var.e5);
-                }
-                qx1Var.Zc(hh7Var);
+            case 9:
+                gmf gmfVar = (gmf) obj;
+                gmfVar.getClass();
+                gmfVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                gmfVar.a.invalidate();
                 break;
             default:
-                ge7 adapter = qx1Var.b2.getAdapter();
-                adapter.x.c();
-                adapter.M.clear();
-                adapter.f();
-                le7 le7Var = adapter.Z;
-                if (le7Var != null) {
-                    le7Var.a(false);
-                    break;
-                }
+                uqf uqfVar = (uqf) obj;
+                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uqfVar.c = uqfVar.c();
+                uqfVar.d = f * floatValue7;
+                uqfVar.s = floatValue7 > 0.0f;
                 break;
         }
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        a64 a64Var = (a64) obj;
-        qx1 qx1Var = this.b;
-        ox1 ox1Var = qx1Var.Na;
-        ox1Var.s(a64Var, ox1Var.g, qx1Var.m6 != 0, null, false);
-    }
-
-    @Override // ds7
-    public final void p(boolean z) {
-        qx1 qx1Var = this.b;
-        q28 notificationCenter = qx1Var.getNotificationCenter();
-        int i = q28.s;
-        notificationCenter.n(qx1Var, i);
-        qx1Var.getNotificationCenter().k(i, new Object[0]);
-        qx1Var.finishFragment();
-        qx1Var.getNotificationCenter().k(q28.L2, Long.valueOf(qx1Var.q6), qx1Var.f, qx1Var.e, Boolean.valueOf(z));
-    }
-
-    @Override // z95
-    public final void r(int i) {
-        this.b.V7(i);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-    }
-
-    @Override // no5
-    public final void g(TLRPC.User user) {
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
     }
 }

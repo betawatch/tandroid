@@ -1,110 +1,126 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.WindowManager;
+import java.util.Arrays;
 import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class z5a extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+public final /* synthetic */ class z5a implements Runnable {
     public final /* synthetic */ byte a;
-    public pn9 b;
-    public on9 c;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z5a(Bundle bundle, byte b) {
-        super(bundle);
+    public /* synthetic */ z5a(SecretMediaViewer secretMediaViewer, byte b) {
         this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    public static String h0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
-        }
-        return (i / 1000) + " kbps";
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        Locale locale;
+        String format;
+        byte b = this.a;
+        byte b2 = 4;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
             case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(oo6.M0(2131745546, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new t39(this, (byte) 10));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                pn9 pn9Var = new pn9(context, null);
-                this.b = pn9Var;
-                pn9Var.z1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new vh6());
-                this.b.setVerticalScrollBarEnabled(false);
-                pn9 pn9Var2 = this.b;
-                i50 i50Var = new i50(context, (byte) 1);
-                this.c = i50Var;
-                pn9Var2.setAdapter(i50Var);
-                this.b.setOnItemClickListener(new if9(this, (byte) 5));
-                frameLayout.addView(this.b, hyg.c(-1.0f, -1));
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.o0 = (byte) 0;
+                secretMediaViewer.e.setLayerType(0, null);
+                secretMediaViewer.e.setVisibility(4);
+                secretMediaViewer.s = false;
+                secretMediaViewer.P = null;
+                secretMediaViewer.O = false;
+                secretMediaViewer.j();
+                nm.i3(new z5a(secretMediaViewer, b2), 50L);
+                break;
+            case 1:
+                u6a u6aVar = secretMediaViewer.e;
+                if (u6aVar != null) {
+                    u6aVar.setLayerType(0, null);
+                    secretMediaViewer.e.setVisibility(4);
+                    secretMediaViewer.o0 = (byte) 0;
+                    secretMediaViewer.s = false;
+                    secretMediaViewer.P = null;
+                    secretMediaViewer.O = false;
+                    secretMediaViewer.j();
+                    nm.i3(new z5a(secretMediaViewer, b2), 50L);
+                    secretMediaViewer.e.setScaleX(1.0f);
+                    secretMediaViewer.e.setScaleY(1.0f);
+                    break;
+                }
+                break;
+            case 2:
+                kk8 kk8Var = secretMediaViewer.H;
+                if (kk8Var != null) {
+                    long S = kk8Var.S();
+                    long U = secretMediaViewer.H.U();
+                    if (U == -9223372036854775807L) {
+                        S = 0;
+                        U = 0;
+                    }
+                    if (U > 0) {
+                        lcf lcfVar = secretMediaViewer.S;
+                        if (!lcfVar.f) {
+                            lcfVar.h(false, S / U);
+                            secretMediaViewer.T.invalidate();
+                        }
+                    }
+                    int[] iArr = secretMediaViewer.l1;
+                    Arrays.fill(iArr, 0);
+                    int[] iArr2 = secretMediaViewer.m1;
+                    Arrays.fill(iArr2, 0);
+                    kk8 kk8Var2 = secretMediaViewer.H;
+                    if (kk8Var2 != null) {
+                        long max = Math.max(0L, kk8Var2.S()) / 1000;
+                        long max2 = Math.max(0L, secretMediaViewer.H.U()) / 1000;
+                        iArr[0] = (int) (max / 60);
+                        iArr[1] = (int) (max % 60);
+                        iArr2[0] = (int) (max2 / 60);
+                        iArr2[1] = (int) (max2 % 60);
+                    }
+                    int i = iArr[0];
+                    if (i >= 60) {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
+                    } else {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
+                    }
+                    int i2 = iArr2[0];
+                    String format2 = i2 >= 60 ? String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1])) : String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
+                    secretMediaViewer.U.l(format + " / " + format2, false);
+                    if (secretMediaViewer.H.c0()) {
+                        nm.i3(secretMediaViewer.k1, 17L);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                secretMediaViewer.n(false, true);
                 break;
             default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(oo6.M0(2131753872, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                pn9 pn9Var3 = new pn9(context, null);
-                this.b = pn9Var3;
-                pn9Var3.setSectionsDrawBackground(true);
-                this.b.z1();
-                this.b.setLayoutManager(new vh6());
-                this.b.setVerticalScrollBarEnabled(false);
-                pn9 pn9Var4 = this.b;
-                i50 i50Var2 = new i50(context, (byte) 0);
-                this.c = i50Var2;
-                pn9Var4.setAdapter(i50Var2);
-                this.b.setOnItemClickListener(new t(this, (byte) 6));
-                frameLayout2.addView(this.b, hyg.c(-1.0f, -1));
+                au5 au5Var = secretMediaViewer.k0;
+                if (au5Var != null) {
+                    au5Var.a();
+                    secretMediaViewer.k0 = null;
+                }
+                secretMediaViewer.h.e0(null);
+                try {
+                    if (secretMediaViewer.d.getParent() != null) {
+                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+                secretMediaViewer.l0 = false;
                 break;
         }
-        return this.fragmentView;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final pn9 getListViewForSimpleGlass() {
-        switch (this.a) {
-        }
-        return this.b;
-    }
-
-    public final void i0(int i, CharSequence[] charSequenceArr, ku9 ku9Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = oo6.M0(i, null);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.V = M0;
-        alertDialog$Builder.e(charSequenceArr, new ij((Object) this, (Object) ku9Var, (byte) 10));
-        showDialog(dfVar);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
+    public /* synthetic */ z5a(SecretMediaViewer secretMediaViewer, ol8 ol8Var, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 }

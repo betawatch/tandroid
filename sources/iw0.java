@@ -1,37 +1,56 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iw0 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y98 b;
-    public final /* synthetic */ EditTextBoldCursor c;
+public final class iw0 extends yv1 {
+    public final /* synthetic */ byte je = 1;
+    public boolean ke;
+    public final /* synthetic */ qzc le;
+    public final /* synthetic */ long me;
+    public final /* synthetic */ Object ne;
 
-    public /* synthetic */ iw0(y98 y98Var, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = y98Var;
-        this.c = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iw0(Bundle bundle, qzc qzcVar, qzc[] qzcVarArr, long j) {
+        super(bundle);
+        this.le = qzcVar;
+        this.ne = qzcVarArr;
+        this.me = j;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        y98 y98Var = this.b;
+    @Override // yv1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        byte b = this.je;
+        long j = this.me;
+        Object obj = this.ne;
+        qzc qzcVar = this.le;
         switch (b) {
             case 0:
-                y98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                break;
-            case 1:
-                y98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                super.onBecomeFullyVisible();
+                if (!this.ke) {
+                    this.ke = true;
+                    u41.b0(this).I(R.raw.contact_check, ki6.a0(null, null, 2131751662, n6f.r(qzcVar)), nm.S2(ki6.a0(null, null, 2131751663, n6f.r(((hx0) obj).b0)), -1, 0, new tu((Object) this, j, (byte) 3), null)).j();
+                    break;
+                }
                 break;
             default:
-                y98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                super.onBecomeFullyVisible();
+                if (!this.ke) {
+                    this.ke = true;
+                    u41.b0(this).I(R.raw.contact_check, ki6.a0(null, null, 2131751662, n6f.r(qzcVar)), nm.S2(ki6.a0(null, null, 2131751663, n6f.r(((qzc[]) obj)[0])), -1, 0, new tu((Object) this, j, (byte) 18), null)).j();
+                    break;
+                }
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iw0(hx0 hx0Var, Bundle bundle, qzc qzcVar, long j) {
+        super(bundle);
+        this.ne = hx0Var;
+        this.le = qzcVar;
+        this.me = j;
     }
 }

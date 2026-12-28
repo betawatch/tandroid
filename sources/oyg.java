@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class oyg {
-    public static final void a(ime imeVar, nq nqVar, vf6 vf6Var) {
-        AutoCloseable autoCloseable;
-        nqVar.getClass();
-        vf6Var.getClass();
-        jme jmeVar = imeVar.a;
-        synchronized (jmeVar.a) {
-            autoCloseable = (AutoCloseable) jmeVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+public final class oyg implements mz7 {
+    public static final oyg a = new oyg();
+
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    }
+
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        laa laaVar = (laa) autoCloseable;
-        if (laaVar == null || laaVar.c) {
-            return;
-        }
-        laaVar.a(nqVar, vf6Var);
-        uf6 uf6Var = ((fg6) vf6Var).b;
-        if (uf6Var == uf6.b || uf6Var.compareTo(uf6.d) >= 0) {
-            nqVar.g();
-        } else {
-            vf6Var.a(new mh3(vf6Var, nqVar, (byte) 1));
-        }
+        throw null;
     }
 }

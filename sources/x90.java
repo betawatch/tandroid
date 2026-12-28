@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x90 implements f68 {
+public final class x90 implements mz7 {
     public static final x90 a = new x90();
-    public static final bj4 b = new bj4("eventsDroppedCount", w50.o(w50.n(bd9.class, new wz(1))));
-    public static final bj4 c = new bj4("reason", w50.o(w50.n(bd9.class, new wz(3))));
+    public static final kf4 b = kf4.c("sessionId");
+    public static final kf4 c = kf4.c("firstSessionId");
+    public static final kf4 d = kf4.c("sessionIndex");
+    public static final kf4 e = kf4.c("eventTimestampUs");
+    public static final kf4 f = kf4.c("dataCollectionStatus");
+    public static final kf4 g = kf4.c("firebaseInstallationId");
+    public static final kf4 h = kf4.c("firebaseAuthenticationToken");
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        er6 er6Var = (er6) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.g(b, er6Var.a);
-        g68Var.a(c, er6Var.b);
+        gia giaVar = (gia) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, giaVar.a);
+        nz7Var.a(c, giaVar.b);
+        nz7Var.e(d, giaVar.c);
+        nz7Var.g(e, giaVar.d);
+        nz7Var.a(f, giaVar.e);
+        nz7Var.a(g, giaVar.f);
+        nz7Var.a(h, giaVar.g);
     }
 }

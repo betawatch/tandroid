@@ -1,132 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ah2 extends yn1 {
-    public StaticLayout B0;
-    public int C0;
-    public final RectF D0;
+public final /* synthetic */ class ah2 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public ah2(bqd bqdVar, Context context, boolean z) {
-        super(bqdVar, context, z);
-        this.D0 = new RectF();
+    public /* synthetic */ ah2(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public static CharSequence j0(CharSequence charSequence, TextPaint textPaint) {
-        if (charSequence instanceof Spannable) {
-            Spannable spannable = (Spannable) charSequence;
-            for (l24 l24Var : (l24[]) spannable.getSpans(0, spannable.length(), l24.class)) {
-                spannable.removeSpan(l24Var);
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x007a, code lost:
+    
+        if (r6 <= 0) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x010d, code lost:
+    
+        if (r9 <= 0) goto L75;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        n0d n0dVar;
+        n0d n0dVar2;
+        n0d n0dVar3;
+        n0d n0dVar4;
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                uh2 uh2Var = (uh2) obj3;
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) ((TLObject) obj);
+                TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) ((TLObject) obj2);
+                long G1 = xa7.G1(channelParticipant.peer);
+                long G12 = xa7.G1(channelParticipant2.peer);
+                int i3 = -100;
+                if (G1 > 0) {
+                    qzc b2 = uh2Var.getMessagesController().b2(Long.valueOf(xa7.G1(channelParticipant.peer)));
+                    i = (b2 == null || (n0dVar2 = b2.status) == null) ? 0 : b2.self ? i2 + 50000 : n0dVar2.expires;
+                } else {
+                    i = -100;
+                }
+                if (G12 > 0) {
+                    qzc b22 = uh2Var.getMessagesController().b2(Long.valueOf(xa7.G1(channelParticipant2.peer)));
+                    i3 = (b22 == null || (n0dVar = b22.status) == null) ? 0 : b22.self ? i2 + 50000 : n0dVar.expires;
+                }
+                if (i <= 0 || i3 <= 0) {
+                    if (i < 0) {
+                        if (i3 < 0) {
+                            if (i <= i3) {
+                                if (i >= i3) {
+                                }
+                            }
+                            break;
+                        }
+                        break;
+                    }
+                    if (i != 0 || i3 == 0) {
+                        if ((i3 >= 0 || i <= 0) && (i3 != 0 || i == 0)) {
+                        }
+                    }
+                } else if (i <= i3) {
+                    if (i >= i3) {
+                    }
+                }
+                break;
+            default:
+                gk5 gk5Var = (gk5) obj3;
+                qzc b23 = gj7.w1(gk5Var.a).b2(Long.valueOf(xa7.G1(((TLRPC.ChannelParticipant) ((TLObject) obj)).peer)));
+                qzc b24 = gj7.w1(gk5Var.a).b2(Long.valueOf(xa7.G1(((TLRPC.ChannelParticipant) ((TLObject) obj2)).peer)));
+                int i4 = (b23 == null || (n0dVar4 = b23.status) == null) ? 0 : b23.self ? i2 + 50000 : n0dVar4.expires;
+                int i5 = (b24 == null || (n0dVar3 = b24.status) == null) ? 0 : b24.self ? i2 + 50000 : n0dVar3.expires;
+                if (i4 <= 0 || i5 <= 0) {
+                    if (i4 < 0) {
+                        if (i5 < 0) {
+                            if (i4 <= i5) {
+                                if (i4 >= i5) {
+                                }
+                            }
+                            break;
+                        }
+                        break;
+                    }
+                    if (i4 != 0 || i5 == 0) {
+                        if ((i5 >= 0 || i4 <= 0) && (i5 != 0 || i4 == 0)) {
+                        }
+                    }
+                } else if (i4 <= i5) {
+                    if (i4 >= i5) {
+                    }
+                }
+                break;
         }
-        return o24.n(charSequence, textPaint.getFontMetricsInt(), false, null, 0, 0.85f, 0);
-    }
-
-    @Override // yn1
-    public final StaticLayout A(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.B0 = null;
-        this.C0 = 0;
-        if (!this.i0) {
-            return super.A(i, textPaint, charSequence);
-        }
-        CharSequence j0 = j0(charSequence, textPaint);
-        StaticLayout staticLayout = new StaticLayout(o24.n(an.X2(oo6.M0(2131743815, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        this.B0 = staticLayout;
-        this.C0 = an.M(12.0f) + staticLayout.getHeight();
-        return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-    }
-
-    @Override // yn1
-    public final void C(Canvas canvas) {
-        if (this.B0 == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate((getLayoutWidth() - this.B0.getWidth()) / 2, getTextY() - this.C0);
-        this.B0.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // yn1
-    public final RectF K(int i) {
-        if (this.B0 == null) {
-            return null;
-        }
-        float measuredWidth = getMeasuredWidth() / 2;
-        float textWidth = (measuredWidth - (getTextWidth() / 2.0f)) - an.M(17.0f);
-        float f = i;
-        float textWidth2 = (getTextWidth() / 2.0f) + measuredWidth + an.M(17.0f);
-        float M = an.M(28.0f) + getTextHeight() + i + this.C0;
-        RectF rectF = this.D0;
-        rectF.set(textWidth, f, textWidth2, M);
-        return rectF;
-    }
-
-    @Override // yn1
-    public final int O(int i) {
-        if (this.i0) {
-            return Math.min(i - an.M(this.L ? 28.0f : 82.0f), an.M(272.0f));
-        }
-        return i;
-    }
-
-    @Override // yn1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override // yn1
-    public int getCardExtraHeight() {
-        if (this.B0 == null) {
-            return 0;
-        }
-        return an.M(24.0f) + this.C0;
-    }
-
-    @Override // yn1, pw5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // yn1
-    public zg7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // yn1
-    public wd2 getItemType() {
-        return wd2.O;
-    }
-
-    @Override // yn1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // yn1, pw5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // yn1
-    public TextPaint getTextLayoutPaint() {
-        return this.i0 ? (TextPaint) Q("paintChatActionText3") : super.getTextLayoutPaint();
-    }
-
-    @Override // yn1
-    public int getTextTopOffset() {
-        if (this.B0 == null) {
-            return 0;
-        }
-        return an.M(11.0f) + this.C0;
+        return 1;
     }
 }

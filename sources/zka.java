@@ -1,28 +1,36 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class zka extends tj9 {
-    public final /* synthetic */ ala P;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zka {
+    public final de a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zka(int i, ta3 ta3Var, ala alaVar, Context context) {
-        super(1, i, ta3Var, context, false, true);
-        this.P = alaVar;
+    public zka(View view) {
+        de deVar = new de(view, (byte) 5);
+        this.b = System.currentTimeMillis();
+        this.a = deVar;
+        h1g h1gVar = Utilities.c;
+        this.c = nm.V1(5.0f, 9.0f, Utilities.l(h1gVar.nextFloat()));
+        this.d = nm.V1(2.5f, 5.0f, Utilities.l(h1gVar.nextFloat()));
+        this.e = nm.V1(2.5f, 5.2f, Utilities.l(h1gVar.nextFloat()));
     }
 
-    @Override // tj9
-    public final void b(long j) {
-        e R = LaunchActivity.R();
-        if (R == null) {
-            return;
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = (System.currentTimeMillis() - this.b) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * nm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * nm.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
         }
-        gvb createOverlayStoryViewer = R.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, vob.a(this.P.d.r));
     }
 }

@@ -1,39 +1,52 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n0d extends TLMethod {
-    public byte[] data;
-    private int flags;
-    public int id;
-    public TLRPC.InputPeer peer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class n0d extends TLObject {
+    public boolean by_me;
+    public int expires;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_botCallbackAnswer.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "ephemeral.getCallbackAnswer";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1067738312);
-        int flag = TLObject.setFlag(this.flags, 2, this.data != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeByteArray(this.data);
+    public static n0d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_userStatusHidden;
+        switch (i) {
+            case TLRPC.TL_userStatusHidden.constructor /* -813865807 */:
+                tL_userStatusHidden = new TLRPC.TL_userStatusHidden();
+                break;
+            case -496024847:
+                tL_userStatusHidden = new w0d();
+                break;
+            case -306628279:
+                tL_userStatusHidden = new u0d();
+                break;
+            case 9203775:
+                tL_userStatusHidden = new t0d();
+                break;
+            case 129960444:
+                tL_userStatusHidden = new s0d();
+                break;
+            case 164646985:
+                tL_userStatusHidden = new o0d();
+                break;
+            case 1410997530:
+                tL_userStatusHidden = new r0d();
+                break;
+            case 1703516023:
+                tL_userStatusHidden = new p0d();
+                break;
+            case 2011940674:
+                tL_userStatusHidden = new q0d();
+                break;
+            case 2065268168:
+                tL_userStatusHidden = new v0d();
+                break;
+            default:
+                tL_userStatusHidden = null;
+                break;
         }
+        return (n0d) TLObject.TLdeserialize("UserStatus", tL_userStatusHidden, inputSerializedData, i, z);
     }
 }

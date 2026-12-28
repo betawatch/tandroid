@@ -1,116 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class n2e extends e {
-    public l2e a;
-    public pn9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final class n2e extends TLMethod {
+    public int add_offset;
+    public agc filter;
+    public int flags;
+    public p5c from_id;
+    public long hash;
+    public int limit;
+    public int max_date;
+    public int max_id;
+    public int min_date;
+    public int min_id;
+    public int offset_id;
+    public p5c peer;
+    public String q;
+    public p5c saved_peer_id;
+    public ArrayList<TLRPC.Reaction> saved_reaction = new ArrayList<>();
+    public int top_msg_id;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new yf0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t39(this, (byte) 22));
-        this.simpleActionBar.setTitle(oo6.M0(2131747477, null));
-        pn9 pn9Var = new pn9(context, null);
-        this.b = pn9Var;
-        pn9Var.z1();
-        this.b.setSectionsDrawBackground(true);
-        kh3 kh3Var = new kh3();
-        kh3Var.C = false;
-        kh3Var.m = false;
-        this.b.setItemAnimator(kh3Var);
-        this.b.setLayoutManager(new vh6());
-        pn9 pn9Var2 = this.b;
-        l2e l2eVar = new l2e(this);
-        this.a = l2eVar;
-        pn9Var2.setAdapter(l2eVar);
-        this.b.setOnItemClickListener(new k2e(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final pn9 getListViewForSimpleGlass() {
-        return this.b;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.search";
     }
 
-    public final void h0(int i) {
-        d58 d58Var = getNotificationsController().k0;
-        d58Var.getClass();
-        String p = o48.p(this.c, i, true);
-        d58Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
-        utc utcVar = new utc();
-        utcVar.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().n1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        utcVar.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(utcVar, new bj2((byte) 0));
-    }
-
-    public final void i0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (this.isPaused || this.a == null) {
-            arrayList = null;
-        } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(703497338);
+        int flag = TLObject.setFlag(this.flags, 1, this.from_id != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.saved_peer_id != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.saved_reaction != null);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.q);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.from_id.serializeToStream(outputSerializedData);
         }
-        arrayList2.clear();
-        arrayList2.add(new m2e(1, null));
-        ArrayList m = getMessagesController().m4.m(-this.c);
-        int i = 0;
-        if (m != null) {
-            int i2 = 0;
-            while (i < m.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) m.get(i)).id))) {
-                    arrayList2.add(new m2e(2, (TLRPC.TL_forumTopic) m.get(i)));
-                    i2 = 1;
-                }
-                i++;
-            }
-            i = i2;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        if (i != 0) {
-            arrayList2.add(new m2e(3, null));
-            arrayList2.add(new m2e(4, null));
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.saved_reaction);
         }
-        arrayList2.add(new m2e(3, null));
-        l2e l2eVar = this.a;
-        if (l2eVar != null) {
-            l2eVar.E(arrayList, arrayList2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        i0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.min_date);
+        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

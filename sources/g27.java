@@ -1,139 +1,170 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.os.RemoteException;
+import android.util.Log;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g27 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+public abstract class g27 {
+    public final Context a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
+    public Object n;
 
-    public /* synthetic */ g27(c57 c57Var, long j, long j2, ArrayList arrayList) {
-        this.a = (byte) 1;
-        this.b = c57Var;
-        this.c = j;
-        this.d = j2;
-        this.e = arrayList;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
-        long j2;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                c57 c57Var = (c57) obj2;
-                int[] iArr = (int[]) obj;
-                c57Var.getClass();
-                for (int i3 = 0; i3 < 9; i3++) {
-                    if (iArr[i3] < 0) {
-                        iArr[i3] = 0;
-                    }
-                }
-                boolean z = tLObject instanceof Vector;
-                long j3 = this.c;
-                long j4 = this.d;
-                if (z) {
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    int i4 = 0;
-                    while (i4 < size) {
-                        ylc ylcVar = (ylc) vector.objects.get(i4);
-                        TLRPC.MessagesFilter messagesFilter = ylcVar.filter;
-                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
-                            i2 = 0;
-                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
-                            i2 = 1;
-                        } else {
-                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
-                                i = 2;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
-                                i = 3;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
-                                i = 4;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
-                                i = 5;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
-                                i = 6;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
-                                i = 7;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
-                                i = 8;
-                            } else {
-                                j = j3;
-                                j2 = j4;
-                                i4++;
-                                j3 = j;
-                                j4 = j2;
-                            }
-                            i2 = i;
-                        }
-                        int i5 = ylcVar.count;
-                        iArr[i2] = i5;
-                        long j5 = j3;
-                        long j6 = j4;
-                        c57Var.M1(i2, i5, j5, j6);
-                        j = j5;
-                        j2 = j6;
-                        i4++;
-                        j3 = j;
-                        j4 = j2;
-                    }
-                }
-                an.h3(new f27(c57Var, j3, j4, iArr, (byte) 2));
-                break;
-            case 1:
-                c57 c57Var2 = (c57) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                long j7 = this.d;
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    c57.P1(messages_messages.messages);
-                    if (!messages_messages.messages.isEmpty()) {
-                        c57Var2.getMessagesController().O0(Long.valueOf(this.c));
-                        lz5.T(messages_messages.messages);
-                        c57Var2.n(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
-                        c57Var2.getMessagesStorage().r1(messages_messages.users, messages_messages.chats, true, true);
-                        ArrayList<TLRPC.Message> arrayList2 = messages_messages.messages;
-                        if (!arrayList2.isEmpty()) {
-                            c57Var2.getMessagesStorage().a.b(new xo6((Object) c57Var2, (Object) arrayList2, j7, (byte) 2));
-                            break;
-                        }
-                    }
-                }
-                c57Var2.getMessagesStorage().j2(j7, arrayList, false, -1, 0, false, null);
-                break;
-            case 2:
-                hdb hdbVar = (hdb) obj2;
-                ege egeVar = (ege) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    wp7.w1(hdbVar.a).f4((TLRPC.Updates) tLObject, false);
-                }
-                an.h3(new cf5(hdbVar, egeVar, tL_error, tLObject, this.c, this.d));
-                break;
-            default:
-                an.h3(new z45(obj2, tLObject, (TLObject) obj, this.c, this.d, (byte) 1));
-                break;
+    public g27(Context context, yd3 yd3Var) {
+        this.e = new c1(this, (byte) 10);
+        if (context == null) {
+            ji6.l("context must not be null");
+            throw null;
+        }
+        this.a = context;
+        if (yd3Var == null) {
+            this.d = new yd3((Object) new ComponentName(context, getClass()), (byte) 29);
+        } else {
+            this.d = yd3Var;
         }
     }
 
-    public /* synthetic */ g27(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.d = j2;
+    public e27 c(String str) {
+        if (str != null) {
+            return null;
+        }
+        ji6.l("initialMemberRouteId cannot be null.");
+        return null;
+    }
+
+    public abstract f27 d(String str);
+
+    public f27 e(String str, String str2) {
+        if (str == null) {
+            ji6.l("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return d(str);
+        }
+        ji6.l("routeGroupId cannot be null");
+        return null;
+    }
+
+    public abstract void f(l17 l17Var);
+
+    public final void g(ys4 ys4Var) {
+        q27.b();
+        if (((ys4) this.n) != ys4Var) {
+            this.n = ys4Var;
+            if (this.c) {
+                return;
+            }
+            this.c = true;
+            ((c1) this.e).sendEmptyMessage(1);
+        }
+    }
+
+    public final void h(l17 l17Var) {
+        q27.b();
+        if (Objects.equals((l17) this.h, l17Var)) {
+            return;
+        }
+        this.h = l17Var;
+        if (this.b) {
+            return;
+        }
+        this.b = true;
+        ((c1) this.e).sendEmptyMessage(2);
+    }
+
+    public abstract Object i(kw3 kw3Var, Context context);
+
+    public abstract void j();
+
+    public final boolean k() {
+        return m() != null;
+    }
+
+    public final void l() {
+        synchronized (this.d) {
+            if (this.n == null) {
+                return;
+            }
+            try {
+                j();
+            } catch (RemoteException e) {
+                Log.e((String) this.e, "Could not finalize native handle", e);
+            }
+        }
+    }
+
+    public final Object m() {
+        kw3 kw3Var;
+        synchronized (this.d) {
+            Object obj = this.n;
+            if (obj != null) {
+                return obj;
+            }
+            try {
+                kw3Var = kw3.c(this.a, kw3.c, (String) this.f);
+            } catch (hw3 unused) {
+                String concat = "com.google.android.gms.vision.".concat((String) this.h);
+                if (Log.isLoggable("Vision", 3)) {
+                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
+                }
+                try {
+                    kw3Var = kw3.c(this.a, kw3.b, concat);
+                } catch (hw3 e) {
+                    dqh.a(e, "Error loading optional module %s", concat);
+                    if (!this.b) {
+                        String str = (String) this.h;
+                        if (Log.isLoggable("Vision", 3)) {
+                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                        }
+                        String str2 = (String) this.h;
+                        Intent intent = new Intent();
+                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
+                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+                        this.a.sendBroadcast(intent);
+                        this.b = true;
+                    }
+                    kw3Var = null;
+                }
+            }
+            if (kw3Var != null) {
+                try {
+                    this.n = i(kw3Var, this.a);
+                } catch (RemoteException | hw3 e2) {
+                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                }
+            }
+            boolean z = this.c;
+            Object obj2 = this.n;
+            if (z) {
+                if (obj2 != null) {
+                    Log.w((String) this.e, "Native handle is now available.");
+                }
+            } else if (obj2 == null) {
+                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
+                this.c = true;
+            }
+            return this.n;
+        }
+    }
+
+    public g27(Context context, String str, String str2) {
+        this.d = new Object();
+        this.b = false;
+        this.c = false;
+        this.a = context;
+        this.e = str;
+        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
+        this.h = str2;
     }
 }

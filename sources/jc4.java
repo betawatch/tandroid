@@ -1,107 +1,74 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class jc4 extends ic4 implements ak3 {
-    public final Executor c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class jc4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    public jc4(Executor executor) {
-        this.c = executor;
-        if (executor instanceof ScheduledThreadPoolExecutor) {
-            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
-        }
+    public /* synthetic */ jc4(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // ak3
-    public final tv3 a(long j, evd evdVar, b23 b23Var) {
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
-        if (scheduledExecutorService != null) {
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(evdVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                x76 x76Var = (x76) b23Var.get(vt7.b);
-                if (x76Var != null) {
-                    x76Var.cancel(cancellationException);
-                }
+    public final void a() {
+        lc4 lc4Var = (lc4) this.d;
+        if (lc4Var.h) {
+            lc4Var.d(this.b + this.c, 1.0f);
+            if (lc4Var.h) {
+                lc4Var.h = false;
             }
-        }
-        return scheduledFuture != null ? new sv3(scheduledFuture) : lg3.w.a(j, evdVar, b23Var);
-    }
-
-    @Override // ak3
-    public final void b(long j, sd1 sd1Var) {
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
-        if (scheduledExecutorService != null) {
-            dwf dwfVar = new dwf(this, sd1Var, (byte) 8);
-            b23 b23Var = sd1Var.e;
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(dwfVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                x76 x76Var = (x76) b23Var.get(vt7.b);
-                if (x76Var != null) {
-                    x76Var.cancel(cancellationException);
-                }
-            }
-        }
-        if (scheduledFuture != null) {
-            sd1Var.v(new nd1(scheduledFuture, (byte) 0));
-        } else {
-            lg3.w.b(j, sd1Var);
+            lc4Var.b.a0(lc4Var.f, lc4Var.a);
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        Executor executor = this.c;
-        ExecutorService executorService = executor instanceof ExecutorService ? (ExecutorService) executor : null;
-        if (executorService != null) {
-            executorService.shutdown();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // e23
-    public final void d(b23 b23Var, Runnable runnable) {
-        try {
-            this.c.execute(runnable);
-        } catch (RejectedExecutionException e) {
-            CancellationException cancellationException = new CancellationException("The task was rejected");
-            cancellationException.initCause(e);
-            x76 x76Var = (x76) b23Var.get(vt7.b);
-            if (x76Var != null) {
-                x76Var.cancel(cancellationException);
-            }
-            ci3 ci3Var = qv3.a;
-            bh3.c.d(b23Var, runnable);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                ugf ugfVar = (ugf) this.d;
+                ugfVar.S = false;
+                ugfVar.Q = true;
+                ugfVar.d0 = this.b;
+                ugfVar.e0 = this.c;
+                ugfVar.requestLayout();
+                break;
         }
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof jc4) && ((jc4) obj).c == this.c;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 
-    public final int hashCode() {
-        return System.identityHashCode(this.c);
-    }
-
-    @Override // e23
-    public final String toString() {
-        return this.c.toString();
+    private final void b(Animator animator) {
     }
 }

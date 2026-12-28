@@ -1,44 +1,90 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ht8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jt8 b;
+public final class ht8 extends dff {
+    public long A0;
+    public boolean B0;
+    public final gt8 C0;
+    public final /* synthetic */ lt8 D0;
 
-    public /* synthetic */ ht8(jt8 jt8Var, byte b) {
-        this.a = b;
-        this.b = jt8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ht8(lt8 lt8Var, Context context) {
+        super(context);
+        this.D0 = lt8Var;
+        try {
+            Field declaredField = dff.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            gt8 gt8Var = new gt8(this, getContext());
+            this.C0 = gt8Var;
+            declaredField.set(this, gt8Var);
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jt8 jt8Var = this.b;
-        switch (b) {
-            case 0:
-                hs8 hs8Var = jt8Var.a;
-                RadialProgressView radialProgressView = hs8Var.n;
-                c8 c8Var = hs8Var.r;
-                radialProgressView.setVisibility(4);
-                if (hs8Var.J) {
-                    hs8Var.J = false;
-                    hs8Var.setPlaybackSpeed(hs8Var.I);
-                }
-                c8Var.setEnabled(true);
-                c8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = hs8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.t();
-                    break;
-                }
-                break;
-            default:
-                jt8Var.a.h.setVisibility(4);
-                break;
+    public final boolean A(MotionEvent motionEvent) {
+        gt8 gt8Var;
+        if (motionEvent.getAction() == 0) {
+            this.A0 = System.currentTimeMillis();
+            return true;
         }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (gt8Var = this.C0) != null && gt8Var.isFinished()) {
+                this.B0 = true;
+                float x = motionEvent.getX();
+                float width = getWidth() * 0.45f;
+                lt8 lt8Var = this.D0;
+                int i = lt8Var.z1;
+                if (x <= width) {
+                    int i2 = i - 1;
+                    if (i2 >= 0) {
+                        x(i2, true);
+                    }
+                } else if (i + 1 < lt8Var.m1.size()) {
+                    x(lt8Var.z1 + 1, true);
+                }
+                this.B0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.A0 = -1L;
+        }
+        return false;
+    }
+
+    @Override // dff, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+
+    @Override // dff, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = nm.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, TLObject.FLAG_30));
+    }
+
+    @Override // dff, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.D0.u1) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent) || A(motionEvent);
     }
 }

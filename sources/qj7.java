@@ -1,246 +1,218 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qj7 extends on9 {
-    public final Context c;
-    public final /* synthetic */ sj7 d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qj7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xl7 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ boolean d;
 
-    public qj7(sj7 sj7Var, Context context) {
-        this.d = sj7Var;
-        this.c = context;
+    public /* synthetic */ qj7(xl7 xl7Var, boolean z, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.b = xl7Var;
+        this.d = z;
+        this.c = arrayList;
     }
 
-    @Override // un9
-    public final void A(qo9 qo9Var) {
-        View view = qo9Var.a;
-        if (view instanceof qw6) {
-            ((qw6) view).a();
-        }
-    }
-
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        if (qo9Var.f == 0) {
-            return ((qw6) qo9Var.a).getCurrentObject() instanceof TLObject;
-        }
-        return false;
-    }
-
-    @Override // un9
-    public final int b() {
-        return this.d.U;
-    }
-
-    @Override // un9
-    public final int d(int i) {
-        sj7 sj7Var = this.d;
-        if (sj7Var.V.contains(Integer.valueOf(i))) {
-            return 1;
-        }
-        if (i == sj7Var.L || i == sj7Var.S) {
-            return 2;
-        }
-        if (i == sj7Var.O) {
-            return 3;
-        }
-        if (i == sj7Var.P) {
-            return 4;
-        }
-        if (i == sj7Var.R) {
-            return 5;
-        }
-        if (i == sj7Var.T) {
-            return 6;
-        }
-        return i == sj7Var.Q ? 7 : 0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:84:0x024a  */
-    /* JADX WARN: Removed duplicated region for block: B:89:? A[RETURN, SYNTHETIC] */
-    @Override // un9
+    /* JADX WARN: Removed duplicated region for block: B:100:0x0067  */
+    /* JADX WARN: Removed duplicated region for block: B:103:? A[RETURN, SYNTHETIC] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(qo9 qo9Var, int i) {
-        String format;
-        TLRPC.Chat chat;
-        TLRPC.Chat chat2;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7 = qo9Var.f;
-        View view = qo9Var.a;
-        sj7 sj7Var = this.d;
-        if (i7 != 0) {
-            if (i7 == 1) {
-                hrd.Z(view, this.c, R.drawable.greydivider_bottom, fqd.V6);
-                return;
-            }
-            if (i7 == 2) {
-                mr5 mr5Var = (mr5) view;
-                if (i == sj7Var.S) {
-                    mr5Var.setTopMargin(9);
-                    mr5Var.setPadding(0, 0, 0, an.M(8.0f));
-                    mr5Var.setText(oo6.a0("StatisticOverview", null, 2131744348, new Object[0]));
-                    return;
-                } else {
-                    mr5Var.setTopMargin(11);
-                    mr5Var.setPadding(0, 0, 0, 0);
-                    mr5Var.setText(oo6.a0("PublicShares", null, 2131746147, new Object[0]));
-                    return;
-                }
-            }
-            if (i7 == 4) {
-                qjb qjbVar = (qjb) view;
-                qjbVar.e(sj7Var.r, false);
-                qjbVar.setLayoutParams(new co9(-1, -2));
-                return;
-            }
-            if (i7 != 5) {
-                if (i7 == 7) {
-                    qjb qjbVar2 = (qjb) view;
-                    qjbVar2.e(sj7Var.s, false);
-                    qjbVar2.setLayoutParams(new co9(-1, -2));
-                    return;
-                }
-                return;
-            }
-            rj7 rj7Var = (rj7) view;
-            TextView[] textViewArr = rj7Var.a;
-            TextView[] textViewArr2 = rj7Var.b;
-            sj7 sj7Var2 = rj7Var.c;
-            dkb dkbVar = sj7Var2.i0;
-            hh7 hh7Var = sj7Var2.n;
-            if (dkbVar != null) {
-                i3 = dkbVar.d();
-                i4 = dkbVar.a();
-                i5 = dkbVar.c();
-            } else {
-                boolean I4 = hh7Var.I4();
-                TL_stories.StoryItem storyItem = hh7Var.l;
-                int i8 = I4 ? storyItem.views.views_count : hh7Var.k.views;
-                int i9 = hh7Var.I4() ? storyItem.views.forwards_count : hh7Var.k.forwards;
-                if (hh7Var.I4()) {
-                    i6 = storyItem.views.reactions_count;
-                } else if (hh7Var.k.reactions != null) {
-                    i6 = 0;
-                    for (int i10 = 0; i10 < hh7Var.k.reactions.results.size(); i10++) {
-                        i6 += hh7Var.k.reactions.results.get(i10).count;
+    public final void run() {
+        Exception e;
+        SQLiteDatabase sQLiteDatabase;
+        byte b = this.a;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        ArrayList arrayList = this.c;
+        boolean z = this.d;
+        xl7 xl7Var = this.b;
+        switch (b) {
+            case 0:
+                xl7Var.getClass();
+                try {
+                    try {
+                        if (z) {
+                            xl7Var.b.beginTransaction();
+                            SQLitePreparedStatement executeFast = xl7Var.b.executeFast("UPDATE users SET status = ? WHERE uid = ?");
+                            try {
+                                int size = arrayList.size();
+                                for (int i2 = 0; i2 < size; i2++) {
+                                    qzc qzcVar = (qzc) arrayList.get(i2);
+                                    executeFast.requery();
+                                    n0d n0dVar = qzcVar.status;
+                                    if (n0dVar != null) {
+                                        executeFast.bindInteger(1, n0dVar.expires);
+                                    } else {
+                                        executeFast.bindInteger(1, 0);
+                                    }
+                                    executeFast.bindLong(2, qzcVar.id);
+                                    executeFast.step();
+                                }
+                                executeFast.dispose();
+                                xl7Var.b.commitTransaction();
+                            } catch (Exception e2) {
+                                e = e2;
+                                sQLitePreparedStatement = executeFast;
+                                xl7Var.p(e, true);
+                                SQLiteDatabase sQLiteDatabase2 = xl7Var.b;
+                                if (sQLiteDatabase2 != null) {
+                                    sQLiteDatabase2.commitTransaction();
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th) {
+                                th = th;
+                                sQLitePreparedStatement = executeFast;
+                                SQLiteDatabase sQLiteDatabase3 = xl7Var.b;
+                                if (sQLiteDatabase3 != null) {
+                                    sQLiteDatabase3.commitTransaction();
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                throw th;
+                            }
+                        } else {
+                            ArrayList arrayList2 = new ArrayList();
+                            xo6 xo6Var = new xo6();
+                            int size2 = arrayList.size();
+                            for (int i3 = 0; i3 < size2; i3++) {
+                                qzc qzcVar2 = (qzc) arrayList.get(i3);
+                                arrayList2.add(Long.valueOf(qzcVar2.id));
+                                xo6Var.k(qzcVar2.id, qzcVar2);
+                            }
+                            ArrayList arrayList3 = new ArrayList();
+                            xl7Var.n0(arrayList2, arrayList3, false);
+                            int size3 = arrayList3.size();
+                            while (i < size3) {
+                                qzc qzcVar3 = (qzc) arrayList3.get(i);
+                                qzc qzcVar4 = (qzc) xo6Var.f(qzcVar3.id);
+                                if (qzcVar4 != null) {
+                                    if (qzcVar4.first_name == null || qzcVar4.last_name == null) {
+                                        TLRPC.UserProfilePhoto userProfilePhoto = qzcVar4.photo;
+                                        if (userProfilePhoto != null) {
+                                            qzcVar3.photo = userProfilePhoto;
+                                        } else {
+                                            String str = qzcVar4.phone;
+                                            if (str != null) {
+                                                qzcVar3.phone = str;
+                                            }
+                                        }
+                                    } else {
+                                        if (!n6f.y(qzcVar3)) {
+                                            qzcVar3.first_name = qzcVar4.first_name;
+                                            qzcVar3.last_name = qzcVar4.last_name;
+                                        }
+                                        qzcVar3.username = qzcVar4.username;
+                                    }
+                                }
+                                i++;
+                            }
+                            if (!arrayList3.isEmpty()) {
+                                xl7Var.b.beginTransaction();
+                                xl7Var.t1(arrayList3);
+                                xl7Var.b.commitTransaction();
+                            }
+                        }
+                        SQLiteDatabase sQLiteDatabase4 = xl7Var.b;
+                        if (sQLiteDatabase4 != null) {
+                            sQLiteDatabase4.commitTransaction();
+                            return;
+                        }
+                        return;
+                    } catch (Exception e3) {
+                        e = e3;
                     }
-                } else {
-                    i3 = i8;
-                    i4 = i9;
-                    i5 = 0;
+                } catch (Throwable th2) {
+                    th = th2;
                 }
-                i3 = i8;
-                i5 = i6;
-                i4 = i9;
-            }
-            textViewArr[0].setText(an.p0(i3, 0));
-            textViewArr2[0].setText(oo6.M0(2131744346, null));
-            textViewArr[1].setText(an.p0(sj7Var2.Y, 0));
-            textViewArr2[1].setText(oo6.a0("PublicShares", null, 2131746147, new Object[0]));
-            textViewArr[2].setText(an.p0(i5, 0));
-            textViewArr2[2].setText(oo6.a0("Reactions", null, 2131745951, new Object[0]));
-            TLRPC.ChatFull chatFull = sj7Var2.a;
-            if (chatFull != null && (chatFull.available_reactions instanceof z0c) && i5 == 0) {
-                ((ViewGroup) textViewArr2[2].getParent()).setVisibility(8);
-            }
-            textViewArr[3].setText(an.p0(Math.max(0, i4 - sj7Var2.Y), 0));
-            textViewArr2[3].setText(oo6.a0("PrivateShares", null, 2131746310, new Object[0]));
-            rj7Var.a();
-            return;
-        }
-        qw6 qw6Var = (qw6) view;
-        int i11 = sj7Var.M;
-        hh7 hh7Var2 = (i < i11 || i >= sj7Var.N) ? null : (hh7) sj7Var.y.get(i - i11);
-        TLRPC.Message message = hh7Var2.k;
-        TL_stories.StoryItem storyItem2 = hh7Var2.l;
-        long E0 = hh7.E0(message);
-        if (hh7Var2.I4()) {
-            TLObject b2 = cm3.D(E0) ? sj7Var.getMessagesController().b2(Long.valueOf(E0)) : sj7Var.getMessagesController().O0(Long.valueOf(-E0));
-            TL_stories.StoryViews storyViews = storyItem2.views;
-            qw6Var.c(b2, null, (storyViews == null || (i2 = storyViews.views_count) == 0) ? oo6.M0(2131747701, null) : oo6.G(i2, "Views", new Object[0]), i != sj7Var.N - 1);
-            h46 h46Var = new h46(this, hh7Var2, (byte) 14);
-            qw6Var.r = storyItem2;
-            qw6Var.a.setOnClickListener(h46Var);
-            return;
-        }
-        qw6Var.r = null;
-        qw6Var.a.setOnClickListener(null);
-        if (!cm3.D(E0)) {
-            TLRPC.Chat O0 = sj7Var.getMessagesController().O0(Long.valueOf(-E0));
-            if (!xg2.T(O0) || O0.megagroup) {
-                int i12 = O0.participants_count;
-                chat2 = O0;
-                if (i12 != 0) {
-                    format = String.format("%1$s, %2$s", oo6.G(i12, "Members", new Object[0]), oo6.G(hh7Var2.k.views, "Views", new Object[0]));
-                    chat = O0;
-                }
-            } else {
-                format = oo6.G(hh7Var2.k.views, "Views", new Object[0]);
-                chat = O0;
-            }
-            if (chat == null) {
-                qw6Var.c(chat, null, format, i != sj7Var.N - 1);
+                break;
+            case 1:
+                xl7Var.l1(arrayList, z);
                 return;
-            }
-            return;
-        }
-        chat2 = sj7Var.getMessagesController().b2(Long.valueOf(E0));
-        format = null;
-        chat = chat2;
-        if (chat == null) {
+            default:
+                try {
+                    if (z) {
+                        try {
+                            xl7Var.b.executeFast("DELETE FROM contacts WHERE 1").stepThis().dispose();
+                        } catch (Exception e4) {
+                            e = e4;
+                            xl7Var.p(e, true);
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            sQLiteDatabase = xl7Var.b;
+                            if (sQLiteDatabase == null) {
+                                return;
+                            }
+                            sQLiteDatabase.commitTransaction();
+                            return;
+                        }
+                    }
+                    xl7Var.b.beginTransaction();
+                    SQLitePreparedStatement executeFast2 = xl7Var.b.executeFast("REPLACE INTO contacts VALUES(?, ?)");
+                    while (i < arrayList.size()) {
+                        try {
+                            rxb rxbVar = (rxb) arrayList.get(i);
+                            executeFast2.requery();
+                            executeFast2.bindLong(1, rxbVar.user_id);
+                            executeFast2.bindInteger(2, rxbVar.mutual ? 1 : 0);
+                            executeFast2.step();
+                            i++;
+                        } catch (Exception e5) {
+                            sQLitePreparedStatement = executeFast2;
+                            e = e5;
+                            xl7Var.p(e, true);
+                            if (sQLitePreparedStatement != null) {
+                            }
+                            sQLiteDatabase = xl7Var.b;
+                            if (sQLiteDatabase == null) {
+                            }
+                            sQLiteDatabase.commitTransaction();
+                            return;
+                        } catch (Throwable th3) {
+                            sQLitePreparedStatement = executeFast2;
+                            th = th3;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            SQLiteDatabase sQLiteDatabase5 = xl7Var.b;
+                            if (sQLiteDatabase5 != null) {
+                                sQLiteDatabase5.commitTransaction();
+                            }
+                            throw th;
+                        }
+                    }
+                    executeFast2.dispose();
+                    xl7Var.b.commitTransaction();
+                    sQLiteDatabase = xl7Var.b;
+                    if (sQLiteDatabase == null) {
+                        return;
+                    }
+                    sQLiteDatabase.commitTransaction();
+                    return;
+                } catch (Throwable th4) {
+                    th = th4;
+                }
         }
     }
 
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        View view;
-        sj7 sj7Var = this.d;
-        if (i != 0) {
-            Context context = this.c;
-            if (i == 1) {
-                sj7Var.getResourceProvider();
-                view = new iua(context, (dd9) null);
-            } else if (i != 2) {
-                if (i != 4) {
-                    if (i == 5) {
-                        view = new rj7(sj7Var, context);
-                        view.setLayoutParams(new co9(-1, -2));
-                    } else if (i == 6) {
-                        view = new n94(context, 16);
-                        view.setLayoutParams(new co9(-1, 16));
-                    } else if (i != 7) {
-                        view = new tn6(context, an.M(40.0f), an.M(120.0f));
-                    }
-                }
-                int i2 = i == 4 ? 1 : 2;
-                fi0 fi0Var = new fi0(sj7Var.getResourceProvider());
-                sj7Var.g0 = fi0Var;
-                view = new pj7(this, this.c, i2, fi0Var, sj7Var.getResourceProvider());
-            } else {
-                mr5 mr5Var = new mr5(this.c, fqd.A6, 16, 11, false, sj7Var.getResourceProvider());
-                mr5Var.setHeight(43);
-                view = mr5Var;
-            }
-        } else {
-            qw6 qw6Var = new qw6(6, 2, sj7Var.getResourceProvider(), this.c, false);
-            qw6Var.setDividerColor(fqd.X6);
-            view = qw6Var;
-        }
-        return new zm9(view);
+    public /* synthetic */ qj7(xl7 xl7Var, ArrayList arrayList, boolean z, byte b) {
+        this.a = b;
+        this.b = xl7Var;
+        this.c = arrayList;
+        this.d = z;
     }
 }

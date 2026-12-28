@@ -1,45 +1,65 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa6 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ d5b c;
-    public final /* synthetic */ Object d;
+public final class xa6 extends View {
+    public final /* synthetic */ byte a = 1;
+    public final Paint b;
+    public final Drawable c;
 
-    public /* synthetic */ xa6(d5b d5bVar, Object obj, int i, byte b) {
-        this.a = b;
-        this.c = d5bVar;
-        this.d = obj;
-        this.b = i;
+    public xa6(Context context, Context context2) {
+        super(context);
+        this.b = new Paint(1);
+        this.c = context2.getDrawable(R.drawable.large_ads_info).mutate();
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        d5b d5bVar = this.c;
+        Paint paint = this.b;
+        Drawable drawable = this.c;
         switch (b) {
             case 0:
-                pb6 pb6Var = (pb6) d5bVar;
-                if (pb6Var.F1 == ((db6) obj)) {
-                    pb6Var.F1 = null;
-                }
-                pb6Var.l0(false);
-                pb6Var.z0(i);
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                pt8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(2.0f), pt8.d().e());
+                float M = nm.M(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
                 break;
             default:
-                sc8 sc8Var = (sc8) d5bVar;
-                sc8Var.U1 = null;
-                if (((boolean[]) obj)[0]) {
-                    sc8Var.s0(false);
+                float width = getWidth();
+                float height = getHeight();
+                if (paint.getShader() == null) {
+                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
                 }
-                sc8Var.L0(i);
+                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
+                int min = (int) (Math.min(width, height) * 0.68f);
+                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                float f = min;
+                drawable.setBounds(((int) (width - f)) / 2, ((int) (height - f)) / 2, ((int) (width + f)) / 2, ((int) (height + f)) / 2);
+                drawable.draw(canvas);
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xa6(Context context, Paint paint, Drawable drawable) {
+        super(context);
+        this.b = paint;
+        this.c = drawable;
     }
 }

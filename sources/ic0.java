@@ -1,62 +1,35 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class ic0 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e = new kud();
-    public Object f;
-    public Object g;
-    public Object h;
-    public Object i;
-    public Object j;
+    public final long a;
+    public final vc0 b;
+    public final tb0 c;
 
-    public ic0(sd4 sd4Var, md4 md4Var, rzb rzbVar, int i, int i2, int i3, int i4) {
-        this.a = sd4Var;
-        this.c = md4Var;
-        this.d = rzbVar;
-        this.f = rzbVar.a(sd4Var.t, new fv3(this, (byte) 2));
-        this.g = new pwb(this, i);
-        this.h = new qwb(this, i2);
-        this.i = new rwb(this, i3);
-        this.j = new swb(this, i4);
-        r50 r50Var = new r50(this, (byte) 3);
-        this.b = r50Var;
-        sd4Var.m.a(r50Var);
+    public ic0(long j, vc0 vc0Var, tb0 tb0Var) {
+        this.a = j;
+        this.b = vc0Var;
+        this.c = tb0Var;
     }
 
-    public final void a(String str, String str2) {
-        HashMap hashMap = (HashMap) this.h;
-        if (hashMap != null) {
-            hashMap.put(str, str2);
-        } else {
-            ujd.b("Property \"autoMetadata\" has not been set");
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof ic0)) {
+            return false;
+        }
+        ic0 ic0Var = (ic0) obj;
+        return this.a == ic0Var.a && this.b.equals(ic0Var.b) && this.c.equals(ic0Var.c);
     }
 
-    public final jc0 b() {
-        String str = ((String) this.a) == null ? " transportName" : "";
-        if (((da4) this.e) == null) {
-            str = str.concat(" encodedPayload");
-        }
-        if (((Long) this.f) == null) {
-            str = str.concat(" eventMillis");
-        }
-        if (((Long) this.g) == null) {
-            str = str.concat(" uptimeMillis");
-        }
-        if (((HashMap) this.h) == null) {
-            str = str.concat(" autoMetadata");
-        }
-        if (str.isEmpty()) {
-            return new jc0((String) this.a, (Integer) this.c, (da4) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
-        }
-        ujd.b("Missing required properties:".concat(str));
-        return null;
+    public final int hashCode() {
+        long j = this.a;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
     }
 }

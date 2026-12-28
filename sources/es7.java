@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class es7 {
-    public int a;
-    public int b;
-    public final int c;
+    public final WeakReference a;
+    public final Executor b;
+    public final /* synthetic */ ux2 c;
 
-    public es7(int i, int i2, int i3) {
-        this.c = i;
-        this.a = i2;
-        this.b = i3;
+    public es7(ux2 ux2Var, sc3 sc3Var, Executor executor) {
+        this.c = ux2Var;
+        this.a = new WeakReference(sc3Var);
+        this.b = executor;
     }
 }

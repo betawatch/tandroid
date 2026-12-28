@@ -1,53 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i52 implements ez3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public /* synthetic */ i52(Object obj, float f, byte b) {
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i52 implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m52 b;
+
+    public /* synthetic */ i52(m52 m52Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = m52Var;
     }
 
-    @Override // ez3
-    public final void a(a8b a8bVar, boolean z, float f, float f2) {
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        float f3 = this.b;
-        Object obj = this.c;
+        m52 m52Var = this.b;
         switch (b) {
             case 0:
-                l52 l52Var = (l52) obj;
-                l52Var.w = null;
-                if (!z) {
-                    l52Var.f = f3;
-                    l52Var.c();
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (!m52Var.c0 && wallettransaction != null) {
+                    m52Var.v0 = wallettransaction.fee;
+                    m52Var.y0();
                     break;
-                } else {
-                    l52Var.h = f3;
-                    break;
-                }
-            case 1:
-                y7a y7aVar = (y7a) obj;
-                z7a z7aVar = y7aVar.S;
-                if (z7aVar.o0 == a8bVar) {
-                    z7aVar.o0 = null;
-                    if (!z) {
-                        y7aVar.k(f3);
-                        break;
-                    }
                 }
                 break;
             default:
-                nub nubVar = (nub) obj;
-                if (!z) {
-                    nubVar.Q0.setTranslationY(f3);
-                    nubVar.Q0.O = false;
-                    nubVar.s2 = null;
-                    nubVar.t2 = null;
+                d2d d2dVar = (d2d) obj;
+                String str = (String) obj2;
+                qzc qzcVar = m52Var.N;
+                if (!m52Var.c0) {
+                    m52Var.a0 = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        m52Var.b0 = true;
+                    }
+                    if (d2dVar != null && d2dVar.user_id == qzcVar.id) {
+                        m52Var.V = d2dVar.address;
+                        m52Var.W = d2dVar.public_key;
+                    }
+                    m52Var.P.a(qzcVar, m52Var.V);
+                    m52Var.x0();
+                    m52Var.n0();
                     break;
                 }
                 break;

@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class wy6 {
-    public long a;
-    public long b;
-    public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
+    public final byte[] a;
+    public final eh6 b;
+
+    public wy6(dy3 dy3Var) {
+        this.a = (byte[]) dy3Var.b;
+        this.b = (eh6) dy3Var.c;
+    }
 }

@@ -1,38 +1,24 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class b6d extends TLMethod {
-    public TLRPC.InputPeer peer;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        glc glcVar;
-        if (1753266509 != i) {
-            glcVar = null;
-        } else {
-            glcVar = new glc();
-            glcVar.chats = new ArrayList<>();
-            glcVar.users = new ArrayList<>();
-        }
-        return (glc) TLObject.TLdeserialize("messages.peerSettings", glcVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class b6d extends s5d {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "auth.sentCodeTypeSms";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messages.getPeerSettings";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.length = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-270948702);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1073693790);
+        outputSerializedData.writeInt32(this.length);
     }
 }

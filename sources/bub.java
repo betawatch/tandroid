@@ -1,16 +1,26 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class bub extends sp2 {
-    public final /* synthetic */ nub B0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class bub extends esb {
+    public boolean new_value;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bub(nub nubVar, Activity activity, po0 po0Var, FrameLayout frameLayout, ta3 ta3Var) {
-        super(activity, po0Var, frameLayout, ta3Var);
-        this.B0 = nubVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionToggleNoForwards";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-886388890);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

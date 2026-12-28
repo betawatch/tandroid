@@ -1,347 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
 public final class m6f {
-    public long A;
-    public int B;
-    public long C;
-    public final String a;
-    public final String b;
-    public final Context c;
-    public b6f d;
-    public z e;
-    public v6f f;
-    public r6f g;
-    public int h;
-    public int i;
-    public int j;
-    public boolean k;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public String r;
-    public String s;
-    public String t;
-    public volatile String w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public String u = "{}";
-    public String v = "{}";
-    public boolean l = false;
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public m6f(Context context, String str, String str2) {
-        this.c = context.getApplicationContext();
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final void a() {
-        z zVar;
-        if (this.n || z.a()) {
-            return;
-        }
-        this.n = true;
-        z zVar2 = this.e;
-        if (zVar2 != null) {
-            zVar2.I = true;
-            return;
-        }
-        String str = this.r;
-        if (str == null && this.s == null && this.t == null) {
-            zVar = new z(this.c, this.b, x6f.d(this.l), null, null);
-        } else {
-            Context context = this.c;
-            String str2 = this.b;
-            if (str == null) {
-                str = x6f.d(this.l);
-            }
-            zVar = new z(context, str2, str, this.s, this.t);
-        }
-        String str3 = "{\"data\":" + this.u + ",\"context\":" + this.v + "}";
-        boolean z = false;
-        if (str3 != null) {
-            zVar.j = str3;
-            try {
-                JSONObject optJSONObject = new JSONObject(str3).optJSONObject("context");
-                zVar.e0 = optJSONObject != null && "profile".equals(optJSONObject.optString("surface"));
-                zVar.d = new x5f(optJSONObject);
-            } catch (Exception unused) {
-                zVar.d = new x5f(null);
-            }
-        }
-        zVar.f(this.w);
-        zVar.z = this.A;
-        zVar.R = this;
-        zVar.T = this;
-        if (this.m && !this.o) {
-            z = true;
-        }
-        zVar.g(z);
-        this.e = zVar;
-        this.p++;
-        s6f.a.execute(new vfe(zVar, this.i, (byte) 9));
-    }
-
-    public final void b(int i, String str, long j) {
-        z zVar = this.e;
-        if (zVar != null) {
-            x5f x5fVar = zVar.d;
-            boolean z = i == 0;
-            synchronized (x5fVar) {
-                if (x5fVar.j && z) {
-                    x5fVar.h = SystemClock.elapsedRealtime();
-                }
-                x5fVar.j = false;
-                x5fVar.i = false;
-            }
-            long j2 = zVar.v;
-            if (zVar.A || j2 == 0) {
-                return;
-            }
-            zVar.c.a(j2, j, i, str == null ? null : str.getBytes(StandardCharsets.UTF_8));
-        }
-    }
-
-    public final void c() {
-        int i;
-        z zVar = this.e;
-        if (zVar == null || zVar.A || zVar.v == 0 || zVar.K) {
-            return;
-        }
-        v6f v6fVar = zVar.N;
-        if (v6fVar == null || (((i = zVar.M) != 0 && Math.abs(v6fVar.d - i) > 1) || !v6fVar.a())) {
-            zVar.K = true;
-            zVar.c.g(zVar.v);
-        }
-    }
-
-    public final v6f d() {
-        z zVar = this.e;
-        v6f v6fVar = zVar == null ? null : zVar.N;
-        if (v6fVar != null && (this.f == null || zVar.B)) {
-            return v6fVar;
-        }
-        v6f v6fVar2 = this.f;
-        return (v6fVar2 == null || Math.abs(v6fVar2.d - this.i) > 1) ? v6fVar != null ? v6fVar : this.f : this.f;
-    }
-
-    public final boolean e() {
-        v6f v6fVar;
-        z zVar = this.e;
-        if (zVar == null || (v6fVar = zVar.N) == null) {
-            return false;
-        }
-        return v6fVar.h || zVar.F;
-    }
-
-    public final boolean f() {
-        z zVar;
-        v6f v6fVar;
-        if (this.q == this.p || (zVar = this.e) == null || (v6fVar = zVar.N) == null) {
-            return false;
-        }
-        if (!v6fVar.h && !zVar.F) {
-            return false;
-        }
-        this.q = this.p;
-        if (this.d == null) {
-            return true;
-        }
-        g6f.b();
-        c6f g = g6f.g(this);
-        if (g == null) {
-            return true;
-        }
-        g6f.s(g);
-        return true;
-    }
-
-    public final void g(String str) {
-        if (this.d != null) {
-            lk4.d("widget " + this.a + ": " + str);
-        }
-        r6f r6fVar = this.g;
-        if (r6fVar != null) {
-            r6fVar.a.h();
-        }
+    public m6f(int i) {
+        this.a = i;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void h(z zVar) {
-        v6f v6fVar;
-        c6f g;
-        r6f r6fVar;
-        if (zVar != this.e || (v6fVar = zVar.N) == null) {
-            return;
+    public final ame a(String str, String str2, d8f d8fVar) {
+        qtd qtdVar;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            l6f l6fVar = (l6f) lruCache.get(str);
+            if (l6fVar != null) {
+                long j = l6fVar.a;
+                if (System.currentTimeMillis() - l6fVar.b < 3600000) {
+                    d8fVar.a(Long.valueOf(j));
+                    tg4.b("resolve username from cache " + str + " " + j);
+                    return null;
+                }
+                lruCache.remove(str);
+            }
         }
-        if (this.f == null || zVar.B) {
-            this.f = null;
-            this.j = v6fVar.d;
-            boolean z = v6fVar.i;
-            Object[] objArr = z != this.k;
-            this.k = z;
-            int max = Math.max(1, v6fVar.e);
-            boolean z2 = max != this.h;
-            this.h = max;
-            r6f r6fVar2 = this.g;
-            if (r6fVar2 != null) {
-                q6f q6fVar = r6fVar2.a;
-                if (z2) {
-                    q6fVar.k();
-                }
-                q6fVar.h();
-            }
-            if ((z2 || objArr != false) && this.d != null && (g = g6f.g(this)) != null && this.h > 0) {
-                int e = g6f.e(this.j);
-                int max2 = Math.max(50, Math.min(600, g6f.e(this.h)));
-                boolean z3 = this.k;
-                if (e > 0 && g.f == 0 && !g.k && !g.o && g6f.k(g.a()).a(e, max2, z3)) {
-                    ms7 b0 = ms7.b0(g.b);
-                    b0.a.b(new cq7(b0, g.c, g.d, e, max2, z3 ? 1 : 0, (byte) 2));
-                }
-                t2a t2aVar = g.w;
-                if (t2aVar != null) {
-                    t2aVar.q0("frame off screen");
-                }
-            }
-            if (!f() || z2 || (r6fVar = this.g) == null) {
-                return;
-            }
-            q6f q6fVar2 = r6fVar.a;
-            q6fVar2.k();
-            q6fVar2.h();
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(d8fVar);
+            return null;
         }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(d8fVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = nm.a;
+        try {
+            Double.parseDouble(str);
+            ptd ptdVar = new ptd();
+            ptdVar.phone = str;
+            qtdVar = ptdVar;
+        } catch (NumberFormatException unused) {
+            qtd qtdVar2 = new qtd();
+            qtdVar2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                qtdVar2.referer = str2;
+            }
+            qtdVar = qtdVar2;
+        }
+        return new ame((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(qtdVar, new ata(this, str, (byte) 25)), (byte) 4);
     }
 
-    public final void i(String str) {
-        if (str == null || str.equals(this.u)) {
+    public final void b(qzc qzcVar, qzc qzcVar2) {
+        String str;
+        if (qzcVar == null || qzcVar2 == null || (str = qzcVar.username) == null || TextUtils.equals(str, qzcVar2.username)) {
             return;
         }
-        this.u = str;
-        z zVar = this.e;
-        if (zVar != null) {
-            long j = zVar.v;
-            if (zVar.A || j == 0) {
-                return;
-            }
-            zVar.c.c(j, str.getBytes(StandardCharsets.UTF_8));
-        }
-    }
-
-    public final synchronized void j(float f, float f2, boolean z) {
-        byte b = 0;
-        boolean z2 = f > 0.0f;
-        if (!z) {
-            if (this.x && z2 == this.y) {
-                return;
-            }
-        }
-        this.x = z;
-        this.y = z2;
-        String format = String.format(Locale.US, "{\"top\":0,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":%.2f}", Float.valueOf(f), Float.valueOf(f2));
-        if (format.equals(this.w)) {
-            return;
-        }
-        this.w = format;
-        an.h3(new l6f(this, b));
-    }
-
-    public final void k(String str) {
-        if (str == null || str.equals(this.r)) {
-            return;
-        }
-        this.r = str;
-        this.l = str.contains("\"dark\"");
-        z zVar = this.e;
-        if (zVar == null || zVar.A || str == null || str.equals(zVar.H)) {
-            return;
-        }
-        zVar.H = str;
-        str.contains("\"dark\"");
-        long j = zVar.v;
-        if (j != 0) {
-            zVar.c.i(j, str.getBytes(StandardCharsets.UTF_8));
-        }
-    }
-
-    public final void l(boolean z) {
-        this.m = z;
-        z zVar = this.e;
-        if (zVar != null) {
-            zVar.g(z && !this.o);
-        }
-    }
-
-    public final void m(int i) {
-        if (i <= 0 || i == this.i) {
-            return;
-        }
-        this.i = i;
-        z zVar = this.e;
-        if (zVar == null || i <= 0 || i == zVar.M || zVar.A) {
-            return;
-        }
-        zVar.M = i;
-        long j = zVar.v;
-        if (j != 0) {
-            zVar.c.m(j, i / zVar.l);
-        }
-    }
-
-    public final void n() {
-        this.n = false;
-        if (this.e != null) {
-            v6f d = d();
-            if (d != null) {
-                this.f = d;
-            }
-            z zVar = this.e;
-            if (!zVar.A) {
-                zVar.A = true;
-                zVar.R = null;
-                zVar.a.removeCallbacks(zVar.W);
-                zVar.a.removeCallbacks(zVar.V);
-                zVar.a.removeCallbacks(zVar.X);
-                zVar.a.removeCallbacks(zVar.b0);
-                if (zVar.J) {
-                    Choreographer.getInstance().removeFrameCallback(zVar.Y);
-                }
-                zVar.J = false;
-                synchronized (zVar.s) {
-                    v6f v6fVar = zVar.O;
-                    if (v6fVar != null) {
-                        v6fVar.a.b();
-                    }
-                    zVar.O = null;
-                    zVar.P = null;
-                }
-                long j = zVar.v;
-                zVar.v = 0L;
-                if (j != 0) {
-                    s6f.a.execute(new f6a(zVar, j, (byte) 12));
-                }
-            }
-            this.e = null;
-            if (this.z) {
-                this.z = false;
-                b6f b6fVar = this.d;
-                if (b6fVar != null) {
-                    b6fVar.getClass();
-                    g6f.E();
-                }
-            }
+        String str2 = qzcVar.username;
+        LruCache lruCache = this.b;
+        lruCache.remove(str2);
+        String str3 = qzcVar2.username;
+        if (str3 != null) {
+            lruCache.put(str3, new l6f(qzcVar2.id));
         }
     }
 }

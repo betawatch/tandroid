@@ -1,34 +1,34 @@
 // default package
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.tl.TL_stars;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class s48 implements ToDoubleFunction {
+public final /* synthetic */ class s48 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ y58 b;
 
-    public /* synthetic */ s48(byte b) {
+    public /* synthetic */ s48(y58 y58Var, byte b) {
         this.a = b;
+        this.b = y58Var;
     }
 
-    @Override // java.util.function.ToDoubleFunction
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        y58 y58Var = this.b;
+        switch (b) {
             case 0:
-                return ((l8c) obj).rating;
+                y58Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
             case 1:
-                return ((l8c) obj).rating;
-            case 2:
-                return ((l8c) obj).rating;
-            case 3:
-                return j9b.V0((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return j9b.V0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return j9b.V0((TL_stars.starGiftAttributeModel) obj);
+                y58Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
             default:
-                return ((wke) obj).a;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y58Var.H1 = floatValue;
+                y58Var.F1.setTransitionProgress(floatValue);
+                break;
         }
     }
 }

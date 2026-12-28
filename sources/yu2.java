@@ -1,56 +1,42 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class yu2 extends Activity implements dg6, ga6 {
-    public final fg6 a = new fg6(this);
+public final /* synthetic */ class yu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w7f b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TLRPC.TL_error d;
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (dme.d(decorView, keyEvent)) {
-            return true;
+    public /* synthetic */ yu2(w7f w7fVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = w7fVar;
+        this.c = tLObject;
+        this.d = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                w7fVar.a(tLObject, tL_error);
+                break;
+            case 1:
+                w7fVar.a(tLObject instanceof egd ? ((egd) tLObject).status : null, tL_error);
+                break;
+            case 2:
+                w7fVar.a(tLObject instanceof j8d ? (j8d) tLObject : null, tL_error);
+                break;
+            default:
+                w7fVar.a(tLObject, tL_error);
+                break;
         }
-        return xxg.a(this, decorView, this, keyEvent);
-    }
-
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (dme.d(decorView, keyEvent)) {
-            return true;
-        }
-        return super.dispatchKeyShortcutEvent(keyEvent);
-    }
-
-    @Override // ga6
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override // android.app.Activity
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = ds9.b;
-        bs9.b(this);
-    }
-
-    @Override // android.app.Activity
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        fg6 fg6Var = this.a;
-        fg6Var.d("setCurrentState");
-        fg6Var.f(uf6.c);
-        super.onSaveInstanceState(bundle);
     }
 }

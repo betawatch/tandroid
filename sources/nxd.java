@@ -1,30 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public enum nxd extends izd {
-    public nxd() {
-        super("ScriptDataDoubleEscaped", 28);
+public final class nxd extends TLMethod {
+    public int hash;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return cad.a(inputSerializedData, i, z);
     }
 
-    @Override // izd
-    public final void c(swd swdVar, hn1 hn1Var) {
-        char i = hn1Var.i();
-        if (i == 0) {
-            swdVar.m(this);
-            hn1Var.a();
-            swdVar.f((char) 65533);
-        } else if (i == '-') {
-            swdVar.f(i);
-            swdVar.a(izd.W);
-        } else if (i == '<') {
-            swdVar.f(i);
-            swdVar.a(izd.Y);
-        } else if (i != 65535) {
-            swdVar.h(hn1Var.g('-', '<', 0));
-        } else {
-            swdVar.l(this);
-            swdVar.c = izd.a;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getAvailableEffects";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-559805895);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

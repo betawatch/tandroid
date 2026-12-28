@@ -2,126 +2,146 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mf9 extends View {
-    public final int a;
-    public pn b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+public class mf9 extends tff {
+    public final msa c0;
+    public boolean d0;
+    public View e0;
+    public View f0;
 
-    public mf9(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
+    public mf9(Context context, wie wieVar, msa msaVar) {
+        super(context, wieVar);
+        this.c0 = msaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public String getKey() {
-        return this.f;
+    @Override // tff
+    public final void A(int i) {
+        msa msaVar = this.c0;
+        msaVar.g("PAGER_TAB_END");
+        msaVar.s();
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            pnVar.b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            pnVar.o(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        gn gnVar;
-        float f = isPressed() ? 1.0f : 0.0f;
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = jl4.z(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            pn pnVar = this.b;
-            if (pnVar == null || (gnVar = pnVar.k) == null || !gnVar.A()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            pn pnVar2 = this.b;
-            if (pnVar2 != null) {
-                float f5 = width / 2.0f;
-                pnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                sf9.b(canvas, this.b);
+    @Override // tff
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.L;
+        boolean B = super.B(motionEvent);
+        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.e0 = view;
+                this.f0 = view2;
+                msa msaVar = this.c0;
+                msaVar.g("PAGER_DRAG_ABORTED");
+                msaVar.s();
             }
         }
+        return B;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
+    @Override // tff
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
             return;
         }
-        if (j != this.d || this.b == null) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = pn.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
+        super.F(view, f);
+        invalidate();
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
+    public final void L(View view) {
+        this.e0 = null;
+        this.f0 = null;
+        msa msaVar = this.c0;
+        msaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (msaVar.S == null) {
+            return;
         }
+        if (msaVar.h0) {
+            msaVar.i("page_bound");
+        }
+        RecyclerView i = msaVar.S.i(view);
+        msaVar.b(i);
+        msaVar.S.n(i);
+        msaVar.s();
+    }
+
+    public final void M(MotionEvent motionEvent) {
+        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
+            return;
+        }
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        msa msaVar = this.c0;
+        boolean o = msaVar.o(x, y);
+        this.d0 = o;
+        msaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
+    }
+
+    @Override // tff
+    public final boolean d(MotionEvent motionEvent) {
+        return !this.d0 && this.c0.c();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        msa msaVar = this.c0;
+        canvas.clipRect(x, -msaVar.getTopBleed(), view.getX() + view.getWidth(), msaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
+    }
+
+    @Override // tff
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override // tff, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        return !this.d0 && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // tff, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        msa msaVar = this.c0;
+        if (motionEvent == null) {
+            msaVar.g("PAGER_CANCEL_NULL");
+            this.d0 = false;
+            return B(null);
+        }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            msaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+        }
+        return !this.d0 && B(motionEvent);
+    }
+
+    @Override // tff
+    public final void u() {
+        msa msaVar = this.c0;
+        msaVar.g("PAGER_SCROLL_END");
+        msaVar.s();
+    }
+
+    @Override // tff
+    public final void v() {
+        this.e0 = null;
+        this.f0 = null;
+    }
+
+    @Override // tff
+    public final void w(boolean z) {
+        this.c0.s();
     }
 }

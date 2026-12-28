@@ -1,51 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zrf extends gsf {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ gsf w;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zrf(gsf gsfVar, int i, int i2) {
-        super((byte) 4);
-        this.w = gsfVar;
-        this.r = i;
-        this.s = i2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class zrf extends AnimatorListenerAdapter {
+    public final /* synthetic */ v22 a;
+    public final /* synthetic */ hpf b;
+    public final /* synthetic */ asf c;
+
+    public zrf(asf asfVar, v22 v22Var, hpf hpfVar) {
+        this.c = asfVar;
+        this.a = v22Var;
+        this.b = hpfVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        sbh.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.c.b();
     }
 
-    @Override // v9f
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.b();
     }
 
-    @Override // v9f
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // v9f
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // gsf, java.util.List
-    /* renamed from: z */
-    public final gsf subList(int i, int i2) {
-        sbh.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            nm.x1(this.b);
+        }
     }
 }

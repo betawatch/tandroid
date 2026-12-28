@@ -1,36 +1,24 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ggd extends TLMethod {
-    public boolean dark;
-    private int flags;
-    public int id;
-    public TLRPC.InputPeer peer;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class ggd extends TLObject {
+    public int flags;
+    public String next_offset;
+    public long subscriptions_missing_balance;
+    public String subscriptions_next_offset;
+    public TL_stars.StarsAmount balance = TL_stars.StarsAmount.ofStars(0);
+    public ArrayList<qqc> subscriptions = new ArrayList<>();
+    public ArrayList<TL_stars.StarsTransaction> history = new ArrayList<>();
+    public ArrayList<tub> chats = new ArrayList<>();
+    public ArrayList<qzc> users = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (loc) TLObject.TLdeserialize("stats.storyStats", 1355613820 != i ? null : new loc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "stats.getStoryStats";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(927985472);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+    public static ggd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ggd) TLObject.TLdeserialize("payments.StarsStatus", i != -1141231252 ? i != 1822222573 ? null : new hgd() : new TL_stars.TL_payments_starsStatus_layer194(), inputSerializedData, i, z);
     }
 }

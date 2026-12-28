@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class c2h extends e1h {
-    @Override // e1h
-    public final void a(sxg sxgVar, sxg sxgVar2, long j) {
-        pzg pzgVar = (pzg) nah.l(sxgVar, j);
-        pzg pzgVar2 = (pzg) nah.l(sxgVar2, j);
-        int size = pzgVar.size();
-        int size2 = pzgVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!pzgVar.zza()) {
-                pzgVar = pzgVar.zza(size2 + size);
-            }
-            pzgVar.addAll(pzgVar2);
-        }
-        if (size > 0) {
-            pzgVar2 = pzgVar;
-        }
-        nah.d(j, sxgVar, pzgVar2);
+public final class c2h implements mz7 {
+    public static final c2h a = new c2h();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
-    @Override // e1h
-    public final void b(long j, Object obj) {
-        ((pzg) nah.l(obj, j)).zzb();
+    @Override // r64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

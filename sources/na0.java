@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class na0 implements f68 {
-    public static final na0 a = new na0();
-    public static final bj4 b = bj4.c("sessionId");
-    public static final bj4 c = bj4.c("firstSessionId");
-    public static final bj4 d = bj4.c("sessionIndex");
-    public static final bj4 e = bj4.c("eventTimestampUs");
-    public static final bj4 f = bj4.c("dataCollectionStatus");
-    public static final bj4 g = bj4.c("firebaseInstallationId");
-    public static final bj4 h = bj4.c("firebaseAuthenticationToken");
+public final class na0 extends b13 {
+    public final int a;
 
-    @Override // ga4
-    public final void a(Object obj, Object obj2) {
-        pra praVar = (pra) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.a(b, praVar.a);
-        g68Var.a(c, praVar.b);
-        g68Var.e(d, praVar.c);
-        g68Var.g(e, praVar.d);
-        g68Var.a(f, praVar.e);
-        g68Var.a(g, praVar.f);
-        g68Var.a(h, praVar.g);
+    public na0(int i) {
+        this.a = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof b13) {
+            if (this.a == ((na0) ((b13) obj)).a) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a;
+    }
+
+    public final String toString() {
+        return emb.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

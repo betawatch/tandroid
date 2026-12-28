@@ -1,70 +1,60 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class sj6 implements y96 {
-    public final y96 a;
-    public final rj6 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public abstract class sj6 extends oi0 {
+    public final Context x;
+    public final wie y;
 
-    public sj6(y96 y96Var) {
-        vvb vvbVar = vvb.a;
-        this.a = y96Var;
-        this.b = new rj6(vvb.b, y96Var.d());
+    public sj6(wie wieVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = wieVar;
+        new kp4(context, null).setIsSingleCell(true);
     }
 
-    @Override // y96
-    public final void b(s50 s50Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        rj6 rj6Var = this.b;
-        s50 a = s50Var.a(rj6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(rj6Var, i, vvb.a, key);
-            i += 2;
-            a.i(rj6Var, i2, this.a, value);
+    public final TLRPC.TL_messageMediaVenue H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
+            return null;
         }
-        a.l(rj6Var);
+        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
     }
 
-    @Override // y96
-    public final Object c(mqh mqhVar) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        mqh b = mqhVar.b(d());
-        while (true) {
-            int c = b.c(d());
-            if (c == -1) {
-                b.o(d());
-                return linkedHashMap;
-            }
-            int i = c + size;
-            LinkedHashMap linkedHashMap2 = linkedHashMap;
-            vvb vvbVar = vvb.a;
-            rj6 rj6Var = this.b;
-            Object k = b.k(rj6Var, i, vvbVar, null);
-            int c2 = b.c(rj6Var);
-            if (c2 == i + 1) {
-                boolean containsKey = linkedHashMap2.containsKey(k);
-                y96 y96Var = this.a;
-                linkedHashMap2.put(k, (!containsKey || (y96Var.d().e() instanceof o29)) ? b.k(rj6Var, c2, y96Var, null) : b.k(rj6Var, c2, y96Var, zx6.a(linkedHashMap2, k)));
-            } else {
-                pfa.p(w50.h(i, c2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
-            }
+    @Override // of9
+    public final int b() {
+        ArrayList arrayList = this.f;
+        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
+    }
+
+    @Override // of9
+    public final int d(int i) {
+        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
+    }
+
+    @Override // of9
+    public final void t(kg9 kg9Var, int i) {
+        int i2 = kg9Var.f;
+        View view = kg9Var.a;
+        if (i2 == 0) {
+            TLRPC.TL_messageMediaVenue H = H(i);
+            ((uj6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
+        } else if (i2 == 1) {
+            ((id5) view).setText(ki6.M0(2131748391, null));
         }
     }
 
-    @Override // y96
-    public final ypa d() {
-        return this.b;
+    @Override // of9
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        wie wieVar = this.y;
+        Context context = this.x;
+        return new ue9(i == 0 ? new uj6(context, wieVar) : new id5(context, wieVar));
     }
 }

@@ -1,67 +1,64 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class qb0 extends b43 {
-    public final String a;
-    public final String b;
-    public final List c;
-    public final b43 d;
-    public final int e;
+public final class qb0 extends v33 {
+    public final Context a;
+    public final il2 b;
+    public final il2 c;
+    public final String d;
 
-    public qb0(String str, String str2, List list, b43 b43Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = b43Var;
-        this.e = i;
+    public qb0(Context context, il2 il2Var, il2 il2Var2, String str) {
+        if (context == null) {
+            i1g.h("Null applicationContext");
+            throw null;
+        }
+        this.a = context;
+        if (il2Var == null) {
+            i1g.h("Null wallClock");
+            throw null;
+        }
+        this.b = il2Var;
+        if (il2Var2 == null) {
+            i1g.h("Null monotonicClock");
+            throw null;
+        }
+        this.c = il2Var2;
+        if (str != null) {
+            this.d = str;
+        } else {
+            i1g.h("Null backendName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof b43) {
-            qb0 qb0Var = (qb0) ((b43) obj);
-            if (this.a.equals(qb0Var.a)) {
-                String str = qb0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(qb0Var.c)) {
-                        b43 b43Var = qb0Var.d;
-                        b43 b43Var2 = this.d;
-                        if (b43Var2 != null ? b43Var2.equals(b43Var) : b43Var == null) {
-                            if (this.e == qb0Var.e) {
-                                return true;
-                            }
-                        }
-                    }
-                }
+        if (obj instanceof v33) {
+            qb0 qb0Var = (qb0) ((v33) obj);
+            if (this.a.equals(qb0Var.a) && this.b.equals(qb0Var.b) && this.c.equals(qb0Var.c) && this.d.equals(qb0Var.d)) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        b43 b43Var = this.d;
-        return ((hashCode2 ^ (b43Var != null ? b43Var.hashCode() : 0)) * 1000003) ^ this.e;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
         sb.append(this.a);
-        sb.append(", reason=");
+        sb.append(", wallClock=");
         sb.append(this.b);
-        sb.append(", frames=");
+        sb.append(", monotonicClock=");
         sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return uwb.j(sb, this.e, "}");
+        sb.append(", backendName=");
+        return h50.k(sb, this.d, "}");
     }
 }

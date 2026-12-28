@@ -1,42 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vgh extends zoh {
-    private static final vgh zzb;
-    private int zzd;
-    private boolean zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private oih zzi;
-    private int zzj;
-    private boolean zzk;
+import java.util.Arrays;
 
-    static {
-        vgh vghVar = new vgh();
-        zzb = vghVar;
-        zoh.e(vgh.class, vghVar);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vgh extends thh {
+    public final long a;
+
+    public vgh(long j) {
+        this.a = j;
     }
 
-    @Override // zoh
-    public final Object h(int i, zoh zohVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        thh thhVar = (thh) obj;
+        if (zza() != thhVar.zza()) {
+            return zza() - thhVar.zza();
         }
-        if (i2 == 2) {
-            return new wqh(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", vt7.n, "zzg", nch.s, "zzh", gph.n, "zzi", "zzj", m9h.s, "zzk"});
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((vgh) thhVar).a);
+        if (abs < abs2) {
+            return -1;
         }
-        if (i2 == 3) {
-            return new vgh();
+        return abs > abs2 ? 1 : 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 == 4) {
-            return new ajg(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return obj != null && vgh.class == obj.getClass() && this.a == ((vgh) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // thh
+    public final int zza() {
+        return thh.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

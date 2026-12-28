@@ -1,21 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class vvg {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
+    public static s21 a(int i, q21 q21Var, int i2) {
+        int i3 = i2 & 2;
+        q21 q21Var2 = q21.a;
+        if (i3 != 0) {
+            q21Var = q21Var2;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
+        if (i == -2) {
+            if (q21Var != q21Var2) {
+                return new ou2(1, q21Var);
+            }
+            og1.p.getClass();
+            return new s21(ng1.b);
         }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? q21Var == q21Var2 ? new s21(i) : new ou2(i, q21Var) : new s21(ConnectionsManager.DEFAULT_DATACENTER_ID) : q21Var == q21Var2 ? new s21(0) : new ou2(1, q21Var);
+        }
+        if (q21Var == q21Var2) {
+            return new ou2(1, q21.b);
+        }
+        ji6.l("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

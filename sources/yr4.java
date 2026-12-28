@@ -1,30 +1,22 @@
 // default package
 
-import android.content.Context;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yr4 implements id9 {
-    public final /* synthetic */ byte a;
-    public final yo4 b;
+public final class yr4 extends zr4 {
+    public final /* synthetic */ Iterable[] a;
 
-    public /* synthetic */ yr4(yo4 yo4Var, byte b) {
-        this.a = b;
-        this.b = yo4Var;
+    public yr4(Iterable[] iterableArr) {
+        this.a = iterableArr;
     }
 
-    @Override // jd9
-    public final Object get() {
-        byte b = this.a;
-        yo4 yo4Var = this.b;
-        switch (b) {
-            case 0:
-                xq4 xq4Var = (xq4) yo4Var.b;
-                xq4Var.getClass();
-                kra kraVar = kra.a;
-                return kra.a(xq4Var);
-            default:
-                return new zn6((Context) yo4Var.b);
-        }
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        xr4 xr4Var = new xr4(this, this.a.length);
+        r16 r16Var = new r16();
+        r16Var.b = q16.e;
+        r16Var.c = xr4Var;
+        return r16Var;
     }
 }

@@ -1,53 +1,127 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class m79 implements eub {
-    public final /* synthetic */ ProfileActivity a;
+public final class m79 extends View {
+    public final int a;
+    public cn b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public m79(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public m79(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
     }
 
-    @Override // eub
-    public final iub b(long j) {
-        ProfileActivity profileActivity = this.a;
-        if (j != profileActivity.a()) {
-            return null;
-        }
-        profileActivity.i0.setRoundRadiusForExpand((int) an.V1(profileActivity.C2(), 0.0f, profileActivity.o2));
-        o69 o69Var = profileActivity.i0;
-        boolean c0 = xg2.c0(profileActivity.I2);
-        if (o69Var == null || o69Var.getRootView() == null) {
-            return null;
-        }
-        float scaleX = ((View) o69Var.getParent()).getScaleX();
-        float f = o69Var.getImageReceiver().Q0 * scaleX;
-        float f2 = c0 ? 0.32f * f : f;
-        gub gubVar = new gub(o69Var, (byte) 0);
-        float[] fArr = new float[2];
-        o69Var.getRootView().getLocationOnScreen(new int[2]);
-        an.t1(o69Var, (ViewGroup) o69Var.getRootView(), fArr);
-        float f3 = (o69Var.getImageReceiver().O0 * scaleX) + r4[0] + fArr[0];
-        float f4 = (o69Var.getImageReceiver().P0 * scaleX) + r4[1] + fArr[1];
-        gubVar.c.set(f3, f4, f3 + f, f + f4);
-        gubVar.e = o69Var.getImageReceiver();
-        gubVar.b = f2;
-        return gubVar;
+    public String getKey() {
+        return this.f;
     }
 
-    @Override // eub
-    public final void i(long j, f6a f6aVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.i0.setHasStories(profileActivity.j3());
-        if (j == profileActivity.a() && profileActivity.s2 && profileActivity.o2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.r2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new xi6(profileActivity, (byte) 17));
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cn cnVar = this.b;
+        if (cnVar != null) {
+            cnVar.b(this);
         }
-        an.i3(f6aVar, 30L);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cn cnVar = this.b;
+        if (cnVar != null) {
+            cnVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        tm tmVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = rh4.z(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            cn cnVar = this.b;
+            if (cnVar == null || (tmVar = cnVar.k) == null || !tmVar.A()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            cn cnVar2 = this.b;
+            if (cnVar2 != null) {
+                float f5 = width / 2.0f;
+                cnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                s79.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+            return;
+        }
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = cn.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
+        }
     }
 }

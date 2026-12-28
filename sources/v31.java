@@ -1,25 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class v31 {
-    public static final pm1 a = new pm1(-1, null, null, 0);
-    public static final int b = g6h.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = g6h.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
-    public static final cy2 d = new cy2("BUFFERED", (byte) 3);
-    public static final cy2 e = new cy2("SHOULD_BUFFER", (byte) 3);
-    public static final cy2 f = new cy2("S_RESUMING_BY_RCV", (byte) 3);
-    public static final cy2 g = new cy2("RESUMING_BY_EB", (byte) 3);
-    public static final cy2 h = new cy2("POISONED", (byte) 3);
-    public static final cy2 i = new cy2("DONE_RCV", (byte) 3);
-    public static final cy2 j = new cy2("INTERRUPTED_SEND", (byte) 3);
-    public static final cy2 k = new cy2("INTERRUPTED_RCV", (byte) 3);
-    public static final cy2 l = new cy2("CHANNEL_CLOSED", (byte) 3);
-    public static final cy2 m = new cy2("SUSPEND", (byte) 3);
-    public static final cy2 n = new cy2("SUSPEND_NO_WAITER", (byte) 3);
-    public static final cy2 o = new cy2("FAILED", (byte) 3);
-    public static final cy2 p = new cy2("NO_RECEIVE_RESULT", (byte) 3);
-    public static final cy2 q = new cy2("CLOSE_HANDLER_CLOSED", (byte) 3);
-    public static final cy2 r = new cy2("CLOSE_HANDLER_INVOKED", (byte) 3);
-    public static final cy2 s = new cy2("NO_CLOSE_CAUSE", (byte) 3);
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class v31 extends vc9 {
+    public final /* synthetic */ byte q1 = 1;
+    public final /* synthetic */ Object r1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v31(my2 my2Var, Context context, int i, wie wieVar) {
+        super(4, i, wieVar, context, null);
+        this.r1 = my2Var;
+    }
+
+    @Override // vc9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        n41 n41Var;
+        switch (this.q1) {
+            case 0:
+                y31 y31Var = (y31) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    n41 n41Var2 = y31Var.n;
+                    if (n41Var2 != null) {
+                        n41Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (n41Var = y31Var.n) != null) {
+                    n41Var.i(true);
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // vc9
+    public final void g() {
+        switch (this.q1) {
+            case 1:
+                super.g();
+                my2 my2Var = (my2) this.r1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = my2Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) my2Var.w.getSystemService("window")).updateViewLayout(my2Var.y, my2Var.x);
+                    break;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
+        }
+    }
+
+    @Override // vc9
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                n41 n41Var = n41.x;
+                if (n41Var != null) {
+                    n41Var.i(false);
+                }
+                ((y31) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v31(y31 y31Var, e eVar, Context context, int i, wie wieVar) {
+        super(3, i, wieVar, context, eVar);
+        this.r1 = y31Var;
+    }
 }

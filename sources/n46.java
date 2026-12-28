@@ -1,174 +1,97 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class n46 extends AbstractList implements RandomAccess, Serializable {
-    public final int[] a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public class n46 {
+    public final View a;
+    public View b;
+    public final d8f c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final em1 i;
+    public final dc5 j;
+    public int k;
+    public int l;
 
-    public n46(int i, int i2, int[] iArr) {
-        this.a = iArr;
-        this.b = i;
-        this.c = i2;
+    public n46(View view, boolean z, d8f d8fVar) {
+        em1 em1Var = new em1(this, (byte) 7);
+        this.i = em1Var;
+        dc5 dc5Var = new dc5(this, (byte) 1);
+        this.j = dc5Var;
+        this.a = view;
+        this.c = d8fVar;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(dc5Var);
+            view.addOnLayoutChangeListener(em1Var);
+        }
+        view.addOnAttachStateChangeListener(new m46(this, z, view));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return false;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.b;
-        while (true) {
-            if (i >= this.c) {
-                i = -1;
-                break;
-            }
-            if (this.a[i] == intValue) {
-                break;
-            }
-            i++;
-        }
-        return i != -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof n46)) {
-            return super.equals(obj);
-        }
-        n46 n46Var = (n46) obj;
-        int size = size();
-        if (n46Var.size() != size) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (this.a[this.b + i] != n46Var.a[n46Var.b + i]) {
-                return false;
+    public final void a() {
+        if (this.e) {
+            if (this.l < nm.M(20.0f) + nm.n) {
+                return;
+            } else {
+                this.e = false;
             }
         }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        v2h.j(i, size());
-        return Integer.valueOf(this.a[this.b + i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = this.b; i2 < this.c; i2++) {
-            i = (i * 31) + this.a[i2];
+        d8f d8fVar = this.c;
+        if (d8fVar != null) {
+            d8fVar.a(Integer.valueOf(this.l));
         }
-        return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i = this.b;
-            int i2 = i;
-            while (true) {
-                if (i2 >= this.c) {
-                    i2 = -1;
-                    break;
-                }
-                if (this.a[i2] == intValue) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 >= 0) {
-                return i2 - i;
-            }
+    public void b(boolean z) {
+        this.d = z;
+        d();
+    }
+
+    public final boolean c() {
+        return this.l > nm.M(20.0f) + nm.n || this.e;
+    }
+
+    public final void d() {
+        int height;
+        if (this.d) {
+            return;
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return false;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int i;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i2 = this.c;
-            while (true) {
-                i2--;
-                i = this.b;
-                if (i2 < i) {
-                    i2 = -1;
-                    break;
-                }
-                if (this.a[i2] == intValue) {
-                    break;
-                }
+        boolean z = this.f;
+        View view = this.a;
+        if (z) {
+            View view2 = this.b;
+            if (view2 != null) {
+                view = view2;
             }
-            if (i2 >= 0) {
-                return i2 - i;
+            WeakHashMap weakHashMap = fef.a;
+            g0g a = ydf.a(view);
+            height = a != null ? a.a.f(8).d : 0;
+            this.l = height;
+        } else {
+            Rect rect = this.h;
+            view.getWindowVisibleDisplayFrame(rect);
+            View view3 = this.b;
+            if (view3 != null) {
+                view = view3;
             }
+            height = view.getHeight() - rect.bottom;
+            this.l = height;
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        Integer num = (Integer) obj;
-        v2h.j(i, size());
-        int i2 = this.b + i;
-        int[] iArr = this.a;
-        int i3 = iArr[i2];
-        num.getClass();
-        iArr[i2] = num.intValue();
-        return Integer.valueOf(i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c - this.b;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final List subList(int i, int i2) {
-        v2h.n(i, i2, size());
-        if (i == i2) {
-            return Collections.EMPTY_LIST;
+        if (this.g) {
+            height = Math.max(0, height - nm.n);
+            this.l = height;
         }
-        int i3 = this.b;
-        return new n46(i + i3, i3 + i2, this.a);
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(size() * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        int i = this.b;
-        sb.append(iArr[i]);
-        while (true) {
-            i++;
-            if (i >= this.c) {
-                sb.append(']');
-                return sb.toString();
-            }
-            sb.append(", ");
-            sb.append(iArr[i]);
+        boolean z2 = this.k != height;
+        this.k = height;
+        if (z2) {
+            a();
         }
     }
 }

@@ -1,22 +1,42 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class e6e extends o6e {
-    public final /* synthetic */ Runnable S1;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class e6e extends TLMethod {
+    public int hash;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e6e(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.S1 = runnable;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        cgd cgdVar;
+        if (i == -1551326360) {
+            cgdVar = new cgd();
+        } else if (i != 785918357) {
+            cgdVar = null;
+        } else {
+            bgd bgdVar = new bgd();
+            bgdVar.gifts = new ArrayList<>();
+            bgdVar.chats = new ArrayList<>();
+            bgdVar.users = new ArrayList<>();
+            cgdVar = bgdVar;
+        }
+        return (agd) TLObject.TLdeserialize("payments.StarGifts", cgdVar, inputSerializedData, i, z);
     }
 
-    @Override // o6e, d01, android.app.Dialog, android.content.DialogInterface, si0
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.getStarGifts";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1000983152);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

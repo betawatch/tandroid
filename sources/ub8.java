@@ -1,66 +1,51 @@
 // default package
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ub8 implements Runnable {
+public final /* synthetic */ class ub8 implements c08, re {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sc8 b;
+    public final /* synthetic */ uc8 b;
 
-    public /* synthetic */ ub8(sc8 sc8Var, byte b) {
+    public /* synthetic */ ub8(uc8 uc8Var, byte b) {
         this.a = b;
-        this.b = sc8Var;
+        this.b = uc8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // c08
+    public final g0g q1(View view, g0g g0gVar) {
+        dx5 J0 = nm.J0(g0gVar, false);
+        uc8 uc8Var = this.b;
+        uc8Var.f0 = J0;
+        cc8 cc8Var = uc8Var.h.b;
+        int i = J0.a;
+        int paddingTop = cc8Var.getPaddingTop();
+        dx5 dx5Var = uc8Var.f0;
+        cc8Var.setPadding(i, paddingTop, dx5Var.c, nm.M(72.0f) + dx5Var.d);
+        cc8 cc8Var2 = uc8Var.n.b;
+        int i2 = uc8Var.f0.a;
+        int paddingTop2 = cc8Var2.getPaddingTop();
+        dx5 dx5Var2 = uc8Var.f0;
+        cc8Var2.setPadding(i2, paddingTop2, dx5Var2.c, nm.M(72.0f) + dx5Var2.d);
+        FrameLayout frameLayout = uc8Var.T;
+        dx5 dx5Var3 = uc8Var.f0;
+        frameLayout.setPadding(dx5Var3.a, 0, dx5Var3.c, dx5Var3.d);
+        return g0g.b;
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        sc8 sc8Var = this.b;
+        uc8 uc8Var = this.b;
         switch (b) {
-            case 0:
-                vc8 vc8Var = sc8Var.H0;
-                if (vc8Var != null) {
-                    vc8Var.invalidate();
-                    break;
-                }
-                break;
             case 1:
-                new w09((e) new hx0(sc8Var, (byte) 8), 14, true).show();
-                break;
-            case 2:
-                vc8 vc8Var2 = sc8Var.H0;
-                if (vc8Var2 != null) {
-                    vc8Var2.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                sc8Var.s0(false);
+                uc8Var.finishFragment();
                 break;
             default:
-                boolean z = rm8.e(sc8Var.l1).k;
-                int i = 0;
-                while (true) {
-                    List list = n31.c;
-                    if (i >= list.size()) {
-                        break;
-                    } else {
-                        n31 n31Var = (n31) list.get(i);
-                        int l = z ? n31Var.l() : n31Var.d();
-                        String m = n31Var.m();
-                        nf5 nf5Var = new nf5(sc8Var, n31Var, l, (byte) 23);
-                        qc8 qc8Var = new qc8(sc8Var, sc8Var.getContext());
-                        qc8Var.setIcon(l);
-                        qc8Var.setText(m);
-                        qc8Var.setSelected(false);
-                        qc8Var.setOnClickListener(new nw6(nf5Var, (byte) 9));
-                        qc8Var.setOnLongClickListener(new yu(sc8Var, (byte) 7));
-                        sc8Var.o1.a(qc8Var, hyg.o(-1, 48));
-                        i++;
-                    }
-                }
+                uc8Var.J0();
+                break;
         }
     }
 }

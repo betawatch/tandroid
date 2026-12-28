@@ -1,108 +1,160 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
+import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class sh1 extends FrameLayout {
-    public static final /* synthetic */ int f = 0;
-    public final nj6 a;
-    public final rh1 b;
-    public Integer c;
-    public ValueAnimator d;
-    public final /* synthetic */ th1 e;
+public final /* synthetic */ class sh1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ v61 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ qzc d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ dz0 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ wie n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Object w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sh1(th1 th1Var, Activity activity) {
-        super(activity);
-        this.e = th1Var;
-        th1Var.J = this;
-        setPadding(an.M(18.0f), an.M(10.0f), an.M(18.0f), an.M(17.0f));
-        byte b = 0;
-        setClipChildren(false);
-        nj6 nj6Var = new nj6(activity, null);
-        this.a = nj6Var;
-        nj6Var.setTextSize(1, 15.0f);
-        int i = fqd.z6;
-        hrd.X(nj6Var, i, null);
-        nj6Var.setGravity(oo6.a0 ? 5 : 3);
-        int i2 = fqd.D6;
-        hrd.G(nj6Var, i2, null);
-        int i3 = fqd.E6;
-        hrd.C(nj6Var, i3, null);
-        nj6Var.setPadding(an.M(3.0f), 0, an.M(3.0f), 0);
-        rh1 rh1Var = new rh1(b, activity, this);
-        th1Var.K = rh1Var;
-        this.b = rh1Var;
-        rh1Var.setTextSize(1, 15.0f);
-        hrd.X(rh1Var, i, null);
-        rh1Var.setGravity(oo6.a0 ? 5 : 3);
-        hrd.G(rh1Var, i2, null);
-        hrd.C(rh1Var, i3, null);
-        rh1Var.setPadding(an.M(3.0f), 0, an.M(3.0f), 0);
-        addView(nj6Var, hyg.e(-1, -2, 48));
-        addView(rh1Var, hyg.e(-1, -2, 48));
-        if (th1Var.y == 0) {
-            nj6Var.setText(an.X2(oo6.M0(2131743109, null)));
-            return;
-        }
-        String M0 = oo6.M0(2131752881, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int lastIndexOf = M0.lastIndexOf(42);
-        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new dbe("https://fragment.com", (xod) null), indexOf, lastIndexOf - 1, 33);
-        }
-        nj6Var.setText(spannableStringBuilder);
+    public /* synthetic */ sh1(v61 v61Var, tee teeVar, gj7 gj7Var, long j, qzc qzcVar, String[] strArr, int i, dz0 dz0Var, boolean z, wie wieVar) {
+        this.b = v61Var;
+        this.r = teeVar;
+        this.s = gj7Var;
+        this.c = j;
+        this.d = qzcVar;
+        this.w = strArr;
+        this.e = i;
+        this.f = dz0Var;
+        this.h = z;
+        this.n = wieVar;
     }
 
-    public final void a() {
-        rh1 rh1Var = this.b;
-        if (rh1Var.getVisibility() == 0) {
-            rh1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30), -2137483649);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
+        switch (b) {
+            case 0:
+                long[] jArr = (long[]) obj3;
+                final kqc kqcVar = (kqc) obj2;
+                final Context context = (Context) obj;
+                final v61 v61Var = this.b;
+                if (!v61Var.U) {
+                    v61Var.setLoading(true);
+                    final long j = jArr[0];
+                    y4e y4eVar = new y4e();
+                    final int i = this.e;
+                    y4eVar.bot = gj7.w1(i).s1(kqcVar.bot_id);
+                    y4eVar.peer = gj7.w1(i).n1(j);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                    final dz0 dz0Var = this.f;
+                    final long j2 = this.c;
+                    final boolean z = this.h;
+                    final wie wieVar = this.n;
+                    final qzc qzcVar = this.d;
+                    connectionsManager.sendRequest(y4eVar, new RequestDelegate() { // from class: mh1
+                        @Override // org.telegram.tgnet.RequestDelegate
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            nm.h3(new oh1(v61.this, tLObject, i, j, dz0Var, kqcVar, j2, z, context, wieVar, qzcVar, tL_error));
+                        }
+                    });
+                    break;
+                }
+                break;
+            default:
+                tee teeVar = (tee) obj3;
+                lq8 lq8Var = teeVar.f;
+                final gj7 gj7Var = (gj7) obj2;
+                String[] strArr = (String[]) obj;
+                final v61 v61Var2 = this.b;
+                if (!v61Var2.U) {
+                    EditTextBoldCursor textView = lq8Var.getTextView();
+                    if (textView.getText().toString().trim().length() > 16) {
+                        float f = -teeVar.y;
+                        teeVar.y = f;
+                        nm.F3(f, textView, null);
+                        oy0.H.a();
+                        break;
+                    } else {
+                        v61Var2.setLoading(true);
+                        nm.x1(lq8Var);
+                        final wwd wwdVar = new wwd();
+                        final long j3 = this.c;
+                        wwdVar.peer = gj7Var.n1(j3);
+                        final qzc qzcVar2 = this.d;
+                        wwdVar.participant = gj7.q1(qzcVar2);
+                        wwdVar.rank = strArr[0];
+                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
+                        lc lcVar = new lc((byte) 0);
+                        final dz0 dz0Var2 = this.f;
+                        final boolean z2 = this.h;
+                        final wie wieVar2 = this.n;
+                        connectionsManager2.sendRequestTyped(wwdVar, lcVar, new w7f() { // from class: qee
+                            @Override // w7f
+                            public final void a(Object obj4, Object obj5) {
+                                ezc ezcVar = (ezc) obj4;
+                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
+                                dz0 dz0Var3 = dz0Var2;
+                                if (ezcVar == null) {
+                                    if (tL_error != null) {
+                                        vs8.v(dz0Var3.H, wieVar2, tL_error, false);
+                                        v61Var2.setLoading(false);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                long j4 = -j3;
+                                long j5 = qzcVar2.id;
+                                wwd wwdVar2 = wwdVar;
+                                String str = wwdVar2.rank;
+                                gj7 gj7Var2 = gj7.this;
+                                gj7Var2.K5(j4, j5, str);
+                                gj7Var2.f4(ezcVar, false);
+                                dz0Var3.dismiss();
+                                e T = LaunchActivity.T();
+                                if (TextUtils.isEmpty(wwdVar2.rank) || T == null) {
+                                    return;
+                                }
+                                n41 I = u41.b0(T).I(R.raw.contact_check, ki6.M0(z2 ? 2131743737 : 2131743736, null), wwdVar2.rank);
+                                s31 s31Var = I.e;
+                                if (s31Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+                                    ((FrameLayout.LayoutParams) s31Var.getLayoutParams()).width = -2;
+                                    ((FrameLayout.LayoutParams) s31Var.getLayoutParams()).gravity |= 1;
+                                }
+                                I.j();
+                            }
+                        });
+                        break;
+                    }
+                }
+                break;
         }
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        Integer num = this.c;
-        final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
-        int M = an.M(27.0f);
-        nj6 nj6Var = this.a;
-        final int height = nj6Var.getHeight() + M + ((rh1Var.getVisibility() != 0 || TextUtils.isEmpty(rh1Var.getText())) ? 0 : an.M(8.0f) + rh1Var.getMeasuredHeight());
-        final float translationY = nj6Var.getTranslationY();
-        final float M2 = (rh1Var.getVisibility() != 0 || TextUtils.isEmpty(rh1Var.getText())) ? 0.0f : an.M(8.0f) + rh1Var.getMeasuredHeight();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qh1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                sh1 sh1Var = sh1.this;
-                sh1Var.a.setTranslationY(an.V1(translationY, M2, floatValue));
-                sh1Var.c = Integer.valueOf(an.Y1(floatValue, measuredHeight, height));
-                sh1Var.requestLayout();
-            }
-        });
-        this.d.setDuration(200L);
-        this.d.setInterpolator(c93.h);
-        this.d.start();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Integer num = this.c;
-        if (num != null) {
-            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
+    public /* synthetic */ sh1(v61 v61Var, long[] jArr, int i, kqc kqcVar, dz0 dz0Var, long j, boolean z, Context context, wie wieVar, qzc qzcVar) {
+        this.b = v61Var;
+        this.r = jArr;
+        this.e = i;
+        this.s = kqcVar;
+        this.f = dz0Var;
+        this.c = j;
+        this.h = z;
+        this.w = context;
+        this.n = wieVar;
+        this.d = qzcVar;
     }
 }

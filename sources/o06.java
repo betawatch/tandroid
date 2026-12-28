@@ -1,89 +1,31 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class o06 implements Serializable {
-    public static final o06 c = new o06(new int[0], 0);
-    public final int[] a;
-    public final int b;
+public final class o06 extends c4 {
+    public static final Parcelable.Creator<o06> CREATOR = new d2i((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
-    public o06(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
-    }
-
-    public static o06 c(int... iArr) {
-        v2h.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new o06(iArr2, length);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.b) {
-                i2 = -1;
-                break;
-            }
-            if (this.a[i2] == i) {
-                break;
-            }
-            i2++;
-        }
-        return i2 >= 0;
-    }
-
-    public final int b(int i) {
-        v2h.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof o06) {
-            o06 o06Var = (o06) obj;
-            int i = o06Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (b(i3) == o06Var.b(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.h(parcel, 2, this.a);
+        wwh.l(parcel, 4, this.b);
+        wwh.l(parcel, 5, this.c);
+        wwh.h(parcel, 6, this.d);
+        boolean z = this.e;
+        wwh.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        wwh.l(parcel, 8, this.f);
+        wwh.s(parcel, r);
     }
 }

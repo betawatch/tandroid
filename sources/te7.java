@@ -1,803 +1,649 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.Log;
-import android.util.SparseArray;
-import android.view.KeyCharacterMap;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.lang.ref.WeakReference;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class te7 implements Menu {
-    public static final int[] y = {1, 4, 5, 3, 2, 0};
-    public final Context a;
-    public final Resources b;
-    public boolean c;
-    public final boolean d;
-    public re7 e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public boolean h;
-    public final ArrayList i;
-    public final ArrayList j;
-    public boolean k;
-    public CharSequence m;
-    public Drawable n;
-    public View o;
-    public xe7 v;
-    public boolean x;
-    public boolean l = false;
-    public boolean p = false;
-    public boolean q = false;
-    public boolean r = false;
-    public boolean s = false;
-    public final ArrayList t = new ArrayList();
-    public final CopyOnWriteArrayList u = new CopyOnWriteArrayList();
-    public boolean w = false;
+public final /* synthetic */ class te7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
 
-    public te7(Context context) {
-        boolean z;
-        boolean z2 = false;
-        this.a = context;
-        Resources resources = context.getResources();
-        this.b = resources;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
-        this.h = true;
-        this.i = new ArrayList();
-        this.j = new ArrayList();
-        this.k = true;
-        if (resources.getConfiguration().keyboard != 1) {
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            Method method = eme.a;
-            if (Build.VERSION.SDK_INT >= 28) {
-                z = fq.D(viewConfiguration);
-            } else {
-                Resources resources2 = context.getResources();
-                int identifier = resources2.getIdentifier("config_showMenuShortcutsWhenKeyboardPresent", "bool", "android");
-                z = identifier != 0 && resources2.getBoolean(identifier);
-            }
-            if (z) {
-                z2 = true;
-            }
-        }
-        this.d = z2;
+    public /* synthetic */ te7(int i, long j, long j2, int i2, vq2 vq2Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = vq2Var;
     }
 
-    public final xe7 a(int i, int i2, int i3, CharSequence charSequence) {
-        int i4;
-        int i5 = ((-65536) & i3) >> 16;
-        if (i5 < 0 || i5 >= 6) {
-            no6.j("order does not contain a valid category.");
-            return null;
-        }
-        int i6 = (y[i5] << 16) | (65535 & i3);
-        xe7 xe7Var = new xe7(this, i, i2, i3, i6, charSequence, this.l ? 1 : 0);
-        ArrayList arrayList = this.f;
-        int size = arrayList.size() - 1;
-        while (true) {
-            if (size < 0) {
-                i4 = 0;
-                break;
-            }
-            if (((xe7) arrayList.get(size)).d <= i6) {
-                i4 = size + 1;
-                break;
-            }
-            size--;
-        }
-        arrayList.add(i4, xe7Var);
-        p(true);
-        return xe7Var;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i) {
-        return a(0, 0, 0, this.b.getString(i));
-    }
-
-    @Override // android.view.Menu
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        int i5;
-        PackageManager packageManager = this.a.getPackageManager();
-        List<ResolveInfo> queryIntentActivityOptions = packageManager.queryIntentActivityOptions(componentName, intentArr, intent, 0);
-        int size = queryIntentActivityOptions != null ? queryIntentActivityOptions.size() : 0;
-        if ((i4 & 1) == 0) {
-            removeGroup(i);
-        }
-        for (int i6 = 0; i6 < size; i6++) {
-            ResolveInfo resolveInfo = queryIntentActivityOptions.get(i6);
-            int i7 = resolveInfo.specificIndex;
-            Intent intent2 = new Intent(i7 < 0 ? intent : intentArr[i7]);
-            ActivityInfo activityInfo = resolveInfo.activityInfo;
-            intent2.setComponent(new ComponentName(activityInfo.applicationInfo.packageName, activityInfo.name));
-            xe7 a = a(i, i2, i3, resolveInfo.loadLabel(packageManager));
-            a.setIcon(resolveInfo.loadIcon(packageManager));
-            a.g = intent2;
-            if (menuItemArr != null && (i5 = resolveInfo.specificIndex) >= 0) {
-                menuItemArr[i5] = a;
-            }
-        }
-        return size;
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        xe7 a = a(i, i2, i3, charSequence);
-        vwb vwbVar = new vwb(this.a, this, a);
-        a.o = vwbVar;
-        vwbVar.setHeaderTitle(a.e);
-        return vwbVar;
-    }
-
-    public final void b(nf7 nf7Var, Context context) {
-        this.u.add(new WeakReference(nf7Var));
-        nf7Var.k(context, this);
-        this.k = true;
-    }
-
-    public final void c(boolean z) {
-        if (this.s) {
-            return;
-        }
-        this.s = true;
-        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            WeakReference weakReference = (WeakReference) it.next();
-            nf7 nf7Var = (nf7) weakReference.get();
-            if (nf7Var == null) {
-                copyOnWriteArrayList.remove(weakReference);
-            } else {
-                nf7Var.e(this, z);
-            }
-        }
-        this.s = false;
-    }
-
-    @Override // android.view.Menu
-    public final void clear() {
-        xe7 xe7Var = this.v;
-        if (xe7Var != null) {
-            d(xe7Var);
-        }
-        this.f.clear();
-        p(true);
-    }
-
-    public final void clearHeader() {
-        this.n = null;
-        this.m = null;
-        this.o = null;
-        p(false);
-    }
-
-    @Override // android.view.Menu
-    public final void close() {
-        c(true);
-    }
-
-    public boolean d(xe7 xe7Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-        boolean z = false;
-        if (!copyOnWriteArrayList.isEmpty() && this.v == xe7Var) {
-            w();
-            Iterator it = copyOnWriteArrayList.iterator();
-            while (it.hasNext()) {
-                WeakReference weakReference = (WeakReference) it.next();
-                nf7 nf7Var = (nf7) weakReference.get();
-                if (nf7Var == null) {
-                    copyOnWriteArrayList.remove(weakReference);
-                } else {
-                    z = nf7Var.g(xe7Var);
-                    if (z) {
-                        break;
-                    }
-                }
-            }
-            v();
-            if (z) {
-                this.v = null;
-            }
-        }
-        return z;
-    }
-
-    public boolean e(te7 te7Var, MenuItem menuItem) {
-        re7 re7Var = this.e;
-        return re7Var != null && re7Var.s(te7Var, menuItem);
-    }
-
-    public boolean f(xe7 xe7Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-        boolean z = false;
-        if (copyOnWriteArrayList.isEmpty()) {
-            return false;
-        }
-        w();
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            WeakReference weakReference = (WeakReference) it.next();
-            nf7 nf7Var = (nf7) weakReference.get();
-            if (nf7Var == null) {
-                copyOnWriteArrayList.remove(weakReference);
-            } else {
-                z = nf7Var.i(xe7Var);
-                if (z) {
-                    break;
-                }
-            }
-        }
-        v();
-        if (z) {
-            this.v = xe7Var;
-        }
-        return z;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem findItem(int i) {
-        MenuItem findItem;
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            xe7 xe7Var = (xe7) arrayList.get(i2);
-            if (xe7Var.a == i) {
-                return xe7Var;
-            }
-            if (xe7Var.hasSubMenu() && (findItem = xe7Var.o.findItem(i)) != null) {
-                return findItem;
-            }
-        }
-        return null;
-    }
-
-    public final xe7 g(int i, KeyEvent keyEvent) {
-        ArrayList arrayList = this.t;
-        arrayList.clear();
-        h(arrayList, i, keyEvent);
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        int metaState = keyEvent.getMetaState();
-        KeyCharacterMap.KeyData keyData = new KeyCharacterMap.KeyData();
-        keyEvent.getKeyData(keyData);
-        int size = arrayList.size();
-        if (size == 1) {
-            return (xe7) arrayList.get(0);
-        }
-        boolean n = n();
-        for (int i2 = 0; i2 < size; i2++) {
-            xe7 xe7Var = (xe7) arrayList.get(i2);
-            char c = n ? xe7Var.j : xe7Var.h;
-            char[] cArr = keyData.meta;
-            if ((c == cArr[0] && (metaState & 2) == 0) || ((c == cArr[2] && (metaState & 2) != 0) || (n && c == '\b' && i == 67))) {
-                return xe7Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem getItem(int i) {
-        return (MenuItem) this.f.get(i);
-    }
-
-    public final void h(ArrayList arrayList, int i, KeyEvent keyEvent) {
-        char c;
-        int i2;
-        boolean n = n();
-        int modifiers = keyEvent.getModifiers();
-        KeyCharacterMap.KeyData keyData = new KeyCharacterMap.KeyData();
-        if (keyEvent.getKeyData(keyData) || i == 67) {
-            ArrayList arrayList2 = this.f;
-            int size = arrayList2.size();
-            for (int i3 = 0; i3 < size; i3++) {
-                xe7 xe7Var = (xe7) arrayList2.get(i3);
-                if (xe7Var.hasSubMenu()) {
-                    xe7Var.o.h(arrayList, i, keyEvent);
-                }
-                if (n) {
-                    c = xe7Var.j;
-                    i2 = xe7Var.k;
-                } else {
-                    c = xe7Var.h;
-                    i2 = xe7Var.i;
-                }
-                if ((modifiers & 69647) == (i2 & 69647) && c != 0) {
-                    char[] cArr = keyData.meta;
-                    if ((c == cArr[0] || c == cArr[2] || (n && c == '\b' && i == 67)) && xe7Var.isEnabled()) {
-                        arrayList.add(xe7Var);
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // android.view.Menu
-    public final boolean hasVisibleItems() {
-        if (this.x) {
-            return true;
-        }
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((xe7) arrayList.get(i)).isVisible()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void i() {
-        ArrayList l = l();
-        if (this.k) {
-            CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-            Iterator it = copyOnWriteArrayList.iterator();
-            boolean z = false;
-            while (it.hasNext()) {
-                WeakReference weakReference = (WeakReference) it.next();
-                nf7 nf7Var = (nf7) weakReference.get();
-                if (nf7Var == null) {
-                    copyOnWriteArrayList.remove(weakReference);
-                } else {
-                    z |= nf7Var.c();
-                }
-            }
-            ArrayList arrayList = this.i;
-            ArrayList arrayList2 = this.j;
-            if (z) {
-                arrayList.clear();
-                arrayList2.clear();
-                int size = l.size();
-                for (int i = 0; i < size; i++) {
-                    xe7 xe7Var = (xe7) l.get(i);
-                    if ((xe7Var.x & 32) == 32) {
-                        arrayList.add(xe7Var);
-                    } else {
-                        arrayList2.add(xe7Var);
-                    }
-                }
-            } else {
-                arrayList.clear();
-                arrayList2.clear();
-                arrayList2.addAll(l());
-            }
-            this.k = false;
-        }
-    }
-
-    @Override // android.view.Menu
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return g(i, keyEvent) != null;
-    }
-
-    public String j() {
-        return "android:menu:actionviewstates";
-    }
-
-    public final ArrayList l() {
-        boolean z = this.h;
-        ArrayList arrayList = this.g;
-        if (!z) {
-            return arrayList;
-        }
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        int size = arrayList2.size();
-        for (int i = 0; i < size; i++) {
-            xe7 xe7Var = (xe7) arrayList2.get(i);
-            if (xe7Var.isVisible()) {
-                arrayList.add(xe7Var);
-            }
-        }
-        this.h = false;
-        this.k = true;
-        return arrayList;
-    }
-
-    public boolean m() {
-        return this.w;
-    }
-
-    public boolean n() {
-        return this.c;
-    }
-
-    public boolean o() {
-        return this.d;
-    }
-
-    public final void p(boolean z) {
-        if (this.p) {
-            this.q = true;
-            if (z) {
-                this.r = true;
-                return;
-            }
-            return;
-        }
-        if (z) {
-            this.h = true;
-            this.k = true;
-        }
-        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-        if (copyOnWriteArrayList.isEmpty()) {
-            return;
-        }
-        w();
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            WeakReference weakReference = (WeakReference) it.next();
-            nf7 nf7Var = (nf7) weakReference.get();
-            if (nf7Var == null) {
-                copyOnWriteArrayList.remove(weakReference);
-            } else {
-                nf7Var.j();
-            }
-        }
-        v();
-    }
-
-    @Override // android.view.Menu
-    public final boolean performIdentifierAction(int i, int i2) {
-        return q(findItem(i), null, i2);
-    }
-
-    @Override // android.view.Menu
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        xe7 g = g(i, keyEvent);
-        boolean q = g != null ? q(g, null, i2) : false;
-        if ((i2 & 2) != 0) {
-            c(true);
-        }
-        return q;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x005f  */
+    /* JADX WARN: Can't wrap try/catch for region: R(3:(3:171|172|174)|168|169) */
+    /* JADX WARN: Can't wrap try/catch for region: R(3:(3:33|34|35)|30|31) */
+    /* JADX WARN: Code restructure failed: missing block: B:143:0x01f1, code lost:
+    
+        if (r13.intValue(2) != 0) goto L85;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:161:0x020c, code lost:
+    
+        r0 = e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:162:0x020d, code lost:
+    
+        r5 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:216:0x016b, code lost:
+    
+        r0 = e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:217:0x016c, code lost:
+    
+        r19 = r7;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Not initialized variable reg: 13, insn: 0x0435: MOVE (r17 I:??[OBJECT, ARRAY]) = (r13 I:??[OBJECT, ARRAY]) (LINE:1078), block:B:230:0x0435 */
+    /* JADX WARN: Removed duplicated region for block: B:104:0x03f5  */
+    /* JADX WARN: Removed duplicated region for block: B:106:0x03fa  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x042b  */
+    /* JADX WARN: Removed duplicated region for block: B:112:0x0430  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x021c  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x022c  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0286 A[Catch: all -> 0x03ec, Exception -> 0x03ee, TRY_ENTER, TryCatch #22 {Exception -> 0x03ee, all -> 0x03ec, blocks: (B:64:0x0286, B:66:0x03b3, B:68:0x03df, B:79:0x02b2, B:81:0x02b8), top: B:62:0x0284 }] */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x03b3 A[Catch: all -> 0x03ec, Exception -> 0x03ee, TRY_ENTER, TryCatch #22 {Exception -> 0x03ee, all -> 0x03ec, blocks: (B:64:0x0286, B:66:0x03b3, B:68:0x03df, B:79:0x02b2, B:81:0x02b8), top: B:62:0x0284 }] */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x03e8  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x0405 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x02b2 A[Catch: all -> 0x03ec, Exception -> 0x03ee, TryCatch #22 {Exception -> 0x03ee, all -> 0x03ec, blocks: (B:64:0x0286, B:66:0x03b3, B:68:0x03df, B:79:0x02b2, B:81:0x02b8), top: B:62:0x0284 }] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean q(MenuItem menuItem, nf7 nf7Var, int i) {
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
         boolean z;
-        xe7 xe7Var = (xe7) menuItem;
-        if (xe7Var == null || !xe7Var.isEnabled()) {
-            return false;
-        }
-        te7 te7Var = xe7Var.n;
-        MenuItem.OnMenuItemClickListener onMenuItemClickListener = xe7Var.p;
-        if ((onMenuItemClickListener == null || !onMenuItemClickListener.onMenuItemClick(xe7Var)) && !te7Var.e(te7Var, xe7Var)) {
-            Intent intent = xe7Var.g;
-            if (intent != null) {
+        SQLiteCursor sQLiteCursor3;
+        int i;
+        boolean z2;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        long j;
+        SQLitePreparedStatement sQLitePreparedStatement;
+        boolean z3;
+        boolean isEmpty;
+        long j2;
+        long j3;
+        HashSet hashSet;
+        int i2;
+        boolean z4;
+        boolean z5;
+        int i3;
+        byte b = this.a;
+        int i4 = this.e;
+        long j4 = this.c;
+        boolean z6 = false;
+        z6 = false;
+        z6 = false;
+        z6 = false;
+        int i5 = 1;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                gj7 gj7Var = (gj7) obj;
+                long j5 = this.c;
+                int i6 = this.b;
+                int i7 = this.e;
+                xl7 messagesStorage = gj7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                ArrayList arrayList3 = new ArrayList();
+                SQLiteCursor sQLiteCursor4 = null;
                 try {
-                    te7Var.a.startActivity(intent);
-                } catch (ActivityNotFoundException e) {
-                    Log.e("MenuItemImpl", "Can't find activity to handle intent; ignoring", e);
-                }
-            }
-            ye7 ye7Var = xe7Var.A;
-            if (ye7Var == null || !ye7Var.a.onPerformDefaultAction()) {
-                z = false;
-                ye7 ye7Var2 = xe7Var.A;
-                boolean z2 = ye7Var2 == null && ye7Var2.a.hasSubMenu();
-                if (!xe7Var.e()) {
-                    z |= xe7Var.expandActionView();
-                    if (z) {
-                        c(true);
-                    }
-                } else if (xe7Var.hasSubMenu() || z2) {
-                    if ((i & 4) == 0) {
-                        c(false);
-                    }
-                    if (!xe7Var.hasSubMenu()) {
-                        vwb vwbVar = new vwb(this.a, this, xe7Var);
-                        xe7Var.o = vwbVar;
-                        vwbVar.setHeaderTitle(xe7Var.e);
-                    }
-                    vwb vwbVar2 = xe7Var.o;
-                    if (z2) {
-                        ye7Var2.a.onPrepareSubMenu(vwbVar2);
-                    }
-                    CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-                    if (!copyOnWriteArrayList.isEmpty()) {
-                        r0 = nf7Var != null ? nf7Var.b(vwbVar2) : false;
-                        Iterator it = copyOnWriteArrayList.iterator();
-                        while (it.hasNext()) {
-                            WeakReference weakReference = (WeakReference) it.next();
-                            nf7 nf7Var2 = (nf7) weakReference.get();
-                            if (nf7Var2 == null) {
-                                copyOnWriteArrayList.remove(weakReference);
-                            } else if (!r0) {
-                                r0 = nf7Var2.b(vwbVar2);
+                    try {
+                        try {
+                            hashSet = new HashSet();
+                            SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                            if (i6 != 0) {
+                                try {
+                                    Locale locale = Locale.US;
+                                    try {
+                                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_topics WHERE uid = " + j5 + " AND topic_id = " + i6 + " AND mid > 0 AND mid <= " + i7 + " UNION SELECT mid FROM media_topics WHERE uid = " + j5 + " AND topic_id = " + i6 + " AND mid > 0 AND mid <= " + i7, new Object[0]);
+                                        while (sQLiteCursor2.next()) {
+                                            try {
+                                                hashSet.add(Integer.valueOf(sQLiteCursor2.intValue(0)));
+                                            } catch (Exception e) {
+                                                e = e;
+                                                z = 1;
+                                                messagesStorage.p(e, z);
+                                                if (sQLiteCursor2 != null) {
+                                                }
+                                                sQLiteCursor3 = sQLiteCursor2;
+                                                ArrayList arrayList4 = new ArrayList();
+                                                i = 0;
+                                                while (i < arrayList3.size()) {
+                                                }
+                                                z2 = z6;
+                                                arrayList = arrayList3;
+                                                arrayList2 = arrayList4;
+                                                j = j5;
+                                                if (i6 != 0) {
+                                                }
+                                                if (z2) {
+                                                }
+                                                if (sQLiteCursor3 != null) {
+                                                }
+                                                isEmpty = arrayList.isEmpty();
+                                                j2 = this.d;
+                                                if (isEmpty) {
+                                                }
+                                                messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                                j3 = j2;
+                                                arrayList = arrayList;
+                                                j = j;
+                                                nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                                return;
+                                            }
+                                        }
+                                        sQLiteCursor2.dispose();
+                                        int a0 = messagesStorage.a0(j5);
+                                        SQLiteDatabase sQLiteDatabase2 = messagesStorage.b;
+                                        Locale locale2 = Locale.US;
+                                        sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j5 + " AND mid > 0 AND mid <= " + i7, new Object[0]);
+                                        while (sQLiteCursor2.next()) {
+                                            int intValue = sQLiteCursor2.intValue(z6 ? 1 : 0);
+                                            if (!hashSet.contains(Integer.valueOf(intValue))) {
+                                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(i5);
+                                                if (byteBufferValue != null) {
+                                                    i2 = i5;
+                                                    try {
+                                                        TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z6), z6);
+                                                        byteBufferValue.reuse();
+                                                        if (TLdeserialize != null) {
+                                                            TLdeserialize.dialog_id = j5;
+                                                            long h2 = xa7.h2(messagesStorage.currentAccount, TLdeserialize, a0);
+                                                            z4 = z6 ? 1 : 0;
+                                                            if (h2 == i6) {
+                                                                try {
+                                                                    hashSet.add(Integer.valueOf(intValue));
+                                                                } catch (Exception e2) {
+                                                                    e = e2;
+                                                                    z6 = z4;
+                                                                    z = i2;
+                                                                    messagesStorage.p(e, z);
+                                                                    if (sQLiteCursor2 != null) {
+                                                                    }
+                                                                    sQLiteCursor3 = sQLiteCursor2;
+                                                                    ArrayList arrayList42 = new ArrayList();
+                                                                    i = 0;
+                                                                    while (i < arrayList3.size()) {
+                                                                    }
+                                                                    z2 = z6;
+                                                                    arrayList = arrayList3;
+                                                                    arrayList2 = arrayList42;
+                                                                    j = j5;
+                                                                    if (i6 != 0) {
+                                                                    }
+                                                                    if (z2) {
+                                                                    }
+                                                                    if (sQLiteCursor3 != null) {
+                                                                    }
+                                                                    isEmpty = arrayList.isEmpty();
+                                                                    j2 = this.d;
+                                                                    if (isEmpty) {
+                                                                    }
+                                                                    messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                                                    j3 = j2;
+                                                                    arrayList = arrayList;
+                                                                    j = j;
+                                                                    nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                                                    return;
+                                                                }
+                                                            }
+                                                            z6 = z4;
+                                                            i5 = i2;
+                                                        }
+                                                    } catch (Exception e3) {
+                                                        e = e3;
+                                                        z = i2;
+                                                        messagesStorage.p(e, z);
+                                                        if (sQLiteCursor2 != null) {
+                                                        }
+                                                        sQLiteCursor3 = sQLiteCursor2;
+                                                        ArrayList arrayList422 = new ArrayList();
+                                                        i = 0;
+                                                        while (i < arrayList3.size()) {
+                                                        }
+                                                        z2 = z6;
+                                                        arrayList = arrayList3;
+                                                        arrayList2 = arrayList422;
+                                                        j = j5;
+                                                        if (i6 != 0) {
+                                                        }
+                                                        if (z2) {
+                                                        }
+                                                        if (sQLiteCursor3 != null) {
+                                                        }
+                                                        isEmpty = arrayList.isEmpty();
+                                                        j2 = this.d;
+                                                        if (isEmpty) {
+                                                        }
+                                                        messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                                        j3 = j2;
+                                                        arrayList = arrayList;
+                                                        j = j;
+                                                        nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                                        return;
+                                                    }
+                                                } else {
+                                                    i2 = i5;
+                                                }
+                                                z4 = z6 ? 1 : 0;
+                                                z6 = z4;
+                                                i5 = i2;
+                                            }
+                                        }
+                                        i2 = i5;
+                                        z4 = z6 ? 1 : 0;
+                                        sQLiteCursor2.dispose();
+                                        z6 = z4 ? 1 : 0;
+                                    } catch (Exception e4) {
+                                        e = e4;
+                                        i2 = 1;
+                                        z6 = false;
+                                        sQLiteCursor2 = null;
+                                        z = i2;
+                                        messagesStorage.p(e, z);
+                                        if (sQLiteCursor2 != null) {
+                                            sQLiteCursor2.dispose();
+                                        }
+                                        sQLiteCursor3 = sQLiteCursor2;
+                                        ArrayList arrayList4222 = new ArrayList();
+                                        i = 0;
+                                        while (i < arrayList3.size()) {
+                                        }
+                                        z2 = z6;
+                                        arrayList = arrayList3;
+                                        arrayList2 = arrayList4222;
+                                        j = j5;
+                                        if (i6 != 0) {
+                                        }
+                                        if (z2) {
+                                        }
+                                        if (sQLiteCursor3 != null) {
+                                        }
+                                        isEmpty = arrayList.isEmpty();
+                                        j2 = this.d;
+                                        if (isEmpty) {
+                                        }
+                                        messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                        j3 = j2;
+                                        arrayList = arrayList;
+                                        j = j;
+                                        nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                        return;
+                                    }
+                                } catch (Exception e5) {
+                                    e = e5;
+                                    i2 = 1;
+                                }
+                            } else {
+                                int i8 = 0;
+                                sQLiteCursor2 = sQLiteDatabase.queryFinalized(String.format(Locale.US, "SELECT mid FROM messages_v2 WHERE uid = %1$d AND mid > 0 AND mid <= %2$d UNION SELECT mid FROM messages_topics WHERE uid = %1$d AND mid > 0 AND mid <= %2$d UNION SELECT mid FROM media_v4 WHERE uid = %1$d AND mid > 0 AND mid <= %2$d UNION SELECT mid FROM media_topics WHERE uid = %1$d AND mid > 0 AND mid <= %2$d UNION SELECT mid FROM chat_pinned_v2 WHERE uid = %1$d AND mid > 0 AND mid <= %2$d", Long.valueOf(j5), Integer.valueOf(i7)), new Object[0]);
+                                while (sQLiteCursor2.next()) {
+                                    try {
+                                        hashSet.add(Integer.valueOf(sQLiteCursor2.intValue(i8)));
+                                        i8 = 0;
+                                    } catch (Exception e6) {
+                                        e = e6;
+                                        z = 1;
+                                        z6 = false;
+                                        messagesStorage.p(e, z);
+                                        if (sQLiteCursor2 != null) {
+                                        }
+                                        sQLiteCursor3 = sQLiteCursor2;
+                                        ArrayList arrayList42222 = new ArrayList();
+                                        i = 0;
+                                        while (i < arrayList3.size()) {
+                                        }
+                                        z2 = z6;
+                                        arrayList = arrayList3;
+                                        arrayList2 = arrayList42222;
+                                        j = j5;
+                                        if (i6 != 0) {
+                                        }
+                                        if (z2) {
+                                        }
+                                        if (sQLiteCursor3 != null) {
+                                        }
+                                        isEmpty = arrayList.isEmpty();
+                                        j2 = this.d;
+                                        if (isEmpty) {
+                                        }
+                                        messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                        j3 = j2;
+                                        arrayList = arrayList;
+                                        j = j;
+                                        nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                        return;
+                                    }
+                                }
+                                sQLiteCursor2.dispose();
+                                sQLiteCursor2 = messagesStorage.b.queryFinalized("SELECT last_mid, unread_count, unread_count_i FROM dialogs WHERE did = " + j5, new Object[0]);
+                                if (sQLiteCursor2.next()) {
+                                    int intValue2 = sQLiteCursor2.intValue(0);
+                                    if (intValue2 > 0 && intValue2 <= i7) {
+                                        if (sQLiteCursor2.intValue(1) == 0) {
+                                            break;
+                                        }
+                                        z5 = true;
+                                        z6 = z5;
+                                    }
+                                    z5 = false;
+                                    z6 = z5;
+                                } else {
+                                    z6 = false;
+                                }
+                                try {
+                                    sQLiteCursor2.dispose();
+                                } catch (Exception e7) {
+                                    e = e7;
+                                    z = 1;
+                                    messagesStorage.p(e, z);
+                                    if (sQLiteCursor2 != null) {
+                                    }
+                                    sQLiteCursor3 = sQLiteCursor2;
+                                    ArrayList arrayList422222 = new ArrayList();
+                                    i = 0;
+                                    while (i < arrayList3.size()) {
+                                    }
+                                    z2 = z6;
+                                    arrayList = arrayList3;
+                                    arrayList2 = arrayList422222;
+                                    j = j5;
+                                    if (i6 != 0) {
+                                    }
+                                    if (z2) {
+                                    }
+                                    if (sQLiteCursor3 != null) {
+                                    }
+                                    isEmpty = arrayList.isEmpty();
+                                    j2 = this.d;
+                                    if (isEmpty) {
+                                    }
+                                    messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                    j3 = j2;
+                                    arrayList = arrayList;
+                                    j = j;
+                                    nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                    return;
+                                }
                             }
+                        } catch (Exception e8) {
+                            e = e8;
+                            sQLiteCursor2 = null;
+                            break;
                         }
+                        try {
+                            arrayList3.addAll(hashSet);
+                            Collections.sort(arrayList3);
+                            sQLiteCursor3 = null;
+                        } catch (Exception e9) {
+                            e = e9;
+                            sQLiteCursor2 = null;
+                            z = 1;
+                            messagesStorage.p(e, z);
+                            if (sQLiteCursor2 != null) {
+                            }
+                            sQLiteCursor3 = sQLiteCursor2;
+                            ArrayList arrayList4222222 = new ArrayList();
+                            i = 0;
+                            while (i < arrayList3.size()) {
+                            }
+                            z2 = z6;
+                            arrayList = arrayList3;
+                            arrayList2 = arrayList4222222;
+                            j = j5;
+                            if (i6 != 0) {
+                            }
+                            if (z2) {
+                            }
+                            if (sQLiteCursor3 != null) {
+                            }
+                            isEmpty = arrayList.isEmpty();
+                            j2 = this.d;
+                            if (isEmpty) {
+                            }
+                            messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                            j3 = j2;
+                            arrayList = arrayList;
+                            j = j;
+                            nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                            return;
+                        }
+                        ArrayList arrayList42222222 = new ArrayList();
+                        i = 0;
+                        while (i < arrayList3.size()) {
+                            int i9 = i + 2000;
+                            long j6 = j5;
+                            ArrayList arrayList5 = arrayList3;
+                            ArrayList arrayList6 = arrayList42222222;
+                            boolean z7 = z6;
+                            ArrayList U0 = messagesStorage.U0(0, 0, j6, new ArrayList(arrayList3.subList(i, Math.min(arrayList3.size(), i9))), true);
+                            if (U0 != null) {
+                                for (int i10 = 0; i10 < U0.size(); i10++) {
+                                    if (!arrayList6.contains(U0.get(i10))) {
+                                        arrayList6.add((Long) U0.get(i10));
+                                    }
+                                }
+                            }
+                            arrayList42222222 = arrayList6;
+                            i = i9;
+                            j5 = j6;
+                            arrayList3 = arrayList5;
+                            z6 = z7 ? 1 : 0;
+                        }
+                        z2 = z6;
+                        arrayList = arrayList3;
+                        arrayList2 = arrayList42222222;
+                        j = j5;
+                        try {
+                            if (i6 != 0) {
+                                SQLiteDatabase sQLiteDatabase3 = messagesStorage.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM media_topics WHERE uid = " + j + " AND topic_id = " + i6 + " AND mid > 0 AND mid <= " + i7).stepThis().dispose();
+                            } else if (!arrayList.isEmpty()) {
+                                SQLiteDatabase sQLiteDatabase4 = messagesStorage.b;
+                                Locale locale4 = Locale.US;
+                                sQLiteDatabase4.executeFast("DELETE FROM media_v4 WHERE uid = " + j + " AND mid > 0 AND mid <= " + i7).stepThis().dispose();
+                                messagesStorage.b.executeFast("DELETE FROM media_topics WHERE uid = " + j + " AND mid > 0 AND mid <= " + i7).stepThis().dispose();
+                                messagesStorage.b.executeFast("DELETE FROM chat_pinned_v2 WHERE uid = " + j + " AND mid > 0 AND mid <= " + i7).stepThis().dispose();
+                                SQLiteCursor queryFinalized = messagesStorage.b.queryFinalized("SELECT changes()", new Object[0]);
+                                try {
+                                    int intValue3 = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
+                                    queryFinalized.dispose();
+                                    if (intValue3 > 0) {
+                                        try {
+                                            queryFinalized = messagesStorage.b.queryFinalized("SELECT count FROM chat_pinned_count WHERE uid = " + j, new Object[0]);
+                                            if (queryFinalized.next()) {
+                                                int intValue4 = queryFinalized.intValue(0);
+                                                sQLitePreparedStatement = messagesStorage.b.executeFast("UPDATE chat_pinned_count SET count = ? WHERE uid = ?");
+                                                try {
+                                                    sQLitePreparedStatement.bindInteger(1, Math.max(0, intValue4 - intValue3));
+                                                    sQLitePreparedStatement.bindLong(2, j);
+                                                    sQLitePreparedStatement.step();
+                                                    sQLitePreparedStatement.dispose();
+                                                } catch (Exception e10) {
+                                                    e = e10;
+                                                    sQLiteCursor4 = queryFinalized;
+                                                    z3 = true;
+                                                    try {
+                                                        messagesStorage.p(e, z3);
+                                                        if (sQLiteCursor4 != null) {
+                                                            sQLiteCursor4.dispose();
+                                                        }
+                                                        if (sQLitePreparedStatement != null) {
+                                                            sQLitePreparedStatement.dispose();
+                                                        }
+                                                        isEmpty = arrayList.isEmpty();
+                                                        j2 = this.d;
+                                                        if (isEmpty) {
+                                                        }
+                                                        messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                                        j3 = j2;
+                                                        arrayList = arrayList;
+                                                        j = j;
+                                                        nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                                        return;
+                                                    } catch (Throwable th) {
+                                                        th = th;
+                                                        if (sQLiteCursor4 != null) {
+                                                            sQLiteCursor4.dispose();
+                                                        }
+                                                        if (sQLitePreparedStatement != null) {
+                                                            sQLitePreparedStatement.dispose();
+                                                        }
+                                                        throw th;
+                                                    }
+                                                } catch (Throwable th2) {
+                                                    th = th2;
+                                                    sQLiteCursor4 = queryFinalized;
+                                                    if (sQLiteCursor4 != null) {
+                                                    }
+                                                    if (sQLitePreparedStatement != null) {
+                                                    }
+                                                    throw th;
+                                                }
+                                            }
+                                            queryFinalized.dispose();
+                                        } catch (Exception e11) {
+                                            e = e11;
+                                            sQLitePreparedStatement = null;
+                                        } catch (Throwable th3) {
+                                            th = th3;
+                                            sQLitePreparedStatement = null;
+                                            if (sQLiteCursor4 != null) {
+                                            }
+                                            if (sQLitePreparedStatement != null) {
+                                            }
+                                            throw th;
+                                        }
+                                    }
+                                    sQLiteCursor3 = null;
+                                } catch (Exception e12) {
+                                    e = e12;
+                                    sQLitePreparedStatement = null;
+                                    z3 = true;
+                                    sQLiteCursor4 = queryFinalized;
+                                    messagesStorage.p(e, z3);
+                                    if (sQLiteCursor4 != null) {
+                                    }
+                                    if (sQLitePreparedStatement != null) {
+                                    }
+                                    isEmpty = arrayList.isEmpty();
+                                    j2 = this.d;
+                                    if (isEmpty) {
+                                    }
+                                    messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                                    j3 = j2;
+                                    arrayList = arrayList;
+                                    j = j;
+                                    nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                                    return;
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                    sQLitePreparedStatement = null;
+                                }
+                            }
+                            if (z2) {
+                                messagesStorage.b.executeFast("UPDATE dialogs SET unread_count = 0, unread_count_i = 0 WHERE did = " + j).stepThis().dispose();
+                                messagesStorage.y1(false);
+                                if (!arrayList2.contains(Long.valueOf(j))) {
+                                    arrayList2.add(Long.valueOf(j));
+                                }
+                            }
+                            if (sQLiteCursor3 != null) {
+                                sQLiteCursor3.dispose();
+                            }
+                        } catch (Exception e13) {
+                            e = e13;
+                            sQLitePreparedStatement = null;
+                            sQLiteCursor4 = sQLiteCursor3;
+                        } catch (Throwable th5) {
+                            th = th5;
+                            sQLitePreparedStatement = null;
+                            sQLiteCursor4 = sQLiteCursor3;
+                        }
+                        isEmpty = arrayList.isEmpty();
+                        j2 = this.d;
+                        if (isEmpty || z2) {
+                            messagesStorage.Y1(j, j2, arrayList, arrayList2);
+                            j3 = j2;
+                            arrayList = arrayList;
+                            j = j;
+                        } else {
+                            j3 = j2;
+                        }
+                        nm.h3(new ag7(gj7Var, arrayList, j3, j, i7, i6));
+                        return;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        if (sQLiteCursor4 != null) {
+                            sQLiteCursor4.dispose();
+                        }
+                        throw th;
                     }
-                    z |= r0;
-                    if (!z) {
-                        c(true);
-                    }
-                } else if ((i & 1) == 0) {
-                    c(true);
+                } catch (Throwable th7) {
+                    th = th7;
+                    sQLiteCursor4 = sQLiteCursor;
                 }
-                return z;
-            }
-        }
-        z = true;
-        ye7 ye7Var22 = xe7Var.A;
-        if (ye7Var22 == null) {
-        }
-        if (!xe7Var.e()) {
-        }
-        return z;
-    }
-
-    public final void r(nf7 nf7Var) {
-        CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            WeakReference weakReference = (WeakReference) it.next();
-            nf7 nf7Var2 = (nf7) weakReference.get();
-            if (nf7Var2 == null || nf7Var2 == nf7Var) {
-                copyOnWriteArrayList.remove(weakReference);
-            }
-        }
-    }
-
-    @Override // android.view.Menu
-    public final void removeGroup(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= size) {
-                i3 = -1;
-                break;
-            } else if (((xe7) arrayList.get(i3)).b == i) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        if (i3 >= 0) {
-            int size2 = arrayList.size() - i3;
-            while (true) {
-                int i4 = i2 + 1;
-                if (i2 >= size2 || ((xe7) arrayList.get(i3)).b != i) {
-                    break;
-                }
-                if (i3 >= 0 && i3 < arrayList.size()) {
-                    arrayList.remove(i3);
-                }
-                i2 = i4;
-            }
-            p(true);
-        }
-    }
-
-    @Override // android.view.Menu
-    public final void removeItem(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size) {
-                i2 = -1;
-                break;
-            } else if (((xe7) arrayList.get(i2)).a == i) {
-                break;
-            } else {
-                i2++;
-            }
-        }
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return;
-        }
-        arrayList.remove(i2);
-        p(true);
-    }
-
-    public final void s(Bundle bundle) {
-        MenuItem findItem;
-        if (bundle != null) {
-            SparseArray<Parcelable> sparseParcelableArray = bundle.getSparseParcelableArray(j());
-            int size = this.f.size();
-            for (int i = 0; i < size; i++) {
-                MenuItem item = getItem(i);
-                View actionView = item.getActionView();
-                if (actionView != null && actionView.getId() != -1) {
-                    actionView.restoreHierarchyState(sparseParcelableArray);
-                }
-                if (item.hasSubMenu()) {
-                    ((vwb) item.getSubMenu()).s(bundle);
-                }
-            }
-            int i2 = bundle.getInt("android:menu:expandedactionview");
-            if (i2 <= 0 || (findItem = findItem(i2)) == null) {
+            case 1:
+                k95.a(this.b, this.c, this.d, i4 + 1, (vq2) obj);
                 return;
-            }
-            findItem.expandActionView();
-        }
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            xe7 xe7Var = (xe7) arrayList.get(i2);
-            if (xe7Var.b == i) {
-                xe7Var.x = (xe7Var.x & (-5)) | (z2 ? 4 : 0);
-                xe7Var.setCheckable(z);
-            }
-        }
-    }
-
-    @Override // android.view.Menu
-    public void setGroupDividerEnabled(boolean z) {
-        this.w = z;
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupEnabled(int i, boolean z) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            xe7 xe7Var = (xe7) arrayList.get(i2);
-            if (xe7Var.b == i) {
-                xe7Var.setEnabled(z);
-            }
-        }
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupVisible(int i, boolean z) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        boolean z2 = false;
-        for (int i2 = 0; i2 < size; i2++) {
-            xe7 xe7Var = (xe7) arrayList.get(i2);
-            if (xe7Var.b == i) {
-                int i3 = xe7Var.x;
-                int i4 = (i3 & (-9)) | (z ? 0 : 8);
-                xe7Var.x = i4;
-                if (i3 != i4) {
-                    z2 = true;
+            case 2:
+                sy6 sy6Var = (sy6) obj;
+                long j7 = this.d;
+                int i11 = this.b;
+                try {
+                    SQLitePreparedStatement executeFast = j4 != 0 ? sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)") : sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j7);
+                    if (j4 != 0) {
+                        executeFast.bindLong(2, j4);
+                        i3 = 3;
+                    } else {
+                        i3 = 2;
+                    }
+                    executeFast.bindInteger(i3, i11);
+                    executeFast.bindInteger(i3 + 1, i4);
+                    executeFast.bindInteger(i3 + 2, 0);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e14) {
+                    tg4.g(e14, true);
+                    return;
                 }
-            }
-        }
-        if (z2) {
-            p(true);
-        }
-    }
-
-    @Override // android.view.Menu
-    public void setQwertyMode(boolean z) {
-        this.c = z;
-        p(false);
-    }
-
-    @Override // android.view.Menu
-    public final int size() {
-        return this.f.size();
-    }
-
-    public final void t(Bundle bundle) {
-        int size = this.f.size();
-        SparseArray<? extends Parcelable> sparseArray = null;
-        for (int i = 0; i < size; i++) {
-            MenuItem item = getItem(i);
-            View actionView = item.getActionView();
-            if (actionView != null && actionView.getId() != -1) {
-                if (sparseArray == null) {
-                    sparseArray = new SparseArray<>();
-                }
-                actionView.saveHierarchyState(sparseArray);
-                if (item.isActionViewExpanded()) {
-                    bundle.putInt("android:menu:expandedactionview", item.getItemId());
-                }
-            }
-            if (item.hasSubMenu()) {
-                ((vwb) item.getSubMenu()).t(bundle);
-            }
-        }
-        if (sparseArray != null) {
-            bundle.putSparseParcelableArray(j(), sparseArray);
+            default:
+                ((xl7) obj).l2(this.b, this.e, -j4, this.d);
+                return;
         }
     }
 
-    public final void u(int i, CharSequence charSequence, int i2, Drawable drawable, View view) {
-        if (view != null) {
-            this.o = view;
-            this.m = null;
-            this.n = null;
-        } else {
-            if (i > 0) {
-                this.m = this.b.getText(i);
-            } else if (charSequence != null) {
-                this.m = charSequence;
-            }
-            if (i2 > 0) {
-                this.n = this.a.getDrawable(i2);
-            } else if (drawable != null) {
-                this.n = drawable;
-            }
-            this.o = null;
-        }
-        p(false);
-    }
-
-    public final void v() {
-        this.p = false;
-        if (this.q) {
-            this.q = false;
-            p(this.r);
-        }
-    }
-
-    public final void w() {
-        if (this.p) {
-            return;
-        }
-        this.p = true;
-        this.q = false;
-        this.r = false;
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(CharSequence charSequence) {
-        return a(0, 0, 0, charSequence);
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        return a(i, i2, i3, charSequence);
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        return a(i, i2, i3, this.b.getString(i4));
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i) {
-        return addSubMenu(0, 0, 0, this.b.getString(i));
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return addSubMenu(0, 0, 0, charSequence);
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return addSubMenu(i, i2, i3, this.b.getString(i4));
-    }
-
-    public te7 k() {
-        return this;
+    public /* synthetic */ te7(ph0 ph0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = ph0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.e = i2;
     }
 }

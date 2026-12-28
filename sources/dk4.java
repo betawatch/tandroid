@@ -1,21 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class dk4 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ gk4 d;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-    public dk4(gk4 gk4Var, boolean z, String str, boolean z2) {
-        this.d = gk4Var;
-        this.a = z;
-        this.b = str;
-        this.c = z2;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class dk4 extends bk4 {
+    public final /* synthetic */ ek4 I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dk4(ek4 ek4Var, Context context, e eVar, int i, int i2) {
+        super(context, eVar, i, i2);
+        this.I = ek4Var;
     }
 
-    public final void a() {
-        gk4.N.b(new yc1(this, this.a, this.b, this.c, (byte) 2));
+    @Override // bk4
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        this.I.e.z0(tL_exportedChatlistInvite);
     }
 }

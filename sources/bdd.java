@@ -1,40 +1,24 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class bdd extends TLMethod {
-    public long amount;
-    public int flags;
-    public u2c password;
-    public TLRPC.InputPeer peer;
-    public boolean ton;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (unc) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", 497778871 != i ? null : new unc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "payments.getStarsRevenueWithdrawalUrl";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(607378578);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.amount);
+public abstract class bdd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static bdd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        ddd dddVar;
+        if (i == -1334846497) {
+            dddVar = new ddd();
+        } else if (i != -352454890) {
+            dddVar = null;
+        } else {
+            cdd cddVar = new cdd();
+            cddVar.reactions = new ArrayList<>();
+            dddVar = cddVar;
         }
-        this.password.serializeToStream(outputSerializedData);
+        return (bdd) TLObject.TLdeserialize("messages.Reactions", dddVar, inputSerializedData, i, z);
     }
 }

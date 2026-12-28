@@ -1,48 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class x3e extends yae {
-    public static final /* synthetic */ int b = 0;
+public final class x3e extends TLMethod {
+    public boolean archive;
+    private int flags;
+    public ArrayList<x7c> stickersets;
+    public boolean unarchive;
+    public boolean uninstall;
 
-    static {
-        yae.h(new x3e());
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    @Override // yae
-    public final void b(View view, zae zaeVar, boolean z, kce kceVar, qce qceVar) {
-        y3e y3eVar = (y3e) view;
-        boolean z2 = false;
-        if (zaeVar.s) {
-            y3eVar.e();
-        } else {
-            Object obj = zaeVar.H;
-            if (obj == null) {
-                if (zaeVar.C == -2) {
-                    y3eVar.b(zaeVar.r, zaeVar.e);
-                } else {
-                    y3eVar.c((zaeVar.z & 1) != 0, zaeVar.r, zaeVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (zaeVar.J) {
-                    y3eVar.a(zaeVar.y, (TLRPC.TL_forumTopic) obj, zaeVar.e);
-                } else {
-                    y3eVar.f((TLRPC.TL_forumTopic) obj, zaeVar.e);
-                }
-            }
-        }
-        if (qceVar != null && qceVar.n3 && y3eVar.I) {
-            z2 = true;
-        }
-        y3eVar.setReorder(z2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.toggleStickerSets";
     }
 
-    @Override // yae
-    public final View d(Context context, pn9 pn9Var, int i, bqd bqdVar) {
-        return new y3e(i, bqdVar, context);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1257951254);
+        int flag = TLObject.setFlag(this.flags, 1, this.uninstall);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.archive);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.unarchive);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        Vector.serialize(outputSerializedData, this.stickersets);
     }
 }

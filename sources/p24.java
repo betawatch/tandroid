@@ -1,58 +1,70 @@
 // default package
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class p24 implements Runnable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ s24 c;
+public final class p24 extends g3a {
+    public int h;
+    public boolean n;
+    public float r;
+    public final /* synthetic */ q24 s;
 
-    public p24(s24 s24Var, int i, int i2) {
-        this.c = s24Var;
-        this.a = i;
-        this.b = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p24(q24 q24Var, Context context) {
+        super(context);
+        this.s = q24Var;
+        boolean z = q24Var.h;
+        this.n = z;
+        this.r = z ? 1.0f : 0.0f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        oje ojeVar = new oje((byte) 6, context, this);
+        this.b = ojeVar;
+        ojeVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = q24.h0[i];
+            o24 o24Var = new o24(this, context, q24.i0[i]);
+            o24Var.setContentDescription(q24.f(i));
+            this.b.addView(o24Var);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        vf2 vf2Var;
-        qx1 qx1Var;
-        s24 s24Var = this.c;
-        ot1 ot1Var = s24Var.L;
-        if (s24Var.n) {
-            int i = 0;
-            while (true) {
-                if (i >= ot1Var.getChildCount()) {
-                    vf2Var = null;
-                    break;
-                }
-                View childAt = ot1Var.getChildAt(i);
-                if (childAt instanceof vf2) {
-                    vf2Var = (vf2) childAt;
-                    String c2 = vf2Var.getMessageObject().c2();
-                    if (c2 == null) {
-                        c2 = vf2Var.getMessageObject().k.message;
-                    }
-                    if (vf2Var.getPhotoImage().D() && c2 != null && vf2Var.getMessageObject().i1() == this.a) {
-                        break;
-                    }
-                }
-                i++;
-            }
-            if (vf2Var == null || (qx1Var = s24Var.a) == null) {
+    public final void d(MotionEvent motionEvent) {
+        if (!this.n || this.d) {
+            return;
+        }
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action == 1) {
+                this.a = false;
+                return;
+            } else if (action != 2) {
                 return;
             }
-            qx1Var.tb(vf2Var);
-            String c22 = vf2Var.getMessageObject().c2();
-            if (!h44.a(c22) && !"🍑".equals(c22) && !"⚰".equals(c22) && !vf2Var.getMessageObject().h4() && !vf2Var.getMessageObject().P2()) {
-                try {
-                    vf2Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            s24Var.n(vf2Var, this.b, false, true);
         }
+        this.a = true;
+        if (!this.d) {
+            this.e = -1;
+        }
+        this.s.requestDisallowInterceptTouchEvent(true);
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.Y1(this.r, nm.M(30.0f), nm.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), TLObject.FLAG_30));
+    }
+
+    @Override // g3a, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

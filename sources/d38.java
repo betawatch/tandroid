@@ -1,190 +1,303 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class d38 {
-    public ar6 A;
-    public long B;
-    public boolean C;
-    public final boolean D;
-    public b38 E;
-    public final Notification F;
-    public final ArrayList G;
-    public final Context a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public CharSequence e;
-    public CharSequence f;
-    public PendingIntent g;
-    public IconCompat h;
-    public int i;
-    public int j;
-    public boolean k;
-    public m38 l;
-    public CharSequence m;
-    public byte n;
-    public int o;
-    public boolean p;
-    public String q;
-    public boolean r;
-    public String s;
-    public boolean t;
-    public String u;
-    public Bundle v;
-    public int w;
-    public int x;
-    public String y;
-    public String z;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class d38 extends ke9 implements yt3 {
+    public static final Paint L;
+    public static final Paint M;
+    public static final TextPaint N;
+    public static final TextPaint O;
+    public static final TextPaint P;
+    public static final TextPaint Q;
+    public static final TextPaint R;
+    public static final TextPaint S;
+    public static final DecelerateInterpolator T;
+    public String H;
+    public String I;
+    public String J;
+    public String K;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public boolean h;
+    public View n;
+    public xa7 r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public Drawable y;
 
-    public d38(Context context, String str) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.k = true;
-        this.t = false;
-        this.w = 0;
-        this.x = 0;
-        this.C = false;
-        Notification notification = new Notification();
-        this.F = notification;
-        this.a = context;
-        this.y = str;
-        notification.when = System.currentTimeMillis();
-        notification.audioStreamType = -1;
-        this.j = 0;
-        this.G = new ArrayList();
-        this.D = true;
+    static {
+        Paint paint = new Paint();
+        L = paint;
+        Paint paint2 = new Paint(1);
+        M = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        N = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        O = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        P = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        Q = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        R = textPaint5;
+        TextPaint textPaint6 = new TextPaint(1);
+        S = textPaint6;
+        T = new DecelerateInterpolator();
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(-14209998);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        textPaint3.setColor(-10327179);
+        textPaint4.setColor(-10327179);
+        textPaint5.setColor(-1);
+        textPaint6.setColor(-1);
+        textPaint.setTypeface(nm.o());
+        textPaint2.setTypeface(nm.o());
+        textPaint4.setTypeface(nm.o());
+        textPaint5.setTypeface(nm.o());
+        textPaint6.setTypeface(nm.o());
     }
 
-    public static CharSequence c(CharSequence charSequence) {
-        return charSequence == null ? charSequence : charSequence.length() > 5120 ? charSequence.subSequence(0, 5120) : charSequence;
+    @Override // yt3
+    public final void H(boolean z) {
+        a();
     }
 
-    public final void a(int i, PendingIntent pendingIntent, String str) {
-        this.b.add(new s28(i != 0 ? IconCompat.e(null, "", i) : null, str, pendingIntent, new Bundle(), null, true, 0, true));
+    @Override // yt3
+    public final void T(String str) {
+        b(true, 1.0f);
+        a();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Notification b() {
-        Notification build;
-        j61 j61Var = new j61(this);
-        d38 d38Var = (d38) j61Var.d;
-        m38 m38Var = d38Var.l;
-        if (m38Var != null) {
-            m38Var.b(j61Var);
-        }
-        Notification.Builder builder = (Notification.Builder) j61Var.c;
-        boolean z = j61Var.a;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            build = builder.build();
-        } else if (i >= 24) {
-            build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
-                    j61.o(build);
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x005c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        String t;
+        xa7 xa7Var = this.r;
+        if (xa7Var != null) {
+            TLRPC.Message message = xa7Var.k;
+            if (message.media != null) {
+                if (TextUtils.isEmpty(message.attachPath) || !new File(this.r.k.attachPath).exists()) {
+                    og4.I(b6f.w0);
+                    if (!og4.P(this.r.k, false, true).exists()) {
+                        t = og4.t(null, this.r.I0());
+                        this.x = false;
+                        if (t != null) {
+                            this.h = false;
+                            this.w = false;
+                            this.x = true;
+                            au3.q(this.r.K1).v(this);
+                        } else {
+                            au3.q(this.r.K1).a(t, null, this);
+                            boolean V = og4.I(this.r.K1).V(t);
+                            this.w = V;
+                            if (V) {
+                                this.h = true;
+                                Float s = xt5.z().s(t);
+                                if (s == null) {
+                                    s = Float.valueOf(0.0f);
+                                }
+                                b(false, s.floatValue());
+                            } else {
+                                this.h = false;
+                            }
+                        }
+                        this.n.invalidate();
+                    }
                 }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
-                    j61.o(build);
+                t = null;
+                this.x = false;
+                if (t != null) {
                 }
+                this.n.invalidate();
             }
-        } else {
-            builder.setExtras((Bundle) j61Var.e);
-            build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z == 2) {
-                    j61.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z == 1) {
-                    j61.o(build);
-                }
-            }
         }
-        if (m38Var != null) {
-            d38Var.l.getClass();
-            Bundle bundle = build.extras;
-            if (bundle != null) {
-                m38Var.a(bundle);
-            }
-        }
-        return build;
+        this.w = false;
+        this.x = true;
+        this.h = false;
+        b(false, 0.0f);
+        au3.q(this.r.K1).v(this);
+        this.n.invalidate();
     }
 
-    public final void d(String str) {
-        this.f = c(str);
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.e = c(charSequence);
-    }
-
-    public final void f(int i, boolean z) {
-        Notification notification = this.F;
+    public final void b(boolean z, float f) {
         if (z) {
-            notification.flags |= i;
+            this.c = this.e;
         } else {
-            notification.flags &= ~i;
+            this.e = f;
+            this.c = f;
         }
+        this.K = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        this.n.invalidate();
     }
 
-    public final void g(Bitmap bitmap) {
-        IconCompat c;
-        if (bitmap == null) {
-            c = null;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        String upperCase;
+        int M2;
+        TextPaint textPaint;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        canvas.drawRect(0.0f, 0.0f, width, height, L);
+        int E = vs8.E(240.0f, height, 2);
+        int E2 = vs8.E(48.0f, width, 2);
+        Drawable drawable = this.y;
+        drawable.setBounds(E2, E, nm.M(48.0f) + E2, nm.M(48.0f) + E);
+        drawable.draw(canvas);
+        canvas.drawText(this.H, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, nm.M(31.0f) + E, N);
+        canvas.drawText(this.I, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, nm.M(96.0f) + E, O);
+        canvas.drawText(this.J, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, nm.M(125.0f) + E, P);
+        if (this.x) {
+            upperCase = ki6.M0(2131747371, null);
+            textPaint = S;
+            M2 = 0;
         } else {
-            if (Build.VERSION.SDK_INT < 27) {
-                Resources resources = this.a.getResources();
-                int dimensionPixelSize = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_width);
-                int dimensionPixelSize2 = resources.getDimensionPixelSize(R.dimen.compat_notification_large_icon_max_height);
-                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
-                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
-                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
+            upperCase = this.w ? ki6.M0(2131752532, null).toUpperCase() : ki6.M0(2131743707, null);
+            M2 = nm.M(28.0f);
+            textPaint = Q;
+        }
+        canvas.drawText(upperCase, (width - ((int) Math.ceil(textPaint.measureText(upperCase)))) / 2, g59.v(235.0f, E, M2), textPaint);
+        if (this.h) {
+            if (this.K != null) {
+                canvas.drawText(this.K, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, nm.M(210.0f) + E, R);
+            }
+            int E3 = vs8.E(240.0f, width, 2);
+            int M3 = nm.M(232.0f) + E;
+            Paint paint = M;
+            paint.setColor(-10327179);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f = M3;
+            canvas.drawRect(((int) (nm.M(240.0f) * this.e)) + E3, f, nm.M(240.0f) + E3, nm.M(2.0f) + M3, paint);
+            paint.setColor(-1);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f2 = E3;
+            canvas.drawRect(f2, f, (nm.M(240.0f) * this.e) + f2, nm.M(2.0f) + M3, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            float f3 = this.e;
+            if (f3 != 1.0f) {
+                float f4 = this.b;
+                if (f3 != f4) {
+                    float f5 = this.c;
+                    float f6 = f4 - f5;
+                    if (f6 > 0.0f) {
+                        long j2 = this.d + j;
+                        this.d = j2;
+                        if (j2 >= 300) {
+                            this.e = f4;
+                            this.c = f4;
+                            this.d = 0L;
+                        } else {
+                            this.e = (T.getInterpolation(j2 / 300.0f) * f6) + f5;
+                        }
+                    }
+                    this.n.invalidate();
                 }
             }
-            c = IconCompat.c(bitmap);
-        }
-        this.h = c;
-    }
-
-    public final void h(Uri uri) {
-        Notification notification = this.F;
-        notification.sound = uri;
-        notification.audioStreamType = 5;
-        notification.audioAttributes = c38.a(c38.d(c38.c(c38.b(), 4), 5));
-    }
-
-    public final void i(m38 m38Var) {
-        if (this.l != m38Var) {
-            this.l = m38Var;
-            if (m38Var.a != this) {
-                m38Var.a = this;
-                i(m38Var);
+            float f7 = this.e;
+            if (f7 >= 1.0f && f7 == 1.0f) {
+                float f8 = this.f;
+                if (f8 != 0.0f) {
+                    float f9 = f8 - (j / 200.0f);
+                    this.f = f9;
+                    if (f9 <= 0.0f) {
+                        this.f = 0.0f;
+                    }
+                    this.n.invalidate();
+                }
             }
         }
+        canvas.restore();
     }
 
-    public final void j(String str) {
-        this.m = c(str);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.n.getMeasuredHeight();
     }
 
-    public final void k(String str) {
-        this.F.tickerText = c(str);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.n.getMeasuredWidth();
     }
 
-    public d38(Context context) {
-        this(context, null);
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override // yt3
+    public final int getObserverTag() {
+        return this.s;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -1;
+    }
+
+    @Override // yt3
+    public final void j(long j, long j2) {
+        if (!this.h) {
+            a();
+        }
+        b(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = this.y;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+        L.setAlpha(i);
+        N.setAlpha(i);
+        O.setAlpha(i);
+        P.setAlpha(i);
+        Q.setAlpha(i);
+        R.setAlpha(i);
+        S.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    @Override // yt3
+    public final void n(long j, long j2) {
     }
 }

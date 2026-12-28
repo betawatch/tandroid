@@ -1,26 +1,26 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public enum i2c implements TLEnum {
-    a(238759180),
-    b(1664413338),
-    c(-681130742),
-    d(1589952067),
-    e(-2093215828),
-    f(813821341);
-
-    private final int constructor;
-
-    i2c(int i) {
-        this.constructor = i;
+public class i2c extends h2c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputChannel";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-212145112);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

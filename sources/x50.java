@@ -1,19 +1,29 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class x50 implements iz3 {
-    public int a;
+public interface x50 {
+    void C0(long j, int i, long j2);
 
-    @Override // iz3
-    public final int a(Context context, String str, boolean z) {
-        return 0;
-    }
+    void M(g8h g8hVar);
 
-    @Override // iz3
-    public final int b(Context context, String str) {
-        return this.a;
-    }
+    void R();
+
+    void V(Exception exc);
+
+    void c(int i);
+
+    void c0();
+
+    void e0(g8h g8hVar);
+
+    void h(boolean z);
+
+    void n(long j);
+
+    void o0();
+
+    void t();
+
+    void w();
 }

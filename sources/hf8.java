@@ -1,70 +1,49 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hf8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rg8 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class hf8 extends hb9 {
+    public static final String c;
+    public final float b;
 
-    public /* synthetic */ hf8(rg8 rg8Var, byte b) {
-        this.a = b;
-        this.b = rg8Var;
+    static {
+        String str = t7f.a;
+        c = "1";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        int i = 0;
-        rg8 rg8Var = this.b;
-        switch (b) {
-            case 0:
-                ViewGroup[] viewGroupArr = rg8Var.d0;
-                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
-                    return;
-                }
-                rg8Var.c0[0].requestFocus();
-                an.J3(rg8Var.c0[0]);
-                return;
-            case 1:
-                rg8Var.presentFragment(rg8Var.l1, true);
-                rg8Var.l1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = rg8Var.e0;
-                if (editTextBoldCursorArr != null) {
-                    rg8Var.T1(editTextBoldCursorArr[0]);
-                    return;
-                }
-                return;
-            case 3:
-                an.J3(rg8Var.c0[2]);
-                return;
-            case 4:
-                break;
-            case 5:
-                rg8Var.I1();
-                return;
-            default:
-                rg8Var.finishFragment();
-                return;
+    public hf8(float f) {
+        evh.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
+    }
+
+    @Override // hb9
+    public final boolean b() {
+        return this.b != -1.0f;
+    }
+
+    @Override // hb9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(hb9.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hf8) {
+            return this.b == ((hf8) obj).b;
         }
-        while (i < rg8Var.g0.getChildCount()) {
-            View childAt = rg8Var.g0.getChildAt(i);
-            if (childAt instanceof qg8) {
-                rg8Var.g0.removeView(childAt);
-                i--;
-            }
-            i++;
-        }
-        rg8Var.I1();
-        rg8Var.u1.clear();
-        rg8Var.t1.clear();
-        rg8Var.H.values.clear();
-        rg8Var.c2();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public hf8() {
+        this.b = -1.0f;
     }
 }

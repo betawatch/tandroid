@@ -1,200 +1,220 @@
 // default package
 
-import android.content.res.Resources;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.AnimationUtils;
-import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class uk6 implements View.OnTouchListener {
-    public static final int K = ViewConfiguration.getTapTimeout();
-    public boolean H;
-    public boolean I;
-    public final ky3 J;
-    public final ha0 a;
-    public final AccelerateInterpolator b;
-    public final ky3 c;
-    public o1 d;
-    public final float[] e;
-    public final float[] f;
-    public final int h;
-    public final float[] n;
-    public final float[] r;
-    public final float[] s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+public final class uk6 {
+    public static final lv2 e;
+    public static final /* synthetic */ long f;
+    public static final /* synthetic */ long g;
+    private volatile /* synthetic */ Object _next$volatile;
+    private volatile /* synthetic */ long _state$volatile;
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final /* synthetic */ AtomicReferenceArray d;
 
-    public uk6(ky3 ky3Var) {
-        ha0 ha0Var = new ha0();
-        ha0Var.d = Long.MIN_VALUE;
-        ha0Var.f = -1L;
-        ha0Var.e = 0L;
-        this.a = ha0Var;
-        this.b = new AccelerateInterpolator();
-        float[] fArr = {0.0f, 0.0f};
-        this.e = fArr;
-        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.f = fArr2;
-        float[] fArr3 = {0.0f, 0.0f};
-        this.n = fArr3;
-        float[] fArr4 = {0.0f, 0.0f};
-        this.r = fArr4;
-        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.s = fArr5;
-        this.c = ky3Var;
-        float f = Resources.getSystem().getDisplayMetrics().density;
-        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
-        fArr5[0] = f2;
-        fArr5[1] = f2;
-        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
-        fArr4[0] = f3;
-        fArr4[1] = f3;
-        fArr2[0] = Float.MAX_VALUE;
-        fArr2[1] = Float.MAX_VALUE;
-        fArr[0] = 0.2f;
-        fArr[1] = 0.2f;
-        fArr3[0] = 0.001f;
-        fArr3[1] = 0.001f;
-        this.h = K;
-        ha0Var.a = (short) 500;
-        ha0Var.b = (short) 500;
-        this.J = ky3Var;
+    static {
+        Unsafe unsafe = ny.a;
+        f = unsafe.objectFieldOffset(uk6.class.getDeclaredField("_next$volatile"));
+        g = unsafe.objectFieldOffset(uk6.class.getDeclaredField("_state$volatile"));
+        e = new lv2("REMOVE_FROZEN", (byte) 3);
     }
 
-    public static float b(float f, float f2, float f3) {
-        return f > f3 ? f3 : f < f2 ? f2 : f;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:7:0x003b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x003c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final float a(float f, float f2, float f3, int i) {
-        float f4;
-        float interpolation;
-        float b = b(this.e[i] * f2, 0.0f, this.f[i]);
-        float c = c(f2 - f, b) - c(f, b);
-        AccelerateInterpolator accelerateInterpolator = this.b;
-        if (c < 0.0f) {
-            interpolation = -accelerateInterpolator.getInterpolation(-c);
-        } else {
-            if (c <= 0.0f) {
-                f4 = 0.0f;
-                if (f4 != 0.0f) {
-                    return 0.0f;
-                }
-                float f5 = this.n[i];
-                float f6 = this.r[i];
-                float f7 = this.s[i];
-                float f8 = f5 * f3;
-                return f4 > 0.0f ? b(f4 * f8, f6, f7) : -b((-f4) * f8, f6, f7);
-            }
-            interpolation = accelerateInterpolator.getInterpolation(c);
+    public uk6(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        int i2 = i - 1;
+        this.c = i2;
+        this.d = new AtomicReferenceArray(i);
+        if (i2 > 1073741823) {
+            vce.b("Check failed.");
+            throw null;
         }
-        f4 = b(interpolation, -1.0f, 1.0f);
-        if (f4 != 0.0f) {
-        }
-    }
-
-    public final float c(float f, float f2) {
-        if (f2 != 0.0f && f < f2) {
-            if (f >= 0.0f) {
-                return 1.0f - (f / f2);
-            }
-            if (this.H) {
-                return 1.0f;
-            }
-        }
-        return 0.0f;
-    }
-
-    public final void d() {
-        int i = 0;
-        if (this.x) {
-            this.H = false;
+        if ((i & i2) == 0) {
             return;
         }
-        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        ha0 ha0Var = this.a;
-        int i2 = (int) (currentAnimationTimeMillis - ha0Var.d);
-        short s = ha0Var.b;
-        if (i2 > s) {
-            i = s;
-        } else if (i2 >= 0) {
-            i = i2;
-        }
-        ha0Var.h = i;
-        ha0Var.g = ha0Var.a(currentAnimationTimeMillis);
-        ha0Var.f = currentAnimationTimeMillis;
+        vce.b("Check failed.");
+        throw null;
     }
 
-    public final boolean e() {
-        ky3 ky3Var;
-        int count;
-        float f = this.a.c;
-        int abs = (int) (f / Math.abs(f));
-        if (abs != 0 && (count = (ky3Var = this.J).getCount()) != 0) {
-            int childCount = ky3Var.getChildCount();
-            int firstVisiblePosition = ky3Var.getFirstVisiblePosition();
-            int i = firstVisiblePosition + childCount;
-            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && ky3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && ky3Var.getChildAt(childCount - 1).getBottom() <= ky3Var.getHeight())) {
-                return true;
+    public final int a(Runnable runnable) {
+        uk6 uk6Var = this;
+        while (true) {
+            Unsafe unsafe = ny.a;
+            long j = g;
+            long longVolatile = unsafe.getLongVolatile(uk6Var, j);
+            if ((3458764513820540928L & longVolatile) != 0) {
+                return (longVolatile & 2305843009213693952L) != 0 ? 2 : 1;
+            }
+            int i = (int) (1073741823 & longVolatile);
+            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
+            int i3 = uk6Var.c;
+            if (((i2 + 2) & i3) == (i & i3)) {
+                return 1;
+            }
+            boolean z = uk6Var.b;
+            AtomicReferenceArray atomicReferenceArray = uk6Var.d;
+            if (z || atomicReferenceArray.get(i2 & i3) == null) {
+                if (unsafe.compareAndSwapLong(uk6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
+                    atomicReferenceArray.set(i3 & i2, runnable);
+                    uk6 uk6Var2 = this;
+                    while ((ny.a.getLongVolatile(uk6Var2, j) & 1152921504606846976L) != 0) {
+                        uk6Var2 = uk6Var2.c();
+                        AtomicReferenceArray atomicReferenceArray2 = uk6Var2.d;
+                        int i4 = uk6Var2.c & i2;
+                        Object obj = atomicReferenceArray2.get(i4);
+                        if ((obj instanceof tk6) && ((tk6) obj).a == i2) {
+                            atomicReferenceArray2.set(i4, runnable);
+                        } else {
+                            uk6Var2 = null;
+                        }
+                        if (uk6Var2 == null) {
+                            return 0;
+                        }
+                    }
+                    return 0;
+                }
+                uk6Var = this;
+            } else {
+                int i5 = uk6Var.a;
+                if (i5 < 1024 || ((i2 - i) & 1073741823) > (i5 >> 1)) {
+                    return 1;
+                }
             }
         }
-        return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0012, code lost:
+    public final boolean b() {
+        while (true) {
+            long longVolatile = ny.a.getLongVolatile(this, g);
+            if ((longVolatile & 2305843009213693952L) != 0) {
+                return true;
+            }
+            if ((1152921504606846976L & longVolatile) != 0) {
+                return false;
+            }
+            uk6 uk6Var = this;
+            if (ny.a.compareAndSwapLong(uk6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
+                return true;
+            }
+            this = uk6Var;
+        }
+    }
+
+    public final uk6 c() {
+        long j;
+        Unsafe unsafe;
+        while (true) {
+            Unsafe unsafe2 = ny.a;
+            long j2 = g;
+            long longVolatile = unsafe2.getLongVolatile(this, j2);
+            if ((longVolatile & 1152921504606846976L) != 0) {
+                j = longVolatile;
+                break;
+            }
+            j = 1152921504606846976L | longVolatile;
+            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
+                break;
+            }
+        }
+        while (true) {
+            Unsafe unsafe3 = ny.a;
+            long j3 = f;
+            uk6 uk6Var = (uk6) unsafe3.getObjectVolatile(this, j3);
+            if (uk6Var != null) {
+                return uk6Var;
+            }
+            uk6 uk6Var2 = new uk6(this.a << 1, this.b);
+            int i = (int) (1073741823 & j);
+            int i2 = (int) ((1152921503533105152L & j) >> 30);
+            while (true) {
+                int i3 = this.c;
+                int i4 = i & i3;
+                if (i4 == (i3 & i2)) {
+                    break;
+                }
+                Object obj = this.d.get(i4);
+                if (obj == null) {
+                    obj = new tk6(i);
+                }
+                uk6Var2.d.set(uk6Var2.c & i, obj);
+                i++;
+            }
+            ny.a.putLongVolatile(uk6Var2, g, j & (-1152921504606846977L));
+            do {
+                unsafe = ny.a;
+                if (!unsafe.compareAndSwapObject(this, f, (Object) null, uk6Var2)) {
+                }
+            } while (unsafe.getObjectVolatile(this, j3) == null);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0043, code lost:
     
-        if (r0 == 3) goto L11;
+        return null;
      */
-    @Override // android.view.View.OnTouchListener
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        int i;
-        if (this.I) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                if (actionMasked != 1) {
-                    if (actionMasked != 2) {
+    public final Object d() {
+        uk6 uk6Var = this;
+        while (true) {
+            Unsafe unsafe = ny.a;
+            long j = g;
+            long longVolatile = unsafe.getLongVolatile(uk6Var, j);
+            if ((longVolatile & 1152921504606846976L) == 0) {
+                int i = (int) (longVolatile & 1073741823);
+                int i2 = uk6Var.c;
+                int i3 = ((int) ((1152921503533105152L & longVolatile) >> 30)) & i2;
+                int i4 = i2 & i;
+                if (i3 == i4) {
+                    break;
+                }
+                AtomicReferenceArray atomicReferenceArray = uk6Var.d;
+                Object obj = atomicReferenceArray.get(i4);
+                boolean z = uk6Var.b;
+                if (obj == null) {
+                    if (z) {
+                        break;
+                    }
+                } else {
+                    if (obj instanceof tk6) {
+                        break;
+                    }
+                    long j2 = (i + 1) & 1073741823;
+                    if (unsafe.compareAndSwapLong(uk6Var, j, longVolatile, (longVolatile & (-1073741824)) | j2)) {
+                        atomicReferenceArray.set(i4, null);
+                        return obj;
+                    }
+                    uk6Var = this;
+                    if (z) {
+                        while (true) {
+                            Unsafe unsafe2 = ny.a;
+                            long j3 = g;
+                            long longVolatile2 = unsafe2.getLongVolatile(uk6Var, j3);
+                            int i5 = (int) (longVolatile2 & 1073741823);
+                            if ((longVolatile2 & 1152921504606846976L) != 0) {
+                                uk6Var = uk6Var.c();
+                            } else {
+                                if (unsafe2.compareAndSwapLong(uk6Var, j3, longVolatile2, (longVolatile2 & (-1073741824)) | j2)) {
+                                    uk6Var.d.set(i5 & uk6Var.c, null);
+                                    uk6Var = null;
+                                } else {
+                                    continue;
+                                }
+                            }
+                            if (uk6Var == null) {
+                                return obj;
+                            }
+                        }
                     }
                 }
-                d();
-                return false;
-            }
-            this.y = true;
-            this.w = false;
-            float x = motionEvent.getX();
-            float width = view.getWidth();
-            ky3 ky3Var = this.c;
-            a(x, width, ky3Var.getWidth(), 0);
-            this.a.c = a(motionEvent.getY(), view.getHeight(), ky3Var.getHeight(), 1);
-            if (!this.H && e()) {
-                o1 o1Var = this.d;
-                if (o1Var == null) {
-                    o1Var = new o1(this, (byte) 7);
-                    this.d = o1Var;
-                }
-                this.H = true;
-                this.x = true;
-                if (this.w || (i = this.h) <= 0) {
-                    o1Var.run();
-                } else {
-                    long j = i;
-                    WeakHashMap weakHashMap = dme.a;
-                    ky3Var.postOnAnimationDelayed(o1Var, j);
-                }
-                this.w = true;
+            } else {
+                return e;
             }
         }
-        return false;
     }
 }

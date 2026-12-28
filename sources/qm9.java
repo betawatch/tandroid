@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qm9 {
-    public final /* synthetic */ v87 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+public final class qm9 extends l26 {
+    public final lc1 e;
 
-    public /* synthetic */ qm9(v87 v87Var, int i, int i2, boolean z) {
-        this.a = v87Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public qm9(lc1 lc1Var) {
+        this.e = lc1Var;
+    }
+
+    @Override // l26
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // l26
+    public final void l(Throwable th) {
+        this.e.resumeWith(j4f.a);
     }
 }

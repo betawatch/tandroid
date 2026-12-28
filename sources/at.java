@@ -1,64 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class at implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class at extends kf9 implements uv7 {
+    public ArrayList i3;
+    public tb6 j3;
+    public int k3;
 
-    public at(View view, String str) {
-        this.a = view;
-        this.b = str;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context == null) {
-                    int id = view2.getId();
-                    if (id == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = g09.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
+    public final void I1() {
+        ArrayList arrayList = this.i3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(b96.values()));
+        if (gj7.w1(this.k3).T3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((b96) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
                 }
-                try {
-                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                        this.c = method;
-                        this.d = context;
-                        method2 = method;
-                        break;
-                    }
-                } catch (NoSuchMethodException unused) {
-                }
-                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
+                i++;
             }
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            av3.e("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            av3.e("Could not execute method for android:onClick", e2);
+        getAdapter().f();
+        e0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (kqh.a((b96) arrayList.get(i2))) {
+                this.j3.g1(i2, nm.M(16.0f));
+                return;
+            }
         }
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.q5) {
+            I1();
+        }
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yv7.e().b(this, yv7.q5);
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yv7.e().n(this, yv7.q5);
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        e0();
     }
 }

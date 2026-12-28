@@ -1,10 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.text.Editable;
+import android.text.TextWatcher;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class yj5 extends o58 {
-    @Override // o58
-    public final CharSequence d(int i) {
-        return oo6.G(i, "Minutes", new Object[0]);
+public final class yj5 implements TextWatcher {
+    public final /* synthetic */ zj5 a;
+
+    public yj5(zj5 zj5Var) {
+        this.a = zj5Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
+        zj5 zj5Var = this.a;
+        ck5 ck5Var = zj5Var.h;
+        if (zj5Var.c != 0) {
+            ck5Var.getConnectionsManager().cancelRequest(zj5Var.c, true);
+            zj5Var.c = 0;
+        }
+        va5 va5Var = zj5Var.d;
+        if (va5Var != null) {
+            nm.r(va5Var);
+        }
+        zj5Var.e = null;
+        if (trim.isEmpty()) {
+            ck5Var.q0(null);
+            return;
+        }
+        va5 va5Var2 = new va5(this, trim, (byte) 10);
+        zj5Var.d = va5Var2;
+        nm.i3(va5Var2, 300L);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,40 +1,74 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class an3 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yp3 b;
+public final class an3 extends View implements tie {
+    public final fo0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final ed3 f;
 
-    public /* synthetic */ an3(yp3 yp3Var, byte b) {
-        this.a = b;
-        this.b = yp3Var;
+    public an3(Context context) {
+        super(context);
+        this.a = new fo0(380L, this, h63.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new ed3(this, (byte) 15);
+        updateColors();
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        yp3 yp3Var = this.b;
-        switch (b) {
-            case 0:
-                yp3Var.f4();
-                break;
-            case 1:
-                if (yp3Var.b4 != null) {
-                    yp3Var.getMessagesController().C4(0L, yp3Var.b4);
-                    yp3Var.b4 = null;
-                    yp3Var.o5();
-                    break;
-                }
-                break;
-            case 2:
-                yp3Var.H3(true);
-                break;
-            default:
-                yp3Var.H3(true);
-                break;
-        }
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nm.i3(this.f, 3000L);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nm.r(this.f);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        nm.Z1(f, rectF, rectF2, rectF3);
+        float Y1 = nm.Y1(f, nm.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, Y1, Y1, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, TLObject.FLAG_30));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        this.d.set(nm.M(12.0f), ((currentActionBarHeight / 2) + paddingTop) - nm.M(15.0f), nm.M(30.0f) + nm.M(12.0f), nm.M(30.0f) + r6);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        this.b.setColor(aje.v0(null, aje.Ql, false));
+        invalidate();
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

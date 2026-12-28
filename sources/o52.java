@@ -1,122 +1,77 @@
 // default package
 
-import android.view.KeyEvent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.location.Location;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class o52 extends ph5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ KeyEvent.Callback R;
+public final /* synthetic */ class o52 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a62 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o52(b35 b35Var) {
-        super(3);
-        this.Q = (byte) 2;
-        this.R = b35Var;
+    public /* synthetic */ o52(a62 a62Var, byte b) {
+        this.a = b;
+        this.b = a62Var;
     }
 
-    @Override // vh6
-    public final boolean X0() {
-        switch (this.Q) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        Location location;
+        byte b = this.a;
+        a62 a62Var = this.b;
+        switch (b) {
+            case 0:
             case 3:
-                return ((cnb) this.R).P1 != null && oo6.a0;
-            default:
-                return super.X0();
-        }
-    }
-
-    @Override // ph5, vh6, bo9
-    public final void a0(ul2 ul2Var, no9 no9Var) {
-        switch (this.Q) {
+                a62Var.e0();
+                break;
+            case 1:
+                a62Var.r0();
+                break;
             case 2:
-                super.a0(ul2Var, no9Var);
-                b35 b35Var = (b35) this.R;
-                if (b35Var.b0) {
-                    b35Var.b0 = false;
-                    b35Var.a();
-                    break;
-                }
+                double[] dArr = a62Var.d.C4;
+                a62Var.w0(dArr[0], dArr[1]);
                 break;
-            default:
-                super.a0(ul2Var, no9Var);
+            case 4:
+                a62Var.getClass();
+                nm.h3(new o52(a62Var, (byte) 7));
                 break;
-        }
-    }
-
-    @Override // vh6, bo9
-    public final boolean e() {
-        switch (this.Q) {
-            case 1:
-                return !((ChatAttachAlertPhotoLayout) this.R).k1 && super.e();
-            default:
-                return super.e();
-        }
-    }
-
-    @Override // bo9
-    public final void u0(RecyclerView recyclerView, no9 no9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                n52 n52Var = new n52(this, recyclerView.getContext());
-                n52Var.a = i;
-                v0(n52Var);
-                break;
-            case 1:
-                x82 x82Var = new x82(this, recyclerView.getContext());
-                x82Var.a = i;
-                v0(x82Var);
-                break;
-            default:
-                super.u0(recyclerView, no9Var, i);
-                break;
-        }
-    }
-
-    @Override // ph5, vh6, bo9
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override // vh6
-    public final void y0(no9 no9Var, int[] iArr) {
-        switch (this.Q) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (!chatAttachAlertPhotoLayout.C0()) {
-                    super.y0(no9Var, iArr);
+            case 5:
+                rj6 rj6Var = a62Var.i0;
+                a62Var.s0();
+                if (!a62Var.F0) {
+                    j85 j85Var = a62Var.b0;
+                    if (j85Var != null && (location = a62Var.D0) != null) {
+                        location.setLatitude(((nq5) j85Var.d().b).a);
+                        a62Var.D0.setLongitude(((nq5) a62Var.b0.d().b).b);
+                    }
+                    rj6Var.L(a62Var.D0);
+                    rj6Var.H();
                     break;
                 } else {
-                    int height = chatAttachAlertPhotoLayout.T.getHeight() / 4;
-                    iArr[1] = height;
-                    iArr[0] = height;
+                    a62Var.F0 = false;
                     break;
                 }
+                break;
+            case 6:
+                View view = a62Var.g0;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = a62Var.g0;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                a62Var.s0();
+                break;
+            case 8:
+                a62Var.w0(0.0d, 0.0d);
+                break;
             default:
-                super.y0(no9Var, iArr);
+                a62Var.o();
+                a62Var.invalidate();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ o52(g42 g42Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = g42Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o52(cnb cnbVar) {
-        super(5);
-        this.Q = (byte) 3;
-        this.R = cnbVar;
     }
 }

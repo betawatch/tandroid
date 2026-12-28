@@ -2,49 +2,45 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wrc extends TLMethod {
-    public i0c base_theme;
-    public boolean dark;
-    private int flags;
-    public String format;
-    public a4c theme;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class wrc extends TLObject {
+    public int active_until_date;
+    public int cooldown_until_date;
+    public int flags;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public static wrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (wrc) TLObject.TLdeserialize("storiesStealthMode", 1898850301 != i ? null : new wrc(), inputSerializedData, i, z);
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.installTheme";
+        return "storiesStealthMode";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.active_until_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.cooldown_until_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-953697477);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.theme != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.format != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.base_theme != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(1898850301);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.active_until_date);
+        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.theme.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.format);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.base_theme.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.cooldown_until_date);
         }
     }
 }

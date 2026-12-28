@@ -1,34 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qxa implements ve, ks7 {
-    public final /* synthetic */ t0b a;
-    public final /* synthetic */ TL_stories.StoryItem b;
+public final /* synthetic */ class qxa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rxa b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ qxa(t0b t0bVar, TL_stories.StoryItem storyItem) {
-        this.a = t0bVar;
-        this.b = storyItem;
+    public /* synthetic */ qxa(rxa rxaVar, int i, byte b) {
+        this.a = b;
+        this.b = rxaVar;
+        this.c = i;
     }
 
-    @Override // ks7
-    public final void a(String str) {
-        this.a.E0(this.b, str);
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        t0b t0bVar = this.a;
-        e eVar = t0bVar.k1;
-        eVar.getMessagesController().S1().r(arrayList, t0bVar.c1);
-        w51.b0(eVar).Q(R.raw.ic_delete, 36, oo6.G(1, "StoriesDeleted", new Object[0])).j();
-        t0bVar.E(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        rxa rxaVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = rxaVar.k;
+                cj9[] cj9VarArr = rxaVar.c;
+                if (cj9VarArr[i] == null) {
+                    cj9VarArr[i] = new cj9(i2);
+                }
+                Bitmap bitmap = rxaVar.e;
+                if (bitmap == null) {
+                    rxaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    rxaVar.f = new Canvas(rxaVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                rxaVar.a(rxaVar.f);
+                Utilities.copyBitmaps(rxaVar.e, (Bitmap) cj9VarArr[i].b);
+                nm.h3(new qxa(rxaVar, i, (byte) 1));
+                break;
+            default:
+                rxaVar.d = i;
+                rxaVar.g.setShader((BitmapShader) rxaVar.c[i].c);
+                rxaVar.j = false;
+                break;
+        }
     }
 }

@@ -1,34 +1,32 @@
 // default package
 
-import java.util.concurrent.Callable;
-import org.telegram.ui.Dictation.DictationLid;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ek3 implements Callable {
+public final /* synthetic */ class ek3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ zm3 b;
 
-    public /* synthetic */ ek3(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ ek3(zm3 zm3Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = zm3Var;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        zm3 zm3Var = this.b;
         switch (b) {
             case 0:
-                return ((fk3) obj3).a.submit(new tj3((Callable) obj2, (gk3) obj, (byte) 1));
+                zm3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                zm3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
             default:
-                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
+                zm3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
     }
 }

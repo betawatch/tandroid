@@ -1,20 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zd4 {
-    public boolean a;
-    public iv8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zd4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ee4 b;
 
-    public zd4(iv8 iv8Var) {
-        this.b = iv8Var;
+    public /* synthetic */ zd4(ee4 ee4Var, byte b) {
+        this.a = b;
+        this.b = ee4Var;
     }
 
-    public final void a(int i) {
-        this.a |= i > 0;
-        this.c += i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ee4 ee4Var = this.b;
+        switch (b) {
+            case 0:
+                ee4Var.a0 = false;
+                ee4Var.W = true;
+                ee4Var.h();
+                break;
+            default:
+                ee4Var.post(new zd4(ee4Var, b2));
+                break;
+        }
     }
 }

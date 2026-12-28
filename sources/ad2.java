@@ -1,37 +1,31 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ad2 extends ClickableSpan {
+public final class ad2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ od2 b;
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                f31.u(view.getContext(), "https://t.me/BotFather");
-                break;
-        }
+    public /* synthetic */ ad2(od2 od2Var, byte b) {
+        this.a = b;
+        this.b = od2Var;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        od2 od2Var = this.b;
+        switch (b) {
             case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
+                od2Var.W5.O0 = true;
+                od2Var.invalidate();
                 break;
             default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
+                od2Var.setSelectedBackgroundProgress(0.0f);
                 break;
         }
-    }
-
-    private final void a(View view) {
     }
 }

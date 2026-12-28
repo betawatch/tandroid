@@ -1,109 +1,148 @@
 // default package
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class zce implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class zce extends d01 implements uv7 {
+    public final uk R1;
+    public final mi2 S1;
+    public final FrameLayout T1;
+    public Runnable U1;
+    public int V1;
+    public o4f W1;
 
-    public zce(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public zce(Context context, wie wieVar, uk ukVar, Runnable runnable) {
+        super(context, (e) null, false, false, wieVar);
+        this.t1 = 0.2f;
+        this.U1 = runnable;
+        D();
+        kf9 kf9Var = this.m1;
+        int i = this.v0;
+        kf9Var.setPadding(i, 0, i, 0);
+        this.m1.setOnItemClickListener(new i79(this, (byte) 22));
+        qe3 qe3Var = new qe3();
+        qe3Var.m = false;
+        qe3Var.C = false;
+        qe3Var.o(h63.h);
+        qe3Var.n(350L);
+        this.m1.setItemAnimator(qe3Var);
+        p0(aje.u0(aje.b5, wieVar));
+        this.R1 = ukVar;
+        mi2 mi2Var = new mi2(context, wieVar, (byte) 7);
+        this.S1 = mi2Var;
+        ((TextView) mi2Var.c).setText(ki6.a0(null, null, 2131743492, uk.j(ukVar.b - o5b.v(this.a, true).p().b, vk.b).d()));
+        ((TextView) mi2Var.d).setVisibility(8);
+        this.n1.setTitle(F0());
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.T1 = frameLayout;
+        v61 v61Var = new v61(this.K0, getContext(), true);
+        v61Var.setRoundRadius(24);
+        frameLayout.addView(v61Var, nqh.t(-1, 48, 17, 20, 24, 20, 20));
+        v61Var.i(ki6.M0(2131751964, null), false, true);
+        v61Var.setOnClickListener(new dja(this, (byte) 24));
+        o4f o4fVar = this.W1;
+        if (o4fVar != null) {
+            o4fVar.O(false);
+        }
     }
 
-    public final void a() {
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if ((Build.VERSION.SDK_INT < 28 ? new qr5() : new yce()).i(spannable)) {
-                this.b = new SpannableString(spannable);
+    @Override // dz0
+    public final void C() {
+        super.C();
+        yv7.f(this.a).n(this, yv7.B3);
+        yv7.f(this.a).n(this, yv7.E3);
+    }
+
+    @Override // d01
+    public final jf9 C0(kf9 kf9Var) {
+        o4f o4fVar = new o4f(this.m1, getContext(), this.a, 0, true, new o7b(this, (byte) 6), this.K0);
+        this.W1 = o4fVar;
+        return o4fVar;
+    }
+
+    @Override // d01
+    public final CharSequence F0() {
+        mi2 mi2Var = this.S1;
+        if (mi2Var == null) {
+            return null;
+        }
+        return ((TextView) mi2Var.c).getText();
+    }
+
+    @Override // uv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        Runnable runnable;
+        if (i == yv7.B3 || i == yv7.E3) {
+            o4f o4fVar = this.W1;
+            if (o4fVar != null) {
+                o4fVar.O(true);
+            }
+            uk p = o5b.v(this.a, true).p();
+            TextView textView = (TextView) this.S1.c;
+            uk ukVar = this.R1;
+            textView.setText(ki6.a0(null, null, 2131743492, uk.j(ukVar.b - p.b, vk.b).d()));
+            a01 a01Var = this.n1;
+            if (a01Var != null) {
+                a01Var.setTitle(F0());
+            }
+            if (p.b < ukVar.b || (runnable = this.U1) == null) {
+                return;
+            }
+            runnable.run();
+            this.U1 = null;
+            dismiss();
+        }
+    }
+
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        super.dismiss();
+        mi2 mi2Var = this.S1;
+        if (mi2Var != null) {
+            ((hpf) mi2Var.b).setPaused(true);
+        }
+    }
+
+    @Override // dz0
+    public final void m0() {
+        super.m0();
+        try {
+            int u0 = aje.u0(aje.b5, this.K0);
+            if (u0 != this.V1) {
+                this.V1 = u0;
+                p0(u0);
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        rs1 rs1Var;
+        if (o5b.v(this.a, true).p().b >= this.R1.b) {
+            Runnable runnable = this.U1;
+            if (runnable != null) {
+                runnable.run();
+                this.U1 = null;
+                return;
+            }
+            return;
+        }
+        e R = LaunchActivity.R();
+        if (R instanceof yv1) {
+            yv1 yv1Var = (yv1) R;
+            if (yv1Var.g8() && (rs1Var = yv1Var.e0) != null) {
+                rs1Var.W();
             }
         }
-        this.a = true;
-    }
-
-    @Override // java.lang.CharSequence
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override // java.lang.CharSequence
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.Spannable
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override // android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override // java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override // java.lang.CharSequence
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream chars() {
-        return dk0.b(this.b);
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream codePoints() {
-        return dk0.c(this.b);
-    }
-
-    public zce(Spannable spannable) {
-        this.b = spannable;
+        super.show();
+        yv7.f(this.a).b(this, yv7.B3);
+        yv7.f(this.a).b(this, yv7.E3);
     }
 }

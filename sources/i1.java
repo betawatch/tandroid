@@ -2,14 +2,14 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class i1 extends CancellationException {
-    public final transient cv4 a;
+    public final transient fr4 a;
 
-    public i1(cv4 cv4Var) {
+    public i1(fr4 fr4Var) {
         super("Flow was aborted, no more elements needed");
-        this.a = cv4Var;
+        this.a = fr4Var;
     }
 
     @Override // java.lang.Throwable

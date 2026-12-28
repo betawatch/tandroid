@@ -1,71 +1,67 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b4b implements d8f {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ o5b b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ d8f d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ d8f f;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class b4b extends a4b {
-    public final x3b H;
-    public final pi0 I;
-    public float J;
-    public float K;
-    public float L;
-    public View M;
-    public boolean N;
-
-    public b4b(x3b x3bVar, wi0 wi0Var, bqd bqdVar, pi0 pi0Var) {
-        super(x3bVar, wi0Var, bqdVar);
-        this.H = x3bVar;
-        this.I = pi0Var;
+    public /* synthetic */ b4b(o5b o5bVar, int i, d8f d8fVar, boolean[] zArr, d8f d8fVar2) {
+        this.b = o5bVar;
+        this.c = i;
+        this.d = d8fVar;
+        this.e = zArr;
+        this.f = d8fVar2;
     }
 
-    @Override // a4b, cf7
-    public final boolean c(t7 t7Var, RectF rectF) {
-        float width = this.M.getWidth() / 2.0f;
-        float M = an.M(40.0f) / 2.0f;
-        float height = this.N ? 0.0f : this.M.getHeight() - an.M(40.0f);
-        rectF.set(width - M, height, width + M, an.M(40.0f) + height);
-        return true;
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        d8f d8fVar = this.f;
+        boolean[] zArr = this.e;
+        d8f d8fVar2 = this.d;
+        int i = this.c;
+        o5b o5bVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                if (i > 0) {
+                    o5bVar.P();
+                }
+                if (d8fVar2 != null) {
+                    d8fVar2.a(bool.booleanValue() ? "paid" : "failed");
+                }
+                if (d8fVar != null) {
+                    d8fVar.a(Boolean.TRUE);
+                    break;
+                }
+                break;
+            default:
+                if (i > 0) {
+                    o5bVar.P();
+                }
+                if (d8fVar2 != null) {
+                    d8fVar2.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                if (d8fVar != null) {
+                    d8fVar.a(bool.booleanValue() ? "paid" : "failed");
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // a4b, cf7
-    public final int getMenuExtraBelow() {
-        return -an.M(46.0f);
-    }
-
-    @Override // a4b, cf7
-    public final int getMenuLiftedClipTop() {
-        return ((bwe) this.I.b).Q0().intValue();
-    }
-
-    @Override // a4b, cf7
-    public final View getMenuLiftedView() {
-        return this.M;
-    }
-
-    @Override // a4b, cf7
-    public final int getMenuShiftY() {
-        return an.M(46.0f);
-    }
-
-    @Override // a4b, cf7
-    public final View getMenuView() {
-        return null;
-    }
-
-    @Override // a4b, cf7
-    public final float j(RectF rectF) {
-        rectF.set(this.J, this.K, this.M.getWidth() - this.J, this.M.getHeight() - this.K);
-        return this.L;
-    }
-
-    @Override // a4b, cf7
-    public final boolean k() {
-        return this.N;
-    }
-
-    @Override // a4b
-    public final void e(View view, boolean z) {
+    public /* synthetic */ b4b(o5b o5bVar, boolean[] zArr, int i, d8f d8fVar, d8f d8fVar2) {
+        this.b = o5bVar;
+        this.e = zArr;
+        this.c = i;
+        this.d = d8fVar;
+        this.f = d8fVar2;
     }
 }

@@ -1,22 +1,95 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.util.Pair;
+import java.util.Random;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class uv1 extends ir0 {
-    public final /* synthetic */ yv1 f;
+public final /* synthetic */ class uv1 implements ResultCallback, re {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uv1(yv1 yv1Var, Context context, int i, bqd bqdVar) {
-        super(i, bqdVar, context);
-        this.f = yv1Var;
+    public /* synthetic */ uv1(wv1 wv1Var, x24 x24Var, boolean z, wn7 wn7Var, int i) {
+        this.c = wv1Var;
+        this.d = x24Var;
+        this.b = z;
+        this.e = wn7Var;
+        this.a = i;
     }
 
-    @Override // ir0
-    public final int getSideMenuWidth() {
-        qx1 qx1Var = this.f.U;
-        int i = qx1.Yd;
-        return qx1Var.x7();
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        wv1 wv1Var = (wv1) this.c;
+        x24 x24Var = (x24) this.d;
+        wn7 wn7Var = (wn7) this.e;
+        Pair pair = (Pair) obj;
+        if (pair != null) {
+            long longValue = ((Long) pair.first).longValue();
+            Bitmap bitmap = ((qsf) pair.second).a;
+            x24 x24Var2 = wv1Var.f;
+            if (x24Var2 == null || longValue != x24Var2.i(wv1Var.j ? 1 : 0) || bitmap == null) {
+                return;
+            }
+            ValueAnimator valueAnimator = wv1Var.i;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            int i = x24Var.k(this.b ? 1 : 0).settings.intensity;
+            wn7Var.J = ((qsf) pair.second).b;
+            wn7Var.i();
+            long j = wv1Var.B.Ab;
+            if (wn7Var.J != null) {
+                wn7Var.K = new Random(j).nextInt(wn7Var.J.size());
+                wn7Var.i();
+            }
+            wn7Var.v(i, bitmap);
+            wn7Var.w(this.a);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            wv1Var.i = ofFloat;
+            ofFloat.addUpdateListener(new sv1(wn7Var, (byte) 2));
+            wv1Var.i.setDuration(250L);
+            wv1Var.i.start();
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        ic4 ic4Var = (ic4) this.c;
+        ec4 ec4Var = (ec4) this.d;
+        xa7 xa7Var = (xa7) this.e;
+        if (ec4Var.getText().toString().length() > this.a) {
+            nm.E3(ec4Var);
+            return;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {ec4Var.getText()};
+        tL_textWithEntities.entities = sy6.e0(ic4Var.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        ic4Var.a(xa7Var, tL_textWithEntities, this.b);
+        zeVar.dismiss();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+    }
+
+    public /* synthetic */ uv1(ic4 ic4Var, ec4 ec4Var, int i, xa7 xa7Var, boolean z) {
+        this.c = ic4Var;
+        this.d = ec4Var;
+        this.a = i;
+        this.e = xa7Var;
+        this.b = z;
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

@@ -1,28 +1,26 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class c0a implements rz5 {
-    public final /* synthetic */ d0a a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class c0a extends vy2 {
+    public ewf a;
+    public oq7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ ewf d;
+    public int e;
 
-    public c0a(d0a d0aVar) {
-        this.a = d0aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c0a(ewf ewfVar, vy2 vy2Var) {
+        super(vy2Var);
+        this.d = ewfVar;
     }
 
-    @Override // rz5
-    public final void v(ImageReceiver imageReceiver) {
-        d0a d0aVar = this.a;
-        d0aVar.m(d0aVar.W, true);
-    }
-
-    @Override // rz5
-    public final void N(int i, Drawable drawable) {
-    }
-
-    @Override // rz5
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.C(this);
     }
 }

@@ -1,33 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class t7a {
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class t7a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z7a b;
-
-    public /* synthetic */ t7a(z7a z7aVar, byte b) {
-        this.a = b;
-        this.b = z7aVar;
+    public t7a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z7a z7aVar = this.b;
-        switch (b) {
-            case 0:
-                z7aVar.b0 = null;
-                break;
-            case 1:
-                z7aVar.Y = null;
-                break;
-            default:
-                z7aVar.s0 = null;
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && t7a.class == obj.getClass()) {
+            t7a t7aVar = (t7a) obj;
+            if (this.a == t7aVar.a && this.b == t7aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

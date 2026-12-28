@@ -1,33 +1,80 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class r7c extends TLObject {
-    public static r7c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject u7cVar;
-        switch (i) {
-            case -822614104:
-                u7cVar = new u7c();
-                break;
-            case -607231095:
-                u7cVar = new w7c();
-                break;
-            case -259174037:
-                u7cVar = new v7c();
-                break;
-            case 910391095:
-                u7cVar = new s7c();
-                break;
-            case 2029777832:
-                u7cVar = new t7c();
-                break;
-            default:
-                u7cVar = null;
-                break;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class r7c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String carrier;
+    public boolean data_default;
+    public boolean embedded;
+    public int flags;
+    public String home_mcc_mnc;
+    public boolean number_matches;
+    public boolean number_readable;
+    public int sim_state;
+    public int slot_index;
+    public int subscription_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputSimSlot";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.embedded = TLObject.hasFlag(readInt32, 2);
+        this.number_readable = TLObject.hasFlag(this.flags, 16);
+        this.number_matches = TLObject.hasFlag(this.flags, 32);
+        this.data_default = TLObject.hasFlag(this.flags, 64);
+        this.slot_index = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.sim_state = inputSerializedData.readInt32(z);
         }
-        return (r7c) TLObject.TLdeserialize("StarGiftAttributeRarity", u7cVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.subscription_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.home_mcc_mnc = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.carrier = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2062611199);
+        int flag = TLObject.setFlag(this.flags, 2, this.embedded);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.number_readable);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 32, this.number_matches);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 64, this.data_default);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 4, this.home_mcc_mnc != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 8, this.carrier != null);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt32(this.slot_index);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeInt32(this.sim_state);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.subscription_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.home_mcc_mnc);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.carrier);
+        }
     }
 }

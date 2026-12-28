@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class pxg {
-    public static final void a(b23 b23Var) {
-        x76 x76Var = (x76) b23Var.get(vt7.b);
-        if (x76Var != null && !x76Var.isActive()) {
-            throw x76Var.getCancellationException();
-        }
-    }
+public final class pxg implements mz7 {
+    public static final pxg a = new pxg();
+    public static final kf4 b = new kf4("durationMs", h50.o(emb.p(p9g.class, new o8g(1))));
+    public static final kf4 c = new kf4("imageSource", h50.o(emb.p(p9g.class, new o8g(2))));
+    public static final kf4 d = new kf4("imageFormat", h50.o(emb.p(p9g.class, new o8g(3))));
+    public static final kf4 e = new kf4("imageByteSize", h50.o(emb.p(p9g.class, new o8g(4))));
+    public static final kf4 f = new kf4("imageWidth", h50.o(emb.p(p9g.class, new o8g(5))));
+    public static final kf4 g = new kf4("imageHeight", h50.o(emb.p(p9g.class, new o8g(6))));
+    public static final kf4 h = new kf4("rotationDegrees", h50.o(emb.p(p9g.class, new o8g(7))));
 
-    public static final x76 b(b23 b23Var) {
-        x76 x76Var = (x76) b23Var.get(vt7.b);
-        if (x76Var != null) {
-            return x76Var;
-        }
-        we5.j(b23Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final tv3 c(x76 x76Var, boolean z, b86 b86Var) {
-        return x76Var instanceof l86 ? ((l86) x76Var).z(z, b86Var) : x76Var.invokeOnCompletion(b86Var.k(), z, new a86(1, b86Var, b86.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
+    @Override // r64
+    public final void a(Object obj, Object obj2) {
+        ymh ymhVar = (ymh) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ymhVar.a);
+        nz7Var.a(c, ymhVar.b);
+        nz7Var.a(d, ymhVar.c);
+        nz7Var.a(e, ymhVar.d);
+        nz7Var.a(f, ymhVar.e);
+        nz7Var.a(g, ymhVar.f);
+        nz7Var.a(h, ymhVar.g);
     }
 }

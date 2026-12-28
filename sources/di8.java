@@ -1,157 +1,111 @@
 // default package
 
-import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.p;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class di8 extends WebViewClient {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ p c;
+public final class di8 extends m74 {
+    public final Paint n;
+    private Path r;
 
-    public /* synthetic */ di8(p pVar, Context context, byte b) {
-        this.a = b;
-        this.c = pVar;
-        this.b = context;
+    public di8(ei8 ei8Var, Context context) {
+        super(ei8Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override // android.webkit.WebViewClient
-    public final void onPageFinished(WebView webView, String str) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                super.onPageFinished(webView, str);
-                pVar.D0 = false;
-                pVar.V0(true, false);
-                pVar.Y0();
-                break;
-            default:
-                super.onPageFinished(webView, str);
-                pVar.D0 = false;
-                pVar.V0(true, false);
-                pVar.Y0();
-                break;
+    @Override // m74
+    public final int a(float f, float f2) {
+        float M = nm.M(1.0f);
+        float M2 = nm.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float measuredHeight = getMeasuredHeight() - f4;
+        float f5 = (measuredHeight / 2.0f) + f3;
+        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
+            return 1;
         }
+        float f6 = f3 + measuredWidth;
+        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
+            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
+        }
+        return 2;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    if (an.O1(pVar.getParentActivity())) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.c1, pVar.getParentActivity());
-                        df dfVar = alertDialog$Builder.a;
-                        dfVar.V = oo6.M0(2131752027, null);
-                        dfVar.X = an.S2(oo6.M0(2131752028, null), -1, 0, new e28(this, (byte) 18), null);
-                        alertDialog$Builder.j(oo6.M0(2131747396, null), null);
-                        alertDialog$Builder.o();
-                        break;
-                    }
-                } catch (Exception e) {
-                    lk4.g(e, true);
-                    return false;
-                }
-                break;
-            default:
-                try {
-                    if (an.O1(pVar.getParentActivity())) {
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.c1, pVar.getParentActivity());
-                        df dfVar2 = alertDialog$Builder2.a;
-                        dfVar2.V = oo6.M0(2131752027, null);
-                        dfVar2.X = an.S2(oo6.M0(2131752028, null), -1, 0, new e28(this, (byte) 20), null);
-                        alertDialog$Builder2.j(oo6.M0(2131747396, null), null);
-                        alertDialog$Builder2.o();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    lk4.g(e2, true);
-                    return false;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0081, code lost:
-    
-        r8 = super.shouldOverrideUrlLoading(r13, r14);
-     */
-    @Override // android.webkit.WebViewClient
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        Uri parse;
-        byte b = this.a;
-        Context context = this.b;
-        boolean z = true;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    Uri parse2 = Uri.parse(str);
-                    if ("t.me".equals(parse2.getHost())) {
-                        pVar.q0();
-                    } else if (!p.l1.contains(parse2.getScheme())) {
-                        if (p.k1.contains(parse2.getScheme())) {
-                            return false;
-                        }
-                        try {
-                            if (pVar.getParentActivity() != null) {
-                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), q28.n3);
-                            }
-                        } catch (ActivityNotFoundException unused) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                            df dfVar = alertDialog$Builder.a;
-                            dfVar.V = pVar.t0;
-                            dfVar.X = oo6.M0(2131746994, null);
-                            alertDialog$Builder.j(oo6.M0(2131747396, null), null);
-                            alertDialog$Builder.o();
-                        }
-                    }
-                    return true;
-                } catch (Exception unused2) {
-                    return false;
-                }
-            default:
-                pVar.H = !str.equals(pVar.y);
-                try {
-                    parse = Uri.parse(str);
-                } catch (Exception unused3) {
-                    z = super.shouldOverrideUrlLoading(webView, str);
-                }
-                if ("t.me".equals(parse.getHost())) {
-                    pVar.q0();
-                } else if (!p.l1.contains(parse.getScheme())) {
-                    if (!p.k1.contains(parse.getScheme())) {
-                        try {
-                            if (pVar.getParentActivity() != null) {
-                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), q28.n3);
-                            }
-                        } catch (ActivityNotFoundException unused4) {
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
-                            df dfVar2 = alertDialog$Builder2.a;
-                            dfVar2.V = pVar.t0;
-                            dfVar2.X = oo6.M0(2131746994, null);
-                            alertDialog$Builder2.j(oo6.M0(2131747396, null), null);
-                            alertDialog$Builder2.o();
-                        }
-                    }
-                    z = super.shouldOverrideUrlLoading(webView, str);
-                }
-                return z;
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
+        float M = nm.M(2.0f);
+        float O = nm.O(5.66f);
+        float M2 = M + O + nm.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = nm.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = nm.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - nm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - nm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (nm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + nm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

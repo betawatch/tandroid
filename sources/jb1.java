@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fc1 b;
+import java.io.Serializable;
 
-    public /* synthetic */ jb1(fc1 fc1Var, byte b) {
-        this.a = b;
-        this.b = fc1Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class jb1 {
+    public Serializable a;
+    public lb1 b;
+    public tl9 c;
+    public boolean d;
+
+    public final void a() {
+        this.d = true;
+        lb1 lb1Var = this.b;
+        if (lb1Var == null || !lb1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fc1 fc1Var = this.b;
-        switch (b) {
-            case 0:
-                fc1Var.t0(false);
-                break;
-            default:
-                fc1Var.k0();
-                break;
+    public final void finalize() {
+        tl9 tl9Var;
+        lb1 lb1Var = this.b;
+        if (lb1Var != null) {
+            kb1 kb1Var = lb1Var.b;
+            if (!kb1Var.isDone()) {
+                kb1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
         }
+        if (this.d || (tl9Var = this.c) == null) {
+            return;
+        }
+        tl9Var.k(null);
     }
 }

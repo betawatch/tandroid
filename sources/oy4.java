@@ -1,85 +1,61 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class oy4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
+    public static final a23 k = new a23((byte) 22);
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final long d;
+    public final String e;
+    public final int f;
+    public final int g;
+    public final int h;
     public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = fqd.Gh;
-    public final int n = fqd.Hh;
-    public final int o = fqd.Ih;
-    public final int p = fqd.Jh;
-    public final int q = fqd.Rh;
-    public final int r = fqd.Sh;
-    public final int s = fqd.Th;
+    public final long j;
 
-    public oy4(int i) {
-        this.i = i;
-        a();
+    public oy4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = j;
+        this.e = str;
+        this.f = i3;
+        this.g = i4;
+        this.h = i5;
+        this.i = i6;
+        this.j = j2;
     }
 
-    public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int v0 = fqd.v0(null, this.m, false);
-            this.j = v0;
-            int v02 = fqd.v0(null, this.n, false);
-            this.k = v02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
-            return;
+    public static int a(oy4 oy4Var, oy4 oy4Var2) {
+        long j = oy4Var.d;
+        long j2 = oy4Var2.d;
+        if (j != j2) {
+            return j > j2 ? -1 : 1;
         }
-        if (i == 1) {
-            int v03 = fqd.v0(null, this.o, false);
-            this.j = v03;
-            int v04 = fqd.v0(null, this.p, false);
-            this.k = v04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
-            return;
-        }
-        if (i == 3) {
-            int v05 = fqd.v0(null, this.q, false);
-            this.j = v05;
-            int v06 = fqd.v0(null, this.s, false);
-            this.l = v06;
-            int v07 = fqd.v0(null, this.r, false);
-            this.k = v07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-        }
+        boolean z = oy4Var.c;
+        return z != oy4Var2.c ? z ? 1 : -1 : Integer.compare(oy4Var2.a, oy4Var.a);
     }
 
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(fqd.v0(null, fqd.Kh, false));
-        } else {
-            if (gl6.e(512)) {
-                paint.setShader(this.g);
-                return;
-            }
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(fr2.f(0.5f, fr2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(fr2.f(0.5f, i2, i3));
-            }
+    public final long b() {
+        return (this.c ? 4294967296L : 0L) | (this.a & 4294967295L);
+    }
+
+    public final boolean c(oy4 oy4Var) {
+        if (this.a != oy4Var.a || this.c != oy4Var.c || this.b != oy4Var.b || this.d != oy4Var.d || this.f != oy4Var.f || this.g != oy4Var.g || this.h != oy4Var.h || this.i != oy4Var.i || this.j != oy4Var.j) {
+            return false;
         }
+        String str = oy4Var.e;
+        String str2 = this.e;
+        return str2 == null ? str == null : str2.equals(str);
+    }
+
+    public final boolean d(oy4 oy4Var) {
+        return this.a == oy4Var.a && this.c == oy4Var.c;
+    }
+
+    public final String toString() {
+        return (this.c ? "v" : "p") + this.a + "@" + this.d;
     }
 }

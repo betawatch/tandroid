@@ -1,27 +1,23 @@
 // default package
 
-import java.io.FileInputStream;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface vk4 {
+    void a(float f);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class vk4 extends p13 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ wk4 d;
-    public int e;
+    boolean c();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vk4(wk4 wk4Var, p13 p13Var) {
-        super(p13Var);
-        this.d = wk4Var;
-    }
+    void f();
 
-    @Override // hi0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return wk4.a(this.d, this);
-    }
+    boolean g(yk4 yk4Var);
+
+    boolean h();
+
+    void i(int i);
+
+    void j(int i, int i2);
+
+    int l(int i);
+
+    void r(wk4 wk4Var, boolean z);
 }

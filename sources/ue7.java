@@ -1,68 +1,48 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ue7 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, mf7 {
-    public te7 a;
-    public ef b;
-    public kk6 c;
+public final /* synthetic */ class ue7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gj7 b;
+    public final /* synthetic */ s74 c;
 
-    @Override // mf7
-    public final boolean E0(te7 te7Var) {
-        return false;
+    public /* synthetic */ ue7(gj7 gj7Var, s74 s74Var, byte b) {
+        this.a = b;
+        this.b = gj7Var;
+        this.c = s74Var;
     }
 
-    @Override // mf7
-    public final void e(te7 te7Var, boolean z) {
-        ef efVar;
-        if ((z || te7Var == this.a) && (efVar = this.b) != null) {
-            efVar.dismiss();
-        }
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        te7 te7Var = this.a;
-        kk6 kk6Var = this.c;
-        jk6 jk6Var = kk6Var.f;
-        if (jk6Var == null) {
-            jk6Var = new jk6(kk6Var);
-            kk6Var.f = jk6Var;
-        }
-        te7Var.q(jk6Var.getItem(i), null, 0);
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.e(this.a, true);
-    }
-
-    @Override // android.content.DialogInterface.OnKeyListener
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        te7 te7Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s74 s74Var = this.c;
+        gj7 gj7Var = this.b;
+        switch (b) {
+            case 0:
+                xo6 xo6Var = s74Var.c;
+                int m = xo6Var.m();
+                for (int i = 0; i < m; i++) {
+                    gj7Var.getNotificationCenter().k(52, Long.valueOf(xo6Var.j(i)), xo6Var.n(i), Boolean.FALSE);
                 }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                te7Var.c(true);
-                dialogInterface.dismiss();
-                return true;
-            }
+                break;
+            case 1:
+                xo6 xo6Var2 = s74Var.c;
+                int m2 = xo6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    gj7Var.getNotificationCenter().k(52, Long.valueOf(xo6Var2.j(i2)), xo6Var2.n(i2), Boolean.FALSE);
+                }
+                break;
+            default:
+                xo6 xo6Var3 = s74Var.c;
+                if (!xo6Var3.i()) {
+                    int m3 = xo6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        gj7Var.getNotificationCenter().k(1, Long.valueOf(xo6Var3.j(i3)), xo6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    break;
+                }
+                break;
         }
-        return te7Var.performShortcut(i, keyEvent, 0);
     }
 }

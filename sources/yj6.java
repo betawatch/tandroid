@@ -1,29 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yj6 {
-    public final vj6 a;
-    public final pge b = new pge(0.0f);
-    public final pge c = new pge(0.0f);
-    public final pge d = new pge(0.0f);
-    public final pge e = new pge(0.0f);
-    public final pge f = new pge(0.0f);
-    public final pge g = new pge(0.0f);
+public final /* synthetic */ class yj6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ek6 b;
+    public final /* synthetic */ Integer c;
 
-    public yj6(zj6 zj6Var, vj6 vj6Var) {
-        this.a = vj6Var;
+    public /* synthetic */ yj6(ek6 ek6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = ek6Var;
+        this.c = num;
     }
 
-    public final void a(int i, boolean z) {
-        pge pgeVar = this.c;
-        pge pgeVar2 = this.b;
-        if (z) {
-            pgeVar2.c = i;
-            pgeVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            pgeVar2.d(i);
-            pgeVar.d(i > 0 ? 1.0f : 0.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Integer num = this.c;
+        ek6 ek6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ek6Var.b.isEmpty()) {
+                    nm.h3(new yj6(ek6Var, num, b2));
+                    break;
+                }
+                break;
+            default:
+                ek6Var.getNotificationCenter().k(79, num);
+                break;
         }
     }
 }

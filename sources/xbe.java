@@ -1,32 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class xbe implements z13, a23 {
-    public static final xbe a = new xbe();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-    @Override // b23
-    public final Object fold(Object obj, j15 j15Var) {
-        return j15Var.invoke(obj, this);
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class xbe extends TLMethod {
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new wbe((byte) 0));
     }
 
-    @Override // b23
-    public final z13 get(a23 a23Var) {
-        return wkg.a(this, a23Var);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getBackupHolderDcs";
     }
 
-    @Override // b23
-    public final b23 minusKey(a23 a23Var) {
-        return wkg.b(this, a23Var);
-    }
-
-    @Override // b23
-    public final b23 plus(b23 b23Var) {
-        return wkg.c(this, b23Var);
-    }
-
-    @Override // z13
-    public final a23 getKey() {
-        return this;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-780544876);
     }
 }

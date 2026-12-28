@@ -1,14 +1,37 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public abstract class b76 extends z66 {
-    public byte e;
+public final /* synthetic */ class b76 implements d8f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uca b;
 
-    @Override // z66
-    public final int f(RecyclerView recyclerView, qo9 qo9Var) {
-        return z66.m(qo9Var.f == 3 ? (byte) 0 : ((vmb) this).e, 0);
+    public /* synthetic */ b76(uca ucaVar, byte b) {
+        this.a = b;
+        this.b = ucaVar;
+    }
+
+    @Override // d8f
+    public final void a(Object obj) {
+        byte b = this.a;
+        uca ucaVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.I1;
+                if (ucaVar != null && "paid".equals(str)) {
+                    ucaVar.run();
+                    break;
+                }
+                break;
+            default:
+                if (ucaVar != null && "paid".equals(str)) {
+                    ucaVar.run();
+                    break;
+                }
+                break;
+        }
     }
 }

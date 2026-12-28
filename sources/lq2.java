@@ -1,174 +1,176 @@
 // default package
 
-import android.graphics.Color;
+import android.graphics.Bitmap;
+import android.graphics.RectF;
 import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class lq2 {
-    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
-    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
-    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
-    public static final HashMap d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lq2 implements w7f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ uv7 c;
 
-    static {
-        HashMap hashMap = new HashMap();
-        d = hashMap;
-        wr1.p(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
-        hashMap.put("aqua", -16711681);
-        hashMap.put("aquamarine", -8388652);
-        wr1.p(-983041, hashMap, "azure", -657956, "beige");
-        wr1.p(-6972, hashMap, "bisque", -16777216, "black");
-        wr1.p(-5171, hashMap, "blanchedalmond", -16776961, "blue");
-        wr1.p(-7722014, hashMap, "blueviolet", -5952982, "brown");
-        wr1.p(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
-        wr1.p(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
-        wr1.p(-32944, hashMap, "coral", -10185235, "cornflowerblue");
-        wr1.p(-1828, hashMap, "cornsilk", -2354116, "crimson");
-        hashMap.put("cyan", -16711681);
-        hashMap.put("darkblue", -16777077);
-        wr1.p(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
-        hashMap.put("darkgray", -5658199);
-        hashMap.put("darkgreen", -16751616);
-        hashMap.put("darkgrey", -5658199);
-        hashMap.put("darkkhaki", -4343957);
-        wr1.p(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
-        wr1.p(-29696, hashMap, "darkorange", -6737204, "darkorchid");
-        wr1.p(-7667712, hashMap, "darkred", -1468806, "darksalmon");
-        wr1.p(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
-        hashMap.put("darkslategray", -13676721);
-        hashMap.put("darkslategrey", -13676721);
-        hashMap.put("darkturquoise", -16724271);
-        hashMap.put("darkviolet", -7077677);
-        wr1.p(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
-        hashMap.put("dimgray", -9868951);
-        hashMap.put("dimgrey", -9868951);
-        hashMap.put("dodgerblue", -14774017);
-        hashMap.put("firebrick", -5103070);
-        wr1.p(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
-        hashMap.put("fuchsia", -65281);
-        hashMap.put("gainsboro", -2302756);
-        wr1.p(-460545, hashMap, "ghostwhite", -10496, "gold");
-        hashMap.put("goldenrod", -2448096);
-        hashMap.put("gray", -8355712);
-        wr1.p(-16744448, hashMap, "green", -5374161, "greenyellow");
-        hashMap.put("grey", -8355712);
-        hashMap.put("honeydew", -983056);
-        wr1.p(-38476, hashMap, "hotpink", -3318692, "indianred");
-        wr1.p(-11861886, hashMap, "indigo", -16, "ivory");
-        wr1.p(-989556, hashMap, "khaki", -1644806, "lavender");
-        wr1.p(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
-        wr1.p(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
-        wr1.p(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
-        hashMap.put("lightgoldenrodyellow", -329006);
-        hashMap.put("lightgray", -2894893);
-        hashMap.put("lightgreen", -7278960);
-        hashMap.put("lightgrey", -2894893);
-        wr1.p(-18751, hashMap, "lightpink", -24454, "lightsalmon");
-        wr1.p(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
-        hashMap.put("lightslategray", -8943463);
-        hashMap.put("lightslategrey", -8943463);
-        hashMap.put("lightsteelblue", -5192482);
-        hashMap.put("lightyellow", -32);
-        wr1.p(-16711936, hashMap, "lime", -13447886, "limegreen");
-        hashMap.put("linen", -331546);
-        hashMap.put("magenta", -65281);
-        wr1.p(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
-        wr1.p(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
-        wr1.p(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
-        wr1.p(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
-        wr1.p(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
-        wr1.p(-15132304, hashMap, "midnightblue", -655366, "mintcream");
-        wr1.p(-6943, hashMap, "mistyrose", -6987, "moccasin");
-        wr1.p(-8531, hashMap, "navajowhite", -16777088, "navy");
-        wr1.p(-133658, hashMap, "oldlace", -8355840, "olive");
-        wr1.p(-9728477, hashMap, "olivedrab", -23296, "orange");
-        wr1.p(-47872, hashMap, "orangered", -2461482, "orchid");
-        wr1.p(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
-        wr1.p(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
-        wr1.p(-4139, hashMap, "papayawhip", -9543, "peachpuff");
-        wr1.p(-3308225, hashMap, "peru", -16181, "pink");
-        wr1.p(-2252579, hashMap, "plum", -5185306, "powderblue");
-        wr1.p(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
-        wr1.p(-65536, hashMap, "red", -4419697, "rosybrown");
-        wr1.p(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
-        wr1.p(-360334, hashMap, "salmon", -744352, "sandybrown");
-        wr1.p(-13726889, hashMap, "seagreen", -2578, "seashell");
-        wr1.p(-6270419, hashMap, "sienna", -4144960, "silver");
-        wr1.p(-7876885, hashMap, "skyblue", -9807155, "slateblue");
-        hashMap.put("slategray", -9404272);
-        hashMap.put("slategrey", -9404272);
-        hashMap.put("snow", -1286);
-        hashMap.put("springgreen", -16711809);
-        wr1.p(-12156236, hashMap, "steelblue", -2968436, "tan");
-        wr1.p(-16744320, hashMap, "teal", -2572328, "thistle");
-        wr1.p(-40121, hashMap, "tomato", 0, "transparent");
-        wr1.p(-12525360, hashMap, "turquoise", -1146130, "violet");
-        wr1.p(-663885, hashMap, "wheat", -1, "white");
-        wr1.p(-657931, hashMap, "whitesmoke", -256, "yellow");
-        hashMap.put("yellowgreen", -6632142);
+    public /* synthetic */ lq2(uv7 uv7Var, boolean z, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.b = z;
     }
 
-    public static int a(String str, boolean z) {
-        int parseInt;
-        v2h.f(!TextUtils.isEmpty(str));
-        String replace = str.replace(" ", "");
-        if (replace.charAt(0) == '#') {
-            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
-            if (replace.length() == 7) {
-                return parseLong | (-16777216);
-            }
-            if (replace.length() == 9) {
-                return ((parseLong & q28.d4) << 24) | (parseLong >>> 8);
-            }
-            le8.d();
-            return 0;
-        }
-        if (replace.startsWith("rgba")) {
-            Matcher matcher = (z ? c : b).matcher(replace);
-            if (matcher.matches()) {
-                if (z) {
-                    String group = matcher.group(4);
-                    group.getClass();
-                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
+    @Override // w7f
+    public final void a(Object obj, Object obj2) {
+        uua uuaVar;
+        TLRPC.PhotoSize y;
+        byte b = this.a;
+        int i = 0;
+        boolean z = this.b;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                tq2 tq2Var = (tq2) uv7Var;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    cr2.f(new u41((FrameLayout) tq2Var.b, tq2Var.K0), 1, z);
+                    tq2Var.m1.E(0);
+                    break;
                 } else {
-                    String group2 = matcher.group(4);
-                    group2.getClass();
-                    parseInt = Integer.parseInt(group2, 10);
+                    boolean equals = TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text);
+                    ViewGroup viewGroup = tq2Var.b;
+                    if (!equals) {
+                        vs8.v((FrameLayout) viewGroup, tq2Var.K0, tL_error, false);
+                        break;
+                    } else {
+                        cr2.f(new u41((FrameLayout) viewGroup, tq2Var.K0), 2, z);
+                        tq2Var.m1.E(0);
+                        break;
+                    }
                 }
-                String group3 = matcher.group(1);
-                group3.getClass();
-                int parseInt2 = Integer.parseInt(group3, 10);
-                String group4 = matcher.group(2);
-                group4.getClass();
-                int parseInt3 = Integer.parseInt(group4, 10);
-                String group5 = matcher.group(3);
-                group5.getClass();
-                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
-            }
-        } else if (replace.startsWith("rgb")) {
-            Matcher matcher2 = a.matcher(replace);
-            if (matcher2.matches()) {
-                String group6 = matcher2.group(1);
-                group6.getClass();
-                int parseInt4 = Integer.parseInt(group6, 10);
-                String group7 = matcher2.group(2);
-                group7.getClass();
-                int parseInt5 = Integer.parseInt(group7, 10);
-                String group8 = matcher2.group(3);
-                group8.getClass();
-                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
-            }
-        } else {
-            Integer num = (Integer) d.get(jyf.c(replace));
-            if (num != null) {
-                return num.intValue();
-            }
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) uv7Var;
+                Integer num = (Integer) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                RectF rectF = ProfileActivity.o7;
+                if (!profileActivity.i2()) {
+                    if (u41.a(profileActivity)) {
+                        if (num.intValue() == 1) {
+                            u41.l(null, profileActivity, z).j();
+                        } else if (num.intValue() == 2) {
+                            u41.l(fj3.s(profileActivity.h1), profileActivity, z).j();
+                        } else if (tL_error2 != null) {
+                            u41.e0(tL_error2);
+                        }
+                    }
+                    h64 h64Var = profileActivity.b2;
+                    if (h64Var != null) {
+                        h64Var.k();
+                        break;
+                    }
+                }
+                break;
+            default:
+                xjb xjbVar = (xjb) uv7Var;
+                Bitmap bitmap = (Bitmap) obj2;
+                int i2 = xjbVar.c;
+                if (obj != null && xjbVar.t2 == null && !xjbVar.a0 && xjbVar.I()) {
+                    if (!z) {
+                        xjbVar.i0(false, true);
+                        xjbVar.U0.a(xjbVar.S1);
+                        de9 de9Var = xjbVar.S0;
+                        boolean z2 = xjbVar.S1 == 1;
+                        de9Var.r0 = -1.0f;
+                        de9Var.s0 = z2;
+                        de9Var.invalidate();
+                        xjbVar.d(false);
+                        boolean z3 = obj instanceof uu6;
+                        if (!z3) {
+                            if (obj instanceof kgb) {
+                                kgb kgbVar = (kgb) obj;
+                                if (kgbVar.L == null && !kgbVar.v()) {
+                                    xjbVar.i1.c("Failed to load draft");
+                                    gj7.w1(i2).S1().w.b(kgbVar);
+                                    break;
+                                } else {
+                                    kgbVar.J0 = xjbVar.z0;
+                                    kgbVar.K0 = xjbVar.A0;
+                                    xjbVar.S1 = kgbVar.K ? 1 : 0;
+                                    kgbVar.M0 = bitmap;
+                                    xjbVar.P1 = false;
+                                    xjbVar.E0.n(kgbVar);
+                                    xjbVar.O1 = kgbVar;
+                                    if (z3) {
+                                        fb1.a(i2, kgbVar);
+                                    }
+                                    xjbVar.J(1, true);
+                                }
+                            }
+                        } else {
+                            uu6 uu6Var = (uu6) obj;
+                            if (uu6Var.b && !uu6Var.d()) {
+                                i = 1;
+                            }
+                            xjbVar.S1 = i;
+                            kgb l = kgb.l(uu6Var);
+                            l.M0 = bitmap;
+                            l.J0 = xjbVar.z0;
+                            l.K0 = xjbVar.A0;
+                            l.z();
+                            xjbVar.P1 = true;
+                            if (xjbVar.E0.i()) {
+                                xjbVar.K1 = null;
+                                l.P = 1.0f;
+                                if (xjbVar.E0.l(l)) {
+                                    xjbVar.O1 = kgb.a(xjbVar.E0.getLayout(), xjbVar.E0.getContent());
+                                }
+                                xjbVar.m0(true);
+                            } else {
+                                l.A();
+                                xjbVar.O1 = l;
+                                if (z3) {
+                                    fb1.a(i2, l);
+                                }
+                                xjbVar.J(1, true);
+                            }
+                        }
+                    } else if (xjbVar.O1 != null) {
+                        xjbVar.t();
+                        xjbVar.O1.j = true;
+                        if (obj instanceof uu6) {
+                            bjb bjbVar = xjbVar.z1;
+                            bjbVar.U(bjbVar.b0(((uu6) obj).I, false));
+                        } else if (obj instanceof TLObject) {
+                            bjb bjbVar2 = xjbVar.z1;
+                            TLObject tLObject = (TLObject) obj;
+                            bjbVar2.V1 = true;
+                            u58 u58Var = bjbVar2.v0;
+                            float f = (!(tLObject instanceof TLRPC.Photo) || (y = og4.y(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) == null) ? 1.0f : y.w / y.h;
+                            if (f > 1.0f) {
+                                float floor = (float) Math.floor(Math.max(bjbVar2.x1, u58Var.getMeasuredWidth()) * 0.5d);
+                                uuaVar = new uua(floor, floor / f);
+                            } else {
+                                float floor2 = (float) Math.floor(Math.max(bjbVar2.y1, u58Var.getMeasuredHeight()) * 0.5d);
+                                uuaVar = new uua(f * floor2, floor2);
+                            }
+                            ei8 ei8Var = new ei8(bjbVar2.getContext(), bjbVar2.V(), uuaVar, tLObject);
+                            ei8Var.setDelegate(bjbVar2);
+                            u58Var.addView(ei8Var);
+                            bjbVar2.W();
+                            bjbVar2.U(ei8Var);
+                        }
+                        xjbVar.d(false);
+                    }
+                    jz4 jz4Var = xjbVar.Q0;
+                    if (jz4Var != null) {
+                        xjbVar.p2 = jz4Var.e.d0();
+                        xjbVar.q2 = xjbVar.Q0.getSelectedAlbum();
+                        break;
+                    }
+                }
+                break;
         }
-        le8.d();
-        return 0;
     }
 }

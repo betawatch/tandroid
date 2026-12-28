@@ -1,43 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class opb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ppb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public /* synthetic */ opb(ppb ppbVar, byte b) {
-        this.a = b;
-        this.b = ppbVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class opb extends lpb {
+    public String tone;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "aiComposeToneDefault";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ppb ppbVar = this.b;
-        switch (b) {
-            case 0:
-                qpb qpbVar = ppbVar.v;
-                qpbVar.s = 0;
-                qpbVar.requestLayout();
-                rpb rpbVar = qpbVar.O;
-                rpbVar.L(rpbVar.getWidth(), rpbVar.getHeight());
-                rpbVar.requestLayout();
-                break;
-            case 1:
-                qpb qpbVar2 = ppbVar.v;
-                qpbVar2.s = 0;
-                qpbVar2.requestLayout();
-                rpb rpbVar2 = qpbVar2.O;
-                rpbVar2.L(rpbVar2.getWidth(), rpbVar2.getHeight());
-                rpbVar2.requestLayout();
-                break;
-            case 2:
-                ppbVar.v.post(new opb(ppbVar, (byte) 3));
-                break;
-            default:
-                ppbVar.v.y = true;
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tone = inputSerializedData.readString(z);
+        this.emoji_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1683135468);
+        outputSerializedData.writeString(this.tone);
+        outputSerializedData.writeInt64(this.emoji_id);
+        outputSerializedData.writeString(this.title);
     }
 }

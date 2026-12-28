@@ -2,447 +2,166 @@
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-import android.view.ViewPropertyAnimator;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class roe extends FrameLayout {
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public boolean P;
-    public boolean Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public float U;
-    public boolean V;
-    public boolean W;
-    public float a;
-    public int a0;
-    public float b;
-    public float b0;
-    public float c;
-    public float c0;
-    public float d;
-    public float d0;
-    public boolean e;
-    public float e0;
-    public int f;
-    public boolean f0;
-    public boolean g0;
-    public int h;
-    public ValueAnimator h0;
-    public final ug0 i0;
-    public ValueAnimator j0;
-    public final zqb k0;
-    public View.OnClickListener l0;
-    public qoe m0;
-    public WindowInsets n;
-    public long n0;
-    public final float r;
-    final Path s;
-    public final RectF w;
-    public final Paint x;
-    public final Drawable y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public class roe extends View implements hp4 {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public boolean d;
+    public final sn e;
+    public Drawable f;
+    public Bitmap h;
+    public int n;
+    public ValueAnimator r;
 
     public roe(Activity activity) {
         super(activity);
-        this.s = new Path();
-        this.w = new RectF();
-        new Paint(1);
+        this.a = new Path();
         Paint paint = new Paint(1);
-        this.x = paint;
-        this.H = -1.0f;
-        this.I = -1.0f;
-        this.N = 0.0f;
-        this.O = 0.0f;
-        this.U = -1.0f;
-        this.V = true;
-        this.i0 = new ug0(this, (byte) 16);
-        this.k0 = new zqb(this, (byte) 23);
-        this.r = ViewConfiguration.get(activity).getScaledTouchSlop();
-        setOutlineProvider(new yn0(this, (byte) 9));
-        setClipToOutline(true);
-        paint.setColor(fr2.p(-16777216, q28.m1));
-        this.y = activity.getDrawable(R.drawable.calls_mute_mini);
+        this.b = paint;
+        Paint paint2 = new Paint(3);
+        this.c = paint2;
+        this.e = new sn(this, 0L, 380L, h63.h);
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    public final void a() {
-        f();
-        float f = this.b0;
-        if (f < 0.0f || this.S) {
+    public final void a(vm2 vm2Var, boolean z) {
+        if (this.f == vm2Var) {
             return;
         }
-        e(f, this.c0, getMeasuredWidth(), getMeasuredHeight(), true);
-        this.b0 = -1.0f;
-        this.c0 = -1.0f;
-    }
-
-    public final void b() {
-        if (getMeasuredWidth() <= 0 || this.H >= 0.0f) {
-            this.b0 = -1.0f;
-            this.c0 = -1.0f;
-            return;
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
         }
-        Object parent = getParent();
-        if (parent == null) {
-            return;
-        }
-        float systemWindowInsetTop = this.n == null ? 0.0f : r2.getSystemWindowInsetTop() + this.L;
-        float systemWindowInsetBottom = this.n == null ? 0.0f : r3.getSystemWindowInsetBottom() + this.M;
-        View view = (View) parent;
-        this.b0 = (getTranslationX() - this.J) / (((view.getMeasuredWidth() - this.J) - this.K) - getMeasuredWidth());
-        this.c0 = (getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop) - getMeasuredHeight());
-        this.b0 = Math.max(0.0f, Math.min(1.0f, this.b0));
-        this.c0 = Math.max(0.0f, Math.min(1.0f, this.c0));
-    }
-
-    public final void c(boolean z, boolean z2) {
-        roe roeVar;
-        roe roeVar2;
-        if (getMeasuredWidth() <= 0 || getVisibility() != 0) {
-            z2 = false;
-        }
-        if (!z2) {
-            if (this.Q != z) {
-                this.Q = z;
-                this.R = z;
-                this.N = z ? 1.0f : 0.0f;
-                requestLayout();
-                invalidateOutline();
-                return;
-            }
-            return;
-        }
-        if (this.S) {
-            this.R = z;
-            return;
-        }
-        boolean z3 = this.Q;
         if (!z) {
-            roeVar = this;
-            if (z3) {
-                roeVar.R = z;
-                float translationX = roeVar.getTranslationX();
-                float translationY = roeVar.getTranslationY();
-                roeVar.f();
-                roeVar.Q = false;
-                roeVar.S = true;
-                roeVar.requestLayout();
-                roeVar.animate().setListener(null).cancel();
-                roeVar.getViewTreeObserver().addOnPreDrawListener(new poe(roeVar, translationX, translationY));
-                return;
-            }
-            r0 = 0.0f;
-        } else {
-            if (!z3) {
-                this.Q = true;
-                this.R = z;
-                f();
-                float f = this.H;
-                if (f >= 0.0f) {
-                    roeVar2 = this;
-                    roeVar2.e(f, this.I, (int) (getMeasuredWidth() * 0.23f), (int) (getMeasuredHeight() * 0.23f), false);
-                } else {
-                    roeVar2 = this;
-                }
-                roeVar2.Q = false;
-                roeVar2.S = true;
-                float translationX2 = roeVar2.getTranslationX();
-                float translationY2 = roeVar2.getTranslationY();
-                roeVar2.setTranslationX(0.0f);
-                roeVar2.setTranslationY(0.0f);
-                roeVar2.invalidate();
-                ValueAnimator valueAnimator = roeVar2.h0;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(roeVar2.N, 1.0f);
-                roeVar2.h0 = ofFloat;
-                ofFloat.addUpdateListener(roeVar2.i0);
-                roeVar2.h0.setDuration(300L);
-                roeVar2.h0.start();
-                roeVar2.animate().setListener(null).cancel();
-                ViewPropertyAnimator duration = roeVar2.animate().scaleX(0.23f).scaleY(0.23f).translationX(translationX2 - ((roeVar2.getMeasuredWidth() - (roeVar2.getMeasuredWidth() * 0.23f)) / 2.0f)).translationY(translationY2 - ((roeVar2.getMeasuredHeight() - (roeVar2.getMeasuredHeight() * 0.23f)) / 2.0f)).alpha(1.0f).setStartDelay(0L).setDuration(300L);
-                c93 c93Var = c93.f;
-                duration.setInterpolator(c93Var).setListener(new yf4(roeVar2, translationX2, translationY2, (byte) 1)).setInterpolator(c93Var).start();
-                return;
-            }
-            roeVar = this;
-        }
-        roeVar.N = r0;
-        roeVar.Q = z;
-        roeVar.R = z;
-        roeVar.requestLayout();
-    }
-
-    public final void d(float f, float f2) {
-        Object parent = getParent();
-        if (this.Q && parent != null && ((View) parent).getMeasuredWidth() <= 0 && getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
-            e(f, f2, getMeasuredWidth(), getMeasuredHeight(), true);
-        } else {
-            this.H = f;
-            this.I = f2;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        roe roeVar;
-        if (this.d0 >= 0.0f) {
-            if (!this.g0) {
-                animate().setListener(null).cancel();
-            }
-            setTranslationX(this.d0);
-            setTranslationY(this.e0);
-            if (!this.g0) {
-                setScaleX(1.0f);
-                setScaleY(1.0f);
-                setAlpha(1.0f);
-            }
-            this.d0 = -1.0f;
-            this.e0 = -1.0f;
-        }
-        if (this.H < 0.0f || !this.Q || getMeasuredWidth() <= 0) {
-            roeVar = this;
-        } else {
-            roeVar = this;
-            roeVar.e(this.H, this.I, getMeasuredWidth(), getMeasuredHeight(), false);
-            roeVar.H = -1.0f;
-            roeVar.I = -1.0f;
-        }
-        super.dispatchDraw(canvas);
-        if (!roeVar.S) {
-            boolean z = roeVar.Q;
-            boolean z2 = roeVar.R;
-            if (z != z2) {
-                roeVar.c(z2, true);
-            }
-        }
-        int measuredWidth = roeVar.getMeasuredWidth() >> 1;
-        int measuredHeight = roeVar.getMeasuredHeight() - ((int) ((an.M(18.0f) * 1.0f) / roeVar.getScaleY()));
-        canvas.save();
-        float f = measuredWidth;
-        float f2 = measuredHeight;
-        canvas.scale((1.0f / roeVar.getScaleX()) * roeVar.N * roeVar.O, (1.0f / roeVar.getScaleY()) * roeVar.N * roeVar.O, f, f2);
-        canvas.drawCircle(f, f2, an.M(14.0f), roeVar.x);
-        Drawable drawable = roeVar.y;
-        drawable.setBounds(wr1.z(2, measuredWidth, drawable), wr1.y(2, measuredHeight, drawable), wr1.w(2, measuredWidth, drawable), wr1.j(2, measuredHeight, drawable));
-        drawable.draw(canvas);
-        canvas.restore();
-        if (roeVar.S) {
-            roeVar.invalidate();
-        }
-    }
-
-    public final void e(float f, float f2, int i, int i2, boolean z) {
-        Object parent = getParent();
-        if (parent == null || !this.Q || this.S || !this.V) {
+            setDrawable(vm2Var);
             return;
         }
-        float systemWindowInsetTop = this.n == null ? 0.0f : r1.getSystemWindowInsetTop() + this.L;
-        float systemWindowInsetBottom = this.n != null ? r3.getSystemWindowInsetBottom() + this.M : 0.0f;
-        View view = (View) parent;
-        float z2 = jl4.z((view.getMeasuredWidth() - this.J) - this.K, i, f, this.J);
-        float z3 = jl4.z((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop, i2, f2, systemWindowInsetTop);
-        if (z) {
-            animate().setListener(null).cancel();
-            animate().scaleX(1.0f).scaleY(1.0f).translationX(z2).translationY(z3).alpha(1.0f).setStartDelay(this.P ? 0L : 150L).setDuration(150L).setInterpolator(c93.f).start();
-            return;
-        }
-        if (!this.W) {
-            animate().setListener(null).cancel();
-            setScaleX(1.0f);
-            setScaleY(1.0f);
-            animate().alpha(1.0f).setDuration(150L).start();
-        }
-        setTranslationX(z2);
-        setTranslationY(z3);
+        this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+        this.r.addUpdateListener(new tl(this, new AtomicBoolean(), vm2Var, (byte) 7));
+        this.r.start();
     }
 
-    public final void f() {
-        this.J = an.M(16.0f);
-        this.K = an.M(16.0f);
-        this.L = this.P ? an.M(60.0f) : an.M(16.0f);
-        this.M = an.M(this.P ? 100.0f : 16.0f) + this.a0;
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.f(true, z ? 1.0f : 0.0f);
+        }
+        invalidate();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        this.T = false;
-        if (this.Q) {
-            size = (int) (size * 0.23f);
-            size2 = (int) (size2 * 0.23f);
-            this.T = true;
-        } else if (!this.f0) {
-            setTranslationX(0.0f);
-            setTranslationY(0.0f);
-        }
-        qoe qoeVar = this.m0;
-        if (qoeVar != null) {
-            ((toe) qoeVar).b.h0.d(this.T, this.N);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        if (getMeasuredHeight() != this.f && getMeasuredWidth() != this.h) {
-            this.s.reset();
-            float measuredWidth = getMeasuredWidth();
-            float measuredHeight = getMeasuredHeight();
-            RectF rectF = this.w;
-            rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-            this.s.addRoundRect(rectF, an.M(4.0f), an.M(4.0f), Path.Direction.CW);
-            this.s.toggleInverseFillType();
-        }
-        this.f = getMeasuredHeight();
-        this.h = getMeasuredWidth();
-        f();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0023, code lost:
-    
-        if (r1 != 3) goto L62;
-     */
     @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ViewParent parent = getParent();
-        if (!this.Q || this.S || !this.V) {
-            return false;
-        }
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action == 2) {
-                    float x = (getX() + motionEvent.getX()) - this.a;
-                    float y = (getY() + motionEvent.getY()) - this.b;
-                    if (!this.e) {
-                        float f = (y * y) + (x * x);
-                        float f2 = this.r;
-                        if (f > f2 * f2) {
-                            if (parent != null) {
-                                parent.requestDisallowInterceptTouchEvent(true);
-                            }
-                            this.e = true;
-                            this.a = getX() + motionEvent.getX();
-                            this.b = getY() + motionEvent.getY();
-                            this.c = getTranslationX();
-                            this.d = getTranslationY();
-                            x = 0.0f;
-                            y = 0.0f;
-                        }
-                    }
-                    if (this.e) {
-                        setTranslationX(this.c + x);
-                        setTranslationY(this.d + y);
-                        return true;
-                    }
-                }
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.f != null) {
+            float e = this.e.e(this.d);
+            int intrinsicWidth = this.f.getIntrinsicWidth();
+            int intrinsicHeight = this.f.getIntrinsicHeight();
+            Rect rect = nm.Q;
+            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+            if (e <= 0.0f) {
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+            } else if (e < 1.0f) {
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, nm.M(16.0f) * e, Path.Direction.CW);
+                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+                canvas.restore();
             }
-            if (parent != null && this.Q && !this.S) {
-                parent.requestDisallowInterceptTouchEvent(false);
-                animate().setListener(null).cancel();
-                ViewPropertyAnimator startDelay = animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setStartDelay(0L);
-                if (this.l0 != null && !this.e && System.currentTimeMillis() - this.n0 < 200) {
-                    this.l0.onClick(this);
+            if (e > 0.0f) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
+                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, nm.M(16.0f) * e, this.b);
+                canvas.save();
+                Bitmap bitmap = this.h;
+                if (bitmap != null) {
+                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
                 }
-                int measuredWidth = ((View) getParent()).getMeasuredWidth();
-                int measuredHeight = ((View) getParent()).getMeasuredHeight();
-                float f3 = this.L;
-                float f4 = this.M;
-                if (this.n != null) {
-                    f3 += r5.getSystemWindowInsetTop();
-                    f4 += this.n.getSystemWindowInsetBottom();
-                }
-                float x2 = getX();
-                float f5 = this.J;
-                if (x2 < f5) {
-                    startDelay.translationX(f5);
-                } else if (getX() + getMeasuredWidth() > measuredWidth - this.K) {
-                    startDelay.translationX((measuredWidth - getMeasuredWidth()) - this.K);
-                }
-                if (getY() < f3) {
-                    startDelay.translationY(f3);
-                } else if (getY() + getMeasuredHeight() > measuredHeight - f4) {
-                    startDelay.translationY((measuredHeight - getMeasuredHeight()) - f4);
-                }
-                startDelay.setDuration(150L).setInterpolator(c93.f).start();
+                canvas.restore();
+                canvas.restore();
             }
-            this.e = false;
-            return true;
         }
-        if (this.Q && !this.S) {
-            this.n0 = System.currentTimeMillis();
-            this.a = getX() + motionEvent.getX();
-            this.b = getY() + motionEvent.getY();
-            animate().setListener(null).cancel();
-            animate().scaleY(1.05f).scaleX(1.05f).alpha(1.0f).setStartDelay(0L).start();
-        }
-        return true;
     }
 
-    public void setCornerRadius(float f) {
-        this.U = f;
-        invalidateOutline();
-    }
-
-    public void setDelegate(qoe qoeVar) {
-        this.m0 = qoeVar;
-    }
-
-    public void setInsets(WindowInsets windowInsets) {
-        this.n = windowInsets;
-    }
-
-    public void setIsActive(boolean z) {
-        this.V = z;
-    }
-
-    public void setOnTapListener(View.OnClickListener onClickListener) {
-        this.l0 = onClickListener;
-    }
-
-    public void setRelativePosition(roe roeVar) {
-        Object parent = getParent();
-        if (parent == null) {
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.h != null || this.n == 0) {
             return;
         }
-        float systemWindowInsetTop = this.n == null ? 0.0f : r1.getSystemWindowInsetTop() + this.L;
-        View view = (View) parent;
-        d(Math.min(1.0f, Math.max(0.0f, (roeVar.getTranslationX() - this.J) / (((view.getMeasuredWidth() - this.J) - this.K) - roeVar.getMeasuredWidth()))), Math.min(1.0f, Math.max(0.0f, (roeVar.getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - (this.n == null ? 0.0f : r3.getSystemWindowInsetBottom() + this.M)) - systemWindowInsetTop) - roeVar.getMeasuredHeight()))));
+        this.h = BitmapFactory.decodeResource(getResources(), this.n);
     }
 
-    public void setUiVisible(boolean z) {
-        if (getParent() == null) {
-            this.P = z;
-        } else {
-            this.P = z;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
         }
+    }
+
+    public void setDrawable(Drawable drawable) {
+        this.f = drawable;
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
+            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
+            this.h = createBitmap;
+            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
+            drawable.draw(new Canvas(this.h));
+        }
+        invalidate();
+    }
+
+    @Override // hp4
+    public void setInvert(float f) {
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(ro2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        }
+        this.b.setColor(ro2.f(f, -1, -16777216));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.d = z;
+        invalidate();
+    }
+
+    public void setDrawable(int i) {
+        this.f = getContext().getResources().getDrawable(i).mutate();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && i != 0) {
+            this.h = BitmapFactory.decodeResource(getResources(), i);
+        }
+        invalidate();
     }
 }

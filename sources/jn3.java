@@ -1,146 +1,122 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yp3 b;
+public final class jn3 extends FrameLayout {
+    public boolean a;
+    public final /* synthetic */ kn3 b;
 
-    public /* synthetic */ jn3(yp3 yp3Var, byte b) {
-        this.a = b;
-        this.b = yp3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jn3(kn3 kn3Var, Context context) {
+        super(context);
+        this.b = kn3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yp3 yp3Var = this.b;
-        switch (b) {
-            case 0:
-                yp3Var.fragmentView.dispatchTouchEvent(an.S());
-                break;
-            case 1:
-                yp3Var.presentFragment(new ThemeActivity(1));
-                break;
-            case 2:
-                yp3Var.getMessagesController().d5(yp3Var.E3(), false);
-                break;
-            case 3:
-                if (LaunchActivity.R() != null) {
-                    yp3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        kn3 kn3Var = this.b;
+        int size = kn3Var.Q.size();
+        int i5 = kn3Var.r;
+        boolean z = i5 == 0 && kn3Var.h == 0 && gj7.w1(kn3Var.J).W.f(2305843009213693953L) != null;
+        View view = (View) getParent();
+        int i6 = view instanceof sn0 ? ((sn0) view).i3 : 0;
+        boolean z2 = kn3Var.N;
+        int paddingTop = view.getPaddingTop();
+        int paddingBottom = view.getPaddingBottom();
+        int i7 = paddingTop - i6;
+        if (i5 == 1 && size == 1 && ((in3) kn3Var.Q.get(0)).a == 19) {
+            i3 = View.MeasureSpec.getSize(i2);
+            if (i3 == 0) {
+                i3 = view.getMeasuredHeight();
+            }
+            if (i3 == 0) {
+                i3 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
+            }
+            if (kn3Var.V.O) {
+                i3 += nm.M(81.0f);
+            }
+        } else {
+            if (size != 0 && (i7 != 0 || z)) {
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (size2 == 0) {
+                    size2 = view.getMeasuredHeight();
                 }
-                break;
-            case 4:
-                xp3[] xp3VarArr = yp3Var.i0;
-                if (xp3VarArr != null) {
-                    for (xp3 xp3Var : xp3VarArr) {
-                        xp3Var.a.requestLayout();
+                if (size2 == 0) {
+                    size2 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
+                }
+                int i8 = size2 - i6;
+                int M = nm.M(fna.l1 ? 76.0f : 70.0f);
+                int i9 = 0;
+                for (int i10 = 0; i10 < size; i10++) {
+                    int i11 = ((in3) kn3Var.Q.get(i10)).a;
+                    ArrayList arrayList = kn3Var.Q;
+                    if (i11 == 0) {
+                        if (((in3) arrayList.get(i10)).f && !z2) {
+                            i9 += nm.M(fna.l1 ? 86.0f : 91.0f);
+                        }
+                        i9 += M;
+                    } else {
+                        if (((in3) arrayList.get(i10)).a != 1) {
+                        }
+                        i9 += M;
                     }
                 }
-                yp3Var.w5();
-                View view = yp3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
+                int i12 = (size - 1) + i9;
+                ArrayList arrayList2 = kn3Var.d;
+                if (arrayList2 != null) {
+                    i12 = g59.v(52.0f, (kn3Var.d.size() - 1) + (nm.M(58.0f) * arrayList2.size()), i12);
                 }
-                break;
-            case 5:
-                fp3 fp3Var = yp3Var.G0;
-                if (fp3Var == null || !fp3Var.E0) {
-                    yp3Var.b0.r.getText().clear();
-                    an.x1(yp3Var.b0.r);
-                    yp3Var.b0.r.clearFocus();
-                    yp3Var.c0.b(false);
-                    break;
+                int i13 = z ? M + 1 : 0;
+                if (i12 < i8) {
+                    i3 = ((i8 - i12) + i13) - paddingBottom;
+                    if (i7 != 0) {
+                        i3 -= nm.m;
+                        if (!z2) {
+                            if (!kn3Var.W) {
+                                i3 -= a.getCurrentActionBarHeight();
+                                if (getParent() instanceof vm3) {
+                                    i4 = ((vm3) getParent()).D3;
+                                    i3 -= i4;
+                                }
+                            }
+                        }
+                        i3 -= i7;
+                    }
                 } else {
-                    fp3Var.R(false);
-                    break;
+                    int i14 = i12 - i8;
+                    if (i14 < i13) {
+                        i3 = (i13 - i14) - paddingBottom;
+                        if (i7 != 0) {
+                            i3 -= nm.m;
+                            if (!z2) {
+                                if (!kn3Var.W) {
+                                    i3 -= a.getCurrentActionBarHeight();
+                                    if (getParent() instanceof vm3) {
+                                        i4 = ((vm3) getParent()).D3;
+                                        i3 -= i4;
+                                    }
+                                }
+                            }
+                            i3 -= i7;
+                        }
+                    }
                 }
-            case 6:
-                if (yp3Var.W0 != 10) {
-                    yp3Var.I3(false);
-                }
-                if (!yp3Var.P || !yp3Var.C3().H()) {
-                    yp3Var.Z4(true, true);
-                    break;
-                } else {
-                    yp3Var.I0.h();
-                    break;
-                }
-                break;
-            case 7:
-                vd2 vd2Var = yp3Var.D1;
-                if (vd2Var != null) {
-                    vd2Var.d();
-                }
-                yp3Var.V2();
-                yp3Var.W2();
-                io3 io3Var = yp3Var.H1;
-                if (io3Var != null) {
-                    io3Var.setTranslationY(-yp3Var.w.d());
-                    break;
-                }
-                break;
-            case 8:
-                yp3Var.E4();
-                break;
-            case 9:
-                yp3Var.c4();
-                break;
-            case 10:
-                yp3Var.getNotificationCenter().k(24, new Object[0]);
-                break;
-            case 11:
-                yp3Var.p3();
-                break;
-            case 12:
-                yp3Var.y5();
-                break;
-            case 13:
-                yp3Var.Y3();
-                break;
-            case 14:
-                yp3Var.T3();
-                break;
-            case 15:
-                yp3Var.getMessagesController().C4(0L, "SETUP_LOGIN_EMAIL");
-                break;
-            case 16:
-                ls5 ls5Var = yp3Var.u0;
-                if (ls5Var != null) {
-                    ls5Var.f(true);
-                }
-                yp3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                break;
-            case 17:
-                yp3Var.i0[0].a.requestLayout();
-                qo3 qo3Var = yp3Var.K3;
-                h2e h2eVar = (qo3Var == null || !(qo3Var.getFragment() instanceof h2e)) ? null : (h2e) yp3Var.K3.getFragment();
-                if (h2eVar != null) {
-                    h2eVar.K0();
-                }
-                yp3Var.j3(false);
-                yp3Var.w5();
-                fp3 fp3Var2 = yp3Var.G0;
-                if (fp3Var2 != null) {
-                    fp3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 18:
-                yp3Var.G5();
-                break;
-            default:
-                p51.e();
-                yp3Var.presentFragment(new SessionsActivity(0));
-                break;
+            }
+            i3 = 0;
         }
+        int i15 = i3 >= 0 ? i3 : 0;
+        if (kn3Var.W) {
+            i15 += nm.M(1000.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i15, TLObject.FLAG_30));
     }
 }

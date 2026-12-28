@@ -10,9 +10,9 @@ import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public class AnimatedPhoneNumberEditText extends gs5 {
+public class AnimatedPhoneNumberEditText extends tm5 {
     public static final /* synthetic */ int f2 = 0;
     public final ArrayList T1;
     public final ArrayList U1;
@@ -20,12 +20,12 @@ public class AnimatedPhoneNumberEditText extends gs5 {
     public ObjectAnimator W1;
     public float X1;
     public String Y1;
-    public final so Z1;
+    public final fo Z1;
     public final ArrayList a2;
     public final ArrayList b2;
     public Boolean c2;
     public String d2;
-    public an7 e2;
+    public eg7 e2;
 
     public AnimatedPhoneNumberEditText(Context context) {
         super(context);
@@ -33,12 +33,12 @@ public class AnimatedPhoneNumberEditText extends gs5 {
         this.U1 = new ArrayList();
         this.V1 = new TextPaint(1);
         this.Y1 = "";
-        this.Z1 = new so(this, (byte) 0);
+        this.Z1 = new fo(this, (byte) 0);
         this.a2 = new ArrayList();
         this.b2 = new ArrayList();
     }
 
-    @Override // gs5
+    @Override // tm5
     public final void B(int i) {
         ArrayList arrayList = this.a2;
         if (i < arrayList.size()) {
@@ -54,7 +54,7 @@ public class AnimatedPhoneNumberEditText extends gs5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((a8b) obj).d();
+            ((xxa) obj).d();
         }
         if (z) {
             return;
@@ -62,7 +62,7 @@ public class AnimatedPhoneNumberEditText extends gs5 {
         super.setHintText(str);
     }
 
-    @Override // gs5
+    @Override // tm5
     public String getHintText() {
         return this.d2;
     }
@@ -71,7 +71,7 @@ public class AnimatedPhoneNumberEditText extends gs5 {
         return this.X1;
     }
 
-    @Override // gs5
+    @Override // tm5
     public void setHintText(String str) {
         boolean isEmpty;
         float f;
@@ -87,7 +87,7 @@ public class AnimatedPhoneNumberEditText extends gs5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((a8b) obj).d();
+                ((xxa) obj).d();
             }
             arrayList2.clear();
             this.c2 = Boolean.valueOf(z);
@@ -105,7 +105,7 @@ public class AnimatedPhoneNumberEditText extends gs5 {
         }
         if (isEmpty) {
             int length = str2.length();
-            an7 an7Var = new an7((Object) this, z, (Object) str, (byte) 5);
+            eg7 eg7Var = new eg7((Object) this, z, (Object) str, (byte) 5);
             Runnable runnable = this.e2;
             if (runnable != null) {
                 removeCallbacks(runnable);
@@ -118,21 +118,21 @@ public class AnimatedPhoneNumberEditText extends gs5 {
                     f = 0.0f;
                     f3 = 1.0f;
                 }
-                a8b a8bVar = new a8b(Integer.valueOf(i2), this.Z1);
+                xxa xxaVar = new xxa(Integer.valueOf(i2), this.Z1);
                 float f4 = f3 * 100.0f;
-                b8b b8bVar = new b8b(f4);
-                b8bVar.b(500.0f);
-                b8bVar.a(1.0f);
-                b8bVar.i = f4;
-                a8bVar.m = b8bVar;
-                a8bVar.b = 100.0f * f;
-                a8bVar.c = true;
-                arrayList2.add(a8bVar);
+                yxa yxaVar = new yxa(f4);
+                yxaVar.b(500.0f);
+                yxaVar.a(1.0f);
+                yxaVar.i = f4;
+                xxaVar.m = yxaVar;
+                xxaVar.b = 100.0f * f;
+                xxaVar.c = true;
+                arrayList2.add(xxaVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new b1(a8bVar, (byte) 20), i2 * 5);
+                postDelayed(new b1(xxaVar, (byte) 20), i2 * 5);
             }
-            this.e2 = an7Var;
-            postDelayed(an7Var, (length * 5) + 150);
+            this.e2 = eg7Var;
+            postDelayed(eg7Var, (length * 5) + 150);
         }
     }
 
@@ -192,13 +192,13 @@ public class AnimatedPhoneNumberEditText extends gs5 {
         invalidate();
     }
 
-    @Override // r04, android.widget.TextView
+    @Override // rx3, android.widget.TextView
     public void setTextColor(int i) {
         super.setTextColor(i);
         this.V1.setColor(i);
     }
 
-    @Override // gs5, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
+    @Override // tm5, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
     public final void setTextSize(int i, float f) {
         super.setTextSize(i, f);
         this.V1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));

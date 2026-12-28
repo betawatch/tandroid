@@ -2,31 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class l8c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public TLRPC.Peer peer;
-    public double rating;
+public final class l8c extends j8c {
+    public e6c id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "topPeer";
+        return "inputStickeredMediaPhoto";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.rating = inputSerializedData.readDouble(z);
+        this.id = e6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-305282981);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeDouble(this.rating);
+        outputSerializedData.writeInt32(1251549527);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

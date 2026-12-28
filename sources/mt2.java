@@ -1,63 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mt2 implements xfe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pt2 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class mt2 extends z28 implements Serializable {
+    public final Comparator[] a;
 
-    public /* synthetic */ mt2(pt2 pt2Var, byte b) {
-        this.a = b;
-        this.b = pt2Var;
+    public mt2(w61 w61Var, w61 w61Var2) {
+        this.a = new Comparator[]{w61Var, w61Var2};
     }
 
-    @Override // xfe
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        pt2 pt2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                pt2Var.q.dismiss();
-                pt2Var.q = null;
-                pt2Var.r = 0;
-                if (tL_error == null) {
-                    ot2 ot2Var = pt2Var.h;
-                    if (ot2Var != null) {
-                        ot2Var.close();
-                        break;
-                    }
-                } else {
-                    pt2Var.c.g0(tL_error, false);
-                    break;
-                }
-                break;
-            case 1:
-                rhc rhcVar = (rhc) obj;
-                pt2Var.m = false;
-                if (rhcVar != null) {
-                    pt2Var.j.addAll(rhcVar.requests);
-                    String str = rhcVar.next_offset;
-                    pt2Var.k = str;
-                    pt2Var.l = rhcVar.total_count;
-                    pt2Var.n = str == null;
-                    pt2Var.a();
-                    ot2 ot2Var2 = pt2Var.h;
-                    if (ot2Var2 != null) {
-                        ot2Var2.T();
-                        break;
-                    }
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    pt2Var.c.g0(tL_error2, false);
-                    break;
-                }
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof mt2) {
+            return Arrays.equals(this.a, ((mt2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

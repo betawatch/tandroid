@@ -1,41 +1,36 @@
 // default package
 
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nd2 implements dn9 {
-    public final /* synthetic */ od2 a;
+public final class nd2 {
+    public int g;
+    public StaticLayout h;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final PointF i = new PointF(Float.NaN, Float.NaN);
+    public final Matrix j = new Matrix();
+    public final float[] k = new float[2];
 
-    public nd2(od2 od2Var) {
-        this.a = od2Var;
-    }
-
-    @Override // dn9
-    public final void e(int i, View view) {
-        uec uecVar;
-        od2 od2Var = this.a;
-        pd2 pd2Var = od2Var.l3;
-        if (!(view instanceof ph1) || (uecVar = ((ph1) view).w) == null) {
-            return;
+    public final void a(Canvas canvas) {
+        PointF pointF = this.i;
+        if (Float.isNaN(pointF.x)) {
+            Matrix matrix = this.j;
+            canvas.getMatrix(matrix);
+            float[] fArr = this.k;
+            fArr[1] = 0.0f;
+            fArr[0] = 0.0f;
+            matrix.mapPoints(fArr);
+            pointF.set(fArr[0], fArr[1]);
         }
-        if (uecVar.editable) {
-            if (pd2Var.fragmentView instanceof ScrollView) {
-                pd2Var.a.smoothScrollTo(0, pd2Var.H.getTop() - an.M(128.0f));
-            }
-            pd2Var.b.requestFocus();
-            an.J3(pd2Var.b);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pd2Var.getResourceProvider(), od2Var.getContext());
-        String M0 = oo6.M0(uecVar.active ? 2131743113 : 2131743120, null);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.V = M0;
-        dfVar.X = oo6.M0(uecVar.active ? 2131743112 : 2131743119, null);
-        alertDialog$Builder.j(oo6.M0(uecVar.active ? 2131748967 : 2131744909, null), new dg((Object) this, (Object) uecVar, (Object) view, (byte) 27));
-        alertDialog$Builder.g(oo6.M0(2131752532, null), new tz1((byte) 12));
-        alertDialog$Builder.o();
     }
 }

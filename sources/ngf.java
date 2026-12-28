@@ -1,106 +1,142 @@
 // default package
 
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.GlUtil;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ngf extends xnf {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ gq9 s;
+public final /* synthetic */ class ngf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qgf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ngf(gq9 gq9Var) {
-        super(gq9Var, true);
-        this.r = (byte) 4;
-        this.s = gq9Var;
+    public /* synthetic */ ngf(qgf qgfVar, byte b) {
+        this.a = b;
+        this.b = qgfVar;
     }
 
-    @Override // xnf
-    public final void n() {
-        byte b = this.r;
-        gq9 gq9Var = this.s;
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        qgf qgfVar = this.b;
         switch (b) {
             case 0:
-                kjf kjfVar = gq9Var.c;
-                rjf o = o();
-                kjfVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = kjfVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "GET_STATUS");
-                    xc7 xc7Var = kjfVar.f;
-                    if (xc7Var != null) {
-                        jSONObject.put("mediaSessionId", xc7Var.b);
+                synchronized (qgfVar.y) {
+                    VideoFrame videoFrame = qgfVar.H;
+                    if (videoFrame == null) {
+                        return;
                     }
-                } catch (JSONException unused) {
+                    qgfVar.H = null;
+                    mgf mgfVar = qgfVar.r;
+                    if (mgfVar == null || !mgfVar.hasSurface()) {
+                        qgfVar.c("Dropping frame - No surface");
+                        return;
+                    }
+                    synchronized (qgfVar.f) {
+                        long j = qgfVar.n;
+                        if (j != Long.MAX_VALUE) {
+                            if (j > 0) {
+                                long nanoTime = System.nanoTime();
+                                long j2 = qgfVar.h;
+                                if (nanoTime >= j2) {
+                                    long j3 = j2 + qgfVar.n;
+                                    qgfVar.h = j3;
+                                    qgfVar.h = Math.max(j3, nanoTime);
+                                }
+                            }
+                            z = true;
+                        }
+                        z = false;
+                    }
+                    System.nanoTime();
+                    boolean z2 = Math.abs(qgfVar.L) == 90 || Math.abs(qgfVar.L) == 270;
+                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
+                    synchronized (qgfVar.I) {
+                        f = qgfVar.J;
+                        if (f == 0.0f) {
+                            f = rotatedHeight;
+                        }
+                    }
+                    if (rotatedHeight > f) {
+                        f3 = f / rotatedHeight;
+                        f2 = 1.0f;
+                    } else {
+                        f2 = rotatedHeight / f;
+                        f3 = 1.0f;
+                    }
+                    qgfVar.x.reset();
+                    qgfVar.x.preTranslate(0.5f, 0.5f);
+                    qgfVar.x.preRotate(qgfVar.L);
+                    qgfVar.x.preScale(qgfVar.K ? -1.0f : 1.0f, 1.0f);
+                    qgfVar.x.preScale(f3, f2);
+                    qgfVar.x.preTranslate(-0.5f, -0.5f);
+                    if (z) {
+                        try {
+                            try {
+                                qgfVar.s.a(videoFrame, qgfVar.w, qgfVar.x, qgfVar.r.surfaceWidth(), qgfVar.r.surfaceHeight(), z2, false);
+                                mgf mgfVar2 = qgfVar.r;
+                                EGLSurface eGLSurface2 = mgfVar2.e;
+                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                                    mgfVar2.c(eGLSurface2);
+                                    qgfVar.s.a(videoFrame, qgfVar.w, qgfVar.x, qgfVar.r.surfaceWidth(), qgfVar.r.surfaceHeight(), z2, true);
+                                    qgfVar.r.e(true);
+                                    qgfVar.r.makeCurrent();
+                                }
+                                System.nanoTime();
+                                qgfVar.r.e(false);
+                                if (!qgfVar.a) {
+                                    qgfVar.a = true;
+                                    nm.h3(new ghb((cie) qgfVar, (byte) 18));
+                                }
+                            } catch (GlUtil.GlOutOfMemoryException e) {
+                                Logging.e("VoIPEglRenderer", qgfVar.b + "Error while drawing frame", e);
+                                qgfVar.w.d();
+                                pjf pjfVar = qgfVar.s;
+                                ojf ojfVar = pjfVar.d;
+                                ojfVar.a = null;
+                                int[] iArr = ojfVar.b;
+                                if (iArr != null) {
+                                    GLES20.glDeleteTextures(3, iArr, 0);
+                                    ojfVar.b = null;
+                                }
+                                pjfVar.e = null;
+                                qgfVar.M.release();
+                            }
+                        } finally {
+                            videoFrame.release();
+                        }
+                    }
+                    qgfVar.d(z);
+                    return;
                 }
-                kjfVar.n(l, jSONObject.toString());
-                kjfVar.p.a(l, o);
-                break;
-            case 1:
-                gq9Var.c.a(o(), -1, null);
-                break;
-            case 2:
-                gq9Var.c.a(o(), 1, null);
-                break;
-            case 3:
-                gq9Var.c.a(o(), 0, 2);
-                break;
-            case 4:
-                kjf kjfVar2 = gq9Var.c;
-                rjf o2 = o();
-                kjfVar2.getClass();
-                JSONObject jSONObject2 = new JSONObject();
-                long l2 = kjfVar2.l();
-                try {
-                    jSONObject2.put("requestId", l2);
-                    jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEM_IDS");
-                    jSONObject2.put("mediaSessionId", kjfVar2.p());
-                } catch (JSONException unused2) {
-                }
-                kjfVar2.n(l2, jSONObject2.toString());
-                kjfVar2.r.a(l2, o2);
-                break;
-            case 5:
-                kjf kjfVar3 = gq9Var.c;
-                rjf o3 = o();
-                kjfVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = kjfVar3.l();
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "PAUSE");
-                    jSONObject3.put("mediaSessionId", kjfVar3.p());
-                } catch (JSONException unused3) {
-                }
-                kjfVar3.n(l3, jSONObject3.toString());
-                kjfVar3.k.a(l3, o3);
-                break;
             default:
-                kjf kjfVar4 = gq9Var.c;
-                rjf o4 = o();
-                kjfVar4.getClass();
-                JSONObject jSONObject4 = new JSONObject();
-                long l4 = kjfVar4.l();
-                try {
-                    jSONObject4.put("requestId", l4);
-                    jSONObject4.put(TeXSymbolParser.TYPE_ATTR, "PLAY");
-                    jSONObject4.put("mediaSessionId", kjfVar4.p());
-                } catch (JSONException unused4) {
+                mgf mgfVar3 = qgfVar.r;
+                if (mgfVar3 != null && mgfVar3.hasSurface()) {
+                    qgfVar.c("clearSurface");
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glClear(TLObject.FLAG_14);
+                    qgfVar.r.e(false);
                 }
-                kjfVar4.n(l4, jSONObject4.toString());
-                kjfVar4.l.a(l4, o4);
-                break;
+                mgf mgfVar4 = qgfVar.r;
+                if (mgfVar4 == null || (eGLSurface = mgfVar4.e) == EGL14.EGL_NO_SURFACE) {
+                    return;
+                }
+                mgfVar4.c(eGLSurface);
+                qgfVar.c("clearSurface in background");
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+                qgfVar.r.e(true);
+                qgfVar.r.makeCurrent();
+                return;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ngf(gq9 gq9Var, byte b) {
-        super(gq9Var, false);
-        this.r = b;
-        this.s = gq9Var;
     }
 }

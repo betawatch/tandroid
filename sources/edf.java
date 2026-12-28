@@ -1,55 +1,47 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.common.api.GoogleApiActivity;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class edf implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Intent b;
-    public final /* synthetic */ Object c;
+public final class edf {
+    public static final edf d = new edf(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-    public /* synthetic */ edf(Intent intent, Object obj, byte b) {
-        this.a = b;
-        this.b = intent;
-        this.c = obj;
+    static {
+        String str = t7f.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.c;
-        Intent intent = this.b;
-        switch (b) {
-            case 0:
-                if (intent != null) {
-                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
-                    break;
-                }
-                break;
-            default:
-                if (intent != null) {
-                    ((bg6) obj).startActivityForResult(intent, 2);
-                    break;
-                }
-                break;
+    public edf(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        try {
-            try {
-                a();
-            } catch (ActivityNotFoundException e) {
-                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+        if (obj instanceof edf) {
+            edf edfVar = (edf) obj;
+            if (this.a == edfVar.a && this.b == edfVar.b && this.c == edfVar.c) {
+                return true;
             }
-        } finally {
-            dialogInterface.dismiss();
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((yv7.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public edf(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

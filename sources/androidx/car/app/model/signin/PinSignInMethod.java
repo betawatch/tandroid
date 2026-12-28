@@ -3,9 +3,9 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class PinSignInMethod implements q2b {
+public final class PinSignInMethod implements rsa {
     private static final int MAX_PIN_LENGTH = 12;
     private final CarText mPinCode;
 
@@ -13,13 +13,13 @@ public final class PinSignInMethod implements q2b {
         Objects.requireNonNull(charSequence);
         int length = charSequence.length();
         if (length == 0) {
-            no6.j("PIN must not be empty");
+            ji6.l("PIN must not be empty");
             throw null;
         }
         if (length <= 12) {
             this.mPinCode = CarText.create(charSequence);
         } else {
-            no6.j("PIN must not be longer than 12 characters");
+            ji6.l("PIN must not be longer than 12 characters");
             throw null;
         }
     }

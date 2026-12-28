@@ -1,46 +1,39 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vgb extends ss8 {
-    public final /* synthetic */ vg0 a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vgb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zgb b;
 
-    public vgb(vg0 vg0Var, LinearLayout linearLayout, long j) {
-        this.a = vg0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public /* synthetic */ vgb(zgb zgbVar, byte b) {
+        this.a = b;
+        this.b = zgbVar;
     }
 
-    @Override // ss8, ys8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // ss8, ys8
-    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        vg0 vg0Var = this.a;
-        ImageReceiver imageReceiver = vg0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        vg0Var.getLocationInWindow(iArr);
-        zs8 zs8Var = new zs8();
-        zs8Var.b = iArr[0];
-        zs8Var.c = iArr[1];
-        zs8Var.d = this.b;
-        zs8Var.m = null;
-        zs8Var.a = imageReceiver;
-        if (z) {
-            zs8Var.e = imageReceiver.o();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zgb zgbVar = this.b;
+        switch (b) {
+            case 0:
+                r0e r0eVar = new r0e();
+                r0eVar.message = zgbVar.S1.d.getText().toString();
+                zgbVar.c2 = ConnectionsManager.getInstance(zgbVar.a).sendRequest(r0eVar, new kpa(zgbVar, (byte) 11));
+                break;
+            case 1:
+                zgbVar.Y0();
+                break;
+            default:
+                px3 px3Var = zgbVar.S1;
+                if (zgbVar.isShowing()) {
+                    px3Var.d.requestFocus();
+                    nm.J3(px3Var.d);
+                    break;
+                }
+                break;
         }
-        zs8Var.h = imageReceiver.y();
-        zs8Var.f = this.c;
-        zs8Var.j = 0;
-        zs8Var.i = 0;
-        return zs8Var;
     }
 }

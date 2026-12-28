@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-final class zzf extends uyb implements j15 {
+final class zzf extends dob implements kx4 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzg zzc;
@@ -10,23 +10,23 @@ final class zzf extends uyb implements j15 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzf(long j, zzg zzgVar, String str, o13 o13Var) {
-        super(2, o13Var);
+    public zzf(long j, zzg zzgVar, String str, uy2 uy2Var) {
+        super(2, uy2Var);
         this.zzb = j;
         this.zzc = zzgVar;
         this.zzd = str;
     }
 
-    @Override // hi0
-    public final o13 create(Object obj, o13 o13Var) {
-        zzf zzfVar = new zzf(this.zzb, this.zzc, this.zzd, o13Var);
+    @Override // oh0
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        zzf zzfVar = new zzf(this.zzb, this.zzc, this.zzd, uy2Var);
         zzfVar.zze = obj;
         return zzfVar;
     }
 
-    @Override // j15
+    @Override // kx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzf) create((zzgr) obj, (o13) obj2)).invokeSuspend(fce.a);
+        return ((zzf) create((zzgr) obj, (uy2) obj2)).invokeSuspend(j4f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x002f, code lost:
@@ -37,33 +37,33 @@ final class zzf extends uyb implements j15 {
     
         return r6;
      */
-    @Override // hi0
+    @Override // oh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         Object a;
         int i = this.zza;
-        k23 k23Var = k23.a;
+        qz2 qz2Var = qz2.a;
         try {
             if (i == 0) {
-                c4h.b(obj);
+                gwh.b(obj);
                 zzgr zzgrVar = (zzgr) this.zze;
                 long j = this.zzb;
                 zze zzeVar = new zze(zzgrVar, this.zzc, this.zzd, null);
                 this.zza = 1;
-                a = y7h.a(j, zzeVar, this);
+                a = i0i.a(j, zzeVar, this);
             } else {
                 if (i != 1) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    c4h.b(obj);
+                    gwh.b(obj);
                     throw zzcgVar;
                 }
-                c4h.b(obj);
+                gwh.b(obj);
                 a = obj;
             }
-            Object obj2 = ((qu9) a).a;
-            c4h.b(obj2);
+            Object obj2 = ((jm9) a).a;
+            gwh.b(obj2);
             return (zzxx) obj2;
         } catch (Exception e) {
             zzcg zza = zzh.zza(e, new zzcg(zzce.zzb, zzcd.zzaa, e.getMessage(), null, 8, null));
@@ -72,7 +72,7 @@ final class zzf extends uyb implements j15 {
             long j2 = this.zzb;
             this.zze = zza;
             this.zza = 2;
-            if (zzgVar.zze(str, j2, e, this) != k23Var) {
+            if (zzgVar.zze(str, j2, e, this) != qz2Var) {
                 throw zza;
             }
         }

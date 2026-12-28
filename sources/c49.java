@@ -1,42 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class c49 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ dpe c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class c49 {
+    public static final tl9 a = new tl9();
+    public static final Object b = new Object();
+    public static k1i c = null;
 
-    public c49(dpe dpeVar) {
-        this.c = dpeVar;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        return Build.VERSION.SDK_INT >= 33 ? a49.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
+    public static k1i b() {
+        k1i k1iVar = new k1i((byte) 25);
+        c = k1iVar;
+        a.k(k1iVar);
+        return c;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > an.d1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            gv gvVar = new gv(this, x, (byte) 4);
-            dpe dpeVar = this.c;
-            ValueAnimator valueAnimator = dpeVar.b0;
-            if (valueAnimator != null) {
-                this.b = true;
-                an.i3(gvVar, (valueAnimator.getDuration() - dpeVar.b0.getCurrentPlayTime()) + 50);
-            } else {
-                gvVar.run();
+    public static void c(Context context, boolean z) {
+        b49 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28 || i2 == 30) {
+                    b();
+                    return;
+                }
+                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                long length = file.length();
+                int i3 = 0;
+                boolean z2 = file.exists() && length > 0;
+                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                long length2 = file2.length();
+                boolean z3 = file2.exists() && length2 > 0;
+                try {
+                    long a3 = a(context);
+                    File file3 = new File(context.getFilesDir(), "profileInstalled");
+                    if (file3.exists()) {
+                        try {
+                            a2 = b49.a(file3);
+                        } catch (IOException unused) {
+                            b();
+                            return;
+                        }
+                    } else {
+                        a2 = null;
+                    }
+                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                        i3 = i;
+                    } else if (z2) {
+                        i3 = 1;
+                    } else if (z3) {
+                        i3 = 2;
+                    }
+                    if (z && z3 && i3 != 1) {
+                        i3 = 2;
+                    }
+                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                        i3 = 3;
+                    }
+                    b49 b49Var = new b49(1, i3, a3, length2);
+                    if (a2 == null || !a2.equals(b49Var)) {
+                        try {
+                            b49Var.b(file3);
+                        } catch (IOException unused2) {
+                        }
+                    }
+                    b();
+                } catch (PackageManager.NameNotFoundException unused3) {
+                    b();
+                }
             }
         }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

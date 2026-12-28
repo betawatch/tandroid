@@ -1,20 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class h31 extends o31 {
-    @Override // o31
-    public final int b() {
-        return -30208;
+public final class h31 extends Dialog {
+    public final g31 a;
+    public final WindowManager.LayoutParams b;
+
+    public h31(Context context, o00 o00Var) {
+        super(context);
+        nm.T(getWindow());
+        g31 g31Var = new g31(this, context);
+        this.a = g31Var;
+        setContentView(g31Var, new ViewGroup.LayoutParams(-1, -1));
+        ag0 ag0Var = new ag0(this, (byte) 20);
+        WeakHashMap weakHashMap = fef.a;
+        xdf.i(g31Var, ag0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            g31Var.setSystemUiVisibility(1792);
+        } else {
+            g31Var.setSystemUiVisibility(1280);
+        }
+        g31Var.setTag(R.id.bulletin_delegate_tag, new tz(o00Var, (byte) 4));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(R.style.DialogNoAnimation);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
+            }
+            window.setAttributes(attributes);
+            nm.n3(this, nm.B(aje.v0(null, aje.U6, false)) > 0.721f);
+        } catch (Exception unused) {
+        }
     }
 
-    @Override // o31
-    public final float c() {
-        return 0.25f;
+    public static g31 a(Context context) {
+        return new h31(context, null).a;
     }
 
-    @Override // o31
-    public final float i() {
-        return 0.25f;
+    @Override // android.app.Dialog
+    public final void show() {
+        if (nm.O1(getContext())) {
+            super.show();
+        }
     }
 }

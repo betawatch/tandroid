@@ -1,39 +1,63 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class oo2 extends no2 {
-    public SpannableStringBuilder c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class oo2 extends LinearLayout {
+    public final mo2 a;
+    public final mo2 b;
+    public final mo2 c;
+    public final EditTextBoldCursor d;
+    public boolean e;
+    public final /* synthetic */ po2 f;
 
-    @Override // no2, android.text.SpannableString, android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanEnd(obj) : spannableStringBuilder.getSpanEnd(obj);
-    }
-
-    @Override // no2, android.text.SpannableString, android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanFlags(obj) : spannableStringBuilder.getSpanFlags(obj);
-    }
-
-    @Override // no2, android.text.SpannableString, android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanStart(obj) : spannableStringBuilder.getSpanStart(obj);
-    }
-
-    @Override // no2, android.text.SpannableString, android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpans(i, i2, cls) : spannableStringBuilder.getSpans(i, i2, cls);
-    }
-
-    @Override // no2, android.text.SpannableString, android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.nextSpanTransition(i, i2, cls) : spannableStringBuilder.nextSpanTransition(i, i2, cls);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo2(po2 po2Var, Context context) {
+        super(context);
+        this.f = po2Var;
+        setOrientation(1);
+        setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
+        mo2 mo2Var = new mo2(po2Var, context);
+        this.a = mo2Var;
+        mo2Var.a(0);
+        addView(mo2Var, nqh.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        mo2 mo2Var2 = new mo2(po2Var, context);
+        this.b = mo2Var2;
+        mo2Var2.a(1);
+        addView(mo2Var2, nqh.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        mo2 mo2Var3 = new mo2(po2Var, context);
+        this.c = mo2Var3;
+        mo2Var3.a(2);
+        addView(mo2Var3, nqh.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(21);
+        addView(linearLayout, nqh.c(64.0f, -1));
+        TextView textView = new TextView(context);
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(ki6.M0(2131747230, null).toUpperCase());
+        textView.setTypeface(nm.o());
+        linearLayout.addView(textView, nqh.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.d = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(aje.Z(nm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(ki6.M0(2131751277, null), 6);
+        editTextBoldCursor.setTypeface(nm.o());
+        editTextBoldCursor.addTextChangedListener(new no2(this));
+        byte b = 3;
+        editTextBoldCursor.setOnFocusChangeListener(new lu0(this, b));
+        editTextBoldCursor.setOnEditorActionListener(new xi(b));
+        linearLayout.addView(editTextBoldCursor, nqh.o(72, 36));
     }
 }

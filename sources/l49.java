@@ -1,92 +1,94 @@
 // default package
 
 import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.Button;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class l49 {
-    public final Context a;
-    public final pzb b;
-    public final int c;
-    public final pzb d;
-    public final pzb e;
-    public boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class l49 extends Button {
+    public final RectF a;
+    public final Paint b;
+    public boolean c;
+    public float d;
+    public long e;
+    public int f;
 
-    public l49(Context context, kge kgeVar) {
-        context.getClass();
-        kgeVar.getClass();
-        this.a = context;
-        final byte b = 0;
-        this.b = new pzb(new t05(this) { // from class: k49
-            public final /* synthetic */ l49 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // t05
-            public final Object invoke() {
-                byte b2 = b;
-                l49 l49Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return ((n49) l49Var.e.getValue()).a;
-                    default:
-                        return t4.f(l49Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new pzb(new qu2(kgeVar, (byte) 2));
-        final byte b2 = 1;
-        this.e = new pzb(new t05(this) { // from class: k49
-            public final /* synthetic */ l49 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // t05
-            public final Object invoke() {
-                byte b22 = b2;
-                l49 l49Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return ((n49) l49Var.e.getValue()).a;
-                    default:
-                        return t4.f(l49Var.a);
-                }
-            }
-        });
+    public l49(Context context) {
+        super(context);
+        setAllCaps(false);
+        setTextSize(1, 14.0f);
+        setTypeface(nm.o());
+        setOutlineProvider(null);
+        t1i.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        int M = nm.M(60.0f);
+        setMinWidth(M);
+        setMinimumWidth(M);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(2.0f));
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = System.currentTimeMillis();
+            invalidate();
+        }
     }
 
-    public final Map b(Map map) {
-        pzb pzbVar = this.d;
-        if (map == null) {
-            Map singletonMap = Collections.singletonMap(a(), new j49(Process.myPid(), (String) pzbVar.getValue()));
-            singletonMap.getClass();
-            return singletonMap;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c || this.d != 0.0f) {
+            int measuredWidth = getMeasuredWidth() - nm.M(11.0f);
+            float f = measuredWidth;
+            float M = nm.M(3.0f);
+            float M2 = nm.M(8.0f) + measuredWidth;
+            float M3 = nm.M(11.0f);
+            RectF rectF = this.a;
+            rectF.set(f, M, M2, M3);
+            int min = Math.min(yv7.d4, (int) (this.d * 255.0f));
+            Paint paint = this.b;
+            paint.setAlpha(min);
+            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
+                long j = currentTimeMillis - this.e;
+                int i = (int) (this.f + ((360 * j) / 2000.0f));
+                this.f = i - ((i / 360) * 360);
+                boolean z = this.c;
+                float f2 = this.d;
+                if (z) {
+                    if (f2 < 1.0f) {
+                        float f3 = (j / 200.0f) + f2;
+                        this.d = f3;
+                        if (f3 > 1.0f) {
+                            this.d = 1.0f;
+                        }
+                    }
+                } else if (f2 > 0.0f) {
+                    float f4 = f2 - (j / 200.0f);
+                    this.d = f4;
+                    if (f4 < 0.0f) {
+                        this.d = 0.0f;
+                    }
+                }
+            }
+            this.e = currentTimeMillis;
+            postInvalidateOnAnimation();
         }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-        linkedHashMap.put(a(), new j49(Process.myPid(), (String) pzbVar.getValue()));
-        int size = linkedHashMap.size();
-        if (size == 0) {
-            return s94.a;
-        }
-        if (size != 1) {
-            return new LinkedHashMap(linkedHashMap);
-        }
-        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
-        singletonMap2.getClass();
-        return singletonMap2;
+    }
+
+    public void setProgressColor(int i) {
+        this.b.setColor(i);
     }
 }

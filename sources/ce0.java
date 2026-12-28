@@ -1,102 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ce0 extends pn9 {
-    public final ArrayList i3;
-    public final int j3;
-    public int k3;
-    public final jt l3;
-    public be0 m3;
-    public final /* synthetic */ ge0 n3;
+public final /* synthetic */ class ce0 implements ov2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ce0(ge0 ge0Var, Activity activity) {
-        super(activity, null);
-        byte b;
-        byte b2;
-        this.n3 = ge0Var;
-        this.i3 = new ArrayList();
-        this.j3 = q28.d3;
-        this.k3 = -1;
-        vh6 vh6Var = new vh6();
-        vh6Var.i1(0);
-        setLayoutManager(vh6Var);
-        int i = 0;
-        while (true) {
-            b = 7;
-            b2 = 1;
-            if (i >= 7) {
-                break;
-            }
-            be0 be0Var = new be0();
-            int i2 = this.j3;
-            this.j3 = i2 + 1;
-            be0Var.a = i2;
-            int[] iArr = ge0.i0[i];
-            be0Var.c = iArr[0];
-            be0Var.d = iArr[1];
-            be0Var.e = iArr[2];
-            be0Var.f = iArr[3];
-            this.i3.add(be0Var);
-            i++;
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            be0 be0Var2 = new be0();
-            int i4 = this.j3;
-            this.j3 = i4 + 1;
-            be0Var2.a = i4;
-            int[] iArr2 = ge0.j0[i3];
-            be0Var2.c = iArr2[0];
-            be0Var2.d = iArr2[1];
-            be0Var2.e = 0;
-            be0Var2.f = 0;
-            be0Var2.b = true;
-            this.i3.add(be0Var2);
-        }
-        setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        setClipToPadding(false);
-        this.j1 = true;
-        setOnItemClickListener(new t(this, b));
-        jt jtVar = new jt(this, b2);
-        this.l3 = jtVar;
-        setAdapter(jtVar);
-        setOverScrollMode(1);
+    public /* synthetic */ ce0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void I1(be0 be0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.i3;
-            if (i >= arrayList.size()) {
-                this.m3 = be0Var;
-                this.k3 = 1;
+    @Override // ov2
+    public final void accept(Object obj) {
+        boolean z;
+        byte b = this.a;
+        byte b2 = 0;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                de0 de0Var = (de0) obj3;
+                zd0 zd0Var = (zd0) obj2;
+                ee0[] ee0VarArr = zd0Var.i;
+                yd0 yd0Var = zd0Var.j;
+                if (!de0Var.I) {
+                    if (!(obj instanceof rzc)) {
+                        if (obj instanceof vub) {
+                            de0Var.a(zd0.a((tub) yd0Var.c, (vub) obj, ee0VarArr));
+                            break;
+                        }
+                    } else {
+                        de0Var.a(zd0.c((qzc) yd0Var.c, (rzc) obj, ee0VarArr));
+                        break;
+                    }
+                }
                 break;
-            } else {
-                if (((be0) arrayList.get(i)).equals(be0Var)) {
-                    this.k3 = ((be0) arrayList.get(i)).a;
+            case 1:
+                d8f d8fVar = (d8f) obj2;
+                if (((fk0) obj3).a == 0) {
+                    nm.h3(new gp0(d8fVar, b2));
                     break;
                 }
-                i++;
-            }
+                break;
+            case 2:
+                rp0 rp0Var = (rp0) obj2;
+                if (((fk0) obj3).a == 0) {
+                    nm.h3(new qz(rp0Var, (byte) 19));
+                    break;
+                }
+                break;
+            case 3:
+                ((bjb) obj3).p0((nf8) obj2, (Integer) obj);
+                break;
+            case 4:
+                a15 a15Var = (a15) obj2;
+                int i = ((fk0) obj3).a;
+                z = i == 0;
+                nm.h3(new dy6((Object) a15Var, z, (Object) (z ? null : ck0.i(i)), (byte) 28));
+                break;
+            default:
+                jg2 jg2Var = (jg2) obj2;
+                int i2 = ((fk0) obj3).a;
+                z = i2 == 0;
+                nm.h3(new dy6((Object) jg2Var, z, (Object) (z ? null : ck0.i(i2)), (byte) 29));
+                break;
         }
-        this.l3.f();
-    }
-
-    @Override // pn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.l3.b();
-        ge0 ge0Var = this.n3;
-        ge0Var.S = size;
-        if (size < an.M(39.0f)) {
-            ge0Var.S = an.M(39.0f);
-        } else if (ge0Var.S > an.M(150.0f)) {
-            ge0Var.S = an.M(48.0f);
-        }
-        super.onMeasure(i, i2);
     }
 }

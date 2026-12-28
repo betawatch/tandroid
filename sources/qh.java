@@ -1,45 +1,32 @@
 // default package
 
-import android.content.DialogInterface;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qh implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Runnable c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qh implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d8f b;
+    public final /* synthetic */ HashMap c;
 
-    public /* synthetic */ qh(Runnable runnable, boolean[] zArr) {
-        this.c = runnable;
-        this.b = zArr;
+    public /* synthetic */ qh(d8f d8fVar, HashMap hashMap, byte b) {
+        this.a = b;
+        this.b = d8fVar;
+        this.c = hashMap;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        boolean[] zArr = this.b;
+        HashMap hashMap = this.c;
+        d8f d8fVar = this.b;
         switch (b) {
             case 0:
-                if (runnable != null && zArr[0]) {
-                    runnable.run();
-                    break;
-                }
+                d8fVar.a(hashMap);
                 break;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
+                d8fVar.a(hashMap);
                 break;
         }
-    }
-
-    public /* synthetic */ qh(boolean[] zArr, Runnable runnable) {
-        this.b = zArr;
-        this.c = runnable;
     }
 }

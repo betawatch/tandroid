@@ -1,24 +1,184 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.util.Log;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class wnb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ mc6 b;
-    public final /* synthetic */ nob c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class wnb {
+    public CharSequence A;
+    public CharSequence B;
+    public final /* synthetic */ xnb E;
+    public final Menu a;
+    public boolean h;
+    public int i;
+    public int j;
+    public CharSequence k;
+    public CharSequence l;
+    public int m;
+    public char n;
+    public int o;
+    public char p;
+    public int q;
+    public int r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public String x;
+    public String y;
+    public o87 z;
+    public ColorStateList C = null;
+    public PorterDuff.Mode D = null;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public int e = 0;
+    public boolean f = true;
+    public boolean g = true;
 
-    public wnb(nob nobVar, long j, mc6 mc6Var) {
-        this.c = nobVar;
-        this.a = j;
-        this.b = mc6Var;
+    public wnb(xnb xnbVar, Menu menu) {
+        this.E = xnbVar;
+        this.a = menu;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        an.h3(new oh9(this, tLObject, this.a, this.b, (byte) 11));
+    public final Object a(String str, Class[] clsArr, Object[] objArr) {
+        try {
+            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
+            constructor.setAccessible(true);
+            return constructor.newInstance(objArr);
+        } catch (Exception e) {
+            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+            return null;
+        }
+    }
+
+    public final void b(MenuItem menuItem) {
+        xnb xnbVar = this.E;
+        Context context = xnbVar.c;
+        boolean z = false;
+        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
+        int i = this.v;
+        if (i >= 0) {
+            menuItem.setShowAsAction(i);
+        }
+        if (this.y != null) {
+            if (context.isRestricted()) {
+                vce.b("The android:onClick attribute cannot be used within a restricted context");
+                return;
+            }
+            Object obj = xnbVar.d;
+            if (obj == null) {
+                obj = xnb.a(context);
+                xnbVar.d = obj;
+            }
+            String str = this.y;
+            vnb vnbVar = new vnb();
+            vnbVar.b = obj;
+            Class<?> cls = obj.getClass();
+            try {
+                vnbVar.c = cls.getMethod(str, vnb.d);
+                menuItem.setOnMenuItemClickListener(vnbVar);
+            } catch (Exception e) {
+                StringBuilder p = vs8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
+                p.append(cls.getName());
+                InflateException inflateException = new InflateException(p.toString());
+                inflateException.initCause(e);
+                throw inflateException;
+            }
+        }
+        if (this.r >= 2) {
+            if (menuItem instanceof n87) {
+                n87 n87Var = (n87) menuItem;
+                n87Var.x = (n87Var.x & (-5)) | 4;
+            } else if (menuItem instanceof r87) {
+                r87 r87Var = (r87) menuItem;
+                ynb ynbVar = r87Var.c;
+                try {
+                    Method method = r87Var.d;
+                    if (method == null) {
+                        method = ynbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
+                        r87Var.d = method;
+                    }
+                    method.invoke(ynbVar, Boolean.TRUE);
+                } catch (Exception e2) {
+                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+                }
+            }
+        }
+        String str2 = this.x;
+        if (str2 != null) {
+            menuItem.setActionView((View) a(str2, xnb.e, xnbVar.a));
+            z = true;
+        }
+        int i2 = this.w;
+        if (i2 > 0) {
+            if (z) {
+                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+            } else {
+                menuItem.setActionView(i2);
+            }
+        }
+        o87 o87Var = this.z;
+        if (o87Var != null) {
+            if (menuItem instanceof ynb) {
+                ((ynb) menuItem).a(o87Var);
+            } else {
+                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
+            }
+        }
+        CharSequence charSequence = this.A;
+        boolean z2 = menuItem instanceof ynb;
+        if (z2) {
+            ((ynb) menuItem).setContentDescription(charSequence);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            k20.l(menuItem, charSequence);
+        }
+        CharSequence charSequence2 = this.B;
+        if (z2) {
+            ((ynb) menuItem).setTooltipText(charSequence2);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            k20.p(menuItem, charSequence2);
+        }
+        char c = this.n;
+        int i3 = this.o;
+        if (z2) {
+            ((ynb) menuItem).setAlphabeticShortcut(c, i3);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            k20.k(menuItem, c, i3);
+        }
+        char c2 = this.p;
+        int i4 = this.q;
+        if (z2) {
+            ((ynb) menuItem).setNumericShortcut(c2, i4);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            k20.o(menuItem, c2, i4);
+        }
+        PorterDuff.Mode mode = this.D;
+        if (mode != null) {
+            if (z2) {
+                ((ynb) menuItem).setIconTintMode(mode);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                k20.n(menuItem, mode);
+            }
+        }
+        ColorStateList colorStateList = this.C;
+        if (colorStateList != null) {
+            if (z2) {
+                ((ynb) menuItem).setIconTintList(colorStateList);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                k20.m(menuItem, colorStateList);
+            }
+        }
     }
 }

@@ -1,39 +1,43 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class woa {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public die k;
-    public j17 l;
-    public TLRPC.BotInlineResult m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public TLRPC.VideoSize v;
-    public long w;
-    public boolean x;
-    public f17 y;
-    public long z;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class woa extends ag9 {
+    public final /* synthetic */ ooa a;
+    public final /* synthetic */ poa b;
+    public final /* synthetic */ uqa c;
+
+    public woa(uqa uqaVar, ooa ooaVar, poa poaVar) {
+        this.c = uqaVar;
+        this.a = ooaVar;
+        this.b = poaVar;
+    }
+
+    @Override // ag9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.U0 = i != 0;
+    }
+
+    @Override // ag9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        uqa uqaVar = this.c;
+        kqa[] kqaVarArr = uqaVar.i1;
+        poa poaVar = this.b;
+        ooa ooaVar = this.a;
+        uqaVar.A(ooaVar, (kf9) recyclerView, poaVar);
+        if (i2 != 0 && ((i4 = uqaVar.b0[0].y) == 0 || i4 == 5)) {
+            kqaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = ooaVar.y) == 0 || uqa.n0(i3))) {
+            uqa.t1(ooaVar, kqaVarArr, true);
+        }
+        ooaVar.h.S0(true);
+        if (ooaVar.H != null) {
+            ooaVar.invalidate();
+        }
+    }
 }

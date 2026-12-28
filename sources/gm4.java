@@ -1,73 +1,44 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gm4 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vm4 b;
-
-    public /* synthetic */ gm4(vm4 vm4Var, byte b) {
-        this.a = b;
-        this.b = vm4Var;
+public final class gm4 extends qe3 {
+    @Override // qe3
+    public final void D(kg9 kg9Var) {
+        View view = kg9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(kg9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new c22(this, kg9Var, animate, view, (byte) 3)).start();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final vm4 vm4Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                an.h3(new Runnable() { // from class: hm4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        vm4 vm4Var2 = vm4Var;
-                        switch (b3) {
-                            case 0:
-                                vm4Var2.I = 0;
-                                if (tL_error2 == null) {
-                                    rw2.v(null, 2131750665, w51.b0(vm4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                vm4Var2.o0(tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                vm4Var.getClass();
-                final byte b3 = 1;
-                an.h3(new Runnable() { // from class: hm4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        vm4 vm4Var2 = vm4Var;
-                        switch (b32) {
-                            case 0:
-                                vm4Var2.I = 0;
-                                if (tL_error2 == null) {
-                                    rw2.v(null, 2131750665, w51.b0(vm4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                vm4Var2.o0(tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // qe3
+    public final long K(long j, long j2, long j3) {
+        return 0L;
+    }
+
+    @Override // qe3
+    public final long L() {
+        return 0L;
+    }
+
+    @Override // tf9
+    public final long h() {
+        return 220L;
+    }
+
+    @Override // tf9
+    public final long j() {
+        return 220L;
+    }
+
+    @Override // qe3, fua
+    public final void p(kg9 kg9Var) {
+        super.p(kg9Var);
+        View view = kg9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

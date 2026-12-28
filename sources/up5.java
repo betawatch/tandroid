@@ -1,53 +1,117 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class up5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wp5 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class up5 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final int g;
 
-    public /* synthetic */ up5(wp5 wp5Var, byte b) {
-        this.a = b;
-        this.b = wp5Var;
+    public up5(bl2 bl2Var) {
+        int m2;
+        byte b;
+        byte b2;
+        bb9 bb9Var = (bb9) bl2Var.b;
+        long j = bb9Var.b;
+        mk4 mk4Var = (mk4) bl2Var.d;
+        b71 b71Var = (b71) mk4Var.a;
+        int i = ((wp5) bl2Var.c).a;
+        byte b3 = 2;
+        if (i == 2) {
+            byte[] bArr = new byte[3];
+            int i2 = 0;
+            while (i2 < 3) {
+                int read = b71Var.read(bArr, i2, 3 - i2);
+                if (read <= 0) {
+                    throw new EOFException();
+                }
+                i2 += read;
+            }
+            this.a = new String(bArr, "ISO-8859-1");
+        } else {
+            byte[] bArr2 = new byte[4];
+            int i3 = 0;
+            while (i3 < 4) {
+                int read2 = b71Var.read(bArr2, i3, 4 - i3);
+                if (read2 <= 0) {
+                    throw new EOFException();
+                }
+                i3 += read2;
+            }
+            this.a = new String(bArr2, "ISO-8859-1");
+        }
+        byte b4 = 8;
+        if (i == 2) {
+            m2 = ((mk4Var.c2() & 255) << 16) | ((mk4Var.c2() & 255) << 8) | (mk4Var.c2() & 255);
+            this.c = m2;
+        } else if (i == 3) {
+            m2 = mk4Var.j2();
+            this.c = m2;
+        } else {
+            m2 = mk4Var.m2();
+            this.c = m2;
+        }
+        if (i > 2) {
+            mk4Var.c2();
+            byte c2 = mk4Var.c2();
+            byte b5 = 64;
+            if (i == 3) {
+                b4 = 128;
+                b2 = 0;
+                b = 32;
+                b3 = 0;
+            } else {
+                b = 64;
+                b2 = 1;
+                b5 = 4;
+            }
+            boolean z = (b4 & c2) != 0;
+            this.e = z;
+            this.d = (b3 & c2) != 0;
+            boolean z2 = (b5 & c2) != 0;
+            this.f = z2;
+            if (i == 3) {
+                if (z) {
+                    this.g = mk4Var.j2();
+                    m2 -= 4;
+                    this.c = m2;
+                }
+                if (z2) {
+                    mk4Var.c2();
+                    m2--;
+                    this.c = m2;
+                }
+                if ((c2 & b) != 0) {
+                    mk4Var.c2();
+                    this.c = m2 - 1;
+                }
+            } else {
+                if ((b & c2) != 0) {
+                    mk4Var.c2();
+                    m2--;
+                    this.c = m2;
+                }
+                if (z2) {
+                    mk4Var.c2();
+                    m2--;
+                    this.c = m2;
+                }
+                if ((c2 & b2) != 0) {
+                    this.g = mk4Var.m2();
+                    this.c = m2 - 4;
+                }
+            }
+        }
+        this.b = (int) (bb9Var.b - j);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wp5 wp5Var = this.b;
-        switch (b) {
-            case 0:
-                if (wp5Var.f0 == animator) {
-                    wp5Var.f0 = null;
-                    wp5Var.b();
-                    break;
-                }
-                break;
-            default:
-                if (wp5Var.e0 == animator) {
-                    wp5Var.e0 = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-                vp5 vp5Var = this.b.d0;
-                if (vp5Var != null) {
-                    ((br8) vp5Var).a.i0.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    public final String toString() {
+        return String.format("%s[id=%s, bodysize=%d]", up5.class.getSimpleName(), this.a, Integer.valueOf(this.c));
     }
 }

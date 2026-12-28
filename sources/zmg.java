@@ -1,77 +1,268 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class zmg {
-    public static m53 a(String str, String str2) {
-        Exception a;
-        try {
-            j63 j63Var = new j63(new h1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = tpg.a(new h1((byte) 0), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = tpg.a(new h1((byte) 1), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = tpg.a(new h1((byte) 2), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = tpg.a(new h1((byte) 3), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = tpg.a(new h1((byte) 4), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = tpg.a(new h1((byte) 5), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = tpg.a(new h1((byte) 6), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = tpg.a(new h1((byte) 7), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = tpg.a(new h1((byte) 8), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = tpg.a(new h1((byte) 9), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = tpg.a(new h1((byte) 10), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = tpg.a(new h1((byte) 11), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = tpg.a(new h1((byte) 12), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = tpg.a(new h1((byte) 13), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = tpg.a(new h1((byte) 14), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = tpg.a(new h1((byte) 15), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = tpg.a(new h1((byte) 16), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = tpg.a(new h1((byte) 17), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = tpg.a(new h1((byte) 18), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = tpg.a(new h1((byte) 19), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = tpg.a(new h1((byte) 20), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = tpg.a(new h1((byte) 21), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = tpg.a(new h1((byte) 22), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = tpg.a(new h1((byte) 23), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = tpg.a(new h1((byte) 24), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = tpg.a(new h1((byte) 25), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = tpg.a(new h1((byte) 26), str2, j63Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = tpg.a(new h1((byte) 27), str2, j63Var);
-            } else {
-                if (!str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                    throw new n05();
+public final class zmg implements nz7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final kf4 f = new kf4("key", h50.o(fhg.i(qmg.class, new ilg(1))));
+    public static final kf4 g = new kf4("value", h50.o(fhg.i(qmg.class, new ilg(2))));
+    public static final bag h = bag.h;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final k59 d = new k59(this, (byte) 4);
+
+    public zmg(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
+    }
+
+    public static int j(kf4 kf4Var) {
+        qmg qmgVar = (qmg) kf4Var.b(qmg.class);
+        if (qmgVar != null) {
+            return qmgVar.zza();
+        }
+        throw new w64("Field has no @Protobuf config");
+    }
+
+    @Override // nz7
+    public final nz7 a(kf4 kf4Var, Object obj) {
+        c(kf4Var, obj, true);
+        return this;
+    }
+
+    public final void b(kf4 kf4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
+        }
+        l((j(kf4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+    }
+
+    public final void c(kf4 kf4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
+                    return;
                 }
-                a = tpg.a(new h1((byte) 28), str2, j63Var);
+                l((j(kf4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
             }
-            return (m53) a;
-        } catch (n05 unused) {
-            return new l53(str2, str);
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    c(kf4Var, it.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    k(h, kf4Var, (Map.Entry) it2.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Double) {
+                b(kf4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
+                    return;
+                }
+                l((j(kf4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                i(kf4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                h(kf4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((j(kf4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            mz7 mz7Var = (mz7) this.b.get(obj.getClass());
+            if (mz7Var != null) {
+                k(mz7Var, kf4Var, obj, z);
+                return;
+            }
+            m8f m8fVar = (m8f) this.c.get(obj.getClass());
+            if (m8fVar != null) {
+                k59 k59Var = this.d;
+                k59Var.b = false;
+                k59Var.d = kf4Var;
+                k59Var.c = z;
+                m8fVar.a(obj, k59Var);
+                return;
+            }
+            if (obj instanceof emg) {
+                h(kf4Var, ((emg) obj).zza(), true);
+            } else if (obj instanceof Enum) {
+                h(kf4Var, ((Enum) obj).ordinal(), true);
+            } else {
+                k(bag.i, kf4Var, obj, z);
+            }
+        }
+    }
+
+    @Override // nz7
+    public final /* synthetic */ nz7 d(kf4 kf4Var, boolean z) {
+        h(kf4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // nz7
+    public final /* synthetic */ nz7 e(kf4 kf4Var, int i) {
+        h(kf4Var, i, true);
+        return this;
+    }
+
+    @Override // nz7
+    public final nz7 f(kf4 kf4Var, double d) {
+        b(kf4Var, d, true);
+        return this;
+    }
+
+    @Override // nz7
+    public final /* synthetic */ nz7 g(kf4 kf4Var, long j) {
+        i(kf4Var, j, true);
+        return this;
+    }
+
+    public final void h(kf4 kf4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        qmg qmgVar = (qmg) kf4Var.b(qmg.class);
+        if (qmgVar == null) {
+            throw new w64("Field has no @Protobuf config");
+        }
+        int ordinal = qmgVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(qmgVar.zza() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(qmgVar.zza() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((qmgVar.zza() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    public final void i(kf4 kf4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        qmg qmgVar = (qmg) kf4Var.b(qmg.class);
+        if (qmgVar == null) {
+            throw new w64("Field has no @Protobuf config");
+        }
+        int ordinal = qmgVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(qmgVar.zza() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(qmgVar.zza() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((qmgVar.zza() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void k(mz7 mz7Var, kf4 kf4Var, Object obj, boolean z) {
+        m96 m96Var = new m96((byte) 4);
+        m96Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = m96Var;
+            try {
+                mz7Var.a(obj, this);
+                this.a = outputStream;
+                long j = m96Var.b;
+                m96Var.close();
+                if (z && j == 0) {
+                    return;
+                }
+                l((j(kf4Var) << 3) | 2);
+                m(j);
+                mz7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            try {
+                m96Var.close();
+            } catch (Throwable th3) {
+                try {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
+                } catch (Exception unused) {
+                }
+            }
+            throw th2;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i & yv7.K1);
+                return;
+            } else {
+                outputStream.write((i & yv7.K1) | 128);
+                i >>>= 7;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(((int) j) & yv7.K1);
+                return;
+            } else {
+                outputStream.write((((int) j) & yv7.K1) | 128);
+                j >>>= 7;
+            }
         }
     }
 }

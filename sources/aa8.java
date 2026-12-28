@@ -1,33 +1,22 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.animation.Interpolator;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class aa8 {
-    public final BitmapDrawable a;
-    public final Rect c;
-    public Interpolator d;
-    public long e;
-    public final Rect f;
-    public int g;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public si4 l;
-    public float b = 1.0f;
-    public float h = 1.0f;
+public final class aa8 extends TwoStepVerificationActivity {
+    public final /* synthetic */ h64 g0;
 
-    public aa8(BitmapDrawable bitmapDrawable, Rect rect) {
-        this.a = bitmapDrawable;
-        this.f = rect;
-        Rect rect2 = new Rect(rect);
-        this.c = rect2;
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
-            bitmapDrawable.setBounds(rect2);
+    public aa8(h64 h64Var) {
+        this.g0 = h64Var;
+    }
+
+    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        h64 h64Var = this.g0;
+        if ((((r45) h64Var.d) != null || ((q95) h64Var.e) != null) && !h64Var.c) {
+            h64Var.f();
         }
+        super.onFragmentDestroy();
     }
 }

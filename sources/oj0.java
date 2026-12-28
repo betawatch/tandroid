@@ -1,184 +1,193 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.Arrays;
-import java.util.List;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class oj0 implements fe4 {
-    public static final wa g = new wa(7);
-    public final i4e a;
-    public final int b;
-    public final int[] c;
-    public final bx4[] d;
-    public final long[] e;
-    public int f;
+public final class oj0 {
+    public static oj0 m;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public String f;
+    public boolean h;
+    public boolean j;
+    public float k;
+    public HttpGetFileTask l;
+    public boolean g = true;
+    public final mj0 i = new mj0(this, (byte) 0);
 
-    public oj0(int i, i4e i4eVar, int[] iArr) {
-        bx4[] bx4VarArr;
-        int i2 = 0;
-        v2h.q(iArr.length > 0);
-        i4eVar.getClass();
-        this.a = i4eVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new bx4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            bx4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
-            }
-            bx4VarArr[i3] = i4eVar.d[iArr[i3]];
-            i3++;
+    public oj0() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
+        this.a = sharedPreferences.getString("version", null);
+        this.b = sharedPreferences.getInt("versionCode", 0);
+        this.c = sharedPreferences.getString("changelog", null);
+        this.d = sharedPreferences.getString("path", null);
+        this.e = sharedPreferences.getLong("lastCheck", 0L);
+        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
+            this.a = null;
+            this.b = 0;
+            this.d = null;
+            this.c = null;
+            this.e = 0L;
+            f();
         }
-        Arrays.sort(bx4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 >= i4) {
-                this.e = new long[i4];
-                return;
+    }
+
+    public static String c() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return "";
+        }
+    }
+
+    public static int d() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return 0;
+        }
+    }
+
+    public static oj0 e() {
+        oj0 oj0Var = m;
+        if (oj0Var != null) {
+            return oj0Var;
+        }
+        oj0 oj0Var2 = new oj0();
+        m = oj0Var2;
+        return oj0Var2;
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        long j;
+        if (this.h) {
+            return;
+        }
+        if (this.g) {
+            z = true;
+        }
+        if (!z) {
+            long currentTimeMillis = System.currentTimeMillis() - this.e;
+            if (a.x) {
+                j = 86400000;
             } else {
-                this.c[i2] = i4eVar.a(this.d[i2]);
-                i2++;
+                boolean z2 = y21.a;
+                j = 1200000;
+            }
+            if (currentTimeMillis < j) {
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
             }
         }
+        this.h = true;
+        this.g = false;
+        new bp5(new x0(this, runnable, (byte) 5)).execute("null");
     }
 
-    @Override // fe4
-    public final boolean a(int i, long j) {
-        return this.e[i] > j;
-    }
-
-    @Override // fe4
-    public final i4e c() {
-        return this.a;
-    }
-
-    @Override // fe4
-    public final int e(bx4 bx4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == bx4Var) {
-                return i;
-            }
+    public final void b(boolean z) {
+        if (this.j || !TextUtils.isEmpty(this.d)) {
+            return;
         }
-        return -1;
+        final byte b = 1;
+        this.j = true;
+        this.k = 0.0f;
+        final byte b2 = 0;
+        yv7.e().k(yv7.a5, new Object[0]);
+        if (!TextUtils.isEmpty(this.f)) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new d8f(this) { // from class: nj0
+                public final /* synthetic */ oj0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // d8f
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    oj0 oj0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            nm.h3(new j20(oj0Var, (File) obj, (byte) 9));
+                            break;
+                        default:
+                            oj0Var.k = ((Float) obj).floatValue();
+                            yv7.e().k(yv7.a5, new Object[0]);
+                            break;
+                    }
+                }
+            }, new d8f(this) { // from class: nj0
+                public final /* synthetic */ oj0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // d8f
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    oj0 oj0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            nm.h3(new j20(oj0Var, (File) obj, (byte) 9));
+                            break;
+                        default:
+                            oj0Var.k = ((Float) obj).floatValue();
+                            yv7.e().k(yv7.a5, new Object[0]);
+                            break;
+                    }
+                }
+            }).setOverrideExtension("apk");
+            this.l = overrideExtension;
+            overrideExtension.execute(this.f);
+        } else if (z) {
+            this.j = false;
+        } else {
+            a(new mj0(this, (byte) 1), true);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            oj0 oj0Var = (oj0) obj;
-            if (this.a.equals(oj0Var.a) && Arrays.equals(this.c, oj0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // fe4
     public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override // fe4
-    public final boolean g(long j, xl2 xl2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
+        if (TextUtils.isEmpty(this.a)) {
+            edit.remove("version");
+        } else {
+            edit.putString("version", this.a);
         }
-        int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-        this.f = hashCode;
-        return hashCode;
-    }
-
-    @Override // fe4
-    public final bx4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override // fe4
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override // fe4
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override // fe4
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override // fe4
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override // fe4
-    public final bx4 n() {
-        return this.d[d()];
-    }
-
-    @Override // fe4
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        int i2 = 0;
-        while (i2 < this.b && !a) {
-            a = (i2 == i || a(i2, elapsedRealtime)) ? false : true;
-            i2++;
+        if (TextUtils.isEmpty(this.c)) {
+            edit.remove("changelog");
+        } else {
+            edit.putString("changelog", this.c);
         }
-        if (!a) {
-            return false;
+        int i = this.b;
+        if (i == 0) {
+            edit.remove("versionCode");
+        } else {
+            edit.putInt("versionCode", i);
         }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], ufe.a(elapsedRealtime, j));
-        return true;
-    }
-
-    @Override // fe4
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
-            }
+        if (TextUtils.isEmpty(this.d)) {
+            edit.remove("path");
+        } else {
+            edit.putString("path", this.d);
         }
-        return -1;
-    }
-
-    @Override // fe4
-    public void enable() {
-    }
-
-    @Override // fe4
-    public void l() {
-    }
-
-    @Override // fe4
-    public final void s() {
-    }
-
-    @Override // fe4
-    public final void t() {
-    }
-
-    @Override // fe4
-    public final void h(boolean z) {
-    }
-
-    @Override // fe4
-    public void q(float f) {
+        long j = this.e;
+        if (j == 0) {
+            edit.remove("lastCheck");
+        } else {
+            edit.putLong("lastCheck", j);
+        }
+        edit.apply();
     }
 }

@@ -1,47 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class k63 extends s53 {
-    public final String d;
+public final class k63 {
+    public static final w61 c = new w61(new g51(2), lr7.b);
+    public static final k63 d;
+    public static final String e;
+    public static final String f;
+    public final oh9 a;
+    public final long b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public k63(String str) {
-        super(r0, r7, r2);
-        str.getClass();
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
-            String string = jSONObject.getString("name");
-            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
-            string.getClass();
-            q53 q53Var = new q53(string, string2);
-            Bundle bundle = new Bundle();
-            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            this.d = str;
-            if (str.length() != 0) {
-                try {
-                    new JSONObject(str);
-                    return;
-                } catch (Exception unused) {
-                }
-            }
-            no6.j("requestJson must not be empty, and must be a valid JSON");
-            throw null;
-        } catch (Exception unused2) {
-            no6.j("user.name must be defined in requestJson");
-            throw null;
-        }
+    static {
+        xr4 xr4Var = dv5.b;
+        d = new k63(0L, oh9.e);
+        String str = t7f.a;
+        e = "0";
+        f = "1";
+    }
+
+    public k63(long j, List list) {
+        this.a = dv5.x(c, list);
+        this.b = j;
     }
 }

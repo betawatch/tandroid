@@ -1,135 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ua0 extends r43 {
-    public final String b;
-    public final String c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final fb0 k;
-    public final ab0 l;
-    public final xa0 m;
+public final class ua0 implements wy {
+    public byte a;
+    public long b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
 
-    public ua0(String str, String str2, int i, String str3, String str4, String str5, String str6, String str7, String str8, fb0 fb0Var, ab0 ab0Var, xa0 xa0Var) {
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = str3;
-        this.f = str4;
-        this.g = str5;
-        this.h = str6;
-        this.i = str7;
-        this.j = str8;
-        this.k = fb0Var;
-        this.l = ab0Var;
-        this.m = xa0Var;
+    public final va0 a() {
+        String str;
+        xa0 xa0Var;
+        hb0 hb0Var;
+        if (this.a == 1 && (str = (String) this.c) != null && (xa0Var = (xa0) this.d) != null && (hb0Var = (hb0) this.e) != null) {
+            return new va0(this.b, str, xa0Var, hb0Var, (ib0) this.f, (mb0) this.g);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((this.a & 1) == 0) {
+            sb.append(" timestamp");
+        }
+        if (((String) this.c) == null) {
+            sb.append(" type");
+        }
+        if (((xa0) this.d) == null) {
+            sb.append(" app");
+        }
+        if (((hb0) this.e) == null) {
+            sb.append(" device");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 
-    public final ta0 a() {
-        ta0 ta0Var = new ta0();
-        ta0Var.a = this.b;
-        ta0Var.b = this.c;
-        ta0Var.c = this.d;
-        ta0Var.d = this.e;
-        ta0Var.e = this.f;
-        ta0Var.f = this.g;
-        ta0Var.g = this.h;
-        ta0Var.h = this.i;
-        ta0Var.i = this.j;
-        ta0Var.j = this.k;
-        ta0Var.k = this.l;
-        ta0Var.l = this.m;
-        ta0Var.m = (byte) 1;
-        return ta0Var;
+    @Override // wy
+    public final int b(i50 i50Var) {
+        if (this.a == 2) {
+            long j = this.b / 1000;
+            i50Var.a = t7f.b0(Math.min(((ea4) this.f).k(), j), j);
+        }
+        return this.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // wy
+    public final hv5 e() {
+        wq wqVar = new wq(4);
+        w37 w37Var = (w37) this.e;
+        String str = (String) w37Var.c;
+        if (str != null) {
+            wqVar.x(1, str);
         }
-        if (!(obj instanceof r43)) {
-            return false;
+        String str2 = (String) w37Var.d;
+        if (str2 != null) {
+            wqVar.x(2, str2);
         }
-        ua0 ua0Var = (ua0) ((r43) obj);
-        if (!this.b.equals(ua0Var.b) || !this.c.equals(ua0Var.c) || this.d != ua0Var.d || !this.e.equals(ua0Var.e)) {
-            return false;
-        }
-        String str = ua0Var.f;
-        String str2 = this.f;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        String str3 = ua0Var.g;
-        String str4 = this.g;
-        if (str4 == null) {
-            if (str3 != null) {
-                return false;
-            }
-        } else if (!str4.equals(str3)) {
-            return false;
-        }
-        String str5 = ua0Var.h;
-        String str6 = this.h;
-        if (str6 == null) {
-            if (str5 != null) {
-                return false;
-            }
-        } else if (!str6.equals(str5)) {
-            return false;
-        }
-        if (!this.i.equals(ua0Var.i) || !this.j.equals(ua0Var.j)) {
-            return false;
-        }
-        fb0 fb0Var = ua0Var.k;
-        fb0 fb0Var2 = this.k;
-        if (fb0Var2 == null) {
-            if (fb0Var != null) {
-                return false;
-            }
-        } else if (!fb0Var2.equals(fb0Var)) {
-            return false;
-        }
-        ab0 ab0Var = ua0Var.l;
-        ab0 ab0Var2 = this.l;
-        if (ab0Var2 == null) {
-            if (ab0Var != null) {
-                return false;
-            }
-        } else if (!ab0Var2.equals(ab0Var)) {
-            return false;
-        }
-        xa0 xa0Var = ua0Var.m;
-        xa0 xa0Var2 = this.m;
-        return xa0Var2 == null ? xa0Var == null : xa0Var2.equals(xa0Var);
+        return wqVar.d(true);
     }
 
-    public final int hashCode() {
-        int hashCode = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d) * 1000003) ^ this.e.hashCode()) * 1000003;
-        String str = this.f;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        String str2 = this.g;
-        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
-        String str3 = this.h;
-        int hashCode4 = (((((hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003;
-        fb0 fb0Var = this.k;
-        int hashCode5 = (hashCode4 ^ (fb0Var == null ? 0 : fb0Var.hashCode())) * 1000003;
-        ab0 ab0Var = this.l;
-        int hashCode6 = (hashCode5 ^ (ab0Var == null ? 0 : ab0Var.hashCode())) * 1000003;
-        xa0 xa0Var = this.m;
-        return hashCode6 ^ (xa0Var != null ? xa0Var.hashCode() : 0);
+    @Override // wy
+    public final void release() {
+        ((ea4) this.f).h1();
+        this.a = (byte) 0;
     }
 
-    public final String toString() {
-        return "CrashlyticsReport{sdkVersion=" + this.b + ", gmpAppId=" + this.c + ", platform=" + this.d + ", installationUuid=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ", appQualitySessionId=" + this.h + ", buildVersion=" + this.i + ", displayVersion=" + this.j + ", session=" + this.k + ", ndkPayload=" + this.l + ", appExitInfo=" + this.m + "}";
+    @Override // wy
+    public final void start() {
+        ea4 ea4Var = (ea4) this.f;
+        ri0 d = ((af3) this.g).d(((jy3) this.d).a);
+        ea4Var.B1();
+        List singletonList = Collections.singletonList(d);
+        ea4Var.B1();
+        ea4Var.B1();
+        ea4Var.p1(-1, -9223372036854775807L, singletonList, true);
+        ea4Var.a();
+        this.a = (byte) 1;
     }
 }

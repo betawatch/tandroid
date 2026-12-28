@@ -1,27 +1,113 @@
 // default package
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class rv6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+public final /* synthetic */ class rv6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy6 b;
+    public final /* synthetic */ SharedPreferences c;
 
-    public final FilterInputStream a() {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new qv6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        sv6 sv6Var = (sv6) hashMap.get("content-transfer-encoding");
-        if ("base64".equals(sv6Var == null ? null : sv6Var.a)) {
-            return new Base64InputStream(bufferedInputStream, 0);
+    public /* synthetic */ rv6(sy6 sy6Var, SharedPreferences sharedPreferences, byte b) {
+        this.a = b;
+        this.b = sy6Var;
+        this.c = sharedPreferences;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SharedPreferences sharedPreferences = this.c;
+        final sy6 sy6Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new ke5((Object) this.b, (Object) tL_error, (Object) tLObject, (Object) this.c, (byte) 25));
+                break;
+            case 1:
+                final byte b2 = 1;
+                nm.h3(new Runnable() { // from class: sw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        sy6 sy6Var2 = sy6Var;
+                        switch (b3) {
+                            case 0:
+                                sy6Var2.getClass();
+                                if (tLObject2 instanceof jzb) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    sy6Var2.R1 = (jzb) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof jzb) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    sy6Var2.S1 = (jzb) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                sy6Var.getClass();
+                final byte b3 = 0;
+                nm.h3(new Runnable() { // from class: sw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        sy6 sy6Var2 = sy6Var;
+                        switch (b32) {
+                            case 0:
+                                sy6Var2.getClass();
+                                if (tLObject2 instanceof jzb) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    sy6Var2.R1 = (jzb) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof jzb) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    sy6Var2.S1 = (jzb) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        sv6 sv6Var2 = (sv6) hashMap.get("content-transfer-encoding");
-        return "quoted-printable".equalsIgnoreCase(sv6Var2 != null ? sv6Var2.a : null) ? new tv6(bufferedInputStream, (byte) 0) : bufferedInputStream;
     }
 }

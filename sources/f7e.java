@@ -1,47 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f7e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z7e b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ hh7 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ f7e(z7e z7eVar, String str, hh7 hh7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = z7eVar;
-        this.c = str;
-        this.d = hh7Var;
-        this.e = j;
-        this.f = i;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class f7e extends TLMethod {
+    public TL_stars.StarsAmount resell_amount;
+    public f7c stargift;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                z7e z7eVar = this.b;
-                hh7 hh7Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                cyg.b(str, new j7e(z7eVar, hh7Var, j, i), new j7e(z7eVar, hh7Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                hh7 hh7Var2 = this.d;
-                hh7Var2.k.originalLanguage = str;
-                z7e z7eVar2 = this.b;
-                z7eVar2.getMessagesStorage().d2(this.e, hh7Var2.k);
-                z7eVar2.y.remove(Integer.valueOf(this.f));
-                z7eVar2.f(hh7Var2);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.updateStarGiftPrice";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-306287413);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.resell_amount.serializeToStream(outputSerializedData);
     }
 }

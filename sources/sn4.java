@@ -1,242 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class sn4 extends FrameLayout implements ypd {
-    public TL_chatlists.TL_exportedChatlistInvite H;
-    public final e a;
-    public final int b;
-    public final int c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ip f;
-    public final ip h;
-    public final Paint n;
-    public final Paint r;
-    public float s;
-    public boolean w;
-    public ValueAnimator x;
-    public String y;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class sn4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public sn4(Context context, e eVar, int i, int i2) {
-        super(context);
-        this.a = eVar;
-        this.b = i;
-        this.c = i2;
-        setImportantForAccessibility(1);
-        ip ipVar = new ip(context, true, true, false);
-        this.f = ipVar;
-        ipVar.setTextSize(an.M(15.66f));
-        hrd.U(ipVar, fqd.A6, null);
-        ipVar.setGravity(oo6.a0 ? 5 : 3);
-        ipVar.setEllipsizeByGradient(true);
-        boolean z = oo6.a0;
-        addView(ipVar, hyg.d(-1, 20.0f, 55, z ? 56.0f : 64.0f, 10.33f, z ? 64.0f : 56.0f, 0.0f));
-        ip ipVar2 = new ip(context, false, false, false);
-        this.h = ipVar2;
-        ipVar2.setTextSize(an.M(13.0f));
-        hrd.U(ipVar2, fqd.t6, null);
-        ipVar2.setGravity(oo6.a0 ? 5 : 3);
-        boolean z2 = oo6.a0;
-        addView(ipVar2, hyg.d(-1, 16.0f, 55, z2 ? 56.0f : 64.0f, 33.33f, z2 ? 64.0f : 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i3 = fqd.c6;
-        f3a d0 = fqd.d0(fqd.v0(null, i3, false), 1, -1);
-        drd M = hrd.M(i3);
-        imageView.setBackground(d0);
-        hrd.j(imageView, d0, null, M, null);
-        int i4 = fqd.Di;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        hrd.s(imageView, i4, null, mode);
-        imageView.setOnClickListener(new ok3(this, (byte) 16));
-        imageView.setContentDescription(oo6.M0(2131754834, null));
-        boolean z3 = oo6.a0;
-        addView(imageView, hyg.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 8.0f : 4.0f, 4.0f, z3 ? 4.0f : 8.0f, 4.0f));
-        Paint paint = new Paint();
-        this.n = paint;
-        paint.setColor(fqd.v0(null, fqd.xi, false));
-        Paint paint2 = new Paint();
-        this.r = paint2;
-        paint2.setColor(fqd.v0(null, fqd.fk, false));
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_link_1).mutate();
-        this.d = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.msg_link_2).mutate();
-        this.e = mutate2;
-        mutate2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        setWillNotDraw(false);
+    public sn4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
+        int i = hlb.a;
+        dvh.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
+        this.b = str;
+        this.a = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
+        this.g = str7;
+        this.h = str8;
     }
 
-    public final void a() {
-        String str = this.y;
-        String substring = str == null ? null : str.substring(str.lastIndexOf(47) + 1);
-        if (substring == null) {
-            return;
+    public static sn4 a(Context context) {
+        cj9 cj9Var = new cj9(context);
+        String z0 = cj9Var.z0("google_app_id");
+        if (TextUtils.isEmpty(z0)) {
+            return null;
         }
-        vyc vycVar = new vyc();
-        t2c t2cVar = new t2c();
-        vycVar.chatlist = t2cVar;
-        t2cVar.filter_id = this.c;
-        vycVar.slug = substring;
-        rn4 rn4Var = new rn4(this, (byte) 2);
-        ConnectionsManager.getInstance(this.b).sendRequest(vycVar, new k34(this, rn4Var, (byte) 4));
-        an.i3(rn4Var, 150L);
+        return new sn4(z0, cj9Var.z0("google_api_key"), cj9Var.z0("firebase_database_url"), cj9Var.z0("ga_trackingId"), cj9Var.z0("gcm_defaultSenderId"), cj9Var.z0("google_storage_bucket"), cj9Var.z0("recaptcha_site_key"), cj9Var.z0("project_id"));
     }
 
-    public abstract void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite);
-
-    public void c() {
-        e eVar = this.a;
-        if (eVar instanceof yn4) {
-            cw cwVar = ((yn4) eVar).a;
-            w66 K = w66.K(eVar, this);
-            K.Z(cwVar.c1(this, false));
-            K.b(R.drawable.msg_qrcode, oo6.M0(2131750352, null), new rn4(this, (byte) 0), false);
-            K.b(R.drawable.msg_delete, oo6.M0(2131751457, null), new rn4(this, (byte) 1), true);
-            if (oo6.a0) {
-                K.i = (byte) 3;
-            }
-            K.c0();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sn4)) {
+            return false;
         }
+        sn4 sn4Var = (sn4) obj;
+        return Objects.equals(this.b, sn4Var.b) && Objects.equals(this.a, sn4Var.a) && Objects.equals(this.c, sn4Var.c) && Objects.equals(this.d, sn4Var.d) && Objects.equals(this.e, sn4Var.e) && Objects.equals(this.f, sn4Var.f) && Objects.equals(this.g, sn4Var.g) && Objects.equals(this.h, sn4Var.h);
     }
 
-    public final void d() {
-        if (this.y == null) {
-            return;
-        }
-        ze9 ze9Var = new ze9(getContext(), oo6.M0(2131748812, null), this.y, oo6.M0(2131746070, null), false);
-        ze9Var.z0();
-        ze9Var.show();
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 
-    public final void e(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite, boolean z) {
-        boolean z2 = this.H == tL_exportedChatlistInvite;
-        this.H = tL_exportedChatlistInvite;
-        String str = tL_exportedChatlistInvite.url;
-        this.y = str;
-        if (str.startsWith("http://")) {
-            str = str.substring(7);
-        }
-        if (str.startsWith("https://")) {
-            str = str.substring(8);
-        }
-        boolean isEmpty = TextUtils.isEmpty(tL_exportedChatlistInvite.title);
-        ip ipVar = this.f;
-        if (isEmpty) {
-            ipVar.c(str, z2, true);
-        } else {
-            ipVar.c(tL_exportedChatlistInvite.title, z2, true);
-        }
-        this.h.c(oo6.G(tL_exportedChatlistInvite.peers.size(), "FilterInviteChats", new Object[0]), z2, true);
-        if (this.w != z) {
-            this.w = z;
-            invalidate();
-        }
-        boolean z3 = tL_exportedChatlistInvite.revoked;
-        if ((z3 ? 1.0f : 0.0f) != this.s) {
-            ValueAnimator valueAnimator = this.x;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.x = null;
-            }
-            if (!z2) {
-                this.s = z3 ? 1.0f : 0.0f;
-                invalidate();
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z3 ? 1.0f : 0.0f);
-            this.x = ofFloat;
-            ofFloat.addUpdateListener(new fh4((Object) this, (byte) 5));
-            this.x.addListener(new a8((byte) 29, (Object) this, z3));
-            this.x.setInterpolator(c93.h);
-            this.x.setDuration(350L);
-            this.x.start();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int measuredWidth = oo6.a0 ? getMeasuredWidth() - an.M(32.0f) : an.M(32.0f);
-        float f = measuredWidth;
-        canvas.drawCircle(f, getMeasuredHeight() / 2.0f, an.M(16.0f), this.n);
-        if (this.s > 0.0f) {
-            canvas.drawCircle(f, getMeasuredHeight() / 2.0f, an.M(16.0f) * this.s, this.r);
-        }
-        float f2 = this.s;
-        if (f2 < 1.0f) {
-            Drawable drawable = this.d;
-            drawable.setAlpha((int) ((1.0f - f2) * 255.0f));
-            drawable.setBounds(measuredWidth - an.M(14.0f), (getMeasuredHeight() / 2) - an.M(14.0f), an.M(14.0f) + measuredWidth, an.M(14.0f) + (getMeasuredHeight() / 2));
-            drawable.draw(canvas);
-        }
-        float f3 = this.s;
-        if (f3 > 0.0f) {
-            Drawable drawable2 = this.e;
-            drawable2.setAlpha((int) (f3 * 255.0f));
-            drawable2.setBounds(measuredWidth - an.M(14.0f), (getMeasuredHeight() / 2) - an.M(14.0f), an.M(14.0f) + measuredWidth, an.M(14.0f) + (getMeasuredHeight() / 2));
-            drawable2.draw(canvas);
-        }
-        if (this.w) {
-            canvas.drawRect(oo6.a0 ? 0.0f : an.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (oo6.a0 ? an.M(64.0f) : 0), getMeasuredHeight(), fqd.h0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.H;
-        String str = "";
-        StringBuilder sb = new StringBuilder((tL_exportedChatlistInvite == null || TextUtils.isEmpty(tL_exportedChatlistInvite.title)) ? "" : w50.k(new StringBuilder(), this.H.title, "\n "));
-        sb.append(oo6.M0(2131748791, null));
-        sb.append(", ");
-        sb.append((Object) this.h.getText());
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2 = this.H;
-        if (tL_exportedChatlistInvite2 != null && TextUtils.isEmpty(tL_exportedChatlistInvite2.title)) {
-            str = "\n\n" + this.H.url;
-        }
-        sb.append(str);
-        accessibilityNodeInfo.setContentDescription(sb.toString());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an.M(60.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ypd
-    public final void updateColors() {
-        try {
-            this.n.setColor(fqd.v0(null, fqd.xi, false));
-            this.r.setColor(fqd.v0(null, fqd.fk, false));
-            invalidate();
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // ypd
-    public final void addColorKeys(HashSet hashSet) {
+    public final String toString() {
+        jf4 jf4Var = new jf4(this);
+        jf4Var.r(this.b, "applicationId");
+        jf4Var.r(this.a, "apiKey");
+        jf4Var.r(this.c, "databaseUrl");
+        jf4Var.r(this.e, "gcmSenderId");
+        jf4Var.r(this.f, "storageBucket");
+        jf4Var.r(this.g, "recaptchaSiteKey");
+        jf4Var.r(this.h, "projectId");
+        return jf4Var.toString();
     }
 }

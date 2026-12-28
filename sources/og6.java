@@ -2,253 +2,96 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class og6 extends View {
-    public final /* synthetic */ LimitPreviewView H;
-    Path a;
-    public final CornerPathEffect b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public SpannableStringBuilder f;
-    public final ArrayList h;
-    public StaticLayout n;
-    public boolean r;
-    public float s;
-    public boolean w;
-    public final Paint x;
-    public final Paint y;
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final sn d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public og6(LimitPreviewView limitPreviewView, Context context) {
+    public og6(Context context) {
         super(context);
-        this.H = limitPreviewView;
-        this.a = new Path();
-        this.b = new CornerPathEffect(an.M(6.0f));
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.h = new ArrayList();
-        Paint paint = new Paint();
-        this.x = paint;
-        Paint paint2 = new Paint();
-        this.y = paint2;
-        textPaint.setTypeface(an.o());
-        textPaint.setTextSize(an.M(22.0f));
-        textPaint.setColor(-1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.OVERLAY));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new sn(this, 0L, 320L, h63.h);
+        cxh.a(this);
+        this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint2.setColor(-65536);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setStyle(style);
+        paint.setColor(-1);
     }
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                this.r = false;
-                invalidate();
-                return;
-            } else if (((ng6) arrayList.get(i)).f != null) {
-                return;
-            } else {
-                i++;
-            }
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            return;
         }
-    }
-
-    public final void b() {
-        int measuredHeight = getMeasuredHeight() - an.M(8.0f);
-        float measuredWidth = getMeasuredWidth() * this.s;
-        float i = Utilities.i(an.M(8.0f) + measuredWidth, getMeasuredWidth(), 0.0f);
-        float i2 = Utilities.i(an.M(10.0f) + measuredWidth, getMeasuredWidth(), an.M(24.0f));
-        float i3 = Utilities.i(measuredWidth - an.M(this.s >= 0.7f ? 24.0f : 10.0f), getMeasuredWidth(), 0.0f);
-        float i4 = Utilities.i(measuredWidth - an.M(8.0f), getMeasuredWidth(), 0.0f);
-        this.a.rewind();
-        float f = measuredHeight;
-        float f2 = f - (f / 2.0f);
-        this.a.moveTo(i3, f2 - an.M(2.0f));
-        this.a.lineTo(i3, f);
-        this.a.lineTo(i4, f);
-        this.a.lineTo(measuredWidth, an.M(8.0f) + measuredHeight);
-        if (this.s < 0.7f) {
-            this.a.lineTo(i, f);
+        this.e = z;
+        if (!z2) {
+            this.d.a(z);
         }
-        this.a.lineTo(i2, f);
-        this.a.lineTo(i2, f2 - an.M(2.0f));
-        this.a.close();
+        invalidate();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float globalXOffset;
-        float globalXOffset2;
-        int measuredHeight = getMeasuredHeight() - an.M(8.0f);
-        LimitPreviewView limitPreviewView = this.H;
-        Paint paint = limitPreviewView.O;
-        if (limitPreviewView.N) {
-            measuredHeight = getMeasuredHeight();
-            a19 d = a19.d();
-            int measuredWidth = limitPreviewView.getMeasuredWidth();
-            int measuredHeight2 = limitPreviewView.getMeasuredHeight();
-            globalXOffset2 = limitPreviewView.getGlobalXOffset();
-            d.f(globalXOffset2 - getX(), -getTop(), measuredWidth, measuredHeight2);
-            RectF rectF = an.P;
-            rectF.set(0.0f, an.M(3.0f), getMeasuredWidth(), measuredHeight - an.M(3.0f));
-            float f = measuredHeight / 2.0f;
-            a19 d2 = a19.d();
-            Paint paint2 = d2.c;
-            if (paint2 == null) {
-                paint2 = new Paint(1);
-                d2.c = paint2;
+        Canvas canvas2;
+        float e = this.d.e(!this.e);
+        int width = getWidth();
+        Drawable drawable = this.a;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
+        Rect bounds = drawable.getBounds();
+        float width2 = (bounds.width() * 0.325f) + bounds.left;
+        float height = (bounds.height() * 0.152f) + bounds.top;
+        float height2 = bounds.bottom - (bounds.height() * 0.152f);
+        float width3 = bounds.right - (bounds.width() * 0.101f);
+        if (e > 0.0f) {
+            float M = nm.M(4.0f);
+            Paint paint = this.c;
+            paint.setStrokeWidth(M);
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, yv7.d4, 31);
+            drawable.draw(canvas);
+            if (this.e) {
+                canvas.drawLine(width3 - nm.M(4.0f), height2 - nm.M(4.0f), nm.V1(width3 - nm.M(4.0f), nm.M(4.0f) + width2, e), nm.V1(height2 - nm.M(4.0f), nm.M(4.0f) + height, e), paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.drawLine(width2 + nm.M(4.0f), height + nm.M(4.0f), nm.V1(nm.M(4.0f) + width2, width3 - nm.M(4.0f), e), nm.V1(nm.M(4.0f) + height, height2 - nm.M(4.0f), e), paint);
             }
-            paint2.setColor(fqd.v0(null, fqd.xi, false));
-            canvas.drawRoundRect(rectF, f, f, d2.c);
+            canvas2.restore();
         } else {
-            if (this.w) {
-                this.w = false;
-                b();
-            }
-            a19 d3 = a19.d();
-            int measuredWidth2 = limitPreviewView.getMeasuredWidth();
-            int measuredHeight3 = limitPreviewView.getMeasuredHeight();
-            globalXOffset = limitPreviewView.getGlobalXOffset();
-            d3.f(globalXOffset - getX(), -getTop(), measuredWidth2, measuredHeight3);
-            RectF rectF2 = an.P;
-            float f2 = measuredHeight;
-            rectF2.set(0.0f, 0.0f, getMeasuredWidth(), f2);
-            float f3 = f2 / 2.0f;
-            boolean z = limitPreviewView.V;
-            TextPaint textPaint = this.c;
-            canvas.drawRoundRect(rectF2, f3, f3, z ? paint : limitPreviewView.e() ? textPaint : a19.d().e());
-            Paint e = a19.d().e();
-            CornerPathEffect cornerPathEffect = this.b;
-            e.setPathEffect(cornerPathEffect);
-            if (limitPreviewView.e()) {
-                textPaint.setPathEffect(cornerPathEffect);
-            }
-            Path path = this.a;
-            if (!limitPreviewView.V) {
-                paint = limitPreviewView.e() ? textPaint : a19.d().e();
-            }
-            canvas.drawPath(path, paint);
-            a19.d().e().setPathEffect(null);
-            if (limitPreviewView.e()) {
-                textPaint.setPathEffect(null);
-            }
-            if (limitPreviewView.h0) {
-                invalidate();
-            }
+            canvas2 = canvas;
+            drawable.draw(canvas2);
         }
-        int i = measuredHeight;
-        if (limitPreviewView.e()) {
-            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x, 31);
-        }
-        float measuredWidth3 = (getMeasuredWidth() - this.e) / 2.0f;
-        float height = (i - this.d.getHeight()) / 2.0f;
-        if (this.r) {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - an.M(8.0f));
-            if (this.n != null) {
-                canvas.save();
-                canvas.translate(measuredWidth3, height);
-                this.n.draw(canvas);
-                canvas.restore();
+        if (e > 0.0f) {
+            float M2 = nm.M(2.0f);
+            Paint paint2 = this.b;
+            paint2.setStrokeWidth(M2);
+            if (!this.e) {
+                canvas.drawLine(width2, height, nm.V1(width2, width3, e), nm.V1(height, height2, e), paint2);
+            } else {
+                canvas2.drawLine(width3, height2, nm.V1(width3, width2, e), nm.V1(height2, height, e), paint2);
             }
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList = this.h;
-                if (i2 >= arrayList.size()) {
-                    break;
-                }
-                ng6 ng6Var = (ng6) arrayList.get(i2);
-                canvas.save();
-                boolean z2 = ng6Var.a;
-                ArrayList arrayList2 = ng6Var.b;
-                if (z2) {
-                    canvas.translate(ng6Var.e + measuredWidth3, ((i * ng6Var.c) + height) - ((1 - arrayList2.size()) * i));
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        canvas.translate(0.0f, -i);
-                        ((StaticLayout) arrayList2.get(i3)).draw(canvas);
-                    }
-                } else {
-                    boolean z3 = ng6Var.d;
-                    float f4 = ng6Var.e;
-                    float f5 = ng6Var.c;
-                    float f6 = f4 + measuredWidth3;
-                    if (z3) {
-                        canvas.translate(f6, (height - ((i * 10) * f5)) + ((10 - arrayList2.size()) * i));
-                        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                            canvas.translate(0.0f, i);
-                            ((StaticLayout) arrayList2.get(i4)).draw(canvas);
-                        }
-                    } else {
-                        canvas.translate(f6, (((i * 10) * f5) + height) - ((10 - arrayList2.size()) * i));
-                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                            canvas.translate(0.0f, -i);
-                            ((StaticLayout) arrayList2.get(i5)).draw(canvas);
-                        }
-                    }
-                }
-                canvas.restore();
-                i2++;
-            }
-            canvas.restore();
-        } else if (this.d != null) {
-            canvas.save();
-            canvas.translate(measuredWidth3, height);
-            this.d.draw(canvas);
-            canvas.restore();
-        }
-        if (limitPreviewView.e()) {
-            canvas.restore();
-            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.y, 31);
-            canvas.drawRect(an.M(12.0f), an.M(10.0f), getMeasuredWidth() - an.M(12.0f), getMeasuredHeight() - an.M(10.0f), ((fr0) ((tg0) limitPreviewView.i0).b).D0(getX(), getY()));
-            canvas.restore();
         }
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        SpannableStringBuilder spannableStringBuilder = this.f;
-        TextPaint textPaint = this.c;
-        this.e = ls5.h(spannableStringBuilder, textPaint);
-        this.d = new StaticLayout(this.f, textPaint, an.M(12.0f) + ((int) this.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.e = 0.0f;
-        int i3 = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            float f = this.e;
-            if (i3 >= lineCount) {
-                setMeasuredDimension((int) (f + getPaddingRight() + getPaddingLeft()), an.M(8.0f) + an.M(44.0f));
-                b();
-                return;
-            }
-            this.e = Math.max(f, this.d.getLineWidth(i3));
-            i3++;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        if (f != getTranslationX()) {
-            super.setTranslationX(f);
-            invalidate();
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(45.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(45.0f), TLObject.FLAG_30));
     }
 }

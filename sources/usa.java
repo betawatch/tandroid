@@ -1,57 +1,118 @@
 // default package
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class usa extends tsa implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+public final class usa implements q40 {
+    public long b;
+    public long c;
+    public m40 d;
+    public m40 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public ByteBuffer h;
+    public long i;
+    public long j;
+    public boolean k;
+
+    @Override // q40
+    public final boolean c() {
+        return this.k && this.i >= this.j && !this.h.hasRemaining();
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        nz8 nz8Var = this.b;
-        nz8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (nz8Var.apply(next)) {
-                return next;
+    @Override // q40
+    public final ByteBuffer d() {
+        if (this.k && !this.h.hasRemaining()) {
+            long j = this.i;
+            long j2 = this.j;
+            if (j < j2) {
+                long j3 = (j2 - j) * this.d.d;
+                evh.q(j3 >= 0);
+                if (this.g.capacity() == 0) {
+                    this.g = ByteBuffer.allocateDirect(this.d.d << 12).order(ByteOrder.nativeOrder());
+                }
+                this.g.clear();
+                if (j3 < this.g.capacity()) {
+                    this.g.limit((int) j3);
+                }
+                this.i += this.g.remaining() / this.d.d;
+                return this.g;
             }
         }
-        we5.n();
-        return null;
+        ByteBuffer byteBuffer = this.h;
+        this.h = q40.a;
+        return byteBuffer;
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new usa(((SortedSet) this.a).headSet(obj), this.b);
+    @Override // q40
+    public final void e(o40 o40Var) {
+        m40 m40Var = this.e;
+        this.d = m40Var;
+        long j = this.c;
+        this.b = j;
+        this.j = t7f.s(m40Var.a, j);
+        this.i = 0L;
+        ByteBuffer byteBuffer = q40.a;
+        this.g = byteBuffer;
+        this.f = byteBuffer;
+        this.h = byteBuffer;
+        this.k = false;
+        evh.q(!isActive() || o40Var.a == 0);
     }
 
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
+    @Override // q40
+    public final void f(ByteBuffer byteBuffer) {
+        if (byteBuffer.hasRemaining()) {
+            this.i += byteBuffer.remaining() / this.d.d;
+            int remaining = byteBuffer.remaining();
+            if (this.f.capacity() < remaining) {
+                this.f = ByteBuffer.allocateDirect(remaining).order(ByteOrder.nativeOrder());
+            } else {
+                this.f.clear();
             }
-            sortedSet = sortedSet.headSet(last);
+            this.f.put(byteBuffer).flip();
+            this.h = this.f;
         }
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new usa(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    @Override // q40
+    public final m40 g(m40 m40Var) {
+        if (!t7f.P(m40Var.c)) {
+            throw new p40(m40Var);
+        }
+        this.e = m40Var;
+        return m40Var;
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new usa(((SortedSet) this.a).tailSet(obj), this.b);
+    @Override // q40
+    public final void h() {
+        this.k = true;
+    }
+
+    @Override // q40
+    public final boolean isActive() {
+        return (this.d.equals(m40.e) || this.b == -9223372036854775807L) ? false : true;
+    }
+
+    @Override // q40
+    public final void reset() {
+        m40 m40Var = m40.e;
+        this.e = m40Var;
+        this.d = m40Var;
+        this.j = 0L;
+        this.b = -9223372036854775807L;
+        this.c = -9223372036854775807L;
+        this.i = 0L;
+        ByteBuffer byteBuffer = q40.a;
+        this.g = byteBuffer;
+        this.f = byteBuffer;
+        this.k = false;
+    }
+
+    @Override // q40
+    public final long i(long j) {
+        return j;
     }
 }

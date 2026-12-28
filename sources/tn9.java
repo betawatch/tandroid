@@ -1,44 +1,46 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tn9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RecyclerView b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class tn9 extends View implements tie {
+    public final wie a;
+    public final Paint b;
+    public nm0 c;
 
-    public /* synthetic */ tn9(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
+    public tn9(Context context, wie wieVar) {
+        super(context);
+        this.b = new Paint();
+        this.a = wieVar;
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.K) {
-                        recyclerView.requestLayout();
-                        break;
-                    } else if (!recyclerView.P) {
-                        recyclerView.s();
-                        break;
-                    } else {
-                        recyclerView.O = true;
-                        break;
-                    }
-                }
-                break;
-            default:
-                zn9 zn9Var = recyclerView.g0;
-                if (zn9Var != null) {
-                    zn9Var.m();
-                }
-                recyclerView.E0 = false;
-                break;
-        }
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.ol));
+    }
+
+    public nm0 getRow() {
+        return this.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, nm.M(6.0f), getMeasuredWidth(), nm.M(6.0f) + 1, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(6.0f) + 1);
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        this.b.setColor(aje.u0(aje.ol, this.a));
     }
 }

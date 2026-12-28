@@ -1,24 +1,37 @@
 // default package
 
-import android.graphics.RectF;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class vg4 {
-    public float f;
-    public float g;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public int p;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public RectF[] e = new RectF[0];
-    public float h = 1.0f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class vg4 implements WritableByteChannel {
+    public final FileOutputStream a;
+    public final FileChannel b;
+
+    public vg4(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
+        this.b = fileOutputStream.getChannel();
+    }
+
+    public final void a(long j) {
+        this.b.position(j);
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return this.b.isOpen();
+    }
+
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        return this.b.write(byteBuffer);
+    }
 }

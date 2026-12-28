@@ -2,32 +2,35 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ikc extends TLObject {
-    public byte[] seed;
-    public long stake_ton_amount;
-    public long ton_amount;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ikc extends gkc {
+    public int boosts;
+    public int date;
+    public long stars;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.emojiGameOutcome";
+        return "prepaidStarsGiveaway";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.seed = inputSerializedData.readByteArray(z);
-        this.stake_ton_amount = inputSerializedData.readInt64(z);
-        this.ton_amount = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.stars = inputSerializedData.readInt64(z);
+        this.quantity = inputSerializedData.readInt32(z);
+        this.boosts = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-634726841);
-        outputSerializedData.writeByteArray(this.seed);
-        outputSerializedData.writeInt64(this.stake_ton_amount);
-        outputSerializedData.writeInt64(this.ton_amount);
+        outputSerializedData.writeInt32(-1700956192);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.stars);
+        outputSerializedData.writeInt32(this.quantity);
+        outputSerializedData.writeInt32(this.boosts);
+        outputSerializedData.writeInt32(this.date);
     }
 }

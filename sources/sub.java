@@ -1,35 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class sub extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uub b;
-
-    public /* synthetic */ sub(uub uubVar, byte b) {
-        this.a = b;
-        this.b = uubVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sub extends nub {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelParticipantsSearch";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        uub uubVar = this.b;
-        switch (b) {
-            case 0:
-                gvb gvbVar = uubVar.m0;
-                gvbVar.b0 = 0.0f;
-                gvbVar.V();
-                break;
-            default:
-                gvb gvbVar2 = uubVar.m0;
-                gvbVar2.a0 = 0.0f;
-                gvbVar2.d0 = 0.0f;
-                gvbVar2.V();
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.q = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(106343499);
+        outputSerializedData.writeString(this.q);
     }
 }

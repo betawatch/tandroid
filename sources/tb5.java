@@ -1,16 +1,47 @@
 // default package
 
-import android.os.Looper;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class tb5 {
-    public static final tb5 c = new tb5(new yn2(14), Looper.getMainLooper());
-    public final nkb a;
-    public final Looper b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tb5 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ssc b;
 
-    public tb5(nkb nkbVar, Looper looper) {
-        this.a = nkbVar;
-        this.b = looper;
+    public /* synthetic */ tb5(ssc sscVar, byte b) {
+        this.a = b;
+        this.b = sscVar;
+    }
+
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        ssc sscVar = (ssc) obj;
+        switch (this.a) {
+            case 0:
+                if (sscVar.id == this.b.id) {
+                }
+                break;
+            default:
+                if (sscVar.id == this.b.id) {
+                }
+                break;
+        }
+        return false;
     }
 }

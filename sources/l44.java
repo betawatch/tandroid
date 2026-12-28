@@ -1,50 +1,185 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.view.View;
 import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class l44 implements InputFilter {
-    public final TextView a;
-    public k44 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l44 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m44 b;
 
-    public l44(TextView textView) {
-        this.a = textView;
+    public /* synthetic */ l44(m44 m44Var, byte b) {
+        this.a = b;
+        this.b = m44Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = e44.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return e44.a().e(0, charSequence.length(), charSequence);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        TLRPC.StickerSet stickerSet;
+        TLRPC.StickerSet stickerSet2;
+        Integer num;
+        View view2;
+        int U;
+        int i;
+        TLRPC.StickerSet stickerSet3;
+        byte b = this.a;
+        m44 m44Var = this.b;
+        switch (b) {
+            case 0:
+                i44 i44Var = m44Var.x;
+                if (i44Var != null && (stickerSet = i44Var.b) != null) {
+                    t54 t54Var = m44Var.K;
+                    if (!t54Var.y2) {
+                        t54Var.y2 = true;
+                        ArrayList arrayList = new ArrayList(1);
+                        f8c f8cVar = new f8c();
+                        f8cVar.id = stickerSet.id;
+                        f8cVar.access_hash = stickerSet.access_hash;
+                        arrayList.add(f8cVar);
+                        new t34(t54Var, t54Var.c2, t54Var.getContext(), t54Var.d2, arrayList, stickerSet).show();
+                        break;
                     }
                 }
-            }
-            e44 a = e44.a();
-            k44 k44Var = this.b;
-            if (k44Var == null) {
-                k44Var = new k44(textView, this);
-                this.b = k44Var;
-            }
-            a.f(k44Var);
-            return charSequence;
+                break;
+            case 1:
+                ct8 ct8Var = m44Var.r;
+                TextView textView = m44Var.n;
+                TextView textView2 = m44Var.h;
+                if (textView2 == null || textView2.getVisibility() != 0 || !textView2.isEnabled()) {
+                    if (textView == null || textView.getVisibility() != 0 || !textView.isEnabled()) {
+                        if (ct8Var != null && ct8Var.getVisibility() == 0 && ct8Var.y.isEnabled()) {
+                            ct8Var.performClick();
+                            break;
+                        }
+                    } else {
+                        textView.performClick();
+                        break;
+                    }
+                } else {
+                    textView2.performClick();
+                    break;
+                }
+                break;
+            case 2:
+                t54 t54Var2 = m44Var.K;
+                ArrayList arrayList2 = t54Var2.t1;
+                i44 i44Var2 = m44Var.x;
+                if (i44Var2 != null && (stickerSet2 = i44Var2.b) != null) {
+                    i44Var2.f = true;
+                    f44 f44Var = t54Var2.V;
+                    int i2 = t54Var2.g1;
+                    ArrayList arrayList3 = t54Var2.u1;
+                    h44 h44Var = t54Var2.T;
+                    if (!arrayList2.contains(Long.valueOf(stickerSet2.id))) {
+                        arrayList2.add(Long.valueOf(m44Var.x.b.id));
+                    }
+                    m44Var.a(true);
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= h44Var.getChildCount()) {
+                            num = null;
+                            view2 = null;
+                        } else if (!(h44Var.getChildAt(i3) instanceof k44) || (U = RecyclerView.U((view2 = h44Var.getChildAt(i3)))) < 0 || (i = f44Var.x.get(U)) < 0 || i >= arrayList3.size() || arrayList3.get(i) == null || m44Var.x == null || ((i44) arrayList3.get(i)).b.id != m44Var.x.b.id) {
+                            i3++;
+                        } else {
+                            num = Integer.valueOf(U);
+                        }
+                    }
+                    if (num != null) {
+                        f44Var.E(num.intValue(), view2);
+                    }
+                    if (m44Var.s == null) {
+                        f8c f8cVar2 = new f8c();
+                        TLRPC.StickerSet stickerSet4 = m44Var.x.b;
+                        f8cVar2.id = stickerSet4.id;
+                        f8cVar2.access_hash = stickerSet4.access_hash;
+                        TLRPC.TL_messages_stickerSet o0 = sy6.e0(i2).o0(f8cVar2, true);
+                        if (o0 != null && o0.set != null) {
+                            e eVar = t54Var2.c2;
+                            if (eVar == null) {
+                                eVar = new hw0(m44Var, (byte) 5);
+                            }
+                            e24.A0(eVar, o0, true, null, new wy3(m44Var, (byte) 12));
+                            break;
+                        } else {
+                            yv7.f(i2).b(m44Var, 67);
+                            sy6 e0 = sy6.e0(i2);
+                            m44Var.s = f8cVar2;
+                            e0.o0(f8cVar2, false);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                t54 t54Var3 = m44Var.K;
+                i44 i44Var3 = m44Var.x;
+                if (i44Var3 != null && (stickerSet3 = i44Var3.b) != null) {
+                    i44Var3.f = false;
+                    ArrayList arrayList4 = t54Var3.t1;
+                    int i4 = t54Var3.g1;
+                    arrayList4.remove(Long.valueOf(stickerSet3.id));
+                    m44Var.a(true);
+                    a44 a44Var = t54Var3.M;
+                    if (a44Var != null) {
+                        a44Var.p(t54Var3.getEmojipacks());
+                    }
+                    t54Var3.U(t54Var3.U.H0());
+                    if (m44Var.w == null) {
+                        f8c f8cVar3 = new f8c();
+                        TLRPC.StickerSet stickerSet5 = m44Var.x.b;
+                        f8cVar3.id = stickerSet5.id;
+                        f8cVar3.access_hash = stickerSet5.access_hash;
+                        TLRPC.TL_messages_stickerSet o02 = sy6.e0(i4).o0(f8cVar3, true);
+                        if (o02 != null && o02.set != null) {
+                            e eVar2 = t54Var3.c2;
+                            if (eVar2 == null) {
+                                eVar2 = new hw0(m44Var, (byte) 5);
+                            }
+                            e eVar3 = eVar2;
+                            b04 b04Var = new b04(m44Var, o02, (byte) 4);
+                            Pattern pattern = e24.O1;
+                            if (eVar3.getFragmentView() != null) {
+                                sy6.e0(eVar3.getCurrentAccount()).k2(eVar3.getFragmentView().getContext(), o02, null, 0, eVar3, null, true, true, b04Var, false);
+                                break;
+                            }
+                        } else {
+                            yv7.f(i4).b(m44Var, 67);
+                            sy6 e02 = sy6.e0(i4);
+                            m44Var.w = f8cVar3;
+                            e02.o0(f8cVar3, false);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 4:
+                v44 v44Var = m44Var.K.x1;
+                if (v44Var != null) {
+                    v44Var.p();
+                    break;
+                }
+                break;
+            case 5:
+                v44 v44Var2 = m44Var.K.x1;
+                if (v44Var2 != null) {
+                    v44Var2.p();
+                    break;
+                }
+                break;
+            default:
+                v44 v44Var3 = m44Var.K.x1;
+                if (v44Var3 != null) {
+                    v44Var3.p();
+                    break;
+                }
+                break;
         }
-        return charSequence;
     }
 }

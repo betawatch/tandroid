@@ -1,154 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class xae extends mkb {
-    public final int a = aee.w0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class xae extends TLMethod {
+    public ArrayList<Integer> albums;
+    public String caption;
+    public ArrayList<TLRPC.MessageEntity> entities;
+    public int flags;
+    public p5c fwd_from_id;
+    public int fwd_from_story;
+    public boolean fwd_modified;
+    public TLRPC.InputMedia media;
+    public ArrayList<uac> media_areas;
+    public h3c music;
+    public boolean noforwards;
+    public p5c peer;
+    public int period;
+    public boolean pinned;
+    public ArrayList<h6c> privacy_rules;
+    public long random_id;
 
-    public xae(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.sendStory";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1885443944);
+        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.noforwards);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.fwd_modified);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 1, this.caption != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 256, this.albums != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 512, this.music != null);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        this.peer.serializeToStream(outputSerializedData);
+        this.media.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            Vector.serialize(outputSerializedData, this.media_areas);
         }
-    }
-
-    @Override // mkb
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.caption);
         }
-    }
-
-    @Override // mkb
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override // mkb
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = an.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = an.M(9.3f);
-            i = getBounds().top;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.entities);
         }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = fqd.a2;
-            paint.setAlpha(q28.d4);
+        Vector.serialize(outputSerializedData, this.privacy_rules);
+        outputSerializedData.writeInt64(this.random_id);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.period);
         }
-        float M2 = an.M(3.0f) + i2;
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(M2, f, fArr[0] * an.p, paint);
-        canvas.drawCircle(an.M(9.0f) + i2, f, fArr[1] * an.p, paint);
-        canvas.drawCircle(an.M(15.0f) + i2, f, fArr[2] * an.p, paint);
-        f();
-    }
-
-    @Override // mkb
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.fwd_from_id.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.fwd_from_story);
         }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (q28.f(this.a).g() && !this.i) {
-                an.i3(new u6e(this, (byte) 4), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + j;
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                float[] fArr3 = this.c;
-                if (f2 > 0.0f) {
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (f2 <= 320.0f) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
+        if (TLObject.hasFlag(this.flags, 256)) {
+            Vector.serializeInt(outputSerializedData, this.albums);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return an.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return an.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.music.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
     }
 }

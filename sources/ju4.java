@@ -1,67 +1,54 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class ju4 extends View {
-    public final RectF a;
-    private final Path b;
-    public final ap4 c;
-    public long d;
-    public final /* synthetic */ lu4 e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ju4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FragmentContextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ju4(lu4 lu4Var, Activity activity) {
-        super(activity);
-        this.e = lu4Var;
-        this.a = new RectF();
-        this.b = new Path();
-        this.c = new ap4(this, (byte) 8);
+    public /* synthetic */ ju4(FragmentContextView fragmentContextView, byte b) {
+        this.a = b;
+        this.b = fragmentContextView;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ku4 ku4Var;
-        lu4 lu4Var = this.e;
-        boolean z = lu4Var.e;
-        eu8 eu8Var = lu4Var.b;
-        long duration = eu8Var.getDuration();
-        if (duration > 0 && fqd.e2 != null) {
-            float a = lzg.a(eu8Var.j() / duration, 0.0f, 1.0f);
-            float O = an.O(1.5f);
-            h5a r0 = z ? eu8Var.r0() : null;
-            if (r0 != null) {
-                r0.h(0.0f, 0.0f, getWidth(), O, a, this.b);
-                canvas.drawPath(this.b, fqd.e2);
-            } else {
-                RectF rectF = this.a;
-                rectF.set(O, O, getWidth() - O, getHeight() - O);
-                canvas.drawArc(rectF, -90.0f, a * 360.0f, false, fqd.e2);
-            }
-        }
-        if (z && eu8Var.H() && (ku4Var = lu4Var.k) != null) {
-            ku4Var.invalidate();
-        }
-        ap4 ap4Var = this.c;
-        removeCallbacks(ap4Var);
-        if (lu4Var.O) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.d > 500) {
-            this.d = elapsedRealtime;
-            lu4Var.u();
-        }
-        if (eu8Var.g()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(ap4Var, 250L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FragmentContextView fragmentContextView = this.b;
+        switch (b) {
+            case 0:
+                e eVar = fragmentContextView.h;
+                if (fragmentContextView.j0 != null && (eVar instanceof yv1)) {
+                    ne2 groupCall = fragmentContextView.n.getGroupCall();
+                    if (groupCall != null && groupCall.k()) {
+                        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+                        String G = currentTime >= 86400 ? ki6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : nm.k0(currentTime);
+                        uo uoVar = fragmentContextView.m0;
+                        if (!fragmentContextView.l0) {
+                            G = ki6.M0(2131742885, null);
+                        }
+                        uoVar.t(G, true, true);
+                        nm.i3(fragmentContextView.p0, 1000L);
+                        fragmentContextView.r.invalidate();
+                        break;
+                    } else {
+                        fragmentContextView.k0 = false;
+                        fragmentContextView.o0 = false;
+                        break;
+                    }
+                } else {
+                    fragmentContextView.o0 = false;
+                    break;
+                }
+                break;
+            default:
+                float[] fArr = FragmentContextView.Z0;
+                fragmentContextView.f();
+                nm.i3(fragmentContextView.w0, 1000L);
+                break;
         }
     }
 }

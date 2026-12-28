@@ -1,38 +1,57 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class z49 extends ib1 implements c46 {
+    public final boolean a;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public enum z49 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    H(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    I(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    J(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    K(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    L(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    M(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    N(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    O(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+    public z49(Object obj, Class cls, String str, String str2, int i) {
+        super(obj, cls, str, str2, (i & 1) == 1);
+        this.a = false;
+    }
 
-    public final int a;
-    public final int b;
-    public final int c;
+    @Override // ib1
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final c46 getReflected() {
+        if (this.a) {
+            qwf.c("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+            return null;
+        }
+        z36 compute = compute();
+        if (compute != this) {
+            return (c46) compute;
+        }
+        throw new tz2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+    }
 
-    z49(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // ib1
+    public final z36 compute() {
+        return this.a ? this : super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof z49) {
+            z49 z49Var = (z49) obj;
+            return getOwner().equals(z49Var.getOwner()) && getName().equals(z49Var.getName()) && getSignature().equals(z49Var.getSignature()) && uy5.a(getBoundReceiver(), z49Var.getBoundReceiver());
+        }
+        if (obj instanceof c46) {
+            return obj.equals(compute());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        z36 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

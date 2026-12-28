@@ -1,43 +1,47 @@
 // default package
 
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sgb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lhb b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class sgb implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ tgb a;
 
-    public /* synthetic */ sgb(lhb lhbVar, byte b) {
-        this.a = b;
-        this.b = lhbVar;
+    public sgb(tgb tgbVar) {
+        this.a = tgbVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e R;
-        e R2;
-        byte b = this.a;
-        lhb lhbVar = this.b;
-        switch (b) {
-            case 0:
-                if (lhbVar.e > 0 && (R = LaunchActivity.R()) != null) {
-                    ti0 ti0Var = new ti0();
-                    ti0Var.a = true;
-                    R.showAsSheet(new xhb(), ti0Var);
-                    break;
-                }
-                break;
-            default:
-                if (lhbVar.e > 0 && (R2 = LaunchActivity.R()) != null) {
-                    ti0 ti0Var2 = new ti0();
-                    ti0Var2.a = true;
-                    R2.showAsSheet(new xhb(), ti0Var2);
-                    break;
-                }
-                break;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        tgb tgbVar = this.a;
+        j1b j1bVar = tgbVar.b;
+        Rect rect = tgbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
+        j1bVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        j1bVar.requestLayout();
+        if (i5 < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 }

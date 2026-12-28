@@ -1,33 +1,66 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jqe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.GroupCallParticipant c;
-
-    public /* synthetic */ jqe(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = groupCallParticipant;
+public enum jqe extends vre {
+    public jqe() {
+        super("BeforeAttributeValue", 36);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
-                break;
-            default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        nqe nqeVar = vre.g0;
+        if (d == 0) {
+            fpeVar.m(this);
+            fpeVar.i.v((char) 65533);
+            fpeVar.c = nqeVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == '\"') {
+                fpeVar.c = vre.e0;
+                return;
+            }
+            if (d != '`') {
+                qpe qpeVar = vre.a;
+                if (d == 65535) {
+                    fpeVar.l(this);
+                    fpeVar.k();
+                    fpeVar.c = qpeVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                if (d == '&') {
+                    xl1Var.q();
+                    fpeVar.c = nqeVar;
+                    return;
+                }
+                if (d == '\'') {
+                    fpeVar.c = vre.f0;
+                    return;
+                }
+                switch (d) {
+                    case yv7.w0 /* 60 */:
+                    case yv7.x0 /* 61 */:
+                        break;
+                    case yv7.y0 /* 62 */:
+                        fpeVar.m(this);
+                        fpeVar.k();
+                        fpeVar.c = qpeVar;
+                        break;
+                    default:
+                        xl1Var.q();
+                        fpeVar.c = nqeVar;
+                        break;
+                }
+                return;
+            }
+            fpeVar.m(this);
+            fpeVar.i.v(d);
+            fpeVar.c = nqeVar;
         }
     }
 }

@@ -1,48 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.widget.SeekBar;
-import org.telegram.messenger.beta.R;
+import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public class qr extends SeekBar {
-    public final rr a;
+public interface qr {
+    boolean a();
 
-    public qr(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.seekBarStyle);
-        otd.a(getContext(), this);
-        rr rrVar = new rr(this);
-        this.a = rrVar;
-        rrVar.W(attributeSet, R.attr.seekBarStyle);
-    }
+    int b();
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        rr rrVar = this.a;
-        qr qrVar = rrVar.r;
-        Drawable drawable = rrVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(qrVar.getDrawableState())) {
-            qrVar.invalidateDrawable(drawable);
-        }
-    }
+    void d(int i);
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
+    void dismiss();
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.j0(canvas);
-    }
+    CharSequence e();
+
+    Drawable h();
+
+    void i(CharSequence charSequence);
+
+    void j(Drawable drawable);
+
+    void l(int i);
+
+    void m(int i);
+
+    void n(int i, int i2);
+
+    int o();
+
+    void p(ListAdapter listAdapter);
 }

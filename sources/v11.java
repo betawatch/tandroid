@@ -1,226 +1,176 @@
 // default package
 
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import j$.util.Map;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class v11 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p21 b;
-    public final /* synthetic */ int c;
+public final class v11 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public /* synthetic */ v11(p21 p21Var, int i, byte b) {
-        this.a = b;
-        this.b = p21Var;
-        this.c = i;
+    public v11(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    public final void a(final long j) {
-        switch (this.a) {
-            case 0:
-                final p21 p21Var = this.b;
-                e21 e21Var = p21Var.a;
-                final byte b = 1;
-                final int i = this.c;
-                e21Var.j(new Runnable() { // from class: x11
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        long j2 = j;
-                        int i2 = i;
-                        p21 p21Var2 = p21Var;
-                        byte b3 = 0;
-                        switch (b2) {
-                            case 0:
-                                ArrayList arrayList = p21Var2.P;
-                                e21 e21Var2 = p21Var2.a;
-                                if (i2 == p21Var2.b && p21Var2.c == 1) {
-                                    if (j2 > 0) {
-                                        p21Var2.j = j2;
-                                        p21Var2.k = e21Var2.h();
-                                        long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(p21Var2.i * 1000, 1000L) + 3000)), j2 - 1000);
-                                        if (min > 0) {
-                                            p21Var2.c = (byte) 2;
-                                            long j3 = p21Var2.f;
-                                            if (j3 < 0) {
-                                                StringBuilder o = g09.o(j2, "edge ", ", starting at ");
-                                                o.append(min);
-                                                e21Var2.a(o.toString());
-                                                p21Var2.g = min;
-                                                p21Var2.e = p21.m(min);
-                                            } else if (!p21Var2.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = g09.o(j2, "edge ", " behind the buffer at ");
-                                                o2.append(p21Var2.f);
-                                                o2.append(": a new timeline, starting at ");
-                                                o2.append(min);
-                                                e21Var2.a(o2.toString());
-                                                p21Var2.e(true);
-                                                int size = arrayList.size();
-                                                int i3 = 0;
-                                                while (i3 < size) {
-                                                    Object obj = arrayList.get(i3);
-                                                    i3++;
-                                                    p21Var2.f((k21) obj);
-                                                }
-                                                arrayList.clear();
-                                                p21Var2.h = false;
-                                                p21Var2.g = min;
-                                                p21Var2.e = p21.m(min);
-                                            } else if (min <= j3) {
-                                                p21Var2.e = Math.max(p21Var2.e, p21Var2.b());
-                                                StringBuilder o3 = g09.o(j2, "edge ", ", anchor ");
-                                                o3.append(min);
-                                                o3.append(" inside the buffer, continuing at ");
-                                                o3.append(p21Var2.e);
-                                                e21Var2.a(o3.toString());
-                                            } else {
-                                                StringBuilder o4 = g09.o(j2, "edge ", ", jumping to ");
-                                                o4.append(min);
-                                                e21Var2.a(o4.toString());
-                                                p21Var2.e(true);
-                                                int size2 = arrayList.size();
-                                                int i4 = 0;
-                                                while (i4 < size2) {
-                                                    Object obj2 = arrayList.get(i4);
-                                                    i4++;
-                                                    p21Var2.f((k21) obj2);
-                                                }
-                                                arrayList.clear();
-                                                p21Var2.h = false;
-                                                p21Var2.g = min;
-                                                p21Var2.e = p21.m(min);
-                                            }
-                                            p21Var2.w();
-                                            break;
-                                        } else {
-                                            p21.d(p21Var2.m);
-                                            p21Var2.m = e21Var2.j(new y11(p21Var2, b3), 1000L);
-                                            break;
-                                        }
-                                    } else {
-                                        p21.d(p21Var2.m);
-                                        p21Var2.m = e21Var2.j(new y11(p21Var2, b3), 1000L);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                if (i2 == p21Var2.b) {
-                                    p21Var2.s = false;
-                                    if (p21Var2.c == 2 && j2 > 0) {
-                                        p21Var2.j = j2;
-                                        p21Var2.k = p21Var2.a.h();
-                                        p21Var2.E();
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
+    
+        continue;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String c(String str) {
+        boolean z;
+        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
+            if (!mediaCodecInfo.isEncoder()) {
+                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
+                int length = supportedTypes.length;
+                int i = 0;
+                while (true) {
+                    if (i >= length) {
+                        break;
                     }
-                }, 0L);
-                break;
-            default:
-                final p21 p21Var2 = this.b;
-                e21 e21Var2 = p21Var2.a;
-                final byte b2 = 0;
-                final int i2 = this.c;
-                e21Var2.j(new Runnable() { // from class: x11
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        long j2 = j;
-                        int i22 = i2;
-                        p21 p21Var22 = p21Var2;
-                        byte b3 = 0;
-                        switch (b22) {
-                            case 0:
-                                ArrayList arrayList = p21Var22.P;
-                                e21 e21Var22 = p21Var22.a;
-                                if (i22 == p21Var22.b && p21Var22.c == 1) {
-                                    if (j2 > 0) {
-                                        p21Var22.j = j2;
-                                        p21Var22.k = e21Var22.h();
-                                        long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(p21Var22.i * 1000, 1000L) + 3000)), j2 - 1000);
-                                        if (min > 0) {
-                                            p21Var22.c = (byte) 2;
-                                            long j3 = p21Var22.f;
-                                            if (j3 < 0) {
-                                                StringBuilder o = g09.o(j2, "edge ", ", starting at ");
-                                                o.append(min);
-                                                e21Var22.a(o.toString());
-                                                p21Var22.g = min;
-                                                p21Var22.e = p21.m(min);
-                                            } else if (!p21Var22.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = g09.o(j2, "edge ", " behind the buffer at ");
-                                                o2.append(p21Var22.f);
-                                                o2.append(": a new timeline, starting at ");
-                                                o2.append(min);
-                                                e21Var22.a(o2.toString());
-                                                p21Var22.e(true);
-                                                int size = arrayList.size();
-                                                int i3 = 0;
-                                                while (i3 < size) {
-                                                    Object obj = arrayList.get(i3);
-                                                    i3++;
-                                                    p21Var22.f((k21) obj);
-                                                }
-                                                arrayList.clear();
-                                                p21Var22.h = false;
-                                                p21Var22.g = min;
-                                                p21Var22.e = p21.m(min);
-                                            } else if (min <= j3) {
-                                                p21Var22.e = Math.max(p21Var22.e, p21Var22.b());
-                                                StringBuilder o3 = g09.o(j2, "edge ", ", anchor ");
-                                                o3.append(min);
-                                                o3.append(" inside the buffer, continuing at ");
-                                                o3.append(p21Var22.e);
-                                                e21Var22.a(o3.toString());
-                                            } else {
-                                                StringBuilder o4 = g09.o(j2, "edge ", ", jumping to ");
-                                                o4.append(min);
-                                                e21Var22.a(o4.toString());
-                                                p21Var22.e(true);
-                                                int size2 = arrayList.size();
-                                                int i4 = 0;
-                                                while (i4 < size2) {
-                                                    Object obj2 = arrayList.get(i4);
-                                                    i4++;
-                                                    p21Var22.f((k21) obj2);
-                                                }
-                                                arrayList.clear();
-                                                p21Var22.h = false;
-                                                p21Var22.g = min;
-                                                p21Var22.e = p21.m(min);
-                                            }
-                                            p21Var22.w();
-                                            break;
-                                        } else {
-                                            p21.d(p21Var22.m);
-                                            p21Var22.m = e21Var22.j(new y11(p21Var22, b3), 1000L);
-                                            break;
-                                        }
-                                    } else {
-                                        p21.d(p21Var22.m);
-                                        p21Var22.m = e21Var22.j(new y11(p21Var22, b3), 1000L);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                if (i22 == p21Var22.b) {
-                                    p21Var22.s = false;
-                                    if (p21Var22.c == 2 && j2 > 0) {
-                                        p21Var22.j = j2;
-                                        p21Var22.k = p21Var22.a.h();
-                                        p21Var22.E();
-                                        break;
-                                    }
-                                }
-                                break;
+                    if (supportedTypes[i].equalsIgnoreCase(str)) {
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            z = mediaCodecInfo.isHardwareAccelerated();
+                        } else {
+                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
+                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
                         }
+                        if (z) {
+                            return mediaCodecInfo.getName();
+                        }
+                    } else {
+                        i++;
                     }
-                }, 0L);
+                }
+            }
+        }
+        return null;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r11 < r0.longValue()) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
+    
+        if (r11 <= r2.longValue()) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(long j, n11 n11Var) {
+        if (!this.f) {
+            String str = n11Var.a;
+            if (this.d.contains(str) && !this.c.contains(str)) {
+                Long l = (Long) this.i.get(str);
+                if (l != null) {
+                }
+                qe0 a = qe0.a(n11Var.e, n11Var.d);
+                if (a == null || a.c <= 0) {
+                    Map.-EL.merge(this.g, n11Var.a, Long.valueOf(j), new p11((byte) 0));
+                    return false;
+                }
+                Map.-EL.merge(this.h, n11Var.a, Long.valueOf(j), new p11((byte) 0));
+                u11 u11Var = (u11) this.b.get(n11Var.a);
+                if (u11Var == null) {
+                    u11Var = new u11(this, n11Var.a);
+                    this.b.put(n11Var.a, u11Var);
+                }
+                u11 u11Var2 = u11Var;
+                byte[] bArr = n11Var.d;
+                int i = a.b;
+                u11Var2.c.post(new xd7((Object) u11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
+                return true;
+            }
+            Long l2 = (Long) this.h.get(str);
+            if (this.j.contains(str)) {
+                if (this.b.containsKey(str)) {
+                    if (l2 != null) {
+                    }
+                }
+            }
+        }
+        Map.-EL.merge(this.g, n11Var.a, Long.valueOf(j), new p11((byte) 0));
+        return false;
+    }
+
+    public final void b(String str, Throwable th) {
+        if (y21.a) {
+            tg4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+        }
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
+    }
+
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
                 break;
+            } else {
+                jArr2 = jArr3;
+            }
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
+                }
+            }
+        }
+    }
+
+    public final void e(String str) {
+        u11 u11Var = (u11) this.b.remove(str);
+        if (u11Var != null) {
+            u11Var.c.post(new s11(u11Var, (byte) 0));
         }
     }
 }

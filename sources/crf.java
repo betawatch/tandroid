@@ -1,57 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* loaded from: classes.dex */
-public final class crf extends c4 {
-    public static final Parcelable.Creator<crf> CREATOR = new rqf((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class crf implements ViewTreeObserver.OnWindowFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q4f b;
 
-    public crf(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
+    public /* synthetic */ crf(q4f q4fVar, byte b) {
+        this.a = b;
+        this.b = q4fVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.ViewTreeObserver.OnWindowFocusChangeListener
+    public final void onWindowFocusChanged(boolean z) {
+        EditTextBoldCursor editTextBoldCursor;
+        EditTextBoldCursor editTextBoldCursor2;
+        byte b = this.a;
+        q4f q4fVar = this.b;
+        switch (b) {
+            case 0:
+                nrf nrfVar = (nrf) q4fVar;
+                Runnable runnable = nrfVar.N;
+                if (z && nrfVar.M && (editTextBoldCursor = nrfVar.L) != null) {
+                    editTextBoldCursor.removeCallbacks(runnable);
+                    nrfVar.L.post(runnable);
+                    break;
+                }
+                break;
+            default:
+                dsf dsfVar = (dsf) q4fVar;
+                if (z) {
+                    ehf ehfVar = dsfVar.Y;
+                    if (dsfVar.X && (editTextBoldCursor2 = dsfVar.h) != null) {
+                        editTextBoldCursor2.removeCallbacks(ehfVar);
+                        dsfVar.h.post(ehfVar);
+                        break;
+                    }
+                }
+                break;
         }
-        if (obj instanceof crf) {
-            crf crfVar = (crf) obj;
-            if (this.a == crfVar.a && this.b == crfVar.b && this.c == crfVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
-        sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
-        sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return cz6.q(sb, this.c, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        s4h.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        s4h.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        s4h.s(parcel, r);
     }
 }

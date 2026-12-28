@@ -1,129 +1,379 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.util.LongSparseArray;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uf3 {
-    public final qn6 a;
-    public final jqa b;
-    public final int[] c;
-    public final int d;
-    public final dc3 e;
-    public final long f;
-    public final bw8 g;
-    public final sf3[] h;
-    public fe4 i;
-    public va3 j;
-    public int k;
-    public ck0 l;
-    public boolean m;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class uf3 extends LinearLayout implements tie {
+    public int H;
+    public final qje a;
+    public tb6 b;
+    public final fg2 c;
+    public final pa9 d;
+    public final tfe e;
+    public final tfe f;
+    public int h;
+    public final byte n;
+    public byte r;
+    public Boolean s;
+    public zie w;
+    public boolean x;
+    public wu9 y;
 
-    public uf3(g61 g61Var, qn6 qn6Var, va3 va3Var, jqa jqaVar, int i, int[] iArr, fe4 fe4Var, int i2, dc3 dc3Var, long j, boolean z, up9 up9Var, bw8 bw8Var) {
-        hs9 hs9Var;
-        sf3[] sf3VarArr;
-        lf4 g05Var;
-        bx4 bx4Var;
-        h61 h61Var;
-        this.a = qn6Var;
-        this.j = va3Var;
-        this.b = jqaVar;
-        this.c = iArr;
-        this.i = fe4Var;
-        this.d = i2;
-        this.e = dc3Var;
-        this.k = i;
-        this.f = j;
-        bw8 bw8Var2 = bw8Var;
-        this.g = bw8Var2;
-        long d = va3Var.d(i);
-        ArrayList a = a();
-        this.h = new sf3[fe4Var.length()];
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < this.h.length) {
-            hs9 hs9Var2 = (hs9) a.get(fe4Var.j(i4));
-            pj0 F = jqaVar.F(hs9Var2.b);
-            sf3[] sf3VarArr2 = this.h;
-            pj0 pj0Var = F == null ? (pj0) hs9Var2.b.get(i3) : F;
-            bx4 bx4Var2 = hs9Var2.a;
-            String str = bx4Var2.s;
-            if (!ht7.l(str)) {
-                if (str != null && (str.startsWith("video/webm") || str.startsWith("audio/webm") || str.startsWith("application/webm") || str.startsWith("video/x-matroska") || str.startsWith("audio/x-matroska") || str.startsWith("application/x-matroska"))) {
-                    hs9Var = hs9Var2;
-                    bx4Var = bx4Var2;
-                    sf3VarArr = sf3VarArr2;
-                    g05Var = new az6((nch) g61Var.c, !g61Var.b ? 3 : 1);
-                } else if (Objects.equals(str, "image/jpeg")) {
-                    g05Var = new xr5(1, (byte) 1);
-                } else if (Objects.equals(str, "image/png")) {
-                    g05Var = new vo0((byte) 1);
-                } else {
-                    int i5 = z ? 4 : 0;
-                    hs9Var = hs9Var2;
-                    sf3VarArr = sf3VarArr2;
-                    g05Var = new g05((nch) g61Var.c, (g61Var.b ? i5 : i5 | 32) | g05.g(3), null, up9Var, bw8Var2);
-                    bx4Var = bx4Var2;
-                }
-                h61Var = new h61(g05Var, i2, bx4Var);
-                h61 h61Var2 = h61Var;
-                long j2 = d;
-                int i6 = i4;
-                sf3VarArr[i6] = new sf3(j2, hs9Var, pj0Var, h61Var2, 0L, hs9Var.b());
-                i4 = i6 + 1;
-                bw8Var2 = bw8Var;
-                d = j2;
-                i3 = 0;
-            } else if (g61Var.b) {
-                g05Var = new ixb(((nch) g61Var.c).X(bx4Var2), bx4Var2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public uf3(Context context, e eVar, int i) {
+        super(context);
+        tb6 tb6Var;
+        wie wieVar = null;
+        this.b = null;
+        this.h = -1;
+        this.s = null;
+        this.n = i;
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, nqh.c(-2.0f, -1));
+        fg2 fg2Var = new fg2(eVar.getCurrentAccount(), 0L, null, (i == 0 || i == -1) ? 0 : 1);
+        this.c = fg2Var;
+        qje qjeVar = new qje(getContext(), wieVar, (byte) 5);
+        this.a = qjeVar;
+        qjeVar.setAdapter(fg2Var);
+        qjeVar.setSelectorDrawableColor(0);
+        qjeVar.setClipChildren(false);
+        qjeVar.setClipToPadding(false);
+        qjeVar.setHasFixedSize(true);
+        qjeVar.setItemAnimator(null);
+        qjeVar.setNestedScrollingEnabled(false);
+        b();
+        qjeVar.setFocusable(false);
+        qjeVar.setPadding(nm.M(12.0f), 0, nm.M(12.0f), 0);
+        qjeVar.setOnItemClickListener(new k0(this, eVar, (byte) 11));
+        kp4 kp4Var = new kp4(getContext(), null);
+        kp4Var.setViewType(14);
+        kp4Var.setVisibility(0);
+        if (i == 0 || i == -1) {
+            frameLayout.addView(kp4Var, nqh.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(qjeVar, nqh.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+        } else {
+            frameLayout.addView(kp4Var, nqh.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(qjeVar, nqh.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+        }
+        qjeVar.setEmptyView(kp4Var);
+        qjeVar.a2 = true;
+        qjeVar.b2 = false;
+        if (i == 0) {
+            pa9 pa9Var = new pa9(R.raw.sun_outline, nm.M(28.0f), nm.M(28.0f), true, null);
+            this.d = pa9Var;
+            pa9Var.h = true;
+            pa9Var.d0 = true;
+            pa9Var.j();
+            tfe tfeVar = new tfe(context);
+            this.e = tfeVar;
+            int i2 = aje.c6;
+            wu9 d0 = aje.d0(aje.v0(null, i2, false), 2, -1);
+            yje M = cke.M(i2);
+            tfeVar.setBackground(d0);
+            cke.j(tfeVar, d0, null, M, null);
+            addView(tfeVar, nqh.c(-2.0f, -1));
+            tfe tfeVar2 = new tfe(context);
+            this.f = tfeVar2;
+            tfeVar2.o(R.drawable.msg_colors, ki6.M0(2131745047, null), false);
+            addView(tfeVar2, nqh.c(-2.0f, -1));
+            tfeVar.setOnClickListener(new sf3(this, eVar, r9));
+            pa9Var.h = true;
+            tfeVar2.setOnClickListener(new o81(eVar, (byte) 29));
+            if (aje.j1()) {
+                tfeVar.p(ki6.M0(2131745022, null), pa9Var, true);
+                tfeVar.y += 2;
             } else {
-                h61Var = null;
-                hs9Var = hs9Var2;
-                sf3VarArr = sf3VarArr2;
-                h61 h61Var22 = h61Var;
-                long j22 = d;
-                int i62 = i4;
-                sf3VarArr[i62] = new sf3(j22, hs9Var, pj0Var, h61Var22, 0L, hs9Var.b());
-                i4 = i62 + 1;
-                bw8Var2 = bw8Var;
-                d = j22;
-                i3 = 0;
+                pa9Var.I(pa9Var.e[0] - 1);
+                tfeVar.p(ki6.M0(2131745023, null), pa9Var, true);
+                tfeVar.y += 2;
             }
-            hs9Var = hs9Var2;
-            bx4Var = bx4Var2;
-            sf3VarArr = sf3VarArr2;
-            h61Var = new h61(g05Var, i2, bx4Var);
-            h61 h61Var222 = h61Var;
-            long j222 = d;
-            int i622 = i4;
-            sf3VarArr[i622] = new sf3(j222, hs9Var, pj0Var, h61Var222, 0L, hs9Var.b());
-            i4 = i622 + 1;
-            bw8Var2 = bw8Var;
-            d = j222;
-            i3 = 0;
+        }
+        if (!sy6.e0(eVar.getCurrentAccount()).E0.isEmpty()) {
+            ArrayList arrayList = new ArrayList(sy6.e0(eVar.getCurrentAccount()).E0);
+            if (i == 0) {
+                x24 x24Var = new x24(eVar.getCurrentAccount());
+                x24Var.e = "🎨";
+                x24Var.c = hke.d("🎨");
+                x24Var.d = lzh.a(x24Var.e);
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                String string = sharedPreferences.getString("lastDayCustomTheme", null);
+                int i3 = sharedPreferences.getInt("lastDayCustomThemeAccentId", -1);
+                int i4 = 99;
+                String str = "Blue";
+                if (string == null || aje.Q0(string) == null) {
+                    string = sharedPreferences.getString("lastDayTheme", "Blue");
+                    zie Q0 = aje.Q0(string);
+                    if (Q0 == null) {
+                        i3 = 99;
+                        string = "Blue";
+                    } else {
+                        i3 = Q0.c0;
+                    }
+                    sharedPreferences.edit().putString("lastDayCustomTheme", string).apply();
+                } else if (i3 == -1) {
+                    i3 = aje.Q0(string).j0;
+                }
+                if (i3 != -1) {
+                    str = string;
+                    i4 = i3;
+                }
+                String string2 = sharedPreferences.getString("lastDarkCustomTheme", null);
+                int i5 = sharedPreferences.getInt("lastDarkCustomThemeAccentId", -1);
+                String str2 = "Dark Blue";
+                if (string2 == null || aje.Q0(string2) == null) {
+                    string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                    zie Q02 = aje.Q0(string2);
+                    if (Q02 == null) {
+                        i5 = 0;
+                        string2 = "Dark Blue";
+                    } else {
+                        i5 = Q02.c0;
+                    }
+                    sharedPreferences.edit().putString("lastDarkCustomTheme", string2).apply();
+                } else if (i5 == -1) {
+                    i5 = aje.Q0(str).j0;
+                }
+                if (i5 == -1) {
+                    i5 = 0;
+                } else {
+                    str2 = string2;
+                }
+                w24 w24Var = new w24();
+                w24Var.a = aje.Q0(str);
+                w24Var.e = i4;
+                x24Var.f.add(w24Var);
+                x24Var.f.add(null);
+                w24 w24Var2 = new w24();
+                w24Var2.a = aje.Q0(str2);
+                w24Var2.e = i5;
+                x24Var.f.add(w24Var2);
+                x24Var.f.add(null);
+                x24Var.n(eVar.getCurrentAccount());
+                gg2 gg2Var = new gg2(x24Var);
+                gg2Var.c = aje.j1() ? (byte) 0 : (byte) 2;
+                arrayList.add(gg2Var);
+            }
+            fg2Var.d = arrayList;
+            fg2Var.f();
+        }
+        a();
+        c();
+        updateColors();
+        int i6 = this.h;
+        if (i6 < 0 || (tb6Var = this.b) == null) {
+            return;
+        }
+        tb6Var.g1(i6, nm.M(16.0f));
+    }
+
+    public final void a() {
+        ArrayList arrayList;
+        byte b;
+        byte b2;
+        this.w = aje.I;
+        this.x = aje.j1();
+        byte b3 = this.n;
+        if (b3 == 0 || b3 == -1) {
+            this.r = aje.j1() ? (byte) 0 : (byte) 2;
+        } else if (aje.I.k().equals("Blue")) {
+            this.r = (byte) 0;
+        } else if (aje.I.k().equals("Day")) {
+            this.r = (byte) 1;
+        } else if (aje.I.k().equals("Night")) {
+            this.r = (byte) 2;
+        } else if (aje.I.k().equals("Dark Blue")) {
+            this.r = (byte) 3;
+        } else {
+            if (aje.j1() && ((b2 = this.r) == 2 || b2 == 3)) {
+                this.r = (byte) 0;
+            }
+            if (!aje.j1() && ((b = this.r) == 0 || b == 1)) {
+                this.r = (byte) 2;
+            }
+        }
+        fg2 fg2Var = this.c;
+        if (fg2Var.d != null) {
+            int i = 0;
+            while (true) {
+                int size = fg2Var.d.size();
+                arrayList = fg2Var.d;
+                if (i >= size) {
+                    break;
+                }
+                ((gg2) arrayList.get(i)).c = this.r;
+                i++;
+            }
+            fg2Var.m(0, arrayList.size());
+        }
+        c();
+    }
+
+    public final void b() {
+        Point point = nm.q;
+        boolean z = point.y > point.x;
+        Boolean bool = this.s;
+        if (bool == null || bool.booleanValue() != z) {
+            qje qjeVar = this.a;
+            byte b = this.n;
+            if (b != 0 && b != -1) {
+                int i = z ? 3 : 9;
+                tb6 tb6Var = this.b;
+                if (tb6Var instanceof nd5) {
+                    ((nd5) tb6Var).x1(i);
+                } else {
+                    qjeVar.setHasFixedSize(false);
+                    getContext();
+                    nd5 nd5Var = new nd5(i);
+                    nd5Var.O = new tf3((byte) 0);
+                    this.b = nd5Var;
+                    qjeVar.setLayoutManager(nd5Var);
+                }
+            } else if (this.b == null) {
+                getContext();
+                tb6 tb6Var2 = new tb6(0, false);
+                this.b = tb6Var2;
+                qjeVar.setLayoutManager(tb6Var2);
+            }
+            this.s = Boolean.valueOf(z);
         }
     }
 
-    public final ArrayList a() {
-        List list = this.j.b(this.k).c;
-        ArrayList arrayList = new ArrayList();
-        for (int i : this.c) {
-            arrayList.addAll(((ia) list.get(i)).c);
+    public final void c() {
+        fg2 fg2Var = this.c;
+        if (fg2Var.d == null) {
+            return;
         }
-        return arrayList;
+        this.h = -1;
+        int i = 0;
+        while (true) {
+            if (i >= fg2Var.d.size()) {
+                break;
+            }
+            TLRPC.TL_theme tL_theme = ((w24) ((gg2) fg2Var.d.get(i)).a.f.get(this.r)).b;
+            zie j = ((gg2) fg2Var.d.get(i)).a.j(this.r);
+            if (tL_theme != null) {
+                if (aje.I.a.equals(aje.p0(tL_theme.settings.get(((w24) ((gg2) fg2Var.d.get(i)).a.f.get(this.r)).d)))) {
+                    LongSparseArray longSparseArray = aje.I.g0;
+                    if (longSparseArray != null) {
+                        yie yieVar = (yie) longSparseArray.get(tL_theme.id);
+                        if (yieVar != null && yieVar.a == aje.I.c0) {
+                            this.h = i;
+                            break;
+                        }
+                    } else {
+                        this.h = i;
+                        break;
+                    }
+                } else {
+                    continue;
+                }
+                i++;
+            } else {
+                if (j != null) {
+                    if (aje.I.a.equals(j.k())) {
+                        if (((w24) ((gg2) fg2Var.d.get(i)).a.f.get(this.r)).e == aje.I.c0) {
+                            this.h = i;
+                            break;
+                        }
+                    } else {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+                i++;
+            }
+        }
+        if (this.h == -1 && this.n != 3) {
+            this.h = fg2Var.d.size() - 1;
+        }
+        int i2 = 0;
+        while (i2 < fg2Var.d.size()) {
+            ((gg2) fg2Var.d.get(i2)).d = i2 == this.h;
+            i2++;
+        }
+        fg2Var.E(this.h);
     }
 
-    public final sf3 b(int i) {
-        sf3[] sf3VarArr = this.h;
-        sf3 sf3Var = sf3VarArr[i];
-        pj0 F = this.b.F(sf3Var.b.b);
-        if (F == null || F.equals(sf3Var.c)) {
-            return sf3Var;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        b();
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        super.setBackgroundColor(i);
+        updateColors();
+    }
+
+    @Override // tie
+    public final void updateColors() {
+        zie zieVar;
+        pa9 pa9Var;
+        if (this.c != null && (zieVar = this.w) != null && (zieVar != aje.I || this.x != aje.j1())) {
+            a();
+            if (this.e != null && (pa9Var = this.d) != null) {
+                if (!pa9Var.m0) {
+                    this.d.I(aje.j1() ? 0 : this.d.e[0] - 1);
+                }
+                this.e.p(ki6.M0(aje.j1() ? 2131745022 : 2131745023, null), this.d, true);
+                this.e.y += 2;
+            }
         }
-        sf3 sf3Var2 = new sf3(sf3Var.e, sf3Var.b, F, sf3Var.a, sf3Var.f, sf3Var.d);
-        sf3VarArr[i] = sf3Var2;
-        return sf3Var2;
+        byte b = this.n;
+        if (b == 0 || b == -1) {
+            pa9 pa9Var2 = this.d;
+            if (pa9Var2 != null) {
+                pa9Var2.setColorFilter(new PorterDuffColorFilter(aje.v0(null, aje.k6, false), PorterDuff.Mode.SRC_IN));
+            }
+            tfe tfeVar = this.e;
+            if (tfeVar != null) {
+                aje.G1(tfeVar.getBackground(), aje.v0(null, aje.c6, false), true);
+                this.e.g(-1, aje.k6);
+            }
+            if (this.f != null) {
+                int v0 = aje.v0(null, aje.X5, false);
+                int v02 = aje.v0(null, aje.c6, false);
+                wu9 wu9Var = this.y;
+                if (vs8.B(wu9Var) && this.f.getBackground() == wu9Var && wu9Var.getNumberOfLayers() > 0 && (wu9Var.getDrawable(0) instanceof ColorDrawable)) {
+                    ((ColorDrawable) wu9Var.getDrawable(0)).setColor(v0);
+                    if (v02 != this.H) {
+                        this.H = v02;
+                        wu9Var.setColor(ColorStateList.valueOf(v02));
+                    }
+                } else {
+                    tfe tfeVar2 = this.f;
+                    wu9 e0 = aje.e0(v0, v02);
+                    this.y = e0;
+                    tfeVar2.setBackground(e0);
+                    this.H = v02;
+                }
+                tfe tfeVar3 = this.f;
+                int i = aje.k6;
+                tfeVar3.g(i, i);
+            }
+        }
+    }
+
+    @Override // tie
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

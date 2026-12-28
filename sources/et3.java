@@ -1,45 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.e;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class et3 implements l59 {
+    public static final Object c = new Object();
+    public volatile l59 a;
+    public volatile Object b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class et3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mt3 b;
-
-    public /* synthetic */ et3(mt3 mt3Var, byte b) {
-        this.a = b;
-        this.b = mt3Var;
+    public static l59 a(l59 l59Var) {
+        if (l59Var instanceof et3) {
+            return l59Var;
+        }
+        et3 et3Var = new et3();
+        et3Var.b = c;
+        et3Var.a = l59Var;
+        return et3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        mt3 mt3Var = this.b;
-        switch (b) {
-            case 0:
-                e eVar = mt3Var.f;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = eVar.a;
-                chatActivityEnterView.D1 = floatValue;
-                chatActivityEnterView.E2();
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mt3Var.f0 = floatValue2;
-                mt3Var.f.e(floatValue2);
-                break;
-            default:
-                mt3Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hw1 hw1Var = mt3Var.I0;
-                if (hw1Var != null && !hw1Var.g0()) {
-                    mt3Var.I0.e0();
-                    break;
-                }
-                break;
+    @Override // m59
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
         }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
     }
 }

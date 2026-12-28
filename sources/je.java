@@ -1,30 +1,59 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class je implements io0, ve {
-    public final /* synthetic */ df a;
+public final class je extends yhe {
+    public final /* synthetic */ byte d;
 
-    public /* synthetic */ je(df dfVar) {
-        this.a = dfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ je(Context context, byte b) {
+        super(context);
+        this.d = b;
     }
 
-    @Override // io0
-    public final int f(bqd bqdVar, boolean z) {
-        df dfVar = this.a;
-        cf cfVar = dfVar.j1;
-        return fr2.l(fqd.q1(dfVar.E0, dfVar.V0), fr2.p(-16777216, (int) ((cfVar != null ? cfVar.h() : dfVar.R0) * 255.0f)));
-    }
-
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        df dfVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = dfVar2.N;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dfVar2);
+    @Override // android.widget.TextView, android.view.View
+    public final void setEnabled(boolean z) {
+        switch (this.d) {
+            case 0:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            case 1:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            case 2:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            default:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
         }
-        dfVar2.dismiss();
+    }
+
+    @Override // yhe, android.widget.TextView
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(aje.H0(nm.M(20.0f), i));
+                break;
+            case 1:
+                super.setTextColor(i);
+                setBackground(aje.H0(nm.M(20.0f), i));
+                break;
+            case 2:
+                super.setTextColor(i);
+                setBackground(aje.H0(nm.M(20.0f), i));
+                break;
+            default:
+                super.setTextColor(i);
+                setBackgroundDrawable(aje.H0(nm.M(20.0f), i));
+                break;
+        }
     }
 }

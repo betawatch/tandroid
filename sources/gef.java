@@ -1,62 +1,41 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.Build;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class gef extends rb5 {
-    public final Bundle F;
+public abstract class gef {
+    public static final Method a;
 
-    public gef(sl4 sl4Var, xb5 xb5Var, yb5 yb5Var, Context context, Looper looper) {
-        super(q28.p3, sl4Var, xb5Var, yb5Var, context, looper);
-        this.F = new Bundle();
-    }
-
-    @Override // aj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        if (Build.VERSION.SDK_INT == 25) {
+            try {
+                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        return queryLocalInterface instanceof aff ? (aff) queryLocalInterface : new aff(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
-    @Override // aj0
-    public final hg4[] f() {
-        return rof.b;
-    }
-
-    @Override // aj0
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override // aj0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // aj0
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override // aj0
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override // aj0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // aj0
-    public final boolean x() {
-        return true;
+    public static float a(ViewConfiguration viewConfiguration, Context context) {
+        Method method;
+        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
+            try {
+                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
+        }
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
+            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        }
+        return 0.0f;
     }
 }

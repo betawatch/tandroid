@@ -1,67 +1,86 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.support.LongSparseIntArray;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class me7 extends ss8 {
-    public final /* synthetic */ pe7 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class me7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gj7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
 
-    public me7(pe7 pe7Var) {
-        this.a = pe7Var;
+    public /* synthetic */ me7(gj7 gj7Var, long j, int i, int i2, boolean z, byte b) {
+        this.a = b;
+        this.b = gj7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = z;
     }
 
-    @Override // ss8, ys8
-    public final void L(int i, die dieVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            pe7 pe7Var = this.a;
-            if (i < pe7Var.U.size()) {
-                pe7Var.y.w((TLRPC.BotInlineResult) pe7Var.U.get(i), z, i2);
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
-    @Override // ss8, ys8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            pe7 pe7Var = this.a;
-            if (i < pe7Var.U.size()) {
-                int childCount = pe7Var.getListView().getChildCount();
-                Object obj = pe7Var.U.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = pe7Var.getListView().getChildAt(i2);
-                    if (childAt instanceof k13) {
-                        k13 k13Var = (k13) childAt;
-                        if (k13Var.getResult() == obj) {
-                            imageReceiver = k13Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                zs8 zs8Var = new zs8();
-                                zs8Var.b = iArr[0];
-                                zs8Var.c = iArr[1];
-                                zs8Var.d = pe7Var.getListView();
-                                zs8Var.a = imageReceiver;
-                                zs8Var.e = imageReceiver.o();
-                                zs8Var.h = imageReceiver.y();
-                                return zs8Var;
-                            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        int i;
+        switch (this.a) {
+            case 0:
+                nm.h3(new me7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
+                break;
+            default:
+                gj7 gj7Var = this.b;
+                xo6 xo6Var = gj7Var.W;
+                long j2 = this.c;
+                yxb yxbVar = (yxb) xo6Var.f(j2);
+                int i2 = this.e;
+                if (yxbVar != null) {
+                    int i3 = yxbVar.unread_count;
+                    int i4 = this.d;
+                    if (i4 == 0 || i2 >= yxbVar.top_message) {
+                        yxbVar.unread_count = 0;
+                    } else {
+                        int max = Math.max(i3 - i4, 0);
+                        yxbVar.unread_count = max;
+                        if (i2 != Integer.MIN_VALUE && max > (i = yxbVar.top_message - i2)) {
+                            yxbVar.unread_count = i;
                         }
                     }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
+                    boolean z = yxbVar.unread_mark;
+                    if (z) {
+                        yxbVar.unread_mark = false;
+                        gj7Var.getMessagesStorage().L1(yxbVar.id, false);
                     }
+                    if ((i3 != 0 || z) && yxbVar.unread_count == 0) {
+                        j = j2;
+                        gj7Var.t2(j, 0L, null);
+                        if (gj7Var.m0()) {
+                            gj7Var.o5(null);
+                            gj7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    } else {
+                        j = j2;
+                    }
+                    gj7Var.getNotificationCenter().k(2, 256);
+                } else {
+                    j = j2;
                 }
-            }
+                long j3 = j;
+                if (!this.f) {
+                    gj7Var.getNotificationsController().L(null, j3, 0, i2, false);
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                    longSparseIntArray.put(j3, 0);
+                    gj7Var.getNotificationsController().J(longSparseIntArray);
+                    break;
+                } else {
+                    gj7Var.getNotificationsController().L(null, j3, 0, i2, true);
+                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
+                    longSparseIntArray2.put(j3, -1);
+                    gj7Var.getNotificationsController().J(longSparseIntArray2);
+                    break;
+                }
+                break;
         }
-        return null;
     }
 }

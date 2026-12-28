@@ -1,102 +1,124 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes3.dex */
-public final class ec9 extends FrameLayout {
-    public final /* synthetic */ gc9 a;
+public final class ec9 {
+    public final ImageReceiver a;
+    public cn b;
+    public id9 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = b6f.w0;
+    public float h = 1.0f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ec9(gc9 gc9Var, Context context) {
-        super(context);
-        this.a = gc9Var;
+    public ec9(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.C1 = true;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        gc9 gc9Var = this.a;
-        s63 s63Var = gc9Var.P;
-        RectF rectF = gc9Var.Q;
-        RectF rectF2 = gc9Var.R;
-        nwe nweVar = gc9Var.r;
-        if (view == nweVar && gc9Var.N > 0.0f) {
-            rectF2.set(0.0f, 0.0f, nweVar.getWidth(), nweVar.getHeight());
-            nweVar.getMatrix().mapRect(rectF2);
-            rectF2.offset(nweVar.getLeft(), nweVar.getTop());
-            rectF2.inset(-an.M(4.0f), -an.M(4.0f));
-            float M = an.M(28.0f);
-            if (rectF2.top < gc9Var.N + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
-                int saveLayer = canvas.saveLayer(rectF2, null);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, gc9Var.N));
-                if (rectF.height() > 0.0f) {
-                    canvas.drawRect(rectF, s63Var.s(1.0f, 1));
-                }
-                float f = rectF2.left;
-                float f2 = gc9Var.N;
-                rectF.set(f, f2, rectF2.right, M + f2);
-                s63Var.l(canvas, rectF, 1, 1.0f);
-                canvas.restoreToCount(saveLayer);
-                return drawChild;
+    public final void a(Canvas canvas) {
+        cn cnVar = this.b;
+        Rect rect = this.c;
+        if (cnVar != null) {
+            tm tmVar = cnVar.k;
+            if (tmVar != null) {
+                tmVar.o0((int) (rect.width() * 0.1f));
+            }
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
+        }
+        float f = rect.left;
+        float f2 = rect.top;
+        float width = rect.width();
+        float height = rect.height();
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(f, f2, width, height);
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.g(canvas);
+    }
+
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.H();
+            cn cnVar = this.b;
+            if (cnVar != null) {
+                cnVar.b(this.f);
+                return;
+            }
+            return;
+        }
+        imageReceiver.J();
+        cn cnVar2 = this.b;
+        if (cnVar2 != null) {
+            cnVar2.o(this.f);
+        }
+    }
+
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
             }
         }
-        return super.drawChild(canvas, view, j);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        gc9 gc9Var = this.a;
-        TextView textView = gc9Var.x;
-        l69 l69Var = gc9Var.w;
-        nwe nweVar = gc9Var.r;
-        getLocationOnScreen(gc9Var.Z);
-        int i5 = gc9Var.L.a;
-        int width = getWidth();
-        r26 r26Var = gc9Var.L;
-        int h = g09.h(width - r26Var.a, r26Var.c, 2, i5);
-        int height = ((getHeight() - gc9Var.L.d) - an.M(16.0f)) - (gc9Var.c() ? l69Var.getMeasuredHeight() : 0);
-        l69Var.layout(h - (l69Var.getMeasuredWidth() / 2), height, ((l69Var.getMeasuredWidth() + 1) / 2) + h, l69Var.getMeasuredHeight() + height);
-        int M = an.M(36.0f) + Math.max(gc9Var.L.b, an.m);
-        textView.layout(h - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + h, textView.getMeasuredHeight() + M);
-        gc9Var.d();
-        int measuredHeight = (textView.getVisibility() == 0 ? textView.getMeasuredHeight() + an.M(12.0f) : 0) + an.M(24.0f) + Math.max(gc9Var.L.b, an.m);
-        int max = Math.max(measuredHeight, Math.min(Math.max(measuredHeight, (height - an.M(24.0f)) - nweVar.getMeasuredHeight()), (getHeight() - nweVar.getMeasuredHeight()) / 2));
-        int measuredWidth = h - (nweVar.getMeasuredWidth() / 2);
-        nweVar.layout(measuredWidth, max, nweVar.getMeasuredWidth() + measuredWidth, nweVar.getMeasuredHeight() + max);
-        gc9Var.s.layout(0, 0, getWidth(), getHeight());
-        gc9Var.n.layout(0, 0, getWidth(), getHeight());
-        rn0.d(gc9Var.I, this);
-        gc9Var.e();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        gc9 gc9Var = this.a;
-        nwe nweVar = gc9Var.r;
-        r26 r26Var = gc9Var.L;
-        int max = Math.max(1, (size - r26Var.a) - r26Var.c);
-        gc9Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - an.M(24.0f)), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(an.M(60.0f), TLObject.FLAG_30));
-        TextView textView = gc9Var.x;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - an.M(48.0f)), TLObject.FLAG_31), 0);
-        int min = Math.min(an.M(420.0f), Math.max(1, max - an.M(24.0f)));
-        int max2 = Math.max(1, (((size2 - Math.max(gc9Var.L.b, an.m)) - gc9Var.L.d) - an.M(gc9Var.c() ? 120.0f : 48.0f)) - (textView.getVisibility() == 0 ? textView.getMeasuredHeight() + an.M(12.0f) : 0));
-        nweVar.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), 0);
-        if (nweVar.getMeasuredHeight() > max2) {
-            int paddingRight = nweVar.getPaddingRight() + nweVar.getPaddingLeft();
-            int paddingBottom = nweVar.getPaddingBottom() + nweVar.getPaddingTop();
-            nweVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max2 - paddingBottom) * (min - paddingRight)) / Math.max(1, nweVar.getMeasuredHeight() - paddingBottom)) + paddingRight), TLObject.FLAG_30), 0);
+    public final void e(id9 id9Var) {
+        if (Objects.equals(this.e, id9Var)) {
+            return;
         }
-        gc9Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        gc9Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.f();
+        cn cnVar = this.b;
+        if (cnVar != null) {
+            cnVar.o(this.f);
+            this.b = null;
+        }
+        this.e = id9Var;
+        boolean z = this.i;
+        String str = z ? "60_60_firstframe" : "60_60";
+        if (id9Var.f != null) {
+            dqb dqbVar = (dqb) sy6.e0(this.d).r.get(id9Var.f);
+            if (dqbVar != null) {
+                imageReceiver.X(yt5.b(dqbVar.select_animation), str, null, null, at3.f(dqbVar.select_animation, aje.g6, 0.2f, null), 0L, "tgs", id9Var, 0);
+                return;
+            }
+            return;
+        }
+        cn cnVar2 = new cn(z ? 13 : 1, b6f.w0, id9Var.g);
+        this.b = cnVar2;
+        if (this.g) {
+            cnVar2.b(this.f);
+        }
+        cn cnVar3 = this.b;
+        this.j = -16777216;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+        this.k = porterDuffColorFilter;
+        cnVar3.setColorFilter(porterDuffColorFilter);
     }
 }

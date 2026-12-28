@@ -1,46 +1,47 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public interface jne {
+    void F(float f);
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jne implements en9, fn9 {
-    public final /* synthetic */ pne a;
+    void H(boolean z);
 
-    public /* synthetic */ jne(pne pneVar) {
-        this.a = pneVar;
-    }
+    void K(float f, int i);
 
-    @Override // en9
-    public final void d(float f, float f2, int i, View view) {
-        pne pneVar = this.a;
-        one oneVar = pneVar.H;
-        if (oneVar == null || oneVar.b()) {
-            nne nneVar = (nne) view;
-            if (i != pneVar.J || pneVar.H == null) {
-                yfe yfeVar = pneVar.p0;
-                if (yfeVar == null || !((Boolean) yfeVar.h(Integer.valueOf(nneVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    pneVar.f(nneVar.a.a, i);
-                }
-            }
-        }
-    }
+    void O(float f);
 
-    @Override // fn9
-    public final boolean e(int i, View view) {
-        yfe yfeVar = this.a.b;
-        if (yfeVar == null) {
-            return false;
-        }
-        return ((Boolean) yfeVar.h(Integer.valueOf(((nne) view).a.a), view)).booleanValue();
-    }
+    void T(long j);
 
-    @Override // en9
-    public final boolean u(View view) {
-        return false;
-    }
+    void X(boolean z);
 
-    @Override // en9
-    public final void q(View view, float f, float f2) {
-    }
+    void Y(float f, int i);
+
+    void Z(float f);
+
+    void c0(float f);
+
+    void d(int i);
+
+    void d0(float f, int i);
+
+    void f0(float f);
+
+    void g(float f);
+
+    void h0();
+
+    void k0(float f);
+
+    void m0(int i, long j);
+
+    void n(float f);
+
+    void r(long j, boolean z);
+
+    void s0(long j);
+
+    void u();
+
+    void z(boolean z, float f);
 }

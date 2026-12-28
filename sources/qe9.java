@@ -1,56 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class qe9 extends c4 {
-    public static final Parcelable.Creator<qe9> CREATOR = new vjf(2);
-    public final vkg a;
-    public final String b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class qe9 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final /* synthetic */ View b;
+    final /* synthetic */ Path c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ kf9 e;
 
-    public qe9(String str, byte[] bArr, String str2, String str3) {
-        t2h.h(bArr);
-        this.a = vkg.o(bArr.length, bArr);
-        t2h.h(str);
-        this.b = str;
-        this.c = str2;
-        t2h.h(str3);
-        this.d = str3;
+    public qe9(kf9 kf9Var, View view, Path path, RectF rectF) {
+        this.e = kf9Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qe9)) {
-            return false;
-        }
-        qe9 qe9Var = (qe9) obj;
-        return m1h.a(this.a, qe9Var.a) && m1h.a(this.b, qe9Var.b) && m1h.a(this.c, qe9Var.c) && m1h.a(this.d, qe9Var.d);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int u0 = aje.u0(aje.X5, this.e.r2);
+        Paint paint = this.a;
+        paint.setColor(ro2.p(u0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final String toString() {
-        StringBuilder p = g09.p("PublicKeyCredentialUserEntity{\n id=", dzf.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return w50.k(p, this.d, "'}");
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = s4h.r(parcel, 20293);
-        s4h.c(parcel, 2, this.a.p());
-        s4h.l(parcel, 3, this.b);
-        s4h.l(parcel, 4, this.c);
-        s4h.l(parcel, 5, this.d);
-        s4h.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

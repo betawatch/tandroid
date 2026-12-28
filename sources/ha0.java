@@ -1,26 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ha0 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+import java.util.List;
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ha0 extends x03 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final String h;
+    public final List i;
+
+    public ha0(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = str2;
+        this.i = list;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof x03) {
+            ha0 ha0Var = (ha0) ((x03) obj);
+            if (this.a == ha0Var.a && this.b.equals(ha0Var.b) && this.c == ha0Var.c && this.d == ha0Var.d && this.e == ha0Var.e && this.f == ha0Var.f && this.g == ha0Var.g) {
+                String str = ha0Var.h;
+                String str2 = this.h;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    List list = ha0Var.i;
+                    List list2 = this.i;
+                    if (list2 != null ? list2.equals(list) : list == null) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
         long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return uk6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
-        }
-        float f = this.g;
-        return (uk6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        long j3 = this.g;
+        int i3 = (i2 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
+        String str = this.h;
+        int hashCode2 = (i3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        List list = this.i;
+        return hashCode2 ^ (list != null ? list.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
     }
 }

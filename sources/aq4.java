@@ -1,50 +1,77 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.DisplayMetrics;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class aq4 extends jpg {
-    public final /* synthetic */ fq4 a;
+public final class aq4 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
+    public float b;
+    public final /* synthetic */ cq4 c;
 
-    public aq4(fq4 fq4Var) {
-        this.a = fq4Var;
+    public aq4(cq4 cq4Var) {
+        this.c = cq4Var;
     }
 
-    @Override // jpg
-    public final boolean b(int i, int i2) {
-        fq4 fq4Var = this.a;
-        dq4 dq4Var = (dq4) fq4Var.j3.get(i);
-        dq4 dq4Var2 = (dq4) fq4Var.i3.get(i2);
-        if (!dq4Var.b(dq4Var2)) {
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        DisplayMetrics displayMetrics;
+        float f3;
+        cq4 cq4Var = this.c;
+        if (!cq4Var.f || cq4Var.n) {
             return false;
         }
-        byte b = dq4Var.d;
-        if (b != 4) {
-            return b == 6 ? dq4Var.c.equals(dq4Var2.c) : b == 7;
+        yxa yxaVar = cq4Var.c.m;
+        if ((f / 7.0f) + ((float) yxaVar.i) >= cq4Var.getWidth() / 2.0f) {
+            displayMetrics = cq4Var.getResources().getDisplayMetrics();
+            f3 = 2.1474836E9f;
+        } else {
+            displayMetrics = cq4Var.getResources().getDisplayMetrics();
+            f3 = -2.1474836E9f;
         }
-        TLObject tLObject = dq4Var.f;
-        if (tLObject instanceof TLRPC.User) {
-            TLObject tLObject2 = dq4Var2.f;
-            if (tLObject2 instanceof TLRPC.User) {
-                return ((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id;
-            }
+        yxaVar.i = cq4.a(displayMetrics, f3);
+        cq4Var.d.m.i = cq4.b(cq4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) cq4Var.d.m.i));
+        cq4Var.c.h();
+        cq4Var.d.h();
+        cq4Var.h = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        cq4 cq4Var = this.c;
+        int i = cq4Var.J;
+        if (!cq4Var.n) {
+            nm.r(cq4Var.r);
         }
-        if (!(tLObject instanceof TLRPC.Chat)) {
+        if (!cq4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
+            this.a = (float) cq4Var.c.m.i;
+            this.b = (float) cq4Var.d.m.i;
+            cq4Var.f = true;
+        }
+        if (cq4Var.f && !cq4Var.n) {
+            cq4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            cq4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            cq4Var.c.h();
+            cq4Var.d.h();
+        }
+        return cq4Var.f;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        cq4 cq4Var = this.c;
+        if (cq4Var.n || cq4Var.s) {
             return false;
         }
-        TLObject tLObject3 = dq4Var2.f;
-        return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
-    }
-
-    @Override // jpg
-    public final int c() {
-        return this.a.i3.size();
-    }
-
-    @Override // jpg
-    public final int d() {
-        return this.a.j3.size();
+        cq4Var.c(true);
+        return true;
     }
 }

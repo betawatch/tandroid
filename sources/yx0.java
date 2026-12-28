@@ -1,66 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.AnimatorSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class yx0 extends WebViewClient {
-    public final /* synthetic */ WebView a;
-    public final /* synthetic */ zx0 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yx0 implements ew3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public yx0(zx0 zx0Var, WebView webView) {
-        this.b = zx0Var;
-        this.a = webView;
+    public /* synthetic */ yx0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        int i = Build.VERSION.SDK_INT;
-        cy0 cy0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
-            sb.append(" didCrash=");
-            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
-            cy0Var.b(sb.toString());
-        } else {
-            cy0Var.b("newWebView.onRenderProcessGone");
+    @Override // ew3
+    public final void a(xxa xxaVar, boolean z, float f, float f2) {
+        AnimatorSet animatorSet;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((cp) obj).e();
+                break;
+            case 1:
+                n41 n41Var = (n41) obj;
+                if (n41Var.d == xxaVar) {
+                    n41Var.d = null;
+                    break;
+                }
+                break;
+            case 2:
+                d31 d31Var = (d31) obj;
+                if (!z) {
+                    d31Var.run();
+                    break;
+                }
+                break;
+            case 3:
+                bc1 bc1Var = (bc1) obj;
+                xxa xxaVar2 = bc1Var.I;
+                if (xxaVar2 != null) {
+                    xxaVar2.d();
+                    bc1Var.I = null;
+                    break;
+                }
+                break;
+            case 4:
+                v22 v22Var = (v22) obj;
+                if (v22Var.U3 == xxaVar && (animatorSet = v22Var.y) != null && !animatorSet.isRunning()) {
+                    up1 up1Var = v22Var.W3;
+                    v22Var.W3 = null;
+                    if (up1Var != null) {
+                        up1Var.run();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                m52 m52Var = (m52) obj;
+                m52Var.A0 = null;
+                m52Var.B0 = 1.0f;
+                m52Var.B0();
+                break;
+            case 6:
+                pt7 pt7Var = (pt7) obj;
+                if (pt7Var.e) {
+                    f = pt7Var.b;
+                }
+                pt7Var.a = f;
+                pt7Var.e = false;
+                pt7Var.g.C1();
+                break;
+            case 7:
+                kb8 kb8Var = (kb8) obj;
+                if (xxaVar == kb8Var.c) {
+                    kb8Var.c = null;
+                    break;
+                }
+                break;
+            case 8:
+                ((dl8) obj).E();
+                break;
+            case 9:
+                dga dgaVar = (dga) obj;
+                dgaVar.r = false;
+                dgaVar.dismiss();
+                break;
+            case 10:
+                fga fgaVar = (fga) obj;
+                fgaVar.s = false;
+                fgaVar.r = false;
+                if (!z) {
+                    xxaVar.d();
+                }
+                if (xxaVar == fgaVar.f) {
+                    fgaVar.f = null;
+                    break;
+                }
+                break;
+            case 11:
+                rma rmaVar = (rma) obj;
+                rmaVar.y1.setVisibility(8);
+                rmaVar.t2.setVisibility(8);
+                pma pmaVar = rmaVar.F1;
+                pmaVar.f = null;
+                pmaVar.f();
+                rmaVar.v2 = null;
+                rmaVar.G2 = false;
+                break;
+            case 12:
+                rma rmaVar2 = ((zla) obj).d;
+                rmaVar2.z1.setVisibility(8);
+                rmaVar2.A1.setVisibility(8);
+                rmaVar2.s2.setVisibility(8);
+                rmaVar2.v2 = null;
+                break;
+            case 13:
+                ((uma) obj).c.setTag(R.id.spring_tag, null);
+                break;
+            case 14:
+                ((hpf) obj).f(z, f);
+                break;
+            default:
+                nrf nrfVar = (nrf) obj;
+                nrfVar.e0 = null;
+                nrfVar.f0 = 1.0f;
+                nrfVar.O0();
+                break;
         }
-        try {
-            if (!an.O1(cy0Var.getContext())) {
-                return true;
-            }
-            Context context = cy0Var.getContext();
-            hy0 hy0Var = cy0Var.U;
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hy0Var == null ? null : hy0Var.e, context);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.V = oo6.M0(2131752027, null);
-            dfVar.X = an.S2(oo6.M0(2131752028, null), -1, 0, new lu0(this, (byte) 5), null);
-            alertDialog$Builder.j(oo6.M0(2131747396, null), null);
-            dfVar.setOnDismissListener(new n1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            lk4.g(e, true);
-            return false;
-        }
-    }
-
-    @Override // android.webkit.WebViewClient
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        hy0 hy0Var = this.b.e.U;
-        if (hy0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = hy0.U0;
-            hy0Var.E(parse, null, !hy0Var.s0, false, false);
-            this.a.destroy();
-        }
-        return true;
     }
 }

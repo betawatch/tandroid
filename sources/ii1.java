@@ -1,71 +1,79 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ii1 extends ss8 {
-    public final /* synthetic */ ti1 a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ii1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ d8f d;
 
-    public ii1(ti1 ti1Var) {
-        this.a = ti1Var;
+    public /* synthetic */ ii1(o5b o5bVar, TLObject tLObject, TLRPC.TL_error tL_error, d8f d8fVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = d8fVar;
     }
 
-    @Override // ss8, ys8
-    public final zs8 M(hh7 hh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        yn1 yn1Var;
-        hh7 messageObject;
-        vf2 vf2Var;
-        hh7 messageObject2;
-        ti1 ti1Var = this.a;
-        int childCount = ti1Var.w.getChildCount();
-        int i2 = 0;
-        while (true) {
-            ImageReceiver imageReceiver = null;
-            if (i2 >= childCount) {
-                return null;
-            }
-            View childAt = ti1Var.w.getChildAt(i2);
-            if (childAt instanceof vf2) {
-                if (hh7Var != null && (messageObject2 = (vf2Var = (vf2) childAt).getMessageObject()) != null && messageObject2.i1() == hh7Var.i1()) {
-                    imageReceiver = vf2Var.getPhotoImage();
-                }
-            } else if ((childAt instanceof yn1) && (messageObject = (yn1Var = (yn1) childAt).getMessageObject()) != null) {
-                if (hh7Var != null) {
-                    if (messageObject.i1() == hh7Var.i1()) {
-                        imageReceiver = yn1Var.getPhotoImage();
-                    }
-                } else if (fileLocation != null && messageObject.p0 != null) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= messageObject.p0.size()) {
-                            break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d8f d8fVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject == null) {
+                    e R = LaunchActivity.R();
+                    if (tL_error == null || R == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
+                        u41.Y().g0(tL_error, false);
+                    } else {
+                        LaunchActivity launchActivity = LaunchActivity.N1;
+                        if (launchActivity == null || !launchActivity.isFinishing()) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
+                            String M0 = ki6.M0(R.string.AppName, null);
+                            ze zeVar = alertDialog$Builder.a;
+                            zeVar.V = M0;
+                            HashMap hashMap = new HashMap();
+                            int i = aje.F5;
+                            hashMap.put("info1", Integer.valueOf(aje.v0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(aje.v0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, aje.v0(null, i, false), hashMap);
+                            zeVar.a0 = true;
+                            zeVar.V = ki6.M0(2131752258, null);
+                            zeVar.X = ki6.M0(2131752377, null);
+                            h50.v(null, 2131751964, alertDialog$Builder, null);
                         }
-                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
-                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
-                            imageReceiver = yn1Var.getPhotoImage();
-                            break;
-                        }
-                        i3++;
                     }
+                    d8fVar.a(null);
+                    break;
+                } else {
+                    d8fVar.a((ahd) tLObject);
+                    break;
                 }
-            }
-            if (imageReceiver != null) {
-                int[] iArr = new int[2];
-                childAt.getLocationInWindow(iArr);
-                zs8 zs8Var = new zs8();
-                zs8Var.b = iArr[0];
-                zs8Var.c = iArr[1];
-                zs8Var.d = ti1Var.w;
-                zs8Var.a = imageReceiver;
-                zs8Var.e = imageReceiver.o();
-                zs8Var.h = imageReceiver.y();
-                zs8Var.l = true;
-                return zs8Var;
-            }
-            i2++;
+                break;
+            default:
+                if (!(tLObject instanceof afd)) {
+                    o5b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    d8fVar.a(null);
+                    break;
+                } else {
+                    d8fVar.a((afd) tLObject);
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ ii1(TLObject tLObject, d8f d8fVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = d8fVar;
+        this.c = tL_error;
     }
 }

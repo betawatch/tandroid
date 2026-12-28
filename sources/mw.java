@@ -1,33 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.o;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class mw extends View {
-    public final RectF a;
+public final /* synthetic */ class mw implements View.OnScrollChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public mw(Activity activity) {
-        super(activity);
-        this.a = new RectF();
-        setImportantForAccessibility(2);
+    public /* synthetic */ mw(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() / 3;
-        float M = an.M(10.0f);
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, an.M(8.0f), measuredWidth << 1, M);
-        canvas.drawRoundRect(rectF, an.M(1.0f), an.M(1.0f), o.w1);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(18.0f));
+    @Override // android.view.View.OnScrollChangeListener
+    public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                che cheVar = ((l) ((kp5) obj)).T0;
+                if (cheVar != null && cheVar.w()) {
+                    cheVar.v();
+                    break;
+                }
+                break;
+            default:
+                xd4 xd4Var = (xd4) obj;
+                float f = xd4Var.h0;
+                if (f <= 0.0f || f >= 1.0f) {
+                    if (f >= 1.0f) {
+                        for (int i5 = 0; i5 < xd4Var.e0; i5++) {
+                            if (xd4Var.p(i5)) {
+                            }
+                        }
+                        break;
+                    }
+                }
+                xd4Var.requestLayout();
+                break;
+        }
     }
 }

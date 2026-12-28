@@ -1,26 +1,40 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class zda extends qq3 {
-    public final /* synthetic */ fp3 o0;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zda implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vfa b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zda(fp3 fp3Var, pn9 pn9Var, Activity activity, int i, int i2) {
-        super(pn9Var, activity, i, i2, false, null);
-        this.o0 = fp3Var;
+    public /* synthetic */ zda(vfa vfaVar, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = vfaVar;
+        this.c = message;
+        this.d = z;
     }
 
-    @Override // kce
-    public final void O(boolean z) {
-        ArrayList arrayList;
-        super.O(z);
-        yda ydaVar = this.o0.r0;
-        ydaVar.e(this.f0 || this.g0 || (arrayList = this.Z) == null || !arrayList.isEmpty(), z);
-        ydaVar.d.setText(oo6.M0(2131747736, null));
-        ydaVar.e.setVisibility(8);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        TLRPC.Message message = this.c;
+        vfa vfaVar = this.b;
+        switch (b) {
+            case 0:
+                vfaVar.c0(message.id);
+                vfaVar.h0(message.id, z);
+                break;
+            case 1:
+                vfaVar.c0(message.id);
+                vfaVar.h0(message.id, z);
+                break;
+            default:
+                vfaVar.f0(message, z);
+                break;
+        }
     }
 }

@@ -1,44 +1,32 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class qzd extends on9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public pzd e;
-    public int f;
-    public final /* synthetic */ rzd h;
+public final class qzd extends TLMethod {
+    public long hash;
+    public int limit;
+    public p5c peer;
 
-    public qzd(rzd rzdVar) {
-        this.h = rzdVar;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // on9
-    public final boolean D(qo9 qo9Var) {
-        return true;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.getRecentLocations";
     }
 
-    @Override // un9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // un9
-    public final void t(qo9 qo9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        bp5 bp5Var = (bp5) qo9Var.a;
-        bp5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        bp5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override // un9
-    public final qo9 x(ViewGroup viewGroup, int i) {
-        return new zm9(new bp5(viewGroup.getContext(), 1, 0, false));
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1881817312);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

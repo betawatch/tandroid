@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
 public final class j extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final class j extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.b;
         if (animator.equals(chatActivityEnterView.l3)) {
             byte b = this.a;
-            if (b != 3 && chatActivityEnterView.I0 != null && !an.E1()) {
+            if (b != 3 && chatActivityEnterView.I0 != null && !nm.E1()) {
                 chatActivityEnterView.I0.requestFocus();
             }
-            chatActivityEnterView.G();
+            chatActivityEnterView.H();
             if (b != 3) {
                 l lVar = chatActivityEnterView.G2;
                 if (lVar != null) {

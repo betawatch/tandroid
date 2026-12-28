@@ -1,18 +1,35 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class ug1 {
-    public static final wa c = new wa((byte) 18);
-    public final e93 a;
-    public final int b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ug1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jh1 b;
 
-    public ug1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
-        this.a = new e93(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, z ? i3 : -16777216, TLObject.FLAG_31, 0.0f, 0);
-        this.b = i4;
+    public /* synthetic */ ug1(jh1 jh1Var, byte b) {
+        this.a = b;
+        this.b = jh1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jh1 jh1Var = this.b;
+        switch (b) {
+            case 0:
+                jh1Var.i1(false);
+                jh1Var.I.f();
+                break;
+            case 1:
+                jh1Var.L0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                jh1Var.q1();
+                jh1Var.M0 = null;
+                break;
+            default:
+                jh1Var.h1();
+                break;
+        }
     }
 }

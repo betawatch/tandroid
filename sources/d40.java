@@ -1,100 +1,306 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class d40 extends ti9 {
-    public final c40 H;
-    public final c40 I;
-    public long J;
-    public final /* synthetic */ float K;
-    public final /* synthetic */ y40 L;
-    public float r;
-    public float s;
-    public int w;
-    public long x;
-    public long y;
+public abstract class d40 extends FrameLayout {
+    public final TextView[] a;
+    public final float[] b;
+    public final int c;
+    public final Matrix d;
+    public final Paint e;
+    public final Paint f;
+    public boolean h;
+    public AnimatorSet n;
+    public LinearGradient r;
+    public int s;
+    public final RectF w;
+    public int x;
+    public boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d40(y40 y40Var, Activity activity, float f) {
-        super(activity);
-        this.L = y40Var;
-        this.K = f;
-        this.w = 0;
-        this.H = new c40(this, (byte) 0);
-        this.I = new c40(this, (byte) 1);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
-    
-        if (r6 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        y40 y40Var = this.L;
-        d40 d40Var = y40Var.C1;
-        if (y40Var.L1.x || y40Var.z2 == 1) {
-            return false;
-        }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        c40 c40Var = this.H;
-        if (action == 0) {
-            this.r = rawX;
-            this.s = rawY;
-            this.J = System.currentTimeMillis();
-            y40Var.z2 = 0;
-            an.i3(c40Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
+    public d40(Context context) {
+        super(context);
+        this.a = new TextView[2];
+        this.b = new float[]{0.0f, 0.75f};
+        this.c = nm.M(24.0f);
+        this.s = -1;
+        this.w = new RectF();
+        for (int i = 0; i < 2; i++) {
+            this.a[i] = a();
+            if (i == 1) {
+                this.a[i].setAlpha(0.0f);
+                this.a[i].setVisibility(8);
             }
-            setPressed(true);
-            return true;
+            addView(this.a[i], nqh.c(-1.0f, -2));
         }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.K;
-                if (f3 > f4 * f4 && y40Var.z2 == 0) {
-                    an.r(c40Var);
-                    setPressed(false);
+        this.d = new Matrix();
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    public abstract TextView a();
+
+    public final void b(CharSequence charSequence, boolean z) {
+        final byte b;
+        boolean z2 = this.h;
+        TextView[] textViewArr = this.a;
+        CharSequence text = textViewArr[z2 ? 1 : 0].getText();
+        if (TextUtils.isEmpty(text) || !z) {
+            textViewArr[this.h ? 1 : 0].setText(charSequence);
+            return;
+        }
+        if (TextUtils.equals(charSequence, text)) {
+            return;
+        }
+        final byte b2 = 0;
+        this.s = 0;
+        int min = Math.min(charSequence.length(), text.length());
+        int i = 0;
+        while (true) {
+            b = 1;
+            if (i >= min || charSequence.charAt(i) != text.charAt(i)) {
+                break;
+            }
+            this.s++;
+            i++;
+        }
+        byte b3 = 3;
+        if (this.s <= 3) {
+            this.s = -1;
+        }
+        boolean z3 = this.h;
+        boolean z4 = !z3;
+        this.h = z4;
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.n = animatorSet2;
+        animatorSet2.addListener(new y7(this, z3 ? 1 : 0, b3));
+        textViewArr[z4 ? 1 : 0].setText(charSequence);
+        textViewArr[z4 ? 1 : 0].bringToFront();
+        textViewArr[z4 ? 1 : 0].setVisibility(0);
+        float[] fArr = this.b;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr[z3 ? 1 : 0], 0.75f);
+        ofFloat.setDuration(200L);
+        final int i2 = z3 ? 1 : 0;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: c40
+            public final /* synthetic */ d40 b;
+
+            /* JADX WARN: Multi-variable type inference failed */
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b4 = b2;
+                boolean z5 = i2;
+                d40 d40Var = this.b;
+                switch (b4) {
+                    case 0:
+                        d40Var.b[z5 ? 1 : 0] = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        d40Var.invalidate();
+                        break;
+                    default:
+                        d40Var.b[z5 ? 1 : 0] = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        d40Var.invalidate();
+                        break;
                 }
             }
-            return true;
+        });
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(fArr[z4 ? 1 : 0], 0.0f);
+        ofFloat2.setStartDelay(100L);
+        ofFloat2.setDuration(200L);
+        final int i3 = z4 ? 1 : 0;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: c40
+            public final /* synthetic */ d40 b;
+
+            /* JADX WARN: Multi-variable type inference failed */
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b4 = b;
+                boolean z5 = i3;
+                d40 d40Var = this.b;
+                switch (b4) {
+                    case 0:
+                        d40Var.b[z5 ? 1 : 0] = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        d40Var.invalidate();
+                        break;
+                    default:
+                        d40Var.b[z5 ? 1 : 0] = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        d40Var.invalidate();
+                        break;
+                }
+            }
+        });
+        Property property = View.ALPHA;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textViewArr[z3 ? 1 : 0], (Property<TextView, Float>) property, 0.0f);
+        ofFloat3.setStartDelay(75L);
+        ofFloat3.setDuration(150L);
+        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textViewArr[z4 ? 1 : 0], (Property<TextView, Float>) property, 1.0f);
+        ofFloat4.setStartDelay(75L);
+        ofFloat4.setDuration(150L);
+        this.n.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
+        this.n.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        Canvas canvas2;
+        Paint paint;
+        TextView[] textViewArr = this.a;
+        boolean z2 = true;
+        char c = view == textViewArr[0] ? (char) 0 : (char) 1;
+        if (this.y) {
+            this.s = -1;
         }
-        an.r(c40Var);
-        c40 c40Var2 = this.I;
-        an.r(c40Var2);
-        if (y40Var.z2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.J < 300) {
-            MediaController.x().T();
-            d40Var.setProgress(0.0f);
-            d40Var.d();
+        if (this.s > 0) {
+            int length = textViewArr.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                TextView textView = textViewArr[i];
+                if ((textView instanceof bs6) && ((bs6) textView).d) {
+                    this.s = -1;
+                    break;
+                }
+                i++;
+            }
         }
-        if (this.w > 0) {
-            this.y = 0L;
-            c40Var2.run();
-            MediaController.x().Z();
+        int i2 = this.s;
+        RectF rectF = this.w;
+        if (i2 <= 0 || textViewArr[this.h ? 1 : 0].getAlpha() == 1.0f || textViewArr[this.h ? 1 : 0].getLayout() == null) {
+            z = false;
+        } else {
+            float primaryHorizontal = textViewArr[this.h ? 1 : 0].getLayout().getPrimaryHorizontal(0);
+            float primaryHorizontal2 = textViewArr[this.h ? 1 : 0].getLayout().getPrimaryHorizontal(this.s);
+            if (primaryHorizontal == primaryHorizontal2) {
+                z2 = false;
+            } else if (primaryHorizontal2 > primaryHorizontal) {
+                rectF.set(primaryHorizontal, 0.0f, primaryHorizontal2, getMeasuredHeight());
+            } else {
+                rectF.set(primaryHorizontal2, 0.0f, primaryHorizontal, getMeasuredHeight());
+            }
+            if (z2 && c == this.h) {
+                canvas.save();
+                canvas.clipRect(rectF);
+                textViewArr[0].draw(canvas);
+                canvas.restore();
+            }
+            z = z2;
         }
-        y40Var.A2 = -1.0f;
-        setPressed(false);
-        y40Var.z2 = 0;
-        this.w = 0;
-        return true;
+        float[] fArr = this.b;
+        if (fArr[c] <= 0.0f && !z) {
+            return super.drawChild(canvas, view, j);
+        }
+        float min = Math.min(view.getWidth(), getWidth());
+        float min2 = Math.min(view.getHeight(), getHeight());
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, min, min2, null, 31);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        float f = (1.0f - fArr[c]) * min;
+        float f2 = this.c + f;
+        Matrix matrix = this.d;
+        matrix.setTranslate(f, 0.0f);
+        this.r.setLocalMatrix(matrix);
+        canvas.drawRect(f, 0.0f, f2, min2, this.e);
+        Paint paint2 = this.f;
+        if (min > f2) {
+            paint = paint2;
+            canvas.drawRect(f2, 0.0f, min, min2, paint);
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            paint = paint2;
+        }
+        if (z) {
+            canvas2.drawRect(rectF, paint);
+        }
+        canvas2.restoreToCount(saveLayer);
+        return drawChild;
+    }
+
+    public int getCustomPaddingRight() {
+        return this.x;
+    }
+
+    public TextView getNextTextView() {
+        return this.a[!this.h ? 1 : 0];
+    }
+
+    public TextView getTextView() {
+        return this.a[this.h ? 1 : 0];
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.y) {
+            return;
+        }
+        int i5 = 0;
+        while (true) {
+            TextView[] textViewArr = this.a;
+            if (i5 >= textViewArr.length) {
+                return;
+            }
+            TextView textView = textViewArr[i5];
+            if (textView != null && textView.getMeasuredWidth() < getMeasuredWidth()) {
+                int measuredWidth = (getMeasuredWidth() - textView.getMeasuredWidth()) / 2;
+                textView.layout(measuredWidth, 0, textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight());
+            }
+            i5++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        LinearGradient linearGradient = new LinearGradient(this.c, 0.0f, 0.0f, 0.0f, 0, -16777216, Shader.TileMode.CLAMP);
+        this.r = linearGradient;
+        this.e.setShader(linearGradient);
+    }
+
+    public void setCustomPaddingRight(int i) {
+        this.x = i;
+        for (TextView textView : this.a) {
+            if (textView instanceof bs6) {
+                ((bs6) textView).setCustomPaddingRight(i);
+            }
+        }
+        invalidate();
+    }
+
+    public void setText(CharSequence charSequence) {
+        b(charSequence, true);
     }
 }

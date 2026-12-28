@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xsb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nub b;
-    public final /* synthetic */ boolean c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ xsb(nub nubVar, boolean z, byte b) {
-        this.a = b;
-        this.b = nubVar;
-        this.c = z;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class xsb extends esb {
+    public TLRPC.TL_chatBannedRights new_banned_rights;
+    public TLRPC.TL_chatBannedRights prev_banned_rights;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionDefaultBannedRights";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        nub nubVar = this.b;
-        switch (b) {
-            case 0:
-                nubVar.V = null;
-                nubVar.e = false;
-                nubVar.p(z);
-                break;
-            case 1:
-                nubVar.d(z);
-                break;
-            default:
-                if (!z) {
-                    nubVar.N0.b(false, false);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(771095562);
+        this.prev_banned_rights.serializeToStream(outputSerializedData);
+        this.new_banned_rights.serializeToStream(outputSerializedData);
     }
 }

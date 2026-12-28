@@ -1,44 +1,29 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ktb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mtb b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class ktb extends esb {
+    public long approved_by;
+    public xzb invite;
 
-    public /* synthetic */ ktb(mtb mtbVar, byte b) {
-        this.a = b;
-        this.b = mtbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantJoinByRequest";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mtb mtbVar = this.b;
-        switch (b) {
-            case 0:
-                nub nubVar = mtbVar.a;
-                ef1 ef1Var = nubVar.G0;
-                if (ef1Var != null) {
-                    ef1Var.g(false);
-                }
-                if (nubVar.U1 && nubVar.V1 && nubVar.F0 != null) {
-                    nubVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(nubVar.F0.getCameraSessionRecording(), false, false);
-                    break;
-                }
-                break;
-            case 1:
-                mtbVar.a.J(1, true);
-                break;
-            case 2:
-                mtbVar.a.J(1, true);
-                break;
-            default:
-                mtbVar.a.J(1, true);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.approved_by = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1347021750);
+        this.invite.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.approved_by);
     }
 }

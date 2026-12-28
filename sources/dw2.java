@@ -1,81 +1,50 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public abstract class dw2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dw2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ContactsActivity b;
 
-    static {
-        Unsafe unsafe = cz.a;
-        a = unsafe.objectFieldOffset(dw2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(dw2.class.getDeclaredField("_prev$volatile"));
+    public /* synthetic */ dw2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    public dw2(kga kgaVar) {
-        this._prev$volatile = kgaVar;
-    }
-
-    public final void b() {
-        cz.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final dw2 c() {
-        Object objectVolatile = cz.a.getObjectVolatile(this, a);
-        if (objectVolatile == fx3.c) {
-            return null;
-        }
-        return (dw2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        dw2 dw2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = cz.a;
-            long j = b;
-            dw2 dw2Var2 = (dw2) unsafe2.getObjectVolatile(this, j);
-            while (dw2Var2 != null && dw2Var2.d()) {
-                dw2Var2 = (dw2) cz.a.getObjectVolatile(dw2Var2, j);
-            }
-            dw2 c2 = c();
-            c2.getClass();
-            do {
-                dw2Var = c2;
-                if (!dw2Var.d()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.i0 = null;
+                break;
+            default:
+                lc4 lc4Var = contactsActivity.a;
+                lc4Var.c(contactsActivity.r ? 0.0f : 1.0f);
+                hw2 hw2Var = contactsActivity.b;
+                float f = lc4Var.f;
+                ArrayList arrayList = hw2Var.R;
+                hw2Var.P = f;
+                byte b2 = 0;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((o96) arrayList.get(i)).setLetterProgress(f);
+                }
+                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
+                contactsActivity.d.B0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(h63.h).withEndAction(new dw2(contactsActivity, b2));
+                contactsActivity.i0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    lc4Var.e = (byte) 80;
+                    lc4Var.a(1.0f);
                     break;
-                } else {
-                    c2 = dw2Var.c();
                 }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = cz.a.getObjectVolatile(dw2Var, j);
-                dw2 dw2Var3 = ((dw2) objectVolatile) == null ? null : dw2Var2;
-                do {
-                    unsafe = cz.a;
-                    if (unsafe.compareAndSwapObject(dw2Var, b, objectVolatile, dw2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(dw2Var, j) == objectVolatile);
-            }
-            if (dw2Var2 != null) {
-                unsafe.putObjectVolatile(dw2Var2, a, dw2Var);
-            }
-            if (!dw2Var.d() || dw2Var.c() == null) {
-                if (dw2Var2 == null || !dw2Var2.d()) {
-                    return;
-                }
-            }
+                break;
         }
     }
 }

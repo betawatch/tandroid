@@ -1,51 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qv1 implements Runnable {
+public final /* synthetic */ class qv1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hh7 b;
+    public final /* synthetic */ rv1 b;
 
-    public /* synthetic */ qv1(xoa xoaVar, hh7 hh7Var) {
-        this.a = (byte) 2;
-        this.b = hh7Var;
+    public /* synthetic */ qv1(rv1 rv1Var, byte b) {
+        this.a = b;
+        this.b = rv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        hh7 hh7Var = this.b;
+        rv1 rv1Var = this.b;
         switch (b) {
             case 0:
-                hh7Var.q = false;
-                break;
-            case 1:
-                j5e.f(hh7Var);
-                break;
-            case 2:
-                if (hh7Var != null && (message = hh7Var.k) != null) {
-                    message.reqId = 0;
+                rv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = rv1Var.b.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                     break;
                 }
                 break;
-            case 3:
-                g70 g70Var = (g70) fqd.Y4.remove(hh7Var);
-                if (g70Var != null) {
-                    g70Var.i = null;
+            case 1:
+                rv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = rv1Var.b.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
                     break;
                 }
                 break;
             default:
-                q28.f(hh7Var.K1).k(q28.C1, hh7Var);
+                rv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view3 = rv1Var.b.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ qv1(hh7 hh7Var, byte b) {
-        this.a = b;
-        this.b = hh7Var;
     }
 }

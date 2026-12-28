@@ -1,22 +1,16 @@
 // default package
 
-import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class yq0 extends mw6 {
-    public final /* synthetic */ byte n;
+public final class yq0 extends LinearLayout {
+    public TextView a;
+    public yb b;
+    public String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yq0(Context context, bqd bqdVar, byte b) {
-        super(context, bqdVar);
-        this.n = b;
-    }
-
-    @Override // mw6
-    public final int getFullHeight() {
-        switch (this.n) {
-        }
-        return an.M(50.0f);
+    public String getCommand() {
+        return this.c;
     }
 }

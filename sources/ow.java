@@ -1,104 +1,103 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.webkit.WebChromeClient;
-import android.widget.FrameLayout;
-import org.telegram.ui.j;
-import org.telegram.ui.o;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ow extends WebChromeClient {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class ow extends View {
+    public final /* synthetic */ kp5 a;
+    public final /* synthetic */ my b;
+    public final /* synthetic */ pw c;
 
-    public /* synthetic */ ow(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ow(pw pwVar, Activity activity, kp5 kp5Var, my myVar) {
+        super(activity);
+        this.c = pwVar;
+        this.a = kp5Var;
+        this.b = myVar;
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onHideCustomView() {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                super.onHideCustomView();
-                o oVar = ((j) callback).y;
-                if (oVar.S != null) {
-                    oVar.T.setVisibility(4);
-                    oVar.T.removeView(oVar.S);
-                    WebChromeClient.CustomViewCallback customViewCallback = oVar.W;
-                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
-                        oVar.W.onCustomViewHidden();
-                    }
-                    oVar.S = null;
-                    break;
-                }
-                break;
-            default:
-                super.onHideCustomView();
-                h24 h24Var = (h24) callback;
-                FrameLayout frameLayout = h24Var.n1;
-                if (h24Var.m1 != null) {
-                    h24Var.b.setVisibility(0);
-                    frameLayout.setVisibility(4);
-                    frameLayout.removeView(h24Var.m1);
-                    WebChromeClient.CustomViewCallback customViewCallback2 = h24Var.o1;
-                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
-                        h24Var.o1.onCustomViewHidden();
-                    }
-                    h24Var.m1 = null;
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        pw pwVar = this.c;
+        if (pwVar.c != null) {
+            canvas.save();
+            l.s(this.a, canvas, pwVar, 0);
+            pwVar.c.d(canvas, this);
+            canvas.restore();
+            pwVar.c.s = (int) getX();
+            pwVar.c.w = (int) getY();
         }
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                o oVar = ((j) callback).y;
-                if (oVar.S == null) {
-                    oVar.S = view;
-                    oVar.W = customViewCallback;
-                    an.i3(new b1(this, (byte) 24), 100L);
-                    break;
-                } else {
-                    customViewCallback.onCustomViewHidden();
-                    break;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        StaticLayout staticLayout;
+        StaticLayout staticLayout2;
+        pw pwVar = this.c;
+        TL_iv.pageBlockPreformatted pageblockpreformatted = pwVar.f;
+        int i4 = 1;
+        if (pageblockpreformatted != null) {
+            CharSequence charSequence = pwVar.h;
+            my myVar = this.b;
+            kp5 kp5Var = this.a;
+            if (charSequence == null) {
+                TL_iv.RichText richText = pageblockpreformatted.text;
+                int M = nm.M(5000.0f);
+                HashSet hashSet = l.g1;
+                CharSequence z = l.z(kp5Var, myVar.I, this, richText, richText, pageblockpreformatted, M);
+                pwVar.h = z;
+                TL_iv.pageBlockPreformatted pageblockpreformatted2 = pwVar.f;
+                boolean z2 = pageblockpreformatted2.diff;
+                String str = pageblockpreformatted2.language;
+                if (z2) {
+                    pwVar.h = pwVar.a(z, str);
+                } else if (!TextUtils.isEmpty(str)) {
+                    pwVar.h = fm2.b(pwVar.h, pwVar.f.language);
                 }
-            default:
-                h24 h24Var = (h24) callback;
-                FrameLayout frameLayout = h24Var.n1;
-                if (h24Var.m1 == null && !h24Var.D0()) {
-                    h24Var.B0();
-                    h24Var.m1 = view;
-                    h24Var.b.setVisibility(4);
-                    frameLayout.setVisibility(0);
-                    frameLayout.addView(view, hyg.c(-1.0f, -1));
-                    h24Var.o1 = customViewCallback;
-                    break;
-                } else {
-                    customViewCallback.onCustomViewHidden();
-                    break;
+            }
+            kx m = l.m(kp5Var, this, pwVar.h, null, nm.M(5000.0f), 0, pwVar.f, myVar);
+            pwVar.c = m;
+            if (m != null) {
+                i3 = m.d.getHeight();
+                int lineCount = pwVar.c.d.getLineCount();
+                int i5 = 1;
+                for (int i6 = 0; i6 < lineCount; i6++) {
+                    i5 = Math.max((int) Math.ceil(pwVar.c.d.getLineWidth(i6)), i5);
                 }
+                if (pwVar.f.diff && (staticLayout2 = pwVar.c.d) != null) {
+                    i5 = Math.max((int) Math.ceil(staticLayout2.getPaint().measureText("m") * pwVar.f.diffColumns), i5);
+                }
+                pwVar.r = 0;
+                if (pwVar.f.continuesNext && (staticLayout = pwVar.c.d) != null && staticLayout.getLineCount() > 1) {
+                    StaticLayout staticLayout3 = pwVar.c.d;
+                    int lineCount2 = staticLayout3.getLineCount() - 1;
+                    int max = Math.max(0, (staticLayout3.getLineBottom(0) - staticLayout3.getLineTop(0)) - (staticLayout3.getLineBottom(lineCount2) - staticLayout3.getLineTop(lineCount2)));
+                    pwVar.r = max;
+                    i3 += max;
+                }
+                i4 = i5;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            i3 = 1;
         }
+        setMeasuredDimension(nm.M(32.0f) + i4, i3);
     }
 
-    @Override // android.webkit.WebChromeClient
-    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
-        switch (this.a) {
-            case 0:
-                onShowCustomView(view, customViewCallback);
-                break;
-            default:
-                onShowCustomView(view, customViewCallback);
-                break;
-        }
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        pw pwVar = this.c;
+        return l.i(this.a, this.b, motionEvent, pwVar, pwVar.c, 0, 0) || super.onTouchEvent(motionEvent);
     }
 }

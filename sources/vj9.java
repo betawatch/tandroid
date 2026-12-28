@@ -1,32 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.app.FragmentManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ek9 b;
-    public final /* synthetic */ TLObject c;
-
-    public /* synthetic */ vj9(ek9 ek9Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = ek9Var;
-        this.c = tLObject;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class vj9 {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void a(Activity activity, t96 t96Var) {
+        t96Var.getClass();
+        if (activity instanceof da6) {
+            fa6 m = ((da6) activity).m();
+            if (vs8.B(m)) {
+                m.e(t96Var);
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        ek9 ek9Var = this.b;
-        switch (b) {
-            case 0:
-                q28.f(ek9Var.b).d(new vj9(ek9Var, tLObject, (byte) 1));
-                break;
-            default:
-                ek9Var.b(tLObject);
-                break;
+    public static void b(Activity activity) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            a.Companion.getClass();
+            wj9.a(activity);
+        }
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
+            fragmentManager.beginTransaction().add(new xj9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
+            fragmentManager.executePendingTransactions();
         }
     }
 }

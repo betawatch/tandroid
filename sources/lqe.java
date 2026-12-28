@@ -1,42 +1,48 @@
 // default package
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lqe implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ HashSet d;
-    public final /* synthetic */ AtomicInteger e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ String g;
-
-    public /* synthetic */ lqe(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+public enum lqe extends vre {
+    public lqe() {
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
-                break;
-            default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        String g = xl1Var.g(vre.I0);
+        int length = g.length();
+        ape apeVar = fpeVar.i;
+        if (length > 0) {
+            apeVar.w(g);
+        } else {
+            apeVar.j = true;
+        }
+        char d = xl1Var.d();
+        if (d == 0) {
+            fpeVar.m(this);
+            fpeVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            fpeVar.l(this);
+            fpeVar.c = vre.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                fpeVar.i.v(d);
+                return;
+            } else {
+                fpeVar.c = vre.h0;
+                return;
+            }
+        }
+        int[] c = fpeVar.c('\'', true);
+        ape apeVar2 = fpeVar.i;
+        if (c != null) {
+            apeVar2.x(c);
+        } else {
+            apeVar2.v('&');
         }
     }
 }

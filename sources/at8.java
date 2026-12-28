@@ -2,118 +2,77 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class at8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final /* synthetic */ PhotoViewer s;
+public final class at8 extends vo {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ ct8 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public at8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(an.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = oo6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = oo6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new kl6(this, (byte) 1));
+    public /* synthetic */ at8(ct8 ct8Var, Context context, byte b) {
+        super(context, true, true, true);
+        this.s = b;
+        this.w = ct8Var;
     }
 
-    @Override // android.view.View
+    @Override // vo, android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.s.j8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.j8)) - (((this.s.j8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.j8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.j8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = an.M(6.0f) + (getMeasuredHeight() / 2);
-        int i = 0;
-        while (i < this.s.j8) {
-            int i2 = this.e;
-            int i3 = this.f + (this.d << 1);
-            int i4 = this.c;
-            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
-            int i6 = this.s.i8;
-            Paint paint = this.a;
-            if (i <= i6) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            canvas.drawCircle(i5, M, i == this.s.i8 ? an.M(6.0f) : this.c / 2, this.a);
-            if (i != 0) {
-                canvas.drawRect((i == this.s.i8 + 1 ? an.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - an.M(1.0f), (r4 + this.f) - (i == this.s.i8 ? an.O(2.0f) : 0.0f), an.M(2.0f) + M, this.a);
-            }
-            i++;
-        }
-        canvas.drawText(this.h, this.e, M - an.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - an.M(16.0f), this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = an.M(8.0f);
-        this.d = an.M(2.0f);
-        this.e = an.M(18.0f);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.i8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.j8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
-                int i7 = i5 / 2;
-                int i8 = i6 + i7;
-                int i9 = (i3 / 2) + i7 + i4;
-                if (x <= i8 - i9 || x >= i8 + i9) {
-                    i++;
-                } else if (this.s.i8 != i) {
-                    this.s.i8 = i;
-                    this.s.N();
+        byte b = this.s;
+        ct8 ct8Var = this.w;
+        switch (b) {
+            case 0:
+                if (ct8Var.U > 0.0f) {
+                    if (ct8Var.T == null) {
+                        ct8Var.T = new xj2(ct8Var.n.getTextColor());
+                    }
+                    int M = (int) ((1.0f - ct8Var.U) * nm.M(24.0f));
+                    ct8Var.T.setBounds(0, M, getWidth(), getHeight() + M);
+                    ct8Var.T.setAlpha((int) (ct8Var.U * 255.0f));
+                    ct8Var.T.draw(canvas);
                     invalidate();
-                    return true;
                 }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.i8 != this.r) {
-                this.s.y1(1);
-            }
-            this.s.N6 = false;
-            return true;
+                float f = ct8Var.U;
+                if (f < 1.0f) {
+                    if (f == 0.0f) {
+                        super.onDraw(canvas);
+                        break;
+                    } else {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (ct8Var.U * nm.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (ct8Var.U * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (ct8Var.U > 0.0f) {
+                    if (ct8Var.T == null) {
+                        ct8Var.T = new xj2(ct8Var.n.getTextColor());
+                    }
+                    int M2 = (int) ((1.0f - ct8Var.U) * nm.M(24.0f));
+                    ct8Var.T.setBounds(0, M2, getWidth(), getHeight() + M2);
+                    ct8Var.T.setAlpha((int) (ct8Var.U * 255.0f));
+                    ct8Var.T.draw(canvas);
+                    invalidate();
+                }
+                float f2 = ct8Var.U;
+                if (f2 < 1.0f) {
+                    if (f2 == 0.0f) {
+                        super.onDraw(canvas);
+                        break;
+                    } else {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (ct8Var.U * nm.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (ct8Var.U * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        break;
+                    }
+                }
+                break;
         }
-        return true;
     }
 }

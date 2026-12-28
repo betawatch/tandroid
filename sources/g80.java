@@ -1,28 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class g80 implements f68 {
+public final class g80 implements mz7 {
     public static final g80 a = new g80();
-    public static final bj4 b = bj4.c("requestTimeMs");
-    public static final bj4 c = bj4.c("requestUptimeMs");
-    public static final bj4 d = bj4.c("clientInfo");
-    public static final bj4 e = bj4.c("logSource");
-    public static final bj4 f = bj4.c("logSourceName");
-    public static final bj4 g = bj4.c("logEvent");
-    public static final bj4 h = bj4.c("qosTier");
+    public static final kf4 b = kf4.c("threads");
+    public static final kf4 c = kf4.c("exception");
+    public static final kf4 d = kf4.c("appExitInfo");
+    public static final kf4 e = kf4.c("profilingManagerInfo");
+    public static final kf4 f = kf4.c("signal");
+    public static final kf4 g = kf4.c("binaries");
 
-    @Override // ga4
+    @Override // r64
     public final void a(Object obj, Object obj2) {
-        fr6 fr6Var = (fr6) obj;
-        g68 g68Var = (g68) obj2;
-        g68Var.g(b, ((vc0) fr6Var).a);
-        vc0 vc0Var = (vc0) fr6Var;
-        g68Var.g(c, vc0Var.b);
-        g68Var.a(d, vc0Var.c);
-        g68Var.a(e, vc0Var.d);
-        g68Var.a(f, vc0Var.e);
-        g68Var.a(g, vc0Var.f);
-        g68Var.a(h, df9.a);
+        l13 l13Var = (l13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ((ya0) l13Var).a);
+        ya0 ya0Var = (ya0) l13Var;
+        nz7Var.a(c, ya0Var.b);
+        nz7Var.a(d, ya0Var.c);
+        nz7Var.a(e, ya0Var.d);
+        nz7Var.a(f, ya0Var.e);
+        nz7Var.a(g, ya0Var.f);
     }
 }

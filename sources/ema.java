@@ -1,53 +1,51 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.PointF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ema extends ao9 {
-    public final PointF a = new PointF();
-    public final /* synthetic */ fma b;
+public final class ema extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final /* synthetic */ rma c;
 
-    public ema(fma fmaVar) {
-        this.b = fmaVar;
+    public ema(rma rmaVar) {
+        this.c = rmaVar;
     }
 
-    @Override // ao9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        float f;
-        z4b z4bVar;
-        float height = recyclerView.getHeight();
-        float width = recyclerView.getWidth();
-        fma fmaVar = this.b;
-        ama amaVar = fmaVar.n2;
-        zla zlaVar = fmaVar.b2;
-        pn9 pn9Var = fmaVar.m1;
-        PointF pointF = this.a;
-        float f2 = 0.0f;
-        if (tne.b(zlaVar, pn9Var, pointF)) {
-            float f3 = pointF.x;
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(0.0f, pointF.y + zlaVar.getMeasuredHeight());
-            f = f3;
-            width = zlaVar.getMeasuredWidth() + f3;
-        } else {
-            f = 0.0f;
-        }
-        if (tne.b(amaVar, pn9Var, pointF)) {
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(f2, pointF.y + amaVar.getMeasuredHeight() + an.M(12.0f));
-        }
-        if (height >= f2 || (z4bVar = zlaVar.P) == null) {
-            return;
-        }
-        float height2 = (f2 - height) / z4bVar.getHeight();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = nm.M(25.0f);
+        float f = bounds.top;
+        rma rmaVar = this.c;
+        float min = Math.min(f, rmaVar.q1 - rmaVar.k1.getY());
+        int u0 = aje.u0(aje.b5, rmaVar.K0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
         canvas.save();
-        canvas.clipRect(f, height, width, f2);
-        canvas.translate(f, height);
-        canvas.scale(height2, height2);
-        zlaVar.P.draw(canvas);
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
         canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,98 +1,69 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import org.telegram.tgnet.TLRPC;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class qe0 {
-    public final mz5 a;
-    public final mz5 b;
-    public final mz5 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final BitmapDrawable g;
-    public final Object h;
-    public final we0[] i;
-    public final se0 j;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public class qe0 {
+    public int a;
+    public int b;
+    public int c;
 
-    public qe0(mz5 mz5Var, mz5 mz5Var2, mz5 mz5Var3, String str, String str2, String str3, BitmapDrawable bitmapDrawable, Object obj, we0[] we0VarArr, se0 se0Var) {
-        this.a = mz5Var;
-        this.b = mz5Var2;
-        this.c = mz5Var3;
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.g = bitmapDrawable;
-        this.h = obj;
-        this.i = we0VarArr;
-        this.j = se0Var;
+    public qe0(String str, String str2) {
+        int n = nw9.n(35633, str);
+        this.b = n;
+        int n2 = nw9.n(35632, str2);
+        this.c = n2;
+        int m = nw9.m(n, n2);
+        this.a = m;
+        int glGetUniformLocation = GLES20.glGetUniformLocation(m, "sTexture");
+        GLES20.glUseProgram(m);
+        GLES20.glUniform1i(glGetUniformLocation, 0);
     }
 
-    public static qe0 a(TLRPC.Chat chat, TLRPC.ChatFull chatFull, we0... we0VarArr) {
-        mz5 mz5Var;
-        String str;
-        TLRPC.ChatPhoto chatPhoto;
-        mz5 m = mz5.m(aee.w0, 0, chat);
-        mz5 m2 = mz5.m(aee.w0, 1, chat);
-        String str2 = null;
-        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        BitmapDrawable bitmapDrawable = (chat == null || (chatPhoto = chat.photo) == null) ? null : chatPhoto.strippedBitmap;
-        TLRPC.Photo photo = chatFull.chat_photo;
-        if (photo == null || photo.video_sizes.isEmpty()) {
-            mz5Var = null;
-            str = null;
-        } else {
-            TLRPC.VideoSize z = gk4.z(1000, chatFull.chat_photo.video_sizes);
-            mz5Var = mz5.j(z, chatFull.chat_photo);
-            str = gk4.t(null, z);
+    public static qe0 a(int i, byte[] bArr) {
+        mk5 mk5Var = new mk5();
+        mk5Var.a = bArr;
+        mk5Var.b = Math.min(i, bArr.length);
+        if (mk5Var.b() != -1590787827) {
+            return null;
         }
-        if (mz5Var != null && mz5Var.p == 2) {
-            str2 = "g";
+        mk5Var.c();
+        mk5Var.b();
+        int b = mk5Var.b();
+        if (mk5Var.d || b <= 0) {
+            return null;
         }
-        return new qe0(m, m2, mz5Var, str3, str2, str, bitmapDrawable, chat, we0VarArr, null);
+        int b2 = mk5Var.b();
+        mk5Var.c();
+        int b3 = mk5Var.b();
+        mk5Var.b();
+        if (mk5Var.d || b2 < 0) {
+            return null;
+        }
+        long j = mk5Var.c + b2;
+        if (j > i) {
+            return null;
+        }
+        int i2 = (int) j;
+        return new qe0(b3, i2, i - i2);
     }
 
-    public static qe0 b(TLRPC.User user, int i, we0... we0VarArr) {
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        mz5 m = mz5.m(aee.w0, 0, user);
-        mz5 m2 = mz5.m(aee.w0, 1, user);
-        BitmapDrawable bitmapDrawable = null;
-        String str = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        if (user != null && (userProfilePhoto = user.photo) != null) {
-            bitmapDrawable = userProfilePhoto.strippedBitmap;
-        }
-        return new qe0(m, m2, null, str, null, null, bitmapDrawable, user, we0VarArr, new xe0(i, q28.G0, user));
+    public final void b() {
+        GLES20.glDeleteProgram(this.a);
+        GLES20.glDeleteShader(this.b);
+        GLES20.glDeleteShader(this.c);
     }
 
-    public static qe0 c(TLRPC.User user, TLRPC.UserFull userFull, we0... we0VarArr) {
-        mz5 mz5Var;
-        String str;
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        TLRPC.Photo photo;
-        mz5 m = mz5.m(aee.w0, 0, userFull.user);
-        String str2 = null;
-        if (m == null && (photo = userFull.profile_photo) != null) {
-            m = mz5.i(gk4.y(photo.sizes, 500, false, null, false), userFull.profile_photo);
-        }
-        mz5 mz5Var2 = m;
-        mz5 m2 = mz5.m(aee.w0, 1, userFull.user);
-        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        BitmapDrawable bitmapDrawable = (user == null || (userProfilePhoto = user.photo) == null) ? null : userProfilePhoto.strippedBitmap;
-        TLRPC.Photo photo2 = userFull.profile_photo;
-        if (photo2 == null || photo2.video_sizes.isEmpty()) {
-            mz5Var = null;
-            str = null;
-        } else {
-            TLRPC.VideoSize z = gk4.z(1000, userFull.profile_photo.video_sizes);
-            mz5 j = mz5.j(z, userFull.profile_photo);
-            str = gk4.t(null, z);
-            mz5Var = j;
-        }
-        if (mz5Var != null && mz5Var.p == 2) {
-            str2 = "g";
-        }
-        return new qe0(mz5Var2, m2, mz5Var, str3, str2, str, bitmapDrawable, userFull.user, we0VarArr, null);
+    public /* synthetic */ qe0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    public qe0() {
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
     }
 }

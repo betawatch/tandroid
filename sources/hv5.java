@@ -1,117 +1,202 @@
 // default package
 
-import java.io.EOFException;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class hv5 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final int g;
+public abstract class hv5 implements Map, Serializable, j$.util.Map {
+    public transient pv5 a;
+    public transient pv5 b;
+    public transient yu5 c;
 
-    public hv5(s63 s63Var) {
-        int V;
-        byte b;
-        byte b2;
-        cj9 cj9Var = (cj9) s63Var.b;
-        long j = cj9Var.b;
-        gk3 gk3Var = (gk3) s63Var.d;
-        e81 e81Var = (e81) gk3Var.b;
-        int i = ((jv5) s63Var.c).a;
-        byte b3 = 2;
-        if (i == 2) {
-            byte[] bArr = new byte[3];
-            int i2 = 0;
-            while (i2 < 3) {
-                int read = e81Var.read(bArr, i2, 3 - i2);
-                if (read <= 0) {
-                    throw new EOFException();
-                }
-                i2 += read;
-            }
-            this.a = new String(bArr, "ISO-8859-1");
-        } else {
-            byte[] bArr2 = new byte[4];
-            int i3 = 0;
-            while (i3 < 4) {
-                int read2 = e81Var.read(bArr2, i3, 4 - i3);
-                if (read2 <= 0) {
-                    throw new EOFException();
-                }
-                i3 += read2;
-            }
-            this.a = new String(bArr2, "ISO-8859-1");
-        }
-        byte b4 = 8;
-        if (i == 2) {
-            V = ((gk3Var.R() & 255) << 16) | ((gk3Var.R() & 255) << 8) | (gk3Var.R() & 255);
-            this.c = V;
-        } else if (i == 3) {
-            V = gk3Var.U();
-            this.c = V;
-        } else {
-            V = gk3Var.V();
-            this.c = V;
-        }
-        if (i > 2) {
-            gk3Var.R();
-            byte R = gk3Var.R();
-            byte b5 = 64;
-            if (i == 3) {
-                b4 = 128;
-                b2 = 0;
-                b = 32;
-                b3 = 0;
-            } else {
-                b = 64;
-                b2 = 1;
-                b5 = 4;
-            }
-            boolean z = (b4 & R) != 0;
-            this.e = z;
-            this.d = (b3 & R) != 0;
-            boolean z2 = (b5 & R) != 0;
-            this.f = z2;
-            if (i == 3) {
-                if (z) {
-                    this.g = gk3Var.U();
-                    V -= 4;
-                    this.c = V;
-                }
-                if (z2) {
-                    gk3Var.R();
-                    V--;
-                    this.c = V;
-                }
-                if ((R & b) != 0) {
-                    gk3Var.R();
-                    this.c = V - 1;
-                }
-            } else {
-                if ((b & R) != 0) {
-                    gk3Var.R();
-                    V--;
-                    this.c = V;
-                }
-                if (z2) {
-                    gk3Var.R();
-                    V--;
-                    this.c = V;
-                }
-                if ((R & b2) != 0) {
-                    this.g = gk3Var.V();
-                    this.c = V - 4;
-                }
+    public static hv5 b(Map map) {
+        if ((map instanceof hv5) && !(map instanceof SortedMap)) {
+            hv5 hv5Var = (hv5) map;
+            if (!hv5Var.g()) {
+                return hv5Var;
             }
         }
-        this.b = (int) (cj9Var.b - j);
+        Set entrySet = map.entrySet();
+        wq wqVar = new wq(entrySet != null ? entrySet.size() : 4);
+        wqVar.y(entrySet);
+        return wqVar.d(true);
+    }
+
+    public abstract pv5 c();
+
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return get(obj) != null;
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        return values().contains(obj);
+    }
+
+    public abstract pv5 d();
+
+    public yu5 e() {
+        throw new AssertionError("should never be called");
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return irh.b(this, obj);
+    }
+
+    @Override // java.util.Map
+    /* renamed from: f, reason: merged with bridge method [inline-methods] */
+    public final pv5 entrySet() {
+        pv5 pv5Var = this.a;
+        if (pv5Var != null) {
+            return pv5Var;
+        }
+        pv5 c = c();
+        this.a = c;
+        return c;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    public boolean g() {
+        return false;
+    }
+
+    @Override // java.util.Map
+    public abstract Object get(Object obj);
+
+    @Override // java.util.Map, j$.util.Map
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 != null ? obj3 : obj2;
+    }
+
+    @Override // java.util.Map
+    /* renamed from: h, reason: merged with bridge method [inline-methods] */
+    public final pv5 keySet() {
+        pv5 pv5Var = this.b;
+        if (pv5Var != null) {
+            return pv5Var;
+        }
+        pv5 d = d();
+        this.b = d;
+        return d;
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return jxh.c(entrySet());
+    }
+
+    @Override // java.util.Map
+    /* renamed from: i, reason: merged with bridge method [inline-methods] */
+    public yu5 values() {
+        yu5 yu5Var = this.c;
+        if (yu5Var != null) {
+            return yu5Var;
+        }
+        yu5 e = e();
+        this.c = e;
+        return e;
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return size() == 0;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
     }
 
     public final String toString() {
-        return String.format("%s[id=%s, bodysize=%d]", hv5.class.getSimpleName(), this.a, Integer.valueOf(this.c));
+        int size = size();
+        ebh.b(size, "size");
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
+        return Map.-CC.$default$remove(this, obj, obj2);
     }
 }

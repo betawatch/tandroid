@@ -1,47 +1,103 @@
 // default package
 
+import android.app.Activity;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.res.Configuration;
+import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class of0 extends b86 {
-    public static final /* synthetic */ long n = cz.a.objectFieldOffset(of0.class.getDeclaredField("_disposer$volatile"));
-    private volatile /* synthetic */ Object _disposer$volatile;
-    public final sd1 e;
-    public tv3 f;
-    public final /* synthetic */ qf0 h;
+public final class of0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
+    public static final of0 e = new of0();
+    public final AtomicBoolean a = new AtomicBoolean();
+    public final AtomicBoolean b = new AtomicBoolean();
+    public final ArrayList c = new ArrayList();
+    public boolean d = false;
 
-    public of0(qf0 qf0Var, sd1 sd1Var) {
-        this.h = qf0Var;
-        this.e = sd1Var;
+    public static void b(Application application) {
+        of0 of0Var = e;
+        synchronized (of0Var) {
+            if (!of0Var.d) {
+                application.registerActivityLifecycleCallbacks(of0Var);
+                application.registerComponentCallbacks(of0Var);
+                of0Var.d = true;
+            }
+        }
     }
 
-    @Override // b86
-    public final void l(Throwable th) {
-        sd1 sd1Var = this.e;
-        if (th != null) {
-            cy2 E = sd1Var.E(new iu2(th, false), null);
-            if (E != null) {
-                sd1Var.e(E);
-                pf0 pf0Var = (pf0) cz.a.getObjectVolatile(this, n);
-                if (pf0Var != null) {
-                    pf0Var.b();
-                    return;
-                }
-                return;
-            }
-            return;
+    public final void a(nf0 nf0Var) {
+        synchronized (e) {
+            this.c.add(nf0Var);
         }
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = qf0.b;
-        qf0 qf0Var = this.h;
-        if (atomicIntegerFieldUpdater.decrementAndGet(qf0Var) == 0) {
-            wj3[] wj3VarArr = qf0Var.a;
-            ArrayList arrayList = new ArrayList(wj3VarArr.length);
-            for (wj3 wj3Var : wj3VarArr) {
-                arrayList.add(wj3Var.getCompleted());
+    }
+
+    public final void c(boolean z) {
+        synchronized (e) {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((nf0) obj).a(z);
             }
-            sd1Var.resumeWith(arrayList);
         }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks2
+    public final void onTrimMemory(int i) {
+        if (i == 20 && this.a.compareAndSet(false, true)) {
+            this.b.set(true);
+            c(true);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onLowMemory() {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

@@ -1,80 +1,68 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ku4 extends ViewGroup {
-    public final /* synthetic */ lu4 a;
+public final class ku4 extends d40 {
+    public final /* synthetic */ byte H;
+    public final /* synthetic */ Context I;
+    public final /* synthetic */ FragmentContextView J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ku4(lu4 lu4Var, Activity activity) {
-        super(activity);
-        this.a = lu4Var;
+    public /* synthetic */ ku4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
+        super(context);
+        this.H = b;
+        this.J = fragmentContextView;
+        this.I = context2;
     }
 
-    public final int a() {
-        if (this.a.d) {
-            return an.M(3.0f);
+    @Override // d40
+    public final TextView a() {
+        byte b = this.H;
+        FragmentContextView fragmentContextView = this.J;
+        Context context = this.I;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView(context);
+                textView.setMaxLines(1);
+                textView.setLines(1);
+                textView.setSingleLine(true);
+                textView.setEllipsize(TextUtils.TruncateAt.END);
+                textView.setTextSize(1, 15.0f);
+                textView.setGravity(19);
+                wie wieVar = fragmentContextView.t0;
+                int i = fragmentContextView.a0;
+                if (i == 0 || i == 2) {
+                    textView.setGravity(19);
+                    textView.setTypeface(Typeface.DEFAULT);
+                    textView.setTextSize(1, 15.0f);
+                } else if (i == 4) {
+                    textView.setGravity(51);
+                    cke.X(textView, aje.n7, wieVar);
+                    textView.setTypeface(nm.o());
+                    textView.setTextSize(1, 15.0f);
+                } else if (i == 1 || i == 3) {
+                    textView.setGravity(19);
+                    cke.X(textView, aje.u7, wieVar);
+                    textView.setTypeface(nm.o());
+                    textView.setTextSize(1, 14.0f);
+                }
+                return textView;
+            default:
+                TextView textView2 = new TextView(context);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(3);
+                textView2.setTextSize(1, 13.0f);
+                cke.X(textView2, aje.r7, fragmentContextView.t0);
+                return textView2;
         }
-        return 0;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        lu4 lu4Var = this.a;
-        if (lu4Var.e && fqd.e3 != null) {
-            h5a r0 = lu4Var.b.r0();
-            if (r0 != null) {
-                int a = a();
-                fqd.e3.setAlpha(q28.d4);
-                float f = a;
-                fqd.e3.a(canvas, r0.d(f, f, lu4Var.B - (a << 1), an.M(2.0f)));
-            }
-        } else if (lu4Var.d && fqd.e3 != null) {
-            int a2 = a();
-            fqd.e3.setAlpha(q28.d4);
-            fqd.e3.setBounds(a2 - an.M(2.0f), a2 - an.M(1.0f), an.M(2.0f) + (lu4Var.B - a2), an.M(2.0f) + (lu4Var.C - a2));
-            fqd.e3.draw(canvas);
-            Paint paint = fqd.Q1;
-            if (paint != null) {
-                paint.setColor(fqd.v0(null, fqd.la, false));
-                canvas.drawCircle(lu4Var.B / 2.0f, lu4Var.C / 2.0f, ((r2 - (a2 << 1)) / 2.0f) - an.M(0.5f), fqd.Q1);
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(r0.B / r0.l.getWidth(), r0.C / r0.l.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int a = a();
-        lu4 lu4Var = this.a;
-        lu4Var.l.layout(a, a, lu4Var.B - a, lu4Var.C - a);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int a = a();
-        lu4 lu4Var = this.a;
-        int i3 = a << 1;
-        lu4Var.l.measure(View.MeasureSpec.makeMeasureSpec(lu4Var.B - i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(lu4Var.C - i3, TLObject.FLAG_30));
     }
 }

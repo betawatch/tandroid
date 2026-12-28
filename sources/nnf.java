@@ -1,114 +1,36 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* loaded from: classes.dex */
-public final class nnf implements Serializable, Iterable {
-    public static final nnf c = new nnf(otf.b);
-    public static final anf d;
-    public int a = 0;
-    public final byte[] b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class nnf extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cof b;
 
-    static {
-        d = vkf.a() ? new gff() : new udf();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nnf(cof cofVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = cofVar;
     }
 
-    public nnf(byte[] bArr) {
-        this.b = bArr;
-    }
-
-    public static nnf g(int i, int i2, byte[] bArr) {
-        return new nnf(d.c(i, i2, bArr));
-    }
-
-    public final int c() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        cof cofVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                cofVar.i0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - nm.M(24.0f)), TLObject.FLAG_30), 0);
+                setMeasuredDimension(size, nm.M(36.0f) + cofVar.i0.getMeasuredHeight());
+                break;
+            default:
+                cofVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), cofVar.e.getMeasuredHeight());
+                break;
         }
-        if (!(obj instanceof nnf) || size() != ((nnf) obj).size()) {
-            return false;
-        }
-        if (size() == 0) {
-            return true;
-        }
-        if (!(obj instanceof nnf)) {
-            return obj.equals(this);
-        }
-        nnf nnfVar = (nnf) obj;
-        int i = this.a;
-        int i2 = nnfVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int size = size();
-        if (size > nnfVar.size()) {
-            int size2 = size();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(size);
-            sb.append(size2);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (size > nnfVar.size()) {
-            int size3 = nnfVar.size();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(size);
-            sb2.append(", ");
-            sb2.append(size3);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = nnfVar.b;
-        int c2 = c() + size;
-        int c3 = c();
-        int c4 = nnfVar.c();
-        while (c3 < c2) {
-            if (this.b[c3] != bArr[c4]) {
-                return false;
-            }
-            c3++;
-            c4++;
-        }
-        return true;
-    }
-
-    public final byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int size = size();
-        int c2 = c();
-        int i2 = size;
-        for (int i3 = c2; i3 < c2 + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new g81(this);
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

@@ -1,72 +1,42 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class eu7 extends ptg implements ScheduledFuture, vk6, Future {
-    public final t2 b;
-    public final ScheduledFuture c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class eu7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gu7 b;
+    public final /* synthetic */ long c;
 
-    public eu7(t2 t2Var, ScheduledFuture scheduledFuture) {
-        this.b = t2Var;
-        this.c = scheduledFuture;
+    public /* synthetic */ eu7(gu7 gu7Var, long j, byte b) {
+        this.a = b;
+        this.b = gu7Var;
+        this.c = j;
     }
 
-    @Override // vk6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        gu7 gu7Var = this.b;
+        switch (b) {
+            case 0:
+                gu7Var.a.presentFragment(yv1.ra(j));
+                break;
+            case 1:
+                gu7Var.a.presentFragment(ProfileActivity.m3(j));
+                break;
+            default:
+                st7 st7Var = gu7Var.a;
+                Activity parentActivity = st7Var.getParentActivity();
+                int i = aje.oj;
+                wie wieVar = gu7Var.b;
+                n41 v = u41.v(parentActivity, st7Var, null, 1, this.c, 1, aje.u0(i, wieVar), aje.u0(aje.qj, wieVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                break;
         }
-        return e;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // ptg
-    public final Object d() {
-        return this.b;
-    }
-
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
     }
 }

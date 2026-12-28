@@ -1,161 +1,31 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class kud {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class kud extends TLMethod {
+    public h2c channel;
+    public boolean hidden;
 
-    static {
-        String str = ufe.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public kud() {
-        ha haVar = ha.c;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "feed.setChannelHidden";
     }
 
-    public final long a(int i2, int i3) {
-        fa a = ha.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
-        }
-        return -9223372036854775807L;
-    }
-
-    public final int b(long j2) {
-        fa a;
-        int i2;
-        ha haVar = ha.c;
-        long j3 = this.d;
-        int i3 = haVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i4 = 0;
-            while (i4 < i3) {
-                haVar.a(i4).getClass();
-                haVar.a(i4).getClass();
-                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
-                    break;
-                }
-                i4++;
-            }
-            if (i4 < i3) {
-                if (j3 != -9223372036854775807L) {
-                    haVar.a(i4).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i4;
-            }
-        }
-        return -1;
-    }
-
-    public final int c(long j2) {
-        int i2;
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        int i4 = i3 - 1;
-        if (i4 == i3 - 1) {
-            haVar.a(i4).getClass();
-        }
-        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
-            haVar.a(i4).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i4--;
-        }
-        if (i4 >= 0) {
-            fa a = haVar.a(i4);
-            int i5 = a.a;
-            if (i5 != -1) {
-                while (i2 < i5) {
-                    int i6 = a.d[i2];
-                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
-                }
-            }
-            return i4;
-        }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ha.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ha.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !kud.class.equals(obj.getClass())) {
-            return false;
-        }
-        kud kudVar = (kud) obj;
-        if (!Objects.equals(this.a, kudVar.a) || !Objects.equals(this.b, kudVar.b) || this.c != kudVar.c || this.d != kudVar.d || this.e != kudVar.e || this.f != kudVar.f) {
-            return false;
-        }
-        ha haVar = ha.c;
-        return haVar.equals(haVar);
-    }
-
-    public final boolean f(int i2) {
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        if (i2 != i3 - 1 || i2 != i3 - 1) {
-            return false;
-        }
-        haVar.a(i2).getClass();
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ha.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ha haVar = ha.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (q28.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
-        Object obj2 = this.b;
-        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
-        long j2 = this.d;
-        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.e;
-        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(513165041);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.hidden);
     }
 }

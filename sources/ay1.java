@@ -1,47 +1,55 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ay1 {
-    public ot1 a;
-    public int b;
-    public long c;
-    public TLRPC.Message d;
-    public int e;
-    public boolean f;
+public final class ay1 extends m02 {
+    public final Rect J;
+    public final /* synthetic */ ChatActivityEnterView K;
 
-    public final boolean a(hh7 hh7Var) {
-        if (hh7Var == null) {
-            return false;
-        }
-        if (hh7Var.i1() == this.b) {
-            return true;
-        }
-        TLRPC.Message message = this.d;
-        if (message == null || hh7Var.k != message) {
-            return this.c != 0 && hh7Var.g1() == this.c;
-        }
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ay1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity, 24);
+        this.K = chatActivityEnterView;
+        this.J = new Rect();
     }
 
-    public final boolean b(int i, long j) {
-        this.d = null;
-        if (this.b == i && this.c == j) {
-            return false;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        float f = ChatActivityEnterView.s9;
+        ChatActivityEnterView chatActivityEnterView = this.K;
+        if (chatActivityEnterView.m0()) {
+            if (chatActivityEnterView.s1 == null) {
+                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
+                chatActivityEnterView.s1 = mutate;
+                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            }
+            int measuredWidth = getMeasuredWidth() / 2;
+            int measuredHeight = getMeasuredHeight() / 2;
+            int M = nm.M(12.0f);
+            chatActivityEnterView.s1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
+            chatActivityEnterView.s1.draw(canvas);
+            return;
         }
-        this.b = i;
-        this.c = j;
-        if (i != 0) {
-            return true;
+        if (!chatActivityEnterView.e1) {
+            super.draw(canvas);
+            return;
         }
-        this.f = false;
-        return true;
-    }
-
-    public final void c(hh7 hh7Var) {
-        b(hh7Var.i1(), hh7Var.g1());
-        this.d = hh7Var.k;
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Rect rect = this.J;
+        rect.set(0, 0, measuredWidth2, measuredHeight2);
+        rect.inset(nm.M(7.5f), nm.M(7.5f));
+        Drawable drawable = getCurrentState() == k02.b ? chatActivityEnterView.F4 : chatActivityEnterView.E4;
+        drawable.setBounds(rect);
+        drawable.draw(canvas);
     }
 }

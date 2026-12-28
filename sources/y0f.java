@@ -1,23 +1,44 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class y0f extends BitmapDrawable {
-    public final List a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class y0f extends g4a {
+    public final /* synthetic */ g1f f;
 
-    public y0f(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y0f(g1f g1fVar, Context context, wie wieVar) {
+        super(context, 14.0f, wieVar);
+        this.f = g1fVar;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
+    @Override // g4a
+    public final void a(String str) {
+        zcb zcbVar = this.f.w;
+        ycb ycbVar = zcbVar.W;
+        int i = zcbVar.c;
+        if (zcbVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(zcbVar.R, true);
+            zcbVar.R = 0;
         }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new y0f(bitmap, list);
+        if (zcbVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(zcbVar.S, true);
+            zcbVar.S = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            zcbVar.V = null;
+            zcbVar.J.clear();
+            zcbVar.M.clear();
+            zcbVar.I.clear();
+            zcbVar.e.p(false);
+            zcbVar.f();
+        } else {
+            zcbVar.V = str.toLowerCase();
+        }
+        nm.r(ycbVar);
+        nm.i3(ycbVar, 300L);
     }
 }

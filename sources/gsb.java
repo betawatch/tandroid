@@ -1,53 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class gsb extends kh3 {
-    public final /* synthetic */ lsb F;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-    public gsb(lsb lsbVar) {
-        this.F = lsbVar;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class gsb extends esb {
+    public qwb new_value;
+    public qwb prev_value;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionChangeAvailableReactions";
     }
 
-    @Override // kh3
-    public final void M() {
-        lsb lsbVar = this.F;
-        qsb qsbVar = lsbVar.d0;
-        int i = qsb.W1;
-        qsbVar.b.invalidate();
-        lsbVar.e.invalidate();
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // kh3
-    public final void O() {
-        lsb lsbVar = this.F;
-        qsb qsbVar = lsbVar.d0;
-        int i = qsb.W1;
-        qsbVar.b.invalidate();
-        lsbVar.e.invalidate();
-    }
-
-    @Override // kh3
-    public final void P(qo9 qo9Var) {
-        lsb lsbVar = this.F;
-        qsb qsbVar = lsbVar.d0;
-        int i = qsb.W1;
-        qsbVar.b.invalidate();
-        lsbVar.e.invalidate();
-        lsbVar.f.invalidate();
-    }
-
-    @Override // kh3
-    public final void Q() {
-        lsb lsbVar = this.F;
-        qsb qsbVar = lsbVar.d0;
-        int i = qsb.W1;
-        qsbVar.b.invalidate();
-        lsbVar.e.invalidate();
-    }
-
-    @Override // h4b
-    public final boolean t(qo9 qo9Var) {
-        return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1102180616);
+        this.prev_value.serializeToStream(outputSerializedData);
+        this.new_value.serializeToStream(outputSerializedData);
     }
 }

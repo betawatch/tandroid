@@ -1,29 +1,13 @@
 // default package
 
-import android.app.Activity;
-import android.view.Menu;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class b75 extends ChatActivityEnterView {
-    public final /* synthetic */ f75 A9;
+public final class b75 implements u65 {
+    public static final b75 a = new b75();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b75(f75 f75Var, Activity activity, a75 a75Var) {
-        super(activity, a75Var, null, false, null);
-        this.A9 = f75Var;
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void H0(Menu menu) {
-        qx1.M6(menu, null, false, false, false, false);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void l1(float f) {
-        f75 f75Var = this.A9;
-        f75Var.p1.setInputBubbleHeight(f);
-        f75Var.z0();
+    @Override // u65
+    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
     }
 }

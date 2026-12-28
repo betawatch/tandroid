@@ -1,36 +1,48 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kqe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
-
-    public /* synthetic */ kqe(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
+public enum kqe extends vre {
+    public kqe() {
+        super("AttributeValue_doubleQuoted", 37);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
-                break;
-            default:
-                voIPService.lambda$startGroupCall$25(tL_error);
-                break;
+    @Override // vre
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        String g = xl1Var.g(vre.J0);
+        int length = g.length();
+        ape apeVar = fpeVar.i;
+        if (length > 0) {
+            apeVar.w(g);
+        } else {
+            apeVar.j = true;
+        }
+        char d = xl1Var.d();
+        if (d == 0) {
+            fpeVar.m(this);
+            fpeVar.i.v((char) 65533);
+            return;
+        }
+        if (d == '\"') {
+            fpeVar.c = vre.h0;
+            return;
+        }
+        if (d != '&') {
+            if (d != 65535) {
+                fpeVar.i.v(d);
+                return;
+            } else {
+                fpeVar.l(this);
+                fpeVar.c = vre.a;
+                return;
+            }
+        }
+        int[] c = fpeVar.c('\"', true);
+        ape apeVar2 = fpeVar.i;
+        if (c != null) {
+            apeVar2.x(c);
+        } else {
+            apeVar2.v('&');
         }
     }
 }

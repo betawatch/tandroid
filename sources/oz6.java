@@ -1,53 +1,26 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public interface oz6 {
-    void c(int i, y83 y83Var, long j, int i2);
+public abstract class oz6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    void flush();
+    public static synchronized void a(String str) {
+        synchronized (oz6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
+        }
+    }
 
-    ByteBuffer getInputBuffer(int i);
-
-    ByteBuffer getOutputBuffer(int i);
-
-    MediaFormat getOutputFormat();
-
-    void h(int i, int i2, int i3, long j);
-
-    void i(int i);
-
-    void j();
-
-    void k(int i, long j);
-
-    int l();
-
-    int m(MediaCodec.BufferInfo bufferInfo);
-
-    boolean n(gk3 gk3Var);
-
-    void o(vtd vtdVar);
-
-    void p(int i);
-
-    void q(Surface surface);
-
-    void r(ArrayList arrayList);
-
-    void release();
-
-    void s(f07 f07Var, Handler handler);
-
-    void setParameters(Bundle bundle);
-
-    void t(ArrayList arrayList);
+    public static synchronized String b() {
+        String str;
+        synchronized (oz6.class) {
+            str = b;
+        }
+        return str;
+    }
 }

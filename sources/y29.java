@@ -1,123 +1,323 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class y29 {
-    public static final HashMap b;
-    public final int[] a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final class y29 implements z29 {
+    public final float f;
+    public final Paint i;
+    public final RectF j;
+    public final /* synthetic */ a39 k;
+    public final Paint a = new Paint(1);
+    public final RenderNode b = new RenderNode("render");
+    public final RenderNode c = new RenderNode("effectNotch");
+    public final RenderNode d = new RenderNode("effect");
+    public final RenderNode e = new RenderNode("blur");
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
 
-    static {
-        HashMap hashMap = new HashMap();
-        a(hashMap, 1, "keyword");
-        a(hashMap, 2, "operator", "entity");
-        a(hashMap, 3, "constant", "boolean");
-        a(hashMap, 4, "string", "string-literal", "char", "template-string");
-        a(hashMap, 5, "number");
-        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
-        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
-        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
-        a(hashMap, 9, "class-name");
-        a(hashMap, 10, "property");
-        a(hashMap, 11, "attr-name");
-        a(hashMap, 12, "attr-value");
-        a(hashMap, 13, "selector");
-        a(hashMap, 14, "tag");
-        a(hashMap, 15, "symbol");
-        a(hashMap, 16, "regex");
-        a(hashMap, 17, "url");
-        a(hashMap, 18, "atrule");
-        a(hashMap, 19, "inserted");
-        a(hashMap, 20, "deleted");
-        a(hashMap, 21, "punctuation");
-        a(hashMap, 256, "bold");
-        a(hashMap, 512, "italic");
-        a(hashMap, q28.f4, "important");
-        b = hashMap;
+    public y29(a39 a39Var, float f) {
+        BlendMode blendMode;
+        this.k = a39Var;
+        Paint paint = new Paint();
+        this.i = paint;
+        this.j = new RectF();
+        this.f = f;
+        paint.setColor(-16777216);
+        blendMode = BlendMode.SRC_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    public y29(String[] strArr) {
-        this.a = new int[strArr.length];
-        for (int i = 0; i < strArr.length; i++) {
-            int i2 = 0;
-            for (String str : strArr[i].split("\\s+")) {
-                Integer num = (Integer) b.get(str);
-                if (num != null) {
-                    i2 = ((i2 & q28.d4) == 0 ? i2 | (num.intValue() & q28.d4) : i2) | (num.intValue() & (-256));
+    @Override // z29
+    public final void a(float f) {
+        RenderNode renderNode = this.d;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
+    }
+
+    @Override // z29
+    public final void b(e58 e58Var, Canvas canvas) {
+        Paint paint;
+        float V1;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        Path path5;
+        Path path6;
+        Path path7;
+        Path path8;
+        Path path9;
+        Path path10;
+        Path path11;
+        Path path12;
+        Path path13;
+        Path path14;
+        Path path15;
+        Path path16;
+        Path path17;
+        Path path18;
+        Path path19;
+        Path path20;
+        Path path21;
+        Path path22;
+        Path path23;
+        Path path24;
+        a39 a39Var = this.k;
+        Paint paint3 = a39Var.a;
+        if (canvas.isHardwareAccelerated()) {
+            float width = a39Var.getWidth();
+            float height = a39Var.getHeight();
+            RectF rectF = this.g;
+            rectF.set(0.0f, 0.0f, width, height);
+            int childCount = a39Var.getChildCount();
+            RectF rectF2 = this.j;
+            if (childCount > 0) {
+                View childAt = a39Var.getChildAt(0);
+                float scaleX = childAt.getScaleX() * childAt.getWidth();
+                float scaleY = childAt.getScaleY() * childAt.getHeight();
+                float x = childAt.getX();
+                float y = childAt.getY();
+                rectF2.set(x, y, scaleX + x, scaleY + y);
+                iv7 iv7Var = a39Var.n;
+                if (iv7Var != null) {
+                    rectF2.union(iv7Var.e);
+                }
+                rectF2.inset(-nm.M(20.0f), -nm.M(20.0f));
+                rectF2.intersect(rectF);
+                rectF2.top = 0.0f;
+            } else {
+                rectF2.set(rectF);
+            }
+            rectF2.bottom += nm.M(32.0f);
+            int ceil = (int) Math.ceil(rectF2.width());
+            int ceil2 = (int) Math.ceil(rectF2.height());
+            float f5 = rectF2.left;
+            float f6 = rectF2.top;
+            this.b.setPosition(0, 0, ceil, ceil2);
+            this.e.setPosition(0, 0, ceil, ceil2);
+            this.d.setPosition(0, 0, ceil, ceil2);
+            this.c.setPosition(0, 0, ceil, ceil2);
+            float f7 = ceil;
+            float f8 = ceil2;
+            rectF2.set(0.0f, 0.0f, f7, f8);
+            RecordingCanvas beginRecording = this.b.beginRecording();
+            float f9 = -f5;
+            float f10 = -f6;
+            beginRecording.translate(f9, f10);
+            int B1 = (int) ((1.0f - nm.B1(a39Var.e, 0.5f, 1.0f)) * 255.0f);
+            int b = trh.b(B1, 0, yv7.d4);
+            ((a39) e58Var.b).b(beginRecording);
+            this.b.endRecording();
+            float f11 = this.f;
+            float z = rh4.z(f11, 1.0f, 2.0f, h50.y(a39Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
+            RecordingCanvas beginRecording2 = this.e.beginRecording();
+            float f12 = 1.0f / z;
+            beginRecording2.scale(f12, f12, 0.0f, 0.0f);
+            beginRecording2.drawRenderNode(this.b);
+            this.e.endRecording();
+            float f13 = f11 + 2.0f;
+            RecordingCanvas beginRecording3 = this.d.beginRecording();
+            float f14 = 1.0f / f13;
+            beginRecording3.scale(f14, f14, 0.0f, 0.0f);
+            Paint paint4 = this.i;
+            if (b < 255) {
+                beginRecording3.saveLayer(rectF2, null);
+                beginRecording3.drawRenderNode(this.b);
+                beginRecording3.drawRect(rectF2, paint4);
+                beginRecording3.restore();
+            }
+            float M = nm.M(7.0f) * f13;
+            float f15 = a39Var.e;
+            if (f15 < 0.5f) {
+                paint = paint4;
+                V1 = nm.V1(0.0f, M, f15 / 0.5f);
+            } else {
+                paint = paint4;
+                V1 = nm.V1(M, 0.0f, (f15 - 0.5f) / 0.5f);
+            }
+            float f16 = V1;
+            if (a39Var.getChildCount() > 0) {
+                View childAt2 = a39Var.getChildAt(0);
+                float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
+                float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + nm.M(32.0f)) - f6;
+                float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
+                path19 = a39Var.b;
+                path19.rewind();
+                path20 = a39Var.b;
+                f2 = f16;
+                f = f13;
+                float f17 = scaleY2 - (0.70710677f * scaleX3);
+                path20.moveTo(scaleX2 - scaleX3, f17);
+                path21 = a39Var.b;
+                path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
+                path22 = a39Var.b;
+                path22.lineTo(scaleX2 + scaleX3, f17);
+                path23 = a39Var.b;
+                path23.close();
+                path24 = a39Var.b;
+                beginRecording3.drawPath(path24, paint3);
+            } else {
+                f = f13;
+                f2 = f16;
+            }
+            if (b > 0) {
+                if (b != 255) {
+                    beginRecording3.saveLayerAlpha(rectF2, b);
+                }
+                beginRecording3.drawRenderNode(this.b);
+                if (b != 255) {
+                    beginRecording3.restore();
                 }
             }
-            this.a[i] = i2;
-        }
-    }
-
-    public static void a(HashMap hashMap, int i, String... strArr) {
-        for (String str : strArr) {
-            hashMap.put(str, Integer.valueOf(i));
-        }
-    }
-
-    public final int[] b(ef6 ef6Var) {
-        int[] iArr = (int[]) ef6Var.b;
-        int length = iArr.length / 5;
-        boolean z = false;
-        if (length == 0) {
-            return new int[0];
-        }
-        int[] iArr2 = new int[length];
-        int[] iArr3 = new int[length];
-        int[] iArr4 = new int[length];
-        re reVar = new re((byte) 11, z);
-        reVar.c = new int[48];
-        int i = -1;
-        int i2 = 0;
-        int i3 = 0;
-        while (i2 < length) {
-            int i4 = i2 * 5;
-            int i5 = iArr[i4];
-            int i6 = iArr[i4 + 1];
-            while (true) {
-                if (i >= 0) {
-                    int i7 = iArr3[i];
-                    if (i7 > i5) {
-                        reVar.b0(i3, i5, iArr4[i]);
-                        break;
-                    }
-                    reVar.b0(i3, i7, iArr4[i]);
-                    i3 = iArr3[i];
-                    i--;
+            this.d.endRecording();
+            RecordingCanvas beginRecording4 = this.c.beginRecording();
+            beginRecording4.scale(f14, f14, 0.0f, 0.0f);
+            if (a39Var.n != null) {
+                beginRecording4.translate(f9, f10);
+                beginRecording4.translate(0.0f, nm.M(32.0f));
+                iv7 iv7Var2 = a39Var.n;
+                if (iv7Var2.c) {
+                    float min = Math.min(iv7Var2.e.width(), a39Var.n.e.height()) / 2.0f;
+                    RectF rectF3 = a39Var.n.e;
+                    float width2 = rectF3.bottom - (rectF3.width() / 2.0f);
+                    beginRecording4.drawCircle(a39Var.n.e.centerX(), width2, min, paint3);
+                    path13 = a39Var.b;
+                    path13.rewind();
+                    path14 = a39Var.b;
+                    float f18 = f2 / 2.0f;
+                    path14.moveTo(a39Var.n.e.centerX() - f18, width2);
+                    path15 = a39Var.b;
+                    path15.lineTo(a39Var.n.e.centerX(), min + width2 + f2);
+                    path16 = a39Var.b;
+                    path16.lineTo(a39Var.n.e.centerX() + f18, width2);
+                    path17 = a39Var.b;
+                    path17.close();
+                    path18 = a39Var.b;
+                    beginRecording4.drawPath(path18, paint3);
+                } else if (iv7Var2.b) {
+                    beginRecording4.drawPath(iv7Var2.d, paint3);
                 } else {
-                    break;
+                    float max = Math.max(iv7Var2.e.width(), a39Var.n.e.height()) / 2.0f;
+                    RectF rectF4 = a39Var.n.e;
+                    RectF rectF5 = this.h;
+                    rectF5.set(rectF4);
+                    beginRecording4.drawRoundRect(rectF5, max, max, paint3);
+                    path7 = a39Var.b;
+                    path7.rewind();
+                    path8 = a39Var.b;
+                    float f19 = f2 / 2.0f;
+                    path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
+                    path9 = a39Var.b;
+                    path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
+                    path10 = a39Var.b;
+                    path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
+                    path11 = a39Var.b;
+                    path11.close();
+                    path12 = a39Var.b;
+                    beginRecording4.drawPath(path12, paint3);
+                }
+                f3 = f7;
+                f4 = z;
+                paint2 = paint;
+            } else {
+                f3 = f7;
+                f4 = z;
+                paint2 = paint;
+                beginRecording4.drawRect(0.0f, 0.0f, f3, nm.M(32.0f), paint3);
+                path = a39Var.b;
+                path.rewind();
+                path2 = a39Var.b;
+                path2.moveTo((f3 - f2) / 2.0f, nm.M(32.0f));
+                path3 = a39Var.b;
+                path3.lineTo(f3 / 2.0f, nm.M(32.0f) + f2);
+                path4 = a39Var.b;
+                path4.lineTo((f3 + f2) / 2.0f, nm.M(32.0f));
+                path5 = a39Var.b;
+                path5.close();
+                path6 = a39Var.b;
+                beginRecording4.drawPath(path6, paint3);
+            }
+            this.c.endRecording();
+            canvas.save();
+            canvas.translate(f5, f6 - nm.M(32.0f));
+            iv7 iv7Var3 = a39Var.n;
+            if (iv7Var3 != null) {
+                canvas.clipRect(0.0f, iv7Var3.e.top, f3, f8);
+            }
+            Paint paint5 = this.a;
+            canvas.saveLayer(rectF2, paint5);
+            float f20 = f;
+            canvas.scale(f20, f20);
+            canvas.drawRenderNode(this.c);
+            canvas.drawRenderNode(this.d);
+            canvas.restore();
+            int b2 = trh.b((B1 * 3) / 4, 0, yv7.d4);
+            if (b2 < 255) {
+                canvas.saveLayer(rectF2, null);
+                if (a39Var.f != 0.0f) {
+                    canvas.saveLayer(rectF2, paint5);
+                    canvas.scale(f4, f4);
+                    canvas.drawRenderNode(this.e);
+                    canvas.restore();
+                } else {
+                    canvas.drawRenderNode(this.b);
+                }
+                canvas.drawRect(rectF2, paint2);
+                canvas.restore();
+            }
+            if (b2 > 0) {
+                if (b2 != 255) {
+                    canvas.saveLayerAlpha(rectF2, b2);
+                }
+                if (a39Var.f != 0.0f) {
+                    canvas.saveLayer(rectF2, paint5);
+                    canvas.scale(f4, f4);
+                    canvas.drawRenderNode(this.e);
+                    canvas.restore();
+                } else {
+                    canvas.drawRenderNode(this.b);
+                }
+                if (b2 != 255) {
+                    canvas.restore();
                 }
             }
-            int i8 = iArr[i4 + 4];
-            int i9 = i8 < 0 ? 0 : iArr2[i8];
-            int i10 = iArr[i4 + 2];
-            int[] iArr5 = this.a;
-            int i11 = iArr5[i10];
-            int i12 = iArr5[iArr[i4 + 3]];
-            int i13 = i12 & q28.d4;
-            if (i13 == 0) {
-                i13 = i11 & q28.d4;
-            }
-            if (i13 == 0) {
-                i13 = i9 & q28.d4;
-            }
-            int i14 = i13 | ((i9 | i11 | i12) & (-256));
-            iArr2[i2] = i14;
-            i++;
-            iArr3[i] = i6;
-            iArr4[i] = i14;
-            i2++;
-            i3 = i5;
+            canvas.restore();
         }
-        while (i >= 0) {
-            reVar.b0(i3, iArr3[i], iArr4[i]);
-            i3 = iArr3[i];
-            i--;
+    }
+
+    @Override // z29
+    public final void c(float f) {
+        Shader.TileMode tileMode;
+        RenderNode renderNode = this.e;
+        if (f == 0.0f) {
+            renderNode.setRenderEffect(null);
+            return;
         }
-        return Arrays.copyOf((int[]) reVar.c, reVar.b);
+        float f2 = (f * this.k.d) / this.f;
+        tileMode = Shader.TileMode.DECAL;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+    }
+
+    @Override // z29
+    public final void d(int i, int i2) {
     }
 }

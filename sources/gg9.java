@@ -1,48 +1,115 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class gg9 extends sf9 {
-    public final /* synthetic */ ig9 Q;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public abstract class gg9 {
+    public int a = -1;
+    public RecyclerView b;
+    public vf9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final fg9 g;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gg9(ig9 ig9Var, Activity activity, int i, fg9 fg9Var) {
-        super(activity, i, fg9Var);
-        this.Q = ig9Var;
+    public gg9() {
+        fg9 fg9Var = new fg9();
+        fg9Var.d = -1;
+        fg9Var.f = false;
+        fg9Var.g = 0;
+        fg9Var.a = 0;
+        fg9Var.b = 0;
+        fg9Var.c = TLObject.FLAG_31;
+        fg9Var.e = null;
+        this.g = fg9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        ig9 ig9Var = this.Q;
-        float min = Math.min(height, ig9Var.w - (getTranslationY() + getTop()));
-        j54 j54Var = ig9Var.y;
-        if (j54Var != null) {
-            j54Var.K = min;
-        }
-        ig9Var.O = min;
-        if (j54Var != null) {
-            j54Var.b0 = ig9Var.s - j54Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ig9 ig9Var = this.Q;
-        wg9 wg9Var = ig9Var.d;
-        if (wg9Var == null || (wg9Var.p1 <= 0.5f && wg9Var.o1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
+    public PointF a(int i) {
+        vf9 vf9Var = this.c;
+        if (vf9Var instanceof tb6) {
+            return ((tb6) vf9Var).D0(i);
         }
-        if (motionEvent.getActionMasked() == 1) {
-            wg9 wg9Var2 = ig9Var.d;
-            wg9Var2.p1 = 0.0f;
-            wg9Var2.invalidate();
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + tb6.class.getCanonicalName());
+        return null;
+    }
+
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
         }
-        return true;
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.A0((int) Math.signum(f), (int) Math.signum(a.y), null);
+            }
+        }
+        this.d = false;
+        View view = this.f;
+        fg9 fg9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.V(view) == this.a) {
+                View view2 = this.f;
+                hg9 hg9Var = recyclerView.y0;
+                g(view2, fg9Var);
+                fg9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            hg9 hg9Var2 = recyclerView.y0;
+            d(i, i2, fg9Var);
+            boolean z = fg9Var.d >= 0;
+            fg9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.v0.a();
+            }
+        }
+    }
+
+    public abstract void d(int i, int i2, fg9 fg9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, fg9 fg9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.y0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            vf9 vf9Var = this.c;
+            if (vf9Var.e == this) {
+                vf9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
+        }
+    }
+
+    public void e() {
     }
 }

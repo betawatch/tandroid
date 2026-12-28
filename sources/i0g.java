@@ -1,14 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public abstract class i0g implements yz0 {
-    @Override // yz0
-    public boolean b() {
-        return true;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class i0g extends h0g {
+    @Override // t2i
+    public final boolean b() {
+        return (this.a.getDecorView().getSystemUiVisibility() & 16) != 0;
     }
 
-    @Override // yz0
-    public void a() {
+    @Override // t2i
+    public final void d() {
+        i(16);
     }
 }

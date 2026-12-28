@@ -1,34 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class dd5 implements ed5 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ ayf b;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dd5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xfe b;
-
-    public /* synthetic */ dd5(xfe xfeVar, byte b) {
-        this.a = b;
-        this.b = xfeVar;
+    public dd5(boolean[] zArr, ayf ayfVar) {
+        this.a = zArr;
+        this.b = ayfVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        xfe xfeVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new qx2(xfeVar, tLObject, tL_error, (byte) 1));
-                break;
-            case 1:
-                an.h3(new qx2(xfeVar, tLObject, tL_error, (byte) 3));
-                break;
-            default:
-                an.h3(new qx2(xfeVar, tLObject, tL_error, (byte) 2));
-                break;
+    @Override // ed5
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override // ed5
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        ayf ayfVar = this.b;
+        ayfVar.b.b(4, null, ayfVar.c);
+    }
+
+    public final void d(t2d t2dVar) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        ayf ayfVar = this.b;
+        fyf.x(ayfVar.a, ayfVar.b, ayfVar.c, t2dVar, ayfVar.d);
     }
 }

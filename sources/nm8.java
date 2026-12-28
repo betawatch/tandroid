@@ -1,214 +1,224 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.TextureView;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.core.widget.NestedScrollView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class nm8 extends d01 {
-    public final TextView k1;
-    public final ti9 l1;
-    public final qi9 m1;
-    public final hi6 n1;
-    public final long o1;
-    public boolean p1;
-    public TLRPC.TL_chatInviteExported q1;
-    public int r1;
-    public int s1;
-    public int t1;
+public final class nm8 extends FrameLayout {
+    public final FrameLayout a;
+    public final TextureView b;
+    public final ry c;
+    public final cg0 d;
+    private Path e;
+    public final /* synthetic */ om8 f;
 
-    public nm8(Context context, to5 to5Var, TLRPC.ChatFull chatFull, long j, boolean z) {
-        super(context, false);
-        boolean z2;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        this.o1 = j;
-        this.s0 = true;
-        this.x0 = false;
-        this.w0 = false;
-        G(fqd.X5);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nm8(om8 om8Var, Context context) {
+        super(context);
+        this.f = om8Var;
+        this.e = new Path();
+        new Paint(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(linearLayout);
-        ImageView imageView = new ImageView(context);
-        int i = fqd.c6;
-        f3a d0 = fqd.d0(fqd.u0(i, this.K0), 1, -1);
-        drd M = hrd.M(i);
-        bqd bqdVar = this.K0;
-        imageView.setBackground(d0);
-        hrd.j(imageView, d0, null, M, bqdVar);
-        hrd.s(imageView, fqd.sj, this.K0, PorterDuff.Mode.SRC_ATOP);
-        imageView.setImageResource(R.drawable.ic_layer_close);
-        imageView.setOnClickListener(new nw6(this, (byte) 16));
-        int M2 = an.M(8.0f);
-        imageView.setPadding(M2, M2, M2, M2);
-        frameLayout.addView(imageView, hyg.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
-        hi6 hi6Var = new hi6(context, to5Var, this, true, z);
-        this.n1 = hi6Var;
-        hi6Var.setPermanent(true);
-        ti9 ti9Var = new ti9(context);
-        this.l1 = ti9Var;
-        qi9 qi9Var = new qi9(R.raw.shared_link_enter, an.M(90.0f), an.M(90.0f), false, null);
-        this.m1 = qi9Var;
-        qi9Var.L(42);
-        ti9Var.setAnimation(qi9Var);
-        hi6Var.e(0, null, false);
-        hi6Var.b(true);
-        hi6Var.setDelegate(new yb8(this, (byte) 6));
-        TextView textView = new TextView(context);
-        textView.setText(oo6.M0(2131748791, null));
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 20.0f);
-        textView.setGravity(1);
-        hrd.X(textView, fqd.A6, null);
-        TextView textView2 = new TextView(context);
-        textView2.setText(oo6.M0(z ? 2131748549 : 2131748550, null));
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(1);
-        hrd.X(textView2, fqd.d5, null);
-        textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-        TextView textView3 = new TextView(context);
-        this.k1 = textView3;
-        textView3.setText(oo6.M0(2131748334, null));
-        textView3.setGravity(17);
-        textView3.setEllipsize(TextUtils.TruncateAt.END);
-        textView3.setSingleLine(true);
-        textView3.setTypeface(an.o());
-        textView3.setTextSize(1, 14.0f);
-        int i2 = fqd.xi;
-        hrd.X(textView3, i2, null);
-        int M3 = an.M(8.0f);
-        int p = fr2.p(fqd.v0(null, i2, false), q28.E1);
-        f3a h0 = fqd.h0(M3, M3, M3, M3, 0, p, p);
-        drd g = hrd.g(i2, q28.E1);
-        textView3.setBackground(h0);
-        hrd.j(textView3, h0, null, g, null);
-        textView3.setLetterSpacing(0.025f);
-        textView3.setOnClickListener(new k75(this, chatFull, to5Var, (byte) 15));
-        linearLayout.addView(ti9Var, hyg.t(90, 90, 1, 0, 33, 0, 0));
-        linearLayout.addView(textView, hyg.t(-1, -2, 1, 60, 10, 60, 0));
-        linearLayout.addView(textView2, hyg.t(-1, -2, 1, 28, 7, 28, 2));
-        linearLayout.addView(hi6Var, hyg.o(-1, -2));
-        linearLayout.addView(textView3, hyg.t(-1, 48, 1, 14, -2, 14, 6));
-        NestedScrollView nestedScrollView = new NestedScrollView(context);
-        nestedScrollView.setVerticalScrollBarEnabled(false);
-        nestedScrollView.addView(frameLayout);
-        this.Q = nestedScrollView;
-        TLRPC.Chat O0 = wp7.w1(aee.w0).O0(Long.valueOf(j));
-        if (O0 != null && xg2.t0(O0)) {
-            hi6Var.setLink("https://t.me/" + xg2.K(O0, false));
-            textView3.setVisibility(8);
-        } else {
-            if (chatFull == null || (tL_chatInviteExported = chatFull.exported_invite) == null) {
-                z2 = false;
-                z0(false);
-                ti9Var.setBackground(fqd.I(an.M(90.0f), fqd.v0(null, i2, z2)));
-                int M4 = an.M(8.0f);
-                int p2 = fr2.p(fqd.v0(null, i2, z2), q28.E1);
-                textView3.setBackground(fqd.h0(M4, M4, M4, M4, 0, p2, p2));
-                int v0 = fqd.v0(null, fqd.Bi, z2);
-                qi9Var.M(v0, "Top");
-                qi9Var.M(v0, "Bottom");
-                qi9Var.M(v0, "Center");
-                hi6Var.h();
-                int v02 = fqd.v0(null, fqd.b5, z2);
-                this.s1 = v02;
-                p0(v02);
-                this.r1 = v0;
-            }
-            hi6Var.setLink(tL_chatInviteExported.link);
-        }
-        z2 = false;
-        ti9Var.setBackground(fqd.I(an.M(90.0f), fqd.v0(null, i2, z2)));
-        int M42 = an.M(8.0f);
-        int p22 = fr2.p(fqd.v0(null, i2, z2), q28.E1);
-        textView3.setBackground(fqd.h0(M42, M42, M42, M42, 0, p22, p22));
-        int v03 = fqd.v0(null, fqd.Bi, z2);
-        qi9Var.M(v03, "Top");
-        qi9Var.M(v03, "Bottom");
-        qi9Var.M(v03, "Center");
-        hi6Var.h();
-        int v022 = fqd.v0(null, fqd.b5, z2);
-        this.s1 = v022;
-        p0(v022);
-        this.r1 = v03;
+        this.a = frameLayout;
+        frameLayout.setOutlineProvider(new hk((byte) 9));
+        frameLayout.setClipToOutline(true);
+        cg0 cg0Var = new cg0(context);
+        this.d = cg0Var;
+        frameLayout.addView(cg0Var);
+        frameLayout.setWillNotDraw(false);
+        ry ryVar = new ry(context);
+        this.c = ryVar;
+        ryVar.setBackgroundColor(0);
+        frameLayout.addView(ryVar, nqh.e(-1, -1, 17));
+        TextureView textureView = new TextureView(context);
+        this.b = textureView;
+        textureView.setOpaque(false);
+        ryVar.addView(textureView, nqh.c(-1.0f, -1));
+        addView(frameLayout, nqh.c(-2.0f, -2));
+        setWillNotDraw(false);
     }
 
-    public final void A0(TLRPC.ChatFull chatFull, to5 to5Var) {
-        hx6 hx6Var = new hx6(chatFull.id, 0, 0L);
-        hx6Var.u0(chatFull, chatFull.exported_invite);
-        to5Var.presentFragment(hx6Var);
-        super.dismiss();
-    }
-
-    @Override // d01
-    public final ArrayList N() {
-        return new ArrayList();
-    }
-
-    @Override // d01
-    public final void m0() {
-        super.m0();
-        try {
-            ti9 ti9Var = this.l1;
-            if (ti9Var != null) {
-                fqd.B1(fqd.v0(null, fqd.xi, false), ti9Var.getBackground());
-            }
-            int p = fr2.p(fqd.v0(null, fqd.xi, false), q28.E1);
-            TextView textView = this.k1;
-            if (textView != null && p != this.t1) {
-                this.t1 = p;
-                fqd.G1(textView.getBackground(), p, true);
-            }
-            int v0 = fqd.v0(null, fqd.Bi, false);
-            qi9 qi9Var = this.m1;
-            if (qi9Var != null && v0 != this.r1) {
-                this.r1 = v0;
-                qi9Var.M(v0, "Top");
-                qi9Var.M(v0, "Bottom");
-                qi9Var.M(v0, "Center");
-            }
-            int v02 = fqd.v0(null, fqd.b5, false);
-            if (v02 != this.s1) {
-                this.s1 = v02;
-                p0(v02);
-            }
-        } catch (Exception e) {
-            lk4.g(e, true);
-        }
-    }
-
-    @Override // d01, android.app.Dialog
-    public final void show() {
-        super.show();
-        an.i3(new e28(this, (byte) 25), 50L);
-    }
-
-    @Override // d01
-    public final void x(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(fqd.h6));
-        hashSet.add(Integer.valueOf(fqd.Bi));
-    }
-
-    public final void z0(boolean z) {
-        if (this.p1) {
+    public final void a(Canvas canvas) {
+        float f;
+        Path path;
+        Path path2;
+        Path path3;
+        om8 om8Var = this.f;
+        float[] fArr = om8Var.m;
+        pxa pxaVar = om8Var.j;
+        if (!om8Var.n || om8Var.e == null || om8Var.a == null) {
             return;
         }
-        this.p1 = true;
-        u3d u3dVar = new u3d();
-        u3dVar.legacy_revoke_permanent = true;
-        u3dVar.peer = wp7.w1(this.a).n1(-this.o1);
-        ConnectionsManager.getInstance(this.a).sendRequest(u3dVar, new ob1((byte) 9, this, z));
+        om8Var.i();
+        float left = om8Var.o - getLeft();
+        float top = om8Var.p - getTop();
+        canvas.save();
+        float f2 = om8Var.O;
+        float f3 = om8Var.A;
+        float f4 = ((f2 * f3) + 1.0f) - f3;
+        canvas.scale(f4, f4, om8Var.s + left, om8Var.t + top);
+        float f5 = om8Var.J;
+        float f6 = om8Var.A;
+        canvas.translate((f5 * f6) + left, (om8Var.K * f6) + top);
+        ImageReceiver imageReceiver = om8Var.g;
+        if (imageReceiver != null && imageReceiver.D()) {
+            float f7 = om8Var.B;
+            if (f7 != 1.0f) {
+                float f8 = f7 + 0.10666667f;
+                om8Var.B = f8;
+                if (f8 > 1.0f) {
+                    om8Var.B = 1.0f;
+                } else {
+                    om8Var.f();
+                }
+            }
+            om8Var.g.setAlpha(om8Var.B);
+        }
+        float f9 = om8Var.u;
+        float f10 = om8Var.v;
+        float f11 = om8Var.w;
+        float f12 = om8Var.y;
+        if (f11 == f12 && om8Var.x == om8Var.z) {
+            f = 1.0f;
+        } else {
+            float f13 = f4 < 1.0f ? 0.0f : f4 < 1.4f ? (f4 - 1.0f) / 0.4f : 1.0f;
+            float f14 = om8Var.z;
+            f = 1.0f;
+            float f15 = om8Var.x;
+            float f16 = ((f14 - f15) / 2.0f) * f13;
+            f9 -= f16;
+            float f17 = ((f12 - f11) / 2.0f) * f13;
+            f10 -= f17;
+            ImageReceiver imageReceiver2 = om8Var.f;
+            if (imageReceiver2 != null) {
+                imageReceiver2.g0(f9, f10, (f16 * 2.0f) + f15, (f17 * 2.0f) + f11);
+            }
+        }
+        if (om8Var.R) {
+            float f18 = om8Var.s - om8Var.u;
+            FrameLayout frameLayout = this.a;
+            frameLayout.setPivotX(f18);
+            frameLayout.setPivotY(om8Var.t - om8Var.v);
+            frameLayout.setScaleY(f4);
+            frameLayout.setScaleX(f4);
+            frameLayout.setTranslationX((om8Var.J * f4 * om8Var.A) + f9 + left);
+            frameLayout.setTranslationY((om8Var.K * f4 * om8Var.A) + f10 + top);
+        } else {
+            ImageReceiver imageReceiver3 = om8Var.f;
+            if (imageReceiver3 != null) {
+                if (om8Var.B != f) {
+                    if (imageReceiver3.x() != null || om8Var.f.l() != null || om8Var.g.x() != null || om8Var.g.l() != null) {
+                        invalidate();
+                    }
+                    om8Var.f.g(canvas);
+                    ImageReceiver imageReceiver4 = om8Var.g;
+                    ImageReceiver imageReceiver5 = om8Var.f;
+                    imageReceiver4.g0(imageReceiver5.O0, imageReceiver5.P0, imageReceiver5.Q0, imageReceiver5.R0);
+                    om8Var.g.g(canvas);
+                } else {
+                    om8Var.g.g0(imageReceiver3.O0, imageReceiver3.P0, imageReceiver3.Q0, imageReceiver3.R0);
+                    om8Var.g.g(canvas);
+                    if (om8Var.g.x() != null || om8Var.g.l() != null) {
+                        invalidate();
+                    }
+                }
+            }
+        }
+        if (om8Var.i) {
+            om8Var.h.setAlpha(om8Var.f.getAlpha());
+            om8Var.h.q0(om8Var.f.y());
+            ImageReceiver imageReceiver6 = om8Var.h;
+            ImageReceiver imageReceiver7 = om8Var.f;
+            imageReceiver6.g0(imageReceiver7.O0, imageReceiver7.P0, imageReceiver7.Q0, imageReceiver7.R0);
+            om8Var.h.g(canvas);
+            int[] y = om8Var.f.y();
+            float f19 = y[0];
+            fArr[1] = f19;
+            fArr[0] = f19;
+            float f20 = y[1];
+            fArr[3] = f20;
+            fArr[2] = f20;
+            float f21 = y[2];
+            fArr[5] = f21;
+            fArr[4] = f21;
+            float f22 = y[3];
+            fArr[7] = f22;
+            fArr[6] = f22;
+            RectF rectF = nm.P;
+            ImageReceiver imageReceiver8 = om8Var.f;
+            rectF.set(imageReceiver8.O0, imageReceiver8.P0, imageReceiver8.v(), om8Var.f.w());
+            path = om8Var.l;
+            path.rewind();
+            path2 = om8Var.l;
+            path2.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.save();
+            path3 = om8Var.l;
+            canvas.clipPath(path3);
+            if (om8Var.k != null) {
+                ImageReceiver imageReceiver9 = om8Var.f;
+                canvas.translate(imageReceiver9.O0, imageReceiver9.P0);
+                oxa oxaVar = om8Var.k;
+                nm8 nm8Var = om8Var.d;
+                ImageReceiver imageReceiver10 = om8Var.f;
+                oxaVar.c(canvas, nm8Var, (int) imageReceiver10.Q0, (int) imageReceiver10.R0, 1.0f, false);
+            } else {
+                pxaVar.h(ro2.p(-1, (int) (om8Var.f.getAlpha() * 82.875f)));
+                ImageReceiver imageReceiver11 = om8Var.f;
+                pxaVar.setBounds((int) imageReceiver11.O0, (int) imageReceiver11.P0, (int) imageReceiver11.v(), (int) om8Var.f.w());
+                pxaVar.draw(canvas);
+            }
+            canvas.restore();
+            invalidate();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        mm8 mm8Var;
+        om8 om8Var = this.f;
+        float[] fArr = om8Var.Q;
+        if (om8Var.C == null) {
+            float f3 = om8Var.P;
+            if (f3 != 1.0f) {
+                float f4 = f3 + 0.07272727f;
+                om8Var.P = f4;
+                if (f4 > 1.0f) {
+                    om8Var.P = 1.0f;
+                } else {
+                    om8Var.f();
+                }
+            }
+        }
+        float interpolation = h63.f.getInterpolation(om8Var.P) * om8Var.A;
+        float measuredHeight = getMeasuredHeight();
+        if (interpolation == 1.0f || (mm8Var = om8Var.F) == null) {
+            a(canvas);
+            super.dispatchDraw(canvas);
+            f = 0.0f;
+            f2 = measuredHeight;
+        } else {
+            mm8Var.b(fArr);
+            canvas.save();
+            float f5 = 1.0f - interpolation;
+            float f6 = fArr[0] * f5;
+            float measuredHeight2 = (fArr[1] * f5) + (getMeasuredHeight() * interpolation);
+            canvas.clipRect(0.0f, f6, getMeasuredWidth(), measuredHeight2);
+            a(canvas);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            f2 = measuredHeight2;
+            f = f6;
+        }
+        om8Var.d(canvas, 1.0f - interpolation, om8Var.o - getLeft(), om8Var.p - getTop(), f, f2);
     }
 }

@@ -1,44 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lg0 implements og0 {
-    public final /* synthetic */ pg0 a;
-    public final /* synthetic */ zyf[] b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ x36[] d;
+public final class lg0 extends jb6 {
+    public final wie q;
+    public final Paint r;
+    public int s;
 
-    public /* synthetic */ lg0(pg0 pg0Var, zyf[] zyfVarArr, Runnable[] runnableArr, x36[] x36VarArr) {
-        this.a = pg0Var;
-        this.b = zyfVarArr;
-        this.c = runnableArr;
-        this.d = x36VarArr;
+    public lg0(cm1 cm1Var, wie wieVar) {
+        super(cm1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = wieVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
-    @Override // og0
-    public final void dispose() {
-        pg0 pg0Var = this.a;
-        zyf[] zyfVarArr = this.b;
-        Runnable[] runnableArr = this.c;
-        x36[] x36VarArr = this.d;
-        zyfVarArr[0] = null;
-        if (pg0Var.e.contains(runnableArr)) {
-            iv3 iv3Var = Utilities.e;
-            iv3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                iv3Var.a(runnable);
-            }
-            pg0Var.e.remove(runnableArr);
-        }
-        for (x36 x36Var : x36VarArr) {
-            Bitmap bitmap = (Bitmap) pg0Var.b.remove(x36Var);
-            pg0Var.c.remove(x36Var);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
+    @Override // jb6
+    public final void a() {
+        super.a();
+        this.s = ro2.f(0.3f, aje.u0(aje.X5, this.q), this.m);
     }
 }

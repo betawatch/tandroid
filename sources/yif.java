@@ -1,57 +1,35 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class yif extends eif {
-    public final transient shf r;
-    public final transient Object[] s;
-    public final transient int w;
+public final /* synthetic */ class yif implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ xl7 c;
 
-    public yif(shf shfVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = shfVar;
-        this.s = objArr;
-        this.w = i;
+    public /* synthetic */ yif(VoIPService voIPService, xl7 xl7Var, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = xl7Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        xl7 xl7Var = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$11(xl7Var, tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$acceptIncomingCall$100(xl7Var, tLObject, tL_error);
+                break;
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        ehf ehfVar = this.n;
-        if (ehfVar == null) {
-            ehfVar = new uif(this);
-            this.n = ehfVar;
-        }
-        return ehfVar.listIterator(0);
-    }
-
-    @Override // v9f
-    public final int p(Object[] objArr) {
-        ehf ehfVar = this.n;
-        if (ehfVar == null) {
-            ehfVar = new uif(this);
-            this.n = ehfVar;
-        }
-        return ehfVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
     }
 }

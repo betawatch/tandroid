@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class uv4 extends u2 {
-    public final /* synthetic */ byte d = 1;
-    public final Iterable e;
+import android.app.Activity;
 
-    public uv4(r06 r06Var, int i) {
-        super(r06Var.size(), i);
-        this.e = r06Var;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uv4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ wv4 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ wie f;
+
+    public /* synthetic */ uv4(Activity activity, int i, wv4 wv4Var, String str, wie wieVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = i;
+        this.d = wv4Var;
+        this.e = str;
+        this.f = wieVar;
     }
 
-    @Override // u2
-    public final Object a(int i) {
-        byte b = this.d;
-        Iterable iterable = this.e;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return ((vv4) iterable).a[i].iterator();
+                wie wieVar = this.f;
+                wv4 wv4Var = this.d;
+                f7f.g(this.b, this.c, wv4Var, this.e, wv4Var.k1, wieVar);
+                break;
             default:
-                return ((r06) iterable).get(i);
+                wie wieVar2 = this.f;
+                wv4 wv4Var2 = this.d;
+                f7f.g(this.b, this.c, wv4Var2, this.e, wv4Var2.k1, wieVar2);
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uv4(vv4 vv4Var, int i) {
-        super(i, 0);
-        this.e = vv4Var;
     }
 }

@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class j6g implements f68 {
-    public static final j6g a = new j6g();
+public final class j6g implements jp {
+    public static final j6g c;
+    public final boolean a;
+    public final String b;
 
     static {
-        uwb.w(vsf.h(psf.class, vsf.j(vsf.h(psf.class, vsf.j(vsf.h(psf.class, new kqf(1)), 2)), 3)));
+        cj9 cj9Var = new cj9((byte) 21);
+        cj9Var.b = Boolean.FALSE;
+        c = new j6g(cj9Var);
     }
 
-    @Override // ga4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public j6g(cj9 cj9Var) {
+        this.a = ((Boolean) cj9Var.b).booleanValue();
+        this.b = (String) cj9Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof j6g)) {
+            return false;
+        }
+        j6g j6gVar = (j6g) obj;
+        return tth.a(null, null) && this.a == j6gVar.a && tth.a(this.b, j6gVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

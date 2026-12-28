@@ -1,73 +1,82 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vy1 implements InputFilter {
-    public final /* synthetic */ byte a;
+public final class vy1 implements View.OnKeyListener {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    public /* synthetic */ vy1(byte b) {
-        this.a = b;
+    public vy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
-            case 0:
-                float f = ChatActivityEnterView.s9;
-                for (int i5 = i; i5 < i2; i5++) {
-                    char charAt = charSequence.charAt(i5);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
-                }
-                return sb;
-            default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (c0f.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i6 = 0; i6 < sb3.length(); i6++) {
-                    char charAt3 = sb3.charAt(i6);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                }
-                if (sb3.startsWith("00")) {
-                    return spanned.subSequence(i3, i4);
-                }
-                return null;
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
+    
+        if (r7.getAction() != 0) goto L70;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
+    
+        if (r4.R2 != null) goto L70;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
+    
+        r4.K1();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
+    
+        return true;
+     */
+    @Override // android.view.View.OnKeyListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        if (keyEvent != null) {
+            chatActivityEnterView.H0 = keyEvent.isShiftPressed();
+            chatActivityEnterView.G0 = keyEvent.isCtrlPressed();
         }
+        if (i == 4 && !chatActivityEnterView.r3 && chatActivityEnterView.Z0() && keyEvent.getAction() == 1) {
+            if (my2.g0 != null && my2.e().E) {
+                my2.e().c();
+                return true;
+            }
+            if (chatActivityEnterView.X2 != 1 || chatActivityEnterView.e3 == null) {
+                if (keyEvent.getAction() == 1) {
+                    if (chatActivityEnterView.X2 == 1 && chatActivityEnterView.e3 != null) {
+                        gj7.w1(chatActivityEnterView.U).d4.edit().putInt("hidekeyboard_" + chatActivityEnterView.I3, chatActivityEnterView.e3.j1()).commit();
+                    }
+                    if (chatActivityEnterView.J2 != 0) {
+                        chatActivityEnterView.f2(0, true);
+                        oz1 oz1Var = chatActivityEnterView.Y0;
+                        if (oz1Var != null) {
+                            oz1Var.r(true);
+                        }
+                        chatActivityEnterView.I0.requestFocus();
+                        return true;
+                    }
+                    if (chatActivityEnterView.r4) {
+                        chatActivityEnterView.g2(false, true, false, true);
+                        return true;
+                    }
+                    if (chatActivityEnterView.t4 == null) {
+                        if (chatActivityEnterView.e3 != null && chatActivityEnterView.X2 != 1 && TextUtils.isEmpty(chatActivityEnterView.I0.getTextToUse())) {
+                            chatActivityEnterView.o2(1, 1, true, true);
+                            return true;
+                        }
+                        chatActivityEnterView.o2(0, 0, true, false);
+                    }
+                }
+                return true;
+            }
+        } else if (i == 66 && !keyEvent.isShiftPressed()) {
+            if (chatActivityEnterView.t3) {
+            }
+        }
+        return false;
     }
 }

@@ -1,16 +1,23 @@
 // default package
 
-import java.util.Map;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class nu5 extends lu5 {
-    public final int c;
-    public final Map d;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public interface nu5 {
+    boolean B();
 
-    public nu5(int i, gc3 gc3Var, Map map) {
-        super(uwb.i(i, "Response code: "), gc3Var, 2004);
-        this.c = i;
-        this.d = map;
-    }
+    void N(float f);
+
+    void V(boolean z, boolean z2);
+
+    void c0();
+
+    boolean d();
+
+    ol8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    void p(p3c p3cVar, p3c p3cVar2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
 }

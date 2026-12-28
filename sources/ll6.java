@@ -1,42 +1,94 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class ll6 extends AnimatorListenerAdapter {
+public final /* synthetic */ class ll6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ ml6 c;
+    public final /* synthetic */ po6 b;
+    public final /* synthetic */ r5d c;
+    public final /* synthetic */ Bundle d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ ll6(ml6 ml6Var, float f, byte b) {
+    public /* synthetic */ ll6(byte b, po6 po6Var, r5d r5dVar, Bundle bundle, boolean z) {
         this.a = b;
-        this.c = ml6Var;
-        this.b = f;
+        this.b = po6Var;
+        this.c = r5dVar;
+        this.d = bundle;
+        this.e = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        float f = this.b;
-        ml6 ml6Var = this.c;
+        hqb hqbVar = hqb.b;
         switch (b) {
             case 0:
-                TextView textView = ml6Var.f;
-                int v0 = fqd.v0(null, fqd.s6, false);
-                int v02 = fqd.v0(null, fqd.h6, false);
-                ml6Var.s = f;
-                textView.setTextColor(fr2.f(f, v0, v02));
-                break;
+                boolean d = emb.d(hqbVar, tLObject);
+                final po6 po6Var = this.b;
+                final r5d r5dVar = this.c;
+                final Bundle bundle = this.d;
+                if (!d) {
+                    po6Var.getClass();
+                    tg4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    po6Var.Y1(bundle, r5dVar, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    po6Var.O1(false, true);
+                    po6Var.x0 = false;
+                    r5dVar.type.verifiedFirebase = true;
+                    final byte b2 = 1;
+                    final boolean z = this.e;
+                    nm.h3(new Runnable() { // from class: ml6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b2) {
+                                case 0:
+                                    po6Var.F1(bundle, r5dVar, z);
+                                    break;
+                                default:
+                                    po6Var.F1(bundle, r5dVar, z);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
             default:
-                TextView textView2 = ml6Var.d;
-                int v03 = fqd.v0(null, fqd.s6, false);
-                int v04 = fqd.v0(null, fqd.h6, false);
-                ml6Var.x = f;
-                textView2.setTextColor(fr2.f(f, v03, v04));
-                break;
+                boolean d2 = emb.d(hqbVar, tLObject);
+                final po6 po6Var2 = this.b;
+                final r5d r5dVar2 = this.c;
+                final Bundle bundle2 = this.d;
+                if (!d2) {
+                    po6Var2.getClass();
+                    tg4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    po6Var2.Y1(bundle2, r5dVar2, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    po6Var2.O1(false, true);
+                    po6Var2.x0 = false;
+                    r5dVar2.type.verifiedFirebase = true;
+                    final byte b3 = 0;
+                    final boolean z2 = this.e;
+                    nm.h3(new Runnable() { // from class: ml6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b3) {
+                                case 0:
+                                    po6Var2.F1(bundle2, r5dVar2, z2);
+                                    break;
+                                default:
+                                    po6Var2.F1(bundle2, r5dVar2, z2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
         }
     }
 }

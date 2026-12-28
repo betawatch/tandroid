@@ -1,32 +1,29 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes3.dex */
-public final class j3a extends ViewOutlineProvider {
-    public final /* synthetic */ byte a = 1;
-    public float b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class j3a {
+    public static final j3a b;
+    public final pv5 a;
 
-    public j3a(int i) {
-        this.b = i;
+    static {
+        f98 f98Var = new f98((byte) 20, false);
+        f98Var.b = pv5.p(2, 1, 5);
+        b = new j3a(f98Var);
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), an.O(this.b));
-                break;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                break;
-        }
+    public j3a(f98 f98Var) {
+        this.a = (pv5) f98Var.b;
     }
 
-    public j3a(float f) {
-        this.b = f;
+    public final boolean equals(Object obj) {
+        return (obj instanceof j3a) && this.a.equals(((j3a) obj).a);
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

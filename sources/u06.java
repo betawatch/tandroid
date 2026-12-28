@@ -1,28 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class u06 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import android.view.KeyEvent;
 
-    public u06(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u06 implements k8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g16 b;
+
+    public /* synthetic */ u06(g16 g16Var, byte b) {
+        this.a = b;
+        this.b = g16Var;
     }
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        z06 z06Var;
+        z06 z06Var2;
+        byte b = this.a;
+        g16 g16Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var = g16Var.m) != null && z06Var.isShowing()) {
+                    g16Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var2 = g16Var.m) != null && z06Var2.isShowing()) {
+                    g16Var.v();
+                    break;
+                }
+                break;
+        }
     }
 }

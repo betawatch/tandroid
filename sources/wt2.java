@@ -1,39 +1,62 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class wt2 extends s98 implements Serializable {
-    public final Comparator a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final class wt2 extends au2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public wt2(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public wt2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // au2
+    public final boolean b(SharedPreferences.Editor editor, y9c y9cVar) {
+        boolean z;
+        if (!(y9cVar instanceof aac) || (z = ((aac) y9cVar).value) == this.f) {
+            return false;
         }
-        if (obj instanceof wt2) {
-            return this.a.equals(((wt2) obj).a);
-        }
-        return false;
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // au2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        boolean z = this.f;
+        boolean z2 = this.d;
+        if (z == z2) {
+            return false;
+        }
+        this.f = z2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // au2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            tg4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final boolean f() {
+        return this.f;
     }
 
     public final String toString() {
-        return this.a.toString();
+        return this.a + "=" + this.f;
     }
 }

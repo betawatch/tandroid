@@ -1,39 +1,45 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class fl6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final f15 b;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fl6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ po6 b;
 
-    public fl6(List list, f15 f15Var) {
-        list.getClass();
-        this.a = list;
-        this.b = f15Var;
+    public /* synthetic */ fl6(po6 po6Var, byte b) {
+        this.a = b;
+        this.b = po6Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new dl6(this, this.a.listIterator(i), (byte) 1);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        po6 po6Var = this.b;
+        switch (b) {
+            case 0:
+                po6Var.g0 = false;
+                break;
+            case 1:
+                po6Var.E0 = false;
+                po6Var.e2(true, true);
+                break;
+            case 2:
+                if (po6Var.getParentActivity() != null && !po6Var.getParentActivity().isFinishing() && po6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(po6Var.getParentActivity());
+                    String M0 = ki6.M0(2131745632, null);
+                    ze zeVar = alertDialog$Builder.a;
+                    zeVar.V = M0;
+                    zeVar.X = ki6.M0(2131745511, null);
+                    alertDialog$Builder.j(ki6.M0(2131747396, null), new jl6(po6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    break;
+                }
+                break;
+            default:
+                po6Var.finishFragment();
+                break;
+        }
     }
 }

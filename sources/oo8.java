@@ -1,80 +1,146 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class oo8 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ po0 b;
-    public final /* synthetic */ so8 c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class oo8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final nz6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public oo8(so8 so8Var, boolean z, po0 po0Var) {
-        this.c = so8Var;
-        this.a = z;
-        this.b = po0Var;
+    static {
+        String str = t7f.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        so8 so8Var = this.c;
-        TextureView textureView = so8Var.m0;
-        if (so8Var.p0 != null || surfaceTexture == null) {
-            return;
-        }
-        co4 co4Var = new co4(surfaceTexture, so8Var.G0, so8Var.L0, so8Var.A0, this.a, this.b, i, i2);
-        so8Var.p0 = co4Var;
-        if (!this.a) {
-            co4Var.f(so8Var.N0, so8Var.O0);
-            co4 co4Var2 = so8Var.p0;
-            Matrix transform = textureView.getTransform(null);
-            int width = textureView.getWidth();
-            int height = textureView.getHeight();
-            uo0 uo0Var = co4Var2.M;
-            if (uo0Var != null) {
-                Matrix matrix = uo0Var.v;
-                transform.invert(matrix);
-                float f = width;
-                float f2 = height;
-                matrix.preScale(f, f2);
-                matrix.postScale(1.0f / f, 1.0f / f2);
-                uo0Var.c(matrix);
-                co4Var2.b(false, false, false);
-            }
-        }
-        so8Var.p0.c(so8Var);
-        co4 co4Var3 = so8Var.p0;
-        co4Var3.getClass();
-        co4Var3.postRunnable(new zn4(co4Var3, i, i2, (byte) 1));
-        so8Var.p0.b(true, true, false);
+    public oo8(Object obj, int i, nz6 nz6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        evh.f(i >= 0);
+        evh.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = nz6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        so8 so8Var = this.c;
-        co4 co4Var = so8Var.p0;
-        if (co4Var == null) {
+    public final boolean a(oo8 oo8Var) {
+        return this.b == oo8Var.b && this.e == oo8Var.e && this.f == oo8Var.f && this.g == oo8Var.g && this.h == oo8Var.h && this.i == oo8Var.i && Objects.equals(this.c, oo8Var.c);
+    }
+
+    public final oo8 b(boolean z, boolean z2) {
+        long j2;
+        long j3;
+        int i;
+        int i2;
+        if (z && z2) {
+            return this;
+        }
+        int i3 = z2 ? this.b : 0;
+        nz6 nz6Var = z ? this.c : null;
+        int i4 = z2 ? this.e : 0;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i = this.h;
+            i2 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i = -1;
+            i2 = -1;
+        }
+        return new oo8(this.a, i3, nz6Var, this.d, i4, j2, j3, i, i2);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        nz6 nz6Var = this.c;
+        if (nz6Var != null) {
+            bundle.putBundle(k, nz6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        co4Var.postRunnable(new ao4(co4Var, (byte) 0));
-        so8Var.p0 = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        so8 so8Var = this.c;
-        co4 co4Var = so8Var.p0;
-        if (co4Var != null) {
-            co4Var.postRunnable(new zn4(co4Var, i, i2, (byte) 1));
-            so8Var.p0.b(false, true, false);
-            so8Var.p0.postRunnable(new e28(this, (byte) 27));
+        if (obj != null && oo8.class == obj.getClass()) {
+            oo8 oo8Var = (oo8) obj;
+            if (a(oo8Var) && Objects.equals(this.a, oo8Var.a) && Objects.equals(this.d, oo8Var.d)) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
+        }
+        StringBuilder l2 = h50.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

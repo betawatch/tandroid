@@ -1,10 +1,21 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class rne extends qt4 {
+    public final nz6 f;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public interface rne {
-    void a(View view, RectF rectF);
+    public rne(cne cneVar, nz6 nz6Var) {
+        super(cneVar);
+        this.f = nz6Var;
+    }
+
+    @Override // qt4, cne
+    public final bne m(int i, bne bneVar, long j) {
+        super.m(i, bneVar, j);
+        nz6 nz6Var = this.f;
+        bneVar.b = nz6Var;
+        iz6 iz6Var = nz6Var.b;
+        return bneVar;
+    }
 }

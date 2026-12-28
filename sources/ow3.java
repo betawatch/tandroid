@@ -1,41 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes2.dex */
-public final class ow3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes.dex */
+public final class ow3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
 
-    public ow3(Context context, bqd bqdVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(an.M(6.0f), 0, an.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        rw2.t(textView, 1, 15.0f);
-        hrd.X(textView, fqd.A6, bqdVar);
-        addView(textView, hyg.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        hrd.X(textView2, fqd.s6, bqdVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, hyg.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, bqdVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, hyg.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    public ow3(Handler handler) {
+        this.a = handler;
     }
 
-    public final void a(nw3 nw3Var) {
-        this.a.setText(nw3Var.a);
-        this.b.setText(nw3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(nw3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(nw3Var.c)));
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
+        }
     }
 }

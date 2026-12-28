@@ -2,44 +2,29 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final class alc extends TLObject {
-    private int flags;
-    public boolean group;
-    public boolean pm;
-    public String title;
+public final class alc extends ykc {
+    public cic peer;
+    public TL_stories.StoryItem story;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.historyImportParsed";
+        return "publicForwardStory";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.pm = TLObject.hasFlag(readInt32, 1);
-        this.group = TLObject.hasFlag(this.flags, 2);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.title = inputSerializedData.readString(z);
-        }
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1578088377);
-        int flag = TLObject.setFlag(this.flags, 1, this.pm);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.group);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.title != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.title);
-        }
+        outputSerializedData.writeInt32(-302797360);
+        this.peer.serializeToStream(outputSerializedData);
+        this.story.serializeToStream(outputSerializedData);
     }
 }

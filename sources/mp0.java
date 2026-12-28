@@ -1,139 +1,236 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.Calendar;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mp0 implements m58, ck9, ve {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public abstract class mp0 {
+    public static HashMap a;
 
-    public /* synthetic */ mp0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, ege egeVar) {
-        this.a = i;
-        this.c = zArr;
-        this.d = document;
-        this.b = i2;
-        this.e = zArr2;
-        this.f = egeVar;
+    public static void a(long j, List list, d8f d8fVar, d8f d8fVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(b6f.w0);
+        gj7 w1 = gj7.w1(b6f.w0);
+        f9e f9eVar = new f9e();
+        f9eVar.slots = new ArrayList<>();
+        f9eVar.peer = w1.n1(-j);
+        f9eVar.flags |= 1;
+        f9eVar.slots.addAll(list);
+        connectionsManager.sendRequest(f9eVar, new dp0(d8fVar2, w1, d8fVar, (byte) 0), 66);
     }
 
-    @Override // m58
-    public final void f(o58 o58Var, int i) {
-        ek ekVar = (ek) this.c;
-        rp0 rp0Var = (rp0) this.d;
-        sp0 sp0Var = (sp0) this.e;
-        o58 o58Var2 = (o58) this.f;
-        try {
-            ekVar.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public static int b() {
+        return (int) gj7.w1(b6f.w0).r4.M0.f();
+    }
+
+    public static ArrayList c(int i, List list) {
+        ArrayList arrayList = new ArrayList();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            ckc ckcVar = (ckc) it.next();
+            String str = ckcVar.store_product;
+            if (ckcVar.users == i) {
+                arrayList.add(ckcVar);
+            }
         }
-        if (o58Var.getTag() != null && o58Var.getTag().equals("DAY")) {
-            if (o58Var.getValue() == o58Var.getMinValue()) {
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(System.currentTimeMillis());
-                int i2 = calendar.get(11);
-                int i3 = (calendar.get(12) / 5) + 1;
-                if (i3 > 11) {
-                    if (i2 == 23) {
-                        o58Var.setMinValue(o58Var.getMinValue() + 1);
-                        rp0Var.setMinValue(0);
-                    } else {
-                        rp0Var.setMinValue(i2 + 1);
-                    }
-                    sp0Var.setMinValue(0);
-                } else {
-                    rp0Var.setMinValue(i2);
-                    sp0Var.setMinValue(i3);
+        if (arrayList.isEmpty()) {
+            Iterator it2 = list.iterator();
+            while (it2.hasNext()) {
+                ckc ckcVar2 = (ckc) it2.next();
+                if (ckcVar2.users == 1) {
+                    arrayList.add(ckcVar2);
                 }
-            } else if (o58Var.getValue() == o58Var.getMaxValue()) {
-                rp0Var.setMaxValue(this.a);
-                sp0Var.setMaxValue(Math.min(this.b / 5, 11));
-            } else {
-                rp0Var.setMinValue(0);
-                sp0Var.setMinValue(0);
-                rp0Var.setMaxValue(23);
-                sp0Var.setMaxValue(11);
             }
         }
-        if (o58Var.getTag() != null && o58Var.getTag().equals("HOUR") && o58Var2.getValue() == o58Var2.getMinValue()) {
-            if (o58Var.getValue() != o58Var.getMinValue()) {
-                sp0Var.setMinValue(0);
-                sp0Var.setMaxValue(11);
-                return;
-            }
-            Calendar calendar2 = Calendar.getInstance();
-            calendar2.setTimeInMillis(System.currentTimeMillis());
-            int i4 = (calendar2.get(12) / 5) + 1;
-            if (i4 > 11) {
-                sp0Var.setMinValue(0);
-            } else {
-                sp0Var.setMinValue(i4);
-            }
-        }
+        return arrayList;
     }
 
-    @Override // ck9
-    public final void i(ek9 ek9Var, int i) {
-        SparseIntArray sparseIntArray = (SparseIntArray) this.c;
-        ane aneVar = (ane) this.d;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
-        int[] iArr = (int[]) this.f;
-        int i2 = this.b + i;
-        int i3 = this.a;
-        sparseIntArray.put(i3, i2);
-        if (aneVar.getCurrentItem() == i3) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
+    public static List d(ArrayList arrayList) {
+        if (!j()) {
+            return arrayList;
         }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ckc ckcVar = (ckc) obj;
+            if (ckcVar.store_product != null) {
+                arrayList2.add(ckcVar);
+            }
+        }
+        return arrayList2;
     }
 
-    @Override // ve
-    public final void o(df dfVar, int i) {
-        boolean[] zArr = (boolean[]) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        boolean[] zArr2 = (boolean[]) this.e;
-        ege egeVar = (ege) this.f;
-        int i2 = this.a;
-        if (!aee.h(i2).p()) {
-            new w09((e) new aua(null), 12, false).show();
+    public static void e(xa7 xa7Var, d8f d8fVar, d8f d8fVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(b6f.w0);
+        gj7 w1 = gj7.w1(b6f.w0);
+        o5e o5eVar = new o5e();
+        o5eVar.msg_id = xa7Var.j1();
+        o5eVar.peer = w1.n1(xa7.G1(xa7Var.k.peer_id));
+        connectionsManager.sendRequest(o5eVar, new ep0(d8fVar2, d8fVar, (byte) 1));
+    }
+
+    public static ArrayList f(long j) {
+        ArrayList arrayList = new ArrayList();
+        gj7 w1 = gj7.w1(b6f.w0);
+        ArrayList arrayList2 = w1.y;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            yxb yxbVar = (yxb) arrayList2.get(i);
+            if (fj3.y(yxbVar.id) && pe2.R(w1.O0(Long.valueOf(-yxbVar.id)))) {
+                long j2 = yxbVar.id;
+                if ((-j2) != j) {
+                    arrayList.add(w1.n1(j2));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public static long g() {
+        return gj7.w1(b6f.w0).r4.P0.f();
+    }
+
+    public static int h() {
+        return (int) gj7.w1(b6f.w0).r4.N0.f();
+    }
+
+    public static long i() {
+        return gj7.w1(b6f.w0).r4.Q0.f();
+    }
+
+    public static boolean j() {
+        if (y21.b()) {
+            return false;
+        }
+        return ck0.h().j();
+    }
+
+    public static boolean k() {
+        return gj7.w1(b6f.w0).r4.M0.f() > 0;
+    }
+
+    public static int l(int i, tub tubVar, d8f d8fVar) {
+        Pair pair;
+        if (tubVar == null) {
+            HashMap hashMap = a;
+            List list = null;
+            if (hashMap != null && (pair = (Pair) hashMap.get(Integer.valueOf(i))) != null && System.currentTimeMillis() - ((Long) pair.first).longValue() < 1800000) {
+                list = (List) pair.second;
+            }
+            if (list != null) {
+                d8fVar.a(list);
+                return -1;
+            }
+        }
+        gj7 w1 = gj7.w1(i);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        s5e s5eVar = new s5e();
+        if (tubVar != null) {
+            s5eVar.boost_peer = w1.n1(-tubVar.id);
+        }
+        return connectionsManager.sendRequest(s5eVar, new uh7((Object) tubVar, i, (Object) d8fVar, (byte) 1));
+    }
+
+    public static void m(ArrayList arrayList, ckc ckcVar, tub tubVar, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, d8f d8fVar, d8f d8fVar2) {
+        int i = b6f.w0;
+        HashMap hashMap = a;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(i));
+        }
+        boolean j = j();
+        int i2 = b6f.w0;
+        if (j) {
+            gj7 w1 = gj7.w1(i2);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(b6f.w0);
+            p8c p8cVar = new p8c();
+            p8cVar.users = new ArrayList<>();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                TLObject tLObject = (TLObject) obj;
+                if (tLObject instanceof qzc) {
+                    p8cVar.users.add(w1.u1((qzc) tLObject));
+                }
+            }
+            if (tubVar != null) {
+                p8cVar.flags = 1;
+                p8cVar.boost_peer = w1.n1(-tubVar.id);
+            }
+            if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+                p8cVar.flags |= 2;
+                p8cVar.message = tL_textWithEntities;
+            }
+            q75 q75Var = new q75();
+            q75Var.b = "inapp";
+            q75Var.a = ckcVar.store_product;
+            ck0.h().o(Arrays.asList(q75Var.a()), new ui((Object) p8cVar, (Object) ckcVar, (Object) connectionsManager, (Object) d8fVar2, (Object) d8fVar, (Object) eVar, (byte) 3));
             return;
         }
-        zArr[0] = true;
-        ttc ttcVar = new ttc();
-        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-        tL_emojiStatus.document_id = document.id;
-        int i3 = this.b;
-        if (i3 > 0) {
-            tL_emojiStatus.flags |= 1;
-            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
+        gj7 w12 = gj7.w1(i2);
+        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(b6f.w0);
+        q5e q5eVar = new q5e();
+        p4c p4cVar = new p4c();
+        p8c p8cVar2 = new p8c();
+        p8cVar2.users = new ArrayList<>();
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList.get(i4);
+            i4++;
+            TLObject tLObject2 = (TLObject) obj2;
+            if (tLObject2 instanceof qzc) {
+                p8cVar2.users.add(w12.u1((qzc) tLObject2));
+            }
         }
-        ttcVar.emoji_status = tL_emojiStatus;
-        ConnectionsManager.getInstance(i2).sendRequest(ttcVar, new fj((Object) zArr2, (Object) egeVar, i2, (Object) ttcVar, (byte) 8));
+        if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+            p8cVar2.flags |= 2;
+            p8cVar2.message = tL_textWithEntities;
+        }
+        if (tubVar != null) {
+            p8cVar2.flags |= 1;
+            p8cVar2.boost_peer = w12.n1(-tubVar.id);
+        }
+        p8cVar2.currency = ckcVar.currency;
+        p8cVar2.amount = ckcVar.amount;
+        p4cVar.purpose = p8cVar2;
+        p4cVar.option = ckcVar;
+        JSONObject u = ny0.u(eVar.getResourceProvider(), false);
+        if (u != null) {
+            vxb vxbVar = new vxb();
+            q5eVar.theme_params = vxbVar;
+            vxbVar.data = u.toString();
+        }
+        q5eVar.invoice = p4cVar;
+        connectionsManager2.sendRequest(q5eVar, new hp0((Object) d8fVar2, (Object) w12, (Object) p4cVar, (Object) eVar, (Object) d8fVar, (byte) 1));
     }
 
-    public /* synthetic */ mp0(ek ekVar, rp0 rp0Var, sp0 sp0Var, int i, int i2, o58 o58Var) {
-        this.c = ekVar;
-        this.d = rp0Var;
-        this.e = sp0Var;
-        this.a = i;
-        this.b = i2;
-        this.f = o58Var;
+    public static int n(long j) {
+        if (j < System.currentTimeMillis() + 120000) {
+            j = System.currentTimeMillis() + 120000;
+        }
+        return (int) (j / 1000);
     }
 
-    public /* synthetic */ mp0(SparseIntArray sparseIntArray, int i, int i2, ane aneVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.c = sparseIntArray;
-        this.a = i;
-        this.b = i2;
-        this.d = aneVar;
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.f = iArr;
+    public static void o(int i, ArrayList arrayList) {
+        HashMap hashMap = a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            a = hashMap;
+        }
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(System.currentTimeMillis()), arrayList));
     }
 }

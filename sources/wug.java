@@ -1,28 +1,15 @@
 // default package
 
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public final class wug {
-    public static volatile wug a;
-    public static volatile wug b;
-    public static final wug c;
+    public final mug a;
+    public final Integer b;
+    public final f5i c;
 
-    static {
-        wug wugVar = new wug();
-        Map map = Collections.EMPTY_MAP;
-        c = wugVar;
-    }
-
-    public static void a() {
-        if (a == null) {
-            synchronized (wug.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
-        }
+    public /* synthetic */ wug(y7g y7gVar) {
+        this.a = (mug) y7gVar.b;
+        this.b = (Integer) y7gVar.c;
+        this.c = (f5i) y7gVar.d;
     }
 }

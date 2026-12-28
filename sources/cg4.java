@@ -1,28 +1,88 @@
 // default package
 
-import java.util.Random;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8d11167e69aa61ddc2aa942ea5ef67f850e8588cb98870b87415fa297053d644 */
-/* loaded from: classes.dex */
-public final class cg4 extends ThreadLocal {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cg4 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    @Override // java.lang.ThreadLocal
-    public final Object initialValue() {
+    public /* synthetic */ cg4(og4 og4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = og4Var;
+        this.c = z;
+        this.f = str;
+        this.b = j;
+        this.d = j2;
+        this.h = f;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                return new Random();
-            case 1:
-                fv5 fv5Var = new fv5();
-                fv5Var.a = new byte[TLObject.FLAG_12];
-                return fv5Var;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
+                og4 og4Var = (og4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                hi4 hi4Var = z ? (hi4) og4Var.n.get(str) : (hi4) og4Var.h.get(str);
+                if (hi4Var != null) {
+                    Utilities.d.b(new p50((Object) hi4Var, (Object) f, j2, j, (byte) 3));
+                    break;
+                } else if (j2 != 0) {
+                    og4Var.y.put(str, Long.valueOf(j2));
+                    break;
+                }
+                break;
             default:
-                return 0L;
+                deb debVar = (deb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                nic nicVar = (nic) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                debVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    nicVar = debVar.x(j4);
+                }
+                if (nicVar != null) {
+                    byte b = 0;
+                    if (tLObject instanceof uhd) {
+                        uhd uhdVar = (uhd) tLObject;
+                        for (int i = 0; i < uhdVar.stories.size(); i++) {
+                            for (int i2 = 0; i2 < nicVar.stories.size(); i2++) {
+                                if (nicVar.stories.get(i2).id == uhdVar.stories.get(i).id) {
+                                    nicVar.stories.set(i2, uhdVar.stories.get(i));
+                                    debVar.Y(j4, uhdVar.stories.get(i));
+                                }
+                            }
+                        }
+                        if (!z2) {
+                            peb pebVar = debVar.k;
+                            pebVar.b.a.b(new neb(pebVar, nicVar, b));
+                        }
+                    }
+                    yv7.f(debVar.a).k(yv7.E5, new Object[0]);
+                    break;
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ cg4(deb debVar, long j, boolean z, nic nicVar, long j2, TLObject tLObject) {
+        this.e = debVar;
+        this.b = j;
+        this.c = z;
+        this.f = nicVar;
+        this.d = j2;
+        this.h = tLObject;
     }
 }
